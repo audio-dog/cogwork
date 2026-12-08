@@ -1,0 +1,19 @@
+packages/engine/src/github/trigger-source-read-now.test.ts
+  s_abae6fbce41eaf::t_68f7b4ac60e3ee 10,13,16,58-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec03cea7ff3410d1a4fc5f54843589758435e2a7",
+  "prompts": {},
+  "sessions": {
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
