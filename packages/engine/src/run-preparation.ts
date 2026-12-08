@@ -11,6 +11,7 @@ import {
   RunId,
   RunPlanContributionMember,
   sessionResumable,
+  type WorkflowCatalog,
   type WorkflowDocument,
   type WorkflowOperation,
   WorkItemId,
@@ -36,16 +37,22 @@ import { resourceReferencesOf } from "./resource-references";
 import { RunLedger } from "./run-ledger";
 import { subagentMembers } from "./run-plan";
 import { mcpServerSwitchedOn, type PluginMcpInput, pluginMcpServers } from "./run-plan-mcp";
-import { admissionProse, HarnessPreflight, harnessOptions } from "./run-plan-resolution";
+import {
+  admissionProse,
+  HarnessPreflight,
+  harnessOptions,
+  type PushOwner,
+  pushOwnerOf,
+} from "./run-plan-resolution";
 import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import { type GatedMcpServer, ToolGate } from "./tool-gate";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
-import { actionEntryFor } from "./workflow-action-registry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 import type { WorktreeError } from "./worktree-error";
 import { ticketSlug } from "./worktree-naming";
+import { baseBranchOf } from "./worktree-settings";
 
 const fallbackBranch = WorkItemRef.match({
   Issue: ({ id }) => ticketSlug(id),
@@ -66,13 +73,6 @@ const runItemId = WorkItemRef.match({
   ScheduleInstant: () => WorkItemId.make("#workflow"),
   FanOutChild: () => WorkItemId.make("#workflow"),
 });
-
-const pushOwnerOf = (operation: WorkflowOperation) => {
-  const hasStackTools = operation.transitions.some(({ actions }) =>
-    actions.some(({ entry }) => actionEntryFor(entry)?.tools.includes("publish-pull-request")),
-  );
-  return hasStackTools ? "agent" : "engine";
-};
 
 const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: WorktreeError): ParkReason =>
   ParkReason.cases.WorktreeBlocked.make(
@@ -156,6 +156,7 @@ export interface RunPreparationInput {
   readonly branch: BranchName | null;
   readonly operation: WorkflowOperation;
   readonly harness: HarnessName;
+  readonly catalog: WorkflowCatalog;
   readonly run: { readonly id: RunId; readonly workspace: WorkspaceId; readonly startedAtMillis: number };
   readonly pendingPlanAttempt: RunId | null;
   readonly resend: { readonly run: RunId; readonly request: string } | null;
@@ -276,7 +277,7 @@ export const make = Effect.gen(function* () {
     branch: BranchName | null,
     resume: boolean,
     startPoint: BranchName | undefined,
-    operation: WorkflowOperation,
+    pushOwner: PushOwner,
   ) {
     if (workspace === null) {
       const path = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workflow-" });
@@ -296,7 +297,7 @@ export const make = Effect.gen(function* () {
     const checkout = yield* worktrees.ensure(workspace, item, {
       branch,
       startPoint,
-      pushOwner: pushOwnerOf(operation),
+      pushOwner,
       resume,
     });
     return { path: checkout.path, branch, operationInProgress: checkout.operationInProgress } as const;
@@ -377,13 +378,17 @@ export const make = Effect.gen(function* () {
         ? yield* resendResumption(input.resend, input.harness)
         : null;
     const resumedSession = resumedRun?.session ?? resent?.session ?? null;
+    const push = {
+      owner: pushOwnerOf(operation, input.catalog, harness.capabilities(input.harness)),
+      workspaceBaseBranch: baseBranchOf(workspace?.config.worktrees),
+    };
     const checkout = yield* ensureCheckout(
       admission,
       workspace,
       input.branch,
       resumedSession !== null,
       view.stackedOn?.headBranch,
-      operation,
+      push.owner,
     ).pipe(Effect.mapError(refusedCheckout));
     const session =
       resumedSession ??
@@ -402,6 +407,7 @@ export const make = Effect.gen(function* () {
     yield* Effect.addFinalizer(() => contextAssembler.cleanup(run.id).pipe(Effect.ignore));
     return {
       checkout,
+      push,
       session,
       handback,
       resendRequest: resent?.request ?? null,

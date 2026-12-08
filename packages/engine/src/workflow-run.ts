@@ -61,7 +61,6 @@ import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
 import { touchpointFailure } from "./workflow-run-pending-plan";
 import * as RunTouchpoints from "./workflow-run-touchpoints";
-import { baseBranchOf } from "./worktree-settings";
 
 const failedTerminal: AgUiEvent = { type: "RUN_FINISHED", finishReason: "failed" };
 
@@ -238,6 +237,7 @@ export const make = Effect.gen(function* () {
         branch,
         operation,
         harness: selectedHarness,
+        catalog: catalogResult.catalog,
         run: { id, workspace: runWorkspace, startedAtMillis },
         pendingPlanAttempt: resumed?.plan.attempt ?? null,
         resend: RunAttempts.resendOf(priorRefusal, key),
@@ -255,7 +255,7 @@ export const make = Effect.gen(function* () {
       catalog: catalogResult.catalog,
       outputWorkspaces,
       workspaceCheckout: workspace === null ? null : prepared.checkout.path,
-      workspaceBaseBranch: workspace === null ? null : baseBranchOf(workspace.config.worktrees),
+      push: prepared.push,
       worktreeSetup: worktreeSetupCommands(workspace?.config.worktrees?.setup),
       instructions: prepared.instructions,
       previousResultIssues: priorRefusal?.agentText ?? null,

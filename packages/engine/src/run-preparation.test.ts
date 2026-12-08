@@ -9,7 +9,6 @@ import {
   RunId,
   SessionId,
   StackedOn,
-  WorkflowCatalogKey,
   WorkflowOperation,
   WorkItemId,
   WorkItemRef,
@@ -42,6 +41,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { RequestCaller } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { HarnessPreflight } from "./run-plan-resolution";
+import { catalog, publishingCatalog, publishingTransitions } from "./run-plan-resolution-fixtures";
 import { make as makeRunPreparation, type RunPreparationInput } from "./run-preparation";
 import { engineTestLayer } from "./testing/engine-test-layer";
 import {
@@ -259,6 +259,7 @@ const input = Effect.fn("RunPreparationTest.input")(function* (pendingPlanAttemp
     branch: BranchName.make("42"),
     operation: yield* operation,
     harness: harnessName,
+    catalog: yield* catalog,
     run: { id: RunId.make("run-next"), workspace: runWorkspace, startedAtMillis: 6_000 },
     pendingPlanAttempt,
     resend: null,
@@ -327,30 +328,25 @@ describe("Run preparation", () => {
   );
 
   it.effect.each([
-    {
-      name: "the Engine owns the push of an Operation without the stack Tools",
-      actions: [],
-      owner: "engine" as const,
-    },
-    {
-      name: "the agent owns the push of an Operation with the stack Tools",
-      actions: [{ entry: WorkflowCatalogKey.make("github.agent-publishes-pull-request"), parameters: [] }],
-      owner: "agent" as const,
-    },
-  ])("$name", ({ actions, owner }) =>
+    { name: "gives the push to the Engine for an Operation without the stack Tools", publishes: false },
+    { name: "gives the push to the agent for an Operation with the stack Tools", publishes: true },
+  ])("$name", ({ publishes }) =>
     Effect.gen(function* () {
       const preparation = yield* makeRunPreparation;
-      const prepared = yield* input(null);
+      const base = yield* input(null);
+      const publishing = {
+        ...base,
+        operation: { ...base.operation, transitions: publishingTransitions },
+        catalog: publishingCatalog(base.catalog),
+      };
 
-      yield* preparation.prepare({
-        ...prepared,
-        operation: { ...prepared.operation, transitions: [{ when: [], actions, handOff: null }] },
-      });
+      const prepared = yield* preparation.prepare(publishes ? publishing : base);
 
+      const owner = publishes ? "agent" : "engine";
       const ensured = yield* Ref.get(yield* EnsuredCheckouts);
       assert.deepStrictEqual(
-        ensured.map((options) => options?.pushOwner),
-        [owner],
+        { ensured: ensured.map((options) => options?.pushOwner), push: prepared.push },
+        { ensured: [owner], push: { owner, workspaceBaseBranch: "main" } },
       );
     }).pipe(
       Effect.provideService(RequestCaller, "run-critical"),

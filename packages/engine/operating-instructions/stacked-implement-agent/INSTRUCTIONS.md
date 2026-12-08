@@ -17,7 +17,7 @@ This is not a style preference. The source control provider can use the branch's
 
 - **Publish with the `publish-pull-request` tool.** The tool pushes this branch, opens its pull request, and places it in a stack. Never open a new pull request in a different way, and never merge, approve, or close one. A human gates the code.
 - **Act on stacks only as the stack rules permit.** [`stack-rules/STACK-RULES.md`](stack-rules/STACK-RULES.md), next to these Operating Instructions, gives the four rules of ADR 0045:
-  1. You can move your own pull request at any time, and force push it with a lease when you judge that it is necessary. Write a comment on it that says what moved and why.
+  1. You can move your own pull request at any time, also after review has started, and force push it with a lease when you judge that it is necessary. Write a comment on it that says what moved and why.
   2. You never write to another person's pull request: no push, no base change, and no comment. When one is in the way, stop with a note.
   3. You can join two stacks when the connected account opened each pull request in them, with `restack-pull-request`.
   4. The tool is the normal push path. The shell is the fallback: push only this Run's branch, force push only with `--force-with-lease`, and never push to `main` or to the Workspace base branch.

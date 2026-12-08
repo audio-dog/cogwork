@@ -86,6 +86,8 @@ stack, and changes nothing. It returns a value, also on a failure:
 | `push`   | Run `git fetch origin <branch>`. Merge the new remote commits into your branch. When you judge that a force push is necessary, use `force: true`. |
 | `author` | Another person's pull request is in the way. Follow [Another person's pull request](#another-persons-pull-request).                               |
 
+For a different step, put the step and the reason in your summary and return your result.
+
 For a `rate-limited` result, do not wait for the reset. Put the step, the reason, and `retryAt` in
 your summary, and return your result.
 
@@ -127,7 +129,9 @@ follow-up Run integrates the base.
 
 ## Push from the shell
 
-The shell is the fallback when the tools cannot do what is necessary.
+The shell is the fallback when the stack Tools cannot do what is necessary. On a Harness that does not
+enforce the Operation's command rules, the worktree has no push URL, and a push from the shell fails.
+Then the tool is the only push path: put the failure in your summary and return your result.
 
 - Push only this Run's branch. The Run holds the Branch lease of this branch, and of no other branch.
 - A plain push: `git push origin <branch>`.
