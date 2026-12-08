@@ -1,0 +1,137 @@
+apps/desktop/src/renderer/src/components/attention-board.tsx
+  s_dc0c71c852ac75::t_0768fe143e83c4 12
+apps/desktop/src/renderer/src/components/activity-view-context.ts
+  s_182d5e476e5860::t_04d0e0fba8e92c 1-32
+apps/desktop/src/renderer/src/components/activity-view.tsx
+  s_182d5e476e5860::t_5f5ce927ad6b4f 4,15
+apps/desktop/src/renderer/src/components/attention-board-card.tsx
+  s_182d5e476e5860::t_30f8b83079aea0 11
+apps/desktop/src/renderer/src/components/attention-board-context.ts
+  s_2f6d17bd4a6e99::t_4a7690e0b09bfb 1-22
+apps/desktop/src/renderer/src/components/attention-board-notification.tsx
+  s_182d5e476e5860::t_26270c257876cb 25
+apps/desktop/src/renderer/src/components/attention-board-parked.tsx
+  s_182d5e476e5860::t_353a91d9cdba1e 70
+apps/desktop/src/renderer/src/components/attention-board-provider.tsx
+  s_2f6d17bd4a6e99::t_19f0544100d264 5,14
+apps/desktop/src/renderer/src/components/attention-rail.test.tsx
+  s_2f6d17bd4a6e99::t_c8d4234e448d93 17-18
+apps/desktop/src/renderer/src/components/configuration-context.ts
+  s_182d5e476e5860::t_18e6de900131c8 1-5
+apps/desktop/src/renderer/src/components/configuration-provider.tsx
+  s_182d5e476e5860::t_acf6958ff94467 14,39,87
+apps/desktop/src/renderer/src/components/connections-context.ts
+  s_182d5e476e5860::t_efe3ed2c68aa08 1-5
+apps/desktop/src/renderer/src/components/connections-provider.tsx
+  s_2f6d17bd4a6e99::t_65e615e3d078d7 13,29
+apps/desktop/src/renderer/src/components/contribution-context.ts
+  s_182d5e476e5860::t_b8160ab47b3d78 1-31
+apps/desktop/src/renderer/src/components/customize-filter-context.ts
+  s_182d5e476e5860::t_f35158e863bf66 1-19
+apps/desktop/src/renderer/src/components/customize-filter.tsx
+  s_182d5e476e5860::t_73089ac63ae5b2 3,7
+apps/desktop/src/renderer/src/components/focused-setting-context.ts
+  s_182d5e476e5860::t_a805b55297090b 1-3
+apps/desktop/src/renderer/src/components/funnel-filter-context.ts
+  s_2f6d17bd4a6e99::t_9432408bc85417 1-5
+apps/desktop/src/renderer/src/components/funnel-filter.tsx
+  s_2f6d17bd4a6e99::t_3d5048d331bfc8 8-10
+apps/desktop/src/renderer/src/components/import-review-context.ts
+  s_182d5e476e5860::t_ead6aaab86c088 1-8
+apps/desktop/src/renderer/src/components/import-review.tsx
+  s_2f6d17bd4a6e99::t_f95a819df2beed 3,5
+apps/desktop/src/renderer/src/components/open-item-field.test.tsx
+  s_2f6d17bd4a6e99::t_fc871619e24535 19-20
+apps/desktop/src/renderer/src/components/operation-outcomes-actions.tsx
+  s_182d5e476e5860::t_ecc9349e0df9fa 21
+apps/desktop/src/renderer/src/components/operation-outcomes-context.ts
+  s_2f6d17bd4a6e99::t_89c1a1818c6e56 1-26
+apps/desktop/src/renderer/src/components/operation-outcomes.tsx
+  s_182d5e476e5860::t_1e60b5b4731766 38
+apps/desktop/src/renderer/src/components/providers-settings-context.ts
+  s_2f6d17bd4a6e99::t_fdb87f81c6cce6 1-5
+apps/desktop/src/renderer/src/components/providers-settings-provider.tsx
+  s_2f6d17bd4a6e99::t_e5ff3c176d834e 7,24,26
+apps/desktop/src/renderer/src/components/right-panel-resize.tsx
+  s_182d5e476e5860::t_e4a27062dde2fe 3,6
+apps/desktop/src/renderer/src/components/right-panel-width-context.ts
+  s_182d5e476e5860::t_6df50619cca098 1-8
+apps/desktop/src/renderer/src/components/scheduler-gauges.test.tsx
+  s_2f6d17bd4a6e99::t_461483bf4a2d99 5-6
+apps/desktop/src/renderer/src/components/settings-parts.tsx
+  s_182d5e476e5860::t_05a90966643a2f 4,7
+apps/desktop/src/renderer/src/components/workflow-catalog-menu-context.ts
+  s_182d5e476e5860::t_a63e48321676a3 1-5
+apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx
+  s_182d5e476e5860::t_e80ca48209ad26 42,45,175
+apps/desktop/src/renderer/src/components/workflow-editor-operations.tsx
+  s_182d5e476e5860::t_e2bfce0bc2e68d 48
+apps/desktop/src/renderer/src/components/workspace-record-context.ts
+  s_2f6d17bd4a6e99::t_ef835b4c415993 2,14
+apps/desktop/src/renderer/src/components/workspace-record-provider.tsx
+  s_2f6d17bd4a6e99::t_86106be50da3fa 1-19
+apps/desktop/src/renderer/src/components/workspace-setting-rows.tsx
+  s_182d5e476e5860::t_679216444ace79 18
+apps/desktop/src/renderer/src/components/workspace-setting-tracker-choices.tsx
+  s_182d5e476e5860::t_0ab453d2cead3d 41
+apps/desktop/src/renderer/src/components/workspaces-context.ts
+  s_182d5e476e5860::t_8ba2bfa23e5f15 1-5
+apps/desktop/src/renderer/src/components/workspaces-provider.tsx
+  s_182d5e476e5860::t_ca44e60c5cd19b 12,18
+apps/desktop/src/renderer/src/features/activity-session-context.ts
+  s_182d5e476e5860::t_e00e97ed5966c1 1-7
+apps/desktop/src/renderer/src/features/activity-session.tsx
+  s_182d5e476e5860::t_546e3ba7765ed6 23,27
+apps/desktop/src/renderer/src/features/attention-session.tsx
+  s_182d5e476e5860::t_ddb84a3b2d340a 27
+apps/desktop/src/renderer/src/features/workflow-daemon-provider.test.tsx
+  s_2f6d17bd4a6e99::t_e1626c8e8d5300 36-37
+apps/desktop/src/renderer/src/features/workflow-session-context.ts
+  s_182d5e476e5860::t_848097df4a36bc 1-11
+apps/desktop/src/renderer/src/features/workflow-session.tsx
+  s_182d5e476e5860::t_56cf9472a26165 18,34
+apps/desktop/src/renderer/src/features/working-copy-context.ts
+  s_182d5e476e5860::t_89e51680c23bcd 1-28
+apps/desktop/src/renderer/src/routes/_app/attention.tsx
+  s_182d5e476e5860::t_acbe83b7088b06 10
+packages/ui/src/components/sidebar.tsx
+  s_2f6d17bd4a6e99::t_6e88437fbbcd14 15
+packages/ui/src/components/theme-provider.tsx
+  s_2f6d17bd4a6e99::t_5cd576b503d37b 3-4,15
+packages/ui/src/lib/sidebar-context.ts
+  s_2f6d17bd4a6e99::t_6f7b3f47e0eff9 1-13
+packages/ui/src/lib/theme-context.ts
+  s_182d5e476e5860::t_68264418ccfd21 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a8f17f1aeba038cf86ea6c60074c87031b05890",
+  "prompts": {},
+  "sessions": {
+    "s_182d5e476e5860": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "43e1cf32-40c0-4c2b-9bcc-8d9211ec2744",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2f6d17bd4a6e99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4fa1d93-94a7-43d6-9f8d-3b7d9d89507c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_dc0c71c852ac75": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3024d34f-72b7-45ed-bb2d-5d9068c01c5f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
