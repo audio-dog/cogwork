@@ -2,7 +2,12 @@ export * as ClockSource from "./clock-source";
 export * as Connections from "./connection";
 export * as ContextAssembler from "./context-assembler";
 export * as ContextFs from "./context-fs";
-export { bootControlStoreLayer, controlStoreClientLayer, readControlStore } from "./control-store";
+export {
+  bootControlStoreLayer,
+  controlStoreClientLayer,
+  fenceWrites,
+  readControlStore,
+} from "./control-store";
 export * as ControlStoreSchema from "./control-store-schema";
 export * as Coordination from "./coordination";
 export * as ControlStoreCoordination from "./coordination-control-store";

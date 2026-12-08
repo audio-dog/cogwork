@@ -2,6 +2,7 @@ import { DaemonRpcs, localOwner, Principal, PrincipalMiddleware } from "@cogwork
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -10,8 +11,8 @@ import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
-import { ControlStore } from "./control-store";
-import { DaemonLock, daemonLockLayer } from "./control-store-boot";
+import { ControlStore, fenceWrites } from "./control-store";
+import { type ControlStoreBootError, DaemonLock, daemonLockLayer } from "./control-store-boot";
 import type { ActiveClaim } from "./coordination";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
 import { recoverCrashedRuns, sweepUnheldClaims } from "./crash-recovery";
@@ -121,9 +122,15 @@ const operationalHeartbeats = (options: HeartbeatOptions) =>
     controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
   );
 
+const fenceOnLoss = (lost: Effect.Effect<never, ControlStoreBootError>) =>
+  lost.pipe(
+    Effect.tapError(() => continueAfterHeartbeatFailure(fenceWrites(), "Control store write fence failed")),
+    Effect.forkChild,
+  );
+
 export const heartbeats = (options: HeartbeatOptions) =>
   Effect.gen(function* () {
-    const { lost } = yield* DaemonLock;
+    const lost = Fiber.join(yield* fenceOnLoss((yield* DaemonLock).lost));
     const drain = {
       ...options.drain,
       abort: options.drain.abort.pipe(Effect.raceFirst(lost), Effect.ignore),
