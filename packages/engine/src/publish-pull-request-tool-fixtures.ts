@@ -21,7 +21,6 @@ import type { BranchDivergence, BranchPush, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { PublicationInput } from "./pull-request-publication";
 import { issue, openPullRequestIn, runBranch, workspace } from "./pull-request-publication-fixtures";
-import { isDirectlyAbove } from "./pull-request-publication-stack";
 import type { RestackInput } from "./restack-pull-request-tool";
 import { record } from "./run-ledger-fixtures";
 import {
@@ -129,43 +128,6 @@ const resolvedOf = (pull: OpenPullRequest): ResolvedPullRequest => ({
   baseBranch: pull.baseBranch,
 });
 
-const stackTop = (open: ReadonlyArray<OpenPullRequest>, stack: number) =>
-  open.filter((pull) => pull.stack?.number === stack).length;
-
-const inStack = (stack: number, position: number, size: number) => ({ number: stack, position, size });
-
-function stackAfterWrite(
-  pull: OpenPullRequest,
-  write: { readonly below: number; readonly upper: number; readonly stack: number; readonly size: number },
-) {
-  if (pull.number === write.upper) return inStack(write.stack, write.size, write.size);
-  if (pull.number === write.below && pull.stack === null) return inStack(write.stack, 1, write.size);
-  if (pull.stack?.number === write.stack) return { ...pull.stack, size: write.size };
-  return pull.stack;
-}
-
-const stacked = (open: ReadonlyArray<OpenPullRequest>, below: number, upper: number) => {
-  const lower = open.find(({ number }) => number === below)?.stack ?? null;
-  const stack = lower?.number ?? 99;
-  const size = lower === null ? 2 : stackTop(open, stack) + 1;
-  return open.map((pull) => ({ ...pull, stack: stackAfterWrite(pull, { below, upper, stack, size }) }));
-};
-
-const githubRefusal = (open: ReadonlyArray<OpenPullRequest>, below: number, upper: number) => {
-  const lower = open.find(({ number }) => number === below)?.stack;
-  const pull = open.find(({ number }) => number === upper);
-  return [
-    {
-      refused: pull?.stack != null,
-      message: `Pull request #${upper} is already in stack ${pull?.stack?.number}`,
-    },
-    {
-      refused: lower != null && lower.position !== lower.size,
-      message: `Pull request #${below} is not the top of its stack`,
-    },
-  ].find(({ refused }) => refused)?.message;
-};
-
 const findResolved = (pulls: ReadonlyArray<OpenPullRequest>, item: WorkItemRef, branch: string) =>
   WorkItemRef.guards.PullRequest(item)
     ? pulls.find(({ number }) => number === item.number)
@@ -233,16 +195,8 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
         if (pull) yield* probeLease(pull.headBranch);
         const calls = yield* Ref.updateAndGet(stackCalls, (count) => count + 1);
         if (scenario.stackFailsOnce && calls === 1) return yield* stackRefused;
-        const current = yield* Ref.get(open);
-        const upper = current.find(({ number }) => number === pullRequest)?.stack;
-        const lower = current.find(({ number }) => number === below)?.stack;
-        if (upper && isDirectlyAbove(upper, lower)) return upper.number;
-        const refusal = githubRefusal(current, below, pullRequest);
-        if (refusal)
-          return yield* new IssueTrackerError({ reason: "unavailable", retryable: false, message: refusal });
         yield* write(`stack #${pullRequest} above #${below}`);
-        const next = yield* Ref.updateAndGet(open, (pulls) => stacked(pulls, below, pullRequest));
-        return next.find(({ number }) => number === pullRequest)?.stack?.number ?? 0;
+        return (yield* pullOf(below))?.stack?.number ?? 99;
       }),
     commentPullRequest: (selected, pullRequest, body, origin) =>
       Ref.update(comments, (current) => [...current, `#${pullRequest.number} ${body}`]).pipe(

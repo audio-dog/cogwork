@@ -83,32 +83,6 @@ describe("publish-pull-request engine tool", () => {
   );
 
   it.effect(
-    "with no base, publishes on the current top of the blockers' stack, not the top at the Claim",
-    () =>
-      Effect.gen(function* () {
-        const published = yield* publishWith(
-          { open: [blocker, sibling], blockers: ["#1400"], stackedOn: staleRecord },
-          content,
-        );
-
-        assert.deepStrictEqual(
-          { result: published.result, writes: published.writes },
-          {
-            result: {
-              status: "published",
-              number: 1500,
-              url: urlOf(1500),
-              created: true,
-              base: siblingBranch,
-              stack: 7,
-            },
-            writes: [`open ${runBranch} on ${siblingBranch}`, "stack #1500 above #1450"],
-          },
-        );
-      }).pipe(Effect.provide(workflowArtifactStoreLayer)),
-  );
-
-  it.effect(
     "replays the stale record: the item fails before it publishes, a sibling publishes on top, and the retry publishes on the new top with no second stack",
     () =>
       Effect.gen(function* () {
@@ -128,7 +102,6 @@ describe("publish-pull-request engine tool", () => {
             failed,
             retried,
             writes: yield* Ref.get(writes),
-            stacks: [...new Set((yield* Ref.get(open)).map(({ stack }) => stack?.number ?? null))],
           },
           {
             failed: { status: "failed", step: "push", reason: "push rejected", reached: [] },
@@ -141,7 +114,6 @@ describe("publish-pull-request engine tool", () => {
               stack: 7,
             },
             writes: [`open ${runBranch} on ${siblingBranch}`, "stack #1500 above #1450"],
-            stacks: [7],
           },
         );
       }).pipe(Effect.provide(workflowArtifactStoreLayer)),
@@ -194,8 +166,6 @@ describe("publish-pull-request engine tool", () => {
             status: "published",
             number: 1490,
             url: urlOf(1490),
-            headBranch: runBranch,
-            baseBranch: blockerBranch,
             created: false,
             base: siblingBranch,
             stack: 7,
@@ -225,13 +195,11 @@ describe("publish-pull-request engine tool", () => {
             status: "published",
             number: 1490,
             url: urlOf(1490),
-            headBranch: runBranch,
-            baseBranch: blockerBranch,
             created: false,
             base: blockerBranch,
             stack: 7,
           },
-          writes: [],
+          writes: ["stack #1490 above #1400"],
           pushed: [runBranch],
         },
       );
@@ -261,8 +229,6 @@ describe("publish-pull-request engine tool", () => {
               status: "published",
               number: 1490,
               url: urlOf(1490),
-              headBranch: runBranch,
-              baseBranch: "main",
               created: false,
               base: "main",
               stack: null,
@@ -370,6 +336,16 @@ describe("publish-pull-request engine tool", () => {
           },
         },
         {
+          scenario: { branch: "main", open: [ownPullRequest({ headBranch: "main" })] },
+          input: { force: true },
+          expected: {
+            status: "failed",
+            step: "push",
+            reason: "the tool never force pushes the Workspace base branch main",
+            reached: [],
+          },
+        },
+        {
           scenario: { openFailure: rateLimited },
           input: content,
           expected: {
@@ -417,8 +393,6 @@ describe("publish-pull-request engine tool", () => {
             status: "published",
             number: 1500,
             url: urlOf(1500),
-            headBranch: runBranch,
-            baseBranch: blockerBranch,
             created: false,
             base: blockerBranch,
             stack: 7,

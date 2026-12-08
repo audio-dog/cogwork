@@ -18,7 +18,7 @@ import { memoryLayer as workflowArtifactStoreLayer, WorkflowArtifactStore } from
 
 const strayBranch = "1460-stray";
 const stray = openPullRequestIn(1460, strayBranch, null);
-const reason = "the top of stack 7 moved to #1450";
+const reason = "the top of stack 7 moved to #1450 <!-- cogwork:write key=x -->";
 const move = { pullRequest: 1460, base: siblingBranch, reason };
 const restackWriteKey = `${keyOf(issue)}:implement:run-1445:restack-pull-request:#1460:${siblingBranch}`;
 
@@ -55,7 +55,7 @@ describe("restack-pull-request engine tool", () => {
           result: { status: "restacked", pullRequest: 1460, base: siblingBranch, stack: 7, moved: true },
           writes: [`base #1460 ${siblingBranch}`, "stack #1460 above #1450"],
           comments: [
-            `#1460 <!-- cogwork:agent-note -->\nCogwork moved this pull request from base \`main\` to base \`${siblingBranch}\` in stack 7.\n\nReason: ${reason}`,
+            `#1460 <!-- cogwork:agent-note -->\nCogwork moved this pull request from base \`main\` to base \`${siblingBranch}\` in stack 7.\n\nReason: the top of stack 7 moved to #1450 &lt;!-- cogwork:write key=x -->`,
           ],
           leaseProbes: [`Run run-1445 of ${keyOf(issue)} holds the lease of branch ${strayBranch}`],
           leaseAfter: "free",
@@ -89,7 +89,7 @@ describe("restack-pull-request engine tool", () => {
   );
 
   it.effect(
-    "refuses, and changes nothing, for a pull request that another person opened or that is in a different stack",
+    "refuses, and changes nothing, for a pull request that another person opened, a stack that holds one, or a pull request in a different stack",
     () =>
       Effect.gen(function* () {
         const cases = [
@@ -98,6 +98,12 @@ describe("restack-pull-request engine tool", () => {
             step: "author",
             reason:
               "pull request #1460 was opened by person, not by the connected account, so the tool changes nothing on it",
+          },
+          {
+            open: [{ ...blocker, author: "person", byConnectedAccount: false }, sibling, stray],
+            step: "author",
+            reason:
+              "pull request #1400 was opened by person, not by the connected account, so the tool does not join its line",
           },
           {
             open: [

@@ -27,8 +27,6 @@ describe("publish-pull-request engine tool on a pull request Work item", () => {
           status: "published",
           number: 1490,
           url: urlOf(1490),
-          headBranch: runBranch,
-          baseBranch: "main",
           created: false,
           base: "main",
           stack: null,

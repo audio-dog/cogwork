@@ -81,6 +81,24 @@ export const gitLayer = Layer.effect(
         retryable: false,
       });
 
+    const unseenRemoteTip = (branch: string, tip: string) =>
+      new Git.GitError({
+        command: "git rev-list",
+        message: `the remote branch ${branch} has commit ${tip} that this branch never held, so the force push would delete it. Merge or rebase onto that commit before you push again.`,
+        retryable: false,
+      });
+
+    const requireRemoteTipHeld = (push: Git.BranchPush, tip: string) =>
+      runGit(push.repoPath, ["log", "--walk-reflogs", "--format=%H", `refs/heads/${push.branch}`]).pipe(
+        Effect.flatMap((held) =>
+          runGit(push.repoPath, ["rev-list", "-n", "1", tip, "--not", ...held.split("\n").filter(Boolean)]),
+        ),
+        Effect.filterOrFail(
+          (unheld) => unheld.trim() === "",
+          () => unseenRemoteTip(push.branch, tip),
+        ),
+      );
+
     const gitPath = (worktreePath: string, statePath: string) =>
       runGit(worktreePath, ["rev-parse", "--git-path", statePath]).pipe(
         Effect.map((value) => path.resolve(worktreePath, value.trim())),
@@ -304,8 +322,10 @@ export const gitLayer = Layer.effect(
       pushBranch: (push) => pushThenTrack(push, []),
       forcePushBranch: (push) =>
         runGit(push.repoPath, ["rev-parse", "--verify", "--quiet", trackingRef(push)], [0, 1]).pipe(
-          Effect.flatMap((fetched) =>
-            pushThenTrack(push, [`--force-with-lease=refs/heads/${push.branch}:${fetched.trim()}`]),
+          Effect.map((fetched) => fetched.trim()),
+          Effect.tap((tip) => (tip === "" ? Effect.void : requireRemoteTipHeld(push, tip))),
+          Effect.flatMap((tip) =>
+            pushThenTrack(push, [`--force-with-lease=refs/heads/${push.branch}:${tip}`]),
           ),
           Effect.mapError((error) =>
             error.message.includes("stale info") ? staleLease(push.branch, error) : error,

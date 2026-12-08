@@ -86,7 +86,7 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
     );
 
     it.effect(
-      "force pushes with a lease, and refuses when the remote gained a commit after the last fetch",
+      "force pushes with a lease, and refuses when the remote has a commit that the branch never held",
       () =>
         Effect.gen(function* () {
           const git = yield* Git.Git;
@@ -113,10 +113,17 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
           yield* shell(root, worktree, "git commit -q --amend -m again");
           const stale = yield* Effect.flip(git.forcePushBranch(push));
 
+          yield* shell(root, checkout, "git fetch -q origin");
+          const unheld = yield* Effect.flip(git.forcePushBranch(push));
+
           assert.strictEqual(rewritten.remote, rewritten.local);
           assert.include(
             stale.message,
             `the remote branch ${branch} has a commit that the last fetch did not see`,
+          );
+          assert.include(
+            unheld.message,
+            `the remote branch ${branch} has commit ${peerHead} that this branch never held`,
           );
           assert.strictEqual(yield* remoteHead(), peerHead);
         }).pipe(Effect.scoped),

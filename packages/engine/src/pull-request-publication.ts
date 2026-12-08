@@ -12,6 +12,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import { Coordination } from "./coordination";
+import type { GitError } from "./git";
 import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import {
@@ -116,12 +117,27 @@ interface PublicationCall<Item extends TrackerItem> extends PublicationRequest {
   readonly reached: Reached;
 }
 
+const forcePush = Effect.fn("PullRequestPublication.forcePush")(function* (
+  call: PublicationCall<TrackerItem>,
+) {
+  const workspaceBaseBranch = baseBranchOf(call.workspace.config.worktrees);
+  if (call.branch === workspaceBaseBranch) {
+    return yield* new PublicationFailed({
+      step: "push",
+      reason: `the tool never force pushes the Workspace base branch ${workspaceBaseBranch}`,
+    });
+  }
+  yield* (yield* WorktreeManager)
+    .forcePushBranch(call.workspace, call.branch)
+    .pipe(Effect.mapError(failedAt("push")));
+  return true;
+});
+
+const pushWith = <A>(call: PublicationCall<TrackerItem>, plainPush: Effect.Effect<A, GitError>) =>
+  call.input.force ? forcePush(call) : plainPush.pipe(Effect.mapError(failedAt("push")));
+
 const push = Effect.fn("PullRequestPublication.push")(function* (call: PublicationCall<TrackerItem>) {
-  const worktrees = yield* WorktreeManager;
-  const pushing = call.input.force
-    ? worktrees.forcePushBranch(call.workspace, call.branch)
-    : worktrees.pushBranch(call.workspace, call.branch);
-  yield* pushing.pipe(Effect.mapError(failedAt("push")));
+  yield* pushWith(call, (yield* WorktreeManager).pushBranch(call.workspace, call.branch));
   yield* reach(call.reached, "push");
 });
 
@@ -257,7 +273,13 @@ const publishIssue = Effect.fn("PullRequestPublication.publishIssue")(function* 
   }
   yield* refuseStackedRetarget(owned.pull, base);
   yield* push(call);
-  return yield* placeAndRecord(call, { ...owned.resolved, created: false }, owned.pull, below, base);
+  return yield* placeAndRecord(
+    call,
+    { number: owned.resolved.number, url: owned.resolved.url, created: false },
+    owned.pull,
+    below,
+    base,
+  );
 });
 
 const pushIfAheadAndRecord = Effect.fn("PullRequestPublication.pushIfAheadAndRecord")(function* (
@@ -265,11 +287,7 @@ const pushIfAheadAndRecord = Effect.fn("PullRequestPublication.pushIfAheadAndRec
   pullRequest: ResolvedPullRequest,
 ) {
   const { workspace, branch, origin } = call;
-  const worktrees = yield* WorktreeManager;
-  const pushing = call.input.force
-    ? worktrees.forcePushBranch(workspace, branch).pipe(Effect.as(true))
-    : worktrees.pushBranchIfAhead(workspace, branch);
-  const pushed = yield* pushing.pipe(Effect.mapError(failedAt("push")));
+  const pushed = yield* pushWith(call, (yield* WorktreeManager).pushBranchIfAhead(workspace, branch));
   if (!pushed) return;
   yield* reach(call.reached, "push");
   const artifact = yield* (yield* SourceControlProvider)
@@ -311,7 +329,13 @@ const publishPullRequestItem = Effect.fn("PullRequestPublication.publishPullRequ
   const below = yield* belowOf(call.workspace, base, open);
   yield* refuseStackedRetarget(own, base);
   yield* pushIfAheadAndRecord(call, existing);
-  return yield* placeAndRecord(call, { ...existing, created: false }, own, below, base);
+  return yield* placeAndRecord(
+    call,
+    { number: existing.number, url: existing.url, created: false },
+    own,
+    below,
+    base,
+  );
 });
 
 export const publish = (request: PublicationRequest, encodedInput: typeof PublicationInput.Encoded) =>

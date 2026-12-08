@@ -45,12 +45,23 @@ describe("verify-publication engine tool", () => {
             open: [{ ...blocker, stack: null }],
             expected: { status: "unpublished", reason: "the Work item has no open pull request" },
           },
+          {
+            open: [],
+            openFailure: rateLimited,
+            expected: {
+              status: "rate-limited",
+              step: "find",
+              reason: rateLimited.message,
+              retryAt: "1970-01-01T00:10:00.000Z",
+              reached: [],
+            },
+          },
         ];
 
         const outcomes = yield* Effect.forEach(
           cases,
-          ({ open }) =>
-            publicationTools({ open, blockers: ["#1400"] }).pipe(
+          ({ open, openFailure }) =>
+            publicationTools({ open, blockers: ["#1400"], openFailure }).pipe(
               Effect.flatMap(({ tools }) => callTool(tools, "verify-publication", {})),
             ),
           { concurrency: 1 },
@@ -61,19 +72,5 @@ describe("verify-publication engine tool", () => {
           cases.map(({ expected }) => expected),
         );
       }).pipe(Effect.provide(workflowArtifactStoreLayer)),
-  );
-
-  it.effect("returns a rate limit with the time to retry", () =>
-    Effect.gen(function* () {
-      const { tools } = yield* publicationTools({ openFailure: rateLimited });
-
-      assert.deepStrictEqual(yield* callTool(tools, "verify-publication", {}), {
-        status: "rate-limited",
-        step: "find",
-        reason: rateLimited.message,
-        retryAt: "1970-01-01T00:10:00.000Z",
-        reached: [],
-      });
-    }).pipe(Effect.provide(workflowArtifactStoreLayer)),
   );
 });
