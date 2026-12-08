@@ -205,7 +205,7 @@ export const make = Effect.gen(function* () {
     if (Schema.is(BranchLeaseBusy)(branch)) return yield* waitForBranch(admission, branch);
 
     const preparing = RunAttempts.ClaimState.Claimed({ key, run: null, lineageParent: null });
-    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackedOn));
+    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackSelection));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
     if (branch instanceof CheckoutRefused) {
       return yield* refusePreparation(admission, claimed, preparing, branch.message, branch.park);

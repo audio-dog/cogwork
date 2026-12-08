@@ -5,21 +5,63 @@ import * as Option from "effect/Option";
 import type { PullRequestBelow, PullRequestStack } from "../source-control";
 import type { ConditionState, TriggerSubscription } from "../trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
+import { stackReadsOf } from "./pull-request-read-plan";
 import { headAndBaseRevision } from "./source-control-target";
 
 export const behindMergedKey = WorkflowCatalogKey.make("github.pull-request-behind-merged-pull-request");
 
+type StackRead = (stack: number) => ReturnType<GitHubClientService["stackPullRequests"]>;
+
+interface StackedPull {
+  readonly number: number;
+  readonly stack?: PullRequestStack | null;
+}
+
+export interface PollStackReads {
+  readonly stackPullRequests: StackRead;
+  readonly open: ReadonlySet<number>;
+}
+
+const belowInStack = Effect.fn("GitHubPullRequestTriggerSource.belowInStack")(function* (
+  stackPullRequests: StackRead,
+  pull: StackedPull,
+) {
+  if (pull.stack == null || pull.stack.position < 2) return Option.none<number>();
+  const pullRequests = yield* stackPullRequests(pull.stack.number);
+  return Option.fromUndefinedOr(pullRequests[pullRequests.indexOf(pull.number) - 1]);
+});
+
 export const pullRequestBelowOf = Effect.fn("GitHubPullRequestTriggerSource.pullRequestBelowOf")(function* (
   client: GitHubClientService,
   target: GitHubRepoRef,
-  pull: { readonly number: number; readonly stack?: PullRequestStack | null },
+  pull: StackedPull,
 ) {
-  if (pull.stack == null || pull.stack.position < 2) return Option.none<PullRequestBelow>();
-  const pullRequests = yield* client.stackPullRequests(target, pull.stack.number);
-  const pullRequest = pullRequests[pullRequests.indexOf(pull.number) - 1];
-  if (pullRequest === undefined) return Option.none<PullRequestBelow>();
-  const below = yield* client.getPullState(target, pullRequest);
-  return Option.some<PullRequestBelow>({ pullRequest, below });
+  const found = yield* belowInStack((stack) => client.stackPullRequests(target, stack), pull);
+  if (Option.isNone(found)) return Option.none<PullRequestBelow>();
+  const below = yield* client.getPullState(target, found.value);
+  return Option.some<PullRequestBelow>({ pullRequest: found.value, below });
+});
+
+export const pollStackReadsOf = Effect.fn("GitHubPullRequestTriggerSource.pollStackReadsOf")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  openPulls: ReadonlyArray<RawPull>,
+) {
+  const reads = new Map(
+    yield* Effect.forEach(
+      stackReadsOf(openPulls),
+      (stack) =>
+        client.stackPullRequests(target, stack).pipe(
+          Effect.cached,
+          Effect.map((read) => [stack, read] as const),
+        ),
+      { concurrency: 1 },
+    ),
+  );
+  return {
+    stackPullRequests: (stack) => reads.get(stack) ?? client.stackPullRequests(target, stack),
+    open: new Set(openPulls.map(({ number }) => number)),
+  } satisfies PollStackReads;
 });
 
 export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.behindMergedConditions")(
@@ -29,13 +71,14 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
     selected: ReadonlyArray<TriggerSubscription>,
     pull: RawPull,
     actorLogin: string,
+    stackReads: PollStackReads,
   ) {
     const observes =
       selected.some(({ entry }) => entry === behindMergedKey) && pull.authorLogin === actorLogin;
     if (!observes) return [];
-    const found = yield* pullRequestBelowOf(client, target, pull);
-    if (Option.isNone(found)) return [];
-    const { below } = found.value;
+    const found = yield* belowInStack(stackReads.stackPullRequests, pull);
+    if (Option.isNone(found) || stackReads.open.has(found.value)) return [];
+    const below = yield* client.getPullState(target, found.value);
     if (below.state !== "merged") return [];
     if (yield* client.containsCommit(target, pull.headSha, below.mergeCommit)) return [];
     return [

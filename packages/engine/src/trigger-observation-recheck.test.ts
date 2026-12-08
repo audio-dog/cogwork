@@ -1,7 +1,5 @@
 import {
-  BranchName,
   RunPlanWorkContextProse,
-  StackedOn,
   WorkflowAvailability,
   WorkflowCatalogKey,
   WorkflowDocument,
@@ -56,7 +54,7 @@ describe("TriggerObservation recheck", () => {
   });
   const storedBeforeTheFilter: TriggerAdmission = { event, subscription, lineage };
   const workContext = RunPlanWorkContextProse.make({ body: "Read before the Claim", comments: [] });
-  const notRead = Recheck.Matches({ workContext: undefined, stackedOn: undefined });
+  const notRead = Recheck.Matches({ workContext: undefined, stackSelection: undefined });
   const revisionsOf = (admissions: ReadonlyArray<TriggerAdmission>) =>
     admissions.map(({ event: admitted }) => admitted.revision);
 
@@ -129,26 +127,20 @@ describe("TriggerObservation recheck", () => {
     {
       case: "gives the read's Work context to an item that passes its Trigger's filters",
       stackSelection: undefined,
-      matches: Recheck.Matches({ workContext, stackedOn: undefined }),
     },
     {
-      case: "gives no stackedOn to an item that the read starts from the base branch",
+      case: "gives the read's base branch selection to an item that the read starts from the base branch",
       stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }),
-      matches: Recheck.Matches({ workContext, stackedOn: undefined }),
     },
     {
-      case: "gives the stackedOn of the read's selection to an item that the read stacks",
+      case: "gives the read's top to an item that the read stacks",
       stackSelection: StackSelection.cases.StackedOn.make({
         pullRequest: 21,
         headBranch: "6-work",
         stack: 3,
       }),
-      matches: Recheck.Matches({
-        workContext,
-        stackedOn: StackedOn.make({ pullRequest: 21, headBranch: BranchName.make("6-work"), stack: 3 }),
-      }),
     },
-  ])("$case", ({ stackSelection, matches }) =>
+  ])("$case", ({ stackSelection }) =>
     Effect.gen(function* () {
       const unblocked = () =>
         Effect.succeed(
@@ -159,7 +151,10 @@ describe("TriggerObservation recheck", () => {
           }),
         );
 
-      assert.deepStrictEqual(yield* recheckWith(filtered, storedBeforeTheFilter, unblocked), matches);
+      assert.deepStrictEqual(
+        yield* recheckWith(filtered, storedBeforeTheFilter, unblocked),
+        Recheck.Matches({ workContext, stackSelection }),
+      );
     }).pipe(Effect.scoped),
   );
 

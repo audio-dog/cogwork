@@ -151,7 +151,7 @@ describe("WorkflowRun", () => {
     Effect.gen(function* () {
       const read = RunPlanWorkContextProse.make({ body: "Body read before the Claim", comments: [] });
       const { runner } = yield* testProgram([completed], {
-        recheck: Recheck.Matches({ workContext: read, stackedOn: undefined }),
+        recheck: Recheck.Matches({ workContext: read, stackSelection: undefined }),
       });
 
       yield* runner.execute(admission);

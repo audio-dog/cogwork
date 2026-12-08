@@ -6,7 +6,6 @@ import {
   keyOf,
   ParkRecord,
   type SourceRevision,
-  StackedOn,
   TrimmedNonEmptyString,
   type WorkItemRef,
   type WorkspaceId,
@@ -41,6 +40,7 @@ import {
   stackedOnRecordIn,
   storedParkInput,
 } from "./coordination-control-store-rows";
+import { StackSelection } from "./stack-selection";
 
 const noStackedOn = { stackedOn: null, stackedOnClosedAtMillis: null };
 
@@ -303,10 +303,28 @@ const makeControlStoreAuthority = () =>
       } satisfies CoordinationLedger;
     });
 
+    const writeStackedOn = (workItem: string, selection: StackSelection) =>
+      StackSelection.match(selection, {
+        StackedOn: (top) => sql`
+      INSERT INTO coordination_stacked_on (work_item, pull_request, head_branch, stack)
+      VALUES (${workItem}, ${top.pullRequest}, ${top.headBranch}, ${top.stack})
+      ON CONFLICT (work_item) DO UPDATE SET
+        pull_request = excluded.pull_request,
+        head_branch = excluded.head_branch,
+        stack = excluded.stack,
+        closed_at_millis = CASE
+          WHEN coordination_stacked_on.pull_request = excluded.pull_request
+          THEN coordination_stacked_on.closed_at_millis
+        END
+    `,
+        BaseBranch: () => sql`DELETE FROM coordination_stacked_on WHERE work_item = ${workItem}`,
+        Wait: () => Effect.void,
+      });
+
     const claim = Effect.fn("ControlStoreCoordination.claim")(function* (
       ref: WorkItemRef,
       record: Claim,
-      stackedOn?: StackedOn,
+      stackSelection?: StackSelection,
     ) {
       const workItem = keyOf(ref);
       yield* ensureItem(workItem);
@@ -323,19 +341,8 @@ const makeControlStoreAuthority = () =>
         ${record.lineage.parent}, ${record.lineage.hop}
       )
     `;
-      if (stackedOn === undefined) return;
-      yield* sql`
-      INSERT INTO coordination_stacked_on (work_item, pull_request, head_branch, stack)
-      VALUES (${workItem}, ${stackedOn.pullRequest}, ${stackedOn.headBranch}, ${stackedOn.stack})
-      ON CONFLICT (work_item) DO UPDATE SET
-        pull_request = excluded.pull_request,
-        head_branch = excluded.head_branch,
-        stack = excluded.stack,
-        closed_at_millis = CASE
-          WHEN coordination_stacked_on.pull_request = excluded.pull_request
-          THEN coordination_stacked_on.closed_at_millis
-        END
-    `;
+      if (stackSelection === undefined) return;
+      yield* writeStackedOn(workItem, stackSelection);
     });
 
     const release = Effect.fn("ControlStoreCoordination.release")(function* (
@@ -463,8 +470,8 @@ const makeControlStoreAuthority = () =>
     return {
       read: (ref: WorkItemRef) => safeRead(read(ref)),
       stackedOnIn: (workspace: WorkspaceId) => safeRead(stackedOnIn(workspace)),
-      claim: (ref: WorkItemRef, record: Claim, stackedOn?: StackedOn) =>
-        write(sql.withTransaction(claim(ref, record, stackedOn))),
+      claim: (ref: WorkItemRef, record: Claim, stackSelection?: StackSelection) =>
+        write(sql.withTransaction(claim(ref, record, stackSelection))),
       release: (ref: WorkItemRef, record: Claim) => write(release(ref, record)),
       recordAttempt: (ref: WorkItemRef, record: AttemptRecord) => write(recordAttempt(ref, record)),
       park: (ref: WorkItemRef, record: ParkRecord) => write(park(ref, record)),

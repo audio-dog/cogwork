@@ -43,6 +43,12 @@ export const baseTipReadsOf = (pulls: ReadonlyArray<RawPull>) => [
   ...new Set(pulls.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef]))),
 ];
 
+export const stackReadsOf = (pulls: ReadonlyArray<RawPull>) => [
+  ...new Set(
+    pulls.flatMap(({ stack }) => (stack !== undefined && stack.position >= 2 ? [stack.number] : [])),
+  ),
+];
+
 export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull, baseTip: string | undefined) => {
   if (kept === undefined) return {};
   const sameHead = kept.headSha === pull.headSha;
