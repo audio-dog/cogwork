@@ -12,17 +12,19 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
+import type { PlatformError } from "effect/PlatformError";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { ControlStoreBootError, DaemonLock } from "./control-store-boot";
 import { Coordination } from "./coordination";
 import * as Daemon from "./daemon";
 import {
   enableGithubCodingPipeline,
+  Fixture,
   harnessName,
   runner,
   startHeartbeats,
@@ -121,24 +123,22 @@ const stopWithJobInFlight = (
   scenario: ReturnType<typeof blockedRun>,
   stop: (
     daemon: Fiber.Fiber<unknown, unknown>,
-    lockLost: Deferred.Deferred<never, ControlStoreBootError>,
-  ) => Effect.Effect<unknown>,
+  ) => Effect.Effect<unknown, PlatformError, FileSystem.FileSystem | Fixture>,
 ) =>
   Effect.gen(function* () {
     const { rpc, workspace } = yield* enableGithubCodingPipeline();
     const coordination = yield* Coordination;
     const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });
-    const lockLost = Deferred.makeUnsafe<never, ControlStoreBootError>();
     yield* rpc.SetScheduling({ desired: "running" });
     const daemon = yield* Daemon.heartbeats({
       pollIntervalMillis: 60_000,
       drain: { graceMillis: 0, abort: Deferred.await(Deferred.makeUnsafe<void>()) },
-    }).pipe(Effect.provideService(DaemonLock, { lost: Deferred.await(lockLost) }), Effect.forkScoped);
+    }).pipe(Effect.forkScoped);
     yield* TestClock.adjust("1 second");
     yield* Deferred.await(scenario.started);
     const claimBefore = (yield* coordination.read(issue)).claim;
 
-    yield* stop(daemon, lockLost);
+    yield* stop(daemon);
     yield* Fiber.await(daemon);
 
     return {
@@ -148,12 +148,18 @@ const stopWithJobInFlight = (
     };
   }).pipe(Effect.provide(scenario.layer), Effect.scoped);
 
+const takeOverDaemonLock = Effect.fn("DaemonCompositionTest.takeOverDaemonLock")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const { controlStorePath } = yield* Fixture;
+  yield* fs.remove(`${controlStorePath}.daemon.lock`, { recursive: true });
+});
+
 describe("daemon composition", () => {
   it.effect("stops its job and keeps its Claim in the store when the Daemon lock is lost", () =>
     Effect.gen(function* () {
       const { jobStopped, claimBefore, claimAfter } = yield* stopWithJobInFlight(
         blockedRun(),
-        (_, lockLost) => Deferred.fail(lockLost, new ControlStoreBootError({ message: "lock taken over" })),
+        takeOverDaemonLock,
       );
 
       assert.isTrue(jobStopped);

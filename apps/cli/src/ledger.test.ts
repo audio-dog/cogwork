@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 
 import { SessionId, WorkItemId } from "@cogwork/contracts";
-import { fenceWrites, RunLedger } from "@cogwork/engine";
+import { RunLedger } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, layer } from "@effect/vitest";
 import * as Cause from "effect/Cause";
@@ -12,6 +12,7 @@ import * as Logger from "effect/Logger";
 import * as Metric from "effect/Metric";
 import * as Path from "effect/Path";
 import * as References from "effect/References";
+import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
 import { runLedgerAppendDuration } from "./ledger";
@@ -460,7 +461,7 @@ describe("sqlite RunLedger", () => {
   });
 });
 
-describe("sqlite RunLedger on a fenced Control store", () => {
+describe("sqlite RunLedger on a read-only Control store connection", () => {
   layer(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -474,7 +475,7 @@ describe("sqlite RunLedger on a fenced Control store", () => {
         const ledger = yield* RunLedger.CoreRunLedger;
         yield* ledger.insertRun(record("this-daemon", 4000));
         yield* ledger.insertRun(record("new-daemon", 6000));
-        yield* fenceWrites();
+        yield* (yield* SqlClient.SqlClient)`PRAGMA query_only = ON`;
 
         const settled = yield* ledger.interruptRunning(4000, 7000);
 

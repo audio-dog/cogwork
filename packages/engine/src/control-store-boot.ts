@@ -9,7 +9,6 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
-import type { PlatformError } from "effect/PlatformError";
 import * as Predicate from "effect/Predicate";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
@@ -233,16 +232,13 @@ export const prepareStoreDirectory = Effect.fn("ControlStore.prepareStoreDirecto
   yield* fs.chmod(path.dirname(storePath), 0o700);
 });
 
-const isAbsentFile = (error: PlatformError) => Predicate.isTagged(error.reason, "NotFound");
-
-const storeLockPath = Effect.fn("ControlStore.storeLockPath")(function* (storePath: string) {
+const canonicalStorePath = Effect.fn("ControlStore.canonicalStorePath")(function* (storePath: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  yield* prepareStoreDirectory(storePath);
   return yield* fs
     .realPath(storePath)
     .pipe(
-      Effect.catchIf(isAbsentFile, () =>
+      Effect.catchReason("PlatformError", "NotFound", () =>
         Effect.map(fs.realPath(path.dirname(storePath)), (directory) =>
           path.join(directory, path.basename(storePath)),
         ),
@@ -319,11 +315,12 @@ const failOnCompromise =
 
 const acquireSchemaPreflightLock = (storePath: string) =>
   Effect.gen(function* () {
-    const lockPath = yield* storeLockPath(storePath);
+    yield* prepareStoreDirectory(storePath);
+    const canonicalPath = yield* canonicalStorePath(storePath);
     const compromised = yield* Deferred.make<never, ControlStoreBootError>();
     const release = yield* Effect.tryPromise({
       try: () =>
-        lockfile.lock(lockPath, {
+        lockfile.lock(canonicalPath, {
           ...schemaPreflightLockOptions,
           onCompromised: failOnCompromise(compromised, "schema"),
         }),
@@ -351,23 +348,31 @@ export const withSchemaPreflightLock = <A, E, R>(storePath: string, effect: Effe
 
 const isLockHeld = Schema.is(Schema.Struct({ code: Schema.Literal("ELOCKED") }));
 
-const attemptDaemonLock = (lockPath: string, compromised: Deferred.Deferred<never, ControlStoreBootError>) =>
+const attemptDaemonLock = (
+  storePath: string,
+  canonicalPath: string,
+  compromised: Deferred.Deferred<never, ControlStoreBootError>,
+) =>
   Effect.tryPromise({
     try: () =>
       // proper-lockfile keys its in-process registry by this path, not by the lock directory, so
-      // the daemon lock must not share `lockPath` with the schema preflight lock.
-      lockfile.lock(`${lockPath}.daemon`, {
+      // the daemon lock must not share `canonicalPath` with the schema preflight lock.
+      lockfile.lock(`${canonicalPath}.daemon`, {
         ...daemonLockOptions,
         onCompromised: failOnCompromise(compromised, "daemon"),
       }),
     catch: (error) =>
       isLockHeld(error)
-        ? new ControlStoreInUse({ storePath: lockPath })
+        ? new ControlStoreInUse({ storePath })
         : new ControlStoreBootError({ message: `Control store daemon lock failed: ${messageOf(error)}` }),
   });
 
-const lockDaemon = (lockPath: string, compromised: Deferred.Deferred<never, ControlStoreBootError>) =>
-  attemptDaemonLock(lockPath, compromised).pipe(
+const lockDaemon = (
+  storePath: string,
+  canonicalPath: string,
+  compromised: Deferred.Deferred<never, ControlStoreBootError>,
+) =>
+  attemptDaemonLock(storePath, canonicalPath, compromised).pipe(
     Effect.retry({ schedule: daemonLockWait(), while: Predicate.isTagged("ControlStoreInUse") }),
   );
 
@@ -385,9 +390,10 @@ export const daemonLockLayer = (storePath: string) =>
   Layer.effect(
     DaemonLock,
     Effect.gen(function* () {
-      const lockPath = yield* storeLockPath(storePath);
+      yield* prepareStoreDirectory(storePath);
+      const canonicalPath = yield* canonicalStorePath(storePath);
       const compromised = yield* Deferred.make<never, ControlStoreBootError>();
-      yield* Effect.acquireRelease(lockDaemon(lockPath, compromised), releaseDaemonLock, {
+      yield* Effect.acquireRelease(lockDaemon(storePath, canonicalPath, compromised), releaseDaemonLock, {
         interruptible: true,
       });
       return { lost: Deferred.await(compromised) };

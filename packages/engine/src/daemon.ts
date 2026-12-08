@@ -11,7 +11,7 @@ import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
-import { ControlStore, fenceWrites } from "./control-store";
+import { ControlStore, setConnectionReadOnly } from "./control-store";
 import { type ControlStoreBootError, DaemonLock, daemonLockLayer } from "./control-store-boot";
 import type { ActiveClaim } from "./coordination";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
@@ -122,15 +122,20 @@ const operationalHeartbeats = (options: HeartbeatOptions) =>
     controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
   );
 
-const fenceOnLoss = (lost: Effect.Effect<never, ControlStoreBootError>) =>
+const readOnlyOnLoss = (lost: Effect.Effect<never, ControlStoreBootError>) =>
   lost.pipe(
-    Effect.tapError(() => continueAfterHeartbeatFailure(fenceWrites(), "Control store write fence failed")),
-    Effect.forkChild,
+    Effect.tapError(() =>
+      continueAfterHeartbeatFailure(
+        setConnectionReadOnly(),
+        "Control store connection did not become read-only",
+      ),
+    ),
+    Effect.forkChild({ startImmediately: true }),
   );
 
 export const heartbeats = (options: HeartbeatOptions) =>
   Effect.gen(function* () {
-    const lost = Fiber.join(yield* fenceOnLoss((yield* DaemonLock).lost));
+    const lost = Fiber.join(yield* readOnlyOnLoss((yield* DaemonLock).lost));
     const drain = {
       ...options.drain,
       abort: options.drain.abort.pipe(Effect.raceFirst(lost), Effect.ignore),
