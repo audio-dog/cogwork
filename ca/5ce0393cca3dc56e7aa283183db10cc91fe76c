@@ -1,0 +1,22 @@
+packages/engine/src/daemon-composition-stacked-implement.test.ts
+  h_46518a29d4dd91 11,99-102,104-110,112,114-115
+packages/engine/src/github/client-closing-references.test.ts
+  h_46518a29d4dd91 4,29-35,40,50-68,83,89-94
+packages/engine/src/github/client-graphql.ts
+  h_46518a29d4dd91 142-147,156,230-233,236,240-242,246
+packages/engine/src/github/client-pull-closing-references.ts
+  h_46518a29d4dd91 29,33-35,64,89,92,94,102,112-114
+packages/engine/src/github/request-count-fixtures.ts
+  h_46518a29d4dd91 35,38,175-179,182,185
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ca5ce0393cca3dc56e7aa283183db10cc91fe76c",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
