@@ -1,12 +1,12 @@
 import {
   BranchName,
   keyOf,
+  RunId,
   type StackedOn,
   type TrackerItem,
   WorkflowActionArtifact,
   WorkItemId,
   WorkItemRef,
-  type WorkspaceId,
 } from "@cogwork/contracts";
 import { assert } from "@effect/vitest";
 import type { AnyTool } from "@tanstack/ai";
@@ -15,18 +15,19 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
+import * as BranchLeases from "./branch-lease";
 import { Coordination, fold } from "./coordination";
-import type { BranchDivergence, GitError } from "./git";
+import type { BranchDivergence, BranchPush, GitError } from "./git";
 import { IssueTracker, IssueTrackerError } from "./issue-tracker";
 import type { PublicationInput } from "./pull-request-publication";
-import { issue, openBelow, openPullRequest, runBranch, workspace } from "./pull-request-publication-fixtures";
+import { issue, openPullRequestIn, runBranch, workspace } from "./pull-request-publication-fixtures";
+import type { RestackInput } from "./restack-pull-request-tool";
 import { record } from "./run-ledger-fixtures";
 import {
   emptyService as emptySourceControl,
-  type PullRequestState,
+  type OpenPullRequest,
   type ResolvedPullRequest,
   SourceControlProvider,
-  type WorkflowPullRequestInput,
 } from "./source-control";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { admission } from "./workflow-run-admissions-fixtures";
@@ -39,46 +40,68 @@ const admissionOf = (item: TrackerItem) => ({
   event: { ...admission.event, key: item, workspace: workspace.config.id },
 });
 export const writeKey = `${keyOf(issue)}:implement:run-1445:publish-pull-request`;
-export const pullRequestItem = WorkItemRef.cases.PullRequest.make({
-  workspace: workspace.config.id,
-  number: openPullRequest.number,
-});
 export const ahead: BranchDivergence = { ahead: 1, behind: 0 };
+export const content = { title: "Publish the pull request", body: "Closes #1445" };
+export const urlOf = (number: number) => `https://github.com/owner/repo/pull/${number}`;
+export const blockerBranch = "1400-below";
+export const siblingBranch = "1450-sibling";
+export const blocker = openPullRequestIn(1400, blockerBranch, { number: 7, position: 1, size: 1 });
+export const sibling = openPullRequestIn(
+  1450,
+  siblingBranch,
+  { number: 7, position: 2, size: 2 },
+  blockerBranch,
+);
+export const otherRun: BranchLeases.BranchLeaseHolder = {
+  run: RunId.make("run-other"),
+  workItem: WorkItemId.make("issue:demo:#1460"),
+};
+
+export const ownPullRequest = (over: Partial<OpenPullRequest> = {}): OpenPullRequest => ({
+  number: 1490,
+  headBranch: runBranch,
+  baseBranch: "main",
+  draft: false,
+  author: "cogwork",
+  byConnectedAccount: true,
+  trustedAuthor: true,
+  closingIssueNumbers: [],
+  sameRepositoryHead: true,
+  stack: null,
+  ...over,
+});
+
 const stackRefused = new IssueTrackerError({
   reason: "unavailable",
   retryable: false,
   message: "GitHub refused the stack",
 });
 
+export const rateLimited = new IssueTrackerError({
+  reason: "rate-limited",
+  message: "GitHub rate limit exceeded; resuming after 1970-01-01T00:10:00.000Z",
+  retryAfterMillis: 600_000,
+  writeMayHaveCommitted: false,
+});
+
 interface Scenario {
   readonly item?: TrackerItem;
-  readonly remoteBranches?: ReadonlyArray<string>;
   readonly branch?: string;
+  readonly open?: ReadonlyArray<OpenPullRequest>;
+  readonly blockers?: ReadonlyArray<string>;
+  readonly stackedOn?: StackedOn;
+  readonly remoteBranches?: ReadonlyArray<string>;
   readonly divergence?: BranchDivergence;
   readonly divergenceByBase?: Readonly<Record<string, BranchDivergence>>;
-  readonly existing?: ResolvedPullRequest;
-  readonly stackedOn?: StackedOn;
-  readonly below?: PullRequestState;
   readonly stackFailsOnce?: boolean;
-  readonly pushFailure?: GitError;
-  readonly findFailure?: IssueTrackerError;
+  readonly pushFailsOnce?: GitError;
+  readonly forcePushFailure?: GitError;
+  readonly openFailure?: IssueTrackerError;
   readonly openGate?: {
     readonly opening: Deferred.Deferred<void>;
     readonly release: Deferred.Deferred<void>;
   };
 }
-
-const openedArtifact = (
-  selected: { readonly config: { readonly id: WorkspaceId } },
-  input: WorkflowPullRequestInput,
-) =>
-  WorkflowActionArtifact.make({
-    kind: "PullRequestOpened",
-    workspace: selected.config.id,
-    issue: WorkItemId.make("#1500"),
-    url: "https://github.com/owner/repo/pull/1500",
-    origin: input.origin,
-  });
 
 const waitAtGate = (gate: Scenario["openGate"]) =>
   gate
@@ -98,24 +121,56 @@ const coordinationWith = (stackedOn: StackedOn | null) =>
       ),
   });
 
+const resolvedOf = (pull: OpenPullRequest): ResolvedPullRequest => ({
+  number: pull.number,
+  url: urlOf(pull.number),
+  headBranch: pull.headBranch,
+  baseBranch: pull.baseBranch,
+});
+
+const findResolved = (pulls: ReadonlyArray<OpenPullRequest>, item: WorkItemRef, branch: string) =>
+  WorkItemRef.guards.PullRequest(item)
+    ? pulls.find(({ number }) => number === item.number)
+    : pulls.find(({ headBranch }) => headBranch === branch);
+
 export const publicationTools = Effect.fn("test.publicationTools")(function* (scenario: Scenario) {
   const recorder = yield* WorktreeRecorder;
-  const opened = yield* Ref.make<ReadonlyArray<WorkflowPullRequestInput>>([]);
-  const existing = yield* Ref.make(scenario.existing ?? null);
-  const stacked = yield* Ref.make<ReadonlyArray<readonly [number, number]>>([]);
+  const open = yield* Ref.make<ReadonlyArray<OpenPullRequest>>(scenario.open ?? []);
+  const writes = yield* Ref.make<ReadonlyArray<string>>([]);
+  const comments = yield* Ref.make<ReadonlyArray<string>>([]);
+  const leaseProbes = yield* Ref.make<ReadonlyArray<string>>([]);
+  const stackCalls = yield* Ref.make(0);
+  const pushFails = yield* Ref.make(scenario.pushFailsOnce);
+  const leases = yield* BranchLeases.make;
+  const write = (entry: string) => Ref.update(writes, (current) => [...current, entry]);
   const git = fakeGit(recorder, {
     divergence: scenario.divergence ?? ahead,
     divergenceByBase: scenario.divergenceByBase,
-    remoteBranches: scenario.remoteBranches,
+    remoteBranches: scenario.remoteBranches ?? ["main", blockerBranch, siblingBranch],
+    mergeBaseByBase: { main: "cut-main", [blockerBranch]: "cut-blocker", [siblingBranch]: "cut-sibling" },
   });
-  const pushFailure = scenario.pushFailure;
-  const pushBranch = (repoPath: string, remoteUrl: string, branch: string) =>
-    git
-      .pushBranch(repoPath, remoteUrl, branch)
-      .pipe(Effect.andThen(pushFailure ? Effect.fail(pushFailure) : Effect.void));
+  const pushBranch = (push: BranchPush) =>
+    Ref.getAndSet(pushFails, undefined).pipe(
+      Effect.flatMap((failure) => (failure ? Effect.fail(failure) : git.pushBranch(push))),
+    );
+  const forcePushBranch = (push: BranchPush) =>
+    scenario.forcePushFailure ? Effect.fail(scenario.forcePushFailure) : git.forcePushBranch(push);
+  const probeLease = (branch: string) =>
+    leases.take({ workspace: workspace.config.id, branch: BranchName.make(branch) }, otherRun).pipe(
+      Effect.scoped,
+      Effect.match({ onSuccess: () => "free", onFailure: BranchLeases.busyReason }),
+      Effect.flatMap((probe) => Ref.update(leaseProbes, (current) => [...current, probe])),
+    );
+  const pullOf = (number: number) =>
+    Ref.get(open).pipe(Effect.map((pulls) => pulls.find((pull) => pull.number === number) ?? null));
   const sourceControl = {
     ...emptySourceControl,
-    resolvePullRequest: () => (scenario.findFailure ? Effect.fail(scenario.findFailure) : Ref.get(existing)),
+    openPullRequests: () => (scenario.openFailure ? Effect.fail(scenario.openFailure) : Ref.get(open)),
+    resolvePullRequest: (_selected, item) =>
+      Ref.get(open).pipe(
+        Effect.map((pulls) => findResolved(pulls, item, scenario.branch ?? runBranch)),
+        Effect.map((found) => (found ? resolvedOf(found) : null)),
+      ),
     recordPullRequestPush: (selected, pullRequest, origin) =>
       Effect.succeed(
         WorkflowActionArtifact.make({
@@ -126,25 +181,53 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
           origin,
         }),
       ),
-    pullRequestState: () => Effect.succeed(scenario.below ?? openBelow),
+    changePullRequestBase: (_selected, number, base) =>
+      write(`base #${number} ${base}`).pipe(
+        Effect.andThen(
+          Ref.update(open, (pulls) =>
+            pulls.map((pull) => (pull.number === number ? { ...pull, baseBranch: base } : pull)),
+          ),
+        ),
+      ),
     stackPullRequest: (_selected, below, pullRequest) =>
-      Ref.updateAndGet(stacked, (current) => [...current, [below, pullRequest] as const]).pipe(
-        Effect.flatMap((calls) =>
-          scenario.stackFailsOnce && calls.length === 1 ? Effect.fail(stackRefused) : Effect.succeed(7),
+      Effect.gen(function* () {
+        const pull = yield* pullOf(pullRequest);
+        if (pull) yield* probeLease(pull.headBranch);
+        const calls = yield* Ref.updateAndGet(stackCalls, (count) => count + 1);
+        if (scenario.stackFailsOnce && calls === 1) return yield* stackRefused;
+        yield* write(`stack #${pullRequest} above #${below}`);
+        return (yield* pullOf(below))?.stack?.number ?? 99;
+      }),
+    commentPullRequest: (selected, pullRequest, body, origin) =>
+      Ref.update(comments, (current) => [...current, `#${pullRequest.number} ${body}`]).pipe(
+        Effect.as(
+          WorkflowActionArtifact.make({
+            kind: "PullRequestUpdated",
+            workspace: selected.config.id,
+            issue: WorkItemId.make(`#${pullRequest.number}`),
+            url: pullRequest.url,
+            origin,
+          }),
         ),
       ),
     openWorkflowPullRequest: (selected, input) =>
       waitAtGate(scenario.openGate).pipe(
-        Effect.andThen(Ref.update(opened, (current) => [...current, input])),
+        Effect.andThen(write(`open ${input.headBranch} on ${input.baseBranch}`)),
         Effect.andThen(
-          Ref.set(existing, {
-            number: 1500,
-            url: "https://github.com/owner/repo/pull/1500",
-            headBranch: input.headBranch,
-            baseBranch: input.baseBranch,
+          Ref.update(open, (pulls) => [
+            ...pulls,
+            openPullRequestIn(1500, input.headBranch, null, input.baseBranch),
+          ]),
+        ),
+        Effect.as(
+          WorkflowActionArtifact.make({
+            kind: "PullRequestOpened",
+            workspace: selected.config.id,
+            issue: WorkItemId.make("#1500"),
+            url: urlOf(1500),
+            origin: input.origin,
           }),
         ),
-        Effect.as(openedArtifact(selected, input)),
       ),
   } satisfies typeof emptySourceControl;
   const run = record("run-1445", 1, {
@@ -152,47 +235,51 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
     operation: "implement",
   });
   const worktreeLayer = Layer.effect(Worktree.WorktreeManager, Worktree.make).pipe(
-    Layer.provide(provide({ ...git, pushBranch }, fakeFs(recorder, {}))),
+    Layer.provide(provide({ ...git, pushBranch, forcePushBranch }, fakeFs(recorder, {}))),
   );
   const build = yield* Effect.provide(
     EngineTools.make,
     Layer.mergeAll(
       worktreeLayer,
-      Layer.mock(IssueTracker, {}),
+      Layer.mock(IssueTracker, { openBlockerIds: () => Effect.succeed(scenario.blockers ?? []) }),
       Layer.succeed(SourceControlProvider, sourceControl),
+      Layer.succeed(BranchLeases.BranchLease, leases),
       coordinationWith(scenario.stackedOn ?? null),
     ),
   );
   const { tools } = yield* build(
-    new Set(["publish-pull-request"]),
+    new Set(["publish-pull-request", "restack-pull-request", "verify-publication"]),
     [],
     { workspace, path: `/repo.worktrees/${runBranch}` },
     { run, admission: admissionOf(scenario.item ?? issue) },
   );
-  return { tools, recorder, opened, existing, stacked };
+  return { tools, recorder, open, writes, comments, leases, leaseProbes };
 }, Effect.provide(WorktreeRecorder.layer));
 
-export const publishExecutor = (tools: ReadonlyArray<AnyTool>) => {
-  const execute = tools.find(({ name }) => name === "publish-pull-request")?.execute;
-  if (execute === undefined) return assert.fail("publish-pull-request tool is missing a server executor");
+export const executorOf = (tools: ReadonlyArray<AnyTool>, name: string) => {
+  const execute = tools.find((tool) => tool.name === name)?.execute;
+  if (execute === undefined) return assert.fail(`${name} tool is missing a server executor`);
   return execute;
 };
 
+type ToolInput = typeof PublicationInput.Encoded | typeof RestackInput.Encoded;
+
+export const callTool = (tools: ReadonlyArray<AnyTool>, name: string, input: ToolInput) =>
+  Effect.promise(() => Promise.resolve(executorOf(tools, name)(input)));
+
 export const callPublish = (tools: ReadonlyArray<AnyTool>, input: typeof PublicationInput.Encoded) =>
-  Effect.promise(() => Promise.resolve(publishExecutor(tools)(input)));
+  callTool(tools, "publish-pull-request", input);
 
 export const publishWith = Effect.fn("test.publishWith")(function* (
   scenario: Scenario,
   input: typeof PublicationInput.Encoded,
 ) {
-  const { tools, recorder, opened } = yield* publicationTools(scenario);
+  const { tools, recorder, writes } = yield* publicationTools(scenario);
   const result = yield* callPublish(tools, input);
   return {
     result,
     pushed: (yield* Ref.get(recorder.pushedBranches)).map(({ branch }) => branch),
-    opened: yield* Ref.get(opened),
+    writes: yield* Ref.get(writes),
     artifacts: yield* (yield* WorkflowArtifactStore).all,
   };
 });
-
-export const content = { title: "Publish the pull request", body: "Closes #1445" };

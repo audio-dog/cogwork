@@ -30,6 +30,7 @@ import {
   worktreePathFor,
   worktreeRoot,
 } from "./worktree-naming";
+import { branchPushes } from "./worktree-push";
 import { baseBranchOf, linkPathsFor, remoteOf, type WorktreeSettings } from "./worktree-settings";
 
 export const worktreeEnsureDuration = Metric.timer("cogwork_worktree_ensure_duration", {
@@ -418,32 +419,7 @@ export const make = Effect.gen(function* () {
     return { cutFrom, behind };
   });
 
-  const pushBranch = Effect.fn("Worktree.pushBranch")(function* (
-    workspace: RegisteredWorkspace,
-    headBranch: string,
-  ) {
-    const config = workspace.config.worktrees;
-    const repoPath = workspace.config.checkoutPath;
-    const remote = remoteOf(config);
-    const remoteUrl = yield* git.remoteUrl(repoPath, remote);
-    yield* git.pushBranch(repoPath, remoteUrl, headBranch);
-  });
-
-  const pushBranchIfAhead = Effect.fn("Worktree.pushBranchIfAhead")(function* (
-    workspace: RegisteredWorkspace,
-    headBranch: string,
-  ) {
-    const config = workspace.config.worktrees;
-    const repoPath = workspace.config.checkoutPath;
-    const remote = remoteOf(config);
-    const exists = yield* git.remoteBranchExists(repoPath, remote, headBranch);
-    if (exists) {
-      const divergence = yield* git.divergence(repoPath, remote, headBranch, { branch: headBranch });
-      if (divergence.ahead === 0) return false;
-    }
-    yield* pushBranch(workspace, headBranch);
-    return true;
-  });
+  const { pushBranch, forcePushBranch, pushBranchIfAhead } = branchPushes(git);
 
   const list = Effect.fn("Worktree.list")(function* (workspace: RegisteredWorkspace) {
     return yield* managed(workspace.config.checkoutPath, workspace.config.worktrees);
@@ -527,6 +503,7 @@ export const make = Effect.gen(function* () {
     pullRequestReadiness,
     branchPosition,
     pushBranch,
+    forcePushBranch,
     pushBranchIfAhead,
     list,
     remove,

@@ -395,6 +395,8 @@ export const make = (transport: GitHubTransport) => {
     }),
     getPull,
     getPullState,
+    updatePullBase: (repo: GitHubRepoRef, pullNumber: number, base: string) =>
+      sendAcceptedOnce(repo, HttpClientRequest.patch(repoPath(repo, `/pulls/${pullNumber}`)), { base }),
     containsCommit,
     getPullDiff: Effect.fn("github.getPullDiff")(function* (
       repo: GitHubRepoRef,

@@ -420,6 +420,9 @@ const make = (
       return yield* client.requestBudget(yield* sourceControlTarget(workspace));
     }),
     stackPullRequest: stackPullRequestOf(client),
+    changePullRequestBase: Effect.fn("github.changePullRequestBase")(function* (workspace, number, base) {
+      yield* client.updatePullBase(yield* sourceControlTarget(workspace), number, base);
+    }),
     pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
       return yield* client.getPullState(yield* sourceControlTarget(workspace), number);
     }),

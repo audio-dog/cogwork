@@ -72,4 +72,13 @@ describe("BranchLease", () => {
       assert.strictEqual(yield* holderOfBusy(rec4505, followUpRun), null);
     }).pipe(Effect.provide(layer)),
   );
+
+  it.effect("keeps the lease of a Run when a restack by the same Run takes it and ends", () =>
+    Effect.gen(function* () {
+      yield* holdInScope(rec4505, implementRun);
+      yield* Effect.flatMap(BranchLease, ({ take }) => take(rec4505, implementRun)).pipe(Effect.scoped);
+
+      assert.strictEqual(yield* holderOfBusy(rec4505, followUpRun), implementRun.run);
+    }).pipe(Effect.provide(layer)),
+  );
 });

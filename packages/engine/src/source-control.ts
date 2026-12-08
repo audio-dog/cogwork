@@ -143,6 +143,11 @@ export interface SourceControlProviderService {
     below: number,
     pullRequest: number,
   ) => Effect.Effect<number, IssueTrackerError, RequestCaller>;
+  readonly changePullRequestBase: (
+    workspace: RegisteredWorkspace,
+    number: number,
+    base: string,
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly pullRequestState: (
     workspace: RegisteredWorkspace,
     number: number,
@@ -227,6 +232,7 @@ export const emptyService: SourceControlProviderService = {
   openPullRequests: () => Effect.succeed([]),
   requestBudget: unavailable,
   stackPullRequest: unavailable,
+  changePullRequestBase: unavailable,
   pullRequestState: unavailable,
   resolvePullRequest: () => Effect.succeed(null),
   readPullRequest: () => Effect.succeed(null),

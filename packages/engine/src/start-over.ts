@@ -188,6 +188,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
     const ledger = yield* RunLedger;
     const coordination = yield* Coordination;
     const observationStore = yield* TriggerObservationStore;
+    const artifacts = yield* WorkflowArtifactStore;
     const runs = yield* ledger.runsForItem(item.workspace, workItem);
     const activeRuns = runs.filter((run) => run.status === "running");
     const worktreeTarget = yield* itemWorktreeTarget(item, runs);
@@ -220,6 +221,7 @@ export const startOver = Effect.fn("Daemon.StartOver")(
             Effect.catchTag("CoordinationError", coordinationFailure(key)),
             Effect.andThen(observationStore.removeItem(key)),
             Effect.andThen(plans.removeItem(key)),
+            Effect.andThen(artifacts.removePublications(key)),
             Effect.andThen(ledger.deleteRunsForItem(item.workspace, workItem)),
             sql.withTransaction,
             store.withWrite,

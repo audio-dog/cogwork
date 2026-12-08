@@ -23,6 +23,7 @@ const baseGit = {
   blockPush: () => Effect.void,
   allowPush: () => Effect.void,
   pushBranch: () => Effect.void,
+  forcePushBranch: () => Effect.void,
 } satisfies GitService;
 
 it.layer(LogProbe.captureLayer)((it) => {

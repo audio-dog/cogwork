@@ -246,6 +246,7 @@ const stackedScenario = () => {
     pullRequestReadiness: (_workspace, _item, branch = "", base = "") =>
       Effect.succeed(PullRequestReadiness.Ready({ headBranch: branch, baseBranch: base })),
     pushBranch: () => Effect.void,
+    branchPosition: () => Effect.succeed({ cutFrom: null, behind: [] }),
     itemBranch: () => Effect.succeed(null),
     list: () => Effect.succeed([]),
     remove: () => Effect.void,

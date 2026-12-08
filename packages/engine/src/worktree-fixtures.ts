@@ -7,6 +7,7 @@ import * as Ref from "effect/Ref";
 import {
   type AddWorktreeArgs,
   type BranchDivergence,
+  type BranchPush,
   type DivergenceHead,
   type FetchOptions,
   Git,
@@ -55,6 +56,7 @@ export const makeRecorder = Effect.fn("test.makeRecorder")(function* () {
     pushedBranches: yield* Ref.make<
       ReadonlyArray<{ readonly repoPath: string; readonly remoteUrl: string; readonly branch: string }>
     >([]),
+    forcePushedBranches: yield* Ref.make<ReadonlyArray<string>>([]),
     operationProbes: yield* Ref.make<ReadonlyArray<string>>([]),
     divergenceChecks: yield* Ref.make<
       ReadonlyArray<{
@@ -170,8 +172,10 @@ export const fakeGit = (
       Ref.update(recorder.blockedPushes, (log) => [...log, { path, remote }]),
     allowPush: (path: string, remote: string) =>
       Ref.update(recorder.allowedPushes, (log) => [...log, { path, remote }]),
-    pushBranch: (repoPath: string, remoteUrl: string, branch: string) =>
+    pushBranch: ({ repoPath, remoteUrl, branch }: BranchPush) =>
       Ref.update(recorder.pushedBranches, (log) => [...log, { repoPath, remoteUrl, branch }]),
+    forcePushBranch: ({ branch }: BranchPush) =>
+      Ref.update(recorder.forcePushedBranches, (log) => [...log, branch]),
   } satisfies GitService;
 };
 

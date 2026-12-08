@@ -144,6 +144,13 @@ export class WorkflowActionOrigin extends Schema.Class<
   lineage: Lineage,
 }) {}
 
+export const StackPublication = Schema.Struct({
+  base: TrimmedNonEmptyString,
+  stack: Schema.NullOr(Schema.Int.check(Schema.isGreaterThan(0))),
+  cutFrom: Schema.NullOr(TrimmedNonEmptyString),
+});
+export type StackPublication = typeof StackPublication.Type;
+
 export class WorkflowActionArtifact extends Schema.Class<
   WorkflowActionArtifact,
   { readonly brand: unique symbol }
@@ -153,6 +160,7 @@ export class WorkflowActionArtifact extends Schema.Class<
   issue: WorkItemId,
   url: TrimmedNonEmptyString,
   origin: WorkflowActionOrigin,
+  publication: Schema.optional(StackPublication),
 }) {}
 
 export class WorkflowSlackActionArtifact extends Schema.Class<
