@@ -1,0 +1,29 @@
+packages/engine/src/control-store-schema.ts
+  s_d097b567d6ec33::t_c5897e3adaf537 183
+packages/engine/src/control-store-creation.test.ts
+  s_2f6d17bd4a6e99::t_c75779621cba39 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5cabe907c7f4293f1a1f8d119e6af433efe3ded3",
+  "prompts": {},
+  "sessions": {
+    "s_2f6d17bd4a6e99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4fa1d93-94a7-43d6-9f8d-3b7d9d89507c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d097b567d6ec33": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "da8bc8e1-7777-4703-aa87-0792cf05d6e9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
