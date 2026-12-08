@@ -1,0 +1,19 @@
+packages/engine/src/control-store-daemon-lock.test.ts
+  s_f556862a1df613::t_948ce72cd8a59a 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f330d0c0acec6df9d88577053834c727d776077b",
+  "prompts": {},
+  "sessions": {
+    "s_f556862a1df613": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f32014ec-189d-47cf-9559-a0121d9262ee",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
