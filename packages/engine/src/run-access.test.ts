@@ -75,6 +75,7 @@ describe("resolveRunAccess", () => {
 
       assert.strictEqual(bash(access, "gh pr merge 12 --squash"), "deny");
       assert.strictEqual(bash(access, "git status && gh pr merge 12"), "deny");
+      assert.strictEqual(bash(access, "echo a\\\\\ngh pr merge 12"), "deny");
       assert.strictEqual(bash(access, "gh pr view 12"), "allow");
       assert.strictEqual(bash(access, 'echo "done; gh pr merge 12"'), "allow");
       assert.deepStrictEqual(
