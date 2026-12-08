@@ -25,3 +25,15 @@ Known limitations, all pre-existing but worth naming because this ADR claims com
 - Until #87 lands, the scheduler can re-pick an item from a stale reconcile snapshot on each execute tick, so a single divergence can still produce several claim/fail cycles within one poll interval — and because the failure is now non-retryable, each cycle writes its own hand-off note. The item does reach `ready-for-human` immediately; the noise is the stale-snapshot defect, not this one.
 - `addWorktree` uses `git worktree add -B`, which force-resets the branch. If a worktree is reaped while its branch still holds unpushed commits, the next `ensure` resets those commits away with only the reflog as a record. That is the create path, which this change deliberately leaves alone.
 - A worktree left dirty by a killed harness run fails both the fast-forward and the rebase. When it also happens to be diverged, the rebase failure is reported as a divergence and escalates on the first attempt, even though the real fix is to clean the tree. Deciding whose uncommitted changes those are, and whether they may be dropped, is its own ticket.
+
+## Amendment (2026-12-08): the rebase replays only the commits that the remote never held
+
+A teammate rebased a stack of 18 pull requests and force pushed each branch. Each Cogwork worktree of that stack then held the old commits, all of them pushed before, and the rebase of those commits onto the rewritten remote had conflicts. Each pull request of the stack parked as `worktree-blocked`, and no follow-up Run started until a person reset each worktree.
+
+The rebase now uses the fork point (`git rebase --fork-point`). Git reads the reflog of the remote-tracking branch, finds the newest commit that the remote branch held and that the local branch contains, and replays only the commits after it. A commit that the remote branch held before is published, so a rewrite of the remote replaces it. The stacked follow-up agent applies the same rule by hand in a resumed worktree, where it reads the head before the rewrite from GitHub (`INTEGRATE-BASE.md`, "Sync a rewritten branch"). A commit that was never pushed is still replayed, so no unpublished commit is lost. When the reflog gives no fork point, Git uses the remote branch itself, which is the behavior before this amendment.
+
+The reflog is correct only if it records what the remote holds. The engine push therefore reads the branch head one time, pushes that commit, and records that same commit for the remote-tracking branch. A commit that lands on the branch during the push is not recorded as pushed.
+
+The first rejected option above, "Reset the branch to the remote when there is no unpushed local work", stays rejected as a separate move: the fork-point rebase gives that result when each local commit was pushed, and it keeps the commits that were not.
+
+Three cases still park: a dirty worktree, a local branch whose commits the remote branch never held (for example, a pull request that was published from a different local branch), and a remote branch that was deleted and made again, because the prune of the deleted branch also removes its reflog.
