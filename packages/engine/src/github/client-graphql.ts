@@ -40,6 +40,11 @@ const ClosingReferencesPayload = Schema.Struct({
 });
 export const decodeClosingReferences = Schema.decodeUnknownEffect(ClosingReferencesPayload);
 
+const PullClosingReferencesPayload = Schema.Struct({
+  repository: Schema.NullOr(Schema.Record(Schema.String, Schema.NullOr(ClosingReferencesPull))),
+});
+export const decodePullClosingReferences = Schema.decodeUnknownEffect(PullClosingReferencesPayload);
+
 const IssuePullReferenceSource = Schema.Struct({
   body: Schema.optional(Schema.NullOr(Schema.String)),
   merged: Schema.optional(Schema.Boolean),
@@ -152,6 +157,35 @@ query ClosingReferences($owner: String!, $name: String!, $cursor: String) {
   }
 }`;
 
+const closingReferencesFields = `
+        number
+        closingIssuesReferences(first: 100) {
+          nodes { number repository { nameWithOwner } }
+        }`;
+
+export const pullClosingReferencesQuery = (count: number) => {
+  const indexes = Array.from({ length: count }, (_, index) => index);
+  const variables = indexes.map((index) => `, $number${index}: Int!`).join("");
+  const pulls = indexes
+    .map(
+      (index) => `    pull${index}: pullRequest(number: $number${index}) {${closingReferencesFields}\n    }`,
+    )
+    .join("\n");
+  return `
+query PullClosingReferences($owner: String!, $name: String!${variables}) {
+  repository(owner: $owner, name: $name) {
+${pulls}
+  }
+}`;
+};
+
+export const pullClosingReferencesVariables = (repo: GitHubRepoRef, numbers: ReadonlyArray<number>) =>
+  Object.fromEntries([
+    ["owner", repo.owner],
+    ["name", repo.name],
+    ...numbers.map((number, index) => [`number${index}`, number] as const),
+  ]);
+
 export const issuePullReferencesQuery = `
 query IssuePullReferences($owner: String!, $name: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) {
@@ -201,6 +235,18 @@ export const closingReferencesFor = (repo: GitHubRepoRef, payload: typeof Closin
   const nameWithOwner = `${repo.owner}/${repo.name}`;
   return new Map(
     (payload.repository?.pullRequests.nodes ?? []).flatMap((pull) =>
+      pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [],
+    ),
+  );
+};
+
+export const pullClosingReferencesFor = (
+  repo: GitHubRepoRef,
+  payload: typeof PullClosingReferencesPayload.Type,
+) => {
+  const nameWithOwner = `${repo.owner}/${repo.name}`;
+  return new Map(
+    Object.values(payload.repository ?? {}).flatMap((pull) =>
       pull ? [[pull.number, closingIssueNumbers(pull, nameWithOwner)] as const] : [],
     ),
   );

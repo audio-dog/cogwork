@@ -66,6 +66,11 @@ const json = (body: Schema.Json, status = 200) => Promise.resolve(Response.json(
 const decodeCreatePull = Schema.decodeUnknownPromise(
   Schema.Struct({ head: Schema.String, base: Schema.String }),
 );
+const GraphqlRequest = Schema.Struct({
+  query: Schema.String,
+  variables: Schema.Record(Schema.String, Schema.Json),
+});
+const decodeGraphqlRequest = Schema.decodeUnknownPromise(GraphqlRequest);
 const decodeCreateStack = Schema.decodeUnknownPromise(
   Schema.Struct({ pull_requests: Schema.Array(Schema.Finite) }),
 );
@@ -83,19 +88,33 @@ const githubRepository = () => {
   const created: Array<{ readonly head: string; readonly base: string }> = [];
   const stacks: Array<ReadonlyArray<number>> = [];
 
-  const closingReferences = () => ({
+  const closingReferencesOf = ({ number, closes }: PullRow) => ({
+    number,
+    closingIssuesReferences: {
+      nodes: [{ number: closes, repository: { nameWithOwner: "owner/repo" } }],
+    },
+  });
+
+  const numberedPull = ([name, number]: readonly [string, Schema.Json]) =>
+    pullRequests.flatMap((pull) =>
+      name.startsWith("number") && pull.number === number
+        ? [[`pull${name.slice("number".length)}`, closingReferencesOf(pull)] as const]
+        : [],
+    );
+
+  const namedClosingReferences = (variables: Readonly<Record<string, Schema.Json>>) =>
+    Object.fromEntries(Object.entries(variables).flatMap(numberedPull));
+
+  const closingReferences = ({ query, variables }: typeof GraphqlRequest.Type) => ({
     data: {
-      repository: {
-        pullRequests: {
-          pageInfo: { hasNextPage: false, endCursor: null },
-          nodes: pullRequests.map(({ number, closes }) => ({
-            number,
-            closingIssuesReferences: {
-              nodes: [{ number: closes, repository: { nameWithOwner: "owner/repo" } }],
+      repository: query.includes("query PullClosingReferences(")
+        ? namedClosingReferences(variables)
+        : {
+            pullRequests: {
+              pageInfo: { hasNextPage: false, endCursor: null },
+              nodes: pullRequests.map(closingReferencesOf),
             },
-          })),
-        },
-      },
+          },
     },
   });
 
@@ -129,7 +148,15 @@ const githubRepository = () => {
       path: /\/collaborators\/maintainer\/permission$/,
       respond: () => json({ permission: "write" }),
     },
-    { method: "POST", path: /^\/graphql$/, respond: () => json(closingReferences()) },
+    {
+      method: "POST",
+      path: /^\/graphql$/,
+      respond: (request) =>
+        request
+          .json()
+          .then(decodeGraphqlRequest)
+          .then((graphql) => json(closingReferences(graphql))),
+    },
     {
       method: "GET",
       path: /\/issues\/(\d+)\/dependencies\/blocked_by$/,
