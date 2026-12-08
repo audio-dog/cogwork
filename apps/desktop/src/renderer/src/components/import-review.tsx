@@ -1,13 +1,8 @@
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import { RiAlertLine } from "@remixicon/react";
-import { createContext, type ReactNode, use } from "react";
+import { type ReactNode, use } from "react";
 
-interface ImportReviewValue {
-  readonly marks: ReadonlySet<string>;
-  readonly dismiss: (mark: string) => void;
-}
-
-const ImportReviewContext = createContext<ImportReviewValue | null>(null);
+import { ImportReviewContext } from "./import-review-context";
 
 export function ImportReviewProvider({
   marks,

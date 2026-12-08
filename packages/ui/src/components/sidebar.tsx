@@ -12,6 +12,7 @@ import { Separator } from "#components/separator";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "#components/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "#components/tooltip";
 import { useIsMobile } from "#hooks/use-mobile";
+import { SidebarContext, type SidebarContextProps } from "#lib/sidebar-context";
 import { cn } from "#lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
@@ -32,18 +33,6 @@ function listenForToggleShortcut(toggleSidebar: () => void) {
   window.addEventListener("keydown", handleKeyDown);
   return () => window.removeEventListener("keydown", handleKeyDown);
 }
-
-type SidebarContextProps = {
-  state: "expanded" | "collapsed";
-  open: boolean;
-  setOpen: (open: boolean) => void;
-  openMobile: boolean;
-  setOpenMobile: (open: boolean) => void;
-  isMobile: boolean;
-  toggleSidebar: () => void;
-};
-
-const SidebarContext = React.createContext<SidebarContextProps | null>(null);
 
 function useSidebar() {
   const context = React.useContext(SidebarContext);

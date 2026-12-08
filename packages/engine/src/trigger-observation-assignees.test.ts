@@ -436,7 +436,7 @@ describe("TriggerObservation", () => {
         assert.deepStrictEqual(
           [whileOwned, yield* observation.recheck(held)],
           [
-            Recheck.Matches({ workContext: undefined, stackedOn: undefined }),
+            Recheck.Matches({ workContext: undefined, stackSelection: undefined }),
             Recheck.Waiting({ reason: "no allowlisted assignee owns it now" }),
           ],
         );

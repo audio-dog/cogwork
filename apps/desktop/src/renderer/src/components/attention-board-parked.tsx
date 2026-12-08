@@ -67,7 +67,7 @@ import {
   type ResponseMode,
   useAttention,
   useDrafts,
-} from "./attention-board-context";
+} from "./attention-board-provider";
 
 type ReasonTone = "decision" | "failure" | "setup";
 

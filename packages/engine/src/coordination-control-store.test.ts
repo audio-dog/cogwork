@@ -22,6 +22,7 @@ import { bootControlStoreLayer, controlStoreClientLayer } from "./control-store"
 import { CoordinationGate } from "./coordination";
 import { verifyCoordinationContract } from "./coordination-contract";
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { StackSelection } from "./stack-selection";
 import { event, subscription } from "./trigger-observation-fixtures";
 import { makeControlStoreTriggerObservationStore } from "./trigger-observation-store";
 
@@ -45,6 +46,8 @@ const otherWorkspaceIssue = WorkItemRef.cases.Issue.make({
 const lineageOf = (ref: WorkItemRef) => ({ root: LineageId.make(keyOf(ref)), parent: null, hop: 0 });
 const stackedOn = (pullRequest: number) =>
   StackedOn.make({ pullRequest, headBranch: BranchName.make(`${pullRequest}-below`), stack: 9 });
+const top = (pullRequest: number) =>
+  StackSelection.cases.StackedOn.make({ pullRequest, headBranch: `${pullRequest}-below`, stack: 9 });
 
 type StoreCoordination = Effect.Success<typeof makeControlStoreCoordination>;
 
@@ -55,18 +58,20 @@ const temporaryStorePath = Effect.fn("coordination-control-store.test.temporaryS
   return path.join(directory, "control.db");
 });
 
-const observeAndClaim = (coordination: StoreCoordination, ref: WorkItemRef, below?: StackedOn) =>
+const observeAndClaim = (coordination: StoreCoordination, ref: WorkItemRef, below?: StackSelection) =>
   coordination
     .observe(ref, "issue:1", Cause.cases.Unknown.make({}))
-    .pipe(Effect.andThen(coordination.claim(ref, { operation, lineage: lineageOf(ref), stackedOn: below })));
+    .pipe(
+      Effect.andThen(coordination.claim(ref, { operation, lineage: lineageOf(ref), stackSelection: below })),
+    );
 
 const claimAfterObserving = Effect.fn("coordination-control-store.test.claimAfterObserving")(function* (
   coordination: StoreCoordination,
-  below: StackedOn,
+  below: StackSelection,
 ) {
   yield* coordination.observe(issue, "issue:1", Cause.cases.Unknown.make({}));
   const claimed = yield* coordination
-    .claim(issue, { operation, lineage: lineageOf(issue), stackedOn: below })
+    .claim(issue, { operation, lineage: lineageOf(issue), stackSelection: below })
     .pipe(Effect.result);
   return { claimed, view: yield* coordination.read(issue) };
 });
@@ -84,21 +89,35 @@ const recordAfterLaterClaims = Effect.fn("coordination-control-store.test.record
   const same = yield* coordination.claim(issue, {
     operation,
     lineage: lineageOf(issue),
-    stackedOn: stackedOn(4),
+    stackSelection: top(4),
   });
   const afterSame = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
   yield* coordination.release(issue, same);
   const different = yield* coordination.claim(issue, {
     operation,
     lineage: lineageOf(issue),
-    stackedOn: stackedOn(5),
+    stackSelection: top(5),
   });
   const afterDifferent = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
   yield* coordination.release(issue, different);
   yield* TestClock.setTime(3);
-  yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
+  const none = yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
   const afterNone = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
-  return [afterClose, afterSame, afterDifferent, afterNone];
+  yield* coordination.release(issue, none);
+  const waiting = yield* coordination.claim(issue, {
+    operation,
+    lineage: lineageOf(issue),
+    stackSelection: StackSelection.cases.Wait.make({ reason: "blockers unread" }),
+  });
+  const afterWait = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  yield* coordination.release(issue, waiting);
+  yield* coordination.claim(issue, {
+    operation,
+    lineage: lineageOf(issue),
+    stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }),
+  });
+  const afterBaseBranch = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  return [afterClose, afterSame, afterDifferent, afterNone, afterWait, afterBaseBranch];
 });
 
 const withCoordination = <A, E, R>(
@@ -241,13 +260,11 @@ layer(NodeServices.layer)((it) => {
   );
 
   it.effect(
-    "replaces the stackedOn of an item with the selection of a later Claim that has one, and keeps the closed fact only for the same pull request",
+    "replaces the stackedOn of an item with a later Claim's top, keeps it without a top, and removes it for the base branch",
     () =>
       Effect.gen(function* () {
         const storePath = yield* temporaryStorePath();
-        yield* withCoordination(storePath, (coordination) =>
-          observeAndClaim(coordination, issue, stackedOn(4)),
-        );
+        yield* withCoordination(storePath, (coordination) => observeAndClaim(coordination, issue, top(4)));
         const later = yield* withCoordination(storePath, recordAfterLaterClaims);
 
         assert.deepStrictEqual(later, [
@@ -255,6 +272,8 @@ layer(NodeServices.layer)((it) => {
           [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1 }],
           [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
           [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
+          [],
         ]);
       }),
   );
@@ -262,7 +281,7 @@ layer(NodeServices.layer)((it) => {
   it.effect("reads no stackedOn after a Claim without one, while another item has one", () =>
     Effect.gen(function* () {
       const view = yield* withCoordination(yield* temporaryStorePath(), (coordination) =>
-        observeAndClaim(coordination, otherWorkspaceIssue, stackedOn(5)).pipe(
+        observeAndClaim(coordination, otherWorkspaceIssue, top(5)).pipe(
           Effect.andThen(observeAndClaim(coordination, issue)),
           Effect.andThen(coordination.read(issue)),
         ),
@@ -274,8 +293,8 @@ layer(NodeServices.layer)((it) => {
   it.effect("reads the stackedOn records of one Workspace", () =>
     Effect.gen(function* () {
       const records = yield* withCoordination(yield* temporaryStorePath(), (coordination) =>
-        observeAndClaim(coordination, issue, stackedOn(4)).pipe(
-          Effect.andThen(observeAndClaim(coordination, otherWorkspaceIssue, stackedOn(5))),
+        observeAndClaim(coordination, issue, top(4)).pipe(
+          Effect.andThen(observeAndClaim(coordination, otherWorkspaceIssue, top(5))),
           Effect.andThen(coordination.stackedOnIn(WorkspaceId.make("workspace"))),
         ),
       );
@@ -285,8 +304,8 @@ layer(NodeServices.layer)((it) => {
 
   it.effect("records neither the Claim nor its stackedOn when the stackedOn cannot be stored", () =>
     Effect.gen(function* () {
-      const invalid = StackedOn.make(
-        { pullRequest: 0, headBranch: BranchName.make("0-below"), stack: null },
+      const invalid = StackSelection.cases.StackedOn.make(
+        { pullRequest: 0, headBranch: "0-below", stack: null },
         { disableChecks: true },
       );
       const { claimed, view } = yield* withCoordination(yield* temporaryStorePath(), (coordination) =>

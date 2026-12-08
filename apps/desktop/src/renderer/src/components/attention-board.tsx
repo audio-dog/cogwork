@@ -7,9 +7,9 @@ import { RiLayoutColumnLine, RiListUnordered } from "@remixicon/react";
 import type { ReactNode } from "react";
 
 import { byUrgency, skippedByWorkflow } from "../features/workflow-parks";
-import { AttentionProvider, isAttentionLayout, useAttention } from "./attention-board-context";
 import { NotificationCard } from "./attention-board-notification";
 import { ParkedCard } from "./attention-board-parked";
+import { AttentionProvider, isAttentionLayout, useAttention } from "./attention-board-provider";
 import { SkippedCard } from "./attention-board-skipped";
 
 function Lane({ title, count, children }: { title: string; count: number; children: ReactNode }) {

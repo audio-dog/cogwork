@@ -24,7 +24,7 @@ import * as Schema from "effect/Schema";
 import { type ReactNode, useId } from "react";
 
 import { Attention } from "../components/attention-board";
-import type { AttentionLayout } from "../components/attention-board-context";
+import type { AttentionLayout } from "../components/attention-board-provider";
 import { relativeTime } from "./format";
 import type { CatalogIcon } from "./workflow-catalog";
 import type {

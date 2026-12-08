@@ -26,6 +26,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import type { StackedOnRecord } from "./source-control";
+import type { StackSelection } from "./stack-selection";
 
 export const defaultClaimant = "cogwork";
 export const maxLineageHops = 25;
@@ -291,7 +292,7 @@ export class CoordinationError extends Schema.TaggedError<
 interface ClaimInput {
   readonly operation: OperationKey;
   readonly lineage: Lineage;
-  readonly stackedOn?: StackedOn;
+  readonly stackSelection?: StackSelection;
 }
 
 export interface ActiveClaim {
@@ -308,7 +309,7 @@ interface CoordinationAuthority {
   readonly claim: (
     ref: WorkItemRef,
     claim: ClaimType,
-    stackedOn?: StackedOn,
+    stackSelection?: StackSelection,
   ) => Effect.Effect<void, CoordinationError>;
   readonly release: (ref: WorkItemRef, claim: ClaimType) => Effect.Effect<void, CoordinationError>;
   readonly recordAttempt: (
@@ -405,11 +406,11 @@ export const makeCoordination = (
     );
   const claim = Effect.fn("Coordination.claim")(function* (
     ref: WorkItemRef,
-    { stackedOn, ...input }: ClaimInput,
+    { stackSelection, ...input }: ClaimInput,
   ) {
     const claimedAtMillis = yield* Clock.currentTimeMillis;
     const record = Claim.make({ ...input, by: claimant, claimedAtMillis });
-    yield* authority(ref).claim(ref, record, stackedOn);
+    yield* authority(ref).claim(ref, record, stackSelection);
     return record;
   });
   const recordAttempt = Effect.fn("Coordination.recordAttempt")(function* (

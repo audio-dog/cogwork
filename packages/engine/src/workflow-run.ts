@@ -6,6 +6,7 @@ import {
   type RunRecord,
   WorkflowTouchpointFailure,
   type WorkItemKey,
+  type WorkItemRef,
   workflowOperationResultSchema,
   worktreeSetupCommands,
 } from "@cogwork/contracts";
@@ -57,6 +58,7 @@ import * as RunAttempts from "./workflow-run-attempts";
 import * as RunCancel from "./workflow-run-cancel";
 import { make as makeRunEngineTools } from "./workflow-run-engine-tools";
 import * as RunExecutionContext from "./workflow-run-execution-context";
+import * as ItemsInFlight from "./workflow-run-items-in-flight";
 import { touchpointFailure } from "./workflow-run-pending-plan";
 import * as RunTouchpoints from "./workflow-run-touchpoints";
 
@@ -104,6 +106,7 @@ export const make = Effect.gen(function* () {
   const runEngineTools = yield* makeRunEngineTools;
   const { settleInterrupted, parkCancelled } = yield* RunCancel.make(settleClaimed);
   const touchpointGate = Semaphore.makeUnsafe(1);
+  const { holding, itemsInFlight } = yield* ItemsInFlight.make;
 
   const runHarnessToResult = (request: HarnessRequest, run: RunRecord, harnessStarted: Ref.Ref<boolean>) =>
     harness.run(request).pipe(
@@ -205,7 +208,7 @@ export const make = Effect.gen(function* () {
     if (Schema.is(BranchLeaseBusy)(branch)) return yield* waitForBranch(admission, branch);
 
     const preparing = RunAttempts.ClaimState.Claimed({ key, run: null, lineageParent: null });
-    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackedOn));
+    const claim = pendingClaim ?? (yield* claimItem(admission, claimed, preparing, current.stackSelection));
     if (yield* parkCappedLineage(admission, key)) return "completed" as const;
     if (branch instanceof CheckoutRefused) {
       return yield* refusePreparation(admission, claimed, preparing, branch.message, branch.park);
@@ -415,21 +418,25 @@ export const make = Effect.gen(function* () {
     );
 
   const runTouchpoint = Effect.fn("WorkflowRun.runTouchpoint")(function* <A, E, R>(
+    item: WorkItemRef,
     effect: Effect.Effect<A, E, R>,
   ) {
-    return yield* touchpointGate.withPermit(touchpoint(effect));
+    return yield* touchpointGate.withPermit(holding(item, touchpoint(effect)));
   }, Effect.provide(executionContext));
 
   return {
-    execute: executeAdmission,
+    execute: (admission: TriggerAdmission, runStarted?: Effect.Effect<void>) =>
+      holding(admission.event.key, executeAdmission(admission, runStarted)),
+    itemsInFlight,
     refreshReviewPlans: () => touchpointGate.withPermit(touchpoints.refreshReviewPlans()),
     approve: (payload: Parameters<typeof touchpoints.approve>[0]) =>
-      runTouchpoint(touchpoints.approve(payload)),
-    reject: (payload: Parameters<typeof touchpoints.reject>[0]) => runTouchpoint(touchpoints.reject(payload)),
+      runTouchpoint(payload.item, touchpoints.approve(payload)),
+    reject: (payload: Parameters<typeof touchpoints.reject>[0]) =>
+      runTouchpoint(payload.item, touchpoints.reject(payload)),
     chooseAnswer: (payload: Parameters<typeof touchpoints.chooseAnswer>[0]) =>
-      runTouchpoint(touchpoints.chooseAnswer(payload)),
+      runTouchpoint(payload.item, touchpoints.chooseAnswer(payload)),
     handBack: (payload: Parameters<typeof touchpoints.handBack>[0]) =>
-      runTouchpoint(touchpoints.handBack(payload)),
+      runTouchpoint(payload.item, touchpoints.handBack(payload)),
     startOver: (item: WorkItemKey) => clearRefusal(item),
   } as const;
 });
@@ -439,6 +446,7 @@ export const WorkflowRun = Context.Reference<Effect.Success<typeof make>>(
   {
     defaultValue: () => ({
       execute: () => Effect.succeed("completed" as const),
+      itemsInFlight: Effect.succeed<ReadonlySet<WorkItemKey>>(new Set()),
       refreshReviewPlans: () => Effect.void,
       approve: () =>
         Effect.fail(new WorkflowTouchpointFailure({ reason: "unavailable", message: "unavailable" })),

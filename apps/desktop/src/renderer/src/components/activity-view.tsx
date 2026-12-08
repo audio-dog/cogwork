@@ -1,7 +1,7 @@
 import { useAtom } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
-import { createContext, use, useId } from "react";
+import { use, useId } from "react";
 
 import {
   type ActivityCategory,
@@ -12,6 +12,7 @@ import {
   useActivitySession,
 } from "../features/activity-session";
 import { useRightPanelStore } from "../store/right-panel";
+import { ActivityViewContext } from "./activity-view-context";
 import { type FunnelFilterContextValue, funnelSelectionMatches, useFunnelSelection } from "./funnel-filter";
 
 const categoryOptions: ReadonlyArray<{ key: ActivityCategory; label: string }> = [
@@ -21,34 +22,6 @@ const categoryOptions: ReadonlyArray<{ key: ActivityCategory; label: string }> =
   { key: "workspace", label: "Workspaces" },
   { key: "system", label: "System" },
 ];
-
-interface ActivityViewState {
-  readonly now: NowState;
-  readonly rows: readonly ActivityRow[];
-  readonly query: string;
-  readonly verbose: boolean;
-  readonly frozen: boolean;
-}
-
-interface ActivityViewActions {
-  readonly setQuery: (query: string) => void;
-  readonly toggleVerbose: () => void;
-  readonly toggleFrozen: () => void;
-  readonly openRow: (row: ActivityRow) => void;
-  readonly openRun: (run: NowState["runs"][number]) => void;
-}
-
-interface ActivityViewMeta {
-  readonly filter: FunnelFilterContextValue;
-}
-
-interface ActivityViewContextValue {
-  readonly state: ActivityViewState;
-  readonly actions: ActivityViewActions;
-  readonly meta: ActivityViewMeta;
-}
-
-const ActivityViewContext = createContext<ActivityViewContextValue | null>(null);
 
 export function useActivityView() {
   const value = use(ActivityViewContext);

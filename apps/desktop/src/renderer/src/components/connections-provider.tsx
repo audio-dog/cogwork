@@ -10,7 +10,7 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { createContext, type ReactNode, use } from "react";
+import { type ReactNode, use } from "react";
 
 import {
   connectionsAtom,
@@ -26,6 +26,7 @@ import {
 import { BoardResult, useBoard } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import { type PluginLoadState, pluginSurfaceOf } from "../features/plugin-configuration";
+import { ConnectionsContext } from "./connections-context";
 
 export interface ConnectionsValue {
   readonly state: {
@@ -47,8 +48,6 @@ export interface ConnectionsValue {
   };
   readonly meta: { readonly failure: string | null; readonly danglingWorkspaces: readonly string[] };
 }
-
-const ConnectionsContext = createContext<ConnectionsValue | null>(null);
 
 export const useConnections = () => {
   const value = use(ConnectionsContext);

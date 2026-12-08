@@ -1,27 +1,10 @@
 import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import { toggle } from "../features/customize-places";
 import { useConfiguration } from "./configuration-provider";
-
-interface CustomizeFilterState {
-  readonly places: readonly string[];
-  readonly query: string;
-}
-
-interface CustomizeFilterActions {
-  readonly setQuery: (query: string) => void;
-  readonly togglePlace: (key: string) => void;
-  readonly setPlaces: (places: readonly string[]) => void;
-}
-
-interface CustomizeFilterContextValue {
-  readonly state: CustomizeFilterState;
-  readonly actions: CustomizeFilterActions;
-}
-
-const CustomizeFilterContext = createContext<CustomizeFilterContextValue | null>(null);
+import { CustomizeFilterContext, type CustomizeFilterContextValue } from "./customize-filter-context";
 
 export function useCustomizeFilter() {
   const value = use(CustomizeFilterContext);

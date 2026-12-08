@@ -25,6 +25,7 @@ import * as DaemonEventBus from "./daemon-event-bus";
 import { GitError } from "./git";
 import { IssueTrackerError } from "./issue-tracker";
 import { RunLedger } from "./run-ledger";
+import { StackSelection } from "./stack-selection";
 import { previewStartOver, startOver } from "./start-over";
 import {
   coordinationTables,
@@ -55,7 +56,7 @@ import {
 import { plan } from "./workflow-action-plan-fixtures";
 import { WorkflowActionPlanStore } from "./workflow-action-plan-store";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
-import { decodeBranchName, WorktreeRecorder } from "./worktree-fixtures";
+import { WorktreeRecorder } from "./worktree-fixtures";
 
 const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const sql = yield* SqlClient.SqlClient;
@@ -67,7 +68,11 @@ const seed = Effect.fn("test.seed")(function* (ref: WorkItemRef) {
   const claim = yield* coordination.claim(ref, {
     operation,
     lineage,
-    stackedOn: { pullRequest: 4, headBranch: decodeBranchName("4-below"), stack: null },
+    stackSelection: StackSelection.cases.StackedOn.make({
+      pullRequest: 4,
+      headBranch: "4-below",
+      stack: null,
+    }),
   });
   yield* coordination.recordAttempt(ref, { operation, outcome: "failed", lineage });
   yield* coordination.release(ref, claim);

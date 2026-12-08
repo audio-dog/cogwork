@@ -9,12 +9,13 @@ import type {
 import { useAtom } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import { deregisterWorkspaceAtom, rebindWorkspaceAtom, updateWorkspaceAtom } from "../daemon/atoms";
 import { BoardResult, useBoard } from "../features/activity-session";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import { useDaemonLimit } from "../features/use-daemon-limit";
+import { WorkspacesContext } from "./workspaces-context";
 
 type WorkspacesStatus = "loading" | "offline" | "ready";
 
@@ -52,8 +53,6 @@ export interface WorkspacesValue {
   readonly actions: WorkspacesActions;
   readonly meta: WorkspacesMeta;
 }
-
-const WorkspacesContext = createContext<WorkspacesValue | null>(null);
 
 const resultError = <A, E>(result: AsyncResult.AsyncResult<A, E>) =>
   AsyncResult.isFailure(result) ? daemonFailureMessage(result.cause) : null;

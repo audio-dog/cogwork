@@ -39,9 +39,10 @@ import {
 import * as Data from "effect/Data";
 import * as Predicate from "effect/Predicate";
 import * as Atom from "effect/reactivity/Atom";
-import { type ComponentType, createContext, type ReactNode, use, useId, useRef } from "react";
+import { type ComponentType, type ReactNode, use, useId, useRef } from "react";
 
 import type { CatalogIcon } from "../features/workflow-catalog";
+import { CatalogMenuContext } from "./workflow-catalog-menu-context";
 
 const catalogIcons: Record<CatalogIcon, ComponentType<{ className?: string }>> = {
   schedule: RiCalendarScheduleLine,
@@ -171,7 +172,7 @@ function ValuesState({
   return values.values.length === 0 ? <DropdownMenuLabel>No options</DropdownMenuLabel> : null;
 }
 
-interface CatalogMenuValue {
+export interface CatalogMenuValue {
   readonly state: { readonly entries: ReadonlyArray<WorkflowCatalogEntry>; readonly query: string };
   readonly actions: {
     readonly choose: (choice: CatalogChoice) => void;
@@ -183,8 +184,6 @@ interface CatalogMenuValue {
     readonly listings: Listings;
   };
 }
-
-const CatalogMenuContext = createContext<CatalogMenuValue | null>(null);
 
 const useCatalogMenu = () => {
   const value = use(CatalogMenuContext);

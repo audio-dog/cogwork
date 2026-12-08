@@ -2,7 +2,7 @@ import type { WorkItemRef } from "@cogwork/contracts";
 import { useAtom } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import type {
   AnswerChoice,
@@ -11,6 +11,7 @@ import type {
   PlanEdits,
   SkippedRecord,
 } from "../features/workflow-parks";
+import { AttentionContext, type AttentionContextValue, DraftsContext } from "./attention-board-context";
 
 export const AttentionLayout = Schema.Literals(["board", "list"]);
 export type AttentionLayout = typeof AttentionLayout.Type;
@@ -63,14 +64,6 @@ export interface AttentionActions {
 
 export type AttentionMeta = Record<string, never>;
 
-interface AttentionContextValue {
-  state: AttentionState;
-  actions: AttentionActions;
-  meta: AttentionMeta;
-}
-
-const AttentionContext = createContext<AttentionContextValue | null>(null);
-
 export function useAttention() {
   const value = use(AttentionContext);
   if (!value) throw new Error("Attention parts must render inside Attention.Provider");
@@ -88,17 +81,6 @@ export interface ParkDraft {
 }
 
 export const emptyDraft: ParkDraft = { mode: "view", edits: {}, note: "", choice: null, inputs: {} };
-
-interface DraftsContextValue {
-  state: { drafts: Readonly<Record<string, ParkDraft>> };
-  actions: {
-    update: (id: string, change: Partial<ParkDraft>) => void;
-    discard: (id: string) => void;
-  };
-  meta: Record<string, never>;
-}
-
-const DraftsContext = createContext<DraftsContextValue | null>(null);
 
 export function useDrafts() {
   const value = use(DraftsContext);
