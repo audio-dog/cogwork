@@ -7,20 +7,13 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-import * as Scope from "effect/Scope";
 import { TestClock } from "effect/testing";
 
 import { ControlStoreInUse, daemonLockLayer } from "./control-store-boot";
 import { storeAt, temporaryStore } from "./control-store-fixtures";
+import { Fixture, fixtureLayer, serverDependencies } from "./daemon-composition-fixtures";
 
 const holdDaemonLock = (storePath: string) => Layer.build(daemonLockLayer(storePath));
-
-const holdDaemonLockUntilClosed = (storePath: string) =>
-  Effect.gen(function* () {
-    const scope = yield* Scope.make();
-    yield* Layer.buildWithScope(daemonLockLayer(storePath), scope);
-    return scope;
-  });
 
 const awaitAcrossTestClock = <A, E>(fiber: Fiber.Fiber<A, E>) =>
   TestClock.adjust("500 millis").pipe(
@@ -47,8 +40,7 @@ layer(NodeServices.layer)((it) => {
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const { storePath } = yield* temporaryStore();
-      const first = yield* holdDaemonLockUntilClosed(storePath);
-      yield* Scope.close(first, Exit.void);
+      yield* Effect.scoped(holdDaemonLock(storePath));
 
       assert.isFalse(yield* fs.exists(`${storePath}.daemon.lock`));
       yield* holdDaemonLock(storePath);
@@ -61,11 +53,10 @@ layer(NodeServices.layer)((it) => {
       const path = yield* Path.Path;
       const { dir } = yield* temporaryStore();
       const storePath = path.join(yield* fs.realPath(dir), "control.db");
-      const daemon = yield* holdDaemonLockUntilClosed(storePath);
 
-      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
-      yield* Scope.close(daemon, Exit.void);
+      const health = yield* holdDaemonLock(storePath).pipe(Effect.andThen(storeAt(storePath)), Effect.scoped);
 
+      assert.deepStrictEqual(health, { health: "available" });
       assert.isFalse(yield* fs.exists(`${storePath}.daemon.lock`));
     }),
   );
@@ -83,6 +74,25 @@ layer(NodeServices.layer)((it) => {
       yield* awaitAcrossTestClock(start);
 
       assert.isTrue(Exit.isSuccess(yield* Fiber.await(start)));
+    }),
+  );
+});
+
+layer(Layer.provideMerge(fixtureLayer(), NodeServices.layer))((it) => {
+  it.effect("refuses a second daemon server before it boots the store", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { controlStorePath, fetchStub, serverLayer } = yield* Fixture;
+      yield* holdDaemonLock(controlStorePath);
+
+      const second = yield* Layer.build(Layer.provide(serverLayer, serverDependencies(fetchStub))).pipe(
+        Effect.scoped,
+        Effect.forkChild,
+      );
+      yield* awaitAcrossTestClock(second);
+
+      assert.instanceOf(yield* Effect.flip(Fiber.join(second)), ControlStoreInUse);
+      assert.isFalse(yield* fs.exists(controlStorePath));
     }),
   );
 });

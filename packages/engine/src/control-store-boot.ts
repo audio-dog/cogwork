@@ -72,18 +72,20 @@ const schemaPreflightLockOptions = {
   stale: 5_000,
   update: 1_000,
 } satisfies LockOptions;
-const daemonLockStaleMillis = 20_000;
+// The desktop host waits 10 seconds for a new daemon's socket (wait-for-socket.ts), so the stale
+// window plus the wait below must stay under it.
+const daemonLockStaleMillis = 5_000;
 const daemonLockOptions = {
   realpath: false,
   retries: 0,
   stale: daemonLockStaleMillis,
-  update: 5_000,
+  update: 1_000,
 } satisfies LockOptions;
 // A daemon killed without its exit handlers leaves a lock that turns stale only after the stale
 // window, so a restart right after that crash waits the window out instead of refusing.
 const daemonLockWait = () =>
   Schedule.spaced("500 millis").pipe(
-    Schedule.upTo({ duration: daemonLockStaleMillis + 5_000 }),
+    Schedule.upTo({ duration: daemonLockStaleMillis + 2_000 }),
     Schedule.tap(({ attempt }) =>
       attempt === 1
         ? Effect.logWarning("waiting for another daemon to release the Control store")
@@ -286,6 +288,17 @@ export const backupStoreForRenameDiffIfRequired = (storePath: string, required: 
   return backupStoreForRenameDiff(storePath);
 };
 
+const failOnCompromise =
+  (compromised: Deferred.Deferred<never, ControlStoreBootError>, lockName: string) => (error: Error) =>
+    Deferred.doneUnsafe(
+      compromised,
+      Effect.fail(
+        new ControlStoreBootError({
+          message: `Control store ${lockName} lock was compromised: ${messageOf(error)}`,
+        }),
+      ),
+    );
+
 const acquireSchemaPreflightLock = (storePath: string) =>
   Effect.gen(function* () {
     yield* prepareStoreDirectory(storePath);
@@ -294,15 +307,7 @@ const acquireSchemaPreflightLock = (storePath: string) =>
       try: () =>
         lockfile.lock(storePath, {
           ...schemaPreflightLockOptions,
-          onCompromised: (error) =>
-            Deferred.doneUnsafe(
-              compromised,
-              Effect.fail(
-                new ControlStoreBootError({
-                  message: `Control store schema lock was compromised: ${messageOf(error)}`,
-                }),
-              ),
-            ),
+          onCompromised: failOnCompromise(compromised, "schema"),
         }),
       catch: (error) =>
         new ControlStoreBootError({
@@ -335,15 +340,7 @@ const attemptDaemonLock = (storePath: string, compromised: Deferred.Deferred<nev
       // the daemon lock must not share `storePath` with the schema preflight lock.
       lockfile.lock(`${storePath}.daemon`, {
         ...daemonLockOptions,
-        onCompromised: (error) =>
-          Deferred.doneUnsafe(
-            compromised,
-            Effect.fail(
-              new ControlStoreBootError({
-                message: `Control store daemon lock was compromised: ${messageOf(error)}`,
-              }),
-            ),
-          ),
+        onCompromised: failOnCompromise(compromised, "daemon"),
       }),
     catch: (error) =>
       isLockHeld(error)
@@ -372,7 +369,9 @@ export const daemonLockLayer = (storePath: string) =>
     Effect.gen(function* () {
       yield* prepareStoreDirectory(storePath);
       const compromised = yield* Deferred.make<never, ControlStoreBootError>();
-      yield* Effect.acquireRelease(lockDaemon(storePath, compromised), releaseDaemonLock);
+      yield* Effect.acquireRelease(lockDaemon(storePath, compromised), releaseDaemonLock, {
+        interruptible: true,
+      });
       return { lost: Deferred.await(compromised) };
     }),
   );

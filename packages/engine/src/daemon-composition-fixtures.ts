@@ -284,8 +284,10 @@ function makeFixture(scenario: CompositionScenario) {
       Layer.provide(Layer.succeed(Socket.Socket, client)),
       Layer.provide(Daemon.serializationLayer),
     );
+    const controlStorePath = path.join(root, "control.db");
     return {
       checkoutPath,
+      controlStorePath,
       fetchStub,
       clientLayer,
       serverLayer: Daemon.serverLayer({
@@ -294,7 +296,7 @@ function makeFixture(scenario: CompositionScenario) {
         credentials: credentialsLayer,
         contextAssembler: contextAssemblerLayer,
         runLedger: RunLedger.layerMemoryCore,
-        controlStorePath: path.join(root, "control.db"),
+        controlStorePath,
         userAgentsDir: path.join(root, ".agents"),
         worktrees: scenario.worktrees ?? worktreeLayer,
         harnessRunners: [scenario.harnessRunner ?? runner],
@@ -312,17 +314,23 @@ export class Fixture extends Context.Service<Fixture, Effect.Success<ReturnType<
   "@cogwork/engine/daemon-composition-fixtures/Fixture",
 ) {}
 
+export const serverDependencies = (fetchStub: typeof globalThis.fetch) =>
+  Layer.mergeAll(
+    NodeServices.layer,
+    NodeCrypto.layerSecureRandom,
+    NodeCrypto.layerDigest,
+    Layer.succeed(FetchHttpClient.Fetch, fetchStub),
+  );
+
+export const fixtureLayer = (scenario: CompositionScenario = {}) =>
+  Layer.effect(Fixture, makeFixture(scenario)).pipe(Layer.provide(NodeServices.layer));
+
 export const testLayer = (scenario: CompositionScenario = {}) =>
   Layer.unwrap(
     Effect.map(Fixture, ({ clientLayer, fetchStub, serverLayer }) =>
-      Layer.merge(serverLayer, clientLayer).pipe(
-        Layer.provide(
-          Layer.mergeAll(NodeServices.layer, NodeCrypto.layerSecureRandom, NodeCrypto.layerDigest),
-        ),
-        Layer.provide(Layer.succeed(FetchHttpClient.Fetch, fetchStub)),
-      ),
+      Layer.merge(serverLayer, clientLayer).pipe(Layer.provide(serverDependencies(fetchStub))),
     ),
-  ).pipe(Layer.provideMerge(Layer.effect(Fixture, makeFixture(scenario))), Layer.provide(NodeServices.layer));
+  ).pipe(Layer.provideMerge(fixtureLayer(scenario)));
 
 export const enableGithubWorkflow = Effect.fn("DaemonCompositionTest.enableGithubWorkflow")(function* (
   templateId: string,
