@@ -1,0 +1,25 @@
+packages/engine/GLOSSARY-daemon.md
+  s_187bc1cc718e1b::t_acefb1c3ee41ab 10
+packages/engine/src/control-store-boot.ts
+  s_187bc1cc718e1b::t_6f38f09ac590a0 12,236,239-264,336,410
+packages/engine/src/control-store-daemon-lock.test.ts
+  s_187bc1cc718e1b::t_0b3af18faf1b97 91-99,111
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  s_187bc1cc718e1b::t_8366855d01071d 140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e4d3be477f77a88988e8349c85245158e6fb18a",
+  "prompts": {},
+  "sessions": {
+    "s_187bc1cc718e1b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "20d7f8a9-5d50-47db-af12-cab10e4cd3cc",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
