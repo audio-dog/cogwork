@@ -1,0 +1,35 @@
+packages/engine/src/coordination-control-store.ts
+  s_915fd62092b65e::t_a45d23b8f8ce4f 306-310,322-324,346
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_915fd62092b65e::t_e5eba01561bea3 8,22,29,62-63,80
+packages/engine/src/github/pull-request-read-plan.ts
+  s_915fd62092b65e::t_20c7b103ee6139 5,47-49,51
+packages/engine/GLOSSARY-coordination.md
+  s_8f7e454fd520f9::t_6d8cded7723e9a 42
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_8f7e454fd520f9::t_c2fab78150300b 240-254,314,363-364,370,376
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f580050830683882f0aaf7a598c006f41fd3602",
+  "prompts": {},
+  "sessions": {
+    "s_8f7e454fd520f9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c703b9f1-de31-41e8-a7ad-dd2bec129717",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_915fd62092b65e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "add63f88-9512-482b-b602-3ff166bc8120",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
