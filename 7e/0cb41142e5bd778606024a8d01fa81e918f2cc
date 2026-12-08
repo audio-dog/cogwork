@@ -1,0 +1,18 @@
+packages/claude-code/src/harness-environment.test.ts
+  h_46518a29d4dd91 113-116
+packages/claude-code/src/harness-host.test.ts
+  h_46518a29d4dd91 165-171,218-228
+packages/claude-code/src/harness.ts
+  h_46518a29d4dd91 345-348
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e0cb41142e5bd778606024a8d01fa81e918f2cc",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
