@@ -1,0 +1,29 @@
+packages/contracts/src/workflow-diagnostic.ts
+  s_abae6fbce41eaf::t_6ef2e5503ac5b0 39
+packages/contracts/src/workflow-validation.test.ts
+  s_6e783914a1558c::t_4edd5b2c36d02e 331-334,587-607
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "34479f72f3ae0360dffd10c87ef6fbb2cfd37b71",
+  "prompts": {},
+  "sessions": {
+    "s_6e783914a1558c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "21ee0c02-ee7e-4d1b-ba49-fc7abd542ab2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
