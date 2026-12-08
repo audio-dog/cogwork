@@ -1,20 +1,11 @@
-import {
-  IssueTrackerType,
-  SourceControlType,
-  type WorkflowCatalogKey,
-  WorkspaceConfig,
-  WorkspaceId,
-} from "@cogwork/contracts";
+import type { WorkflowCatalogKey } from "@cogwork/contracts";
 import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
-import * as Redacted from "effect/Redacted";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import { CredentialStore } from "./credential-store";
 import { GitHubClient } from "./github/client";
 import { configLayer, fetchLayer } from "./github/client-fixtures";
 import { openPullRequestsOf } from "./github/provider-stacks";
@@ -27,12 +18,16 @@ import {
   subscription,
   workspaceId,
 } from "./github/trigger-source-fixtures";
-import { LinearClient, layer as linearClientLayer } from "./linear/client";
+import { LinearClient } from "./linear/client";
 import { issueReadsOf as linearIssueReadsOf } from "./linear/host";
-import { type FakeLinear, type FakeLinearIssue, fakeLinear } from "./linear/request-count-fixtures";
-import type { RegisteredWorkspace } from "./projector";
+import {
+  type FakeLinear,
+  type FakeLinearIssue,
+  fakeLinear,
+  fakeLinearClientLayer,
+  fakeLinearWorkspace,
+} from "./linear/request-count-fixtures";
 import { blockersHaveOpenPullRequestsFilter } from "./provider-trigger-source";
-import * as RequestBudget from "./request-budget";
 import { RequestCaller } from "./request-budget";
 import { countingFetch } from "./testing/provider-request-counting";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
@@ -46,6 +41,8 @@ const changedItems = [20, 240, 480];
 const label = "ready-for-agent";
 
 const isLabelled = (number: number) => number % 20 === 0;
+const everyItem = () => true;
+const pastTwoPollsOfRollingPages = (open: number) => open * 3;
 const blockersOf = (number: number) => (number % 40 === 0 ? [number - 1] : []);
 const createdAtOf = (number: number) => fixtureStartMillis + number * 1_000;
 const itemNumbers = (open: number) => Array.from({ length: open }, (_, index) => index + 1);
@@ -73,18 +70,22 @@ const pushedWithComment = (item: FakeGitHubItem): FakeGitHubItem => ({
 
 const linearIdentifier = (number: number) => `AUD-${number}`;
 
-const linearIssue = (number: number): FakeLinearIssue => ({
-  identifier: linearIdentifier(number),
-  createdAtMillis: createdAtOf(number),
-  updatedAtMillis: createdAtOf(number),
-  labels: isLabelled(number) ? [label] : [],
-  blockerIds: blockersOf(number).map(linearIdentifier),
-  comments: 1,
-  commentedAtMillis: createdAtOf(number),
-});
+const linearIssue =
+  (labelled: (number: number) => boolean) =>
+  (number: number): FakeLinearIssue => ({
+    identifier: linearIdentifier(number),
+    createdAtMillis: createdAtOf(number),
+    updatedAtMillis: createdAtOf(number),
+    labels: labelled(number) ? [label] : [],
+    blockerIds: blockersOf(number).map(linearIdentifier),
+    comments: 1,
+    commentedAtMillis: createdAtOf(number),
+  });
 
-const linearIssues = (open: number): FakeLinear =>
-  new Map(itemNumbers(open).map((number) => [linearIdentifier(number), linearIssue(number)] as const));
+const linearIssues = (open: number, labelled: (number: number) => boolean): FakeLinear =>
+  new Map(
+    itemNumbers(open).map((number) => [linearIdentifier(number), linearIssue(labelled)(number)] as const),
+  );
 
 const commented = (issue: FakeLinearIssue): FakeLinearIssue => ({
   ...issue,
@@ -151,41 +152,21 @@ const githubScenario = Effect.fn("ProviderRequestCounts.githubScenario")(functio
   return { nextPoll, counted: github.counted, change: github.change } satisfies Scenario;
 });
 
-const linearWorkspace: RegisteredWorkspace = {
-  source: "test",
-  repository: "acme/example",
-  contributions: [],
-  config: WorkspaceConfig.make({
-    id: WorkspaceId.make("linear-workspace"),
-    displayName: "Linear workspace",
-    checkoutPath: "/repos/linear",
-    issueTracker: { type: IssueTrackerType.make("linear"), connectionId: "unbound", teams: ["AUD"] },
-    sourceControl: { type: SourceControlType.make("github"), connectionId: "unbound" },
-    linearHistory: false,
-  }),
-};
-
-const linearCredentials = Layer.merge(
-  Layer.mock(CredentialStore, {
-    bearerToken: () => Effect.succeed({ source: "env", token: Redacted.make("token"), identity: null }),
-  }),
-  RequestBudget.layer,
-);
-
-const linearFake = Effect.fn("ProviderRequestCounts.linearFake")(function* (open: number) {
-  const linear = linearIssues(open);
+const linearFake = Effect.fn("ProviderRequestCounts.linearFake")(function* (
+  open: number,
+  labelled: (number: number) => boolean,
+) {
+  const linear = linearIssues(open, labelled);
   const transport = countingFetch(fakeLinear(linear));
   vi.stubGlobal("fetch", transport.fetch);
   const changeItems = () => changeEach(linear, changedItems.map(linearIdentifier), commented);
-  const client = yield* Effect.provide(LinearClient, Layer.provide(linearClientLayer, linearCredentials));
+  const client = yield* Effect.provide(LinearClient, fakeLinearClientLayer);
   return { client, counted: transport.counted, change: Effect.sync(changeItems) };
 });
 
-const totalOf = (counts: ReadonlyArray<number>) => counts.reduce((total, count) => total + count, 0);
-
 const readyForAgent = [{ id: "label", value: label }];
 
-const trackerWorkspaces = { github: workspaceId, linear: linearWorkspace.config.id };
+const trackerWorkspaces = { github: workspaceId, linear: fakeLinearWorkspace.config.id };
 
 const trackerSubscriptions = (system: "github" | "linear", filters: ReadonlyArray<WorkflowCatalogKey>) =>
   [
@@ -216,33 +197,36 @@ const githubTracker = (filters: ReadonlyArray<WorkflowCatalogKey>) => (open: num
 
 const linearTracker = (filters: ReadonlyArray<WorkflowCatalogKey>) =>
   Effect.fn("ProviderRequestCounts.linearTracker")(function* (open: number) {
-    const linear = yield* linearFake(open);
+    const linear = yield* linearFake(open, isLabelled);
     const github = yield* githubFake(open);
     const source = trackerTriggerSourceOf(
       "linear",
       linearIssueReadsOf(linear.client),
       openPullRequestsOf(github.client),
-      Effect.succeed({ workspaces: [linearWorkspace], failures: [] }),
+      Effect.succeed({ workspaces: [fakeLinearWorkspace], failures: [] }),
       null,
     );
     const { nextPoll } = yield* observedPolls(source, trackerSubscriptions("linear", filters));
     return {
       nextPoll,
-      counted: Effect.all([linear.counted, github.counted], { concurrency: 1 }).pipe(Effect.map(totalOf)),
+      counted: Effect.all([linear.counted, github.counted], { concurrency: 1 }).pipe(
+        Effect.map(([linearCount, githubCount]) => linearCount + githubCount),
+      ),
       change: Effect.andThen(linear.change, github.change),
     } satisfies Scenario;
   });
 
-const linearLabelledReads = Effect.fn("ProviderRequestCounts.linearLabelledReads")(function* (open: number) {
-  const linear = yield* linearFake(open);
-  return {
-    nextPoll: linearIssueReadsOf(linear.client)
-      .openItemsWithLabel(linearWorkspace, label)
-      .pipe(Effect.provideService(RequestCaller, "trigger-poll"), Effect.orDie, Effect.as(null)),
-    counted: linear.counted,
-    change: linear.change,
-  } satisfies Scenario;
-});
+const linearLabelledReads = (labelled: (number: number) => boolean, openOf: (open: number) => number) =>
+  Effect.fn("ProviderRequestCounts.linearLabelledReads")(function* (open: number) {
+    const linear = yield* linearFake(openOf(open), labelled);
+    return {
+      nextPoll: linearIssueReadsOf(linear.client)
+        .openItemsWithLabel(fakeLinearWorkspace, label)
+        .pipe(Effect.provideService(RequestCaller, "trigger-poll"), Effect.orDie, Effect.as(null)),
+      counted: linear.counted,
+      change: linear.change,
+    } satisfies Scenario;
+  });
 
 type ScenarioOf = (open: number) => Effect.Effect<Scenario, never, Scope.Scope>;
 
@@ -268,7 +252,18 @@ const budgets: ReadonlyArray<{
     quiet: 3,
     perChange: 4,
   },
-  { source: "the Linear labelled reads", scenario: linearLabelledReads, quiet: 1, perChange: 0 },
+  {
+    source: "the Linear labelled reads of 25 labelled issues",
+    scenario: linearLabelledReads(isLabelled, (open) => open),
+    quiet: 1,
+    perChange: 0,
+  },
+  {
+    source: "the Linear labelled reads of 1,500 labelled issues, past two polls of rolling pages",
+    scenario: linearLabelledReads(everyItem, pastTwoPollsOfRollingPages),
+    quiet: 9,
+    perChange: 0,
+  },
 ];
 
 afterEach(() => {
@@ -277,7 +272,7 @@ afterEach(() => {
 
 describe("provider request counts", () => {
   it.effect.each(budgets)(
-    "$source costs $quiet requests on a quiet poll at 500 and at 1,000 open items",
+    "$source costs $quiet requests on a quiet poll and $perChange more for each change, the same at twice the items",
     ({ scenario, quiet, perChange }) =>
       Effect.gen(function* () {
         yield* TestClock.setTime(pollStartMillis);
