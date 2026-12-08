@@ -44,7 +44,7 @@ const freeClaim = Effect.fn("CrashRecovery.freeClaim")(function* (
   found: FoundAt,
 ) {
   yield* (yield* Coordination).release(item, claim);
-  yield* Metric.update(claimsFreed, 1);
+  yield* Metric.update(Metric.withAttributes(claimsFreed, { found }), 1);
   yield* Effect.logWarning("freed a Claim that no job held", {
     operation: claim.operation,
     claimedAtMillis: claim.claimedAtMillis,

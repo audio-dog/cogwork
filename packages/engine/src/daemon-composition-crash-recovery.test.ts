@@ -188,7 +188,7 @@ describe("daemon composition", () => {
           claim: view.claim,
           gate: view.gate(triage)._tag,
           lines: yield* freedClaimLines(),
-          freed: (yield* Metric.value(claimsFreed)).count,
+          freed: (yield* Metric.value(Metric.withAttributes(claimsFreed, { found: "heartbeat" }))).count,
         },
         {
           afterOneTick: 1000,
