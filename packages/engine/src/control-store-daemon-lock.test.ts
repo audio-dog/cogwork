@@ -6,7 +6,6 @@ import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Path from "effect/Path";
 import { TestClock } from "effect/testing";
 
 import { ControlStoreInUse, daemonLockLayer } from "./control-store-boot";
@@ -50,9 +49,7 @@ layer(NodeServices.layer)((it) => {
   it.effect("keeps the daemon lock through the store boot's schema lock", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const { dir } = yield* temporaryStore();
-      const storePath = path.join(yield* fs.realPath(dir), "control.db");
+      const { storePath } = yield* temporaryStore();
 
       const health = yield* holdDaemonLock(storePath).pipe(Effect.andThen(storeAt(storePath)), Effect.scoped);
 
