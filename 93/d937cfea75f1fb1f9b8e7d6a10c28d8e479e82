@@ -1,0 +1,41 @@
+packages/engine/src/issue-tracker-router.test.ts
+  s_abae6fbce41eaf::t_fdc9e54aaee821 107,288
+packages/engine/src/issue-tracker.ts
+  s_abae6fbce41eaf::t_2e6e31b617a8b1 43-45
+packages/engine/src/linear/change-stamp.test.ts
+  s_31da072ac5c712::t_2f39aa2f2fa30a 1-75
+packages/engine/src/linear/client-issue-mapping.ts
+  s_abae6fbce41eaf::t_ab52fd82e3d6ad 30,90-96,111
+packages/engine/src/linear/client-queries.ts
+  s_abae6fbce41eaf::t_891e83da159b09 65-67,287
+packages/engine/src/linear/client-schemas.ts
+  s_abae6fbce41eaf::t_430f0e7b3c5976 79-81
+packages/engine/src/linear/host.ts
+  s_abae6fbce41eaf::t_4813329210c84a 144
+packages/engine/src/linear/request-count-fixtures.ts
+  s_abae6fbce41eaf::t_5bcd818add0dde 1-173
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "93d937cfea75f1fb1f9b8e7d6a10c28d8e479e82",
+  "prompts": {},
+  "sessions": {
+    "s_31da072ac5c712": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "849d0e8d-c3a7-4ded-a194-f656fcb47df2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
