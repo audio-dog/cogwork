@@ -137,6 +137,7 @@ const stopWithJobInFlight = (
     yield* TestClock.adjust("1 second");
     yield* Deferred.await(scenario.started);
     const claimBefore = (yield* coordination.read(issue)).claim;
+    assert.isNotNull(claimBefore);
 
     yield* stop(daemon);
     yield* Fiber.await(daemon);
@@ -163,7 +164,6 @@ describe("daemon composition", () => {
       );
 
       assert.isTrue(jobStopped);
-      assert.isNotNull(claimBefore);
       assert.deepStrictEqual(claimAfter, claimBefore);
     }),
   );

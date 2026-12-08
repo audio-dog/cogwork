@@ -88,6 +88,15 @@ const symlinkedFile = Effect.fn("test.symlinkedFile")(function* () {
   return { linkPath, storePath };
 });
 
+const symlinkedMissingFile = Effect.fn("test.symlinkedMissingFile")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const { dir, storePath } = yield* temporaryStore("data.db");
+  const linkPath = path.join(dir, "control.db");
+  yield* fs.symlink(storePath, linkPath);
+  return { linkPath, storePath };
+});
+
 const symlinkedDirectory = Effect.fn("test.symlinkedDirectory")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -99,6 +108,7 @@ const symlinkedDirectory = Effect.fn("test.symlinkedDirectory")(function* () {
 
 const spellings = [
   { alias: "a symlink to the store file", make: symlinkedFile },
+  { alias: "a symlink to a store file that does not exist yet", make: symlinkedMissingFile },
   { alias: "a symlink to a store directory without the store file", make: symlinkedDirectory },
 ];
 
