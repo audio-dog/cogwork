@@ -1,0 +1,25 @@
+packages/engine/GLOSSARY-daemon.md
+  s_2f6d17bd4a6e99::t_b05c599dba9a25 9-12
+packages/engine/src/control-store-boot.ts
+  s_2f6d17bd4a6e99::t_cf6bcff806681b 5,10,12-13,25-31,75-86,323-369
+packages/engine/src/control-store-daemon-lock.test.ts
+  s_2f6d17bd4a6e99::t_10593d4f65164e 1-69
+packages/engine/src/daemon.ts
+  s_2f6d17bd4a6e99::t_eeddba0e8bbdb1 13,42,119-120,124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "23f55d45f70944fe358d61901f7286c2d8a61468",
+  "prompts": {},
+  "sessions": {
+    "s_2f6d17bd4a6e99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4fa1d93-94a7-43d6-9f8d-3b7d9d89507c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
