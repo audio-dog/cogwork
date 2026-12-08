@@ -180,6 +180,7 @@ export const coordinationClaimEvents = sqliteTable(
   },
   (table) => [
     index("coordination_claim_events_item_sequence").on(table.workItem, desc(table.sequence)),
+    index("coordination_claim_events_by_action").on(table.by, table.action),
     check("coordination_claim_events_action", sql`${table.action} IN ('claim', 'release')`),
     check(
       "coordination_claim_events_shape",
