@@ -9,6 +9,7 @@ import {
   RunId,
   SessionId,
   StackedOn,
+  WorkflowCatalogKey,
   WorkflowOperation,
   WorkItemId,
   WorkItemRef,
@@ -321,6 +322,39 @@ describe("Run preparation", () => {
     }).pipe(
       Effect.provideService(RequestCaller, "run-critical"),
       Effect.provide(testLayer([], { stackedOn })),
+      Effect.scoped,
+    ),
+  );
+
+  it.effect.each([
+    {
+      name: "the Engine owns the push of an Operation without the stack Tools",
+      actions: [],
+      owner: "engine" as const,
+    },
+    {
+      name: "the agent owns the push of an Operation with the stack Tools",
+      actions: [{ entry: WorkflowCatalogKey.make("github.agent-publishes-pull-request"), parameters: [] }],
+      owner: "agent" as const,
+    },
+  ])("$name", ({ actions, owner }) =>
+    Effect.gen(function* () {
+      const preparation = yield* makeRunPreparation;
+      const prepared = yield* input(null);
+
+      yield* preparation.prepare({
+        ...prepared,
+        operation: { ...prepared.operation, transitions: [{ when: [], actions, handOff: null }] },
+      });
+
+      const ensured = yield* Ref.get(yield* EnsuredCheckouts);
+      assert.deepStrictEqual(
+        ensured.map((options) => options?.pushOwner),
+        [owner],
+      );
+    }).pipe(
+      Effect.provideService(RequestCaller, "run-critical"),
+      Effect.provide(testLayer([])),
       Effect.scoped,
     ),
   );

@@ -17,6 +17,7 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import { evaluateCommand } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
@@ -170,6 +171,7 @@ const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
     outputWorkspaces: [WorkspaceId.make("cogwork"), WorkspaceId.make("other")],
     harness: HarnessPreflight.Passed(passedHarness),
     workspaceCheckout: "/worktrees/42",
+    workspaceBaseBranch: "develop",
     worktreeSetup: [],
     instructions: {
       layers: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
@@ -532,22 +534,44 @@ describe("resolveRunPlan", () => {
     }),
   );
 
+  const publishingFacts = Effect.fn("RunPlanResolutionTest.publishingFacts")(function* () {
+    const facts = yield* issueFacts();
+    const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
+    return {
+      ...facts,
+      operation: {
+        ...facts.operation,
+        transitions: [{ when: [], actions: [{ entry: publishEntry, parameters: [] }], handOff: null }],
+      },
+      catalog: {
+        ...facts.catalog,
+        entries: facts.catalog.entries.slice(0, 1).map((entry) => ({ ...entry, key: publishEntry })),
+      },
+    } satisfies RunPlanFacts;
+  });
+
+  it.effect.each([
+    { name: "an Operation with the stack Tools", facts: publishingFacts, pushToBase: "deny" },
+    { name: "an Operation without the stack Tools", facts: issueFacts, pushToBase: "allow" },
+  ])("decides a push to the Workspace base branch for $name", ({ facts, pushToBase }) =>
+    Effect.gen(function* () {
+      const plan = resolvedPlan(yield* facts());
+      const decide = (command: string) =>
+        evaluateCommand(command, { commands: { deny: [...plan.sandbox.commands.deny] }, default: "allow" });
+
+      assert.deepStrictEqual(
+        [decide("git push origin HEAD:develop"), decide("git push origin 42")],
+        [pushToBase, "allow"],
+      );
+    }),
+  );
+
   it.effect(
     "rejects the Run Plan when the Operation publishes its pull request on a Harness with no Tools",
     () =>
       Effect.gen(function* () {
-        const facts = yield* issueFacts();
-        const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
         const publishing = {
-          ...facts,
-          operation: {
-            ...facts.operation,
-            transitions: [{ when: [], actions: [{ entry: publishEntry, parameters: [] }], handOff: null }],
-          },
-          catalog: {
-            ...facts.catalog,
-            entries: facts.catalog.entries.slice(0, 1).map((entry) => ({ ...entry, key: publishEntry })),
-          },
+          ...(yield* publishingFacts()),
           harness: HarnessPreflight.Passed({ ...passedHarness, projectedMembers: [] }),
         } satisfies RunPlanFacts;
 

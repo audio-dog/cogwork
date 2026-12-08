@@ -41,6 +41,7 @@ import { SessionStore } from "./session-store";
 import { SourceControlProvider } from "./source-control";
 import { type GatedMcpServer, ToolGate } from "./tool-gate";
 import { runWorkItemOf, runWorkspaceOf, type TriggerAdmission } from "./trigger-observation-admission";
+import { actionEntryFor } from "./workflow-action-registry";
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { WorktreeManager } from "./worktree";
 import type { WorktreeError } from "./worktree-error";
@@ -65,6 +66,13 @@ const runItemId = WorkItemRef.match({
   ScheduleInstant: () => WorkItemId.make("#workflow"),
   FanOutChild: () => WorkItemId.make("#workflow"),
 });
+
+const pushOwnerOf = (operation: WorkflowOperation) => {
+  const hasStackTools = operation.transitions.some(({ actions }) =>
+    actions.some(({ entry }) => actionEntryFor(entry)?.tools.includes("publish-pull-request")),
+  );
+  return hasStackTools ? "agent" : "engine";
+};
 
 const worktreeBlocked = ({ reason, branch, path, operation, unmergedPaths }: WorktreeError): ParkReason =>
   ParkReason.cases.WorktreeBlocked.make(
@@ -268,6 +276,7 @@ export const make = Effect.gen(function* () {
     branch: BranchName | null,
     resume: boolean,
     startPoint: BranchName | undefined,
+    operation: WorkflowOperation,
   ) {
     if (workspace === null) {
       const path = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-workflow-" });
@@ -287,7 +296,7 @@ export const make = Effect.gen(function* () {
     const checkout = yield* worktrees.ensure(workspace, item, {
       branch,
       startPoint,
-      pushOwner: "engine",
+      pushOwner: pushOwnerOf(operation),
       resume,
     });
     return { path: checkout.path, branch, operationInProgress: checkout.operationInProgress } as const;
@@ -374,6 +383,7 @@ export const make = Effect.gen(function* () {
       input.branch,
       resumedSession !== null,
       view.stackedOn?.headBranch,
+      operation,
     ).pipe(Effect.mapError(refusedCheckout));
     const session =
       resumedSession ??

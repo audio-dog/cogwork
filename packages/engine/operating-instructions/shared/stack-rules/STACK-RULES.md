@@ -1,8 +1,11 @@
 # Stack rules
 
-These rules apply when this Run publishes its pull request with the `publish-pull-request` tool.
-They say what a stack is, how the tool reports a stack failure, and the only GitHub writes that you
-can make to correct one.
+These rules apply when this Run has the stack Tools: `stack-state`, `publish-pull-request`,
+`restack-pull-request`, and `verify-publication`. They say what a stack is, how you read it, how you
+choose the base, and the writes that you can make. ADR 0045 is their source.
+
+The Engine gives you facts and Tools. You decide where your pull request goes. The Tools act, and
+GitHub is the authority for the position of each pull request.
 
 ## What a stack is
 
@@ -11,13 +14,12 @@ is the head branch of the pull request below it. An open pull request that is in
 of one.
 
 **Your pull request** is the pull request in this repository whose head branch is this Run's
-branch. Each other pull request is a different pull request.
+branch. The **connected account** is the GitHub account of the Run's GitHub Connection. A pull
+request that a different account opened is **another person's pull request**.
 
-When the Work item is **stacked on** a pull request, the Engine cut this branch from the head branch
-of that pull request. Your pull request targets that branch, and it goes on the top of the
-stack, directly above that pull request. When that pull request merged, your pull request targets
-the base that it merged into. When the Work item is stacked on no pull request, your pull request
-targets the Workspace base branch. The tool knows the correct base and names it in each failure.
+The Engine cut this branch from a default start point: the head branch of the top that it found at
+the Claim, or the Workspace base branch. The start point is a hint, not a decision. The stack can
+change after the Claim. Read the stack with `stack-state` before you publish.
 
 ## Read the stack with `stack-state`
 
@@ -39,52 +41,139 @@ tool writes nothing and decides nothing. It returns:
 
 When a read fails, the tool returns `status: "failed"` and the `reason`.
 
-## How the tool reports a stack failure
+## Choose the base
 
-On a failure the tool returns `status: "failed"`, the `step` that failed, and the `reason`. Two
-failures are stack failures:
+The base of your pull request comes from `stack-state`. Never use a base branch that `stack-state`
+does not name. In these rules, `<base>` is the base of your pull request. Before your pull request
+opens, choose `<base>` with the table below. When it is open, the table tells if its base is still
+correct.
 
-| Failure             | `step`  | `reason`                                                                           |
-| ------------------- | ------- | ---------------------------------------------------------------------------------- |
-| Wrong base          | `base`  | `the open pull request #<n> has base <found>, but the expected base is <expected>` |
-| Refused stack entry | `stack` | `GitHub refused the stack write (<status>): <cause>`                               |
+| `stack-state` shows | `<base>`                                                                                     |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| No stacks           | `workspaceBaseBranch`                                                                        |
+| One stack           | The `headBranch` of its `top`                                                                |
+| Two stacks          | The `headBranch` of the top of the joined line, after you [join the lines](#join-two-stacks) |
 
-A different `base` or `stack` reason is not a failure that you can correct. For example, the pull
-request below has a different head branch, it closed without a merge, it is not the top of its stack,
-or your pull request is already in a different stack. Report it.
+Run `git fetch origin <base>` before you use `origin/<base>`.
 
-## The writes that you can make
+When `branchBehindTop` of your stack is more than zero, the top moved after the Engine cut this
+branch. Merge `origin/<base>` into your branch and resolve the conflicts before you run the gate.
 
-Before a write, read the state with `gh pr view` and `gh api` (a `GET` call). Make a write only on
-your pull request, and only when the read shows that it corrects the failure:
+## Publish with `publish-pull-request`
 
-| Write                        | Command                                                                           | Use it when                                                                                                                               |
-| ---------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Change the base              | `gh pr edit <n> --base '<expected>'`                                              | The tool reports a wrong base.                                                                                                            |
-| Open it again                | `gh pr reopen <n>`                                                                | Your pull request is closed without a merge.                                                                                              |
-| Add it to the top of a stack | `gh api -X POST repos/<owner>/<repo>/stacks/<stack>/add -F 'pull_requests[]=<n>'` | The tool reports a refused stack entry, your pull request has the correct base, and the pull request below is the top of stack `<stack>`. |
+The tool is the normal push path. It pushes this branch, then opens or updates its pull request on
+the base, and places it in the stack of the pull request below. Its input:
 
-A refused stack entry with status `409` means that a different request is changing the stack. Make
-no write for it: call the tool again.
+- `title` and `body`: required when the tool opens a pull request.
+- `base`: optional. When you do not name one, the tool takes the top of the one stack of the
+  blockers, or else the Workspace base branch. Name the base that you chose.
+- `force`: optional. `force: true` pushes with a lease. The lease refuses the push when the remote
+  branch has a commit that this branch never held or that the last fetch did not see. The tool never
+  force pushes the Workspace base branch.
+
+The tool refuses another person's pull request, and a pull request that is already in a different
+stack, and changes nothing. It returns a value, also on a failure:
+
+- `status: "published"` gives the pull request `number`, `url`, `base`, `stack`, and `created`.
+- `status: "failed"` gives the `step` that failed, the `reason`, and the steps that it `reached`.
+- `status: "rate-limited"` gives the `step`, the `reason`, and the time `retryAt`.
+
+| `step`   | What to do                                                                                                                                        |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `input`  | Correct the title or the body, and call the tool again.                                                                                           |
+| `base`   | Read `stack-state` again, choose the base again, and call the tool again with that base.                                                          |
+| `stack`  | A `409` status means that a different request changes the stack: call the tool again. For a different reason, read `stack-state` again.           |
+| `push`   | Run `git fetch origin <branch>`. Merge the new remote commits into your branch. When you judge that a force push is necessary, use `force: true`. |
+| `author` | Another person's pull request is in the way. Follow [Another person's pull request](#another-persons-pull-request).                               |
+
+For a `rate-limited` result, do not wait for the reset. Put the step, the reason, and `retryAt` in
+your summary, and return your result.
+
+Correct one failure one time. When the tool returns the same failure after your correction, stop: put
+the step and the reason in your summary and return your result.
+
+## Move a pull request with `restack-pull-request`
+
+The tool moves one open pull request of the connected account. It changes the base to the base that
+you name, and places the pull request on the top of the stack of the pull request below. It takes the
+Branch lease of the pull request's branch while it acts. It writes a comment on the pull request that
+says what moved, with your `reason`. Its input is `pullRequest`, `base`, and `reason`.
+
+The tool refuses another person's pull request, a base whose line holds another person's pull
+request, and a pull request that is already in a different stack. GitHub takes a pull request out of
+a stack only when it unstacks the whole stack.
+
+You can move your pull request at any time, also after review has started.
+
+## Join two stacks
+
+When the pull requests of the blockers are in two lines, you can join the lines into one with
+`restack-pull-request`:
+
+1. Read `stack-state`. Each pull request in the two lines must have `byConnectedAccount: true` and
+   `sameRepository: true`. When one pull request does not, do not join. Follow
+   [Another person's pull request](#another-persons-pull-request).
+2. Choose the lower line and the upper line. The lower line stays in place.
+3. Call `restack-pull-request` for the bottom pull request of the upper line. Its base is the
+   `headBranch` of the top of the lower line.
+4. Read `stack-state` again. Then choose the base of your pull request.
+
+When the upper line is a GitHub stack (its `stack` is not `null`), the tool refuses at step `stack`:
+GitHub takes a pull request out of a stack only when it unstacks the whole stack. Never unstack from
+the shell. Stop, and report `stuck` with the two stacks and their tops in your summary.
+
+A moved pull request can conflict with its new base. Do not change its branch in this Run: its own
+follow-up Run integrates the base.
+
+## Push from the shell
+
+The shell is the fallback when the tools cannot do what is necessary.
+
+- Push only this Run's branch. The Run holds the Branch lease of this branch, and of no other branch.
+- A plain push: `git push origin <branch>`.
+- A force push always has a lease: `git push --force-with-lease=<branch>:<commit> origin <branch>`.
+  `<commit>` is the commit of `origin/<branch>` that you read last. Never use `--force`, `-f`, or a
+  `+` refspec.
+- Never push to `main`, to the Workspace base branch, or to the branch of another person's pull
+  request. Never delete a branch with a push.
+
+After a push from the shell, call `publish-pull-request`. The tool places the pull request and writes
+the record of what was done.
+
+## Write a comment when you move your pull request
+
+When you change the base of your pull request or force push it, and the pull request was open before
+this Run, write a comment on it that says what moved and why. `restack-pull-request` writes this
+comment for you. For a different move, use `gh pr comment <n> --body '<comment>'`. Put
+`<!-- cogwork:agent-note -->` in the comment.
+
+## Another person's pull request
+
+Never write to another person's pull request: no push, no base change, no comment, and no stack write.
+A write to it is a separate session that a person does. You can publish your pull request on top of
+another person's pull request.
+
+When another person's pull request is in the way, stop and report `stuck`. Your summary is the note to
+the person who owns the Workspace: name the pull request, its author, and the write that a person must
+make.
 
 ## The writes that you never make
 
 - Never merge a pull request.
 - Never approve a pull request.
-- Never close a pull request.
+- Never close a pull request, and never open again a pull request that closed without a merge.
 - Never delete a branch.
-- Never unstack a pull request, and never use the `gh stack` extension.
-- Never write to a different pull request. The pull request below yours is a different pull request.
-- Never push, and never change a branch or a ref in a different way. The tool does each push.
+- Never use the `gh stack` extension.
+- Never unstack a pull request.
 
-These rules apply to each command: `gh pr`, `gh api` with REST or GraphQL, and each other tool.
+These rules apply to each command: `git`, `gh pr`, `gh api` with REST or GraphQL, and each other tool.
 
-## After a write
+## Before you end
 
-List each write in your Run summary: the command, the pull request number, and the failure that
-caused it. Then call the `publish-pull-request` tool again. The tool, not your write, gives the
-result.
+Call `verify-publication`. It returns `published` when the Work item has an open pull request in a
+stack that holds the open pull requests of its blockers, above each of them. It returns
+`unpublished` with the reason when it does not. Correct an `unpublished` result one time, then call
+the tool again. When the result is still `unpublished`, put the reason in your summary.
 
-Correct one failure one time. When the tool returns the same failure after your correction, or when
-no write above corrects the failure, stop: put the step and the reason in your summary and return
-your result.
+List each write in your Run summary: each push, each base change, each stack write, and each comment,
+with the pull request number and the reason.

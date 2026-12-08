@@ -45,6 +45,7 @@ import type { GitOperationInProgress } from "./git";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
+import { pushToBranchRules } from "./stacked-command-rules";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerEventPayload } from "./trigger-source";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
@@ -114,6 +115,7 @@ export interface RunPlanFacts {
   readonly catalog: WorkflowCatalog;
   readonly outputWorkspaces: ReadonlyArray<WorkspaceId>;
   readonly workspaceCheckout: string | null;
+  readonly workspaceBaseBranch: string | null;
   readonly worktreeSetup: ReadonlyArray<string>;
   readonly instructions: AssembledContext;
   readonly previousResultIssues: string | null;
@@ -263,6 +265,16 @@ export const readyWorktreeSetup = (
   return Result.fail(RunPlanRejection.WorktreeSetupUndeclared({ workspace: workspace.config.displayName }));
 };
 
+const sandboxCommands = (
+  { operation, workspaceBaseBranch }: RunPlanFacts,
+  toolNeeds: ReadonlySet<EngineToolName>,
+) => {
+  const agentPushes = workspaceBaseBranch !== null && toolNeeds.has("publish-pull-request");
+  if (!agentPushes) return operation.commands;
+  const deny = new Set([...operation.commands.deny, ...pushToBranchRules(workspaceBaseBranch)]);
+  return { ...operation.commands, deny: [...deny] };
+};
+
 const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
   const { admission, operation, instructions } = facts;
   const prose = workContextProse(facts);
@@ -334,7 +346,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     sandbox: RunPlanSandbox.make({
       workspace: facts.workspaceCheckout,
       policy: operation.permissionProfile,
-      commands: operation.commands,
+      commands: sandboxCommands(facts, toolNeeds),
       connections: operation.connections,
     }),
     persistence: RunPlanPersistence.make({ sessionKind: harness.sessionKind }),

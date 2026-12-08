@@ -12,18 +12,27 @@ export const codingCommandRules = {
   ],
 };
 
-const gitRefWriteFlags = ["-X", "--method", "-f", "-F", "--field", "--raw-field", "--input"];
+const wordEnds = ["", " *", ";*"];
 
-const gitRefWriteRules = gitRefWriteFlags.flatMap((flag) => [
-  `*gh api*git/refs* ${flag}*`,
-  `*gh api* ${flag}*git/refs*`,
-]);
+const gitPushWord = (word: string) => wordEnds.map((end) => `*git push*${word}${end}`);
+
+export const pushToBranchRules = (branch: string) => [
+  ...[" ", ":", "/"].flatMap((before) => gitPushWord(`${before}${branch}`)),
+  ...wordEnds.map((end) => `*gh api*/heads/${branch}${end}`),
+];
+
+const unleasedOrDeletingPushRules = [
+  ...[" --force", " -f", " --delete", " -d", " --prune", " --mirror", " --all"].flatMap(gitPushWord),
+  "*git push* +*",
+  "*git push* :*",
+];
 
 export const stackedCommandRules = {
   allow: [],
   deny: [
     ...codingCommandRules.deny,
-    "*git push*",
+    ...unleasedOrDeletingPushRules,
+    ...pushToBranchRules("main"),
     "*gh stack*",
     "*gh api*/merge*",
     "*gh api*mergePullRequest*",
@@ -35,9 +44,6 @@ export const stackedCommandRules = {
     "*gh api*CLOSED*",
     "*gh api*DELETE*",
     "*gh api*deleteRef*",
-    "*gh api*createRef*",
-    "*gh api*updateRef*",
-    ...gitRefWriteRules,
     "*gh api*unstack*",
   ],
 };
