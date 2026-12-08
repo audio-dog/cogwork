@@ -1,0 +1,21 @@
+packages/engine/src/github/pull-request-read-plan.ts
+  s_2bed3e47b6034a::t_6b7dafac8bcc26 34-37,39
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_2bed3e47b6034a::t_6b7dafac8bcc26 35,211-224,226-227
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "62cb5a6242bcf2ca9b49592ba1dff0743cb06076",
+  "prompts": {},
+  "sessions": {
+    "s_2bed3e47b6034a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4c94cf40-e6db-4d83-a9c4-05567530c3ee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
