@@ -51,7 +51,13 @@ import {
   trustedAuthor,
 } from "./client";
 import { machineAuthored, trustedBotFeedback } from "./feedback";
-import { behindMergedConditions, behindMergedKey, pullRequestBelowOf } from "./pull-request-behind-merged";
+import {
+  behindMergedConditions,
+  behindMergedKey,
+  type PollStackReads,
+  pollStackReadsOf,
+  pullRequestBelowOf,
+} from "./pull-request-behind-merged";
 import { feedbackOf, readPullRequestProse } from "./pull-request-prose";
 import {
   baseTipReadsOf,
@@ -167,6 +173,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   trust: AuthorTrust,
   actorLogin: string,
   readPort: TriggerReadPort | undefined,
+  stackReads: PollStackReads,
   kept?: KeptRead,
   baseTip?: string,
 ) {
@@ -230,7 +237,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     ...(conflict === null
       ? []
       : [{ entry: conflictsKey, parameters: [], cause: Cause.cases.Unknown.make({}), ...conflict }]),
-    ...(yield* behindMergedConditions(client, target, selected, pull, actorLogin)),
+    ...(yield* behindMergedConditions(client, target, selected, pull, actorLogin, stackReads)),
   ];
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -324,6 +331,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       { concurrency: 1 },
     ),
   );
+  const stackReads = yield* pollStackReadsOf(client, target, openPulls);
   const [observed, failures] = Arr.separate(
     yield* Effect.forEach(
       pulls,
@@ -341,6 +349,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
             trust,
             actorLogin,
             readPort,
+            stackReads,
             rolling.numbers.has(pull.number) ? undefined : kept.get(pull.number),
             baseTips.get(pull.baseRef),
           ),
@@ -404,10 +413,23 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   );
   const now = yield* Clock.currentTimeMillis;
   const trust = trustedAuthor(client, target, actorLogin);
+  const stackReads = yield* pollStackReadsOf(client, target, pulls);
   const observed = yield* Effect.forEach(
     pulls.filter(({ number }) => number === ref.number),
     (pull) =>
-      readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, actorLogin, readPort),
+      readPull(
+        client,
+        target,
+        workspace,
+        selected,
+        pull,
+        now,
+        seenConflicts,
+        trust,
+        actorLogin,
+        readPort,
+        stackReads,
+      ),
     { concurrency: 1 },
   );
   return itemReportOf(observed.flatMap(({ reports }) => reports));

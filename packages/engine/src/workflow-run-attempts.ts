@@ -4,7 +4,6 @@ import {
   ParkReason,
   type RunId,
   type RunRecord,
-  type StackedOn,
   type TokenUsage,
   WorkflowActionPlan,
   type WorkflowOperationElement,
@@ -39,6 +38,7 @@ import {
 import { RunLedger } from "./run-ledger";
 import { type RunPlanRejection, rejectionReason } from "./run-plan-resolution";
 import { RunRecorder } from "./run-recorder";
+import type { StackSelection } from "./stack-selection";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerObservationStore } from "./trigger-observation-store";
@@ -202,7 +202,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     admission: TriggerAdmission,
     claimed: Ref.Ref<ClaimState>,
     work: ClaimedWork,
-    stackedOn?: StackedOn,
+    stackSelection?: StackSelection,
   ) =>
     Effect.acquireRelease(
       observationStore.putAll([admission]).pipe(
@@ -210,7 +210,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
           coordination.claim(admission.event.key, {
             operation: work.key,
             lineage: admission.lineage,
-            stackedOn,
+            stackSelection,
           }),
         ),
         Effect.tap(() => Ref.set(claimed, work)),

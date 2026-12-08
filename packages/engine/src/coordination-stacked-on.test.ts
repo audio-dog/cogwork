@@ -1,5 +1,4 @@
 import {
-  BranchName,
   Cause,
   LineageId,
   keyOf,
@@ -32,6 +31,7 @@ import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { emptyService, type PullRequestState, SourceControlProvider } from "./source-control";
+import { StackSelection } from "./stack-selection";
 import { runCriticalCaller } from "./testing/request-caller";
 import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 
@@ -49,7 +49,7 @@ const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#14
 const operation = { workflow: "implement", operation: "operation" };
 const lineage = { root: LineageId.make("issue:1463"), parent: null, hop: 0 };
 const pullRequest = 1450;
-const stackedOn = { pullRequest, headBranch: BranchName.make("1450"), stack: null };
+const stackSelection = StackSelection.cases.StackedOn.make({ pullRequest, headBranch: "1450", stack: null });
 const branches = { headBranch: "1450", baseBranch: "main" };
 const stackedOnClosed = CoordinationGate.Parked({
   reason: ParkReason.cases.StackedOnClosed.make({ pullRequest }),
@@ -123,7 +123,7 @@ const claimStackedItem = () =>
     yield* TestClock.setTime(1);
     const coordination = yield* Coordination;
     yield* coordination.observe(issue, "issue:1463", Cause.cases.Unknown.make({}));
-    return yield* coordination.claim(issue, { operation, lineage, stackedOn });
+    return yield* coordination.claim(issue, { operation, lineage, stackSelection });
   });
 
 const releasedStackedItem = () =>

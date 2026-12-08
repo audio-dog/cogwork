@@ -3,7 +3,6 @@ import {
   Priority,
   RunPlanWorkContextProse,
   RunSubject,
-  type StackedOn,
   WorkflowAvailability,
   type WorkflowCatalogEntry,
   WorkflowCatalogKey,
@@ -202,7 +201,7 @@ export const ItemRead = Data.taggedEnum<ItemRead>();
 export type Recheck = Data.TaggedEnum<{
   Matches: {
     readonly workContext: RunPlanWorkContextProse | undefined;
-    readonly stackedOn: StackedOn | undefined;
+    readonly stackSelection: StackSelection | undefined;
   };
   Ended: { readonly reason: string };
   Waiting: { readonly reason: string };

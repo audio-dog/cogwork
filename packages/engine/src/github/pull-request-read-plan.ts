@@ -2,6 +2,7 @@ import type { WorkspaceId } from "@cogwork/contracts";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
 import { fullPassPolls } from "../provider-trigger-source";
+import type { PullRequestStack } from "../source-control";
 import type { RawPull } from "./client";
 
 interface CheckFacts {
@@ -41,6 +42,13 @@ export const mergeabilityComputed = (mergeableState: string | null) =>
 
 export const baseTipReadsOf = (pulls: ReadonlyArray<RawPull>) => [
   ...new Set(pulls.flatMap(({ baseRef }) => (baseRef === undefined ? [] : [baseRef]))),
+];
+
+export const hasPullRequestBelow = (stack: PullRequestStack | null | undefined): stack is PullRequestStack =>
+  stack != null && stack.position >= 2;
+
+export const stackReadsOf = (pulls: ReadonlyArray<RawPull>) => [
+  ...new Set(pulls.flatMap(({ stack }) => (hasPullRequestBelow(stack) ? [stack.number] : []))),
 ];
 
 export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull, baseTip: string | undefined) => {
