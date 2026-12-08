@@ -1,0 +1,21 @@
+apps/cli/src/rpc.test.ts
+  s_2f6d17bd4a6e99::t_54baa1322cb0d6 2,29,180-186,396-428
+apps/cli/src/rpc.ts
+  s_2f6d17bd4a6e99::t_bcd95a3dc761ee 21,30,64-85,94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f2bc169105d18f4f3206809cdf1cfa45c21470fc",
+  "prompts": {},
+  "sessions": {
+    "s_2f6d17bd4a6e99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4fa1d93-94a7-43d6-9f8d-3b7d9d89507c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
