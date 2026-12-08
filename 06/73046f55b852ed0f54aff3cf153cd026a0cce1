@@ -1,0 +1,27 @@
+apps/cli/src/rpc.ts
+  s_2f6d17bd4a6e99::t_2b353693d4d7ba 71,79
+packages/engine/GLOSSARY-daemon.md
+  s_2f6d17bd4a6e99::t_157f4696e8eaad 10
+packages/engine/src/control-store-boot.ts
+  s_2f6d17bd4a6e99::t_1cab33292b524e 84-92,331,334-336,352-357,360-362
+packages/engine/src/control-store-daemon-lock.test.ts
+  s_2f6d17bd4a6e99::t_621f6851d65498 8-9,14,16-18,50,55-69,79-80
+packages/engine/src/daemon.ts
+  s_2f6d17bd4a6e99::t_db17f4ef706c22 120-134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0673046f55b852ed0f54aff3cf153cd026a0cce1",
+  "prompts": {},
+  "sessions": {
+    "s_2f6d17bd4a6e99": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e4fa1d93-94a7-43d6-9f8d-3b7d9d89507c",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
