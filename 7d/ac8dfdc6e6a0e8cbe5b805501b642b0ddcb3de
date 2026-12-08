@@ -1,0 +1,19 @@
+packages/engine/src/run-access.test.ts
+  s_06ca209a72ce64::t_205903bda9ef6c 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7dac8dfdc6e6a0e8cbe5b805501b642b0ddcb3de",
+  "prompts": {},
+  "sessions": {
+    "s_06ca209a72ce64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7572753a-802f-4d3e-866a-b2f62474922b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
