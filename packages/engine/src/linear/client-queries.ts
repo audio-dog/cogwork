@@ -62,6 +62,9 @@ const coordinationFields = `
         nodes { id body createdAt user { id } }
       }`;
 
+const changeStampFields = `
+      latestComment: comments(last: 1, orderBy: createdAt) { nodes { createdAt } }`;
+
 const issuesSelection = (coordination: string) => `
   issues(filter: $filter, first: ${issuePageSize}, after: $after) {
     nodes {${issueFields}${coordination}
@@ -281,7 +284,7 @@ const teamQuery = <S extends Schema.Top & { readonly DecodingServices: never }>(
 
 export const teamMetaQuery = teamQuery(MetaTeamNode, metaSelection);
 export const teamLabelQuery = teamQuery(LabelTeamNode, labelSelection, ", $label: String!");
-export const teamIssuesQuery = teamQuery(IssuesTeamNode, issuesSelection(""), issuesArgs);
+export const teamIssuesQuery = teamQuery(IssuesTeamNode, issuesSelection(changeStampFields), issuesArgs);
 export const coordinatedTeamIssuesQuery = teamQuery(
   IssuesTeamNode,
   issuesSelection(coordinationFields),
