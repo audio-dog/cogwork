@@ -2,6 +2,8 @@
 
 The local gate of the [Stacked implement agent](INSTRUCTIONS.md). The gate runs in three stages, in order: checks, one review round, then one build.
 
+In this gate, `<base>` is the base that you chose from `stack-state` as [`stack-rules/STACK-RULES.md`](stack-rules/STACK-RULES.md#choose-the-base) tells. Choose it before the checks, and run `git fetch origin <base>`.
+
 ## Checks
 
 Before review, run all four from a clean run:
@@ -26,11 +28,11 @@ Commit the checked implementation with `/git-master` before review, but do not p
 
 Dispatch three reviews **in parallel**, each with a clean context: the diff and nothing from this conversation. All report; none edits code.
 
-Capture the diff before you dispatch: run `git diff $(git merge-base HEAD origin/<base branch>)..HEAD` and paste its full output into every reviewer prompt as the review scope. A reviewer subagent can be unable to run shell commands. If it rebuilds the diff from the files, it reviews code that was there before your change.
+Capture the diff before you dispatch: run `git diff $(git merge-base HEAD origin/<base>)..HEAD` and paste its full output into every reviewer prompt as the review scope. A reviewer subagent can be unable to run shell commands. If it rebuilds the diff from the files, it reviews code that was there before your change.
 
 Give every reviewer the proposal's Review requirements as mandatory focus. They can strengthen a review; they never remove one of these three reviewers, and the security review always runs.
 
-- **`/code-review`** — invoke it intact. Fixed point: the merge-base with the base branch. Spec source: this work item, including its body, thread, and the triage proposal's requirements digest. Add `~/.agents/rules/*` to the repo's documented standards sources. It owns standards, the smell baseline, and spec fidelity, and numbers every finding (`S1`, `SP1`, …).
+- **`/code-review`** — invoke it intact. Fixed point: the merge-base with `origin/<base>`. Spec source: this work item, including its body, thread, and the triage proposal's requirements digest. Add `~/.agents/rules/*` to the repo's documented standards sources. It owns standards, the smell baseline, and spec fidelity, and numbers every finding (`S1`, `SP1`, …).
 - **minimalist** — review over-engineering and needless code. Give it `test-value/TEST-VALUE.md`, next to these Operating Instructions, and the work item so it judges added tests and scope creep against the real requirement.
 - **security-auditor** — review every diff.
 
@@ -51,7 +53,7 @@ Green checks plus a green build is the bar. **The one failure compatible with pu
 Take each failure the gate reports and:
 
 1. Commit your work first, so the base run cannot lose it.
-2. Find the base commit: `git merge-base HEAD origin/<base branch>`.
+2. Find the base commit: `git merge-base HEAD origin/<base>`.
 3. Check that commit out detached in this same worktree. Call the `worktree-setup` tool when your diff touched a manifest or a lockfile, then run the same command and capture the output. Then return to the engine's branch, and call the `worktree-setup` tool again if you called it at the base — a detached base checkout is a measurement, and the branch rule in [`INSTRUCTIONS.md`](INSTRUCTIONS.md) still holds.
 4. Compare by **identity**, not by color: the same test and assertion, the same file and lint rule, the same type error at the same symbol. A suite red before and red now is not a match, and a failure whose message moved is a new failure.
 

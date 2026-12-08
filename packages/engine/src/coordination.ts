@@ -295,11 +295,17 @@ interface ClaimInput {
   readonly stackSelection?: StackSelection;
 }
 
+export interface ActiveClaim {
+  readonly item: WorkItemRef;
+  readonly claim: ClaimType;
+}
+
 interface CoordinationAuthority {
   readonly read: (ref: WorkItemRef) => Effect.Effect<CoordinationLedger, CoordinationError>;
   readonly stackedOnIn: (
     workspace: WorkspaceId,
   ) => Effect.Effect<ReadonlyArray<StackedOnRecord>, CoordinationError>;
+  readonly activeClaimsBy: (claimant: string) => Effect.Effect<ReadonlyArray<ActiveClaim>, CoordinationError>;
   readonly claim: (
     ref: WorkItemRef,
     claim: ClaimType,
@@ -338,6 +344,7 @@ export interface CoordinationService {
   readonly stackedOnIn: (
     workspace: WorkspaceId,
   ) => Effect.Effect<ReadonlyArray<StackedOnRecord>, CoordinationError>;
+  readonly activeClaimsByUs: Effect.Effect<ReadonlyArray<ActiveClaim>, CoordinationError>;
   readonly claim: (ref: WorkItemRef, input: ClaimInput) => Effect.Effect<ClaimType, CoordinationError>;
   readonly release: (ref: WorkItemRef, claim: ClaimType) => Effect.Effect<void, CoordinationError>;
   readonly recordAttempt: (
@@ -452,6 +459,7 @@ export const makeCoordination = (
     fold,
     read,
     stackedOnIn: (workspace) => control.stackedOnIn(workspace),
+    activeClaimsByUs: control.activeClaimsBy(claimant),
     claim,
     release: (ref, record) => authority(ref).release(ref, record),
     recordAttempt,
@@ -470,6 +478,7 @@ export const makeCoordination = (
 const unavailableAuthority = (error: CoordinationError): CoordinationAuthority => ({
   read: () => Effect.fail(error),
   stackedOnIn: () => Effect.fail(error),
+  activeClaimsBy: () => Effect.fail(error),
   claim: () => Effect.fail(error),
   release: () => Effect.fail(error),
   recordAttempt: () => Effect.fail(error),

@@ -12,18 +12,41 @@ export const codingCommandRules = {
   ],
 };
 
-const gitRefWriteFlags = ["-X", "--method", "-f", "-F", "--field", "--raw-field", "--input"];
+const branchStarts = [" ", ":", "/", "'", '"'];
 
-const gitRefWriteRules = gitRefWriteFlags.flatMap((flag) => [
-  `*gh api*git/refs* ${flag}*`,
-  `*gh api* ${flag}*git/refs*`,
-]);
+const wordEnds = ["", " *", ";*", "'*", '"*'];
+
+const gitPushWord = (word: string) => wordEnds.map((end) => `*git push*${word}${end}`);
+
+const pushToBranchRules = (branch: string) => [
+  ...branchStarts.flatMap((start) => gitPushWord(`${start}${branch}`)),
+  ...wordEnds.map((end) => `*gh api*/heads/${branch}${end}`),
+];
+
+const unleasedOrDeletingPushWords = [
+  " --force",
+  " -f",
+  " -fu",
+  " -uf",
+  " --force-with-lease",
+  " --delete",
+  " -d",
+  " --prune",
+  " --mirror",
+  " --all",
+];
+
+export const agentPushRules = (workspaceBaseBranch: string) => [
+  ...unleasedOrDeletingPushWords.flatMap(gitPushWord),
+  "*git push* +*",
+  ...pushToBranchRules("main"),
+  ...pushToBranchRules(workspaceBaseBranch),
+];
 
 export const stackedCommandRules = {
   allow: [],
   deny: [
     ...codingCommandRules.deny,
-    "*git push*",
     "*gh stack*",
     "*gh api*/merge*",
     "*gh api*mergePullRequest*",
@@ -37,7 +60,7 @@ export const stackedCommandRules = {
     "*gh api*deleteRef*",
     "*gh api*createRef*",
     "*gh api*updateRef*",
-    ...gitRefWriteRules,
+    "*gh api*git/refs*force=true*",
     "*gh api*unstack*",
   ],
 };

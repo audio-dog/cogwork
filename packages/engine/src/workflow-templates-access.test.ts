@@ -1,10 +1,33 @@
+import { RunPlanSandbox, type WorkflowTemplate } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
-import { evaluateCommand } from "@tanstack/ai-sandbox";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 
+import { CredentialStore } from "./credential-store";
+import { resolveRunAccess } from "./run-access";
 import { stackedCommandRules } from "./stacked-command-rules";
+import { gateDecision } from "./tools/policy";
 import { temporaryStore, withWorkflows } from "./workflow-fixtures";
+
+const operationPolicy = (templates: ReadonlyArray<WorkflowTemplate>, template: string, operation: string) => {
+  const found = templates
+    .find(({ id }) => id === template)
+    ?.document.operations.find(({ id }) => id === operation);
+  if (!found) return Effect.die(`no template Operation ${template}/${operation}`);
+  return resolveRunAccess(
+    RunPlanSandbox.make({
+      workspace: null,
+      policy: found.permissionProfile,
+      commands: found.commands,
+      connections: [],
+    }),
+    null,
+  ).pipe(
+    Effect.map(({ policy }) => policy),
+    Effect.provide(Layer.mock(CredentialStore, {})),
+  );
+};
 
 layer(NodeServices.layer)((it) => {
   it.effect("grants coding and stacked Operations the GitHub Connection and their deny lists", () =>
@@ -60,7 +83,7 @@ layer(NodeServices.layer)((it) => {
       );
       const decisions = [
         ["gh pr merge 12 --squash", "deny"],
-        ["git push && gh pr merge 12", "deny"],
+        ["true && gh pr merge 12", "deny"],
         ["gh pr review 12 --approve", "deny"],
         ["gh pr review 12 -a", "deny"],
         ["gh pr close 12", "deny"],
@@ -68,20 +91,21 @@ layer(NodeServices.layer)((it) => {
         ["gh repo delete audio-dog/cogwork", "deny"],
         ["gh secret set TOKEN", "deny"],
         ["GH_TOKEN=x gh auth token", "deny"],
+        ["true & gh pr merge 12", "deny"],
+        ["echo | gh pr merge 12", "deny"],
+        ["(gh pr merge 12)", "deny"],
+        ["! gh pr merge 12", "deny"],
+        ["FOO=1 gh pr merge 12", "deny"],
+        ["if true; then gh pr merge 12; fi", "deny"],
         ["gh pr review 12 --comment -b 'Fixed.'", "allow"],
         ["gh pr view 12 --json mergeable", "allow"],
       ] as const;
+      const codingPolicy = yield* operationPolicy(templates, "github-coding-pipeline", "implement");
       assert.deepStrictEqual(
-        decisions.map(([command]) =>
-          evaluateCommand(command, { commands: { deny: [...coding.commands.deny] }, default: "allow" }),
-        ),
+        decisions.map(([command]) => gateDecision(codingPolicy, "bash", command)),
         decisions.map(([, decision]) => decision),
       );
       const stackedDecisions = [
-        ["git push", "deny"],
-        ["git push origin 1452-stacked", "deny"],
-        ["pnpm test && git push", "deny"],
-        ["cd repo; git push --force-with-lease", "deny"],
         ["git commit -m 'feat: x'", "allow"],
         ["gh pr comment 12 -b 'Fixed.'", "allow"],
         ["gh pr edit 12 --base 1452-stacked", "allow"],
@@ -90,6 +114,20 @@ layer(NodeServices.layer)((it) => {
         ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=open", "allow"],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/add -F 'pull_requests[]=12'", "allow"],
         ["gh api 'repos/audio-dog/cogwork/stacks?pull_request=11'", "allow"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F sha=abc", "allow"],
+        ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "allow"],
+        [
+          "gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F sha=abc -F force=true",
+          "deny",
+        ],
+        [
+          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
+          "deny",
+        ],
+        [
+          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
+          "deny",
+        ],
         [
           "gh api repos/audio-dog/cogwork/commits/4f2a9c1/pulls --jq '.[] | select(.merged_at) | .number'",
           "allow",
@@ -128,32 +166,10 @@ layer(NodeServices.layer)((it) => {
         ],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
         ["gh stack unstack", "deny"],
-        ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F force=true", "deny"],
-        [
-          "gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked -X PATCH -F sha=abc -F force=true",
-          "deny",
-        ],
-        ["gh api --method PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
-        ["gh api -X PATCH -F force=true repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --input body.json", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --field sha=abc", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --raw-field sha=abc", "deny"],
-        [
-          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
-          "deny",
-        ],
-        [
-          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
-          "deny",
-        ],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "allow"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/my-feature-fix --jq .object.sha", "allow"],
       ] as const;
+      const stackedPolicy = yield* operationPolicy(templates, "github-stacked-implement", "implement");
       assert.deepStrictEqual(
-        stackedDecisions.map(([command]) =>
-          evaluateCommand(command, { commands: { deny: [...stackedCommandRules.deny] }, default: "allow" }),
-        ),
+        stackedDecisions.map(([command]) => gateDecision(stackedPolicy, "bash", command)),
         stackedDecisions.map(([, decision]) => decision),
       );
     }),

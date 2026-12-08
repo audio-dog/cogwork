@@ -328,6 +328,10 @@ const diagnosticCases: ReadonlyArray<DiagnosticCase> = [
       );
     },
   },
+  {
+    code: "anchored-deny-rule",
+    produce: () => codesOf(replaceOperation({ commands: { allow: [], deny: ["gh pr merge*"] } })),
+  },
 ];
 
 describe("Workflow Operation decoding", () => {
@@ -577,6 +581,27 @@ describe("Workflow validator", () => {
 
     assert.deepStrictEqual(itemKindMessages(document), [
       "Action github.add-label in Operation review acts only on github.issue, but linear.issue reaches it",
+    ]);
+  });
+
+  it("rejects an Operation deny rule that does not start and end with *", () => {
+    const denyDiagnostics = (deny: ReadonlyArray<string>) =>
+      validateWorkflow(replaceOperation({ commands: { allow: ["gh pr view*"], deny } }), baseCatalog);
+
+    assert.deepStrictEqual(denyDiagnostics(["*gh pr merge*"]), []);
+    assert.deepStrictEqual(denyDiagnostics(["gh pr merge*", "*gh pr merge"]), [
+      {
+        code: "anchored-deny-rule",
+        class: "malformed",
+        location: { trigger: null, operation: operation.id, question: null, choice: null, field: "commands" },
+        message: `Operation ${operation.id} has deny rule gh pr merge*, which must start and end with * to match anywhere in a command`,
+      },
+      {
+        code: "anchored-deny-rule",
+        class: "malformed",
+        location: { trigger: null, operation: operation.id, question: null, choice: null, field: "commands" },
+        message: `Operation ${operation.id} has deny rule *gh pr merge, which must start and end with * to match anywhere in a command`,
+      },
     ]);
   });
 

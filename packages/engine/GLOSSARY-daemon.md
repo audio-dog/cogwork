@@ -45,7 +45,7 @@ The scheduler's graceful stop: it picks no further candidates and gives the runs
 _Avoid_: Shutdown (the whole process exit, of which this is one step), quiesce, graceful kill
 
 **Crash recovery**:
-The boot pass that runs once before the Scheduler first dispatches. Each Run still `running` from a daemon that stopped without draining is marked `crashed`, the Claim this daemon holds on its item is released so the item is admitted again, and three crashed Runs in a row since the last handback park the item `exhausted` (ADR 0036).
+The boot pass that runs once before the Scheduler first dispatches. Each Run still `running` from a daemon that stopped without draining is marked `crashed`, and three crashed Runs in a row since the last handback park the item `exhausted`. An `interrupted` Run is not a crash. Then the pass frees every Claim that this daemon's claimant holds, whatever the status of the item's Run, because no Run of this process is in flight yet. The freed item is admitted again, and the pass logs each Claim it frees (ADR 0036).
 _Avoid_: Claim recovery (the fixed pipeline's sweep, deleted), drain (the graceful stop, the mirror image of this)
 
 **Candidate**:

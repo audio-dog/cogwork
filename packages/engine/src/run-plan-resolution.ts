@@ -42,13 +42,17 @@ import * as Struct from "effect/Struct";
 
 import type { AssembledContext } from "./context-assembler";
 import type { GitOperationInProgress } from "./git";
+import type { HarnessCapabilityProfile } from "./harness";
 import type { RegisteredWorkspace } from "./projector";
 import { resourceReferencesOf } from "./resource-references";
 import type { PluginMcpServers } from "./run-plan-mcp";
+import { agentPushRules } from "./stacked-command-rules";
+import { enginePushCommands } from "./tools/policy";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerEventPayload } from "./trigger-source";
 import { type EngineToolName, engineToolNames, itemWorkspaceOf } from "./workflow-action-entry";
 import { actionEntryFor } from "./workflow-action-registry";
+import type { EnsureOptions } from "./worktree";
 import { worktreeSetupDeclared } from "./worktree-settings";
 
 export interface PreparedHarness {
@@ -114,6 +118,7 @@ export interface RunPlanFacts {
   readonly catalog: WorkflowCatalog;
   readonly outputWorkspaces: ReadonlyArray<WorkspaceId>;
   readonly workspaceCheckout: string | null;
+  readonly push: { readonly owner: PushOwner; readonly workspaceBaseBranch: string };
   readonly worktreeSetup: ReadonlyArray<string>;
   readonly instructions: AssembledContext;
   readonly previousResultIssues: string | null;
@@ -133,6 +138,18 @@ const actionToolsFor = (operation: WorkflowOperation, catalog: WorkflowCatalog) 
     .flatMap(({ actions }) => actions)
     .filter(({ entry }) => actionKeys.has(entry))
     .flatMap(({ entry }) => actionEntryFor(entry)?.tools ?? []);
+};
+
+export type PushOwner = NonNullable<EnsureOptions["pushOwner"]>;
+
+export const pushOwnerOf = (
+  operation: WorkflowOperation,
+  catalog: WorkflowCatalog,
+  capabilities: HarnessCapabilityProfile | null,
+): PushOwner => {
+  const publishes = actionToolsFor(operation, catalog).includes("publish-pull-request");
+  const enforcesCommands = capabilities?.policyFidelity.commands === "exact";
+  return publishes && enforcesCommands ? "agent" : "engine";
 };
 
 const worktreeToolsFor = ({ operation, worktreeSetup }: RunPlanFacts): ReadonlyArray<EngineToolName> => {
@@ -263,6 +280,16 @@ export const readyWorktreeSetup = (
   return Result.fail(RunPlanRejection.WorktreeSetupUndeclared({ workspace: workspace.config.displayName }));
 };
 
+const pushCommands = {
+  engine: () => enginePushCommands,
+  agent: agentPushRules,
+} satisfies Record<PushOwner, (workspaceBaseBranch: string) => ReadonlyArray<string>>;
+
+const sandboxCommands = ({ operation, push }: RunPlanFacts) => ({
+  ...operation.commands,
+  deny: [...operation.commands.deny, ...pushCommands[push.owner](push.workspaceBaseBranch)],
+});
+
 const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: ReadonlySet<EngineToolName>) => {
   const { admission, operation, instructions } = facts;
   const prose = workContextProse(facts);
@@ -334,7 +361,7 @@ const planOf = (facts: RunPlanFacts, harness: PreparedHarness, toolNeeds: Readon
     sandbox: RunPlanSandbox.make({
       workspace: facts.workspaceCheckout,
       policy: operation.permissionProfile,
-      commands: operation.commands,
+      commands: sandboxCommands(facts),
       connections: operation.connections,
     }),
     persistence: RunPlanPersistence.make({ sessionKind: harness.sessionKind }),
