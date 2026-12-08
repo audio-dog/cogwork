@@ -1,0 +1,56 @@
+docs/research/claude-code-command-rules-in-a-run-live-probes.md
+  s_9f5ff534546a0b::t_3bc44482ac1299 52-54
+  s_35c4c1a2a352f2::t_b524f877493e23 1-51,55-70
+docs/research/claude-code-command-rules-in-a-run.md
+  s_35c4c1a2a352f2::t_78404ad83d63cb 1-21
+docs/research/claude-code-command-rules-in-a-run-results.md
+  s_35c4c1a2a352f2::t_568934e2d6e80f 1-75
+docs/research/claude-code-command-rules-in-a-run-recommendation.md
+  s_35c4c1a2a352f2::t_c7e96a4b3b60b7 16
+  s_35c4c1a2a352f2::t_088bc7a9943b8c 1-15,17-53
+docs/research/claude-code-command-rules-in-a-run-proposed-follow-up-ticket.md
+  s_35c4c1a2a352f2::t_aa3ec272a2357f 44
+  s_35c4c1a2a352f2::t_eed1b4a74efce5 74
+  s_35c4c1a2a352f2::t_f3e85df42cddd3 45-46
+  s_35c4c1a2a352f2::t_46523120f75495 1-43,47-73,75-87
+docs/research/claude-code-command-rules-in-a-run-live-probes-run-scripts.md
+  s_9f5ff534546a0b::t_3bc44482ac1299 1-325
+docs/research/claude-code-command-rules-in-a-run-how-claude-code-matches-a-bash-rule.md
+  s_35c4c1a2a352f2::t_1748564f634434 73-74
+  s_35c4c1a2a352f2::t_cf1c05bb6e106e 1-68,72,75-101
+  s_35c4c1a2a352f2::t_c0836900a2ffad 69-71
+docs/research/claude-code-command-rules-in-a-run-live-probes-setup-scripts.md
+  s_9f5ff534546a0b::t_3bc44482ac1299 1-7,9-201
+  s_9f5ff534546a0b::t_eacf4ea91eeb5e 8
+docs/research/claude-code-command-rules-in-a-run-the-approval-prompt-path.md
+  s_35c4c1a2a352f2::t_6f5dff26fbbb0e 97-98
+  s_35c4c1a2a352f2::t_7011ebeddc0510 1-96,99-103
+docs/research/claude-code-command-rules-in-a-run-sources.md
+  s_35c4c1a2a352f2::t_587b16100f1a84 1-44
+docs/research/claude-code-command-rules-in-a-run-live-probes-settings-and-transcripts.md
+  s_9f5ff534546a0b::t_3bc44482ac1299 1-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b8f537194388c139efb911635e90be5da7b532d2",
+  "prompts": {},
+  "sessions": {
+    "s_35c4c1a2a352f2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "33cb0bbc-6c78-4345-bb4a-cae4800167bc",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9f5ff534546a0b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e21baecd-c057-44c6-97f6-16a91a05403a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
