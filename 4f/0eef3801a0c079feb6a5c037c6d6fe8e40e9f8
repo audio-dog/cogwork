@@ -1,0 +1,55 @@
+packages/contracts/GLOSSARY-coordination.md
+  s_9abd9bb63e8cbe::t_90fffb044f1860 6
+packages/engine/GLOSSARY-daemon.md
+  s_9abd9bb63e8cbe::t_e2d6183bf8b0d6 48
+packages/engine/src/coordination.ts
+  s_9abd9bb63e8cbe::t_055e84bd72689f 297-301,307,346,461,480
+packages/engine/src/crash-recovery.ts
+  s_9abd9bb63e8cbe::t_fdc5c3f382c1ee 1,5,10,27,31-38,40,45,52-64
+packages/engine/src/granola-source-fixtures.ts
+  s_9abd9bb63e8cbe::t_2eeca73f951bdd 81
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_9abd9bb63e8cbe::t_b69502f1e98040 51
+packages/engine/src/trigger-observation-fixtures.ts
+  s_9abd9bb63e8cbe::t_e74f851a3cc273 351
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_9abd9bb63e8cbe::t_dc13329f643595 177
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_9abd9bb63e8cbe::t_840caf7cacb4ad 309
+packages/engine/src/workflow-attention.test.ts
+  s_9abd9bb63e8cbe::t_8d25eee00759a0 102
+packages/engine/src/workflow-run-fixtures.ts
+  s_9abd9bb63e8cbe::t_f1a257db30f4b9 118
+packages/contracts/GLOSSARY-runs.md
+  s_f6e071657757b5::t_92bdcf6e612b96 44-45
+packages/engine/src/coordination-control-store-claims.ts
+  s_f6e071657757b5::t_f51f17dd2f359e 1-84
+packages/engine/src/coordination-control-store.ts
+  s_f6e071657757b5::t_46562a7bbd6d3e 28,30,78-79,398
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  s_f6e071657757b5::t_7be841e7a7acda 13-14,20,27-29,34,40-58,91-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4f0eef3801a0c079feb6a5c037c6d6fe8e40e9f8",
+  "prompts": {},
+  "sessions": {
+    "s_9abd9bb63e8cbe": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ce59f9e8-4577-4bee-a872-b25a7b2e0cca",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f6e071657757b5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4014f436-2234-4ed9-ad42-c64984b48ed7",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
