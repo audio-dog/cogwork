@@ -99,6 +99,7 @@ const admission = (
 const coordinationService = {
   fold,
   stackedOnIn: () => Effect.succeed([]),
+  claimsHeldByUs: Effect.succeed([]),
   read: () =>
     Effect.succeed(
       fold(

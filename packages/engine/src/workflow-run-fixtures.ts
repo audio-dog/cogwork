@@ -115,6 +115,7 @@ const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<Trigg
         fold,
         read,
         stackedOnIn: () => Effect.die("unused"),
+        claimsHeldByUs: Effect.die("unused"),
         claim: (_ref, { stackedOn, ...input }) =>
           Ref.update(claims, (current) => current + 1).pipe(
             Effect.andThen(Ref.update(claimedStacks, (current) => [...current, stackedOn])),

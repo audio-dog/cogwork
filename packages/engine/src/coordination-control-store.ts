@@ -15,10 +15,8 @@ import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
-import type * as SqlConnection from "effect/sql/SqlConnection";
 
 import { ControlStore } from "./control-store";
 import {
@@ -27,11 +25,11 @@ import {
   type CoordinationLedger,
   coordinationFromAuthority,
 } from "./coordination";
+import { claimReads } from "./coordination-control-store-claims";
 import {
-  type DecodedClaimEvent,
+  rowDecoder,
   ParkReasonJson,
   StoredAttempt,
-  StoredClaimEvent,
   StoredHandback,
   StoredObservedRevision,
   StoredPark,
@@ -77,67 +75,8 @@ const makeControlStoreAuthority = () =>
       return yield* coordinationError("unavailable", store.message);
     }
     const sql = yield* SqlClient.SqlClient;
-    const reported = new Set<string>();
-
-    const decoded = Effect.fn("ControlStoreCoordination.decoded")(function* <A>(
-      kind: string,
-      result: Result.Result<A, unknown>,
-    ) {
-      if (Result.isSuccess(result)) return Option.some(result.success);
-      if (!reported.has(kind))
-        yield* Effect.logError("invalid persisted coordination record dropped", { kind });
-      reported.add(kind);
-      return Option.none<A>();
-    });
-
-    const thenDecoded = <A, B>(next: (value: A) => Effect.Effect<Option.Option<B>>) =>
-      Effect.flatMap((value: Option.Option<A>) =>
-        Option.match(value, { onNone: () => Effect.succeedNone, onSome: next }),
-      );
-
-    const decodedRows = <B>(
-      rows: ReadonlyArray<SqlConnection.Row>,
-      decodeRow: (row: SqlConnection.Row) => Effect.Effect<Option.Option<B>>,
-    ) => Effect.forEach(rows, decodeRow, { concurrency: 1 }).pipe(Effect.map(Arr.getSomes));
-
-    const decodeClaim = (row: StoredClaimEvent) =>
-      decoded(
-        "Claim",
-        Schema.decodeUnknownResult(Claim)({
-          by: row.by,
-          claimedAtMillis: row.claimedAtMillis,
-          operation: { workflow: row.workflow, operation: row.operation },
-          lineage: { root: row.lineageRoot, parent: row.lineageParent, hop: row.lineageHop },
-        }),
-      );
-
-    const decodeClaimEvent = Effect.fn("ControlStoreCoordination.decodeClaimEvent")(function* (
-      row: SqlConnection.Row,
-    ) {
-      const decodedEvent = yield* decoded("Claim event", Schema.decodeUnknownResult(StoredClaimEvent)(row));
-      if (Option.isNone(decodedEvent)) return Option.none<DecodedClaimEvent>();
-      const event = decodedEvent.value;
-      if (event.action === "release") return Option.some<DecodedClaimEvent>({ event, claim: null });
-      const claim = yield* decodeClaim(event);
-      return Option.map(claim, (claim): DecodedClaimEvent => ({ event, claim }));
-    });
-
-    const claimEvents = Effect.fn("ControlStoreCoordination.claimEvents")(function* (workItem: string) {
-      const rows = yield* sql`
-      SELECT sequence, action, by, claimed_at_millis AS claimedAtMillis,
-        workflow, operation, lineage_root AS lineageRoot,
-        lineage_parent AS lineageParent, lineage_hop AS lineageHop
-      FROM coordination_claim_events
-      WHERE work_item = ${workItem}
-      ORDER BY sequence DESC
-    `;
-      return yield* decodedRows(rows, decodeClaimEvent);
-    });
-
-    const activeClaim = Effect.fn("ControlStoreCoordination.activeClaim")(function* (workItem: string) {
-      const [latest] = yield* claimEvents(workItem);
-      return latest?.claim ? { event: latest.event, claim: latest.claim } : null;
-    });
+    const { decoded, thenDecoded, decodedRows } = rowDecoder();
+    const { claimEvents, activeClaim, activeClaimsBy } = claimReads(sql, { decoded, decodedRows });
 
     const ensureItem = Effect.fn("ControlStoreCoordination.ensureItem")(function* (workItem: string) {
       const rows = yield* sql`SELECT work_item FROM coordination_items WHERE work_item = ${workItem} LIMIT 1`;
@@ -456,6 +395,7 @@ const makeControlStoreAuthority = () =>
     return {
       read: (ref: WorkItemRef) => safeRead(read(ref)),
       stackedOnIn: (workspace: WorkspaceId) => safeRead(stackedOnIn(workspace)),
+      activeClaimsBy: (claimant: string) => safeRead(activeClaimsBy(claimant)),
       claim: (ref: WorkItemRef, record: Claim, stackedOn?: StackedOn) =>
         write(sql.withTransaction(claim(ref, record, stackedOn))),
       release: (ref: WorkItemRef, record: Claim) => write(release(ref, record)),
