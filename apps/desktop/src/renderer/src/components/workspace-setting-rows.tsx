@@ -15,7 +15,7 @@ import { Textarea } from "@cogwork/ui/components/textarea";
 import { Link } from "@tanstack/react-router";
 
 import type { WorkspaceRecordDraft } from "../features/workspace-record";
-import { useWorkspaceRecord, WorkspaceRecordProvider } from "./workspace-record-context";
+import { useWorkspaceRecord, WorkspaceRecordProvider } from "./workspace-record-provider";
 import { AssigneeAllowlistRow, LinearTeamsRow, PriorityFieldRow } from "./workspace-setting-tracker-choices";
 
 type DraftTextField = {

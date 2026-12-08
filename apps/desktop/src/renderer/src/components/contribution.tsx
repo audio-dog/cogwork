@@ -8,7 +8,7 @@ import { Badge } from "@cogwork/ui/components/badge";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiErrorWarningLine } from "@remixicon/react";
-import { createContext, type ReactNode, use } from "react";
+import { type ReactNode, use } from "react";
 
 import {
   Authority,
@@ -23,7 +23,6 @@ import {
   scopeKey,
 } from "../features/configuration-model";
 import {
-  type DroppedRow,
   diagnosticsOf,
   displayedEnablement,
   enableScopeFor,
@@ -32,33 +31,7 @@ import {
   viewOf,
 } from "../features/configuration-resolve";
 import { useConfiguration } from "./configuration-provider";
-import type { RowStatus } from "./customize-list";
-
-interface ContributionState {
-  readonly contribution: ContributionRecord;
-  readonly on: boolean;
-  readonly failed: boolean;
-  readonly status: RowStatus;
-  readonly diagnostics: readonly DroppedRow[];
-  readonly spread: readonly string[];
-  readonly writing: boolean;
-}
-
-interface ContributionActions {
-  readonly setEnabled: (enabled: boolean) => void;
-}
-
-interface ContributionMeta {
-  readonly target: ScopeRef | undefined;
-}
-
-interface ContributionContextValue {
-  readonly state: ContributionState;
-  readonly actions: ContributionActions;
-  readonly meta: ContributionMeta;
-}
-
-const ContributionContext = createContext<ContributionContextValue | null>(null);
+import { ContributionContext, type ContributionContextValue } from "./contribution-context";
 
 export function useContribution() {
   const value = use(ContributionContext);

@@ -38,7 +38,7 @@ import type { ReactNode } from "react";
 import { githubPriorityFieldsAtom, issueTrackerPeopleAtom, linearTeamsAtom } from "../daemon/atoms";
 import { daemonFailureMessage } from "../features/daemon-failure";
 import type { WorkspaceRecordDraft } from "../features/workspace-record";
-import { useWorkspaceRecord } from "./workspace-record-context";
+import { useWorkspaceRecord } from "./workspace-record-provider";
 
 const trackerConnection = (draft: WorkspaceRecordDraft, connections: readonly Connection[]) =>
   connections.find(({ id }) => id === draft.issueTrackerConnectionId)?.id ?? "unbound";

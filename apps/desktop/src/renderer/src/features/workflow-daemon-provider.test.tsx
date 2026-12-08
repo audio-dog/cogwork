@@ -33,7 +33,8 @@ import { createRoot } from "react-dom/client";
 import type { CogworkBridge, DesktopNotificationStatus } from "../../../shared/ipc";
 import { Configuration } from "../components/configuration-provider";
 import { DaemonAtomRpc } from "../daemon/atoms";
-import { ActivitySessionContext, initialActivitySession } from "./activity-session";
+import { initialActivitySession } from "./activity-session";
+import { ActivitySessionContext } from "./activity-session-context";
 import { DaemonWorkflowProvider, useWorkflowSession } from "./workflow-session";
 import { buttonNamed } from "./workflow-session-fixtures";
 

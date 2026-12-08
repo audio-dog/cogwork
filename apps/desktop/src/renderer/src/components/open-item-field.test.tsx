@@ -16,7 +16,8 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { createRoot } from "react-dom/client";
 
 import { workflowAttentionAtom } from "../daemon/atoms";
-import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
+import { initialActivitySession } from "../features/activity-session";
+import { ActivitySessionContext } from "../features/activity-session-context";
 import { rightPanelAtom, useRightPanelStore } from "../store/right-panel";
 import { settle } from "../testing/settle";
 import { ItemTab } from "./item-tab";

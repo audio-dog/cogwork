@@ -14,7 +14,8 @@ import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { createRoot } from "react-dom/client";
 
-import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
+import { initialActivitySession } from "../features/activity-session";
+import { ActivitySessionContext } from "../features/activity-session-context";
 import { settle } from "../testing/settle";
 import { AttentionList } from "./attention-rail";
 

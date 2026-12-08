@@ -18,7 +18,7 @@ import {
   pickKey,
   useOperationOutcomes,
   useOutcome,
-} from "./operation-outcomes-context";
+} from "./operation-outcomes-provider";
 import { CatalogAppIcon, appOf, CatalogMenu, ParameterMenu } from "./workflow-catalog-menu";
 
 const encodeParameters = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));

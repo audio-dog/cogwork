@@ -15,7 +15,7 @@ import { useAtom, useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-
 import { useUpdateEffect } from "@react-hookz/web";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import { useConfiguration } from "../components/configuration-provider";
 import {
@@ -31,6 +31,7 @@ import { useActivitySession } from "./activity-session";
 import { authorityLabel, type Contribution } from "./configuration-model";
 import { DesktopNotificationCoordinator } from "./desktop-notifications";
 import { reportRendererError } from "./report-error";
+import { type WorkflowSessionValue, WorkflowSessionContext } from "./workflow-session-context";
 import { workspaceStateLabel } from "./workspace-record";
 
 export interface WorkflowClient {
@@ -100,14 +101,6 @@ export const needChoices = (
     (need, index, needs) => needs.findIndex(({ identity }) => identity === need.identity) === index,
   );
 };
-
-interface WorkflowSessionValue {
-  readonly state: WorkflowSessionState;
-  readonly actions: WorkflowClient;
-  readonly meta: { readonly unreadable: ReadonlyArray<{ readonly id: string; readonly message: string }> };
-}
-
-const WorkflowSessionContext = createContext<WorkflowSessionValue | null>(null);
 
 export function WorkflowProvider({
   value,

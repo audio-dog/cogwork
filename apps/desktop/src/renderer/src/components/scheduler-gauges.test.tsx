@@ -2,7 +2,8 @@ import { initialBoard, type SchedulerStats, WorkspaceId } from "@cogwork/contrac
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { ActivitySessionContext, initialActivitySession } from "../features/activity-session";
+import { initialActivitySession } from "../features/activity-session";
+import { ActivitySessionContext } from "../features/activity-session-context";
 import { PausedBanner, SchedulerControls } from "./scheduler-gauges";
 
 const workspaceId = "01a1a28e-b763-7ccb-9208-2b284d962dae";
