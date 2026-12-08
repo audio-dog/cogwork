@@ -1,0 +1,24 @@
+apps/cli/src/ledger.test.ts
+  h_46518a29d4dd91 4,15,464,478
+packages/engine/src/control-store-boot.ts
+  h_46518a29d4dd91 235,241,318-319,323,351-355,359-360,366,370-375,393-394,396
+packages/engine/src/control-store.ts
+  h_46518a29d4dd91 414
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  h_46518a29d4dd91 15,18,27,126,136,141,151-156,162
+packages/engine/src/daemon.ts
+  h_46518a29d4dd91 14,125,127-133,138
+packages/engine/src/index.ts
+  h_46518a29d4dd91 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2bbb078f029a57c6cc29eef40646fd3c3f965818",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
