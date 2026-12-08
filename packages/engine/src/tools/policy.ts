@@ -15,10 +15,13 @@ export type OwnedToolName = "read" | "write" | "edit" | "bash" | "glob" | "grep"
 // 1. Remove each `\`-newline continuation.
 // 2. Split it into simple commands at each unquoted newline, `;`, `&&` and `||`, but not at `|`.
 // 3. In the full command and in each simple command, collapse each whitespace run to one space and trim.
-// 4. Evaluate the full command and each simple command; the most restrictive decision wins.
-// The full-command pass stays because `*curl*|*sh*` must see the pipe. A rule matches a substring
-// only with a leading and trailing `*`, and the single space in the `rm` rules pins the match to a
-// path boundary so a worktree-relative delete (`rm -rf ./build`) stays allowed.
+// 4. Evaluate the raw command, the full command and each simple command; the most restrictive
+//    decision wins.
+// The full-command pass stays because `*curl*|*sh*` must see the pipe. The raw pass keeps an allow
+// rule from matching across a newline the splitter cannot see (a `'` in a `#` comment or a heredoc
+// opens a quote that never closes), which would otherwise allow more than the raw match did. A rule
+// matches a substring only with a leading and trailing `*`, and the single space in the `rm` rules
+// pins the match to a path boundary so a worktree-relative delete (`rm -rf ./build`) stays allowed.
 export const hardDenyCommands: ReadonlyArray<string> = [
   "*curl*|*sh*",
   "*wget*|*sh*",
@@ -73,7 +76,7 @@ const toolCapability: Record<OwnedToolName, Capability> = {
 
 const fallbackDecision = (profile: SandboxPolicy) => profile.default ?? "ask";
 
-const lineContinuation = /\\\r?\n/g;
+const lineContinuation = "\\\n";
 const shellToken = /'[^']*'?|"(?:\\[\s\S]|[^"\\])*"?|\\[\s\S]|&&|\|\||[;\n]|[^'"\\;&|\n]+|[\s\S]/g;
 const commandSeparators = new Set(["&&", "||", ";", "\n"]);
 const simpleCommandBoundary = "\0";
@@ -87,9 +90,12 @@ const simpleCommands = (command: string) =>
     .map(collapseWhitespace)
     .filter(Boolean);
 
+const removeContinuations = (command: string) =>
+  command.replace(shellToken, (token) => (token === lineContinuation ? "" : token));
+
 const evaluateBash = (command: string, profile: SandboxPolicy) => {
-  const joined = command.replace(lineContinuation, "");
-  const decisions = [collapseWhitespace(joined), ...simpleCommands(joined)].map((part) =>
+  const joined = removeContinuations(command);
+  const decisions = [command, collapseWhitespace(joined), ...simpleCommands(joined)].map((part) =>
     evaluateCommand(part, profile),
   );
   return (["deny", "ask"] as const).find((decision) => decisions.includes(decision)) ?? "allow";

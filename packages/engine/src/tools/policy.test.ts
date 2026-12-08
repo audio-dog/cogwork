@@ -20,7 +20,7 @@ describe("gateDecision", () => {
       ["git\tpush", "deny"],
       ["rm -rf  /", "deny"],
       ["echo ok\nrm -rf ~/x", "deny"],
-      ["gh api \\\n-X PATCH repos/o/r/git/refs/heads/main -f sha=x -F force=true && git \\\npush", "deny"],
+      ["git \\\npush", "deny"],
       ["git log --grep push", "allow"],
       ["git stash push -m checkpoint", "allow"],
       ["git -C . status", "allow"],

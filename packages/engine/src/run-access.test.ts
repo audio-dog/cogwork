@@ -96,6 +96,22 @@ describe("resolveRunAccess", () => {
     }),
   );
 
+  it.effect("never lets an Operation allow rule match a command hidden after a newline", () =>
+    Effect.gen(function* () {
+      const access = yield* resolve({ policy: "read-only", commands: { allow: ["git log*"], deny: [] } });
+      const decisions = [
+        ["git log --oneline", "allow"],
+        ["git log # it's\nrm -rf build", "deny"],
+        ["git log a\\\\\nrm -rf build", "deny"],
+      ] as const;
+
+      assert.deepStrictEqual(
+        decisions.map(([command]) => bash(access, command)),
+        decisions.map(([, decision]) => decision),
+      );
+    }),
+  );
+
   it.effect("gives a github grant the Workspace Connection token as GH_TOKEN and the GitHub domains", () =>
     Effect.gen(function* () {
       const access = yield* resolve({ connections: ["github"] });
