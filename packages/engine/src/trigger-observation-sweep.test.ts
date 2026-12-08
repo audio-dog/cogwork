@@ -174,6 +174,7 @@ describe("TriggerObservation", () => {
       const coordination: CoordinationService = {
         fold,
         stackedOnIn: () => Effect.die("unused"),
+        activeClaimsByUs: Effect.die("unused"),
         read: (ref) =>
           Ref.get(sourceRevisions).pipe(
             Effect.map((revisions) =>

@@ -348,6 +348,7 @@ export const coordinationService = (
 ): CoordinationService => ({
   fold,
   stackedOnIn: () => Effect.die("unused"),
+  activeClaimsByUs: Effect.die("unused"),
   read: () =>
     Effect.all([processed, Ref.get(sourceRevision)], { concurrency: 1 }).pipe(
       Effect.map(([admissions, observedRevision]) =>
