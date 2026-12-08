@@ -1,0 +1,16 @@
+packages/engine/src/control-store-boot.ts
+  h_46518a29d4dd91 12,236-252,322,326,354,358-359,365,369-370,388,390
+packages/engine/src/control-store-daemon-lock.test.ts
+  h_46518a29d4dd91 3,10,12,14,81-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cc58c68221df7a5dd23ddf2bf7c94ae83e71176b",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
