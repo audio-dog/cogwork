@@ -1,0 +1,19 @@
+packages/engine/src/provider-request-counts.test.ts
+  s_abae6fbce41eaf::t_8e86f862ad9837 1-300
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f83d1adcbf020352a88bf502cb22236ac7007b1",
+  "prompts": {},
+  "sessions": {
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
