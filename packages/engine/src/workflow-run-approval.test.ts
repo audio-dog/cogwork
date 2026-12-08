@@ -5,6 +5,7 @@ import {
   WorkflowActionPlanStep,
   WorkflowActionTarget,
   WorkItemId,
+  type WorkItemKey,
   WorkspaceConfig,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
@@ -225,6 +226,59 @@ describe("WorkflowRun", () => {
       if (!notification) return;
       yield* notifications.dismiss(notification.id);
       assert.isEmpty(yield* notifications.list);
+    }).pipe(Effect.provide(requirements), Effect.scoped),
+  );
+
+  it.effect("reports the item in flight whenever its Run or its approved plan releases a Claim", () =>
+    Effect.gen(function* () {
+      const waitingDocument = yield* documentWithTransition({
+        when: [{ question: decodeNode("done"), choice: decodeNode("yes") }],
+        actions: [
+          { entry: waitForApprovalEntry, parameters: [] },
+          { entry: notifyEntry, parameters: [] },
+        ],
+        handOff: null,
+      });
+      const itemsInFlight = yield* Ref.make<Effect.Effect<ReadonlySet<WorkItemKey>>>(
+        Effect.succeed(new Set()),
+      );
+      const heldAtRelease = yield* Ref.make<ReadonlyArray<boolean>>([]);
+      const { runner, observationStore } = yield* testProgram(
+        [
+          {
+            summary: "Ready",
+            stuck: false,
+            answers: { done: "yes" },
+            inputs: { approval_request: "Run this plan", notification: "Original" },
+          },
+        ],
+        {
+          coordination: (service) => ({
+            ...service,
+            release: (ref, claim) =>
+              Ref.get(itemsInFlight).pipe(
+                Effect.flatten,
+                Effect.flatMap((items) =>
+                  Ref.update(heldAtRelease, (held) => [...held, items.has(keyOf(ref))]),
+                ),
+                Effect.andThen(service.release(ref, claim)),
+              ),
+          }),
+        },
+        workflowServiceFor(waitingDocument, [waitForApprovalCatalogEntry]),
+      );
+      yield* Ref.set(itemsInFlight, runner.itemsInFlight);
+      yield* observationStore.putAll([admission]);
+      yield* runner.execute(admission);
+      const plan = yield* (yield* WorkflowActionPlanStore).pending(keyOf(admission.event.key), workflow);
+      if (plan === null) return assert.fail("The Run left no pending plan");
+
+      yield* runner.approve({ item: admission.event.key, attempt: plan.attempt, digest: plan.digest });
+
+      assert.deepStrictEqual(
+        { heldAtRelease: yield* Ref.get(heldAtRelease), afterwards: [...(yield* runner.itemsInFlight)] },
+        { heldAtRelease: [true, true], afterwards: [] },
+      );
     }).pipe(Effect.provide(requirements), Effect.scoped),
   );
 

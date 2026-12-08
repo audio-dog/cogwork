@@ -488,6 +488,7 @@ export const make = (config: SchedulerConfig) =>
       wake,
       awaitIdle: FiberSet.awaitEmpty(jobs),
       drain,
+      draining: Effect.map(Ref.get(stateRef), ({ stopping }) => stopping),
       setScheduling,
       setLimit,
       stats: Ref.get(stateRef),

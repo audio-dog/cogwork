@@ -3,7 +3,7 @@
 Part of the [contracts glossary](./GLOSSARY.md).
 
 **Claim**:
-A coordination record marking an item as being worked: `by`, `claimedAtMillis`, an optional operation, and its **lineage**. Persisted in the Control store for every item, tracker items included (ADR 0036), for its history and its lineage. A Claim is active only as long as the daemon process that took it: the **crash recovery** boot pass frees each Claim that an earlier daemon process held, whatever that process's Run did.
+A coordination record marking an item as being worked: `by`, `claimedAtMillis`, an optional operation, and its **lineage**. Persisted in the Control store for every item, tracker items included (ADR 0036), for its history and its lineage. A Claim is active only as long as a job of the daemon process that took it holds it: **crash recovery** frees each Claim of this daemon's claimant that no job in this process holds, at boot and on each maintenance heartbeat.
 _Avoid_: Lock, lease, reservation
 
 **Attempt record**:
