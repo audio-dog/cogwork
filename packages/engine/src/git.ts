@@ -48,6 +48,13 @@ export interface FetchOptions {
   readonly branches: readonly [string, ...ReadonlyArray<string>];
 }
 
+export interface BranchPush {
+  readonly repoPath: string;
+  readonly remote: string;
+  readonly remoteUrl: string;
+  readonly branch: string;
+}
+
 export interface GitService {
   readonly fetch: (repoPath: string, remote: string, options?: FetchOptions) => Effect.Effect<void, GitError>;
   readonly remoteBranchExists: (
@@ -93,7 +100,8 @@ export interface GitService {
   readonly remoteUrl: (repoPath: string, remote: string) => Effect.Effect<string, GitError>;
   readonly blockPush: (worktreePath: string, remote: string) => Effect.Effect<void, GitError>;
   readonly allowPush: (worktreePath: string, remote: string) => Effect.Effect<void, GitError>;
-  readonly pushBranch: (repoPath: string, remoteUrl: string, branch: string) => Effect.Effect<void, GitError>;
+  readonly pushBranch: (push: BranchPush) => Effect.Effect<void, GitError>;
+  readonly forcePushBranch: (push: BranchPush) => Effect.Effect<void, GitError>;
 }
 
 export const withTransitionLogging = (service: GitService) =>
@@ -131,9 +139,16 @@ export const withTransitionLogging = (service: GitService) =>
       yield* service.allowPush(worktreePath, remote);
       yield* Effect.logInfo("allowed direct Git pushes", { worktreePath, remote });
     }),
-    pushBranch: Effect.fn("Git.pushBranch")(function* (repoPath, remoteUrl, branch) {
-      yield* service.pushBranch(repoPath, remoteUrl, branch);
-      yield* Effect.logInfo("pushed Git branch", { repoPath, branch });
+    pushBranch: Effect.fn("Git.pushBranch")(function* (push) {
+      yield* service.pushBranch(push);
+      yield* Effect.logInfo("pushed Git branch", { repoPath: push.repoPath, branch: push.branch });
+    }),
+    forcePushBranch: Effect.fn("Git.forcePushBranch")(function* (push) {
+      yield* service.forcePushBranch(push);
+      yield* Effect.logInfo("force pushed Git branch with a lease", {
+        repoPath: push.repoPath,
+        branch: push.branch,
+      });
     }),
   }) satisfies GitService;
 

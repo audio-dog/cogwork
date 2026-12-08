@@ -74,33 +74,13 @@ describe("resolveRunAccess", () => {
       const access = yield* resolve({ commands: { allow: [], deny: ["gh pr merge*"] } });
 
       assert.strictEqual(bash(access, "gh pr merge 12 --squash"), "deny");
+      assert.strictEqual(bash(access, "git status && gh pr merge 12"), "deny");
+      assert.strictEqual(bash(access, "echo a\\\\\ngh pr merge 12"), "deny");
       assert.strictEqual(bash(access, "gh pr view 12"), "allow");
+      assert.strictEqual(bash(access, 'echo "done; gh pr merge 12"'), "allow");
       assert.deepStrictEqual(
         hardDeniedCommands.filter((command) => bash(access, command) !== "deny"),
         [],
-      );
-    }),
-  );
-
-  it.effect("denies a push in the full profile, also behind git global options or through send-pack", () =>
-    Effect.gen(function* () {
-      const access = yield* resolve({});
-      const decisions = [
-        ["git push origin b", "deny"],
-        ["true & git push origin b", "deny"],
-        ["git -c http.extraheader=x push https://github.com/o/r.git HEAD:b", "deny"],
-        ["git -C . push origin b", "deny"],
-        ["git --git-dir=.git push origin b", "deny"],
-        ["git send-pack https://github.com/o/r.git b", "deny"],
-        ["git -C . send-pack https://github.com/o/r.git b", "deny"],
-        ["git log --grep push", "allow"],
-        ["git stash push -m checkpoint", "allow"],
-        ["git -C . status", "allow"],
-      ] as const;
-
-      assert.deepStrictEqual(
-        decisions.map(([command]) => bash(access, command)),
-        decisions.map(([, decision]) => decision),
       );
     }),
   );
@@ -113,6 +93,22 @@ describe("resolveRunAccess", () => {
       assert.deepStrictEqual(
         hardDeniedCommands.filter((command) => bash(access, command) !== "deny"),
         [],
+      );
+    }),
+  );
+
+  it.effect("never lets an Operation allow rule match a command hidden after a newline", () =>
+    Effect.gen(function* () {
+      const access = yield* resolve({ policy: "read-only", commands: { allow: ["git log*"], deny: [] } });
+      const decisions = [
+        ["git log --oneline", "allow"],
+        ["git log # it's\nrm -rf build", "deny"],
+        ["git log a\\\\\nrm -rf build", "deny"],
+      ] as const;
+
+      assert.deepStrictEqual(
+        decisions.map(([command]) => bash(access, command)),
+        decisions.map(([, decision]) => decision),
       );
     }),
   );

@@ -61,6 +61,44 @@ export const gitLayer = Layer.effect(
       );
     };
 
+    const trackingRef = ({ remote, branch }: Git.BranchPush) => `refs/remotes/${remote}/${branch}`;
+
+    const pushThenTrack = (push: Git.BranchPush, options: ReadonlyArray<string>) =>
+      runGit(push.repoPath, [
+        "push",
+        ...options,
+        push.remoteUrl,
+        `refs/heads/${push.branch}:refs/heads/${push.branch}`,
+      ]).pipe(
+        Effect.andThen(runGit(push.repoPath, ["update-ref", trackingRef(push), `refs/heads/${push.branch}`])),
+        Effect.asVoid,
+      );
+
+    const staleLease = (branch: string, error: Git.GitError) =>
+      new Git.GitError({
+        command: error.command,
+        message: `the remote branch ${branch} has a commit that the last fetch did not see, so the force push would delete it. Fetch the branch and read that commit before you push again.`,
+        retryable: false,
+      });
+
+    const unseenRemoteTip = (branch: string, tip: string) =>
+      new Git.GitError({
+        command: "git rev-list",
+        message: `the remote branch ${branch} has commit ${tip} that this branch never held, so the force push would delete it. Merge or rebase onto that commit before you push again.`,
+        retryable: false,
+      });
+
+    const requireRemoteTipHeld = (push: Git.BranchPush, tip: string) =>
+      runGit(push.repoPath, ["log", "--walk-reflogs", "--format=%H", `refs/heads/${push.branch}`]).pipe(
+        Effect.flatMap((held) =>
+          runGit(push.repoPath, ["rev-list", "-n", "1", tip, "--not", ...held.split("\n").filter(Boolean)]),
+        ),
+        Effect.filterOrFail(
+          (unheld) => unheld.trim() === "",
+          () => unseenRemoteTip(push.branch, tip),
+        ),
+      );
+
     const gitPath = (worktreePath: string, statePath: string) =>
       runGit(worktreePath, ["rev-parse", "--git-path", statePath]).pipe(
         Effect.map((value) => path.resolve(worktreePath, value.trim())),
@@ -281,9 +319,17 @@ export const gitLayer = Layer.effect(
           ),
           Effect.asVoid,
         ),
-      pushBranch: (repoPath, remoteUrl, branch) =>
-        runGit(repoPath, ["push", remoteUrl, `refs/heads/${branch}:refs/heads/${branch}`]).pipe(
-          Effect.asVoid,
+      pushBranch: (push) => pushThenTrack(push, []),
+      forcePushBranch: (push) =>
+        runGit(push.repoPath, ["rev-parse", "--verify", "--quiet", trackingRef(push)], [0, 1]).pipe(
+          Effect.map((fetched) => fetched.trim()),
+          Effect.tap((tip) => (tip === "" ? Effect.void : requireRemoteTipHeld(push, tip))),
+          Effect.flatMap((tip) =>
+            pushThenTrack(push, [`--force-with-lease=refs/heads/${push.branch}:${tip}`]),
+          ),
+          Effect.mapError((error) =>
+            error.message.includes("stale info") ? staleLease(push.branch, error) : error,
+          ),
         ),
     } satisfies Git.GitService);
   }),

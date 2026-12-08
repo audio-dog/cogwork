@@ -337,6 +337,7 @@ describe("GitHub Trigger sources", () => {
               lineage: inherited,
             }),
           ),
+        removePublications: () => Effect.die("unused"),
       } satisfies WorkflowArtifactStoreService;
       const client = yield* GitHubClient;
       const [event] = triggerEventsOf(

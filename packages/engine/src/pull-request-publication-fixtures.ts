@@ -39,10 +39,11 @@ export const openPullRequestIn = (
   number: number,
   headBranch: string,
   stack: PullRequestStack | null,
+  baseBranch = "main",
 ): OpenPullRequest => ({
   number,
   headBranch,
-  baseBranch: "main",
+  baseBranch,
   draft: false,
   author: "cogwork",
   byConnectedAccount: true,

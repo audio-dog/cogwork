@@ -8,6 +8,7 @@ import * as Stream from "effect/Stream";
 
 import { Coordination } from "./coordination";
 import { enableGithubWorkflow, resultEvent, runner, testLayer } from "./daemon-composition-fixtures";
+import { pullRequestAliases } from "./github/request-count-fixtures";
 import type { HarnessRunner } from "./harness";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
@@ -66,6 +67,11 @@ const json = (body: Schema.Json, status = 200) => Promise.resolve(Response.json(
 const decodeCreatePull = Schema.decodeUnknownPromise(
   Schema.Struct({ head: Schema.String, base: Schema.String }),
 );
+const GraphqlRequest = Schema.Struct({
+  query: Schema.String,
+  variables: Schema.Record(Schema.String, Schema.Json),
+});
+const decodeGraphqlRequest = Schema.decodeUnknownPromise(GraphqlRequest);
 const decodeCreateStack = Schema.decodeUnknownPromise(
   Schema.Struct({ pull_requests: Schema.Array(Schema.Finite) }),
 );
@@ -83,19 +89,36 @@ const githubRepository = () => {
   const created: Array<{ readonly head: string; readonly base: string }> = [];
   const stacks: Array<ReadonlyArray<number>> = [];
 
-  const closingReferences = () => ({
+  const closingReferencesOf = ({ number, closes }: PullRow) => ({
+    number,
+    closingIssuesReferences: {
+      nodes: [{ number: closes, repository: { nameWithOwner: "owner/repo" } }],
+    },
+  });
+
+  const closingReferencesOfNumber = (number: Schema.Json) => {
+    const pull = pullRequests.find((row) => row.number === number);
+    return pull === undefined ? null : closingReferencesOf(pull);
+  };
+
+  const namedClosingReferences = ({ query, variables }: typeof GraphqlRequest.Type) =>
+    Object.fromEntries(
+      pullRequestAliases(query, variables).map(([alias, number]) => [
+        alias,
+        closingReferencesOfNumber(number),
+      ]),
+    );
+
+  const closingReferences = (graphql: typeof GraphqlRequest.Type) => ({
     data: {
-      repository: {
-        pullRequests: {
-          pageInfo: { hasNextPage: false, endCursor: null },
-          nodes: pullRequests.map(({ number, closes }) => ({
-            number,
-            closingIssuesReferences: {
-              nodes: [{ number: closes, repository: { nameWithOwner: "owner/repo" } }],
+      repository: graphql.query.includes("query PullClosingReferences(")
+        ? namedClosingReferences(graphql)
+        : {
+            pullRequests: {
+              pageInfo: { hasNextPage: false, endCursor: null },
+              nodes: pullRequests.map(closingReferencesOf),
             },
-          })),
-        },
-      },
+          },
     },
   });
 
@@ -129,7 +152,15 @@ const githubRepository = () => {
       path: /\/collaborators\/maintainer\/permission$/,
       respond: () => json({ permission: "write" }),
     },
-    { method: "POST", path: /^\/graphql$/, respond: () => json(closingReferences()) },
+    {
+      method: "POST",
+      path: /^\/graphql$/,
+      respond: (request) =>
+        request
+          .json()
+          .then(decodeGraphqlRequest)
+          .then((graphql) => json(closingReferences(graphql))),
+    },
     {
       method: "GET",
       path: /\/issues\/(\d+)\/dependencies\/blocked_by$/,
@@ -215,6 +246,7 @@ const stackedScenario = () => {
     pullRequestReadiness: (_workspace, _item, branch = "", base = "") =>
       Effect.succeed(PullRequestReadiness.Ready({ headBranch: branch, baseBranch: base })),
     pushBranch: () => Effect.void,
+    branchPosition: () => Effect.succeed({ cutFrom: null, behind: [] }),
     itemBranch: () => Effect.succeed(null),
     list: () => Effect.succeed([]),
     remove: () => Effect.void,

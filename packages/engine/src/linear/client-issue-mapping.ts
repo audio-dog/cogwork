@@ -27,6 +27,7 @@ export interface RawIssue {
   readonly priority: Priority;
   readonly createdAtMillis?: number;
   readonly updatedAtMillis: number;
+  readonly changedAtMillis?: number;
 }
 
 export interface LabelledIssue extends RawIssue {
@@ -86,6 +87,13 @@ const linearPriorityNames = new Map([
 export const linearPriority = (value: number | undefined): Priority =>
   resolvePriority(value === undefined ? null : linearPriorityNames.get(value));
 
+// Linear does not move an issue's `updatedAt` for each new comment, so the newest comment is part of the change time.
+const changeTimeOf = ({ updatedAt, latestComment }: typeof IssueNode.Type) => {
+  if (latestComment === undefined) return undefined;
+  const commentTimes = latestComment.nodes.map(({ createdAt }) => millisFromIso(createdAt));
+  return Math.max(millisFromIso(updatedAt ?? ""), ...commentTimes);
+};
+
 export const toRawIssue = (issue: typeof IssueNode.Type, openBlockerIds: ReadonlyArray<string>) => ({
   id: issue.id,
   identifier: issue.identifier,
@@ -100,6 +108,7 @@ export const toRawIssue = (issue: typeof IssueNode.Type, openBlockerIds: Readonl
   priority: linearPriority(issue.priority),
   createdAtMillis: millisFromIso(issue.createdAt ?? issue.updatedAt ?? ""),
   updatedAtMillis: millisFromIso(issue.updatedAt ?? ""),
+  changedAtMillis: changeTimeOf(issue),
 });
 
 export const toActionIssue = (issue: typeof ActionIssueNode.Type) => ({

@@ -62,6 +62,10 @@ const coordinationFields = `
         nodes { id body createdAt user { id } }
       }`;
 
+// Linear returns a connection newest first, so `first: 1` is the newest comment and `last: 1` the oldest.
+const changeTimeFields = `
+      latestComment: comments(first: 1, orderBy: createdAt) { nodes { createdAt } }`;
+
 const issuesSelection = (coordination: string) => `
   issues(filter: $filter, first: ${issuePageSize}, after: $after) {
     nodes {${issueFields}${coordination}
@@ -281,7 +285,7 @@ const teamQuery = <S extends Schema.Top & { readonly DecodingServices: never }>(
 
 export const teamMetaQuery = teamQuery(MetaTeamNode, metaSelection);
 export const teamLabelQuery = teamQuery(LabelTeamNode, labelSelection, ", $label: String!");
-export const teamIssuesQuery = teamQuery(IssuesTeamNode, issuesSelection(""), issuesArgs);
+export const teamIssuesQuery = teamQuery(IssuesTeamNode, issuesSelection(changeTimeFields), issuesArgs);
 export const coordinatedTeamIssuesQuery = teamQuery(
   IssuesTeamNode,
   issuesSelection(coordinationFields),

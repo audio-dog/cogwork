@@ -43,6 +43,7 @@ const gitService = (remoteUrl: GitService["remoteUrl"]) =>
     blockPush: () => Effect.die("unused"),
     allowPush: () => Effect.die("unused"),
     pushBranch: () => Effect.die("unused"),
+    forcePushBranch: () => Effect.die("unused"),
   }) satisfies GitService;
 
 export const gitLayerFor = (remoteUrl: GitService["remoteUrl"]) => Layer.succeed(Git, gitService(remoteUrl));

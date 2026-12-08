@@ -105,6 +105,7 @@ export const worktreeLayer = Layer.succeed(WorktreeManager, {
   pullRequestReadiness: () => Effect.die("unused"),
   branchPosition: () => Effect.die("unused"),
   pushBranch: () => Effect.die("unused"),
+  forcePushBranch: () => Effect.die("unused"),
   pushBranchIfAhead: () => Effect.die("unused"),
   list: () => Effect.succeed([]),
   remove: () => Effect.void,
@@ -132,6 +133,7 @@ export const gitLayer = Layer.succeed(Git, {
   blockPush: () => Effect.die("unused"),
   allowPush: () => Effect.die("unused"),
   pushBranch: () => Effect.die("unused"),
+  forcePushBranch: () => Effect.die("unused"),
 } satisfies GitService);
 
 const credentialsLayer = Layer.succeed(CredentialStore.CredentialStore, {

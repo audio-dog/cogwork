@@ -141,6 +141,7 @@ const listedItem = (issue: RawIssue) =>
     labels: issue.labels,
     createdAtMillis: issue.createdAtMillis ?? issue.updatedAtMillis,
     lastTouchedAtMillis: issue.updatedAtMillis,
+    changedAtMillis: issue.changedAtMillis,
   }));
 
 type ReadTeam<A> = (target: LinearTarget) => Effect.Effect<A, IssueTrackerError, RequestCaller>;

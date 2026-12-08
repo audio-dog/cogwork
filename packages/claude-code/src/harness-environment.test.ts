@@ -110,6 +110,10 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
           "Edit",
           "MultiEdit",
           "NotebookEdit",
+          "ScheduleWakeup",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
         ]);
         assert.include(capture.args, "--json-schema");
         assert.strictEqual(capture.agents, "existing repo agents\n");

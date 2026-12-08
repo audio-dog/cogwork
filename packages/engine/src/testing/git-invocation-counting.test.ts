@@ -24,6 +24,7 @@ const baseGitLayer = Layer.succeed(Git, {
   blockPush: () => Effect.void,
   allowPush: () => Effect.void,
   pushBranch: () => Effect.void,
+  forcePushBranch: () => Effect.void,
 } satisfies GitService);
 
 layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
@@ -55,7 +56,12 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
       yield* git.remoteUrl("/repo", "origin");
       yield* git.blockPush("/worktree", "origin");
       yield* git.allowPush("/worktree", "origin");
-      yield* git.pushBranch("/repo", "file:///repo.git", "branch");
+      yield* git.pushBranch({
+        repoPath: "/repo",
+        remote: "origin",
+        remoteUrl: "file:///repo.git",
+        branch: "branch",
+      });
 
       assert.deepStrictEqual(yield* counter.read, {
         fetch: 2,
@@ -76,6 +82,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         blockPush: 1,
         allowPush: 1,
         pushBranch: 1,
+        forcePushBranch: 0,
       });
 
       yield* counter.reset;
@@ -99,6 +106,7 @@ layer(countingLayer.pipe(Layer.provide(baseGitLayer)))((it) => {
         blockPush: 0,
         allowPush: 0,
         pushBranch: 0,
+        forcePushBranch: 0,
       });
     }),
   );

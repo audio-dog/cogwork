@@ -162,7 +162,13 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
         assert.include(capture.args, "--disallowedTools");
         assert.include(capture.args.join(" "), "Write,Edit,MultiEdit");
         assert.include(capture.args.join(" "), "NotebookEdit");
-        assert.include(capturedDisallowedTools(capture), "Bash");
+        assert.includeMembers(capturedDisallowedTools(capture), [
+          "Bash",
+          "ScheduleWakeup",
+          "CronCreate",
+          "CronDelete",
+          "CronList",
+        ]);
         assert.strictEqual(capture.permissionMode, "acceptEdits");
         assert.include(capture.args, "--permission-prompt-tool");
       }),
@@ -209,12 +215,17 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
                       capture.permissionMode,
                       readOnly ? "acceptEdits" : "bypassPermissions",
                     );
-                    assert.deepStrictEqual(
-                      disallowed,
-                      readOnly
-                        ? ["Bash", "Write", "Edit", "MultiEdit", "NotebookEdit"]
-                        : ["Write", "Edit", "MultiEdit", "NotebookEdit"],
-                    );
+                    assert.deepStrictEqual(disallowed, [
+                      ...(readOnly ? ["Bash"] : []),
+                      "Write",
+                      "Edit",
+                      "MultiEdit",
+                      "NotebookEdit",
+                      "ScheduleWakeup",
+                      "CronCreate",
+                      "CronDelete",
+                      "CronList",
+                    ]);
                   }),
                 ),
               ),

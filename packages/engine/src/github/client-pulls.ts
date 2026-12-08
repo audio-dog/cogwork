@@ -18,14 +18,11 @@ import type {
 } from "./client";
 import { branchRefPath } from "./client-branches";
 import {
-  closingReferencesCursor,
-  closingReferencesFor,
-  closingReferencesQuery,
-  decodeClosingReferences,
   decodeIssuePullReferences,
   issuePullReferencesPage,
   issuePullReferencesQuery,
 } from "./client-graphql";
+import * as ClosingReferenceClient from "./client-pull-closing-references";
 import {
   actionsJobIdOf,
   commentMillis,
@@ -61,7 +58,7 @@ const submittedMillis = (submittedAt: string | null | undefined) =>
   submittedAt ? commentMillis(submittedAt) : 0;
 
 const openPullsPath = (repo: GitHubRepoRef, headBranch?: string) => {
-  if (!headBranch) return "/pulls?state=open&per_page=100&sort=updated&direction=desc";
+  if (!headBranch) return "/pulls?state=open&per_page=100&sort=created&direction=asc";
   const head = encodeURIComponent(`${repo.owner}:${headBranch}`);
   return `/pulls?state=open&head=${head}&per_page=100`;
 };
@@ -222,31 +219,6 @@ export const make = (transport: GitHubTransport) => {
     return openedPull(created);
   });
 
-  const collectClosingReferencePages: (
-    repo: GitHubRepoRef,
-    cursor?: string | null,
-  ) => Effect.Effect<ReadonlyMap<number, ReadonlyArray<number>>, IssueTrackerError, RequestCaller> =
-    Effect.fn("github.collectClosingReferencePages")(function* (
-      repo: GitHubRepoRef,
-      cursor: string | null = null,
-    ) {
-      const data = yield* graphql(repo, closingReferencesQuery, {
-        owner: repo.owner,
-        name: repo.name,
-        cursor,
-      });
-      const payload = yield* Effect.mapError(decodeClosingReferences(data), toUnavailable);
-      const nextCursor = closingReferencesCursor(payload);
-      const current = closingReferencesFor(repo, payload);
-      if (nextCursor === null) return current;
-      const remaining = yield* collectClosingReferencePages(repo, nextCursor);
-      return new Map([...current, ...remaining]);
-    });
-
-  const pullClosingReferences = Effect.fn("github.pullClosingReferences")(function* (repo: GitHubRepoRef) {
-    return yield* withPaginationDeadline(collectClosingReferencePages(repo));
-  });
-
   const collectIssuePullReferencePages: (
     repo: GitHubRepoRef,
     issueNumber: number,
@@ -274,8 +246,16 @@ export const make = (transport: GitHubTransport) => {
     return yield* withPaginationDeadline(collectIssuePullReferencePages(repo, issueNumber));
   });
 
-  const pullReferences = (repo: GitHubRepoRef, headBranch?: string) =>
-    headBranch ? Effect.succeed(new Map<number, ReadonlyArray<number>>()) : pullClosingReferences(repo);
+  const { pullClosingReferences } = ClosingReferenceClient.make(transport);
+
+  const pullReferences = (
+    repo: GitHubRepoRef,
+    pulls: ReadonlyArray<typeof PullSchema.Type>,
+    headBranch?: string,
+  ) =>
+    headBranch
+      ? Effect.succeed<ReadonlyMap<number, ReadonlyArray<number>>>(new Map())
+      : pullClosingReferences(repo, pulls);
 
   const listRequestedReviewers = Effect.fn("github.listRequestedReviewers")(function* (
     repo: GitHubRepoRef,
@@ -395,7 +375,7 @@ export const make = (transport: GitHubTransport) => {
   return {
     listPulls: Effect.fn("github.listPulls")(function* (repo: GitHubRepoRef, headBranch?: string) {
       const pulls = yield* readPulls(repo, headBranch);
-      const references = yield* pullReferences(repo, headBranch);
+      const references = yield* pullReferences(repo, pulls, headBranch);
       return pulls.map((pull): RawPull => ({
         number: pull.number,
         title: pull.title,
@@ -415,6 +395,8 @@ export const make = (transport: GitHubTransport) => {
     }),
     getPull,
     getPullState,
+    updatePullBase: (repo: GitHubRepoRef, pullNumber: number, base: string) =>
+      sendAcceptedOnce(repo, HttpClientRequest.patch(repoPath(repo, `/pulls/${pullNumber}`)), { base }),
     containsCommit,
     getPullDiff: Effect.fn("github.getPullDiff")(function* (
       repo: GitHubRepoRef,
