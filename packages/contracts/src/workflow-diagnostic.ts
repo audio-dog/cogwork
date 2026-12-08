@@ -36,6 +36,7 @@ export const WorkflowDiagnosticCode = Schema.Literals([
   "unreachable-operation",
   "option-not-listed",
   "hand-off-and-trigger",
+  "anchored-deny-rule",
 ]);
 export type WorkflowDiagnosticCode = typeof WorkflowDiagnosticCode.Type;
 
