@@ -10,7 +10,7 @@ export interface AttentionContextValue {
 
 export const AttentionContext = createContext<AttentionContextValue | null>(null);
 
-export interface DraftsContextValue {
+interface DraftsContextValue {
   state: { drafts: Readonly<Record<string, ParkDraft>> };
   actions: {
     update: (id: string, change: Partial<ParkDraft>) => void;
