@@ -1,0 +1,31 @@
+packages/engine/src/run-access.test.ts
+  s_abae6fbce41eaf::t_d78a2be25a52ce 77,79
+packages/engine/src/tools/policy.test.ts
+  s_06ca209a72ce64::t_2e8d232e7e6be7 1-38
+packages/engine/src/tools/policy.ts
+  s_06ca209a72ce64::t_5841dd60700bbc 13-21,55,76-97,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dbcf9eaa0f7352e44ed30ad90b8928cd819e02f4",
+  "prompts": {},
+  "sessions": {
+    "s_06ca209a72ce64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7572753a-802f-4d3e-866a-b2f62474922b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
