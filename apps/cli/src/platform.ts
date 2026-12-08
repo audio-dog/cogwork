@@ -291,7 +291,7 @@ export const gitLayer = Layer.effect(
       recordedOperation,
       recordOperation,
       rebase: (worktreePath, remote, branch) =>
-        runGit(worktreePath, ["rebase", `${remote}/${branch}`, branch]).pipe(
+        runGit(worktreePath, ["rebase", "--fork-point", `${remote}/${branch}`, branch]).pipe(
           Effect.onError(() => Effect.ignore(runGit(worktreePath, ["rebase", "--abort"]))),
           Effect.asVoid,
         ),
