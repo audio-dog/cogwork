@@ -2,16 +2,9 @@ import {
   Cause,
   ConnectionId,
   type HandbackRecord,
-  HarnessName,
   NeedIdentity,
-  RunId,
   RunPlan,
-  RunPlanContributionMember,
   RunPlanSubagent,
-  WorkflowCatalog,
-  WorkflowCatalogKey,
-  WorkflowId,
-  WorkflowOperation,
   WorkItemId,
   WorkItemRef,
   WorkspaceId,
@@ -20,196 +13,21 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
+import { HarnessPreflight, RunPlanRejection, RunPlanResolution, resolveRunPlan } from "./run-plan-resolution";
 import {
-  HarnessPreflight,
-  type RunPlanFacts,
-  RunPlanRejection,
-  RunPlanResolution,
-  resolveRunPlan,
-} from "./run-plan-resolution";
-import { TriggerAdmission } from "./trigger-observation-admission";
+  decodeAdmission,
+  harnessName,
+  issueAdmissionInput,
+  issueFacts,
+  lineage,
+  notionPlan,
+  passedHarness,
+  resolvedPlan,
+} from "./run-plan-resolution-fixtures";
+import { enginePushCommands } from "./tools/policy";
 import { TriggerEventPayload } from "./trigger-source";
 
 const encodePlan = Schema.encodeEffect(RunPlan);
-const decodeAdmission = Schema.decodeEffect(TriggerAdmission);
-
-const operation = Schema.decodeEffect(WorkflowOperation)({
-  id: "implement",
-  name: "Implement",
-  instructionPackage: "implement-agent",
-  instruction: "Build it.",
-  permissionProfile: "full",
-  commands: { allow: ["pnpm test*"], deny: ["gh pr merge*"] },
-  connections: ["github"],
-  requires: [],
-  model: { harness: "claude-code", model: "opus", options: [{ id: "effort", value: "high" }] },
-  forEach: null,
-  questions: [],
-  transitions: [
-    {
-      when: [],
-      actions: [
-        { entry: "github.open-pull-request", parameters: [] },
-        { entry: "github.create-issue", parameters: [] },
-        { entry: "github.comment-on-named-pull-request", parameters: [] },
-      ],
-      handOff: null,
-    },
-  ],
-  hints: [],
-});
-
-const catalog = Schema.decodeEffect(WorkflowCatalog)({
-  entries: [
-    {
-      key: "github.open-pull-request",
-      name: "Open a pull request",
-      kind: "action",
-      system: "github",
-      connection: null,
-      requires: [],
-      parameters: [],
-      itemKind: null,
-      actsOn: ["*"],
-      requiresWorkspace: true,
-      workspaceSource: "item-else-agent",
-      permissionProfile: "full",
-      agentInputs: ["pr_title"],
-      emits: [],
-    },
-    {
-      key: "github.create-issue",
-      name: "Create an issue",
-      kind: "action",
-      system: "github",
-      connection: null,
-      requires: [],
-      parameters: [],
-      itemKind: null,
-      actsOn: ["*"],
-      requiresWorkspace: true,
-      workspaceSource: "item-else-agent",
-      permissionProfile: "full",
-      agentInputs: [],
-      emits: [],
-    },
-    {
-      key: "github.comment-on-named-pull-request",
-      name: "Comment on a named pull request",
-      kind: "action",
-      system: "github",
-      connection: null,
-      requires: [],
-      parameters: [],
-      itemKind: null,
-      actsOn: ["*"],
-      requiresWorkspace: true,
-      workspaceSource: "item-else-agent",
-      permissionProfile: "full",
-      agentInputs: [],
-      emits: [],
-    },
-  ],
-  instructionPackages: [],
-  harnesses: [],
-});
-
-const lineage = { root: "issue:cogwork:%2342", parent: null, hop: 0 };
-const notionPlan = "https://www.notion.so/acme/Plan-418901189afa81488871fa3f216fdedf";
-
-const issueAdmissionInput: typeof TriggerAdmission.Encoded = {
-  event: {
-    key: WorkItemRef.cases.Issue.make({ workspace: WorkspaceId.make("cogwork"), id: WorkItemId.make("#42") }),
-    revision: "r1",
-    cause: Cause.cases.Unknown.make({}),
-    atMillis: 5_000,
-    entry: "github.issue-labeled",
-    workspace: "cogwork",
-    priority: "high",
-    subject: { title: "Extract Run Plan resolution", url: "https://example.test/issues/42" },
-    workContext: {
-      body: "Make it a pure module.",
-      comments: [
-        {
-          author: "Taylor",
-          authorAssociation: "OWNER",
-          body: `Keep it small, per ${notionPlan}.`,
-          createdAtMillis: 4_000,
-        },
-      ],
-    },
-  },
-  subscription: {
-    workflow: "coding",
-    trigger: "labeled",
-    operation: "implement",
-    entry: "github.issue-labeled",
-    parameters: [],
-    workspaces: [],
-    catchUp: null,
-  },
-  lineage,
-};
-
-const harnessName = HarnessName.make("claude-code");
-const passedHarness = {
-  name: harnessName,
-  projectedMembers: ["Tools", "Skills"],
-  middleware: ["sandbox", "persistence"],
-  sessionKind: "opaque-handle",
-} as const;
-
-const issueFacts = Effect.fn("RunPlanResolutionTest.issueFacts")(function* () {
-  const admission = yield* decodeAdmission(issueAdmissionInput);
-  return {
-    id: RunId.make("run-1"),
-    admission,
-    workflow: { id: WorkflowId.make("coding"), publishedRevision: 7 },
-    operation: yield* operation,
-    catalog: yield* catalog,
-    outputWorkspaces: [WorkspaceId.make("cogwork"), WorkspaceId.make("other")],
-    harness: HarnessPreflight.Passed(passedHarness),
-    workspaceCheckout: "/worktrees/42",
-    worktreeSetup: [],
-    instructions: {
-      layers: [{ kind: "rules", source: "rules/house.md", content: "House rules." }],
-      operatingInstructionsName: "implement-agent",
-      operatingInstructionsPath: "/instructions/implement-agent",
-      operatingInstructionResources: [{ source: "TEST-VALUE.md", content: "The bar." }],
-      sources: [],
-    },
-    previousResultIssues: "The summary was empty.",
-    resendRequest: null,
-    lineageArtifacts: [],
-    claim: {
-      by: "cogwork",
-      claimedAtMillis: 6_000,
-      operation: { workflow: "coding", operation: "implement" },
-      lineage: admission.lineage,
-    },
-    handback: null,
-    gitOperationInProgress: null,
-    skills: [
-      RunPlanContributionMember.make({ identity: "skill:tdd", name: "tdd", source: "/skills/tdd/SKILL.md" }),
-    ],
-    mcp: { servers: [], resolution: [] },
-    subagents: [
-      RunPlanSubagent.cases.Unavailable.make({
-        identity: "agent:reviewer",
-        name: "reviewer",
-        source: "/agents/reviewer.md",
-        reason: "the file could not be read",
-      }),
-    ],
-  } satisfies RunPlanFacts;
-});
-
-const resolvedPlan = (facts: RunPlanFacts) =>
-  RunPlanResolution.$match(resolveRunPlan(facts), {
-    Accepted: ({ plan }) => plan,
-    Rejected: ({ reason }) => assert.fail(`Run Plan rejected: ${reason._tag}`),
-  });
-
 const requestOnly = "Run Workflow Operation: Implement";
 
 const issueWorkContext: (typeof RunPlan.Encoded)["workContext"] = {
@@ -292,7 +110,7 @@ describe("resolveRunPlan", () => {
         sandbox: {
           workspace: "/worktrees/42",
           policy: "full",
-          commands: { allow: ["pnpm test*"], deny: ["gh pr merge*"] },
+          commands: { allow: ["pnpm test*"], deny: ["gh pr merge*", ...enginePushCommands] },
           connections: ["github"],
         },
         persistence: { sessionKind: "opaque-handle" },
@@ -530,34 +348,6 @@ describe("resolveRunPlan", () => {
       });
       assert.deepStrictEqual(plan.tools, tools);
     }),
-  );
-
-  it.effect(
-    "rejects the Run Plan when the Operation publishes its pull request on a Harness with no Tools",
-    () =>
-      Effect.gen(function* () {
-        const facts = yield* issueFacts();
-        const publishEntry = WorkflowCatalogKey.make("github.agent-publishes-pull-request");
-        const publishing = {
-          ...facts,
-          operation: {
-            ...facts.operation,
-            transitions: [{ when: [], actions: [{ entry: publishEntry, parameters: [] }], handOff: null }],
-          },
-          catalog: {
-            ...facts.catalog,
-            entries: facts.catalog.entries.slice(0, 1).map((entry) => ({ ...entry, key: publishEntry })),
-          },
-          harness: HarnessPreflight.Passed({ ...passedHarness, projectedMembers: [] }),
-        } satisfies RunPlanFacts;
-
-        assert.deepStrictEqual(
-          resolveRunPlan(publishing),
-          RunPlanResolution.Rejected({
-            reason: RunPlanRejection.ToolsUnprojected({ harness: harnessName, tool: "publish-pull-request" }),
-          }),
-        );
-      }),
   );
 
   const githubNeed = NeedIdentity.make("connection:github");

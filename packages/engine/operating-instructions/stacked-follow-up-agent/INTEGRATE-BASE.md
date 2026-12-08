@@ -23,13 +23,13 @@ After a pull request below merges, GitHub can rewrite this branch with a force p
 
 5. When the event is missing or does not match, or the rebase conflicts in a way you cannot resolve, abort and escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary). Never discard a commit that you cannot place.
 
-The stack rules forbid a change to a branch on GitHub in a way other than the tool. This sync changes only your local branch, and the tool pushes the result.
+This sync changes only your local branch. The `publish-pull-request` tool pushes the result.
 
 GitHub rewrote the branch onto the new base, so after the sync the branch usually holds `<base>` already. Measure the cases below again on the synced branch.
 
 ## Correct a base that GitHub did not change
 
-When a pull request below merges, GitHub changes the base of the pull request above it. If it did not, the engine finds the wrong base after the Run and fails the attempt. When `<base>` is not the Workspace base branch, run `gh pr list --state merged --head <base> --json number,baseRefName`. When it names a pull request, that pull request merged, and its `baseRefName` is the correct base. Read your pull request with `gh pr view <n> --json baseRefName` first, then make the _Change the base_ write of the stack rules: `gh pr edit <n> --base '<baseRefName>'`. List the write in your summary. From then on, `<base>` is the corrected base. Make this write one time; when it fails, report `stuck`.
+When a pull request below merges, GitHub changes the base of the pull request above it. If it did not, the engine finds the wrong base after the Run and fails the attempt. When `<base>` is not the Workspace base branch, run `gh pr list --state merged --head <base> --json number,baseRefName`. When it names a pull request, that pull request merged, and its `baseRefName` is the correct base. Read your pull request with `gh pr view <n> --json baseRefName` first, then call the `restack-pull-request` tool with `pullRequest` `<n>`, `base` `<baseRefName>`, and the reason. The tool writes the comment that says what moved. List the move in your summary. From then on, `<base>` is the corrected base. Make this move one time; when the tool fails, follow the [stack rules](stack-rules/STACK-RULES.md#move-a-pull-request-with-restack-pull-request) or report `stuck`.
 
 ## Integrate the base
 
@@ -43,7 +43,7 @@ Integrate `<base>` when [step 1](INSTRUCTIONS.md#1-read-the-state) found one of 
 
 **A conflict with a merged pull request.** After a squash or a rebase merge, a merge of the base conflicts in two cases. When the pull request below changed one of its own lines after this branch was cut, take the line from `<base>`: it holds what that pull request became. When this branch changed a line that the pull request below wrote, keep the change of this branch.
 
-**Linear-history repos.** If the workspace's `linearHistory` flag is set, do not merge or rebase onto the base (the tool only plain-pushes). Only behind: skip this section. Diverged: escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary).
+**Linear-history repos.** If the workspace's `linearHistory` flag is set, do not merge or rebase onto the base. Only behind: skip this section. Diverged: escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary).
 
 **Install with the `worktree-setup` tool, never by hand.** The sandbox denies writes to the package manager's store, so `pnpm install` fails inside the Run. The `worktree-setup` tool runs the Workspace's configured worktree setup — the dependency install — in this worktree, outside the sandbox. It takes no input. Call it after the sync or the merge changes a dependency manifest or a lockfile, before you run the gate. A result with `status: "failed"` names the command, its exit code, and the end of its output: the gate cannot run, so that is a real block — escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary) with those three facts.
 

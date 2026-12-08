@@ -50,14 +50,11 @@ export const fullProfile = defineSandboxPolicy({
   default: "allow",
 });
 
+export const enginePushCommands = ["*git push*", "*git -* push*", "*git send-pack*", "*git -* send-pack*"];
+
 const profiles: Record<OperationPolicyProfile, SandboxPolicy> = {
   "read-only": readOnlyProfile,
-  full: defineSandboxPolicy({
-    ...fullProfile,
-    commands: {
-      deny: [...hardDenyCommands, "*git push*", "*git -* push*", "*git send-pack*", "*git -* send-pack*"],
-    },
-  }),
+  full: fullProfile,
 };
 
 export const policyForProfile = (profile: OperationPolicyProfile) => profiles[profile];

@@ -1,10 +1,15 @@
 import { assert, describe, it } from "@effect/vitest";
+import { defineSandboxPolicy } from "@tanstack/ai-sandbox";
 
-import { gateDecision, policyForProfile } from "./policy";
+import { enginePushCommands, gateDecision, policyForProfile } from "./policy";
 
 describe("gateDecision", () => {
   it("decides each simple command of a bash line in the full profile, also across newlines and odd whitespace", () => {
-    const profile = policyForProfile("full");
+    const full = policyForProfile("full");
+    const profile = defineSandboxPolicy({
+      ...full,
+      commands: { deny: [...(full.commands?.deny ?? []), ...enginePushCommands] },
+    });
     const decisions = [
       ["git push origin b", "deny"],
       ["true & git push origin b", "deny"],

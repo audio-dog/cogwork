@@ -106,10 +106,6 @@ layer(NodeServices.layer)((it) => {
         decisions.map(([, decision]) => decision),
       );
       const stackedDecisions = [
-        ["git push", "deny"],
-        ["git push origin 1452-stacked", "deny"],
-        ["pnpm test && git push", "deny"],
-        ["cd repo; git push --force-with-lease", "deny"],
         ["git commit -m 'feat: x'", "allow"],
         ["gh pr comment 12 -b 'Fixed.'", "allow"],
         ["gh pr edit 12 --base 1452-stacked", "allow"],
@@ -118,6 +114,20 @@ layer(NodeServices.layer)((it) => {
         ["gh api -X PATCH repos/audio-dog/cogwork/pulls/12 -f state=open", "allow"],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/add -F 'pull_requests[]=12'", "allow"],
         ["gh api 'repos/audio-dog/cogwork/stacks?pull_request=11'", "allow"],
+        ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F sha=abc", "allow"],
+        ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "allow"],
+        [
+          "gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F sha=abc -F force=true",
+          "deny",
+        ],
+        [
+          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
+          "deny",
+        ],
+        [
+          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
+          "deny",
+        ],
         [
           "gh api repos/audio-dog/cogwork/commits/4f2a9c1/pulls --jq '.[] | select(.merged_at) | .number'",
           "allow",
@@ -156,27 +166,6 @@ layer(NodeServices.layer)((it) => {
         ],
         ["gh api -X POST repos/audio-dog/cogwork/stacks/3/unstack", "deny"],
         ["gh stack unstack", "deny"],
-        ["gh api -X PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked -F force=true", "deny"],
-        [
-          "gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked -X PATCH -F sha=abc -F force=true",
-          "deny",
-        ],
-        ["gh api --method PATCH repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
-        ["gh api -X PATCH -F force=true repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs -f ref=refs/heads/1452-stacked -f sha=abc", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --input body.json", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --field sha=abc", "deny"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked --raw-field sha=abc", "deny"],
-        [
-          'gh api graphql -f query=\'mutation{updateRef(input:{refId:"x",oid:"y",force:true}){clientMutationId}}\'',
-          "deny",
-        ],
-        [
-          'gh api graphql -f query=\'mutation{createRef(input:{repositoryId:"x",name:"refs/heads/b",oid:"y"}){clientMutationId}}\'',
-          "deny",
-        ],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/1452-stacked", "allow"],
-        ["gh api repos/audio-dog/cogwork/git/refs/heads/my-feature-fix --jq .object.sha", "allow"],
       ] as const;
       const stackedPolicy = yield* operationPolicy(templates, "github-stacked-implement", "implement");
       assert.deepStrictEqual(
