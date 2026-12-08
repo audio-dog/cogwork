@@ -1,14 +1,17 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, layer } from "@effect/vitest";
+import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
+import * as Path from "effect/Path";
 import { TestClock } from "effect/testing";
+import lockfile from "proper-lockfile";
 
-import { ControlStoreInUse, daemonLockLayer } from "./control-store-boot";
+import { ControlStoreInUse, daemonLockLayer, withSchemaPreflightLock } from "./control-store-boot";
 import { storeAt, temporaryStore } from "./control-store-fixtures";
 import { Fixture, fixtureLayer, serverDependencies } from "./daemon-composition-fixtures";
 
@@ -71,6 +74,63 @@ layer(NodeServices.layer)((it) => {
       yield* awaitAcrossTestClock(start);
 
       assert.isTrue(Exit.isSuccess(yield* Fiber.await(start)));
+    }),
+  );
+});
+
+const symlinkedFile = Effect.fn("test.symlinkedFile")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const { dir, storePath } = yield* temporaryStore("data.db");
+  yield* fs.writeFileString(storePath, "");
+  const linkPath = path.join(dir, "control.db");
+  yield* fs.symlink(storePath, linkPath);
+  return { linkPath, storePath };
+});
+
+const symlinkedDirectory = Effect.fn("test.symlinkedDirectory")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const { dir } = yield* temporaryStore();
+  const linkDir = path.join(dir, "home");
+  yield* fs.symlink(dir, linkDir);
+  return { linkPath: path.join(linkDir, "control.db"), storePath: path.join(dir, "control.db") };
+});
+
+const spellings = [
+  { alias: "a symlink to the store file", make: symlinkedFile },
+  { alias: "a symlink to a store directory without the store file", make: symlinkedDirectory },
+];
+
+layer(NodeServices.layer)((it) => {
+  it.effect.each(spellings)("refuses a second daemon that names the store through $alias", ({ make }) =>
+    Effect.gen(function* () {
+      const { linkPath, storePath } = yield* make();
+      yield* holdDaemonLock(linkPath);
+
+      const second = yield* holdDaemonLock(storePath).pipe(Effect.scoped, Effect.forkChild);
+      yield* awaitAcrossTestClock(second);
+
+      assert.instanceOf(yield* Effect.flip(Fiber.join(second)), ControlStoreInUse);
+    }),
+  );
+
+  it.effect.each(spellings)("holds the schema lock against the other spelling of $alias", ({ make }) =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const { linkPath, storePath } = yield* make();
+      const realStorePath = path.join(yield* fs.realPath(path.dirname(storePath)), path.basename(storePath));
+
+      const second = yield* withSchemaPreflightLock(
+        linkPath,
+        Effect.tryPromise({
+          try: () => lockfile.lock(realStorePath, { realpath: false, retries: 0 }),
+          catch: (error) => new Cause.UnknownError(error),
+        }).pipe(Effect.flip),
+      );
+
+      assert.propertyVal(second.cause, "code", "ELOCKED");
     }),
   );
 });
