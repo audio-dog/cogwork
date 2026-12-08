@@ -1,0 +1,41 @@
+packages/engine/src/linear/client-issue-mapping.ts
+  s_abae6fbce41eaf::t_da6f4f8b1daf9e 90-91,111
+packages/engine/src/linear/client-issue-reads.ts
+  s_0cb3dbb35433de::t_8a2f5149ebbf52 50-53,197
+packages/engine/src/linear/client-queries.ts
+  s_aba174f6555d25::t_803a00d2dde680 65-67,288
+packages/engine/src/provider-request-counts.test.ts
+  s_abae6fbce41eaf::t_72e7a149556247 1,21,23-29,44-45,73-83,85-88,155-159,163,169,200,206,212-214,219-229,255-266,275
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ac6630298a5aa102b6677b54cfedfea72d377bf",
+  "prompts": {},
+  "sessions": {
+    "s_0cb3dbb35433de": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a3ea5f385f8d340dd",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_aba174f6555d25": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4283d56b209e0359",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_abae6fbce41eaf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b3f3ee45-a09f-46af-9282-ffe2ea8c5a07",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
