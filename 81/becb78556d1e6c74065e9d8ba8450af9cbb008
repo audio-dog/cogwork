@@ -1,0 +1,35 @@
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_8170e022a72432::t_a85ff6567ab0d3 5-6,31,35,56
+packages/engine/src/run-plan-resolution.test.ts
+  s_8170e022a72432::t_27a644043af340 20,174,537-568,574
+packages/engine/src/run-plan-resolution.ts
+  s_8170e022a72432::t_8d33617f619d4f 48,118,268-277,349
+packages/engine/src/run-preparation.ts
+  s_8170e022a72432::t_f662cc5106ce32 44,70-76,279,299,386
+packages/engine/src/workflow-run.ts
+  s_a785f4d60b0961::t_71e6c90cf76630 64,258
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "81becb78556d1e6c74065e9d8ba8450af9cbb008",
+  "prompts": {},
+  "sessions": {
+    "s_8170e022a72432": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e0a6d354-eb15-4199-bfea-eec54096efa2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_a785f4d60b0961": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a39d08a2dc814a4ea",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
