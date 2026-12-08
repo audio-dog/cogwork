@@ -4,14 +4,16 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
+import * as Ref from "effect/Ref";
 import * as References from "effect/References";
 import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
 import { ControlStore } from "./control-store";
+import type { ActiveClaim } from "./coordination";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
-import { recoverCrashedRuns } from "./crash-recovery";
+import { recoverCrashedRuns, sweepUnheldClaims } from "./crash-recovery";
 import { engineLayer, type HostAdapters } from "./daemon-engine";
 import { handlersLayer } from "./daemon-handlers";
 import { DaemonEventPublisher } from "./event-publisher";
@@ -59,7 +61,8 @@ const dispatchOnChange = Effect.fn("Daemon.dispatchOnChange")(function* () {
 });
 
 const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(
-  function* () {
+  function* (unheldClaims: Ref.Ref<ReadonlyArray<ActiveClaim>>) {
+    yield* continueAfterHeartbeatFailure(sweepUnheldClaims(unheldClaims), "unheld Claim sweep failed");
     const publisher = yield* DaemonEventPublisher;
     yield* publisher.publishWorkspaces();
     yield* continueAfterHeartbeatFailure(
@@ -76,8 +79,10 @@ const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(
 );
 
 const maintenanceHeartbeat = (pollIntervalMillis: number) =>
-  continueAfterHeartbeatFailure(maintenanceTick(), "maintenance heartbeat failed").pipe(
-    Effect.repeat(Schedule.spaced(pollIntervalMillis)),
+  Effect.flatMap(Ref.make<ReadonlyArray<ActiveClaim>>([]), (unheldClaims) =>
+    continueAfterHeartbeatFailure(maintenanceTick(unheldClaims), "maintenance heartbeat failed").pipe(
+      Effect.repeat(Schedule.spaced(pollIntervalMillis)),
+    ),
   );
 
 const performanceRegressionTick = Effect.fn("Daemon.performanceRegressionHeartbeat")(function* () {

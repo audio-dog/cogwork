@@ -9,14 +9,24 @@ import {
   WorkspaceId,
 } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Metric from "effect/Metric";
 import * as SqlClient from "effect/sql/SqlClient";
+import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { Coordination } from "./coordination";
-import { harnessName, startHeartbeats, testLayer } from "./daemon-composition-fixtures";
+import {
+  enableGithubCodingPipeline,
+  harnessName,
+  runner,
+  startHeartbeats,
+  testLayer,
+} from "./daemon-composition-fixtures";
 import * as RunLedger from "./run-ledger";
+import { Scheduler } from "./scheduler";
 import { LogProbe } from "./testing/log-probe";
 
 const crashedIssue = WorkItemRef.cases.Issue.make({
@@ -25,7 +35,11 @@ const crashedIssue = WorkItemRef.cases.Issue.make({
 });
 
 const triage = { workflow: "coding", operation: "triage" };
-const freedClaimLog = "freed a Claim an earlier daemon process held";
+const freedClaimLog = "freed a Claim that no job held";
+const claimsFreed = Metric.counter("cogwork_crash_recovery_claims_freed_total", {
+  description:
+    "Claims of this daemon's claimant that no in-flight job held, freed at boot or on a heartbeat.",
+});
 
 const claimCrashedIssue = Effect.fn("DaemonCompositionTest.claimCrashedIssue")(function* () {
   const coordination = yield* Coordination;
@@ -71,6 +85,33 @@ const issueRun = (id: string, status: RunRecord["status"], startedAtMillis: numb
     endedAtMillis: status === "running" ? null : startedAtMillis,
   }) satisfies RunRecord;
 
+const blockedRun = () => {
+  const started = Deferred.makeUnsafe<void>();
+  const harnessRunner = {
+    ...runner,
+    run: () =>
+      Stream.fromEffect(
+        Deferred.succeed(started, undefined).pipe(
+          Effect.andThen(Deferred.await(Deferred.makeUnsafe<never>())),
+        ),
+      ),
+  };
+  return { started, layer: testLayer({ harnessRunner }) };
+};
+
+const keepsJobClaim = (scenario: ReturnType<typeof blockedRun>) =>
+  Effect.gen(function* () {
+    const { rpc, workspace } = yield* enableGithubCodingPipeline();
+    yield* rpc.SetScheduling({ desired: "running" });
+    yield* startHeartbeats();
+    yield* Deferred.await(scenario.started);
+
+    yield* TestClock.adjust("5 minutes");
+
+    const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });
+    assert.isTrue((yield* (yield* Coordination).read(issue)).claimedByUs);
+  }).pipe(Effect.provide(scenario.layer), Effect.scoped);
+
 describe("daemon composition", () => {
   it.effect("marks a Run the stopped daemon left running as crashed", () =>
     Effect.gen(function* () {
@@ -114,7 +155,9 @@ describe("daemon composition", () => {
         assert.isNull(view.claim);
         assert.isNull(view.park);
         assert.strictEqual(view.gate(triage)._tag, "Open");
-        assert.deepStrictEqual(yield* freedClaimLines(), [{ item: keyOf(crashedIssue), claimedAtMillis: 0 }]);
+        assert.deepStrictEqual(yield* freedClaimLines(), [
+          { item: keyOf(crashedIssue), operation: triage, claimedAtMillis: 0, found: "boot" },
+        ]);
       }).pipe(Effect.provide(Layer.merge(testLayer(), LogProbe.captureLayer)), Effect.scoped),
   );
 
@@ -126,6 +169,66 @@ describe("daemon composition", () => {
 
       const view = yield* (yield* Coordination).read(crashedIssue);
       assert.strictEqual(view.claim?.by, "someone-else");
+    }).pipe(Effect.provide(testLayer()), Effect.scoped),
+  );
+
+  it.effect("frees and reports a Claim that no job holds on the second heartbeat that finds it", () =>
+    Effect.gen(function* () {
+      const coordination = yield* Coordination;
+      yield* startHeartbeats();
+      yield* claimCrashedIssue();
+      const afterOneTick = (yield* coordination.read(crashedIssue)).claim;
+
+      yield* TestClock.adjust("1 minute");
+
+      const view = yield* coordination.read(crashedIssue);
+      assert.deepStrictEqual(
+        {
+          afterOneTick: afterOneTick?.claimedAtMillis,
+          claim: view.claim,
+          gate: view.gate(triage)._tag,
+          lines: yield* freedClaimLines(),
+          freed: (yield* Metric.value(claimsFreed)).count,
+        },
+        {
+          afterOneTick: 1000,
+          claim: null,
+          gate: "Open",
+          lines: [
+            { item: keyOf(crashedIssue), operation: triage, claimedAtMillis: 1000, found: "heartbeat" },
+          ],
+          freed: 1,
+        },
+      );
+    }).pipe(
+      Effect.provide(Layer.merge(testLayer(), LogProbe.captureLayer)),
+      Effect.scoped,
+      Effect.provideService(Metric.MetricRegistry, new Map()),
+    ),
+  );
+
+  it.effect("keeps the Claim of a job in flight across heartbeats", () => keepsJobClaim(blockedRun()));
+
+  it.effect("keeps a Claim of a different claimant across heartbeats", () =>
+    Effect.gen(function* () {
+      yield* startHeartbeats();
+      yield* claimCrashedIssueAs("someone-else");
+
+      yield* TestClock.adjust("3 minutes");
+
+      assert.strictEqual((yield* (yield* Coordination).read(crashedIssue)).claim?.by, "someone-else");
+    }).pipe(Effect.provide(testLayer()), Effect.scoped),
+  );
+
+  it.effect("frees no Claim on a heartbeat while the Scheduler drains", () =>
+    Effect.gen(function* () {
+      yield* startHeartbeats();
+      yield* (yield* Scheduler).drain({ graceMillis: 0, abort: Deferred.await(Deferred.makeUnsafe<void>()) });
+      yield* claimCrashedIssue();
+
+      yield* TestClock.adjust("3 minutes");
+
+      assert.isTrue((yield* (yield* Coordination).read(crashedIssue)).claimedByUs);
     }).pipe(Effect.provide(testLayer()), Effect.scoped),
   );
 
