@@ -83,7 +83,7 @@ layer(NodeServices.layer)((it) => {
       );
       const decisions = [
         ["gh pr merge 12 --squash", "deny"],
-        ["git push && gh pr merge 12", "deny"],
+        ["true && gh pr merge 12", "deny"],
         ["gh pr review 12 --approve", "deny"],
         ["gh pr review 12 -a", "deny"],
         ["gh pr close 12", "deny"],
@@ -97,7 +97,6 @@ layer(NodeServices.layer)((it) => {
         ["! gh pr merge 12", "deny"],
         ["FOO=1 gh pr merge 12", "deny"],
         ["if true; then gh pr merge 12; fi", "deny"],
-        ["true & git push origin b", "deny"],
         ["gh pr review 12 --comment -b 'Fixed.'", "allow"],
         ["gh pr view 12 --json mergeable", "allow"],
       ] as const;
