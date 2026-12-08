@@ -23,7 +23,7 @@ import {
   githubPullRequestEntries,
   githubPullRequestTriggerSourceOf,
 } from "./github/pull-request-trigger-source";
-import { noStackedOn, pullClientLayer } from "./github/trigger-source-fixtures";
+import { pullClientLayer } from "./github/trigger-source-fixtures";
 import { IssueTrackerError, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { RequestCaller } from "./request-budget";
@@ -95,7 +95,6 @@ const observeReviewComments = Effect.fn("TriggerObservationTest.observeReviewCom
   const source = githubPullRequestTriggerSourceOf(
     client,
     Effect.succeed({ workspaces: [repositoryWorkspace], failures: [] }),
-    noStackedOn,
   );
   const observation = yield* makeWorkspaceObservation({
     document: reviewCommentDocument,

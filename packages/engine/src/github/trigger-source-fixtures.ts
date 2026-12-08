@@ -13,7 +13,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegistryState } from "../projector";
-import { emptyService, type SourceControlProviderService, type StackedOnRead } from "../source-control";
+import { emptyService, type SourceControlProviderService } from "../source-control";
 import { trackerTriggerSourceOf } from "../tracker-trigger-source";
 import {
   type ConditionState,
@@ -234,8 +234,6 @@ export const pullClientLayer = (overrides: Partial<GitHubClientService> = {}) =>
       ]),
     ...overrides,
   });
-
-export const noStackedOn: StackedOnRead = () => Effect.succeed([]);
 
 export const conditionsOf = (reports: Iterable<ConditionState | TriggerEvent>) =>
   [...reports].flatMap((report) =>

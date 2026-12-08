@@ -1,10 +1,9 @@
-import { BranchName, Cause, keyOf, LineageId, WorkItemId, WorkItemRef } from "@cogwork/contracts";
+import { WorkItemRef } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
-import { Coordination } from "./coordination";
 import { enableGithubWorkflow, testLayer } from "./daemon-composition-fixtures";
 import { TriggerObservation } from "./trigger-observation";
 import { Recheck } from "./trigger-source";
@@ -26,6 +25,7 @@ const pullJson = {
   body: "",
   state: "open",
   merged: false,
+  stack: { number: 3, position: 2, size: 2 },
 };
 
 const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json }> = [
@@ -61,6 +61,7 @@ const routes: ReadonlyArray<{ readonly path: RegExp; readonly body: Schema.Json 
     },
   },
   { path: new RegExp(`/pulls/${above.number}$`), body: pullJson },
+  { path: /\/stacks\/3$/, body: { pull_requests: [{ number: below.number }, { number: above.number }] } },
   { path: /\/pulls$/, body: [pullJson] },
   { path: /\/check-runs$/, body: { check_runs: [] } },
   { path: /\/git\/ref\/heads\/main$/, body: { object: { sha: "sha-base" } } },
@@ -74,18 +75,10 @@ const github: typeof globalThis.fetch = (input, init) => {
 
 describe("daemon composition, Stacked follow-up", () => {
   it.effect(
-    "admits the pull request above with the behind-merged condition and names the merged pull request in its Work Context",
+    "admits the pull request above with the behind-merged condition from GitHub's stack and names the merged pull request in its Work Context",
     () =>
       Effect.gen(function* () {
         const { workspace } = yield* enableGithubWorkflow("github-stacked-follow-up");
-        const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make(`#${above.closes}`) });
-        const coordination = yield* Coordination;
-        yield* coordination.observe(issue, "label:ready-for-agent:1", Cause.cases.Unknown.make({}));
-        yield* coordination.claim(issue, {
-          operation: { workflow: "stacked-implement", operation: "implement" },
-          lineage: { root: LineageId.make(keyOf(issue)), parent: null, hop: 0 },
-          stackedOn: { pullRequest: below.number, headBranch: BranchName.make(below.head), stack: null },
-        });
         yield* TestClock.adjust("1 minute");
         const observation = yield* TriggerObservation;
         const admissions = yield* observation.eligible;

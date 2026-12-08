@@ -22,7 +22,6 @@ import {
   subscription,
   trustedPull,
   workspaceId,
-  noStackedOn,
 } from "./trigger-source-fixtures";
 
 const firstIssue = WorkItemRef.cases.Issue.make({ workspace: workspaceId, id: firstIssueId });
@@ -112,11 +111,7 @@ describe("GitHub Trigger source after Start over", () => {
     () =>
       Effect.gen(function* () {
         const client = yield* GitHubClient;
-        const source = githubPullRequestTriggerSourceOf(
-          client,
-          Effect.succeed({ ...registryState }),
-          noStackedOn,
-        );
+        const source = githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }));
         const reported = yield* Ref.make<ReadonlyArray<string>>([]);
         const observing = yield* source
           .observe([subscription("github.pull-request-checks-failed", "checks")])

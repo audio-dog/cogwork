@@ -218,7 +218,6 @@ describe("Issue Action entries", () => {
             parameters: [],
             workspace: selected,
             sourceControl: undefined,
-            stackedOn: null,
           });
         };
         const frozen = {

@@ -142,14 +142,14 @@ const decisionCases: ReadonlyArray<{
     verdicts: [Verdict.Ready({ admission: stackedOnAdmission(12, "5"), actedOn: false })],
   },
   {
-    name: "ready on its recorded pull request when a live read stacks it on a different one",
+    name: "ready on the pull request of its live read when the record names a different one",
     facts: {
       ...facts,
       stackSelection: stackedOnAdmission(12, "5").event.stackSelection,
       view: viewOf({}, recorded),
     },
     conditionEntries: [],
-    verdicts: [Verdict.Ready({ admission: stackedOnAdmission(11, "2"), actedOn: false })],
+    verdicts: [Verdict.Ready({ admission: stackedOnAdmission(12, "5"), actedOn: false })],
   },
   {
     name: "ready from a held Condition state that a subscription addresses",

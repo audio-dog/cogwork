@@ -40,6 +40,7 @@ import {
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
 import { baseBranchOf, openPullRequestsOf, sameRepositoryHead, stackPullRequestOf } from "./provider-stacks";
+import { pullRequestBelowOf } from "./pull-request-behind-merged";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
   baseDivergenceOf,
@@ -411,7 +412,7 @@ const make = (
       : openPullRequests(workspace).pipe(Effect.map((pulls) => pulls.map(({ headBranch }) => headBranch)));
 
   return {
-    triggerSourcesOf: (stackedOnIn) => [githubPullRequestTriggerSourceOf(client, registry, stackedOnIn)],
+    triggerSourcesOf: () => [githubPullRequestTriggerSourceOf(client, registry)],
     workflowCatalogContribution: contribution,
     readyToMerge,
     openPullRequestBranches,
@@ -425,6 +426,10 @@ const make = (
     }),
     pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
       return yield* client.getPullState(yield* sourceControlTarget(workspace), number);
+    }),
+    pullRequestBelow: Effect.fn("github.pullRequestBelow")(function* (workspace, stack) {
+      const below = yield* pullRequestBelowOf(client, yield* sourceControlTarget(workspace), stack);
+      return Option.getOrNull(below);
     }),
     resolvePullRequest,
     readPullRequest,

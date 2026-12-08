@@ -7,7 +7,6 @@ import type {
   WorkflowActionOrigin,
   WorkflowReviewComment,
   WorkItemRef,
-  WorkspaceId,
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -75,6 +74,11 @@ export type PullRequestState =
       readonly mergedAtMillis: number;
     });
 
+export interface PullRequestBelow {
+  readonly pullRequest: number;
+  readonly below: PullRequestState;
+}
+
 export interface PullRequestChangedFile {
   readonly path: string;
   readonly status: string;
@@ -118,12 +122,8 @@ export interface StackedOnRecord {
   readonly closedAtMillis: number | null;
 }
 
-export type StackedOnRead = (
-  workspace: WorkspaceId,
-) => Effect.Effect<ReadonlyArray<StackedOnRecord>, IssueTrackerError>;
-
 export interface SourceControlProviderService {
-  readonly triggerSourcesOf?: (stackedOnIn: StackedOnRead) => ReadonlyArray<TriggerSource>;
+  readonly triggerSourcesOf?: () => ReadonlyArray<TriggerSource>;
   readonly workflowCatalogContribution: WorkflowCatalogContribution;
   readonly readyToMerge: (
     workspace: RegisteredWorkspace,
@@ -152,6 +152,10 @@ export interface SourceControlProviderService {
     workspace: RegisteredWorkspace,
     number: number,
   ) => Effect.Effect<PullRequestState, IssueTrackerError, RequestCaller>;
+  readonly pullRequestBelow: (
+    workspace: RegisteredWorkspace,
+    stack: PullRequestStack | null,
+  ) => Effect.Effect<PullRequestBelow | null, IssueTrackerError, RequestCaller>;
   readonly resolvePullRequest: (
     workspace: RegisteredWorkspace,
     item: WorkItemRef,
@@ -234,6 +238,7 @@ export const emptyService: SourceControlProviderService = {
   stackPullRequest: unavailable,
   changePullRequestBase: unavailable,
   pullRequestState: unavailable,
+  pullRequestBelow: () => Effect.succeed(null),
   resolvePullRequest: () => Effect.succeed(null),
   readPullRequest: () => Effect.succeed(null),
   openWorkflowPullRequest: unavailable,

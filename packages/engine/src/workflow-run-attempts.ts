@@ -97,7 +97,7 @@ type BuildInput = Parameters<typeof buildWorkflowActionPlan>[0];
 
 export type PullRequestBuildInput = (
   runBranch: string | null,
-) => Pick<BuildInput, "sourceControl" | "worktrees" | "runBranch">;
+) => Pick<BuildInput, "sourceControl" | "worktrees" | "issueTracker" | "runBranch">;
 
 export type AcceptedOutput =
   | BuildInput["output"]
@@ -420,7 +420,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
     startedAtMillis,
     plan,
   }: AcceptedResult) {
-    const { sourceControl, worktrees, runBranch } = pullRequestBuildInput(run.branch);
+    const pullRequestInput = pullRequestBuildInput(run.branch);
     if ("elements" in output) {
       const completion = yield* fanOutCompletion(admission, run.id, output.elements);
       const { children } = completion.route;
@@ -446,9 +446,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
             output: element,
             attempt: run.id,
             createdAtMillis: startedAtMillis,
-            sourceControl,
-            worktrees,
-            runBranch,
+            ...pullRequestInput,
           }),
         { concurrency: 1 },
       ).pipe(
@@ -466,9 +464,7 @@ export const make = Effect.fn("WorkflowRun.makeAttempts")(function* (
         output,
         attempt: run.id,
         createdAtMillis: yield* Clock.currentTimeMillis,
-        sourceControl,
-        worktrees,
-        runBranch,
+        ...pullRequestInput,
       }),
     );
     if (Result.isFailure(actionPlanResult)) {

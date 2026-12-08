@@ -32,7 +32,9 @@ const blockersOf = Effect.fn("VerifyPublication.blockersOf")(function* ({
   return yield* (yield* IssueTracker).openBlockerIds(workspace, item.id);
 });
 
-const check = Effect.fn("VerifyPublication.check")(function* (request: VerifyPublicationRequest) {
+export const checkPublication = Effect.fn("VerifyPublication.check")(function* (
+  request: VerifyPublicationRequest,
+) {
   const sourceControl = yield* SourceControlProvider;
   const open = yield* sourceControl.openPullRequests(request.workspace);
   const resolved = yield* sourceControl.resolvePullRequest(request.workspace, request.item);
@@ -59,7 +61,7 @@ const check = Effect.fn("VerifyPublication.check")(function* (request: VerifyPub
 });
 
 export const verifyPublication = (request: VerifyPublicationRequest) =>
-  withFailureAsData(() => check(request).pipe(Effect.mapError(failedAt("find")))).pipe(
+  withFailureAsData(() => checkPublication(request).pipe(Effect.mapError(failedAt("find")))).pipe(
     Effect.withSpan("VerifyPublication.verifyPublication"),
   );
 

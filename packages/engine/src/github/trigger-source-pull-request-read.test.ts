@@ -15,7 +15,6 @@ import {
   subscription,
   trustedPull,
   workspaceId,
-  noStackedOn,
 } from "./trigger-source-fixtures";
 
 const pullRequestEventOf = (entry: string, revision: string): TriggerEvent => ({
@@ -40,7 +39,7 @@ const readPullRequest = Effect.fn("GitHubPullRequestTest.readPullRequest")(funct
   const client = yield* GitHubClient;
   const [github] = combineTriggerSources([
     githubTrackerInstance(client, Effect.succeed({ ...registryState })),
-    githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }), noStackedOn),
+    githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState })),
   ]);
   const read = github?.readItem?.(event, subscription(event.entry, "trigger"));
   return yield* read ?? Effect.die("the GitHub source has no read of one item");

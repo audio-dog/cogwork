@@ -125,7 +125,6 @@ const retryInterval = Duration.seconds(5);
 
 const workflowRunDispositions = {
   completed: { retry: false, deferral: Duration.zero },
-  restacked: { retry: true, deferral: Duration.zero },
   retry: { retry: true, deferral: retryInterval },
   skipped: { retry: false, deferral: Duration.zero },
   waiting: { retry: true, deferral: waitingRecheckInterval },

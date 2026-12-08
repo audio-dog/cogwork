@@ -71,26 +71,35 @@ const claimAfterObserving = Effect.fn("coordination-control-store.test.claimAfte
   return { claimed, view: yield* coordination.read(issue) };
 });
 
-const stackedOnAfterLaterClaims = Effect.fn("coordination-control-store.test.stackedOnAfterLaterClaims")(
-  function* (coordination: StoreCoordination) {
-    const afterRestart = yield* coordination.read(issue);
-    if (afterRestart.claim === null) return yield* Effect.die("expected the Claim");
-    yield* coordination.release(issue, afterRestart.claim);
-    const afterRelease = (yield* coordination.read(issue)).stackedOn;
-    yield* TestClock.setTime(1);
-    const different = yield* coordination.claim(issue, {
-      operation,
-      lineage: lineageOf(issue),
-      stackedOn: stackedOn(5),
-    });
-    const afterDifferent = (yield* coordination.read(issue)).stackedOn;
-    yield* coordination.release(issue, different);
-    yield* TestClock.setTime(2);
-    yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
-    const afterNone = (yield* coordination.read(issue)).stackedOn;
-    return [afterRestart.stackedOn, afterRelease, afterDifferent, afterNone];
-  },
-);
+const recordAfterLaterClaims = Effect.fn("coordination-control-store.test.recordAfterLaterClaims")(function* (
+  coordination: StoreCoordination,
+) {
+  const afterRestart = yield* coordination.read(issue);
+  if (afterRestart.claim === null) return yield* Effect.die("expected the Claim");
+  yield* coordination.release(issue, afterRestart.claim);
+  yield* TestClock.setTime(1);
+  yield* coordination.recordStackedOnClosed(issue, 4);
+  const afterClose = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  yield* TestClock.setTime(2);
+  const same = yield* coordination.claim(issue, {
+    operation,
+    lineage: lineageOf(issue),
+    stackedOn: stackedOn(4),
+  });
+  const afterSame = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  yield* coordination.release(issue, same);
+  const different = yield* coordination.claim(issue, {
+    operation,
+    lineage: lineageOf(issue),
+    stackedOn: stackedOn(5),
+  });
+  const afterDifferent = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  yield* coordination.release(issue, different);
+  yield* TestClock.setTime(3);
+  yield* coordination.claim(issue, { operation, lineage: lineageOf(issue) });
+  const afterNone = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
+  return [afterClose, afterSame, afterDifferent, afterNone];
+});
 
 const withCoordination = <A, E, R>(
   storePath: string,
@@ -231,16 +240,23 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
-  it.effect("keeps the first stackedOn of an item across a restart, a release, and later Claims", () =>
-    Effect.gen(function* () {
-      const storePath = yield* temporaryStorePath();
-      yield* withCoordination(storePath, (coordination) =>
-        observeAndClaim(coordination, issue, stackedOn(4)),
-      );
-      const later = yield* withCoordination(storePath, stackedOnAfterLaterClaims);
+  it.effect(
+    "replaces the stackedOn of an item with the selection of each later Claim, and keeps the closed fact only for the same pull request",
+    () =>
+      Effect.gen(function* () {
+        const storePath = yield* temporaryStorePath();
+        yield* withCoordination(storePath, (coordination) =>
+          observeAndClaim(coordination, issue, stackedOn(4)),
+        );
+        const later = yield* withCoordination(storePath, recordAfterLaterClaims);
 
-      assert.deepStrictEqual(later, [stackedOn(4), stackedOn(4), stackedOn(4), stackedOn(4)]);
-    }),
+        assert.deepStrictEqual(later, [
+          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1 }],
+          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1 }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
+        ]);
+      }),
   );
 
   it.effect("reads no stackedOn after a Claim without one, while another item has one", () =>
