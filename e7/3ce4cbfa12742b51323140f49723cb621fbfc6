@@ -1,0 +1,43 @@
+apps/cli/src/platform-git-repository.test.ts
+  s_31da072ac5c712::t_1f05d5860950d9 89,116-118,124-127
+apps/cli/src/platform.ts
+  s_6e783914a1558c::t_0d3ebb437677e4 84-101,325-328
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_31da072ac5c712::t_010c3e6913d42f 199
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_31da072ac5c712::t_1d8017ce3b3752 202,338-347
+packages/engine/src/publish-pull-request-tool.ts
+  s_31da072ac5c712::t_fc37fb28825e8b 17
+packages/engine/src/pull-request-publication.ts
+  s_31da072ac5c712::t_0b36d96eaba450 15,120-138,140,276-282,290,332-338
+packages/engine/src/restack-pull-request-tool.test.ts
+  s_31da072ac5c712::t_2a65a009fed88f 21,58,92,102-107
+packages/engine/src/restack-pull-request-tool.ts
+  s_6e783914a1558c::t_f33dda1e934f8d 30,54,57-73,112-121,124-139,153-154,174
+packages/engine/src/verify-publication-tool.test.ts
+  s_31da072ac5c712::t_dd29f40367355e 48-58,63-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e73ce4cbfa12742b51323140f49723cb621fbfc6",
+  "prompts": {},
+  "sessions": {
+    "s_31da072ac5c712": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "849d0e8d-c3a7-4ded-a194-f656fcb47df2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6e783914a1558c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "21ee0c02-ee7e-4d1b-ba49-fc7abd542ab2",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
