@@ -419,4 +419,32 @@ describe.concurrent("gitLayer against a real repository", { timeout: 30_000 }, (
       });
     }).pipe(Effect.scoped, Effect.provide(testLayer)),
   );
+
+  it.effect("tracks the commit that a push sent when a later commit lands during the push", () =>
+    Effect.gen(function* () {
+      const git = yield* Git.Git;
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const { root, checkout, worktree, branch } = yield* fixture("commit-during-push");
+      const prePushHook = path.join(checkout, ".git", "hooks", "pre-push");
+
+      yield* shell(root, worktree, "echo sent > sent.txt && git add -A && git commit -qm sent");
+      const sent = yield* revision(worktree, "HEAD");
+      yield* fs.writeFileString(
+        prePushHook,
+        "#!/bin/sh\necho late > late.txt && git add -A && git commit -qm late\n",
+        { mode: 0o755 },
+      );
+
+      yield* git.pushBranch({
+        repoPath: worktree,
+        remote: "origin",
+        remoteUrl: yield* git.remoteUrl(checkout, "origin"),
+        branch,
+      });
+
+      assert.notStrictEqual(yield* revision(worktree, "HEAD"), sent);
+      assert.strictEqual(yield* revision(checkout, `origin/${branch}`), sent);
+    }).pipe(Effect.scoped, Effect.provide(testLayer)),
+  );
 });
