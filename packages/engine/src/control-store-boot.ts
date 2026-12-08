@@ -81,9 +81,15 @@ const daemonLockOptions = {
 } satisfies LockOptions;
 // A daemon killed without its exit handlers leaves a lock that turns stale only after the stale
 // window, so a restart right after that crash waits the window out instead of refusing.
-const daemonLockWait = Schedule.spaced("500 millis").pipe(
-  Schedule.upTo({ duration: daemonLockStaleMillis + 5_000 }),
-);
+const daemonLockWait = () =>
+  Schedule.spaced("500 millis").pipe(
+    Schedule.upTo({ duration: daemonLockStaleMillis + 5_000 }),
+    Schedule.tap(({ attempt }) =>
+      attempt === 1
+        ? Effect.logWarning("waiting for another daemon to release the Control store")
+        : Effect.void,
+    ),
+  );
 const additiveSchemaStatementPatterns = [
   /^CREATE\s+TABLE\s+/i,
   /^CREATE\s+(?:UNIQUE\s+)?INDEX\s+/i,
@@ -322,12 +328,13 @@ export const withSchemaPreflightLock = <A, E, R>(storePath: string, effect: Effe
 
 const isLockHeld = Schema.is(Schema.Struct({ code: Schema.Literal("ELOCKED") }));
 
-const lockDaemon = (storePath: string, compromised: Deferred.Deferred<never, ControlStoreBootError>) =>
+const attemptDaemonLock = (storePath: string, compromised: Deferred.Deferred<never, ControlStoreBootError>) =>
   Effect.tryPromise({
     try: () =>
-      lockfile.lock(storePath, {
+      // proper-lockfile keys its in-process registry by this path, not by the lock directory, so
+      // the daemon lock must not share `storePath` with the schema preflight lock.
+      lockfile.lock(`${storePath}.daemon`, {
         ...daemonLockOptions,
-        lockfilePath: `${storePath}.daemon.lock`,
         onCompromised: (error) =>
           Deferred.doneUnsafe(
             compromised,
@@ -342,14 +349,17 @@ const lockDaemon = (storePath: string, compromised: Deferred.Deferred<never, Con
       isLockHeld(error)
         ? new ControlStoreInUse({ storePath })
         : new ControlStoreBootError({ message: `Control store daemon lock failed: ${messageOf(error)}` }),
-  }).pipe(Effect.retry({ schedule: daemonLockWait, while: Predicate.isTagged("ControlStoreInUse") }));
+  });
+
+const lockDaemon = (storePath: string, compromised: Deferred.Deferred<never, ControlStoreBootError>) =>
+  attemptDaemonLock(storePath, compromised).pipe(
+    Effect.retry({ schedule: daemonLockWait(), while: Predicate.isTagged("ControlStoreInUse") }),
+  );
 
 const releaseDaemonLock = (release: () => Promise<void>) =>
-  Effect.tryPromise({
-    try: () => release(),
-    catch: (error) =>
-      new ControlStoreBootError({ message: `Control store daemon lock release failed: ${messageOf(error)}` }),
-  }).pipe(Effect.catch((error) => Effect.logWarning(error.message)));
+  Effect.tryPromise({ try: () => release(), catch: messageOf }).pipe(
+    Effect.catch((message) => Effect.logWarning("Control store daemon lock release failed", { message })),
+  );
 
 export class DaemonLock extends Context.Service<
   DaemonLock,

@@ -7,7 +7,7 @@ The long-lived host process that runs the engine on one machine: it serves the R
 _Avoid_: Engine, orchestrator app, server (that's the RPC transport)
 
 **Daemon lock**:
-The exclusive lock that one daemon holds on its Control store from boot until it stops (`<store>.daemon.lock`). The daemon takes it before it binds the socket and before it boots the store. A second daemon on the same store fails with `ControlStoreInUse` and changes nothing. A lock that a killed daemon leaves behind becomes stale after its stale window, and a new daemon waits that window out before it refuses. If the lock is compromised, the daemon stops. Crash recovery and the Claim reconcile are correct only because of this lock: each assumes that no other daemon writes the same store. Direct CLI reads of the store do not take it.
+The exclusive lock that one daemon holds on its Control store from boot until it stops (`<store>.daemon.lock`). The daemon takes it before it binds the socket and before it boots the store. A second daemon on the same store fails with `ControlStoreInUse` and changes nothing. The daemon refreshes the lock's modification time while it runs. A lock that a killed daemon leaves behind is stale when it has not been refreshed for 20 seconds, and a new daemon waits that long before it refuses. If the lock is compromised, the daemon ends its drain and stops. Crash recovery, including its Claim-release pass, is correct only because of this lock: it assumes that no other daemon writes the same store. Direct CLI reads of the store do not take it.
 _Avoid_: schema lock (the short lock that serializes the schema preflight), write gate (the in-process write serializer)
 
 **Trigger observation**:

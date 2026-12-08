@@ -116,9 +116,19 @@ const operationalHeartbeats = (options: HeartbeatOptions) =>
     controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
   );
 
-const awaitDaemonLockLoss = () => Effect.flatMap(DaemonLock, (lock) => lock.lost);
-
 export const heartbeats = (options: HeartbeatOptions) =>
-  Effect.all([operationalHeartbeats(options), reportDaemonProcessHealth, performanceRegressionHeartbeat()], {
-    concurrency: "unbounded",
-  }).pipe(Effect.raceFirst(awaitDaemonLockLoss()));
+  Effect.gen(function* () {
+    const { lost } = yield* DaemonLock;
+    const drain = {
+      ...options.drain,
+      abort: options.drain.abort.pipe(Effect.raceFirst(lost), Effect.ignore),
+    };
+    return yield* Effect.all(
+      [
+        operationalHeartbeats({ ...options, drain }),
+        reportDaemonProcessHealth,
+        performanceRegressionHeartbeat(),
+      ],
+      { concurrency: "unbounded" },
+    ).pipe(Effect.raceFirst(lost));
+  });

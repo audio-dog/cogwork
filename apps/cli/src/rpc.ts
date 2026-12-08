@@ -18,7 +18,6 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
-import * as Predicate from "effect/Predicate";
 import * as Ref from "effect/Ref";
 import * as RpcClient from "effect/rpc/RpcClient";
 import type { RpcClientError } from "effect/rpc/RpcClientError";
@@ -69,8 +68,7 @@ export class DaemonSocketInUse extends Data.TaggedError("DaemonSocketInUse")<{
   }
 }
 
-const isConnectionRefused = (error: Socket.SocketError) =>
-  Predicate.hasProperty(error.reason.cause, "code") && error.reason.cause.code === "ECONNREFUSED";
+const hasNoListener = Schema.is(Schema.Struct({ code: Schema.Literals(["ECONNREFUSED", "ENOENT"]) }));
 
 const refuseListenedSocket = (socketPath: string) =>
   NodeSocket.makeNet({ path: socketPath, openTimeout: "1 second" }).pipe(
@@ -78,7 +76,7 @@ const refuseListenedSocket = (socketPath: string) =>
     Effect.scoped,
     Effect.flatMap(() => new DaemonSocketInUse({ socketPath })),
     Effect.catchIf(
-      (error) => Socket.isSocketError(error) && isConnectionRefused(error),
+      (error) => Socket.isSocketError(error) && hasNoListener(error.reason.cause),
       () => Effect.void,
     ),
   );
