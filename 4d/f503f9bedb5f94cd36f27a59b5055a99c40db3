@@ -1,0 +1,30 @@
+packages/engine/GLOSSARY-coordination.md
+  h_46518a29d4dd91 42
+packages/engine/src/coordination-control-store.test.ts
+  h_46518a29d4dd91 244
+packages/engine/src/github/provider.ts
+  h_46518a29d4dd91 430-431
+packages/engine/src/github/pull-request-behind-merged.ts
+  h_46518a29d4dd91 15,17-19,31,33-36,41-49
+packages/engine/src/github/pull-request-trigger-source.ts
+  h_46518a29d4dd91 168,233,342,409-410,442
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  h_46518a29d4dd91 213-217,247-253,282-288,291,326
+packages/engine/src/pull-request-publication-verify.test.ts
+  h_46518a29d4dd91 44
+packages/engine/src/pull-request-publication.ts
+  h_46518a29d4dd91 355
+packages/engine/src/source-control.ts
+  h_46518a29d4dd91 157
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4df503f9bedb5f94cd36f27a59b5055a99c40db3",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
