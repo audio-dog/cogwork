@@ -1,0 +1,23 @@
+packages/engine/GLOSSARY-daemon.md
+  s_572f40e1e03f4f::t_0ddd6ef044cb92 48
+packages/engine/src/crash-recovery.ts
+  s_572f40e1e03f4f::t_ad4cac64c9a496 47
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  s_572f40e1e03f4f::t_9bcbd7a52f62af 191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "646c4da0481d22998cf7f29f88289e2b60b87718",
+  "prompts": {},
+  "sessions": {
+    "s_572f40e1e03f4f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa3e959b-4a7b-4af0-8420-833752d7dd3b",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
