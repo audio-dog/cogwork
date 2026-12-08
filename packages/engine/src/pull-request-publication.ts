@@ -352,7 +352,7 @@ const baseMismatch = Effect.fn("PullRequestPublication.baseMismatch")(function* 
   const sourceControl = yield* SourceControlProvider;
   const open = yield* sourceControl.openPullRequests(workspace);
   const stack = open.find(({ number }) => number === pullRequest.number)?.stack ?? null;
-  const found = yield* sourceControl.pullRequestBelow(workspace, stack);
+  const found = yield* sourceControl.pullRequestBelow(workspace, { number: pullRequest.number, stack });
   return found === null ? null : baseCheckOf[found.below.state](pullRequest, found);
 });
 

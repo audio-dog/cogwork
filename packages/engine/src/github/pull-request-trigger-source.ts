@@ -165,6 +165,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   now: number,
   seenConflicts: Ref.Ref<SeenConflicts>,
   trust: AuthorTrust,
+  actorLogin: string,
   readPort: TriggerReadPort | undefined,
   kept?: KeptRead,
   baseTip?: string,
@@ -229,7 +230,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     ...(conflict === null
       ? []
       : [{ entry: conflictsKey, parameters: [], cause: Cause.cases.Unknown.make({}), ...conflict }]),
-    ...(yield* behindMergedConditions(client, target, selected, pull)),
+    ...(yield* behindMergedConditions(client, target, selected, pull, actorLogin)),
   ];
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);
@@ -338,6 +339,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
             now,
             seenConflicts,
             trust,
+            actorLogin,
             readPort,
             rolling.numbers.has(pull.number) ? undefined : kept.get(pull.number),
             baseTips.get(pull.baseRef),
@@ -404,7 +406,8 @@ const readPullReport = Effect.fn("GitHubPullRequestTriggerSource.readPullReport"
   const trust = trustedAuthor(client, target, actorLogin);
   const observed = yield* Effect.forEach(
     pulls.filter(({ number }) => number === ref.number),
-    (pull) => readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, readPort),
+    (pull) =>
+      readPull(client, target, workspace, selected, pull, now, seenConflicts, trust, actorLogin, readPort),
     { concurrency: 1 },
   );
   return itemReportOf(observed.flatMap(({ reports }) => reports));
@@ -436,7 +439,7 @@ const readItem = Effect.fn("GitHubPullRequestTriggerSource.readItem")(function* 
   const trusted = yield* trust(detail).pipe(Effect.mapError(readFailure));
   const ended = pullEndRules.find(({ holds }) => holds(detail, trusted));
   if (ended !== undefined) return ItemRead.Ended({ reason: ended.reason(detail) });
-  const below = yield* pullRequestBelowOf(client, target, detail.stack).pipe(Effect.mapError(readFailure));
+  const below = yield* pullRequestBelowOf(client, target, detail).pipe(Effect.mapError(readFailure));
   const workContext = yield* readPullRequestProse(client, target, detail, below, trust).pipe(
     Effect.mapError(readFailure),
   );

@@ -154,7 +154,7 @@ export interface SourceControlProviderService {
   ) => Effect.Effect<PullRequestState, IssueTrackerError, RequestCaller>;
   readonly pullRequestBelow: (
     workspace: RegisteredWorkspace,
-    stack: PullRequestStack | null,
+    pull: { readonly number: number; readonly stack: PullRequestStack | null },
   ) => Effect.Effect<PullRequestBelow | null, IssueTrackerError, RequestCaller>;
   readonly resolvePullRequest: (
     workspace: RegisteredWorkspace,

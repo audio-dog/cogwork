@@ -241,7 +241,7 @@ layer(NodeServices.layer)((it) => {
   );
 
   it.effect(
-    "replaces the stackedOn of an item with the selection of each later Claim, and keeps the closed fact only for the same pull request",
+    "replaces the stackedOn of an item with the selection of a later Claim that has one, and keeps the closed fact only for the same pull request",
     () =>
       Effect.gen(function* () {
         const storePath = yield* temporaryStorePath();

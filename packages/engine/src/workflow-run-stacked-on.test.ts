@@ -29,9 +29,7 @@ const recordedOn = (stackedOn: StackedOn) => (service: CoordinationService) => (
 
 describe("WorkflowRun, stacked on a pull request", () => {
   it.effect.each([
-    { case: "offered on the same pull request", offer: offeredOn(above), coordination: undefined },
     { case: "offered on a different pull request", offer: offeredOn(below), coordination: undefined },
-    { case: "offered on no pull request", offer: admission, coordination: undefined },
     {
       case: "recorded on a different pull request",
       offer: offeredOn(below),

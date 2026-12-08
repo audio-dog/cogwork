@@ -427,8 +427,8 @@ const make = (
     pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
       return yield* client.getPullState(yield* sourceControlTarget(workspace), number);
     }),
-    pullRequestBelow: Effect.fn("github.pullRequestBelow")(function* (workspace, stack) {
-      const below = yield* pullRequestBelowOf(client, yield* sourceControlTarget(workspace), stack);
+    pullRequestBelow: Effect.fn("github.pullRequestBelow")(function* (workspace, pull) {
+      const below = yield* pullRequestBelowOf(client, yield* sourceControlTarget(workspace), pull);
       return Option.getOrNull(below);
     }),
     resolvePullRequest,

@@ -12,24 +12,15 @@ export const behindMergedKey = WorkflowCatalogKey.make("github.pull-request-behi
 export const pullRequestBelowOf = Effect.fn("GitHubPullRequestTriggerSource.pullRequestBelowOf")(function* (
   client: GitHubClientService,
   target: GitHubRepoRef,
-  stack: PullRequestStack | null | undefined,
+  pull: { readonly number: number; readonly stack?: PullRequestStack | null },
 ) {
-  if (stack == null || stack.position < 2) return Option.none<PullRequestBelow>();
-  const pullRequests = yield* client.stackPullRequests(target, stack.number);
-  const pullRequest = pullRequests[stack.position - 2];
+  if (pull.stack == null || pull.stack.position < 2) return Option.none<PullRequestBelow>();
+  const pullRequests = yield* client.stackPullRequests(target, pull.stack.number);
+  const pullRequest = pullRequests[pullRequests.indexOf(pull.number) - 1];
   if (pullRequest === undefined) return Option.none<PullRequestBelow>();
   const below = yield* client.getPullState(target, pullRequest);
   return Option.some<PullRequestBelow>({ pullRequest, below });
 });
-
-const behindMergedCondition = (pull: RawPull, mergedAtMillis: number) =>
-  ({
-    entry: behindMergedKey,
-    parameters: [],
-    revision: headAndBaseRevision("behind-merged", pull),
-    cause: Cause.cases.Unknown.make({}),
-    atMillis: mergedAtMillis,
-  }) satisfies ConditionState["conditions"][number];
 
 export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.behindMergedConditions")(
   function* (
@@ -37,13 +28,24 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
     target: GitHubRepoRef,
     selected: ReadonlyArray<TriggerSubscription>,
     pull: RawPull,
+    actorLogin: string,
   ) {
-    if (!selected.some(({ entry }) => entry === behindMergedKey)) return [];
-    const found = yield* pullRequestBelowOf(client, target, pull.stack);
+    const observes =
+      selected.some(({ entry }) => entry === behindMergedKey) && pull.authorLogin === actorLogin;
+    if (!observes) return [];
+    const found = yield* pullRequestBelowOf(client, target, pull);
     if (Option.isNone(found)) return [];
     const { below } = found.value;
     if (below.state !== "merged") return [];
     if (yield* client.containsCommit(target, pull.headSha, below.mergeCommit)) return [];
-    return [behindMergedCondition(pull, below.mergedAtMillis)];
+    return [
+      {
+        entry: behindMergedKey,
+        parameters: [],
+        revision: headAndBaseRevision("behind-merged", pull),
+        cause: Cause.cases.Unknown.make({}),
+        atMillis: below.mergedAtMillis,
+      },
+    ] satisfies ConditionState["conditions"];
   },
 );

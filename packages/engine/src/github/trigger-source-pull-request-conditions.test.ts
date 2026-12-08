@@ -210,7 +210,11 @@ describe("GitHub pull request Condition state", () => {
 
   const behindMerged = [subscription("github.pull-request-behind-merged-pull-request", "behind-merged")];
   const stackOf = (position: number): PullRequestStack => ({ number: 3, position, size: position });
-  const stackedPull = (position: number): RawPull => ({ ...trustedPull, stack: stackOf(position) });
+  const stackedPull = (position: number): RawPull => ({
+    ...trustedPull,
+    authorLogin: "cogwork[bot]",
+    stack: stackOf(position),
+  });
   const below = (state: "open" | "closed" | "merged") =>
     Effect.succeed<PullRequestState>(
       state === "merged"
@@ -236,6 +240,13 @@ describe("GitHub pull request Condition state", () => {
     {
       case: "reports a pull request whose pull request below in GitHub's stack merged and whose head lacks the merge commit",
       pull: stackedPull(3),
+      below: below("merged"),
+      contained: [],
+      conditions: [[["behind-merged:head-sha:base-sha", 2_000] as const]],
+    },
+    {
+      case: "reads the pull request below from the stack's own list when the position of the pull request is stale",
+      pull: stackedPull(2),
       below: below("merged"),
       contained: [],
       conditions: [[["behind-merged:head-sha:base-sha", 2_000] as const]],
@@ -269,8 +280,15 @@ describe("GitHub pull request Condition state", () => {
       conditions: [],
     },
     {
+      case: "reports nothing for a pull request that another person opened",
+      pull: { ...trustedPull, stack: stackOf(3) },
+      below: below("merged"),
+      contained: [],
+      conditions: [],
+    },
+    {
       case: "reports nothing for a pull request in no stack",
-      pull: trustedPull,
+      pull: { ...trustedPull, authorLogin: "cogwork[bot]" },
       below: below("merged"),
       contained: [],
       conditions: [],
@@ -305,6 +323,7 @@ describe("GitHub pull request Condition state", () => {
   const listMovingPulls: Mock<() => Array<RawPull>> = vi.fn<() => Array<RawPull>>(() => [
     {
       ...trustedPull,
+      authorLogin: "cogwork[bot]",
       stack: stackOf(3),
       ...(movingPolls[listMovingPulls.mock.calls.length - 1] ?? movingPolls[0]),
     },

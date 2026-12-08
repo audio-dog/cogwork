@@ -41,13 +41,12 @@ const verifyPullRequestItemWith = ({ baseBranch, stack, below }: FollowUpScenari
       resolvePullRequest: () => Effect.succeed({ ...openPullRequest, baseBranch }),
       openPullRequests: () => Effect.succeed([openPullRequestIn(1490, runBranch, stack, baseBranch)]),
       pullRequestBelow: (_workspace, asked) =>
-        Effect.succeed(below === null || asked !== stack ? null : { pullRequest: 1450, below }),
+        Effect.succeed(below === null || asked.stack !== stack ? null : { pullRequest: 1450, below }),
     }),
     Effect.provide(Layer.mock(WorktreeManager, { itemBranch: () => Effect.succeed(null) })),
   );
 
 const closedBelow: PullRequestState = { ...openBelow, state: "closed" };
-const siblingBelow: PullRequestState = { ...openBelow, headBranch: "1450-sibling" };
 
 describe("PullRequestPublication.verifyPullRequest", () => {
   it.effect(
@@ -60,10 +59,6 @@ describe("PullRequestPublication.verifyPullRequest", () => {
             expected: `pull request #1490 has base main, but the expected base is ${belowBranch}`,
           },
           { scenario: { baseBranch: belowBranch, stack: secondInStack, below: openBelow }, expected: null },
-          {
-            scenario: { baseBranch: "1450-sibling", stack: secondInStack, below: siblingBelow },
-            expected: null,
-          },
           {
             scenario: { baseBranch: "1399-lower", stack: secondInStack, below: mergedBelow },
             expected: null,

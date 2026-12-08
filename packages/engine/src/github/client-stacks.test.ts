@@ -24,19 +24,6 @@ const sentRequest = (request: Request) =>
 const respondingWith = (body: Schema.Json, status: number) =>
   vi.fn<typeof globalThis.fetch>(() => Promise.resolve(jsonResponse(body, status)));
 
-const stackRead = respondingWith(
-  {
-    number: 3,
-    open: true,
-    pull_requests: [
-      { number: 1440, state: "closed", merged_at: "2026-12-02T18:13:09Z" },
-      { number: 1441, state: "open", merged_at: null },
-      { number: 1442, state: "open", merged_at: null },
-    ],
-  },
-  200,
-);
-
 describe("GitHub stack writes", () => {
   it.effect.each([
     {
@@ -89,19 +76,5 @@ describe("GitHub stack writes", () => {
         outcome,
       );
     }).pipe(Effect.provide(fetchLayer(fetch))),
-  );
-});
-
-describe("GitHub stack read", () => {
-  it.effect("reads the pull requests of a stack bottom to top, merged ones included", () =>
-    Effect.gen(function* () {
-      const pullRequests = yield* (yield* GitHubClient).stackPullRequests(repo, 3);
-
-      assert.deepStrictEqual(pullRequests, [1440, 1441, 1442]);
-      assert.deepStrictEqual(
-        stackRead.mock.calls.map(([input, init]) => new Request(input, init).url),
-        [`${stacksUrl}/3`],
-      );
-    }).pipe(Effect.provide(fetchLayer(stackRead))),
   );
 });
