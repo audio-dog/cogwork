@@ -76,6 +76,9 @@ export const IssueNode = Schema.Struct({
   inverseRelations: Schema.optional(RelationConnection),
   comments: Schema.optional(Schema.Struct({ nodes: Schema.Array(CommentNode) })),
   proposalComments: Schema.optional(Schema.Struct({ nodes: Schema.Array(CommentNode) })),
+  latestComment: Schema.optional(
+    Schema.Struct({ nodes: Schema.Array(Schema.Struct({ createdAt: Schema.String })) }),
+  ),
 });
 
 const StateNode = Schema.Struct({

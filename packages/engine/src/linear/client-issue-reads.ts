@@ -47,6 +47,10 @@ const updatedSince = (millis: number) => ({
   updatedAt: { gte: DateTime.formatIso(DateTime.makeUnsafe(millis)) },
 });
 
+const changedSince = (millis: number) => ({
+  or: [updatedSince(millis), { comments: { some: { createdAt: updatedSince(millis).updatedAt } } }],
+});
+
 const labelledIssueOf = (
   issue: typeof IssueNode.Type,
   relations: ReadonlyArray<typeof RelationNode.Type>,
@@ -190,7 +194,7 @@ export const make = ({ rawData }: LinearTransport) => {
     ref: LinearTeamRef,
     sinceMillis: number,
   ) {
-    return yield* readAllIssues(ref, updatedSince(sinceMillis));
+    return yield* readAllIssues(ref, changedSince(sinceMillis));
   });
 
   const issuesById = Effect.fn("linear.issuesById")(function* (

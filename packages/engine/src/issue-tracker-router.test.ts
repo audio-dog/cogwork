@@ -104,6 +104,7 @@ const linearIssue = (createdAtMillis: number) => ({
   openBlockerIds: ["AUD-3"],
   priority: "high" as const,
   updatedAtMillis: 3_000,
+  changedAtMillis: 3_500,
   createdAtMillis,
   coordinationComments: [],
 });
@@ -284,6 +285,7 @@ describe("routed issue tracker reads", () => {
                 labels: ["needs-triage"],
                 createdAtMillis: 3_000,
                 lastTouchedAtMillis: 3_000,
+                changedAtMillis: 3_500,
               },
             ],
           },
