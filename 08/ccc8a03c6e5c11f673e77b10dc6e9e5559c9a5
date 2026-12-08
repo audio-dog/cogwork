@@ -1,0 +1,21 @@
+apps/cli/src/platform-git-repository.test.ts
+  s_2bed3e47b6034a::t_6b7dafac8bcc26 422-449
+apps/cli/src/platform.ts
+  s_2bed3e47b6034a::t_6b7dafac8bcc26 66-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "08ccc8a03c6e5c11f673e77b10dc6e9e5559c9a5",
+  "prompts": {},
+  "sessions": {
+    "s_2bed3e47b6034a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4c94cf40-e6db-4d83-a9c4-05567530c3ee",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
