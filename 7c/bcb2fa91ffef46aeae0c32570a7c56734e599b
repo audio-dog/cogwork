@@ -1,0 +1,26 @@
+apps/cli/src/platform-setup-sandbox.ts
+  s_dac9466b6e3c61::t_77c91d70b7f21d 38-41
+  s_dac9466b6e3c61::t_8ad4f9c1d3e6f6 73
+apps/cli/src/platform-setup-sandbox.test.ts
+  s_dac9466b6e3c61::t_5adf05c44d14b3 272
+  s_dac9466b6e3c61::t_8033065cac1d60 285-286
+  s_dac9466b6e3c61::t_57ca9ee39918ff 93
+packages/engine/GLOSSARY-coordination.md
+  s_dac9466b6e3c61::t_a50bf7fd64e5a6 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7cbcb2fa91ffef46aeae0c32570a7c56734e599b",
+  "prompts": {},
+  "sessions": {
+    "s_dac9466b6e3c61": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8aa6cf2d-7ad6-4e60-aadf-183f335fa2a7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
