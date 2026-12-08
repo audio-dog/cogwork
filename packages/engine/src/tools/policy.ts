@@ -10,10 +10,18 @@ import type { OperationPolicyProfile } from "../harness";
 
 export type OwnedToolName = "read" | "write" | "edit" | "bash" | "glob" | "grep" | "webfetch";
 
-// evaluateCommand anchors each pattern (`^…$`) and turns `*` into `.*`, so a
-// rule only matches a substring with a leading and trailing `*`, and the single
-// space in the `rm` rules is load-bearing: it pins the match to a path boundary
-// so a worktree-relative delete (`rm -rf ./build`) stays allowed.
+// evaluateCommand anchors each pattern (`^…$`) and turns `*` into `.*` with no `s` flag, so `.`
+// never matches a newline. decideTool therefore evaluates a bash command in this sequence:
+// 1. Remove each `\`-newline continuation.
+// 2. Split it into simple commands at each unquoted newline, `;`, `&&` and `||`, but not at `|`.
+// 3. In the full command and in each simple command, collapse each whitespace run to one space and trim.
+// 4. Evaluate the raw command, the full command and each simple command; the most restrictive
+//    decision wins.
+// The full-command pass stays because `*curl*|*sh*` must see the pipe. The raw pass keeps an allow
+// rule from matching across a newline the splitter cannot see (a `'` in a `#` comment or a heredoc
+// opens a quote that never closes), which would otherwise allow more than the raw match did. A rule
+// matches a substring only with a leading and trailing `*`, and the single space in the `rm` rules
+// pins the match to a path boundary so a worktree-relative delete (`rm -rf ./build`) stays allowed.
 export const hardDenyCommands: ReadonlyArray<string> = [
   "*curl*|*sh*",
   "*wget*|*sh*",
@@ -47,7 +55,7 @@ const profiles: Record<OperationPolicyProfile, SandboxPolicy> = {
   full: defineSandboxPolicy({
     ...fullProfile,
     commands: {
-      deny: [...hardDenyCommands, "git push*", "*git -* push*", "*git send-pack*", "*git -* send-pack*"],
+      deny: [...hardDenyCommands, "*git push*", "*git -* push*", "*git send-pack*", "*git -* send-pack*"],
     },
   }),
 };
@@ -68,9 +76,34 @@ const toolCapability: Record<OwnedToolName, Capability> = {
 
 const fallbackDecision = (profile: SandboxPolicy) => profile.default ?? "ask";
 
+const lineContinuation = "\\\n";
+const shellToken = /'[^']*'?|"(?:\\[\s\S]|[^"\\])*"?|\\[\s\S]|&&|\|\||[;\n]|[^'"\\;&|\n]+|[\s\S]/g;
+const commandSeparators = new Set(["&&", "||", ";", "\n"]);
+const simpleCommandBoundary = "\0";
+
+const collapseWhitespace = (command: string) => command.replace(/\s+/g, " ").trim();
+
+const simpleCommands = (command: string) =>
+  command
+    .replace(shellToken, (token) => (commandSeparators.has(token) ? simpleCommandBoundary : token))
+    .split(simpleCommandBoundary)
+    .map(collapseWhitespace)
+    .filter(Boolean);
+
+const removeContinuations = (command: string) =>
+  command.replace(shellToken, (token) => (token === lineContinuation ? "" : token));
+
+const evaluateBash = (command: string, profile: SandboxPolicy) => {
+  const joined = removeContinuations(command);
+  const decisions = [command, collapseWhitespace(joined), ...simpleCommands(joined)].map((part) =>
+    evaluateCommand(part, profile),
+  );
+  return (["deny", "ask"] as const).find((decision) => decisions.includes(decision)) ?? "allow";
+};
+
 export const decideTool = (profile: SandboxPolicy, tool: OwnedToolName, command = ""): PolicyDecision => {
   const capability = toolCapability[tool];
-  if (capability === "command") return evaluateCommand(command, profile);
+  if (capability === "command") return evaluateBash(command, profile);
   if (capability === "fileWrite") return profile.capabilities?.fileWrite ?? fallbackDecision(profile);
   if (capability === "network") return profile.capabilities?.network ?? fallbackDecision(profile);
   return "allow";
