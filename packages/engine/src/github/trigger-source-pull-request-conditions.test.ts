@@ -237,6 +237,21 @@ describe("GitHub pull request Condition state", () => {
         Effect.succeed(containedCommits.includes(`${commit}...${headSha}`)),
     });
 
+  const firstBehindMergedPoll = Effect.fn("test.firstBehindMergedPoll")(function* () {
+    const client = yield* GitHubClient;
+    const firstPoll = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
+      .observe(behindMerged)
+      .pipe(
+        Stream.take(1),
+        Stream.runCollect,
+        Effect.timeoutOption("30 seconds"),
+        Effect.forkChild({ startImmediately: true }),
+      );
+    yield* Effect.yieldNow;
+    yield* TestClock.adjust("30 seconds");
+    return conditionsOf(Option.getOrElse(yield* Fiber.join(firstPoll), () => []));
+  });
+
   it.effect.each([
     {
       case: "reports a pull request whose pull request below in GitHub's stack merged and whose head lacks the merge commit",
@@ -296,22 +311,7 @@ describe("GitHub pull request Condition state", () => {
     },
   ])("$case", ({ pull, below: belowRead, contained, conditions }) =>
     Effect.gen(function* () {
-      const client = yield* GitHubClient;
-      const firstPoll = yield* githubPullRequestTriggerSourceOf(client, Effect.succeed({ ...registryState }))
-        .observe(behindMerged)
-        .pipe(
-          Stream.take(1),
-          Stream.runCollect,
-          Effect.timeoutOption("30 seconds"),
-          Effect.forkChild({ startImmediately: true }),
-        );
-      yield* Effect.yieldNow;
-      yield* TestClock.adjust("30 seconds");
-
-      assert.deepStrictEqual(
-        conditionsOf(Option.getOrElse(yield* Fiber.join(firstPoll), () => [])),
-        conditions,
-      );
+      assert.deepStrictEqual(yield* firstBehindMergedPoll(), conditions);
     }).pipe(Effect.provide(behindMergedClient(() => [pull], belowRead, contained))),
   );
 
@@ -360,37 +360,20 @@ describe("GitHub pull request Condition state", () => {
       }).pipe(Effect.provide(behindMergedClient(listMovingPulls, below("merged"), []))),
   );
 
-  const readStack: Mock<GitHubClientService["stackPullRequests"]> = vi.fn<
-    GitHubClientService["stackPullRequests"]
-  >(() => Effect.succeed([5, 6, 10]));
-  const readBelow: Mock<GitHubClientService["getPullState"]> = vi.fn<GitHubClientService["getPullState"]>(
-    () => below("merged"),
-  );
+  const readStack = vi.fn<GitHubClientService["stackPullRequests"]>(() => Effect.succeed([5, 6, 10]));
+  const readBelow = vi.fn<GitHubClientService["getPullState"]>(() => below("merged"));
 
   it.effect(
     "reads a stack once in a poll and reads no state for a pull request below that the poll lists as open",
     () =>
       Effect.gen(function* () {
-        const client = yield* GitHubClient;
-        const firstPoll = yield* githubPullRequestTriggerSourceOf(
-          client,
-          Effect.succeed({ ...registryState }),
-        )
-          .observe(behindMerged)
-          .pipe(
-            Stream.take(1),
-            Stream.runCollect,
-            Effect.timeoutOption("30 seconds"),
-            Effect.forkChild({ startImmediately: true }),
-          );
-        yield* Effect.yieldNow;
-        yield* TestClock.adjust("30 seconds");
+        const conditions = yield* firstBehindMergedPoll();
 
         assert.deepStrictEqual(
           {
             stacks: readStack.mock.calls.map(([, stack]) => stack),
             below: readBelow.mock.calls.map(([, number]) => number),
-            conditions: conditionsOf(Option.getOrElse(yield* Fiber.join(firstPoll), () => [])),
+            conditions,
           },
           { stacks: [3], below: [5], conditions: [[["behind-merged:head-sha:base-sha", 2_000]]] },
         );

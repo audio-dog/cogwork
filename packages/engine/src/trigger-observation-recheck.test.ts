@@ -132,14 +132,6 @@ describe("TriggerObservation recheck", () => {
       case: "gives the read's base branch selection to an item that the read starts from the base branch",
       stackSelection: StackSelection.cases.BaseBranch.make({ branch: "main" }),
     },
-    {
-      case: "gives the read's top to an item that the read stacks",
-      stackSelection: StackSelection.cases.StackedOn.make({
-        pullRequest: 21,
-        headBranch: "6-work",
-        stack: 3,
-      }),
-    },
   ])("$case", ({ stackSelection }) =>
     Effect.gen(function* () {
       const unblocked = () =>

@@ -303,9 +303,11 @@ const makeControlStoreAuthority = () =>
       } satisfies CoordinationLedger;
     });
 
-    const writeStackedOn = (workItem: string, selection: StackSelection) =>
-      StackSelection.match(selection, {
-        StackedOn: (top) => sql`
+    const applyStackSelection = (workItem: string, selection: StackSelection | undefined) =>
+      selection === undefined
+        ? Effect.void
+        : StackSelection.match(selection, {
+            StackedOn: (top) => sql`
       INSERT INTO coordination_stacked_on (work_item, pull_request, head_branch, stack)
       VALUES (${workItem}, ${top.pullRequest}, ${top.headBranch}, ${top.stack})
       ON CONFLICT (work_item) DO UPDATE SET
@@ -317,9 +319,9 @@ const makeControlStoreAuthority = () =>
           THEN coordination_stacked_on.closed_at_millis
         END
     `,
-        BaseBranch: () => sql`DELETE FROM coordination_stacked_on WHERE work_item = ${workItem}`,
-        Wait: () => Effect.void,
-      });
+            BaseBranch: () => sql`DELETE FROM coordination_stacked_on WHERE work_item = ${workItem}`,
+            Wait: () => Effect.void,
+          });
 
     const claim = Effect.fn("ControlStoreCoordination.claim")(function* (
       ref: WorkItemRef,
@@ -341,8 +343,7 @@ const makeControlStoreAuthority = () =>
         ${record.lineage.parent}, ${record.lineage.hop}
       )
     `;
-      if (stackSelection === undefined) return;
-      yield* writeStackedOn(workItem, stackSelection);
+      yield* applyStackSelection(workItem, stackSelection);
     });
 
     const release = Effect.fn("ControlStoreCoordination.release")(function* (

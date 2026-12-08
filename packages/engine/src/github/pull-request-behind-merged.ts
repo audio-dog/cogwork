@@ -5,7 +5,7 @@ import * as Option from "effect/Option";
 import type { PullRequestBelow, PullRequestStack } from "../source-control";
 import type { ConditionState, TriggerSubscription } from "../trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
-import { stackReadsOf } from "./pull-request-read-plan";
+import { hasPullRequestBelow, stackReadsOf } from "./pull-request-read-plan";
 import { headAndBaseRevision } from "./source-control-target";
 
 export const behindMergedKey = WorkflowCatalogKey.make("github.pull-request-behind-merged-pull-request");
@@ -19,14 +19,14 @@ interface StackedPull {
 
 export interface PollStackReads {
   readonly stackPullRequests: StackRead;
-  readonly open: ReadonlySet<number>;
+  readonly openPullRequests: ReadonlySet<number>;
 }
 
 const belowInStack = Effect.fn("GitHubPullRequestTriggerSource.belowInStack")(function* (
   stackPullRequests: StackRead,
   pull: StackedPull,
 ) {
-  if (pull.stack == null || pull.stack.position < 2) return Option.none<number>();
+  if (!hasPullRequestBelow(pull.stack)) return Option.none<number>();
   const pullRequests = yield* stackPullRequests(pull.stack.number);
   return Option.fromUndefinedOr(pullRequests[pullRequests.indexOf(pull.number) - 1]);
 });
@@ -59,8 +59,8 @@ export const pollStackReadsOf = Effect.fn("GitHubPullRequestTriggerSource.pollSt
     ),
   );
   return {
-    stackPullRequests: (stack) => reads.get(stack) ?? client.stackPullRequests(target, stack),
-    open: new Set(openPulls.map(({ number }) => number)),
+    stackPullRequests: (stack) => reads.get(stack) ?? Effect.succeed<Array<number>>([]),
+    openPullRequests: new Set(openPulls.map(({ number }) => number)),
   } satisfies PollStackReads;
 });
 
@@ -77,7 +77,7 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
       selected.some(({ entry }) => entry === behindMergedKey) && pull.authorLogin === actorLogin;
     if (!observes) return [];
     const found = yield* belowInStack(stackReads.stackPullRequests, pull);
-    if (Option.isNone(found) || stackReads.open.has(found.value)) return [];
+    if (Option.isNone(found) || stackReads.openPullRequests.has(found.value)) return [];
     const below = yield* client.getPullState(target, found.value);
     if (below.state !== "merged") return [];
     if (yield* client.containsCommit(target, pull.headSha, below.mergeCommit)) return [];
