@@ -35,6 +35,10 @@ const writableDevices = [
   '(regex #"^/dev/fd/[0-9]+$")',
 ];
 
+// pnpm 12 takes its store and install locks in `/private/tmp/pnpm-<name>-<uid>` and ignores TMPDIR,
+// so every install fails without this grant. The directories hold lock files and no code.
+const pnpmLockDirectories = '(regex #"^/private/tmp/pnpm-[a-z-]+-[0-9]+(/|$)")';
+
 const fcntlMakeCompressed = 80;
 const fcntlTransferExtents = 110;
 const terminalInputInjection = 2147578994;
@@ -66,7 +70,7 @@ const seatbeltArguments = (paths: SandboxPaths) => {
     "(version 1)",
     "(allow default)",
     "(deny file-write*)",
-    `(allow file-write* ${[...writableDevices, ...writableSubpaths].join(" ")})`,
+    `(allow file-write* ${[...writableDevices, pnpmLockDirectories, ...writableSubpaths].join(" ")})`,
     ...refusedEscapes,
   ].join("\n");
   const parameters = Object.entries({

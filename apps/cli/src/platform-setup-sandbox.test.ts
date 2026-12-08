@@ -90,7 +90,7 @@ const sandboxPrefix = [
     "(version 1)",
     "(allow default)",
     "(deny file-write*)",
-    '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/fd/[0-9]+$") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")))',
+    '(allow file-write* (literal "/dev/null") (literal "/dev/tty") (literal "/dev/stdout") (literal "/dev/stderr") (regex #"^/dev/fd/[0-9]+$") (regex #"^/private/tmp/pnpm-[a-z-]+-[0-9]+(/|$)") (subpath (param "WORKTREE")) (subpath (param "TEMPORARY")))',
     '(deny file-write* (subpath (param "WORKTREE_GIT")))',
     "(deny file-link)",
     "(deny job-creation)",
@@ -269,7 +269,7 @@ describe("worktree setup sandbox on a host that applies it", () => {
   );
 
   it.effect(
-    "allows writes to the step's TMPDIR, refuses /private/tmp and the engine's TMPDIR, and removes the step's TMPDIR",
+    "allows writes to the step's TMPDIR and pnpm's lock directories, refuses the rest of /private/tmp and the engine's TMPDIR, and removes the step's TMPDIR",
     ({ skip }) =>
       Effect.gen(function* () {
         yield* skipUnlessHostAppliesSandbox(skip);
@@ -282,6 +282,8 @@ describe("worktree setup sandbox on a host that applies it", () => {
         const run = (command: string) => confinedRunCommand(daemonSocket, worktree, command);
 
         yield* run('touch "$TMPDIR/written" && printf %s "$TMPDIR" > tmpdir-path');
+        const pnpmLock = `/private/tmp/pnpm-store-operation-locks-$(id -u)/${path.basename(worktree)}`;
+        yield* run(`mkdir -p "$(dirname "${pnpmLock}")" && touch "${pnpmLock}" && rm "${pnpmLock}"`);
         const sharedTemporary = yield* Effect.flip(run(`touch /private/tmp/${path.basename(worktree)}`));
         const engineTemporary = yield* Effect.flip(run(`touch '${engineSibling}/written'`));
         const stepTemporary = yield* fs.readFileString(path.join(worktree, "tmpdir-path"));
