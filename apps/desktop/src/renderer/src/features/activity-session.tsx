@@ -20,10 +20,11 @@ import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { createContext, type ReactNode, use } from "react";
+import { type ReactNode, use } from "react";
 
 import { daemonEventAtom } from "../daemon/atoms";
 import { recordDaemonEventsApplied } from "../daemon/process-health";
+import { ActivitySessionContext } from "./activity-session-context";
 import { type OperationRun, operationNameOf, runTitle } from "./feed";
 import {
   applyRunPreview,
@@ -500,10 +501,6 @@ const pumpDaemonResult = (
   if (AsyncResult.isFailure(current)) return resubscribe();
   if (AsyncResult.isSuccess(current) && !current.value.done) pull();
 };
-
-// The seam: consumers read the session value, and only the live provider knows it comes from the
-// daemon event atom. A test renders this context with a literal session instead.
-export const ActivitySessionContext = createContext<ActivitySession | null>(null);
 
 const watchActivitySession = (get: Atom.AtomContext) => {
   const cell = makeSessionCell();

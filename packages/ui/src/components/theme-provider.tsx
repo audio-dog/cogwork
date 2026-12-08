@@ -1,5 +1,7 @@
 import React from "react";
 
+import { ThemeProviderContext } from "#lib/theme-context";
+
 export type Theme = "dark" | "light" | "system";
 type ResolvedTheme = "dark" | "light";
 
@@ -10,15 +12,13 @@ type ThemeProviderProps = {
   disableTransitionOnChange?: boolean;
 };
 
-type ThemeProviderState = {
+export type ThemeProviderState = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
 };
 
 const COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 const THEME_VALUES: Theme[] = ["dark", "light", "system"];
-
-const ThemeProviderContext = React.createContext<ThemeProviderState | undefined>(undefined);
 
 function isTheme(value: string | null): value is Theme {
   if (value === null) {

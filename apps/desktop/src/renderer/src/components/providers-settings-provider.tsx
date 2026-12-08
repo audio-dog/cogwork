@@ -4,7 +4,7 @@ import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import {
   checkHarnessesAtom,
@@ -21,8 +21,9 @@ import {
   harnessEnablementView,
   harnessItems,
 } from "../features/harnesses-view";
+import { ProvidersContext } from "./providers-settings-context";
 
-interface ProvidersValue {
+export interface ProvidersValue {
   readonly state: {
     readonly providers: readonly HarnessItem[];
     readonly selected: HarnessItem | undefined;
@@ -37,8 +38,6 @@ interface ProvidersValue {
   };
   readonly meta: { readonly checking: boolean; readonly changing: boolean };
 }
-
-const ProvidersContext = createContext<ProvidersValue | null>(null);
 
 interface HarnessCheckSubmission {
   readonly baselineCheckedAtMillis: number | null;

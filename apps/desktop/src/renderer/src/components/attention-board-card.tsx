@@ -8,7 +8,7 @@ import { relativeTime } from "../features/format";
 import { useNow } from "../features/use-now";
 import type { CatalogIcon } from "../features/workflow-catalog";
 import type { SourceRef } from "../features/workflow-parks";
-import { useAttention } from "./attention-board-context";
+import { useAttention } from "./attention-board-provider";
 import { CatalogAppIcon } from "./workflow-catalog-menu";
 
 const scrollIntoView = (node: HTMLElement | null) => node?.scrollIntoView({ block: "nearest" });

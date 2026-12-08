@@ -7,7 +7,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 
 import { Attention } from "../../components/attention-board";
-import { AttentionLayout } from "../../components/attention-board-context";
+import { AttentionLayout } from "../../components/attention-board-provider";
 import {
   approveWorkflowPlanAtom,
   chooseWorkflowAnswerAtom,

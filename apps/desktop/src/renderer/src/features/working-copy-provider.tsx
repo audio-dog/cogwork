@@ -14,9 +14,8 @@ import * as Layer from "effect/Layer";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { createContext, type ReactNode, use } from "react";
+import { type ReactNode, use } from "react";
 
-import type { ListValues } from "../components/workflow-catalog-menu";
 import { DaemonAtomRpc } from "../daemon/atoms";
 import {
   boundDaemonCall,
@@ -26,9 +25,7 @@ import {
 import { reportRendererError } from "./report-error";
 import { enableNotificationsWhenOn, useWorkflowSession } from "./workflow-session";
 import {
-  type PublishRefusal,
   publishRefusalOf,
-  type SaveStatus,
   viewOf,
   WorkingCopies,
   type WorkingCopyInput,
@@ -36,6 +33,7 @@ import {
   type WorkingCopySnapshot,
   layer as workingCopiesLayer,
 } from "./working-copy";
+import { WorkingCopiesContext, WorkingCopyContext, type WorkingCopyValue } from "./working-copy-context";
 
 export type ListWorkflowOptions = (
   entry: WorkflowCatalogKey,
@@ -73,8 +71,6 @@ export const workingCopiesAtom = Atom.keepAlive(
   ),
 );
 
-const WorkingCopiesContext = createContext<WorkingCopiesClient | null>(null);
-
 export function WorkingCopiesProvider({
   client,
   children,
@@ -98,26 +94,6 @@ export interface WorkingCopyField {
   readonly value: string;
   readonly save: (text: string) => Promise<string>;
 }
-
-interface WorkingCopyValue {
-  readonly state: {
-    readonly workflow: WorkflowRecord;
-    readonly saveStatus: SaveStatus;
-    readonly publishRefusal: PublishRefusal | null;
-  };
-  readonly actions: {
-    readonly field: (
-      read: (workflow: WorkflowRecord) => string,
-      write: (text: string) => WorkingCopyInput,
-    ) => WorkingCopyField;
-    readonly edit: (input: WorkingCopyInput) => void;
-    readonly publish: () => void;
-    readonly switchEnabled: (enabled: boolean) => void;
-  };
-  readonly meta: { readonly listValues: ListValues };
-}
-
-const WorkingCopyContext = createContext<WorkingCopyValue | null>(null);
 
 export function useWorkingCopy() {
   const value = use(WorkingCopyContext);

@@ -35,7 +35,7 @@ import {
   Provider,
   questionIn,
   useOperationOutcomes,
-} from "./operation-outcomes-context";
+} from "./operation-outcomes-provider";
 import { ProblemMark, problemsAt, problemTargetId } from "./workflow-problems";
 
 const namesQuestions = (operation: WorkflowOperation) => operation.questions.length > 1;

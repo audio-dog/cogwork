@@ -11,7 +11,7 @@ import * as Data from "effect/Data";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import {
   installPluginAtom,
@@ -36,6 +36,7 @@ import {
   pluginSurfaceOf,
 } from "../features/plugin-configuration";
 import { type PluginsView, pluginsView } from "../features/plugins-view";
+import { ConfigurationContext } from "./configuration-context";
 
 interface ConfigurationState {
   readonly picture: ConfigurationPicture;
@@ -83,13 +84,12 @@ interface ConfigurationMeta {
   readonly pluginLoadState: PluginLoadState;
 }
 
-interface ConfigurationContextValue {
+export interface ConfigurationContextValue {
   readonly state: ConfigurationState;
   readonly actions: ConfigurationActions;
   readonly meta: ConfigurationMeta;
 }
 
-const ConfigurationContext = createContext<ConfigurationContextValue | null>(null);
 const emptyConfigurationPicture: ConfigurationPicture = {
   workspaces: [],
   plugins: [],

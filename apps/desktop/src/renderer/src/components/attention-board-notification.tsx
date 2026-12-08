@@ -22,7 +22,7 @@ import {
   workflowLabel,
 } from "../features/workflow-parks";
 import { AppIcon, AttentionCard, CatalogGlyph, RelativeTime, SourceLabel } from "./attention-board-card";
-import { useAttention } from "./attention-board-context";
+import { useAttention } from "./attention-board-provider";
 
 function ItemLink({ item, source }: { item: WorkItemRef; source: SourceRef }) {
   const {

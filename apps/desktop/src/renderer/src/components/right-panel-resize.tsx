@@ -1,8 +1,9 @@
 import { useSidebar } from "@cogwork/ui/components/sidebar";
 import type { CSSProperties } from "react";
-import { createContext, use, useRef } from "react";
+import { use, useRef } from "react";
 
 import { clampResizableWidth, useResizableWidth } from "../hooks/use-resizable-width";
+import { type RightPanelWidthActions, RightPanelWidthContext } from "./right-panel-width-context";
 
 export const RIGHT_PANEL_STORAGE_KEY = "cf.rightPanelWidth";
 export const RIGHT_PANEL_DEFAULT_WIDTH = 30 * 16;
@@ -63,13 +64,6 @@ export function reclampOpenRightPanelWidth(wrapper: HTMLElement): void {
 export function rightPanelRegionElement(wrapper: HTMLElement): HTMLElement | null {
   return wrapper.querySelector<HTMLElement>("[data-slot='right-panel-region']");
 }
-
-interface RightPanelWidthActions {
-  setWidth: (width: number) => void;
-  reset: () => void;
-}
-
-export const RightPanelWidthContext = createContext<RightPanelWidthActions | null>(null);
 
 export function useRightPanelWidthActions(): RightPanelWidthActions {
   const actions = use(RightPanelWidthContext);

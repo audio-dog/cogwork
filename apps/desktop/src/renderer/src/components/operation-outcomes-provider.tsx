@@ -1,6 +1,5 @@
 import {
   type MachineReadiness,
-  type WorkflowAction,
   type WorkflowCatalogEntry,
   type WorkflowDiagnostic,
   type WorkflowDocument,
@@ -10,10 +9,15 @@ import {
 } from "@cogwork/contracts";
 import { useAtom } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
 
 import { type Answers, answersKey, outcomeEdits, transitionAt } from "../features/workflow-edits";
 import { useWorkingCopy } from "../features/working-copy-provider";
+import {
+  OperationOutcomesContext,
+  OutcomeContext,
+  type OutcomeContextValue,
+} from "./operation-outcomes-context";
 import { CatalogChoice, type HandOffTarget } from "./workflow-catalog-menu";
 
 export interface OperationOutcomesValue {
@@ -27,15 +31,6 @@ export interface OperationOutcomesValue {
     readonly workflowDocument: WorkflowDocument;
   };
 }
-
-interface OperationOutcomesContextValue extends OperationOutcomesValue {
-  readonly state: OperationOutcomesValue["state"] & { readonly justPicked: string | null };
-  readonly actions: {
-    readonly pick: (when: Answers, choice: CatalogChoice) => void;
-  };
-}
-
-const OperationOutcomesContext = createContext<OperationOutcomesContextValue | null>(null);
 
 export const useOperationOutcomes = () => {
   const value = use(OperationOutcomesContext);
@@ -83,17 +78,6 @@ export function Provider({
     </OperationOutcomesContext>
   );
 }
-
-interface OutcomeContextValue {
-  readonly state: {
-    readonly when: Answers;
-    readonly actions: ReadonlyArray<WorkflowAction>;
-    readonly handOff: WorkflowOperation["id"] | null;
-  };
-  readonly actions: { readonly pick: (choice: CatalogChoice) => void };
-}
-
-const OutcomeContext = createContext<OutcomeContextValue | null>(null);
 
 export const useOutcome = () => {
   const value = use(OutcomeContext);

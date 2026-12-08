@@ -5,7 +5,9 @@ import { Separator } from "@cogwork/ui/components/separator";
 import { useAtom } from "@effect/atom-react";
 import { RiCheckLine, RiFilter3Line } from "@remixicon/react";
 import * as Atom from "effect/reactivity/Atom";
-import { createContext, type ReactNode, use, useId } from "react";
+import { type ReactNode, use, useId } from "react";
+
+import { FunnelFilterContext } from "./funnel-filter-context";
 
 export interface FunnelOption {
   key: string;
@@ -33,8 +35,6 @@ export interface FunnelFilterContextValue {
   actions: FunnelFilterActions;
   meta: FunnelFilterMeta;
 }
-
-const FunnelFilterContext = createContext<FunnelFilterContextValue | null>(null);
 
 function useFunnelFilterContext(part: string) {
   const value = use(FunnelFilterContext);
