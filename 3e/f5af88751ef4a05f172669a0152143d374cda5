@@ -1,0 +1,77 @@
+docs/spec/customizable-workflows-validation-and-diagnostics.md
+  s_915fd62092b65e::t_38e979e5642365 17
+docs/spec/customizable-workflows-workflow-templates.md
+  s_915fd62092b65e::t_7966049630fcd0 10-11
+packages/contracts/GLOSSARY-coordination.md
+  s_915fd62092b65e::t_0705e3e0f98ffa 6
+packages/contracts/GLOSSARY-runs.md
+  s_915fd62092b65e::t_f353fc0b3d3f49 44-45
+packages/contracts/src/workflow-diagnostic.ts
+  s_915fd62092b65e::t_a5d1fb7aae1b51 39
+packages/contracts/src/workflow-validation.test.ts
+  s_915fd62092b65e::t_0e47db7beaad41 331-334,587-607
+packages/contracts/src/workflow-validation.ts
+  s_915fd62092b65e::t_0c999b6a89fa6e 429-444,461
+packages/cursor-acp/GLOSSARY.md
+  s_915fd62092b65e::t_7369673c2bfc09 47
+packages/engine/GLOSSARY-coordination.md
+  s_915fd62092b65e::t_d600d938823b69 18
+packages/engine/GLOSSARY-daemon.md
+  s_915fd62092b65e::t_cdc2cff8a6deeb 48
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_915fd62092b65e::t_31914acf7025b5 3-8,17-18,20-22,44-134,136-142,144-145,147,149-152,154,156-158,160-162,168,170-171,173,175,177-180,182-183
+packages/engine/operating-instructions/stacked-follow-up-agent/INSTRUCTIONS.md
+  s_915fd62092b65e::t_24b3b17c0de626 14,20,22-29,33,40-41,97,99-100,103,105
+packages/engine/operating-instructions/stacked-follow-up-agent/INTEGRATE-BASE.md
+  s_915fd62092b65e::t_4d25cdffc33a55 26,32,46
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_915fd62092b65e::t_4dd9735fa8a43b 12,18-23,26,33-34,128,130-133
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_915fd62092b65e::t_79de056a7f7c0a 5-6,31,35,56
+packages/engine/src/coordination-control-store-claims.ts
+  s_915fd62092b65e::t_f08df3069c1973 1-92
+packages/engine/src/coordination-control-store-rows.ts
+  s_915fd62092b65e::t_825f56f45c17fe 11-12,14,16,32,90-118
+packages/engine/src/coordination.ts
+  s_915fd62092b65e::t_282e66363b796b 298-302,308,347,462,481
+packages/engine/src/crash-recovery.ts
+  s_915fd62092b65e::t_53e2f2dd4e1003 1,5,10,27,31-42,50-59
+packages/engine/src/daemon-composition-crash-recovery.test.ts
+  s_915fd62092b65e::t_e5c980c5016dd1 13-14,20,27-29,34,40-58,75,85-128
+packages/engine/src/granola-source-fixtures.ts
+  s_915fd62092b65e::t_d5f93925f8191b 81
+packages/engine/src/run-plan-resolution-fixtures.ts
+  s_915fd62092b65e::t_3bbc443a7a4416 1-216
+packages/engine/src/run-plan-resolution-stack-tools.test.ts
+  s_915fd62092b65e::t_a758e08a44c883 1-132
+packages/engine/src/run-plan-resolution.test.ts
+  s_915fd62092b65e::t_30e1f6f2126d08 16,18-27,113
+packages/engine/src/run-plan-resolution.ts
+  s_915fd62092b65e::t_3a8e19670349df 45,49-50,55,121,143-154,283-292,364
+packages/engine/src/run-preparation.test.ts
+  s_915fd62092b65e::t_90a5392e2ee18e 44,262,330-357
+packages/engine/src/run-preparation.ts
+  s_915fd62092b65e::t_b11e81f18d64c2 14,40-46,55,159,280,300,381-384,391,410
+packages/engine/src/stacked-command-rules.ts
+  s_915fd62092b65e::t_476a3bc542f5b0 15,17-44,63
+packages/engine/src/tools/policy.test.ts
+  s_915fd62092b65e::t_22d66a95b1e04e 2,4,8-12,15
+packages/engine/src/tools/policy.ts
+  s_915fd62092b65e::t_f25648a87d9238 53-54,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3ef5af88751ef4a05f172669a0152143d374cda5",
+  "prompts": {},
+  "sessions": {
+    "s_915fd62092b65e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "add63f88-9512-482b-b602-3ff166bc8120",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
