@@ -1,0 +1,14 @@
+packages/claude-code/GLOSSARY.md
+  h_46518a29d4dd91 36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "777e7e23090d60ced1e51c2e284ec96f4c04b175",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
