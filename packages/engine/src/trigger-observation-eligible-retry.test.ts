@@ -48,6 +48,7 @@ describe("TriggerObservation", () => {
             },
           }),
         stackedOnIn: unused,
+        activeClaimsBy: unused,
         claim: unused,
         release: unused,
         recordAttempt: unused,

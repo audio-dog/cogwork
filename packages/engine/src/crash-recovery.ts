@@ -1,13 +1,13 @@
-import { ParkReason, type RunRecord, refOfKey } from "@cogwork/contracts";
+import { keyOf, ParkReason, type RunRecord, refOfKey } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 
-import { Coordination } from "./coordination";
+import { type ActiveClaim, Coordination, type CoordinationError } from "./coordination";
 import { RunLedger } from "./run-ledger";
 
 const maxConsecutiveCrashes = 3;
 
-const recoverItem = Effect.fn("CrashRecovery.recoverItem")(function* (run: RunRecord) {
+const crashRun = Effect.fn("CrashRecovery.crashRun")(function* (run: RunRecord) {
   const ledger = yield* RunLedger;
   const coordination = yield* Coordination;
   yield* ledger.crashRunning(run.workspace, run.workItem, yield* Clock.currentTimeMillis);
@@ -19,16 +19,26 @@ const recoverItem = Effect.fn("CrashRecovery.recoverItem")(function* (run: RunRe
     });
   }
   const view = yield* coordination.read(ref);
-  const claim = view.claimedByUs ? view.claim : null;
-  if (claim !== null) yield* coordination.release(ref, claim);
   const crashes = yield* ledger.consecutiveCrashes(run.workspace, run.workItem, view.barrierAtMillis);
   if (crashes < maxConsecutiveCrashes) return;
   yield* coordination.park(
     ref,
     ParkReason.cases.Exhausted.make({ reason: `The daemon stopped during ${crashes} Runs in a row.` }),
-    claim?.operation,
+    view.claimedByUs ? view.claim?.operation : undefined,
   );
 });
+
+const freeClaim = Effect.fn("CrashRecovery.freeClaim")(function* ({ item, claim }: ActiveClaim) {
+  yield* (yield* Coordination).release(item, claim);
+  yield* Effect.logInfo("freed a Claim an earlier daemon process held", {
+    claimedAtMillis: claim.claimedAtMillis,
+  });
+});
+
+const logCoordinationError = <A, R>(effect: Effect.Effect<A, CoordinationError, R>, message: string) =>
+  Effect.catchTag(effect, "CoordinationError", (error) =>
+    Effect.logWarning(message, { message: error.message }),
+  );
 
 export const recoverCrashedRuns = Effect.fn("CrashRecovery.recoverCrashedRuns")(function* () {
   const ledger = yield* RunLedger;
@@ -37,10 +47,16 @@ export const recoverCrashedRuns = Effect.fn("CrashRecovery.recoverCrashedRuns")(
   yield* Effect.forEach(
     byItem.values(),
     (run) =>
-      recoverItem(run).pipe(
-        Effect.catchTag("CoordinationError", (error) =>
-          Effect.logWarning("crashed Run recovery failed", { run: run.id, message: error.message }),
-        ),
+      logCoordinationError(crashRun(run), "crashed Run recovery failed").pipe(
+        Effect.annotateLogs({ run: run.id }),
+      ),
+    { concurrency: 1, discard: true },
+  );
+  yield* Effect.forEach(
+    yield* (yield* Coordination).activeClaimsByUs,
+    (active) =>
+      logCoordinationError(freeClaim(active), "Claim release at boot failed").pipe(
+        Effect.annotateLogs({ item: keyOf(active.item) }),
       ),
     { concurrency: 1, discard: true },
   );
