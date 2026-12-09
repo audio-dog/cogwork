@@ -3,6 +3,11 @@
 - **Status:** accepted
 - **Date:** 2026-08-25
 
+> **Amendment (2026-12-09).** ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> removes one reason for "There is no queued Run". `docs/agents/product.md` no longer puts steer and
+> queue after mission control and the owned runtime. The rule stands for the scheduler on `main`.
+> [#1526](https://github.com/audio-dog/cogwork/issues/1526) decides steer and queue for the chat.
+
 ## Context
 
 ADR [0015](./0015-one-control-store-with-engine-owned-migrations.md) put every durable thing Cogwork has been told on this machine in one Control store the engine owns, and deliberately stopped short of the verbs: install, uninstall and update are the port's transaction boundaries, and _everything else a person can do is one row_ whose verbs "live in the service above". This is that service.

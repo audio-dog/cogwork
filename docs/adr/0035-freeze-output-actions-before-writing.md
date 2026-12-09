@@ -4,6 +4,8 @@
 
 Accepted. Amended by ADR [0044](./0044-a-blocked-work-item-starts-on-the-stack-of-its-blockers.md): a write that an Engine tool makes during a Run is not in an Action plan.
 
+Amended by ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md) (2026-12-09): what the Engine does after a Run becomes a Tool that the agent calls during the Run. The Action plan stays on `main` until [#1527](https://github.com/audio-dog/cogwork/issues/1527) decides what replaces Output actions.
+
 ## Context
 
 A Workflow Run can finish its reasoning before an output write fails. Running the agent again can produce different text or repeat writes. Tracker retries also need stable targets and identities across daemon restarts.

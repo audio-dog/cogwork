@@ -1,5 +1,12 @@
 # The first-party agent runtime lives behind the harness seam
 
+> **Amendment (2026-12-09).** ADR [0048](../../../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> changes the order. The chat runs on the external Harnesses first, and it does not wait for the
+> first-party runner. A Harness session is no longer second-class: t3code, which this ADR rejected as
+> a shape, is the product reference for the chat. The first-party runner stays a later capability
+> behind the seam. The rule that a direct model call of the app goes only through the owned provider
+> layer stands.
+
 > **Amendment (2026-10-27).** [Customizable Workflows §17](../../../../docs/spec/customizable-workflows-documents-and-adrs-the-build-changes.md#17-documents-and-adrs-the-build-changes)
 > narrows "utility model calls" to direct model calls the app makes for itself, such as ranking,
 > drafting, and summaries. The rule does not cover Operations; each Operation uses the Harness its

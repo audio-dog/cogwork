@@ -3,6 +3,13 @@
 - **Status:** accepted
 - **Date:** 2026-09-30
 
+> **Amendment (2026-12-09).** ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> reverses the rule that the engine owns every tracker write of a Run with no person. A write
+> becomes a Tool that the agent calls during the Run. Work Context stays as it is on `main`.
+> [#1527](https://github.com/audio-dog/cogwork/issues/1527) decides the Tools, and
+> [#1526](https://github.com/audio-dog/cogwork/issues/1526) decides if a steer reaches a Run that is
+> in progress.
+
 > **Amendment (2026-10-27).** [Customizable Workflows §17](../spec/customizable-workflows-documents-and-adrs-the-build-changes.md#17-documents-and-adrs-the-build-changes)
 > generalizes Work Context to every source. Each item kind has one frozen shape, read once at
 > admission: issue, pull request, transcript, Slack conversation, schedule tick, or a future source.

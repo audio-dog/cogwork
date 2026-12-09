@@ -3,6 +3,12 @@
 - **Status:** accepted
 - **Date:** 2026-08-05
 
+> **Amendment (2026-12-09).** ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> makes the chat the main interface. This decision stands for a Run that no person attends: the
+> surface informs and offers override, and it does not gate. In a chat a person is present. Which
+> actions ask that person first is open on [#1524](https://github.com/audio-dog/cogwork/issues/1524).
+> "Mission control" is no longer the name of a capability in `docs/agents/product.md`.
+
 > **Amendment (2026-10-27).** [Customizable Workflows §17](../spec/customizable-workflows-documents-and-adrs-the-build-changes.md#17-documents-and-adrs-the-build-changes)
 > makes human gates the Workflow author's choice. The statement that a person reviews and merges
 > describes the shipped coding template and how Cogwork is built, not an approval guard in Cogwork.
