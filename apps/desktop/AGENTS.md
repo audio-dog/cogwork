@@ -71,8 +71,8 @@ Attach to the real Electron window over the Chrome DevTools Protocol instead.
    saying so.
 
    Check before you attach: `curl -s http://127.0.0.1:9333/json/version` names the Electron build
-   when the app is up with the port open. If it does not answer, ask for the app and wait. Starting
-   it yourself refocuses someone's window and attaches you to nothing.
+   when the app is up with the port open. If it does not answer, run a Scenario, or ask for the app
+   and wait. Starting the dev server yourself refocuses someone's window and attaches you to nothing.
 
 2. Use the `cogwork-app` MCP server. It runs `chrome-devtools-mcp` against `http://127.0.0.1:9333`
    and gives you `list_pages`, `take_snapshot`, `take_screenshot`, `click`, `evaluate_script`, and
@@ -93,6 +93,6 @@ needs ([issue #1197](https://github.com/ChromeDevTools/chrome-devtools-mcp/issue
 Electron downgrade ever breaks the attach, that is the cause — fix the floor, and do not swap in one
 of the single-author Electron MCP forks.
 
-For a check that must run with no human-started app (CI, a `tester` agent), drive a built app with
-Playwright's [`_electron`](https://playwright.dev/docs/api/class-electron) API against
-`out/main/index.js`. That harness is not set up yet.
+For a check that must run with no human-started app (CI, a `tester` agent), write a Scenario. It
+drives the built app on a new Data folder with Playwright's
+[`_electron`](https://playwright.dev/docs/api/class-electron) API. See `scenarios/AGENTS.md`.
