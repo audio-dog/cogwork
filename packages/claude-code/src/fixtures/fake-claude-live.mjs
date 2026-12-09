@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 
-// Stands in for `claude -p --input-format stream-json --replay-user-messages`. Like the real CLI, it
-// reads one user message from each stdin line, writes the message back with `isReplay` when the
-// message goes into a turn, and calls its `--permission-prompt-tool` on the MCP server of
-// `--mcp-config` before a tool runs.
+// The contract of the real `claude -p --input-format stream-json --replay-user-messages`, which this
+// fake must keep: each stdin line is one user message; the CLI writes a message back with `isReplay`
+// when the message goes into a turn; a message that comes after the reply starts one more turn of
+// the same process; the CLI asks its `--permission-prompt-tool` before a tool runs.
 
 const valueAfter = (flag) => {
   const index = process.argv.indexOf(flag);
@@ -14,13 +14,13 @@ const write = (event) => process.stdout.write(`${JSON.stringify(event)}\n`);
 
 const stdinLines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
 
-const takeMessage = async () => {
+const readMessage = async () => {
   const line = await stdinLines.next();
-  if (line.done) return null;
-  const content = JSON.parse(line.value).message.content;
-  write({ type: "user", message: { role: "user", content }, parent_tool_use_id: null, isReplay: true });
-  return content;
+  return line.done ? null : JSON.parse(line.value).message.content;
 };
+
+const putIntoTurn = (content) =>
+  write({ type: "user", message: { role: "user", content }, parent_tool_use_id: null, isReplay: true });
 
 const eventStreamData = (body) =>
   body
@@ -61,7 +61,8 @@ const toolCallUntilSteer = async (turnNumber) => {
     },
     parent_tool_use_id: null,
   });
-  const steer = await takeMessage();
+  const steer = await readMessage();
+  putIntoTurn(steer);
   write({
     type: "user",
     message: { role: "user", content: [{ type: "tool_result", tool_use_id: toolUseId, content: "slept" }] },
@@ -82,31 +83,41 @@ const question = async () => {
   return `answers=${JSON.stringify(result.updatedInput.answers)}`;
 };
 
-const workByPromptWord = [
-  ["TOOL-CALL-UNTIL-STEER", toolCallUntilSteer],
-  ["APPROVAL", approval],
-  ["QUESTION", question],
+const noMessageAfterReply = () => null;
+
+const turnsByPromptWord = [
+  { word: "TOOL-CALL-UNTIL-STEER", reply: toolCallUntilSteer, messageAfterReply: noMessageAfterReply },
+  { word: "APPROVAL", reply: approval, messageAfterReply: noMessageAfterReply },
+  { word: "QUESTION", reply: question, messageAfterReply: noMessageAfterReply },
+  { word: "REPLY-UNTIL-STEER", reply: () => "replied", messageAfterReply: readMessage },
 ];
 
-const runTurns = async (turnNumber) => {
-  const prompt = await takeMessage();
+const turnThatRepeats = (prompt) => ({
+  reply: () => `heard=${prompt}`,
+  messageAfterReply: noMessageAfterReply,
+});
+
+const runTurns = async (turnNumber, prompt) => {
   if (prompt === null) return;
   write({
     type: "system",
     subtype: "init",
     session_id: `fake-claude-live-${process.pid}`,
-    model: valueAfter("--model") ?? "sonnet",
+    model: valueAfter("--model"),
     tools: ["Bash", "AskUserQuestion"],
   });
-  const [, work] = workByPromptWord.find(([word]) => prompt.includes(word));
-  const text = `turn ${turnNumber}: ${await work(turnNumber)}`;
+  putIntoTurn(prompt);
+  const { reply, messageAfterReply } =
+    turnsByPromptWord.find(({ word }) => prompt.includes(word)) ?? turnThatRepeats(prompt);
+  const text = `turn ${turnNumber}: ${await reply(turnNumber)}`;
   write({
     type: "assistant",
     message: { id: `assistant-${turnNumber}`, content: [{ type: "text", text }] },
     parent_tool_use_id: null,
   });
+  const lateMessage = await messageAfterReply();
   write({ type: "result", subtype: "success", result: text, usage: { input_tokens: 1, output_tokens: 1 } });
-  await runTurns(turnNumber + 1);
+  await runTurns(turnNumber + 1, lateMessage ?? (await readMessage()));
 };
 
-await runTurns(1);
+await runTurns(1, await readMessage());
