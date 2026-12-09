@@ -1,0 +1,23 @@
+packages/engine/package.json
+  s_0796cb2c7c7248::t_5be69578456b58 19
+pnpm-workspace.yaml
+  s_0796cb2c7c7248::t_a7ffa681cb382e 24
+pnpm-lock.yaml
+  s_0796cb2c7c7248::t_b375174b0d66ba 188-190,786-788,2773-2778,7654-7658
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3faa5690acf329c17d376d2ad1d7b0932e3a8838",
+  "prompts": {},
+  "sessions": {
+    "s_0796cb2c7c7248": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cfcce337-4abb-47bf-863c-370cdf93411f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
