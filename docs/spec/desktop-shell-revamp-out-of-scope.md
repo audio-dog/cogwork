@@ -1,7 +1,7 @@
 ## Out of Scope
 
 - The **Lanes view** — cut from this effort and already deleted; revisit as a fresh effort only.
-- A **chat-first home** / calm "What should we build" screen — the Feed keeps its mission-control layout.
+- A **chat-first home** / calm "What should we build" screen — the Feed keeps its mission-control layout. _Changed on 2026-12-09:_ the chat is now the main interface (ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)). It stays outside this spec; [Prototype: the app layout with chat as the home screen](https://github.com/audio-dog/cogwork/issues/1535) owns it.
 - A **global command palette (⌘K)** — settings search is in scope; global search is not.
 - **Design-system work** — shadcn primitives are used as-is.
 - **Keyboard navigation and shortcuts** across the shell (revisit after the shell and panel land).

@@ -1,5 +1,10 @@
 # MCP skills are assembled by the engine and rendered by the harness runner
 
+> **Amendment (2026-12-09).** ADR [0048](../../../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> reverses the "standing boundary" that this ADR relies on: that writes to a shared system stay with
+> the engine. A write becomes a Tool that the agent calls during the Run. The split stands: the
+> engine assembles, and the Harness runner renders.
+
 > **Implementation note (2026-09-01).** The shared external Harness runtime now creates one mandatory Harness Workspace for every Run. It owns the portable Instructions, Messages, MCP server, live-secret, and Sandbox definition; each native Harness adapter only projects that definition into its native form. This deepens the engine-owned side of the seam described below without changing the decision that TanStack owns native rendering.
 
 > **Vocabulary note (2026-08-24).** This ADR predates the current domain language and uses retired terms. `MCP skill` is now **MCP server**; `playbook` is now **Operation Definition** plus **Operation Settings**; `playbook skill` is now **Operating Instructions**; `stage` is now **Operation**; `Run Manifest` is now **Run Plan**; and `capability` as an umbrella noun is retired outright — there is no collective term, so name the kind (MCP server, Skill, Subagent, Rules, Command, Hook). The decisions below stand; only the words changed. See `packages/contracts/GLOSSARY.md`.

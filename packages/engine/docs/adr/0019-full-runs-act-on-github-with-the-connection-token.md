@@ -6,6 +6,8 @@ Amended by ADR [0045](../../../../docs/adr/0045-the-agent-places-its-pull-reques
 
 Amended by ADR [0047](../../../../docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md). A Run can add and remove the relations of any Work item, also of an item in another repository, when its Workflow's instructions permit it. An Operation that is not `full` can also have a Connection.
 
+Amended by ADR [0048](../../../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md) (2026-12-09). The rule "the engine constrains the model" is removed: the Engine does not withhold work that the agent can complete. The list of writes that a Run never makes is therefore open again. [#1524](https://github.com/audio-dog/cogwork/issues/1524) decides what an agent may do, and the list stays on `main` until then.
+
 The follow-up Operating Instructions said that a Run can have no network and no host login, so the agent must not read the pull request, its checks, its feedback, or its check logs over the network. Work Context carries a frozen excerpt of that state, and an excerpt is not always enough: a failed check can need the full log, and a review thread can need a reply. The coding Workflows already grant `github` in an Operation's `connections`: the engine puts the Workspace's GitHub Connection token in `GH_TOKEN` and allows the hosts that `gh` needs. So a `full` Run with a `github` grant acts on GitHub with the Connection's token. This amends the rule that a Run can have no network and no host login.
 
 - **Reads.** The agent may read anything with `gh`: the pull request, its checks, `gh run view --log-failed`, and issues.

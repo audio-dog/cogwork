@@ -1,5 +1,13 @@
 # Customizable Workflows — spec
 
+> **The direction changed (2026-12-09).** ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> makes a Workflow a Trigger that starts an agent with instructions and Tools. What the engine does
+> after a Run becomes a Tool that the agent calls during the Run, and the chat is no longer out of
+> scope. This spec describes the Workflows that are built on `main`. Do not use it as the direction
+> for new design. [Wayfinder map: chat-first Cogwork and agent-driven Workflows](https://github.com/audio-dog/cogwork/issues/1510)
+> holds the open decisions, and [Write the Workflows spec](https://github.com/audio-dog/cogwork/issues/1538)
+> replaces this spec.
+
 The product and architecture spec for Workflows: a person's reusable automations, authored as data, over Triggers, Operations, Transitions, output actions, and human touchpoints. It is the destination artifact of [Wayfinder map: Customizable Workflows](https://github.com/taylorfsteele/cogwork/issues/656), settled between 2026-09-11 and 2026-10-28, and it resolves [Write the Workflows spec](https://github.com/taylorfsteele/cogwork/issues/660). The tracker copy is [Spec: Customizable Workflows (#797)](https://github.com/taylorfsteele/cogwork/issues/797), labelled `ready-for-agent`; this file is the same spec in full. Where the two differ, this file is current.
 
 Every decision below has a source: a closed ticket on the map, a research document on a `research/*` branch, or a merged pull request. Each section names its ticket; the ticket's resolution comment holds the full reasoning, rejected options, and prior art. **This document is the index and the handoff — the tickets and the research are the depth.** Where this spec settles a question the map left open, it says so. The vocabulary is [`packages/contracts/CONTEXT.md`](../../packages/contracts/CONTEXT.md) after [#796](https://github.com/taylorfsteele/cogwork/pull/796); where this spec and the glossary disagree, the glossary wins.

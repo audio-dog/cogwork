@@ -2,6 +2,12 @@
 
 > Published as [taylorfsteele/cogwork#53](https://github.com/taylorfsteele/cogwork/issues/53) (`ready-for-agent`). The issue is the live copy; this file is a repo snapshot.
 
+> **The direction changed (2026-12-09).** ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+> makes the chat the main interface of the desktop app. This spec describes the shell that is built
+> on `main`. Do not use it as the direction for new design.
+> [Prototype: the app layout with chat as the home screen](https://github.com/audio-dog/cogwork/issues/1535)
+> decides the new layout, and where the Feed and the Attention tab go.
+
 Spec produced from the wayfinder map #7 (**Wayfinder: desktop shell layout revamp — prototype to production**). All design tickets on the map are resolved; this spec collects every decision from the map, its child tickets, and the prototype branches into one buildable document.
 
 - [Problem Statement](./desktop-shell-revamp-problem-statement.md)

@@ -5,6 +5,13 @@
 - **Amended by:** ADR [0047](./0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md). A
   `read-only` Run also gets the write tools that its Operation names. The server's file still lists
   each write tool that a Run may use.
+- **Amended by:** ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
+  (2026-12-09). The rule "the engine constrains the model" is removed: the Engine does not withhold
+  work that the agent can complete. This ADR applies that rule to MCP servers, so its decision is
+  open again. [#1524](https://github.com/audio-dog/cogwork/issues/1524) decides what an agent may do,
+  and the Tool gate stays on `main` until then. The research note of
+  [#1517](https://github.com/audio-dog/cogwork/issues/1517) found that this rule stopped no useful
+  work and no harmful action.
 
 ## Context
 
