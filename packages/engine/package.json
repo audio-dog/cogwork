@@ -16,6 +16,7 @@
     "@noble/hashes": "2.4.0",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-anthropic": "catalog:",
+    "@tanstack/ai-effect": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
     "@tanstack/ai-openai": "catalog:",
     "@tanstack/ai-persistence": "catalog:",
