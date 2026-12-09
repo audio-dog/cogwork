@@ -12,7 +12,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
 
-import { loopbackServerLayer } from "./node-http";
+import { oauthCallbackServerLayer } from "./node-http";
 
 const { LinearOAuthError } = Linear.OAuth;
 
@@ -171,7 +171,7 @@ const awaitAuthorization = Effect.fn("cli.login.awaitAuthorization")(
   },
   (effect, config) =>
     effect.pipe(
-      Effect.provide(loopbackServerLayer({ port: config.redirectPort })),
+      Effect.provide(oauthCallbackServerLayer({ port: config.redirectPort })),
       Effect.scoped,
       Effect.catchTag("ServeError", () =>
         Effect.fail(
