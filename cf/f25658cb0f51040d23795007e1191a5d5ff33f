@@ -1,0 +1,19 @@
+scenarios/AGENTS.md
+  s_5af09520dce2ce::t_8000011ea14fce 21-22,44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cff25658cb0f51040d23795007e1191a5d5ff33f",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
