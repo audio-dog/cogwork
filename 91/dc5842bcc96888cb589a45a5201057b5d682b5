@@ -1,0 +1,25 @@
+docs/research/cursor-sdk-live-turn-decision.md
+  s_cc2b77e2c0ba27::t_fc724672f327af 63
+  s_cc2b77e2c0ba27::t_8e7e91c19361b9 46
+  s_cc2b77e2c0ba27::t_a4b0741f1535b6 1-45,47-62,64-136
+docs/research/cursor-sdk-live-turn.md
+  s_cc2b77e2c0ba27::t_0b8c2ecd8aad6e 1-55
+docs/research/cursor-sdk-live-turn-sign-in.md
+  s_cc2b77e2c0ba27::t_59db3180f0bc2a 1-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "91dc5842bcc96888cb589a45a5201057b5d682b5",
+  "prompts": {},
+  "sessions": {
+    "s_cc2b77e2c0ba27": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "280b760a-05b6-41de-9aaf-d7bd6f420d21",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
