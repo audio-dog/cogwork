@@ -17,9 +17,10 @@ for the single-instance lock. Electron keys that lock, the session data and the 
 `userData`, so an instance on another Data folder gets its own lock.
 
 **The setting fails closed.** A relative path, a `~` path, or a folder whose socket path is longer
-than 103 bytes stops the start with an error. A relative path resolves differently in the desktop
-app and in the daemon, and macOS truncates a longer socket path without an error, so two folders
-could share one socket. An empty value means the default, as in the XDG Base Directory
+than 103 bytes stops the start with an error. A relative path would resolve against the working
+folder of each process, so two CLI commands run from two folders would reach two instances; t3code
+resolves a relative path and expands `~`, and Cogwork deliberately does not. macOS truncates a
+longer socket path without an error, so two folders could share one socket. An empty value means the default, as in the XDG Base Directory
 specification and in Effect's environment `ConfigProvider`.
 
 **What changes in the decision.** "Not Electron's `userData`" now reads the other way round:
