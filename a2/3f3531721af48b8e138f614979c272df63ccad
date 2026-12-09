@@ -1,0 +1,59 @@
+apps/cli/src/plugin-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 7,33-40,43
+apps/cli/src/limits-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 6,42-46,53-57
+apps/cli/src/worktree-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 1,17,98-103,106,112,117
+apps/cli/src/start-over-command.ts
+  s_be94881f8c35c8::t_11bf472c17f891 22,109
+apps/cli/src/cancel-command.ts
+  s_be94881f8c35c8::t_11bf472c17f891 12,87-94
+apps/cli/src/watch-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 25,138-142
+apps/cli/src/operation-settings-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 28,180-187,201-204,209-212
+apps/cli/src/run-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 8,66-67,70,72,75-76
+apps/cli/src/workflow-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 9,167-168,172,176,180,184-186,188-189,192-194
+apps/cli/src/workspace-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 9,100-101,104-105,111,116
+apps/cli/src/commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 1,9,12-15,17-19
+apps/cli/src/connection-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 21,224-228,232-234
+apps/cli/src/harness-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 9,56-60,62-67
+apps/cli/src/status-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 7,36-40
+apps/cli/GLOSSARY.md
+  s_be94881f8c35c8::t_11bf472c17f891 35
+apps/cli/src/hand-back-command.ts
+  s_be94881f8c35c8::t_11bf472c17f891 21,91-98
+apps/cli/src/contribution-settings-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 19,104-108,122-125,130-133
+apps/cli/src/login-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 17,75-81,107,109-115,122,124-130,135,137-143,174-178
+apps/cli/src/replay-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 13,134-136
+apps/cli/src/scheduling-commands.ts
+  s_be94881f8c35c8::t_11bf472c17f891 6,23,25-28,32,34-37
+configs/sensor/count-worktree-git-invocations.ts
+  s_be94881f8c35c8::t_11bf472c17f891 15,53-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a23f3531721af48b8e138f614979c272df63ccad",
+  "prompts": {},
+  "sessions": {
+    "s_be94881f8c35c8": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "551279d6-186e-4040-9c99-388fe4e1751d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
