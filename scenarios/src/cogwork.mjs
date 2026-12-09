@@ -1,0 +1,104 @@
+import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import path from "node:path";
+
+import { test as base } from "@playwright/test";
+
+const repository = path.resolve(import.meta.dirname, "../..");
+const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
+const desktop = path.join(appCheckout, "apps/desktop");
+
+// The name of each Harness CLI, and the fake CLI that answers for it. A fake CLI makes no model call.
+const fakeClis = {
+  claude: "packages/claude-code/src/fixtures/fake-claude.mjs",
+  codex: "packages/codex-cli/src/fixtures/fake-codex.mjs",
+  agent: "packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs",
+};
+
+// The desktop app puts the PATH of a login shell before the PATH that it gets. This shell reads no
+// login files, so the PATH of the instance stays the one below, and a real Harness CLI stays out.
+const shellWithoutLoginFiles = '#!/bin/sh\nshift\nexec /bin/sh -c "$@"\n';
+
+const displayVariables = ["DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"];
+
+const writeExecutable = async (file, contents) => {
+  await writeFile(file, contents);
+  await chmod(file, 0o755);
+};
+
+const prepareInstance = async () => {
+  // A socket path has a limit of 103 bytes, and the temp folder of macOS uses 49 of them.
+  const root = await mkdtemp("/tmp/cogwork-scenario-");
+  const bin = path.join(root, "bin");
+  const home = path.join(root, "home");
+  await mkdir(bin);
+  await mkdir(home);
+  await writeExecutable(path.join(bin, "shell"), shellWithoutLoginFiles);
+  await Promise.all(
+    Object.entries(fakeClis).map(([name, cli]) =>
+      writeExecutable(
+        path.join(bin, name),
+        `#!/bin/sh\nexec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
+      ),
+    ),
+  );
+  const display = Object.fromEntries(
+    displayVariables.flatMap((name) => {
+      const value = process.env[name];
+      return value === undefined ? [] : [[name, value]];
+    }),
+  );
+  return {
+    root,
+    environment: {
+      ...display,
+      COGWORK_HOME: path.join(root, "data"),
+      COGWORK_NODE: process.execPath,
+      HOME: home,
+      PATH: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":"),
+      SHELL: path.join(bin, "shell"),
+    },
+  };
+};
+
+const electronBinary = () => createRequire(path.join(desktop, "package.json"))("electron");
+
+/**
+ * @typedef {object} Cogwork
+ * @property {import("@playwright/test").Page} window The window of a desktop app that started on a
+ *   new Data folder.
+ * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
+ *   gets a picture with the label `end` when it stops.
+ */
+
+export const test = base.extend({
+  /** @type {import("@playwright/test").TestFixture<Cogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
+  cogwork: async ({ playwright }, provide, testInfo) => {
+    const instance = await prepareInstance();
+    const app = await playwright._electron.launch({
+      executablePath: electronBinary(),
+      // Chromium asks the macOS keychain for a key, and the keychain can show a dialog.
+      args: [desktop, "--use-mock-keychain"],
+      cwd: desktop,
+      env: instance.environment,
+    });
+    const window = await app.firstWindow();
+    const capture = async (label) => {
+      const file = testInfo.outputPath(`${label}.png`);
+      await window.screenshot({ path: file });
+      await testInfo.attach(label, { path: file, contentType: "image/png" });
+    };
+    await provide({ window, capture });
+    // `prove` puts the pictures of the base and of the change with the same label in one row.
+    await capture("end");
+    if (testInfo.status !== testInfo.expectedStatus) {
+      await testInfo.attach("desktop log", {
+        path: path.join(instance.environment.COGWORK_HOME, "desktop/logs/main.log"),
+      });
+    }
+    await app.close();
+    await rm(instance.root, { recursive: true, force: true });
+  },
+});
+
+export { expect } from "@playwright/test";

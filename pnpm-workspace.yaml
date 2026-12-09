@@ -2,6 +2,7 @@ packages:
   - "packages/*"
   - "apps/*"
   - "configs/*"
+  - "scenarios"
 
 allowBuilds:
   "@google/genai": false
