@@ -1,0 +1,19 @@
+apps/desktop/GLOSSARY-surfaces.md
+  s_1e0f5420da2281::t_5e64e93a57feca 48-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "44454bd10f5580e5c4027fa1dcfc112b50b0b292",
+  "prompts": {},
+  "sessions": {
+    "s_1e0f5420da2281": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd8c78a7-a779-451b-b4ab-33dad2c4395b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
