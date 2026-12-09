@@ -1,11 +1,12 @@
 import { CallerClass, type RequestBudgetLimit, type RequestBudgetStatus } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { IssueTrackerError } from "./issue-tracker";
+import { defaultTrackerCooldown, IssueTrackerError } from "./issue-tracker";
 import { isoMillis } from "./time";
 
 /** @effect-leakable-service */
@@ -41,6 +42,11 @@ const minuteOf = (millis: number) => Math.floor(millis / minuteMillis);
 
 const withinProviderWindow = (untilMillis: number, nowMillis: number) =>
   Math.min(untilMillis, nowMillis + providerWindowMillis);
+
+export const rateLimitWait = (untilMillis: number | undefined, nowMillis: number) =>
+  untilMillis !== undefined && untilMillis > nowMillis
+    ? Math.ceil(withinProviderWindow(untilMillis, nowMillis)) - nowMillis
+    : Duration.toMillis(defaultTrackerCooldown);
 
 const isWithinLastHour = (minute: number, nowMillis: number) =>
   minute > minuteOf(nowMillis) - lastHourMinutes;
@@ -101,6 +107,16 @@ const admitRequest = (
   return [until, next] as const;
 };
 
+const holdCredential = (
+  current: ReadonlyMap<string, CredentialBudget>,
+  credential: string,
+  untilMillis: number,
+) => {
+  const budget = current.get(credential) ?? emptyBudget;
+  const heldUntilMillis = Math.max(budget.heldUntilMillis, untilMillis);
+  return [heldUntilMillis, new Map(current).set(credential, { ...budget, heldUntilMillis })] as const;
+};
+
 const budgetStopped = (credential: string, caller: CallerClass, untilMillis: number, nowMillis: number) =>
   new IssueTrackerError({
     reason: "rate-limited",
@@ -140,12 +156,15 @@ export const make = Effect.gen(function* () {
     }));
   });
 
-  const hold = Effect.fn("RequestBudget.hold")(function* (credential: string, untilMillis: number) {
+  const hold = Effect.fn("RequestBudget.hold")(function* (
+    credential: string,
+    untilMillis: number | undefined,
+  ) {
     const nowMillis = yield* Clock.currentTimeMillis;
-    yield* update(credential, (budget) => ({
-      ...budget,
-      heldUntilMillis: Math.max(budget.heldUntilMillis, withinProviderWindow(untilMillis, nowMillis)),
-    }));
+    const heldUntilMillis = yield* Ref.modify(budgets, (current) =>
+      holdCredential(current, credential, nowMillis + rateLimitWait(untilMillis, nowMillis)),
+    );
+    return heldUntilMillis - nowMillis;
   });
 
   return {

@@ -3,6 +3,7 @@ import { assert, describe, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { TestClock } from "effect/testing";
 
+import { sourceFailure } from "../provider-trigger-source";
 import { RequestBudget, RequestCaller } from "../request-budget";
 import { GitHubClient } from "./client";
 import { issueResponse, jsonResponse, repo, requestUrl, withFetchClient } from "./client-fixtures";
@@ -26,6 +27,13 @@ const readIssueAs = (caller: RequestCaller["Service"], target = repo) =>
     const client = yield* GitHubClient;
     return yield* client.readIssue(target, 1);
   }).pipe(Effect.provideService(RequestCaller, caller));
+
+interface ThrottledCase {
+  readonly name: string;
+  readonly clock: number;
+  readonly headers: Record<string, string>;
+  readonly retryAfterMillis: number;
+}
 
 describe("GitHub request budget", () => {
   const belowReserveFetch = respondingWithRemaining(400);
@@ -186,7 +194,7 @@ describe("GitHub request budget", () => {
 
   it.effect("holds the credential for no more than one hour after a far retry-after", () =>
     Effect.gen(function* () {
-      yield* Effect.flip(readIssueAs("run-critical"));
+      const throttled = yield* Effect.flip(readIssueAs("run-critical"));
       yield* TestClock.adjust("3599999 millis");
       const refused = yield* Effect.flip(readIssueAs("run-critical"));
       const sentBeforeHour = farRetryAfterFetch.mock.calls.length;
@@ -195,13 +203,56 @@ describe("GitHub request budget", () => {
 
       assert.deepStrictEqual(
         [
+          throttled.retryAfterMillis,
           refused.message.includes("request budget"),
           refused.retryAfterMillis,
           sentBeforeHour,
           farRetryAfterFetch.mock.calls.length,
         ],
-        [true, 1, 1, 2],
+        [3_600_000, true, 1, 1, 2],
       );
     }).pipe(withFetchClient(farRetryAfterFetch)),
+  );
+
+  it.effect.each<ThrottledCase>([
+    {
+      name: "a far reset",
+      clock: 0,
+      headers: {
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-used": "5000",
+        "x-ratelimit-reset": "4102444800",
+      },
+      retryAfterMillis: 3_600_000,
+    },
+    {
+      name: "a reset in the past",
+      clock: 600_000,
+      headers: { "x-ratelimit-remaining": "0", "x-ratelimit-used": "5000", "x-ratelimit-reset": "60" },
+      retryAfterMillis: 60_000,
+    },
+    { name: "a huge retry-after", clock: 0, headers: { "retry-after": "1e306" }, retryAfterMillis: 60_000 },
+    {
+      name: "a fractional retry-after",
+      clock: 0,
+      headers: { "retry-after": "0.0005" },
+      retryAfterMillis: 60_000,
+    },
+  ])("reports a whole wait of no more than one hour for $name", ({ clock, headers, retryAfterMillis }) =>
+    Effect.gen(function* () {
+      yield* TestClock.adjust(clock);
+      const refused = yield* Effect.flip(readIssueAs("run-critical"));
+
+      assert.deepStrictEqual(
+        [refused.reason, refused.retryAfterMillis, sourceFailure("github", refused).retryAfterMillis],
+        ["rate-limited", retryAfterMillis, retryAfterMillis],
+      );
+    }).pipe(
+      withFetchClient(
+        vi.fn<typeof globalThis.fetch>(() =>
+          Promise.resolve(jsonResponse({ message: "API rate limit exceeded" }, 403, headers)),
+        ),
+      ),
+    ),
   );
 });

@@ -8,6 +8,7 @@ import * as Schema from "effect/Schema";
 import { TestClock } from "effect/testing";
 
 import { type CredentialAccount, CredentialStore } from "../credential-store";
+import { sourceFailure } from "../provider-trigger-source";
 import * as RequestBudget from "../request-budget";
 import { RequestCaller } from "../request-budget";
 import { runCriticalCaller } from "../testing/request-caller";
@@ -81,6 +82,13 @@ const stubHistory = (nodes: ReadonlyArray<HistoryEntry>) =>
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+
+interface ThrottledCase {
+  readonly name: string;
+  readonly clock: number;
+  readonly headers: Record<string, string>;
+  readonly retryAfterMillis: number;
+}
 
 describe("LinearClient.listActiveUsers", () => {
   it.effect("collects active users from every page", () =>
@@ -336,6 +344,59 @@ describe("Linear request budget", () => {
         "rate-limited",
         600_000,
       ]);
+    }).pipe(Effect.provide(clientLayer)),
+  );
+
+  it.effect.each<ThrottledCase>([
+    {
+      name: "a huge retry-after",
+      clock: 0,
+      headers: { "retry-after": "1e306" },
+      retryAfterMillis: 60_000,
+    },
+    {
+      name: "a far retry-after",
+      clock: 0,
+      headers: { "retry-after": "86400000" },
+      retryAfterMillis: 3_600_000,
+    },
+    { name: "a negative retry-after", clock: 0, headers: { "retry-after": "-5" }, retryAfterMillis: 60_000 },
+    {
+      name: "a fractional retry-after",
+      clock: 0,
+      headers: { "retry-after": "0.0005" },
+      retryAfterMillis: 60_000,
+    },
+    {
+      name: "a fractional reset behind an unreadable retry-after",
+      clock: 0,
+      headers: { "retry-after": "soon", "x-ratelimit-requests-reset": "600000.5" },
+      retryAfterMillis: 600_001,
+    },
+    {
+      name: "a reset in the past",
+      clock: 600_000,
+      headers: { "x-ratelimit-requests-reset": "1000" },
+      retryAfterMillis: 60_000,
+    },
+  ])("reports a whole wait of no more than one hour for $name", ({ clock, headers, retryAfterMillis }) =>
+    Effect.gen(function* () {
+      stubResponses([{ query: anyRequest, data: null, status: 429, headers }]);
+      yield* TestClock.adjust(clock);
+      const client = yield* LinearClient;
+
+      const throttled = yield* Effect.flip(client.issueAssignees(ref, "ENG-1"));
+      const refused = yield* Effect.flip(client.issueAssignees(ref, "ENG-1"));
+
+      assert.deepStrictEqual(
+        [
+          throttled.reason,
+          throttled.retryAfterMillis,
+          sourceFailure("linear", throttled).retryAfterMillis,
+          refused.retryAfterMillis,
+        ],
+        ["rate-limited", retryAfterMillis, retryAfterMillis, retryAfterMillis],
+      );
     }).pipe(Effect.provide(clientLayer)),
   );
 });

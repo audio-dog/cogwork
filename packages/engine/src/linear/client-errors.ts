@@ -53,34 +53,38 @@ const isTransientCause = (cause: unknown) =>
   cause instanceof LinearError &&
   (isTransportCause(cause) || (cause.type !== undefined && transientErrorTypes.has(cause.type)));
 
-const finiteOrNull = (value: number | undefined) =>
-  value !== undefined && Number.isFinite(value) ? value : null;
+const wholeSeconds = (value: number | undefined) =>
+  value !== undefined && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 
-const retryAfterMillisOf = (cause: unknown, nowMillis: number) => {
+const rateLimitResumeAt = (cause: unknown, nowMillis: number) => {
   if (!(cause instanceof RatelimitedLinearError)) return undefined;
-  const retryAfterSeconds = finiteOrNull(cause.retryAfter);
-  if (retryAfterSeconds !== null) return retryAfterSeconds * 1000;
-  const resetAtMillis = finiteOrNull(cause.requestsResetAt);
-  return resetAtMillis === null ? undefined : Math.max(0, resetAtMillis - nowMillis);
+  const retryAfterSeconds = wholeSeconds(cause.retryAfter);
+  return retryAfterSeconds === undefined ? cause.requestsResetAt : nowMillis + retryAfterSeconds * 1000;
 };
 
 // Reason stays `unavailable` for a permanent refusal on purpose: `auth` makes the credential store
 // invalidate a token that is working.
-const fromSdkError = (cause: unknown, nowMillis: number) =>
+const fromSdkError = (cause: unknown) =>
   new IssueTrackerError({
     reason: reasonFor(cause),
     message: cause instanceof Error ? cause.message : String(cause),
     retryable: isPermanentCause(cause) ? false : undefined,
-    retryAfterMillis: retryAfterMillisOf(cause, nowMillis),
   });
 
 class LinearRequestFailure extends Data.TaggedError("LinearRequestFailure")<{
   readonly error: IssueTrackerError;
   readonly retryable: boolean;
+  readonly resumeAtMillis?: number | undefined;
 }> {}
 
+export type { LinearRequestFailure };
+
 export const fromSdkFailure = (cause: unknown, nowMillis: number) =>
-  new LinearRequestFailure({ error: fromSdkError(cause, nowMillis), retryable: isTransientCause(cause) });
+  new LinearRequestFailure({
+    error: fromSdkError(cause),
+    retryable: isTransientCause(cause),
+    resumeAtMillis: rateLimitResumeAt(cause, nowMillis),
+  });
 
 export const nonRetryableFailure = (error: IssueTrackerError) =>
   new LinearRequestFailure({ error, retryable: false });
