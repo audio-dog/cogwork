@@ -1,0 +1,33 @@
+apps/cli/src/node-http.ts
+  s_69ac205c4c8775::t_65b57e40de2cc4 5-7,14-16,18,27,29-30,32-47
+  s_69ac205c4c8775::t_a9954142cf56ce 19-25,31
+  s_69ac205c4c8775::t_b5f92b484820d0 26
+  s_69ac205c4c8775::t_dd65709ae626e8 28
+  s_cc2b77e2c0ba27::t_1bf33661da9ff2 17
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  s_69ac205c4c8775::t_e062ccda937e22 39-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a4054947a53de1828b26137070b5c65f09486f73",
+  "prompts": {},
+  "sessions": {
+    "s_69ac205c4c8775": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c71e580-c1e2-4542-8321-a592e53e2ed8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cc2b77e2c0ba27": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "280b760a-05b6-41de-9aaf-d7bd6f420d21",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
