@@ -1,0 +1,24 @@
+AGENTS.md
+  s_5af09520dce2ce::t_94e70dfab09bf5 26-29,92-96,99-102,106-110
+  s_5af09520dce2ce::t_9d83a64359e7b9 111
+apps/desktop/AGENTS.md
+  s_5af09520dce2ce::t_94e70dfab09bf5 74-75,96-98
+scenarios/AGENTS.md
+  s_5af09520dce2ce::t_47ab33447eb1b7 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5b5477b09a533c834b54c4590654b60e82f8c074",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
