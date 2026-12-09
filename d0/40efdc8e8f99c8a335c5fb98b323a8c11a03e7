@@ -1,0 +1,31 @@
+docs/research/codex-app-server-adapter-decision.md
+  s_2537ca8b868e5f::t_3e966099c40a9d 21-22
+docs/research/codex-app-server-adapter-sign-in-and-terms.md
+  s_86f9fbf8ada2e0::t_7b386a6632d6c0 1,5-6,71,83-84,86-101
+docs/research/codex-app-server-adapter.md
+  s_2537ca8b868e5f::t_4ccee87996df53 35-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d040efdc8e8f99c8a335c5fb98b323a8c11a03e7",
+  "prompts": {},
+  "sessions": {
+    "s_2537ca8b868e5f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "43edef6d-dd00-4ce2-9117-5d13d66fca11",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_86f9fbf8ada2e0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "4896b737-1e95-4878-ba86-c807274f891d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
