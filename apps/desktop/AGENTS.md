@@ -95,4 +95,4 @@ of the single-author Electron MCP forks.
 
 For a check that must run with no human-started app (CI, a `tester` agent), write a Scenario. It
 drives the built app on a new Data folder with Playwright's
-[`_electron`](https://playwright.dev/docs/api/class-electron) API. See `scenarios/AGENTS.md`.
+[`_electron`](https://playwright.dev/docs/api/class-electron) API. See `packages/scenarios/AGENTS.md`.

@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { test as base } from "@playwright/test";
 
-const repository = path.resolve(import.meta.dirname, "../..");
+const repository = path.resolve(import.meta.dirname, "../../..");
 const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
 const desktop = path.join(appCheckout, "apps/desktop");
 

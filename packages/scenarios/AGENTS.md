@@ -6,7 +6,7 @@ the app when no person started it.
 
 ```sh
 pnpm scenarios                                                    # build the app, run all Scenarios
-pnpm scenarios:prove scenarios/src/<name>.scenario.mjs --base main   # prove one change
+pnpm scenarios:prove packages/scenarios/src/<name>.scenario.mjs --base main   # prove one change
 ```
 
 ## What an instance is
@@ -47,7 +47,7 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   one more picture at a moment that you choose.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
-- When a Scenario fails, its pictures and the desktop log are in `scenarios/test-results/`.
+- When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.
 
 ## Prove a change
 
@@ -63,7 +63,7 @@ from your checkout on both sides.
 | 2    | The app did not start, or the file does not hold exactly one test. |
 | 3    | The Scenario stopped before its `expect`. Correct the Scenario.    |
 
-The proof is `scenarios/.prove/proof.md`: the verdict and the pictures of the two sides. Put the
+The proof is `packages/scenarios/.prove/proof.md`: the verdict and the pictures of the two sides. Put the
 verdict in the Verification section of the pull request.
 
 ## What a Scenario cannot do yet

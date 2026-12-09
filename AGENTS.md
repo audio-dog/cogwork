@@ -24,7 +24,7 @@ blocks a change.
 add, change, review, or delete a test.
 
 A Scenario starts the built desktop app on a new Data folder and drives its window. Read
-`scenarios/AGENTS.md` when a change needs proof in the real app, and before you add or change a
+`packages/scenarios/AGENTS.md` when a change needs proof in the real app, and before you add or change a
 Scenario.
 
 ## Effect TS
@@ -107,7 +107,7 @@ This covers every dev server in the workspace, not only the desktop app.
 
 A Scenario starts the built app on its own Data folder, so the instance has its own lock, daemon,
 and data, and it cannot reach the app of the person. Start an instance only through a Scenario
-(`pnpm scenarios`). See `scenarios/AGENTS.md`.
+(`pnpm scenarios`). See `packages/scenarios/AGENTS.md`.
 
 ## Agent skills
 

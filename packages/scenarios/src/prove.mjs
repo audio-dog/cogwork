@@ -1,5 +1,5 @@
 // Runs one scenario on a base commit and on a head commit. It exits with 0 only when the scenario
-// fails on the base and passes on the head. See scenarios/AGENTS.md.
+// fails on the base and passes on the head. See packages/scenarios/AGENTS.md.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -8,7 +8,7 @@ import { parseArgs } from "node:util";
 import { buildProof, readSide } from "./proof.ts";
 
 const scenarios = path.resolve(import.meta.dirname, "..");
-const repository = path.dirname(scenarios);
+const repository = path.resolve(scenarios, "../..");
 const proveDirectory = path.join(scenarios, ".prove");
 
 const git = (...args) => execFileSync("git", args, { cwd: repository, encoding: "utf8" }).trim();

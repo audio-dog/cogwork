@@ -882,6 +882,27 @@ importers:
         specifier: 'catalog:'
         version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
 
+  packages/scenarios:
+    devDependencies:
+      '@cogwork/test-config':
+        specifier: workspace:*
+        version: link:../../configs/test
+      '@cogwork/types-config':
+        specifier: workspace:*
+        version: link:../../configs/types
+      '@playwright/test':
+        specifier: 1.65.2
+        version: 1.65.2
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
+
   packages/ui:
     dependencies:
       '@base-ui/react':
@@ -942,27 +963,6 @@ importers:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
-
-  scenarios:
-    devDependencies:
-      '@cogwork/test-config':
-        specifier: workspace:*
-        version: link:../configs/test
-      '@cogwork/types-config':
-        specifier: workspace:*
-        version: link:../configs/types
-      '@playwright/test':
-        specifier: 1.65.2
-        version: 1.65.2
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.6
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-      vitest:
-        specifier: 'catalog:'
-        version: 5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))
 
 packages:
 
