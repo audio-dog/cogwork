@@ -43,11 +43,11 @@ directly. Run `pnpm vendor` to hydrate them.
 
 - `.repos/opencode` — owning the model loop: session drain, System Context, provider routes.
 - `.repos/t3code` — the control plane: event-sourced orchestration, typed contracts,
-  Electron-supervised server.
+  Electron-supervised server. It is also the reference for the chat: how a thread, a turn, and a
+  Harness session work.
 - `.repos/codex` — external-harness config: layered settings, profiles, approval policy.
 
-The _product_ reference for the proactive layer is a different list and lives in
-[`product.md`](./product.md).
+The _product_ references are a different list and live in [`product.md`](./product.md).
 
 ## Speculation and scope
 

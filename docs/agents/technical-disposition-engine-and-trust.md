@@ -6,16 +6,24 @@ Part of [Technical disposition](./technical-disposition.md). Cite these heuristi
 
 **Models are for intelligence; the engine is for everything else.** Reach for a model when the work
 needs synthesis, reasoning, or creativity — putting pieces of information together into something
-new. Everything else is deterministic code, and the more of the system that is deterministic, the
-better. An application that asks a model to interact with large parts of itself is expensive, slow
-(the model spends its first minutes discovering tools and details), and unpredictable. The test:
-**could two runs on the same input disagree, and would that disagreement be a bug?** Then it belongs
-in code.
+new. Everything else is deterministic code: it is cheaper, it is faster, and it gives the same
+result on each run. The test: **could two runs on the same input disagree, and would that
+disagreement be a bug?** Then it belongs in code. Where that code acts for an agent, it is a Tool
+that the agent calls during the Run, as the next heuristic says.
 
-**The engine constrains the model.** Predictability and cost come from the constraint, not from the
-model. A model that is not confined can return work wildly different from what was asked, so the
-deterministic layer stays in charge of what happens next — it decides, checks, and disposes, whatever
-the model returns.
+**The engine computes; the agent decides; Tools act.** The engine gives the agent reliable Tools and
+facts, and it shows the person what the agent can do. It does not withhold work that the agent can
+complete. A decision that the engine makes before a Run can go stale, and a write that the engine
+makes after a Run can fail where the agent cannot see it. Each of them becomes a Tool that the agent
+calls during the Run. The Tool is idempotent, it returns a failure as data with its cause, and the
+shell stays as the fallback. What stays in the engine is what one agent cannot see: the Claim, the
+branch lease, and the request budget. The test: **can the agent see this step, and correct it when
+it is wrong?** If it cannot, make the step a Tool. Which actions ask the person first is open on
+[#1524](https://github.com/audio-dog/cogwork/issues/1524).
+(ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md);
+ADRs [0045](../adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md) and
+[0047](../adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md) are this rule
+applied.)
 
 **Build the environment, not the prompt.** What surrounds a model matters more to its success than
 the model itself. Give it prepared context and deterministic checks up front rather than making it
@@ -75,9 +83,12 @@ explicit, opt-in plugin layer trusted by provenance. This sidesteps sandboxing e
 
 **Enforce at the mechanism, not by instructing the agent.** A guarantee holds because the transport,
 the schema, or the policy makes the alternative impossible — not because a prompt asked for it or a
-tool allowlist named it. Linear's read-only MCP endpoint enforces read-only at the transport; the
-engine, not the agent, cuts the branch.
-(engine ADRs [0005](../../packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md)
+tool allowlist named it. The `publish-pull-request` Tool refuses a pull request that the connected
+account did not open, so that rule holds in the Tool and not only in the instructions. This
+heuristic says how to make a guarantee hold. Which guarantees Cogwork makes is open on
+[#1524](https://github.com/audio-dog/cogwork/issues/1524).
+(ADR [0045](../adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md); engine
+ADRs [0005](../../packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md)
 and [0010](../../packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md))
 
 **A bundle names a secret; the engine holds it.** A Plugin declares which credential it needs and
@@ -95,6 +106,6 @@ implementations, no spec between them — a **convergence**.
 
 **Approval names what it approves.** When you require a human to approve something, what makes the
 approval real is that it names the specific thing it is approving — not that a human was sitting at
-a keyboard. The reflex to resist is "require an interactive prompt", which is the wrong axis for a
-product whose agents run unattended. A prompt nobody read approves nothing. A scripted approval that
+a keyboard. The reflex to resist is "require an interactive prompt", which is the wrong axis for an
+agent that runs with no person. A prompt nobody read approves nothing. A scripted approval that
 echoes back the exact change is the real thing.
