@@ -36,7 +36,9 @@ this decision, nine files had the suppression, and some of them did not need it.
 The edge modules are:
 
 - `apps/cli/src/node-http.ts` — `loopbackServerLayer` and `loopbackServer`, which give the
-  `node:http` server factory to `NodeHttpServer.layer` and `NodeHttpServer.make`.
+  `node:http` server factory to `NodeHttpServer.layer` and `NodeHttpServer.make`, and
+  `oauthCallbackServerLayer`, which also closes the connections that remain open 1 second after
+  the server closes.
 - `apps/cli/src/node-fs.ts` — `profileFdTransport`, which opens the process profile streams on fd 3
   and fd 4 and gives them as an Effect `Stream` and `Sink`.
 
