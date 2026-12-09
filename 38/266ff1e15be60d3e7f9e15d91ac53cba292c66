@@ -1,0 +1,23 @@
+docs/research/codex-app-server-adapter.md
+  s_2537ca8b868e5f::t_ed7fbc93a83493 1-51
+  s_2537ca8b868e5f::t_79ff5d2e638d9b 52-54
+docs/research/codex-app-server-adapter-decision.md
+  s_2537ca8b868e5f::t_9a6748495f036e 40-43
+  s_2537ca8b868e5f::t_552d007f95d5ca 1-39,44-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "38266ff1e15be60d3e7f9e15d91ac53cba292c66",
+  "prompts": {},
+  "sessions": {
+    "s_2537ca8b868e5f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "43edef6d-dd00-4ce2-9117-5d13d66fca11",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
