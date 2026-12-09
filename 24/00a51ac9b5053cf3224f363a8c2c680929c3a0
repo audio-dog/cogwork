@@ -1,0 +1,19 @@
+docs/research/codex-app-server-adapter-cost.md
+  s_2537ca8b868e5f::t_9c1cab4435b131 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2400a51ac9b5053cf3224f363a8c2c680929c3a0",
+  "prompts": {},
+  "sessions": {
+    "s_2537ca8b868e5f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "43edef6d-dd00-4ce2-9117-5d13d66fca11",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
