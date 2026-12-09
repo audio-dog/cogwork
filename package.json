@@ -14,6 +14,7 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "scenarios": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios scenarios",
+    "scenarios:prove": "pnpm --filter @cogwork/scenarios prove",
     "vendor": "node scripts/vendor.mjs",
     "setup-worktree": "node scripts/setup-worktree.mjs"
   },

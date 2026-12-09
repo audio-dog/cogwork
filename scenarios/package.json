@@ -5,6 +5,7 @@
   "description": "Scenario tests that start the built desktop app on a new Data folder",
   "type": "module",
   "scripts": {
+    "prove": "node src/prove.mjs",
     "scenarios": "playwright test",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
