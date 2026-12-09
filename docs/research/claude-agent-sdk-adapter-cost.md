@@ -81,6 +81,44 @@ What changes in Cogwork with the patches:
   still need a guard, so the test moves to the adapter of Cogwork.
 - Step 4 of `docs/agents/dependency-updates.md` names four patches. It then names two.
 
+## The goal: no patch, or a smaller one
+
+The preference of the maintainer, 2026-12-09: no patch to TanStack AI is the best result. A smaller
+patch, and thus a smaller pull request, is also a win.
+
+A patch holds the source change and the same change in the built files. The source lines are the
+size of what a pull request must carry, with no tests and no docs [S, `patches/`].
+
+| Patch                      | Source lines added | After the Claude Code decision |
+| -------------------------- | ------------------ | ------------------------------ |
+| `@tanstack/ai-claude-code` | 310                | Goes away.                     |
+| `@tanstack/ai-sandbox`     | 14                 | Goes away for Claude Code.     |
+| `@tanstack/ai-harness`     | 129                | Stays.                         |
+| `@tanstack/ai`             | 65                 | Stays.                         |
+
+What Cogwork needs from TanStack AI drops from 518 source lines to 194.
+
+**The Codex part can change this.** Cogwork has no patch to `@tanstack/ai-codex` or `@tanstack/ai-acp`
+[S]. Codex probably moves to `codex app-server`, in an adapter that Cogwork owns. If that adapter
+reads its lines from `sandbox.process.spawn`, the `@tanstack/ai-sandbox` patch goes away for each
+Harness [I]. Each transport ticket must report which patches its adapter needs.
+
+**Can the two patches that stay go away?** Not tested.
+
+- `@tanstack/ai`: `createCapability` is a public export, so the contract could be in Cogwork code
+  [S]. But the `@tanstack/ai-harness` patch imports the contract from this patch [S].
+- `@tanstack/ai-harness`: 103 of its 129 lines are one middleware and one method in
+  `session/turn-parts.ts`. They use parts of the session that are not public: the steer queue, the
+  `ask` call that opens a wait, and the commit that records a join. The public session has no call
+  that opens a wait [S].
+- The route with no patch [I]: Cogwork keeps the steers and the waits of a live turn in its own
+  layer, and gives them to its own adapter through a capability that it defines. The cost: Cogwork
+  then owns a part of a session layer, which the map direction gives to `@tanstack/ai-harness`.
+- A third result [I]: TanStack AI merges the 194 lines. Then Cogwork has no patch.
+
+[Open the pull request for the live turn against TanStack AI](https://github.com/audio-dog/cogwork/issues/1696)
+owns this decision.
+
 ## What is left of the contribution to TanStack AI
 
 1. **What Cogwork runs.** The `LiveTurn` capability (`004ff1f38`) and the session part of
