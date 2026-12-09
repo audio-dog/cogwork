@@ -54,14 +54,20 @@ const runSide = (side, revision, scenario) => {
   const sha = git("rev-parse", "--verify", `${revision}^{commit}`);
   const output = path.join(proveDirectory, side);
   const reportFile = path.join(output, "report.json");
+  const reporters = `list,${path.join(import.meta.dirname, "prove-reporter.mjs")}`;
   withCheckout(sha, (checkout) => {
     mustRun("pnpm", ["--filter", "@cogwork/desktop", "build"], checkout);
     // The scenario and the fake CLIs come from this checkout. Only the app comes from `checkout`.
-    run("pnpm", ["exec", "playwright", "test", scenario, "--reporter=json", "--output", output], scenarios, {
-      ...process.env,
-      COGWORK_SCENARIO_APP_DIR: checkout,
-      PLAYWRIGHT_JSON_OUTPUT_FILE: reportFile,
-    });
+    run(
+      "pnpm",
+      ["exec", "playwright", "test", scenario, `--reporter=${reporters}`, "--output", output],
+      scenarios,
+      {
+        ...process.env,
+        COGWORK_SCENARIO_APP_DIR: checkout,
+        COGWORK_PROVE_REPORT: reportFile,
+      },
+    );
   });
   return readSide(sha, readReport(reportFile));
 };

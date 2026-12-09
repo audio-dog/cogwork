@@ -1,28 +1,3 @@
-import { stripVTControlCharacters } from "node:util";
-
-interface ReportResult {
-  readonly status?: string;
-  readonly error?: { readonly message?: string };
-  readonly attachments: ReadonlyArray<{
-    readonly name: string;
-    readonly contentType: string;
-    readonly path?: string;
-  }>;
-}
-
-interface ReportSuite {
-  readonly specs: ReadonlyArray<{
-    readonly title: string;
-    readonly tests: ReadonlyArray<{ readonly results: ReadonlyArray<ReportResult> }>;
-  }>;
-  readonly suites?: ReadonlyArray<ReportSuite>;
-}
-
-/** The parts of the JSON report of Playwright that a proof reads. */
-export interface Report {
-  readonly suites: ReadonlyArray<ReportSuite>;
-}
-
 export interface Capture {
   readonly label: string;
   readonly path: string;
@@ -39,10 +14,19 @@ export interface SideResult {
   readonly captures: ReadonlyArray<Capture>;
 }
 
-const specsOf = (suite: ReportSuite): ReportSuite["specs"] => [
-  ...suite.specs,
-  ...(suite.suites ?? []).flatMap(specsOf),
-];
+interface ReportTest {
+  readonly title: string;
+  readonly status?: string;
+  /** True when a step of the Playwright category `expect` has an error. */
+  readonly failedExpectation: boolean;
+  readonly message?: string;
+  readonly captures: ReadonlyArray<Capture>;
+}
+
+/** The report that `prove-reporter.mjs` writes. */
+export interface Report {
+  readonly tests: ReadonlyArray<ReportTest>;
+}
 
 const couldNotStart = (sha: string, message: string) =>
   ({
@@ -55,44 +39,35 @@ const couldNotStart = (sha: string, message: string) =>
   }) satisfies SideResult;
 
 // Only a failed `expect` shows the bug. A control that the scenario did not find shows nothing.
-const failedExpectation = /expect\(|Expect "/;
-
-const statusOf = (result: ReportResult, message: string | undefined) => {
-  if (result.status === "passed") return "passed";
-  if (message !== undefined && failedExpectation.test(message)) return "failed";
+const statusOf = (test: ReportTest) => {
+  if (test.status === "passed") return "passed";
+  if (test.failedExpectation) return "failed";
   return "error";
 };
 
-const messageOf = (result: ReportResult) => {
-  const message = result.error?.message;
-  if (message !== undefined) return stripVTControlCharacters(message).trim();
-  if (result.status === "passed") return undefined;
-  return `the test ended ${result.status ?? "without a status"}`;
+const messageOf = (test: ReportTest) => {
+  if (test.message !== undefined) return test.message;
+  if (test.status === "passed") return undefined;
+  return `the test ended ${test.status ?? "without a status"}`;
 };
 
 export const readSide = (sha: string, report: Report | undefined) => {
   if (report === undefined) return couldNotStart(sha, "Playwright wrote no report");
-  const executed = report.suites
-    .flatMap(specsOf)
-    .flatMap((spec) => spec.tests.map((test) => ({ title: spec.title, result: test.results.at(-1) })));
-  const [only] = executed;
-  if (executed.length !== 1 || only?.result === undefined) {
+  const [only] = report.tests;
+  if (report.tests.length !== 1 || only === undefined) {
     return couldNotStart(
       sha,
-      `the scenario file ran ${executed.length} tests, and a proof needs exactly one`,
+      `the scenario file ran ${report.tests.length} tests, and a proof needs exactly one`,
     );
   }
-  const message = messageOf(only.result);
-  const status = statusOf(only.result, message);
+  const status = statusOf(only);
   return {
     sha,
     status,
     stopped: status === "error" ? "scenario" : undefined,
     title: only.title,
-    message,
-    captures: only.result.attachments.flatMap(({ name, contentType, path }) =>
-      contentType === "image/png" && path !== undefined ? [{ label: name, path }] : [],
-    ),
+    message: messageOf(only),
+    captures: only.captures,
   } satisfies SideResult;
 };
 
