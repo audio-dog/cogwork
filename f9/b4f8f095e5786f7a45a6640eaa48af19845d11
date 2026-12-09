@@ -1,0 +1,21 @@
+apps/desktop/src/main/desktop-environment.ts
+  s_5af09520dce2ce::t_b98bcb8f52e31f 19-21,177
+apps/desktop/src/main/desktop-environment.test.ts
+  s_5af09520dce2ce::t_b98bcb8f52e31f 292-312
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f9b4f8f095e5786f7a45a6640eaa48af19845d11",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
