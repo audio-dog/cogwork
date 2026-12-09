@@ -123,7 +123,9 @@ The 17 cases are a start for Cursor. The fake for this Harness replaces a module
 ## Not verified
 
 - **The SDK in a child process that the sandbox starts**, with the steer, the cancel, and the question
-  across the process boundary. This is the first thing to prove before the build.
+  across the process boundary. This is the first thing to prove before the build. The ticket
+  [Prototype the Cursor SDK in a child process that the sandbox starts](https://github.com/audio-dog/cogwork/issues/1705)
+  holds it.
 - **Cogwork Tools on the SDK**: through the Tool bridge as an MCP server, or as custom tools.
 - **Instructions, Skills, Subagents, structured output, and the model list on the SDK.** The earlier
   research read them in the types. No case of this ticket used them.
