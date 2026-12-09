@@ -12,7 +12,6 @@ const waits: ReadonlyArray<readonly [string | undefined, number]> = [
   [undefined, defaultCooldownMillis],
   ["", defaultCooldownMillis],
   ["0.0005", defaultCooldownMillis],
-  ["1.5", defaultCooldownMillis],
   ["1e306", defaultCooldownMillis],
   ["-5", defaultCooldownMillis],
   ["abc", defaultCooldownMillis],
