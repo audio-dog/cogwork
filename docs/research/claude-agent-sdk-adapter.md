@@ -26,12 +26,13 @@ Cogwork patches now.
 - The SDK does not work with each CLI of the range `>=2.1.83 <3`. The full behaviour needs Claude
   Code 2.1.326 or newer.
 
-**Technical decision.** The Claude Code Harness moves to an adapter that Cogwork owns, on the Claude
-Agent SDK. If the answer of the maintainer to the sign-in question excludes the SDK, the same adapter
-talks to the CLI directly. In the two cases the steer decision does not go into the
-`@tanstack/ai-claude-code` patch. See [the decision](./claude-agent-sdk-adapter-decision.md).
+**Decision.** The Claude Code Harness moves to an adapter that Cogwork owns, on the Claude Agent SDK.
+The steer decision does not go into the `@tanstack/ai-claude-code` patch. See
+[the decision](./claude-agent-sdk-adapter-decision.md).
 
-**The question for the maintainer.** It is not decided here. See
+**The answers of the maintainer, 2026-12-09.** Host login stays the default mode of the Harness on the
+SDK, as in t3code. The product uses two names: "Claude" for the agent that a person picks, and
+"Claude Code" only for the installed CLI that Cogwork drives. See
 [sign-in and terms](./claude-agent-sdk-adapter-sign-in-and-terms.md).
 
 Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs, **[I]** inference. "Real" means the
@@ -44,6 +45,7 @@ real CLI with the sign-in of the person and the `haiku` model.
   a steer, the CLI with no SDK, and the CLI versions.
 - [The cost](./claude-agent-sdk-adapter-cost.md): what Cogwork writes again, which patches go away,
   and what is left of the contribution to TanStack AI.
-- [Sign-in and terms](./claude-agent-sdk-adapter-sign-in-and-terms.md): the facts for the maintainer.
+- [Sign-in and terms](./claude-agent-sdk-adapter-sign-in-and-terms.md): the texts of Anthropic, what
+  t3code does, and the answers of the maintainer.
 - [The decision](./claude-agent-sdk-adapter-decision.md): the options, the reasons, the results for
   other tickets, and what is not verified.

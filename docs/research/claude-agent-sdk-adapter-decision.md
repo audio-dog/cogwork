@@ -15,9 +15,11 @@ are heuristics of `docs/agents/technical-disposition.md`.
 
 ## The decision
 
-**The Claude Code Harness moves to option C.** If the answer of the maintainer to
-[the sign-in question](./claude-agent-sdk-adapter-sign-in-and-terms.md) excludes the SDK, it moves to
-option B. Option A ends in the two cases.
+**The Claude Code Harness moves to option C.** The technical decision had one condition:
+[the sign-in question](./claude-agent-sdk-adapter-sign-in-and-terms.md), which was for the maintainer.
+The maintainer answered it on 2026-12-09: Cogwork builds on the SDK and keeps Host login. Option B is
+what remains if the terms of Anthropic change: the wire is the same, so the adapter changes its
+client and not its shape [R]. Option A ends.
 
 Why not option A:
 
@@ -69,8 +71,7 @@ The costs of option C that the build must accept:
    the SDK.
 
 What this decision does not decide (**The ask bounds the design**): one process for each model call
-or one for each session, the name of the Harness in the product, and the place of the Codex and
-Cursor adapters.
+or one for each session, and the place of the Codex and Cursor adapters.
 
 ## Results for other tickets
 

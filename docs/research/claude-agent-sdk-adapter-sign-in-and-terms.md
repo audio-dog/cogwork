@@ -1,11 +1,13 @@
-# Sign-in and terms: the facts for the maintainer
+# Sign-in and terms: the facts, and the answers of the maintainer
 
 Part of [the Claude Code adapter on the Claude Agent SDK](./claude-agent-sdk-adapter.md).
 
-This part decides nothing. It gives the texts of Anthropic, what Cogwork does, and the question. It
-is not legal advice.
+This part gives the texts of Anthropic, what Cogwork does, what t3code does, the two questions, and
+the answers that the maintainer gave on 2026-12-09. The agent did not decide them. It is not legal
+advice.
 
-Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs on 2026-12-09, **[I]** inference.
+Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs on 2026-12-09, **[I]** inference,
+**[disk]** read in the files of the T3 Code app that is installed on this machine.
 
 ## What Anthropic writes
 
@@ -68,22 +70,51 @@ sentence "Moreover, …" of point 6 are not in that quote [S].
 | The text that names the route | Points 4, 5 and 7 are about a product that runs Claude Code.       | Points 1, 2, 3 and 6 name the Agent SDK.                                                                                |
 | The name in the product       | "runs Claude Code" is permitted in plain text (point 5).           | "Claude Code" is not permitted for an SDK integration (point 3). The Harness has the name "Claude Code" in Cogwork now. |
 
-What the reference does [S, `.repos/t3code`]: t3code is a product with an MIT license. It depends on
-the SDK (`^0.3.321`). It offers the sign-in method "Claude subscription", and its source says:
-"Sign-in runs the unmodified `claude auth login` and only passes the one-time code from claude.ai to
-its stdin. T3 Code never reads, stores, or sends Claude's credentials".
+## What t3code does
 
-## The question
+t3code is a product with an MIT license. The maintainer asked how it handles the two points.
+
+**The sign-in.** t3code builds on the SDK and keeps the subscription sign-in as its default.
+
+- Its sign-in methods are "Claude subscription", "Anthropic Console" and "Single sign-on", with
+  `defaultMethodId: "claudeai"` [S, `apps/server/src/provider/ClaudeAuth.ts`].
+- It runs `claude auth login --claudeai`, shows the link that the CLI wants to open, and gives only
+  the one-time code to the CLI. "Sign-in runs the unmodified `claude auth login` and only passes the
+  one-time code from claude.ai to its stdin. T3 Code never reads, stores, or sends Claude's
+  credentials: success is the CLI's exit code plus `claude auth status`." [S]
+- It gives the SDK the CLI that the person installed. "The SDK always receives the user's Claude
+  executable, so its bundled binaries are unused." [S, `pnpm-workspace.yaml`]
+- "Your subscriptions. T3 Code does not resell tokens. It drives the agents you are already signed in
+  to." [S, `README.md`]
+- T3 Code (Beta) 0.1.13 has the SDK 0.3.321 in its server bundle and no Claude binary. Its settings
+  for the Claude instance hold `binaryPath`, `homePath`, `customModels` and `launchArgs`: no key and
+  no token [disk].
+- The repository has no statement that Anthropic approved this [S, `README.md` and `docs`]. So it is
+  the position of one product, not evidence of a permission.
+
+**The name.** t3code uses two names, each for a different thing [S].
+
+- "Claude" is the agent that a person picks: `PROVIDER_DISPLAY_NAMES` maps the driver `claudeAgent` to
+  "Claude" (`packages/contracts/src/model.ts`). A comment in the contracts says: "The agent, as the
+  user knows it: "Claude", "Codex", "Grok Build"".
+- "Claude Code" is the installed CLI that t3code drives: the install and setup steps, the session
+  import, the usage label, the README, and the user document ("T3 Code drives your Claude Code
+  installation, login, skills, and plugins").
+
+## The first question, and its answer
 
 **Does the Claude Code Harness keep Host login as its default mode when Cogwork builds on the Claude
 Agent SDK?**
+
+**Answer of the maintainer, 2026-12-09: yes, as t3code does.** Cogwork builds on the SDK, starts the
+unmodified CLI of the person, and keeps Host login as the default mode.
 
 The texts do not answer it for the case of Cogwork. Point 1 and point 6 say that a product on the SDK
 uses an API key. Point 7 says that a person can sign in to the unmodified binary with a subscription
 where a platform runs Claude Code. On the SDK route Cogwork does the two things at the same time: it
 builds on the SDK, and it starts the unmodified binary with the sign-in of the person.
 
-The answers that the maintainer can give, and what each one does to the transport:
+The answers that were possible, and what each one does to the transport:
 
 | Answer                                                         | Result for the transport                                                                                                                                 |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -92,5 +123,20 @@ The answers that the maintainer can give, and what each one does to the transpor
 | Do not build on the SDK.                                       | The adapter of Cogwork talks to the CLI directly. Cogwork writes the control requests itself.                                                            |
 | Host login only on the CLI, and the SDK for the API-key modes. | Two clients for one Harness. This note does not recommend it: it doubles the code and the tests [I].                                                     |
 
-A second question follows from point 3, and it is a product question for the chat spec: the name of
-the Harness in the product, if Cogwork builds on the SDK.
+## The second question, and its answer
+
+**Point 3 does not permit the name "Claude Code" for a product that integrates the SDK. What does
+Cogwork do with the name of the Harness?**
+
+**Answer of the maintainer, 2026-12-09: two names, as t3code does.** "Claude" is the agent that a
+person picks. "Claude Code" is only the installed CLI that Cogwork drives: its installation, its
+version, and its sign-in. The chat spec and the glossary of `packages/claude-code` must use the two
+names in this way.
+
+What the two answers ask of the build [I, from points 4, 6 and 7 and from t3code]:
+
+- Cogwork starts the Claude Code that the person installed, and does not change it. It does not use
+  the binary that the SDK can bring.
+- The sign-in is `claude auth login` of that CLI. Cogwork does not read, store or send its
+  credentials.
+- Cogwork does not remove a sign-in method of the CLI, and does not pay for or resell usage.
