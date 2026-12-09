@@ -1,0 +1,22 @@
+docs/research/claude-agent-sdk-adapter-wire-and-versions.md
+  s_af80cb2da9382c::t_b1ceef5b8eca9a 1-111
+docs/research/claude-agent-sdk-adapter-proof.md
+  s_af80cb2da9382c::t_5d2c802a9fe4e4 1-99
+  s_af80cb2da9382c::t_0c0e7d6134d94c 100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "43d87e9f63968e2db9c591b67c0c74ce13bf76d1",
+  "prompts": {},
+  "sessions": {
+    "s_af80cb2da9382c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f7bab93e-3677-4d69-8989-5c07bb1321d1",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
