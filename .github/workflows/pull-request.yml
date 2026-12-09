@@ -103,3 +103,32 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  scenarios:
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          cache: true
+
+      # Ubuntu 24.04 does not let an unprivileged process make a user namespace, and the Chromium
+      # sandbox of Electron needs one.
+      - name: Permit the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Run scenarios
+        run: xvfb-run --auto-servernum pnpm scenarios
+
+      - name: Upload the scenario results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scenario-results
+          path: packages/scenarios/test-results

@@ -23,6 +23,10 @@ blocks a change.
 `docs/agent-patterns/test-value.md` is the bar a test must meet to earn its place. Read it before you
 add, change, review, or delete a test.
 
+A Scenario starts the built desktop app on a new Data folder and drives its window. Read
+`packages/scenarios/AGENTS.md` when a change needs proof in the real app, and before you add or change a
+Scenario.
+
 ## Effect TS
 
 This repository uses the Effect Typescript library.
@@ -85,18 +89,25 @@ a change, not to grab a screenshot, not just this once. The human running the se
 attach to what is already there.
 
 A second dev server does not give you a second app — it damages the first. The desktop main process
-takes a single-instance lock (`apps/desktop/src/main/index.ts`), so a second Electron process quits
-the moment it starts and only refocuses the window someone else was using. Any debug port it opened
-dies with it, and its Vite server has already claimed a different port. The result is that you
-believe you started something, you are attached to nothing, and you stole focus from a person.
+takes a single-instance lock on its Data folder (`apps/desktop/src/main/index.ts`), so a second
+Electron process on the same Data folder quits the moment it starts and only refocuses the window
+someone else was using. Any debug port it opened dies with it, and its Vite server has already
+claimed a different port. The result is that you believe you started something, you are attached to
+nothing, and you stole focus from a person.
 
 - **The app is running** — attach and verify. See `apps/desktop/AGENTS.md`.
-- **The app is not running** — say so, ask the human to start it, and wait.
-- **No human is in the session** — an autonomous triage, implement or follow-up Run has no app and
-  will not get one. Verify through tests, typecheck, build and the code itself, and report the UI as
-  unverified. Never start a server to close that gap.
+- **The app is not running** — run a Scenario, or say so, ask the human to start the app, and wait.
+- **No human is in the session** — an autonomous triage, implement or follow-up Run verifies through
+  tests, typecheck, build, and a Scenario, and reports what the Scenario does not cover as
+  unverified.
 
 This covers every dev server in the workspace, not only the desktop app.
+
+### The exception: a Scenario instance
+
+A Scenario starts the built app on its own Data folder, so the instance has its own lock, daemon,
+and data, and it cannot reach the app of the person. Start an instance only through a Scenario
+(`pnpm scenarios`). See `packages/scenarios/AGENTS.md`.
 
 ## Agent skills
 

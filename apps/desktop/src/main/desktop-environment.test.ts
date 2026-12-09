@@ -289,6 +289,27 @@ describe("desktop environment", () => {
     ),
   );
 
+  it.effect(
+    "returns the inherited environment without spawning when the launcher skips the login shell",
+    () =>
+      Effect.gen(function* () {
+        const probe = yield* ResolverProbe;
+        const inherited = {
+          PATH: "/instance/bin:/usr/bin",
+          SHELL: "/bin/zsh",
+          COGWORK_SKIP_LOGIN_SHELL: "1",
+        };
+        const environment = yield* resolveDesktopEnvironment({ inherited, platform: "darwin" });
+
+        assert.strictEqual(environment, inherited);
+        assert.deepStrictEqual(MutableRef.get(probe.commands), []);
+      }).pipe(
+        Effect.provide(
+          testLayer(() => Effect.succeed(processHandle(outputWithPath("/opt/homebrew/bin:/usr/bin")))),
+        ),
+      ),
+  );
+
   it.effect("returns the inherited Windows environment unchanged without spawning", () =>
     Effect.gen(function* () {
       const probe = yield* ResolverProbe;
