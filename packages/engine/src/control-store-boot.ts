@@ -2,11 +2,16 @@ import { DatabaseSync } from "node:sqlite";
 
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
+import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
+import type { PlatformError } from "effect/PlatformError";
+import * as Predicate from "effect/Predicate";
+import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import lockfile, { type LockOptions } from "proper-lockfile";
@@ -18,6 +23,13 @@ import * as SqliteSchema from "./sqlite-schema";
 export class ControlStoreBootError extends Data.TaggedError("ControlStoreBootError")<{
   readonly message: string;
 }> {}
+export class ControlStoreInUse extends Data.TaggedError("ControlStoreInUse")<{
+  readonly storePath: string;
+}> {
+  override get message() {
+    return `Another cogwork daemon holds the Control store at ${this.storePath}`;
+  }
+}
 class ControlStoreRenameDiff extends Data.TaggedError("ControlStoreRenameDiff")<{
   readonly message: string;
 }> {}
@@ -61,6 +73,26 @@ const schemaPreflightLockOptions = {
   stale: 5_000,
   update: 1_000,
 } satisfies LockOptions;
+// The desktop host waits 10 seconds for a new daemon's socket (wait-for-socket.ts), so the stale
+// window plus the wait below must stay under it.
+const daemonLockStaleMillis = 5_000;
+const daemonLockOptions = {
+  realpath: false,
+  retries: 0,
+  stale: daemonLockStaleMillis,
+  update: 1_000,
+} satisfies LockOptions;
+// A daemon killed without its exit handlers leaves a lock that turns stale only after the stale
+// window, so a restart right after that crash waits the window out instead of refusing.
+const daemonLockWait = () =>
+  Schedule.spaced("500 millis").pipe(
+    Schedule.upTo({ duration: daemonLockStaleMillis + 2_000 }),
+    Schedule.tap(({ attempt }) =>
+      attempt === 1
+        ? Effect.logWarning("waiting for another daemon to release the Control store")
+        : Effect.void,
+    ),
+  );
 const additiveSchemaStatementPatterns = [
   /^CREATE\s+TABLE\s+/i,
   /^CREATE\s+(?:UNIQUE\s+)?INDEX\s+/i,
@@ -201,6 +233,37 @@ export const prepareStoreDirectory = Effect.fn("ControlStore.prepareStoreDirecto
   yield* fs.chmod(path.dirname(storePath), 0o700);
 });
 
+const missingFileRealPath = Effect.fn("ControlStore.missingFileRealPath")(function* (storePath: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const directory = yield* fs.realPath(path.dirname(storePath));
+  return path.join(directory, path.basename(storePath));
+});
+
+const missingStoreRealPath = Effect.fn("ControlStore.missingStoreRealPath")(function* (storePath: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  return yield* Effect.matchEffect(fs.readLink(storePath), {
+    onFailure: () => missingFileRealPath(storePath),
+    onSuccess: (target) => canonicalStorePath(path.resolve(path.dirname(storePath), target)),
+  });
+});
+
+const canonicalStorePath = (
+  storePath: string,
+): Effect.Effect<string, PlatformError, FileSystem.FileSystem | Path.Path> =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    return yield* fs
+      .realPath(storePath)
+      .pipe(Effect.catchReason("PlatformError", "NotFound", () => missingStoreRealPath(storePath)));
+  });
+
+const prepareLockPath = Effect.fn("ControlStore.prepareLockPath")(function* (storePath: string) {
+  yield* prepareStoreDirectory(storePath);
+  return yield* canonicalStorePath(storePath);
+});
+
 export const prepareStoreForRenameBackup = Effect.fn("ControlStore.prepareStoreForRenameBackup")(
   function* () {
     const sql = yield* SqlClient.SqlClient;
@@ -257,23 +320,26 @@ export const backupStoreForRenameDiffIfRequired = (storePath: string, required: 
   return backupStoreForRenameDiff(storePath);
 };
 
+const failOnCompromise =
+  (compromised: Deferred.Deferred<never, ControlStoreBootError>, lockName: string) => (error: Error) =>
+    Deferred.doneUnsafe(
+      compromised,
+      Effect.fail(
+        new ControlStoreBootError({
+          message: `Control store ${lockName} lock was compromised: ${messageOf(error)}`,
+        }),
+      ),
+    );
+
 const acquireSchemaPreflightLock = (storePath: string) =>
   Effect.gen(function* () {
-    yield* prepareStoreDirectory(storePath);
+    const canonicalPath = yield* prepareLockPath(storePath);
     const compromised = yield* Deferred.make<never, ControlStoreBootError>();
     const release = yield* Effect.tryPromise({
       try: () =>
-        lockfile.lock(storePath, {
+        lockfile.lock(canonicalPath, {
           ...schemaPreflightLockOptions,
-          onCompromised: (error) =>
-            Deferred.doneUnsafe(
-              compromised,
-              Effect.fail(
-                new ControlStoreBootError({
-                  message: `Control store schema lock was compromised: ${messageOf(error)}`,
-                }),
-              ),
-            ),
+          onCompromised: failOnCompromise(compromised, "schema"),
         }),
       catch: (error) =>
         new ControlStoreBootError({
@@ -295,6 +361,59 @@ export const withSchemaPreflightLock = <A, E, R>(storePath: string, effect: Effe
             message: `Control store schema lock release failed: ${messageOf(error)}`,
           }),
       }),
+  );
+
+const isLockHeld = Schema.is(Schema.Struct({ code: Schema.Literal("ELOCKED") }));
+
+const attemptDaemonLock = (
+  storePath: string,
+  canonicalPath: string,
+  compromised: Deferred.Deferred<never, ControlStoreBootError>,
+) =>
+  Effect.tryPromise({
+    try: () =>
+      // proper-lockfile keys its in-process registry by this path, not by the lock directory, so
+      // the daemon lock must not share `canonicalPath` with the schema preflight lock.
+      lockfile.lock(`${canonicalPath}.daemon`, {
+        ...daemonLockOptions,
+        onCompromised: failOnCompromise(compromised, "daemon"),
+      }),
+    catch: (error) =>
+      isLockHeld(error)
+        ? new ControlStoreInUse({ storePath })
+        : new ControlStoreBootError({ message: `Control store daemon lock failed: ${messageOf(error)}` }),
+  });
+
+const lockDaemon = (
+  storePath: string,
+  canonicalPath: string,
+  compromised: Deferred.Deferred<never, ControlStoreBootError>,
+) =>
+  attemptDaemonLock(storePath, canonicalPath, compromised).pipe(
+    Effect.retry({ schedule: daemonLockWait(), while: Predicate.isTagged("ControlStoreInUse") }),
+  );
+
+const releaseDaemonLock = (release: () => Promise<void>) =>
+  Effect.tryPromise({ try: () => release(), catch: messageOf }).pipe(
+    Effect.catch((message) => Effect.logWarning("Control store daemon lock release failed", { message })),
+  );
+
+export class DaemonLock extends Context.Service<
+  DaemonLock,
+  { readonly lost: Effect.Effect<never, ControlStoreBootError> }
+>()("@cogwork/engine/control-store-boot/DaemonLock") {}
+
+export const daemonLockLayer = (storePath: string) =>
+  Layer.effect(
+    DaemonLock,
+    Effect.gen(function* () {
+      const canonicalPath = yield* prepareLockPath(storePath);
+      const compromised = yield* Deferred.make<never, ControlStoreBootError>();
+      yield* Effect.acquireRelease(lockDaemon(storePath, canonicalPath, compromised), releaseDaemonLock, {
+        interruptible: true,
+      });
+      return { lost: Deferred.await(compromised) };
+    }),
   );
 
 export const bootFailureMessage = (cause: Cause.Cause<unknown>) => {

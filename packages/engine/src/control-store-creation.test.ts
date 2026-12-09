@@ -15,6 +15,7 @@ const schemaOf = (storePath: string) =>
 
 const expectedSchemaObjects = [
   { type: "index", name: "coordination_attempts_item_sequence" },
+  { type: "index", name: "coordination_claim_events_by_action" },
   { type: "index", name: "coordination_claim_events_item_sequence" },
   { type: "index", name: "coordination_handbacks_item_sequence" },
   { type: "index", name: "coordination_parks_item_sequence" },

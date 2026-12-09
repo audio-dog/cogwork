@@ -26,6 +26,7 @@ import * as RpcMiddleware from "effect/rpc/RpcMiddleware";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as Socket from "effect/socket/Socket";
 import * as SocketServer from "effect/socket/SocketServer";
 import * as Tuple from "effect/Tuple";
 
@@ -56,6 +57,27 @@ const prepareSocketDir = (socketPath: string) =>
     yield* fs.chmod(dir, 0o700);
   });
 
+export class DaemonSocketInUse extends Data.TaggedError("DaemonSocketInUse")<{
+  readonly socketPath: string;
+}> {
+  override get message() {
+    return `A daemon already listens on ${this.socketPath}`;
+  }
+}
+
+const hasNoListener = Schema.is(Schema.Struct({ code: Schema.Literals(["ECONNREFUSED", "ENOENT"]) }));
+
+const refuseListenedSocket = (socketPath: string) =>
+  NodeSocket.makeNet({ path: socketPath, openTimeout: "1 second" }).pipe(
+    Effect.flatMap((socket) => socket.reader),
+    Effect.scoped,
+    Effect.flatMap(() => new DaemonSocketInUse({ socketPath })),
+    Effect.catchIf(
+      (error) => Socket.isSocketError(error) && hasNoListener(error.reason.cause),
+      () => Effect.void,
+    ),
+  );
+
 const clearStaleSocket = (socketPath: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -64,6 +86,7 @@ const clearStaleSocket = (socketPath: string) =>
     if (info.type !== "Socket") {
       return yield* Effect.die(new Error(`Refusing to remove non-socket file at ${socketPath}`));
     }
+    yield* refuseListenedSocket(socketPath);
     yield* fs.remove(socketPath, { force: true });
   });
 

@@ -12,6 +12,7 @@ import * as Logger from "effect/Logger";
 import * as Metric from "effect/Metric";
 import * as Path from "effect/Path";
 import * as References from "effect/References";
+import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
 import { runLedgerAppendDuration } from "./ledger";
@@ -456,6 +457,44 @@ describe("sqlite RunLedger", () => {
           );
           assert.isNotNull(yield* ledger.getSession(sharedSession));
         }),
+    );
+  });
+});
+
+describe("sqlite RunLedger on a read-only Control store connection", () => {
+  layer(
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-ledger-" });
+      return bootedLedgerLayer(path.join(dir, "control.db"));
+    }).pipe(Layer.unwrap, Layer.provide(NodeServices.layer)),
+  )((it) => {
+    it.effect("settles no Run, this daemon's or a newer daemon's", () =>
+      Effect.gen(function* () {
+        const ledger = yield* RunLedger.CoreRunLedger;
+        yield* ledger.insertRun(record("this-daemon", 4000));
+        yield* ledger.insertRun(record("new-daemon", 6000));
+        yield* (yield* SqlClient.SqlClient)`PRAGMA query_only = ON`;
+
+        const settled = yield* ledger.interruptRunning(4000, 7000);
+
+        const statuses = yield* Effect.forEach(
+          ["this-daemon", "new-daemon"],
+          (id) => Effect.map(ledger.getRun(runId(id)), (run) => [run?.status, run?.endedAtMillis]),
+          { concurrency: 1 },
+        );
+        assert.deepStrictEqual(
+          { settled, statuses },
+          {
+            settled: [],
+            statuses: [
+              ["running", null],
+              ["running", null],
+            ],
+          },
+        );
+      }),
     );
   });
 });
