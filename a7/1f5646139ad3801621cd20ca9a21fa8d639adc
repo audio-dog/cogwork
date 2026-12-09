@@ -1,0 +1,19 @@
+docs/research/codex-app-server-adapter-sign-in-and-terms.md
+  s_2537ca8b868e5f::t_c5d81592ee79f5 1-89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a71f5646139ad3801621cd20ca9a21fa8d639adc",
+  "prompts": {},
+  "sessions": {
+    "s_2537ca8b868e5f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "43edef6d-dd00-4ce2-9117-5d13d66fca11",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
