@@ -1,0 +1,31 @@
+.pre-commit-config.yaml
+  s_5f65be865dae54::t_dee1f715cb0ad5 26,30
+patches/@tanstack__ai-claude-code@1.2.0.patch
+  s_5f65be865dae54::t_d94d1fc64941e5 1-872
+patches/@tanstack__ai-harness@0.8.0.patch
+  s_5f65be865dae54::t_5dc01be8bd74a0 1-468
+patches/@tanstack__ai-sandbox@1.7.2.patch
+  s_5f65be865dae54::t_76beb18c9d77c9 1-111
+patches/@tanstack__ai@1.12.0.patch
+  s_5f65be865dae54::t_f824585baadb11 1-182
+pnpm-lock.yaml
+  s_5f65be865dae54::t_05e254d4a6b9c5 268-273,619,622,625,628,647,665,668,671,674,693,736,739,742,745,764,791,794,797,800,803,806,809,812,815,818,7656,7659-7660,7662,7666,7669,7674,7676-7677,7679,7681-7682,7684,7686,7693,7696,7705,7707-7708,7715,7717,7719,7730,7732,7737,7739,7742,7745-7746,7749-7750,7755,7757,7760,7765,7894,7896
+pnpm-workspace.yaml
+  s_5f65be865dae54::t_51c8006303ae0d 54-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dcd7803fcef5c5664e7943a63f309ac9e50afa66",
+  "prompts": {},
+  "sessions": {
+    "s_5f65be865dae54": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cdd5cd6f-0a93-476d-a9fe-eb8313af9a1a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
