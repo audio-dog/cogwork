@@ -136,5 +136,5 @@ Decision shapes — a limit, a failure, a trust boundary, a name, how far to res
 
 ### Dependency updates
 
-Read it before you update a dependency: release notes, the pnpm release-age gate, and the lint
-lockstep. See `docs/agents/dependency-updates.md`.
+Read it before you update a dependency: release notes, the pnpm release-age gate, the lint lockstep,
+and the TanStack AI live-turn patches. See `docs/agents/dependency-updates.md`.

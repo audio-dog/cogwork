@@ -1,0 +1,925 @@
+diff --git a/dist/esm/adapters/live-turn.d.ts b/dist/esm/adapters/live-turn.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..b256bfb192c71c7bbb5dfdc383a2eab253d2ec9d
+--- /dev/null
++++ b/dist/esm/adapters/live-turn.d.ts
+@@ -0,0 +1,49 @@
++import { LiveTurn } from '@tanstack/ai/adapter-internals';
++import { PermissionToolResult, SpawnHandle } from '@tanstack/ai-sandbox';
++import { AgentSdkMessage } from '../stream/sdk-types.js';
++/**
++ * The CLI flags of a turn that takes steers. The CLI reads each stdin line
++ * as one user message, and writes each message back (`isReplay`) when it
++ * goes into a turn.
++ */
++export declare const LIVE_INPUT_ARGS: string[];
++/**
++ * How long the CLI waits for the permission tool while a person answers.
++ * The layer above ends a wait that must end sooner.
++ */
++export declare const LIVE_REQUEST_TIMEOUT_MS: number;
++/** One user message as a stdin line of `--input-format stream-json`. */
++export declare function userLine(text: string): string;
++/**
++ * Ask the person the questions of an `AskUserQuestion` call. The answer is
++ * an object with one text for each question, by the question text. That is
++ * the `answers` input that the tool gives back to the agent.
++ */
++export declare function askQuestions(liveTurn: LiveTurn, input: unknown, signal: AbortSignal | undefined): Promise<PermissionToolResult>;
++/**
++ * What the person reads before the answer to an approval. The approval
++ * permits the full input of the tool call, so the message shows all of it.
++ * A Bash call with no field that changes how its command runs shows as the
++ * command.
++ */
++export declare function approvalMessage(toolName: string, input: unknown, command: string | undefined): string;
++/**
++ * Ask the person to approve one tool call, and wait. `message` says what
++ * the agent wants to do.
++ */
++export declare function askApproval(liveTurn: LiveTurn, message: string, input: unknown, signal: AbortSignal | undefined): Promise<PermissionToolResult>;
++/**
++ * The stdin of a turn that takes steers. `open` gets the stdin after the
++ * prompt line is written. `read` passes the CLI messages on and ends the
++ * stdin when the turn is complete.
++ *
++ * The CLI puts a steer into the running turn at its next tool result. A
++ * steer that comes later starts one more turn in the same process, after
++ * the `result` of the running one. So a `result` is the last one only when
++ * the CLI wrote back (`isReplay`) each message that it got. An earlier
++ * `result` is dropped: the stream has one `RUN_FINISHED`.
++ */
++export declare function liveInput(liveTurn: LiveTurn): {
++    open(handle: SpawnHandle["stdin"]): void;
++    read(messages: AsyncIterable<AgentSdkMessage>): AsyncIterable<AgentSdkMessage>;
++};
+diff --git a/dist/esm/adapters/live-turn.js b/dist/esm/adapters/live-turn.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..6995bf72f6fc0fe7e10ef80ce238077deeee9580
+--- /dev/null
++++ b/dist/esm/adapters/live-turn.js
+@@ -0,0 +1,183 @@
++import { extractText } from "../messages/prompt.js";
++// src/adapters/live-turn.ts
++/**
++* The CLI flags of a turn that takes steers. The CLI reads each stdin line
++* as one user message, and writes each message back (`isReplay`) when it
++* goes into a turn.
++*/
++var LIVE_INPUT_ARGS = [
++	"--input-format",
++	"stream-json",
++	"--replay-user-messages"
++];
++/**
++* How long the CLI waits for the permission tool while a person answers.
++* The layer above ends a wait that must end sooner.
++*/
++var LIVE_REQUEST_TIMEOUT_MS = 864e5;
++/** One user message as a stdin line of `--input-format stream-json`. */
++function userLine(text) {
++	return `${JSON.stringify({
++		type: "user",
++		message: {
++			role: "user",
++			content: text
++		}
++	})}\n`;
++}
++/** The answer shape of an approval request. */
++var APPROVAL_SCHEMA = {
++	type: "object",
++	properties: {
++		approved: { type: "boolean" },
++		reason: {
++			type: "string",
++			description: "Why not, for the agent."
++		}
++	},
++	required: ["approved"]
++};
++function isRecord(value) {
++	return typeof value === "object" && value !== null;
++}
++/** The questions of an `AskUserQuestion` call: each text and its options. */
++function questionsOf(input) {
++	const questions = isRecord(input) ? input.questions : void 0;
++	if (!Array.isArray(questions)) return [];
++	return questions.flatMap((question) => {
++		if (!isRecord(question) || typeof question.question !== "string") return [];
++		const options = Array.isArray(question.options) ? question.options : [];
++		return [{
++			text: question.question,
++			labels: options.flatMap((option) => isRecord(option) && typeof option.label === "string" ? [option.label] : [])
++		}];
++	});
++}
++/**
++* Ask the person the questions of an `AskUserQuestion` call. The answer is
++* an object with one text for each question, by the question text. That is
++* the `answers` input that the tool gives back to the agent.
++*/
++async function askQuestions(liveTurn, input, signal) {
++	const questions = questionsOf(input);
++	const answers = await liveTurn.request({
++		kind: "question",
++		message: questions.map(({ text }) => text).join("\n"),
++		schema: {
++			type: "object",
++			properties: Object.fromEntries(questions.map(({ text, labels }) => [text, {
++				type: "string",
++				...labels.length ? { examples: labels } : {}
++			}])),
++			required: questions.map(({ text }) => text)
++		},
++		...signal ? { signal } : {}
++	});
++	if (!isRecord(answers)) return {
++		behavior: "deny",
++		message: "The user did not answer."
++	};
++	return {
++		behavior: "allow",
++		updatedInput: {
++			...isRecord(input) ? input : {},
++			answers
++		}
++	};
++}
++/** The fields of a Bash call that do not change what runs. */
++var BASH_DISPLAY_FIELDS = /* @__PURE__ */ new Set(["command", "description"]);
++/**
++* Write each control and format character but the line feed and the tab as
++* its code point. Such a character can hide a part of the text: a carriage
++* return in a terminal, a direction override in each display.
++*/
++function showHiddenCharacters(text) {
++	return text.replace(/[\p{Cc}\p{Cf}]/gu, (character) => character === "\n" || character === "	" ? character : `\\u{${(character.codePointAt(0) ?? 0).toString(16)}}`);
++}
++/**
++* What the person reads before the answer to an approval. The approval
++* permits the full input of the tool call, so the message shows all of it.
++* A Bash call with no field that changes how its command runs shows as the
++* command.
++*/
++function approvalMessage(toolName, input, command) {
++	return showHiddenCharacters(`Approve ${toolName}: ${command !== void 0 && isRecord(input) && Object.keys(input).every((field) => BASH_DISPLAY_FIELDS.has(field)) ? command : JSON.stringify(input ?? {})}`);
++}
++/**
++* Ask the person to approve one tool call, and wait. `message` says what
++* the agent wants to do.
++*/
++async function askApproval(liveTurn, message, input, signal) {
++	const answer = await liveTurn.request({
++		kind: "approval",
++		message,
++		schema: APPROVAL_SCHEMA,
++		...signal ? { signal } : {}
++	});
++	if (isRecord(answer) && answer.approved === true) return {
++		behavior: "allow",
++		updatedInput: input
++	};
++	const reason = isRecord(answer) ? answer.reason : void 0;
++	return {
++		behavior: "deny",
++		message: typeof reason === "string" && reason !== "" ? reason : "The user denied this action."
++	};
++}
++/**
++* The stdin of a turn that takes steers. `open` gets the stdin after the
++* prompt line is written. `read` passes the CLI messages on and ends the
++* stdin when the turn is complete.
++*
++* The CLI puts a steer into the running turn at its next tool result. A
++* steer that comes later starts one more turn in the same process, after
++* the `result` of the running one. So a `result` is the last one only when
++* the CLI wrote back (`isReplay`) each message that it got. An earlier
++* `result` is dropped: the stream has one `RUN_FINISHED`.
++*/
++function liveInput(liveTurn) {
++	/** The messages on the stdin: the prompt, then the steers. */
++	let sent = 1;
++	/** The messages that the CLI put into a turn. */
++	let taken = 0;
++	let stdin;
++	let stopSteers;
++	const close = () => {
++		stopSteers?.();
++		stopSteers = void 0;
++		stdin?.end().catch(() => void 0);
++		stdin = void 0;
++	};
++	return {
++		open(handle) {
++			stdin = handle;
++			stopSteers = liveTurn.onSteer(async (steer) => {
++				sent += 1;
++				try {
++					await handle.write(userLine(extractText(steer.content)));
++				} catch (error) {
++					sent -= 1;
++					throw error;
++				}
++			});
++		},
++		async *read(messages) {
++			try {
++				for await (const message of messages) {
++					if (message.type === "user" && message.isReplay === true) taken += 1;
++					if (message.type === "result") {
++						if (!(message.subtype !== "success" || taken >= sent || taken === 0)) continue;
++						close();
++					}
++					yield message;
++				}
++			} finally {
++				close();
++			}
++		}
++	};
++}
++export { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, approvalMessage, askApproval, askQuestions, liveInput, userLine };
++
++//# sourceMappingURL=live-turn.js.map
+\ No newline at end of file
+diff --git a/dist/esm/adapters/text.d.ts b/dist/esm/adapters/text.d.ts
+index f4d57c9ce74d45a7b4694c45f1601db9efd73d9f..8174aa6123be89f0baaffa956b0ad2402b7aca86 100644
+--- a/dist/esm/adapters/text.d.ts
++++ b/dist/esm/adapters/text.d.ts
+@@ -92,6 +92,10 @@ export declare class ClaudeCodeTextAdapter<TModel extends ClaudeCodeModel> exten
+      * sandbox policy + client approvals; on an `ask` action with no decision yet,
+      * records an approval-requested event and a pending `sandbox.approval` row,
+      * and denies (the client re-runs to grant).
++     *
++     * With `liveTurn`, an `ask` action waits for the person in this run, and so
++     * does a question of the agent (`AskUserQuestion`). The CLI waits for the
++     * result of its permission tool, so this needs no input stream.
+      */
+     private buildPermissionResolver;
+     chatStream(options: TextOptions<ClaudeCodeTextProviderOptions>): AsyncIterable<AdapterYieldChunk>;
+diff --git a/dist/esm/adapters/text.js b/dist/esm/adapters/text.js
+index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..f82851fedf0b6951182bfd0f29dc2eafb04063e4 100644
+--- a/dist/esm/adapters/text.js
++++ b/dist/esm/adapters/text.js
+@@ -1,5 +1,5 @@
+ import { EventType, normalizeSystemPrompts } from "@tanstack/ai";
+-import { appendOutputSchemaInstruction, reasoningBudget, resolveReasoning, toRunErrorRawEvent } from "@tanstack/ai/adapter-internals";
++import { appendOutputSchemaInstruction, getLiveTurn, reasoningBudget, resolveReasoning, toRunErrorRawEvent } from "@tanstack/ai/adapter-internals";
+ import { BaseTextAdapter } from "@tanstack/ai/adapters";
+ import { SandboxCapability, alignedIfAttaching, approvalDecisionActivities, approvalId, createBridgeEventChannel, createRunScopedIdGen, emitPendingApproval, encodeRunId, getSandbox, getSandboxDurability, getSandboxPolicy, getToolBridgeProvisioner, getWorkspaceProjection, journalOptionsFor, mergeChunkStreams, nodeHttpBridgeProvisioner, resolveApproval, resolveDurableRunId, spawnNdjson, withApprovalContinuation } from "@tanstack/ai-sandbox";
+ import { buildPrompt } from "../messages/prompt.js";
+@@ -7,6 +7,7 @@ import { translateSdkStream } from "../stream/translate.js";
+ import { mapPolicyToClaudeFlags } from "./policy-map.js";
+ import { projectClaudeWorkspace } from "./projection.js";
+ import { CLAUDE_CODE_MODEL_REASONING } from "../model-meta.js";
++import { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, approvalMessage, askApproval, askQuestions, liveInput, userLine } from "./live-turn.js";
+ import { CLAUDE_JSON_SCHEMA_PLACEHOLDER, CLAUDE_RUNNER_SOURCE } from "./claude-run-source.js";
+ // src/adapters/text.ts
+ var DEFAULT_WORKDIR = "/workspace";
+@@ -54,12 +55,17 @@ async function* afterRunStarted(chunks, extra) {
+ 		if (chunk.type === EventType.RUN_STARTED) yield* extra;
+ 	}
+ }
+-/** Format a host tool-bridge as claude's `--mcp-config` JSON. */
+-function bridgeToMcpConfig(bridge) {
++/**
++* Format a host tool-bridge as claude's `--mcp-config` JSON. `timeoutMs` is
++* how long claude waits for one tool call of the bridge. Without it, claude
++* stops a call that gave no response for 300 seconds.
++*/
++function bridgeToMcpConfig(bridge, timeoutMs) {
+ 	return JSON.stringify({ mcpServers: { [bridge.name]: {
+ 		type: "http",
+ 		url: bridge.url,
+-		headers: { Authorization: `Bearer ${bridge.token}` }
++		headers: { Authorization: `Bearer ${bridge.token}` },
++		...timeoutMs !== void 0 ? { timeout: timeoutMs } : {}
+ 	} } });
+ }
+ /** The models that take `--effort`: Claude 4.6 and later, and the `opus` and `sonnet` aliases. */
+@@ -117,7 +123,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 		return "event";
+ 	}
+ 	/** Build the `claude` command line (prompt goes via stdin, not argv). */
+-	buildArgv(options, resume, policyFlags, mcpConfigPath, permissionPromptTool, hasJsonSchema) {
++	buildArgv(options, resume, policyFlags, mcpConfigPath, permissionPromptTool, hasJsonSchema, takesSteers) {
+ 		const config = this.adapterConfig;
+ 		const modelOptions = options.modelOptions;
+ 		const exeParts = (config.claudeExecutable ?? "claude").split(" ");
+@@ -134,6 +140,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			this.model
+ 		];
+ 		if (config.streamPartials !== false) args.push("--include-partial-messages");
++		if (takesSteers) args.push(...LIVE_INPUT_ARGS);
+ 		if (resume !== void 0) args.push("--resume", resume);
+ 		args.push(...claudeCodeReasoning(this.model, options.reasoning).args);
+ 		const permissionMode = modelOptions?.permissionMode ?? config.permissionMode ?? policyFlags.permissionMode ?? "bypassPermissions";
+@@ -164,8 +171,12 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 	* sandbox policy + client approvals; on an `ask` action with no decision yet,
+ 	* records an approval-requested event and a pending `sandbox.approval` row,
+ 	* and denies (the client re-runs to grant).
++	*
++	* With `liveTurn`, an `ask` action waits for the person in this run, and so
++	* does a question of the agent (`AskUserQuestion`). The CLI waits for the
++	* result of its permission tool, so this needs no input stream.
+ 	*/
+-	buildPermissionResolver(policy, approvals, scripts, channel, threadId, runId) {
++	buildPermissionResolver(policy, approvals, scripts, channel, threadId, runId, liveTurn, signal) {
+ 		const writeTools = /* @__PURE__ */ new Set([
+ 			"Write",
+ 			"Edit",
+@@ -176,6 +187,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 		return (request) => {
+ 			const toolName = request.tool_name ?? "tool";
+ 			const cmdInput = request.input;
++			if (liveTurn && toolName === "AskUserQuestion") return askQuestions(liveTurn, cmdInput, signal);
+ 			const command = toolName === "Bash" && cmdInput !== null && typeof cmdInput === "object" && "command" in cmdInput && typeof cmdInput.command === "string" ? cmdInput.command : void 0;
+ 			const capability = writeTools.has(toolName) ? "fileWrite" : networkTools.has(toolName) ? "network" : void 0;
+ 			const id = approvalId({
+@@ -191,6 +203,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 				...command !== void 0 ? { command } : {},
+ 				...capability !== void 0 ? { capability } : {}
+ 			});
++			if (outcome.needsApproval && liveTurn) return askApproval(liveTurn, approvalMessage(toolName, cmdInput, command), cmdInput, signal);
+ 			if (outcome.needsApproval) {
+ 				const approval = {
+ 					approvalId: id,
+@@ -243,9 +256,12 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			const projection = options.capabilities ? getWorkspaceProjection(options.capabilities, { optional: true }) : void 0;
+ 			if (projection) await projectClaudeWorkspace(sandbox, projection);
+ 			const policy = options.capabilities ? getSandboxPolicy(options.capabilities, { optional: true }) : void 0;
+-			const permission = policy !== void 0 ? {
++			const liveTurn = options.capabilities ? getLiveTurn(options.capabilities, { optional: true }) : void 0;
++			const signal = options.abortController?.signal ?? options.request?.signal ?? void 0;
++			const steers = liveTurn !== void 0 && sandbox.capabilities.writableStdin !== false && durability === void 0 ? liveInput(liveTurn) : void 0;
++			const permission = policy !== void 0 || liveTurn !== void 0 ? {
+ 				toolName: "approval_prompt",
+-				resolve: this.buildPermissionResolver(policy, options.approvals, projection?.scripts, channel, threadId, runId)
++				resolve: this.buildPermissionResolver(policy, options.approvals, projection?.scripts, channel, threadId, runId, liveTurn, signal)
+ 			} : void 0;
+ 			const tools = toolsForChoice(options);
+ 			if (tools.length > 0 || permission !== void 0) bridge = await ((options.capabilities ? getToolBridgeProvisioner(options.capabilities, { optional: true }) : void 0) ?? nodeHttpBridgeProvisioner).provision(tools, {
+@@ -266,7 +282,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			if (bridge) {
+ 				const mcpConfigFile = `.tanstack-mcp-bridge-${runIdSegment}.json`;
+ 				const mcpConfigPath = `${cwd}/${mcpConfigFile}`;
+-				pendingWrites.push(sandbox.fs.write(mcpConfigPath, bridgeToMcpConfig(bridge)));
++				pendingWrites.push(sandbox.fs.write(mcpConfigPath, bridgeToMcpConfig(bridge, liveTurn ? LIVE_REQUEST_TIMEOUT_MS : void 0)));
+ 				tempFiles.push(mcpConfigPath);
+ 				mcpConfigArg = mcpConfigFile;
+ 			}
+@@ -280,13 +296,13 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			const runnerFile = `tanstack-claude-run-${runIdSegment}.mjs`;
+ 			pendingWrites.push(sandbox.fs.write(`${cwd}/${runnerFile}`, CLAUDE_RUNNER_SOURCE));
+ 			tempFiles.push(`${cwd}/${runnerFile}`);
+-			const argv = this.buildArgv(options, resume, mapPolicyToClaudeFlags(policy), mcpConfigArg, bridge && permission ? `mcp__${bridge.name}__${permission.toolName}` : void 0, jsonSchemaFile !== void 0);
++			const argv = this.buildArgv(options, resume, mapPolicyToClaudeFlags(policy), mcpConfigArg, bridge && permission ? `mcp__${bridge.name}__${permission.toolName}` : void 0, jsonSchemaFile !== void 0, steers !== void 0);
+ 			const argvFile = `tanstack-claude-argv-${runIdSegment}.json`;
+ 			pendingWrites.push(sandbox.fs.write(`${cwd}/${argvFile}`, JSON.stringify(argv)));
+ 			tempFiles.push(`${cwd}/${argvFile}`);
+ 			const command = jsonSchemaFile === void 0 ? `node ${q(runnerFile)} ${q(argvFile)}` : `node ${q(runnerFile)} ${q(argvFile)} ${q(jsonSchemaFile)}`;
+ 			let runCommand = command;
+-			let stdinInput = prompt;
++			let stdinInput = steers ? userLine(prompt) : prompt;
+ 			if (sandbox.capabilities.writableStdin === false) {
+ 				const promptPath = `/tmp/tanstack-claude-prompt-${runIdSegment}`;
+ 				pendingWrites.push(sandbox.fs.write(promptPath, prompt));
+@@ -305,6 +321,7 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			const rawEvents = spawnNdjson(sandbox, runCommand, {
+ 				cwd,
+ 				...stdinInput !== void 0 ? { input: stdinInput } : {},
++				...steers ? { onStdin: steers.open } : {},
+ 				env: {
+ 					...sandbox.provider === "local-process" ? {} : {
+ 						IS_SANDBOX: "1",
+@@ -322,7 +339,8 @@ var ClaudeCodeTextAdapter = class extends BaseTextAdapter {
+ 			async function* asMessages() {
+ 				for await (const event of rawEvents) yield event;
+ 			}
+-			yield* alignedIfAttaching(mergeChunkStreams(afterRunStarted(translateSdkStream(asMessages(), {
++			const messages = steers ? steers.read(asMessages()) : asMessages();
++			yield* alignedIfAttaching(mergeChunkStreams(afterRunStarted(translateSdkStream(messages, {
+ 				model: this.model,
+ 				runId,
+ 				threadId,
+diff --git a/dist/esm/messages/prompt.d.ts b/dist/esm/messages/prompt.d.ts
+index 7964e374de1c34e59be09b60ba8abbd9c6014964..d0261f6893d9df4f645fefa3c529fee046d24806 100644
+--- a/dist/esm/messages/prompt.d.ts
++++ b/dist/esm/messages/prompt.d.ts
+@@ -4,6 +4,7 @@ export interface BuiltPrompt {
+     /** Claude Code session id to resume, when the caller threaded one through. */
+     resume?: string;
+ }
++export declare function extractText(content: ModelMessage['content']): string;
+ /**
+  * Convert TanStack chat history into the Agent SDK's `{ prompt, resume }`
+  * inputs.
+diff --git a/dist/esm/messages/prompt.js b/dist/esm/messages/prompt.js
+index 76529c14e422172d32c544d546940bf947c0fa4c..460a775d5dffc859f87b4788ae279b6703ac38ec 100644
+--- a/dist/esm/messages/prompt.js
++++ b/dist/esm/messages/prompt.js
+@@ -26,6 +26,6 @@ function buildPrompt(messages, sessionId) {
+ 	if (priorTurns.length === 0) return { prompt: lastUserText };
+ 	return { prompt: `Previous conversation:\n${priorTurns.join("\n")}\n\n${lastUserText}` };
+ }
+-export { buildPrompt };
++export { buildPrompt, extractText };
+ 
+ //# sourceMappingURL=prompt.js.map
+\ No newline at end of file
+diff --git a/dist/esm/stream/sdk-types.d.ts b/dist/esm/stream/sdk-types.d.ts
+index f860874bb41c086fb5c966ec3c1e8a9e06615704..6c10f88d4b56f6fdffcc3258cc50b2e9e2eb554a 100644
+--- a/dist/esm/stream/sdk-types.d.ts
++++ b/dist/esm/stream/sdk-types.d.ts
+@@ -60,6 +60,8 @@ export interface SdkUserMessage {
+         content: string | Array<SdkUserContentBlock>;
+     };
+     parent_tool_use_id: string | null;
++    /** A stdin message that the CLI wrote back (`--replay-user-messages`). */
++    isReplay?: boolean;
+ }
+ /** Raw Anthropic streaming events forwarded when `includePartialMessages` is set. */
+ export type SdkRawStreamEvent = {
+diff --git a/src/adapters/live-turn.ts b/src/adapters/live-turn.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..505023d37f6d0045b61e800d3d3e1d8fe1d72f73
+--- /dev/null
++++ b/src/adapters/live-turn.ts
+@@ -0,0 +1,230 @@
++import { extractText } from '../messages/prompt'
++import type { JSONSchema } from '@tanstack/ai'
++import type { LiveTurn } from '@tanstack/ai/adapter-internals'
++import type { PermissionToolResult, SpawnHandle } from '@tanstack/ai-sandbox'
++import type { AgentSdkMessage } from '../stream/sdk-types'
++
++/**
++ * The CLI flags of a turn that takes steers. The CLI reads each stdin line
++ * as one user message, and writes each message back (`isReplay`) when it
++ * goes into a turn.
++ */
++export const LIVE_INPUT_ARGS = [
++  '--input-format',
++  'stream-json',
++  '--replay-user-messages',
++]
++
++/**
++ * How long the CLI waits for the permission tool while a person answers.
++ * The layer above ends a wait that must end sooner.
++ */
++// ponytail: one day. Make it an option when a wait must stay open longer.
++export const LIVE_REQUEST_TIMEOUT_MS = 24 * 60 * 60 * 1000
++
++/** One user message as a stdin line of `--input-format stream-json`. */
++export function userLine(text: string): string {
++  return `${JSON.stringify({ type: 'user', message: { role: 'user', content: text } })}\n`
++}
++
++/** The answer shape of an approval request. */
++const APPROVAL_SCHEMA: JSONSchema = {
++  type: 'object',
++  properties: {
++    approved: { type: 'boolean' },
++    reason: { type: 'string', description: 'Why not, for the agent.' },
++  },
++  required: ['approved'],
++}
++
++function isRecord(value: unknown): value is Record<string, unknown> {
++  return typeof value === 'object' && value !== null
++}
++
++/** The questions of an `AskUserQuestion` call: each text and its options. */
++function questionsOf(
++  input: unknown,
++): Array<{ text: string; labels: Array<string> }> {
++  const questions = isRecord(input) ? input.questions : undefined
++  if (!Array.isArray(questions)) return []
++  return questions.flatMap((question) => {
++    if (!isRecord(question) || typeof question.question !== 'string') return []
++    const options = Array.isArray(question.options) ? question.options : []
++    return [
++      {
++        text: question.question,
++        labels: options.flatMap((option) =>
++          isRecord(option) && typeof option.label === 'string'
++            ? [option.label]
++            : [],
++        ),
++      },
++    ]
++  })
++}
++
++/**
++ * Ask the person the questions of an `AskUserQuestion` call. The answer is
++ * an object with one text for each question, by the question text. That is
++ * the `answers` input that the tool gives back to the agent.
++ */
++export async function askQuestions(
++  liveTurn: LiveTurn,
++  input: unknown,
++  signal: AbortSignal | undefined,
++): Promise<PermissionToolResult> {
++  const questions = questionsOf(input)
++  const answers = await liveTurn.request({
++    kind: 'question',
++    message: questions.map(({ text }) => text).join('\n'),
++    schema: {
++      type: 'object',
++      properties: Object.fromEntries(
++        questions.map(({ text, labels }) => [
++          text,
++          // ponytail: the options are examples, not an enum, so the person
++          // can type another answer. A multi-select answer is one text.
++          { type: 'string', ...(labels.length ? { examples: labels } : {}) },
++        ]),
++      ),
++      required: questions.map(({ text }) => text),
++    },
++    ...(signal ? { signal } : {}),
++  })
++  if (!isRecord(answers)) {
++    return { behavior: 'deny', message: 'The user did not answer.' }
++  }
++  return {
++    behavior: 'allow',
++    updatedInput: { ...(isRecord(input) ? input : {}), answers },
++  }
++}
++
++/** The fields of a Bash call that do not change what runs. */
++const BASH_DISPLAY_FIELDS = new Set(['command', 'description'])
++
++/**
++ * Write each control and format character but the line feed and the tab as
++ * its code point. Such a character can hide a part of the text: a carriage
++ * return in a terminal, a direction override in each display.
++ */
++function showHiddenCharacters(text: string): string {
++  return text.replace(/[\p{Cc}\p{Cf}]/gu, (character) =>
++    character === '\n' || character === '\t'
++      ? character
++      : `\\u{${(character.codePointAt(0) ?? 0).toString(16)}}`,
++  )
++}
++
++/**
++ * What the person reads before the answer to an approval. The approval
++ * permits the full input of the tool call, so the message shows all of it.
++ * A Bash call with no field that changes how its command runs shows as the
++ * command.
++ */
++export function approvalMessage(
++  toolName: string,
++  input: unknown,
++  command: string | undefined,
++): string {
++  const isCommandOnly =
++    command !== undefined &&
++    isRecord(input) &&
++    Object.keys(input).every((field) => BASH_DISPLAY_FIELDS.has(field))
++  return showHiddenCharacters(
++    `Approve ${toolName}: ${isCommandOnly ? command : JSON.stringify(input ?? {})}`,
++  )
++}
++
++/**
++ * Ask the person to approve one tool call, and wait. `message` says what
++ * the agent wants to do.
++ */
++export async function askApproval(
++  liveTurn: LiveTurn,
++  message: string,
++  input: unknown,
++  signal: AbortSignal | undefined,
++): Promise<PermissionToolResult> {
++  const answer = await liveTurn.request({
++    kind: 'approval',
++    message,
++    schema: APPROVAL_SCHEMA,
++    ...(signal ? { signal } : {}),
++  })
++  if (isRecord(answer) && answer.approved === true) {
++    return { behavior: 'allow', updatedInput: input }
++  }
++  const reason = isRecord(answer) ? answer.reason : undefined
++  return {
++    behavior: 'deny',
++    message:
++      typeof reason === 'string' && reason !== ''
++        ? reason
++        : 'The user denied this action.',
++  }
++}
++
++/**
++ * The stdin of a turn that takes steers. `open` gets the stdin after the
++ * prompt line is written. `read` passes the CLI messages on and ends the
++ * stdin when the turn is complete.
++ *
++ * The CLI puts a steer into the running turn at its next tool result. A
++ * steer that comes later starts one more turn in the same process, after
++ * the `result` of the running one. So a `result` is the last one only when
++ * the CLI wrote back (`isReplay`) each message that it got. An earlier
++ * `result` is dropped: the stream has one `RUN_FINISHED`.
++ */
++export function liveInput(liveTurn: LiveTurn) {
++  /** The messages on the stdin: the prompt, then the steers. */
++  let sent = 1
++  /** The messages that the CLI put into a turn. */
++  let taken = 0
++  let stdin: SpawnHandle['stdin'] | undefined
++  let stopSteers: (() => void) | undefined
++  const close = () => {
++    stopSteers?.()
++    stopSteers = undefined
++    // Not awaited: after a cancel the process is gone, and a provider can
++    // leave the `end()` of that stdin open for ever.
++    void stdin?.end().catch(() => undefined)
++    stdin = undefined
++  }
++  return {
++    open(handle: SpawnHandle['stdin']) {
++      stdin = handle
++      stopSteers = liveTurn.onSteer(async (steer) => {
++        // Before the write: a `result` that comes during it is not the last.
++        sent += 1
++        try {
++          await handle.write(userLine(extractText(steer.content)))
++        } catch (error) {
++          sent -= 1
++          throw error
++        }
++      })
++    },
++    async *read(
++      messages: AsyncIterable<AgentSdkMessage>,
++    ): AsyncIterable<AgentSdkMessage> {
++      try {
++        for await (const message of messages) {
++          if (message.type === 'user' && message.isReplay === true) taken += 1
++          if (message.type === 'result') {
++            // A failed turn takes no more input. A CLI that writes no
++            // message back cannot show a later turn, so its first `result`
++            // is the last one.
++            const isLast =
++              message.subtype !== 'success' || taken >= sent || taken === 0
++            if (!isLast) continue
++            close()
++          }
++          yield message
++        }
++      } finally {
++        close()
++      }
++    },
++  }
++}
+diff --git a/src/adapters/text.ts b/src/adapters/text.ts
+index 5e859bb2c56be33a72970787c48f44092fbec767..d6a006b2f8630de9ca193946735c6503f00435d5 100644
+--- a/src/adapters/text.ts
++++ b/src/adapters/text.ts
+@@ -3,6 +3,7 @@ import {
+   appendOutputSchemaInstruction,
+   reasoningBudget,
+   resolveReasoning,
++  getLiveTurn,
+   toRunErrorRawEvent,
+ } from '@tanstack/ai/adapter-internals'
+ import { BaseTextAdapter } from '@tanstack/ai/adapters'
+@@ -33,12 +34,22 @@ import { translateSdkStream } from '../stream/translate'
+ import { mapPolicyToClaudeFlags } from './policy-map'
+ import { projectClaudeWorkspace } from './projection'
+ import { CLAUDE_CODE_MODEL_REASONING } from '../model-meta'
++import {
++  LIVE_INPUT_ARGS,
++  LIVE_REQUEST_TIMEOUT_MS,
++  approvalMessage,
++  askApproval,
++  askQuestions,
++  liveInput,
++  userLine,
++} from './live-turn'
+ import {
+   CLAUDE_JSON_SCHEMA_PLACEHOLDER,
+   CLAUDE_RUNNER_SOURCE,
+ } from './claude-run-source'
+ 
+ import type { ClaudePolicyFlags } from './policy-map'
++import type { LiveTurn } from '@tanstack/ai/adapter-internals'
+ import type {
+   BridgeEventChannel,
+   HostToolBridge,
+@@ -184,14 +195,19 @@ async function* afterRunStarted(
+   }
+ }
+ 
+-/** Format a host tool-bridge as claude's `--mcp-config` JSON. */
+-function bridgeToMcpConfig(bridge: HostToolBridge): string {
++/**
++ * Format a host tool-bridge as claude's `--mcp-config` JSON. `timeoutMs` is
++ * how long claude waits for one tool call of the bridge. Without it, claude
++ * stops a call that gave no response for 300 seconds.
++ */
++function bridgeToMcpConfig(bridge: HostToolBridge, timeoutMs?: number): string {
+   return JSON.stringify({
+     mcpServers: {
+       [bridge.name]: {
+         type: 'http',
+         url: bridge.url,
+         headers: { Authorization: `Bearer ${bridge.token}` },
++        ...(timeoutMs !== undefined ? { timeout: timeoutMs } : {}),
+       },
+     },
+   })
+@@ -299,6 +315,7 @@ export class ClaudeCodeTextAdapter<
+     mcpConfigPath: string | undefined,
+     permissionPromptTool: string | undefined,
+     hasJsonSchema: boolean,
++    takesSteers: boolean,
+   ): Array<string> {
+     const config = this.adapterConfig
+     const modelOptions = options.modelOptions
+@@ -325,6 +342,7 @@ export class ClaudeCodeTextAdapter<
+     ]
+ 
+     if (config.streamPartials !== false) args.push('--include-partial-messages')
++    if (takesSteers) args.push(...LIVE_INPUT_ARGS)
+     if (resume !== undefined) args.push('--resume', resume)
+     args.push(...claudeCodeReasoning(this.model, options.reasoning).args)
+ 
+@@ -391,6 +409,10 @@ export class ClaudeCodeTextAdapter<
+    * sandbox policy + client approvals; on an `ask` action with no decision yet,
+    * records an approval-requested event and a pending `sandbox.approval` row,
+    * and denies (the client re-runs to grant).
++   *
++   * With `liveTurn`, an `ask` action waits for the person in this run, and so
++   * does a question of the agent (`AskUserQuestion`). The CLI waits for the
++   * result of its permission tool, so this needs no input stream.
+    */
+   private buildPermissionResolver(
+     policy: SandboxPolicy | undefined,
+@@ -399,12 +421,20 @@ export class ClaudeCodeTextAdapter<
+     channel: BridgeEventChannel,
+     threadId: string,
+     runId: string,
+-  ): (input: { tool_name?: string; input?: unknown }) => PermissionToolResult {
++    liveTurn: LiveTurn | undefined,
++    signal: AbortSignal | undefined,
++  ): (input: {
++    tool_name?: string
++    input?: unknown
++  }) => PermissionToolResult | Promise<PermissionToolResult> {
+     const writeTools = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit'])
+     const networkTools = new Set(['WebFetch', 'WebSearch'])
+     return (request) => {
+       const toolName = request.tool_name ?? 'tool'
+       const cmdInput = request.input
++      if (liveTurn && toolName === 'AskUserQuestion') {
++        return askQuestions(liveTurn, cmdInput, signal)
++      }
+       const command =
+         toolName === 'Bash' &&
+         cmdInput !== null &&
+@@ -431,6 +461,14 @@ export class ClaudeCodeTextAdapter<
+         ...(command !== undefined ? { command } : {}),
+         ...(capability !== undefined ? { capability } : {}),
+       })
++      if (outcome.needsApproval && liveTurn) {
++        return askApproval(
++          liveTurn,
++          approvalMessage(toolName, cmdInput, command),
++          cmdInput,
++          signal,
++        )
++      }
+       if (outcome.needsApproval) {
+         const approval = {
+           approvalId: id,
+@@ -511,10 +549,28 @@ export class ClaudeCodeTextAdapter<
+         ? getSandboxPolicy(options.capabilities, { optional: true })
+         : undefined
+ 
++      // The layer above can take steers and answer requests during the run.
++      // Without it, the run is as before.
++      const liveTurn = options.capabilities
++        ? getLiveTurn(options.capabilities, { optional: true })
++        : undefined
++      const signal =
++        options.abortController?.signal ?? options.request?.signal ?? undefined
++      // The CLI takes steers on its stdin. A provider with no writable stdin
++      // takes none, and a journaled run takes none: a later host cannot write
++      // to that stdin. Then the layer above keeps its steers.
++      const steers =
++        liveTurn !== undefined &&
++        sandbox.capabilities.writableStdin !== false &&
++        durability === undefined
++          ? liveInput(liveTurn)
++          : undefined
++
+       // A permission-prompt tool gates the agent's native tools when a policy
+-      // can `ask`/`deny` (interactive approvals).
++      // can `ask`/`deny` (interactive approvals), and when a person can
++      // answer during the run (a live turn).
+       const permission =
+-        policy !== undefined
++        policy !== undefined || liveTurn !== undefined
+           ? {
+               toolName: 'approval_prompt',
+               resolve: this.buildPermissionResolver(
+@@ -524,6 +580,8 @@ export class ClaudeCodeTextAdapter<
+                 channel,
+                 threadId,
+                 runId,
++                liveTurn,
++                signal,
+               ),
+             }
+           : undefined
+@@ -588,7 +646,14 @@ export class ClaudeCodeTextAdapter<
+         const mcpConfigFile = `.tanstack-mcp-bridge-${runIdSegment}.json`
+         const mcpConfigPath = `${cwd}/${mcpConfigFile}`
+         pendingWrites.push(
+-          sandbox.fs.write(mcpConfigPath, bridgeToMcpConfig(bridge)),
++          sandbox.fs.write(
++            mcpConfigPath,
++            // The permission tool waits for a person in a live turn.
++            bridgeToMcpConfig(
++              bridge,
++              liveTurn ? LIVE_REQUEST_TIMEOUT_MS : undefined,
++            ),
++          ),
+         )
+         tempFiles.push(mcpConfigPath)
+         mcpConfigArg = mcpConfigFile
+@@ -616,6 +681,7 @@ export class ClaudeCodeTextAdapter<
+           ? `mcp__${bridge.name}__${permission.toolName}`
+           : undefined,
+         jsonSchemaFile !== undefined,
++        steers !== undefined,
+       )
+       // Filenames only on the shell line. JSON (schema, system prompt, MCP
+       // config path) lives in the argv file so git-bash cannot retokenize it.
+@@ -634,7 +700,7 @@ export class ClaudeCodeTextAdapter<
+       // can't accept that write, so write the prompt to a file and redirect the
+       // CLI's stdin from it in-shell (`claude -p … < file`) — still out of argv.
+       let runCommand = command
+-      let stdinInput: string | undefined = prompt
++      let stdinInput: string | undefined = steers ? userLine(prompt) : prompt
+       if (sandbox.capabilities.writableStdin === false) {
+         const promptPath = `/tmp/tanstack-claude-prompt-${runIdSegment}`
+         pendingWrites.push(sandbox.fs.write(promptPath, prompt))
+@@ -664,6 +730,8 @@ export class ClaudeCodeTextAdapter<
+       const rawEvents = spawnNdjson(sandbox, runCommand, {
+         cwd,
+         ...(stdinInput !== undefined ? { input: stdinInput } : {}),
++        // The stdin stays open for the steers of the run.
++        ...(steers ? { onStdin: steers.open } : {}),
+         // Isolated sandboxes often run as root. Claude refuses
+         // `--dangerously-skip-permissions` as root unless IS_SANDBOX=1.
+         // CLAUDE_CODE_SANDBOXED marks a real isolation boundary. Do not set
+@@ -700,6 +768,7 @@ export class ClaudeCodeTextAdapter<
+       async function* asMessages(): AsyncIterable<AgentSdkMessage> {
+         for await (const event of rawEvents) yield event as AgentSdkMessage
+       }
++      const messages = steers ? steers.read(asMessages()) : asMessages()
+ 
+       // `mergeChunkStreams` splices `channel.stream` (host-tool-bridge CUSTOM
+       // events from LIVE tool execution) into the deterministic translator
+@@ -719,7 +788,7 @@ export class ClaudeCodeTextAdapter<
+       yield* alignedIfAttaching(
+         mergeChunkStreams(
+           afterRunStarted(
+-            translateSdkStream(asMessages(), {
++            translateSdkStream(messages, {
+               model: this.model,
+               runId,
+               threadId,
+diff --git a/src/messages/prompt.ts b/src/messages/prompt.ts
+index ca88b7f142f3b236ed923239ee0e4df9b1abc9fd..dc9b514cb78606768c746db16996d14c8dec6466 100644
+--- a/src/messages/prompt.ts
++++ b/src/messages/prompt.ts
+@@ -6,7 +6,7 @@ export interface BuiltPrompt {
+   resume?: string
+ }
+ 
+-function extractText(content: ModelMessage['content']): string {
++export function extractText(content: ModelMessage['content']): string {
+   if (content === null) return ''
+   if (typeof content === 'string') return content
+   return content
+diff --git a/src/stream/sdk-types.ts b/src/stream/sdk-types.ts
+index e57d72e6211ee929ac6a5675bf1ac54ead92d9d8..f2bed6771926c04a95e16306bf130228cfd143fa 100644
+--- a/src/stream/sdk-types.ts
++++ b/src/stream/sdk-types.ts
+@@ -53,6 +53,8 @@ export interface SdkUserMessage {
+     content: string | Array<SdkUserContentBlock>
+   }
+   parent_tool_use_id: string | null
++  /** A stdin message that the CLI wrote back (`--replay-user-messages`). */
++  isReplay?: boolean
+ }
+ 
+ /** Raw Anthropic streaming events forwarded when `includePartialMessages` is set. */

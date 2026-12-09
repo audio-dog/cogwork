@@ -1,0 +1,123 @@
+import { readFile } from "node:fs/promises";
+import { createInterface } from "node:readline";
+
+// The contract of the real `claude -p --input-format stream-json --replay-user-messages`, which this
+// fake must keep: each stdin line is one user message; the CLI writes a message back with `isReplay`
+// when the message goes into a turn; a message that comes after the reply starts one more turn of
+// the same process; the CLI asks its `--permission-prompt-tool` before a tool runs.
+
+const valueAfter = (flag) => {
+  const index = process.argv.indexOf(flag);
+  return index === -1 ? null : (process.argv.at(index + 1) ?? null);
+};
+const write = (event) => process.stdout.write(`${JSON.stringify(event)}\n`);
+
+const stdinLines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
+
+const readMessage = async () => {
+  const line = await stdinLines.next();
+  return line.done ? null : JSON.parse(line.value).message.content;
+};
+
+const putIntoTurn = (content) =>
+  write({ type: "user", message: { role: "user", content }, parent_tool_use_id: null, isReplay: true });
+
+const eventStreamData = (body) =>
+  body
+    .split("\n")
+    .filter((line) => line.startsWith("data:"))
+    .map((line) => line.slice("data:".length))
+    .join("");
+
+const permissionToolResult = async (toolName, input) => {
+  const [, serverName, permissionTool] = valueAfter("--permission-prompt-tool").split("__");
+  const config = JSON.parse(await readFile(valueAfter("--mcp-config"), "utf8"));
+  const server = config.mcpServers[serverName];
+  const response = await fetch(server.url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+      ...server.headers,
+    },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name: permissionTool, arguments: { tool_name: toolName, input } },
+    }),
+  });
+  const body = await response.text();
+  return JSON.parse(JSON.parse(eventStreamData(body) || body).result.content[0].text);
+};
+
+const toolCallUntilSteer = async (turnNumber) => {
+  const toolUseId = `tool-${turnNumber}`;
+  write({
+    type: "assistant",
+    message: {
+      id: `assistant-tool-${turnNumber}`,
+      content: [{ type: "tool_use", id: toolUseId, name: "Bash", input: { command: "sleep 12" } }],
+    },
+    parent_tool_use_id: null,
+  });
+  const steer = await readMessage();
+  putIntoTurn(steer);
+  write({
+    type: "user",
+    message: { role: "user", content: [{ type: "tool_result", tool_use_id: toolUseId, content: "slept" }] },
+    parent_tool_use_id: null,
+  });
+  return `steer=${steer}`;
+};
+
+const approval = async () => {
+  const result = await permissionToolResult("Bash", { command: "rm -rf build" });
+  return `permit=${[result.behavior, result.message].filter(Boolean).join(":")}`;
+};
+
+const question = async () => {
+  const result = await permissionToolResult("AskUserQuestion", {
+    questions: [{ question: "Which colour?", options: [{ label: "red" }, { label: "blue" }] }],
+  });
+  return `answers=${JSON.stringify(result.updatedInput.answers)}`;
+};
+
+const noMessageAfterReply = () => null;
+
+const turnsByPromptWord = [
+  { word: "TOOL-CALL-UNTIL-STEER", reply: toolCallUntilSteer, messageAfterReply: noMessageAfterReply },
+  { word: "APPROVAL", reply: approval, messageAfterReply: noMessageAfterReply },
+  { word: "QUESTION", reply: question, messageAfterReply: noMessageAfterReply },
+  { word: "REPLY-UNTIL-STEER", reply: () => "replied", messageAfterReply: readMessage },
+];
+
+const turnThatRepeats = (prompt) => ({
+  reply: () => `heard=${prompt}`,
+  messageAfterReply: noMessageAfterReply,
+});
+
+const runTurns = async (turnNumber, prompt) => {
+  if (prompt === null) return;
+  write({
+    type: "system",
+    subtype: "init",
+    session_id: `fake-claude-live-${process.pid}`,
+    model: valueAfter("--model"),
+    tools: ["Bash", "AskUserQuestion"],
+  });
+  putIntoTurn(prompt);
+  const { reply, messageAfterReply } =
+    turnsByPromptWord.find(({ word }) => prompt.includes(word)) ?? turnThatRepeats(prompt);
+  const text = `turn ${turnNumber}: ${await reply(turnNumber)}`;
+  write({
+    type: "assistant",
+    message: { id: `assistant-${turnNumber}`, content: [{ type: "text", text }] },
+    parent_tool_use_id: null,
+  });
+  const lateMessage = await messageAfterReply();
+  write({ type: "result", subtype: "success", result: text, usage: { input_tokens: 1, output_tokens: 1 } });
+  await runTurns(turnNumber + 1, lateMessage ?? (await readMessage()));
+};
+
+await runTurns(1, await readMessage());

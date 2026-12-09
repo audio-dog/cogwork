@@ -23,9 +23,11 @@ repos:
         stages: [pre-commit]
         # Only files an agent writes are limited. The `pnpm-*` skills are copies that
         # `@tanstack/intent` writes from installed packages; the others are upstream skills.
+        # `pnpm patch-commit` writes the files in `patches/`.
         exclude: |
           (?x)^(
             pnpm-lock\.yaml
+            | patches/.*\.patch
             | .*\.gen\.ts
             | .*\.generated\.ts
             | configs/lint/anti-slop/.*
