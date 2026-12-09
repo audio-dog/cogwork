@@ -1,0 +1,25 @@
+scenarios/src/prove.mjs
+  s_5af09520dce2ce::t_b98bcb8f52e31f 57,61-70
+scenarios/src/proof.ts
+  s_5af09520dce2ce::t_b98bcb8f52e31f 17-29,42-44,48-51,56-57,60,63,69-70
+scenarios/src/prove-reporter.mjs
+  s_5af09520dce2ce::t_b98bcb8f52e31f 1-37
+scenarios/src/proof.test.ts
+  s_5af09520dce2ce::t_b98bcb8f52e31f 5-14,20-21,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c7483b771eb2e86e08111866d6884e1c2131dad4",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
