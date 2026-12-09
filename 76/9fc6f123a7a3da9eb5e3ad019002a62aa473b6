@@ -1,0 +1,22 @@
+docs/agents/dependency-updates.md
+  s_5f65be865dae54::t_3e297df0bff545 139,141-145
+  s_5f65be865dae54::t_bb4da0de4cc8b5 3-4,71-73,85-86,108-110,118-119,132-134,136-137,146-151
+AGENTS.md
+  s_5f65be865dae54::t_830e79078ce611 139-140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "769fc6f123a7a3da9eb5e3ad019002a62aa473b6",
+  "prompts": {},
+  "sessions": {
+    "s_5f65be865dae54": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cdd5cd6f-0a93-476d-a9fe-eb8313af9a1a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
