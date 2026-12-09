@@ -1,0 +1,33 @@
+.github/workflows/pull-request.yml
+  s_5af09520dce2ce::t_87766e0d9aa282 134
+.gitignore
+  s_5af09520dce2ce::t_2df287f11b9652 27-28
+AGENTS.md
+  s_5af09520dce2ce::t_c95547fd863be6 27,110
+apps/desktop/AGENTS.md
+  s_5af09520dce2ce::t_547c38fb6902c8 98
+packages/scenarios/AGENTS.md
+  s_5af09520dce2ce::t_f638f1f2d68d6c 9,50,66
+packages/scenarios/src/cogwork.mjs
+  s_5af09520dce2ce::t_3159aec08f6ddc 7
+packages/scenarios/src/prove.mjs
+  s_5af09520dce2ce::t_79a10ac2889fc0 2,11
+pnpm-lock.yaml
+  s_5af09520dce2ce::t_d26d8c2f572bb9 885-905
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "efab91cf3d3584da26d76493c7170aa8515c0daf",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
