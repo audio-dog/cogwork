@@ -9,8 +9,7 @@ import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { controlStoreFlag, socketFlag } from "./commands";
-import { defaultCredentialsPath } from "./paths";
+import { dataFolder } from "./data-folder";
 import { installProcessProfileIpc } from "./process-profile-ipc";
 import { type DaemonOptions, serverLayer } from "./rpc";
 import { secondStopSignal } from "./stop-signal";
@@ -18,11 +17,6 @@ import { telemetryLayer } from "./telemetry";
 
 const defaultPollInterval = Duration.minutes(1);
 const defaultDrainGrace = Duration.minutes(5);
-
-const credentialsFlag = Flag.String("credentials").pipe(
-  Flag.withDescription("Path to the stored OAuth credential file (0600)"),
-  Flag.withDefault(defaultCredentialsPath),
-);
 
 const pollIntervalFlag = Flag.Int("poll-interval").pipe(
   Flag.withDescription("Seconds between issue-tracker polls (higher values conserve GitHub API quota)"),
@@ -51,7 +45,7 @@ const runDaemon = Effect.fn("commands.runDaemon")(
   function* (options: DaemonOptions) {
     const registry = yield* (yield* RegistryService.WorkspaceRegistry).state;
     yield* Effect.logInfo("cogwork daemon started", {
-      socket: options.socketPath,
+      dataFolder: options.dataFolder.root,
       workspaces: registry.workspaces.length,
       failures: registry.failures.length,
     });
@@ -81,6 +75,7 @@ const runDaemon = Effect.fn("commands.runDaemon")(
           serverLayer(options),
           telemetryLayer({
             enabled: options.telemetryEnabled,
+            storePath: options.dataFolder.telemetryStore,
             maintenanceInterval: options.pollIntervalMillis,
           }),
         ),
@@ -89,29 +84,23 @@ const runDaemon = Effect.fn("commands.runDaemon")(
 );
 
 export const daemonCommand = Command.make("daemon", {
-  socket: socketFlag,
-  controlStore: controlStoreFlag,
-  credentials: credentialsFlag,
   pollInterval: pollIntervalFlag,
   drainGrace: drainGraceFlag,
   telemetry: telemetryFlag,
   performanceWorkspace: performanceWorkspaceFlag,
 }).pipe(
-  Command.withHandler(
-    ({ socket, controlStore, credentials, pollInterval, drainGrace, telemetry, performanceWorkspace }) =>
-      Effect.gen(function* () {
-        const configuredPerformanceWorkspace = Option.isSome(performanceWorkspace)
-          ? yield* Schema.decodeEffect(WorkspaceId)(performanceWorkspace.value)
-          : undefined;
-        yield* runDaemon({
-          socketPath: socket,
-          controlStorePath: controlStore,
-          credentialsPath: credentials,
-          pollIntervalMillis: Duration.toMillis(Duration.seconds(pollInterval)),
-          drainGraceMillis: Duration.toMillis(Duration.seconds(drainGrace)),
-          telemetryEnabled: telemetry === "on",
-          performanceWorkspace: configuredPerformanceWorkspace,
-        });
-      }),
+  Command.withHandler(({ pollInterval, drainGrace, telemetry, performanceWorkspace }) =>
+    Effect.gen(function* () {
+      const configuredPerformanceWorkspace = Option.isSome(performanceWorkspace)
+        ? yield* Schema.decodeEffect(WorkspaceId)(performanceWorkspace.value)
+        : undefined;
+      yield* runDaemon({
+        dataFolder: yield* dataFolder,
+        pollIntervalMillis: Duration.toMillis(Duration.seconds(pollInterval)),
+        drainGraceMillis: Duration.toMillis(Duration.seconds(drainGrace)),
+        telemetryEnabled: telemetry === "on",
+        performanceWorkspace: configuredPerformanceWorkspace,
+      });
+    }),
   ),
 );

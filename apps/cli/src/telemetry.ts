@@ -11,12 +11,11 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import { defaultTelemetryStorePath } from "./paths";
 import { localTelemetryLayer } from "./telemetry-store";
 
 interface TelemetryOptions {
   readonly enabled?: boolean;
-  readonly storePath?: string;
+  readonly storePath: string;
   readonly snapshotInterval?: Duration.Input;
   readonly maintenanceInterval?: Duration.Input;
   readonly retention?: Duration.Input;
@@ -67,24 +66,13 @@ function otlpTelemetryLayer() {
   }).pipe(Layer.unwrap);
 }
 
-const storePathOrDefault = (storePath: string | undefined) =>
-  Option.fromUndefinedOr(storePath).pipe(
-    Option.match({ onNone: () => defaultTelemetryStorePath, onSome: Effect.succeed }),
-  );
-
-export const telemetryLayer = (options: TelemetryOptions = {}) => {
+export const telemetryLayer = (options: TelemetryOptions) => {
   if (options.enabled === false) return NodeSdk.layerEmpty;
-  return storePathOrDefault(options.storePath).pipe(
-    Effect.map((storePath) =>
-      localTelemetryLayer({
-        storePath,
-        snapshotInterval: options.snapshotInterval ?? defaultSnapshotInterval,
-        maintenanceInterval: options.maintenanceInterval ?? defaultMaintenanceInterval,
-        retention: options.retention ?? defaultRetention,
-        sizeCapBytes: options.sizeCapBytes ?? defaultSizeCapBytes,
-      }),
-    ),
-    Layer.unwrap,
-    Layer.provideMerge(otlpTelemetryLayer()),
-  );
+  return localTelemetryLayer({
+    storePath: options.storePath,
+    snapshotInterval: options.snapshotInterval ?? defaultSnapshotInterval,
+    maintenanceInterval: options.maintenanceInterval ?? defaultMaintenanceInterval,
+    retention: options.retention ?? defaultRetention,
+    sizeCapBytes: options.sizeCapBytes ?? defaultSizeCapBytes,
+  }).pipe(Layer.provideMerge(otlpTelemetryLayer()));
 };
