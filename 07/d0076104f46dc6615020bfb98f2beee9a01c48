@@ -1,0 +1,99 @@
+docs/research/sandbox-and-permissions-cogwork-today-harness-settings.md
+  s_7cc986b30961c5::t_926bad668811e9 86
+  s_7cc986b30961c5::t_c5d2a6d409ffb9 47
+  s_7cc986b30961c5::t_82d8095360512f 1-46,48-63,65-85,88-155
+  s_7cc986b30961c5::t_f60e2b002b4010 87
+  s_7cc986b30961c5::t_8af48cd52832fb 64
+docs/research/sandbox-and-permissions-cogwork-today-worktree-setup.md
+  s_7cc986b30961c5::t_534f86b13c6ca2 100
+  s_7cc986b30961c5::t_1f8cf0bde6058f 59-68
+  s_7cc986b30961c5::t_de13d328aece0b 1-17,19-58,69-99,101-120
+  s_7cc986b30961c5::t_a9d67a5f410af6 18
+docs/research/sandbox-and-permissions-cogwork-today.md
+  s_7cc986b30961c5::t_f4a84e41e8670f 48
+  s_7cc986b30961c5::t_caa78e3b277377 1-3,5-37,39-47,49-80,82-84,86-147
+  s_7cc986b30961c5::t_9dbe0840fb722f 81
+  s_7cc986b30961c5::t_cafbbb2102d4ed 4
+  s_7cc986b30961c5::t_4249b00a650691 38
+  s_7cc986b30961c5::t_996496585920a1 85
+docs/research/sandbox-and-permissions-t3code-model-approvals.md
+  s_4baddeb1a44885::t_001fe64bceeabc 1-32,34-48,52,54-130
+  s_4baddeb1a44885::t_4f41ae99330ff7 33
+  s_4baddeb1a44885::t_0dc9c16182045d 49-51,53
+docs/research/sandbox-and-permissions-t3code-model-providers.md
+  s_cdde3f23fc5468::t_bcbaf8155a1233 58-60
+  s_4baddeb1a44885::t_603fdc532f1a65 1-34,36-57,61-64,66-164
+  s_4baddeb1a44885::t_46fdada9fd8373 35
+  s_4baddeb1a44885::t_b113694ba7e5e3 65
+docs/research/sandbox-and-permissions.md
+  s_cdde3f23fc5468::t_111f0a15a37ce3 1-45,48-87
+  s_cdde3f23fc5468::t_277c4fcaaf6509 46
+  s_cdde3f23fc5468::t_eb2d662cf50f0a 47
+docs/research/sandbox-and-permissions-cogwork-today-run-path.md
+  s_7cc986b30961c5::t_4a300f7cb29bdb 90
+  s_7cc986b30961c5::t_7a41449f0427fd 1-20,22-89,91-98
+  s_7cc986b30961c5::t_d1bc478fdc3509 21
+docs/research/sandbox-and-permissions-t3code-model.md
+  s_cdde3f23fc5468::t_fc3a5851c60839 172
+  s_4baddeb1a44885::t_afa53c11b8a498 1-111,113-171,173-178
+  s_4baddeb1a44885::t_36116fcc5db85f 112
+docs/research/sandbox-and-permissions-t3code-model-restrictions.md
+  s_4baddeb1a44885::t_4911d03f7c632b 28-29
+  s_4baddeb1a44885::t_010fac101c3e9f 1-27,30-31,33-158
+  s_4baddeb1a44885::t_3a77c23f8ce2cf 32
+docs/research/sandbox-and-permissions-cogwork-today-inventory.md
+  s_7cc986b30961c5::t_736be2d310d507 1-31,33-76
+  s_7cc986b30961c5::t_83733d597c983c 32
+docs/research/sandbox-and-permissions-break-history-chains.md
+  s_be94881f8c35c8::t_2af1e927dfdc6b 1-95
+docs/research/sandbox-and-permissions-break-history-open-and-authors.md
+  s_be94881f8c35c8::t_a9bc31928988f3 1-66
+docs/research/sandbox-and-permissions-break-history-timeline-1.md
+  s_be94881f8c35c8::t_c507f7972cab5b 1-24
+docs/research/sandbox-and-permissions-break-history-timeline-2.md
+  s_be94881f8c35c8::t_589a558e07afdd 1-31
+docs/research/sandbox-and-permissions-break-history-timeline-3.md
+  s_be94881f8c35c8::t_c336181c3f29ee 1-40
+docs/research/sandbox-and-permissions-break-history.md
+  s_be94881f8c35c8::t_c2872842cd7cc5 1-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "07d0076104f46dc6615020bfb98f2beee9a01c48",
+  "prompts": {},
+  "sessions": {
+    "s_4baddeb1a44885": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3b961674-5470-4975-bdd8-7ca21b1f51a3",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_7cc986b30961c5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5259aaf5-0ec9-4acc-96a8-4ec7f6ea78bc",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_be94881f8c35c8": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "551279d6-186e-4040-9c99-388fe4e1751d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cdde3f23fc5468": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "a356135b-2c30-4195-94fa-f52bb8d93a17",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
