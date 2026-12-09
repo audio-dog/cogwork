@@ -5,6 +5,7 @@ export * from "./connection";
 export * from "./contribution";
 export * from "./coordination";
 export * from "./daemon";
+export * from "./data-folder";
 export * from "./daemon-event";
 export * from "./harness";
 export * from "./issue-tracker";

@@ -2,23 +2,13 @@ import { type ControlStore, HarnessName, type HarnessReadiness } from "@cogwork/
 import { readControlStore } from "@cogwork/engine";
 import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
-import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { daemonOrStore } from "./commands";
-import { defaultControlStorePath, defaultSocketPath } from "./paths";
+import { daemonOrStore, withDataFolder } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
 
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
-const controlStoreFlag = Flag.String("control-store").pipe(
-  Flag.withDescription("Path to the machine-local Control store"),
-  Flag.withDefault(defaultControlStorePath),
-);
 const harnessArgument = Argument.String("harness");
 const decodeHarness = Schema.decodeUnknownEffect(HarnessName);
 const enablementLabel = (enabled: boolean) => (enabled ? "enabled" : "disabled");
@@ -62,12 +52,19 @@ const setHarnessEnabled = Effect.fn("harness.setEnabled")(
 
 const enableCommand = (enabled: boolean) =>
   Command.make(enabled ? "enable" : "disable", {
-    socket: socketFlag,
     harness: harnessArgument,
-  }).pipe(Command.withHandler((options) => setHarnessEnabled({ ...options, enabled })));
+  }).pipe(
+    Command.withHandler(
+      withDataFolder(({ harness }, folder) => setHarnessEnabled({ socket: folder.socket, harness, enabled })),
+    ),
+  );
 
-const listCommand = Command.make("list", { socket: socketFlag, controlStore: controlStoreFlag }).pipe(
-  Command.withHandler(listHarnesses),
+const listCommand = Command.make("list").pipe(
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      listHarnesses({ socket: folder.socket, controlStore: folder.controlStore }),
+    ),
+  ),
 );
 
 export const harnessCommand = Command.make("harness").pipe(

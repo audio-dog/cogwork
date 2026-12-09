@@ -22,7 +22,7 @@ import * as Schema from "effect/Schema";
 import { SocketErrorReason } from "effect/socket/Socket";
 import * as Stream from "effect/Stream";
 
-import { overSocket, socketFlag } from "./commands";
+import { overSocket, withDataFolder } from "./commands";
 import { type DaemonRpcTimeout, DaemonClient } from "./rpc";
 import { flushWatch, initialWatchState, renderBoard, stepWatch } from "./watch";
 
@@ -133,7 +133,10 @@ const runWatch = Effect.fn("commands.runWatch")(
 );
 
 export const watchCommand = Command.make("watch", {
-  socket: socketFlag,
   id: watchIdFlag,
   workItem: watchWorkItemArg,
-}).pipe(Command.withHandler(({ socket, id, workItem }) => runWatch({ socketPath: socket, id, workItem })));
+}).pipe(
+  Command.withHandler(
+    withDataFolder(({ id, workItem }, folder) => runWatch({ socketPath: folder.socket, id, workItem })),
+  ),
+);

@@ -1,3 +1,4 @@
+import type { DataFolder } from "@cogwork/contracts";
 import {
   type Git,
   type Projector,
@@ -13,8 +14,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { socketFlag } from "./commands";
-import { defaultControlStorePath } from "./paths";
+import { withDataFolder } from "./commands";
 import { gitLayer, worktreeManagerLayer } from "./platform";
 
 class WorktreeWorkspaceNotFound extends Data.TaggedError("WorktreeWorkspaceNotFound")<{
@@ -24,11 +24,6 @@ class WorktreeWorkspaceNotFound extends Data.TaggedError("WorktreeWorkspaceNotFo
     return this.detail;
   }
 }
-
-const controlStoreFlag = Flag.String("control-store").pipe(
-  Flag.withDescription("Path to the machine-local Control store"),
-  Flag.withDefault(defaultControlStorePath),
-);
 
 const workspaceFlag = Flag.String("workspace").pipe(
   Flag.withDescription("WorkspaceId of the registered workspace"),
@@ -100,26 +95,26 @@ const runRemove = (options: WorktreeCommandOptions & { readonly branch: string }
     manager.remove(workspace, options.branch).pipe(Effect.andThen(Console.log(`removed ${options.branch}`))),
   );
 
+const located = <Input>(input: Input, folder: DataFolder) => ({
+  ...input,
+  controlStore: folder.controlStore,
+  socket: folder.socket,
+});
+
 const listCommand = Command.make("list", {
-  controlStore: controlStoreFlag,
-  socket: socketFlag,
   workspace: workspaceFlag,
-}).pipe(Command.withHandler(runList));
+}).pipe(Command.withHandler(withDataFolder((input, folder) => runList(located(input, folder)))));
 
 const ensureCommand = Command.make("ensure", {
-  controlStore: controlStoreFlag,
-  socket: socketFlag,
   workspace: workspaceFlag,
   item: itemFlag,
   title: titleFlag,
-}).pipe(Command.withHandler(runEnsure));
+}).pipe(Command.withHandler(withDataFolder((input, folder) => runEnsure(located(input, folder)))));
 
 const removeCommand = Command.make("remove", {
-  controlStore: controlStoreFlag,
-  socket: socketFlag,
   workspace: workspaceFlag,
   branch: branchFlag,
-}).pipe(Command.withHandler(runRemove));
+}).pipe(Command.withHandler(withDataFolder((input, folder) => runRemove(located(input, folder)))));
 
 export const worktreeCommand = Command.make("worktree").pipe(
   Command.withSubcommands([listCommand, ensureCommand, removeCommand]),

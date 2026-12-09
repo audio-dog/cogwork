@@ -1,23 +1,22 @@
+import type { DataFolder } from "@cogwork/contracts";
 import { readControlStore } from "@cogwork/engine";
-import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 import { SocketErrorReason, SocketOpenError } from "effect/socket/Socket";
 
-import { defaultControlStorePath, defaultSocketPath } from "./paths";
+import { dataFolder } from "./data-folder";
 import { clientLayer, DaemonClient } from "./rpc";
 
-export const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
+export const withDataFolder =
+  <Input, A, E, R>(handler: (input: Input, folder: DataFolder) => Effect.Effect<A, E, R>) =>
+  (input: Input) =>
+    Effect.flatMap(dataFolder, (folder) => handler(input, folder));
 
-export const controlStoreFlag = Flag.String("control-store").pipe(
-  Flag.withDescription("Path to the machine-local Control store"),
-  Flag.withDefault(defaultControlStorePath),
-);
+export const withSocket = <Input, A, E, R>(
+  handler: (options: Input & { readonly socket: string }) => Effect.Effect<A, E, R>,
+) => withDataFolder((input: Input, folder) => handler({ ...input, socket: folder.socket }));
 
 const isUnavailableDaemonError = <E>(error: E) =>
   Schema.is(SocketOpenError)(error) ||

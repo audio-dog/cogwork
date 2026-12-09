@@ -14,9 +14,9 @@ import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 
+import { withDataFolder, withSocket } from "./commands";
 import { layer as credentialsLayer } from "./credentials";
 import { browserOpenerLayer, loginKey, loginLinear, ProviderKeyError } from "./login";
-import { defaultCredentialsPath, defaultSocketPath } from "./paths";
 import { clientLayer, DaemonClient } from "./rpc";
 
 const clientIdFlag = Flag.String("client-id").pipe(Flag.withDescription("Linear OAuth client id"));
@@ -24,16 +24,6 @@ const clientIdFlag = Flag.String("client-id").pipe(Flag.withDescription("Linear 
 const redirectPortFlag = Flag.Int("redirect-port").pipe(
   Flag.withDescription("Loopback OAuth callback port"),
   Flag.withDefault(Linear.OAuth.defaultRedirectPort),
-);
-
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
-
-const credentialsFlag = Flag.String("credentials").pipe(
-  Flag.withDescription("Path to the stored OAuth credential file (0600)"),
-  Flag.withDefault(defaultCredentialsPath),
 );
 
 const linearLoginLayer = (options: { readonly socket: string; readonly credentials: string }) =>
@@ -82,9 +72,13 @@ const runLogin = Effect.fn("login.linear")(
 const linearCommand = Command.make("linear", {
   clientId: clientIdFlag,
   redirectPort: redirectPortFlag,
-  socket: socketFlag,
-  credentials: credentialsFlag,
-}).pipe(Command.withHandler(runLogin));
+}).pipe(
+  Command.withHandler(
+    withDataFolder((input, folder) =>
+      runLogin({ ...input, socket: folder.socket, credentials: folder.credentials }),
+    ),
+  ),
+);
 
 const runDaemonLogin = <R extends ConnectionMutationResult, E>(
   system: "slack" | "notion" | "magic-patterns",
@@ -110,37 +104,43 @@ const runDaemonLogin = <R extends ConnectionMutationResult, E>(
     ),
   );
 
-const slackCommand = Command.make("slack", { socket: socketFlag }).pipe(
+const slackCommand = Command.make("slack").pipe(
   Command.withHandler(
-    runDaemonLogin(
-      "slack",
-      "Slack",
-      (client) => client.LoginSlack(),
-      (connection) => `Logged in to Slack team "${connection.account}"; Connection established.`,
+    withSocket(
+      runDaemonLogin(
+        "slack",
+        "Slack",
+        (client) => client.LoginSlack(),
+        (connection) => `Logged in to Slack team "${connection.account}"; Connection established.`,
+      ),
     ),
   ),
 );
 
 const personOf = ({ name, email }: ConnectionPerson) => (email ? `${name} <${email}>` : name);
 
-const notionCommand = Command.make("notion", { socket: socketFlag }).pipe(
+const notionCommand = Command.make("notion").pipe(
   Command.withHandler(
-    runDaemonLogin(
-      "notion",
-      "Notion",
-      (client) => client.LoginNotion(),
-      (connection, result) => `Connected ${connection.id} as ${personOf(result.person)}.`,
+    withSocket(
+      runDaemonLogin(
+        "notion",
+        "Notion",
+        (client) => client.LoginNotion(),
+        (connection, result) => `Connected ${connection.id} as ${personOf(result.person)}.`,
+      ),
     ),
   ),
 );
 
-const magicPatternsCommand = Command.make("magic-patterns", { socket: socketFlag }).pipe(
+const magicPatternsCommand = Command.make("magic-patterns").pipe(
   Command.withHandler(
-    runDaemonLogin(
-      "magic-patterns",
-      "Magic Patterns",
-      (client) => client.LoginMagicPatterns(),
-      (connection) => `Connected ${connection.id}.`,
+    withSocket(
+      runDaemonLogin(
+        "magic-patterns",
+        "Magic Patterns",
+        (client) => client.LoginMagicPatterns(),
+        (connection) => `Connected ${connection.id}.`,
+      ),
     ),
   ),
 );
@@ -171,8 +171,11 @@ const runKeyLogin = (options: { readonly provider: string; readonly credentials:
 
 const keyCommand = Command.make("key", {
   provider: providerFlag,
-  credentials: credentialsFlag,
-}).pipe(Command.withHandler(runKeyLogin));
+}).pipe(
+  Command.withHandler(
+    withDataFolder(({ provider }, folder) => runKeyLogin({ provider, credentials: folder.credentials })),
+  ),
+);
 
 export const loginCommand = Command.make("login").pipe(
   Command.withSubcommands([linearCommand, slackCommand, notionCommand, magicPatternsCommand, keyCommand]),

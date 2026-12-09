@@ -9,7 +9,7 @@ import * as Option from "effect/Option";
 import type { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 
-import { socketFlag } from "./commands";
+import { withDataFolder } from "./commands";
 import { clientLayer, type DaemonRpcTimeout, DaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
@@ -78,19 +78,20 @@ const noteFlag = Flag.String("note").pipe(
 );
 
 export const cancelCommand = Command.make("cancel", {
-  socket: socketFlag,
   run: runArgument,
   note: noteFlag,
 }).pipe(
   Command.withDescription(
     "Cancel a running Run. Its work item parks as cancelled; `cogwork hand-back` lets it run again",
   ),
-  Command.withHandler(({ note, ...options }) =>
-    runCancel(
-      Option.match(note, {
-        onNone: () => options,
-        onSome: (value) => ({ ...options, note: value }),
-      }),
+  Command.withHandler(
+    withDataFolder(({ note, run }, folder) =>
+      runCancel(
+        Option.match(note, {
+          onNone: () => ({ run, socket: folder.socket }),
+          onSome: (value) => ({ run, socket: folder.socket, note: value }),
+        }),
+      ),
     ),
   ),
 );

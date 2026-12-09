@@ -32,7 +32,7 @@ A `SIGINT` or `SIGTERM` to the daemon process. The first one starts the engine's
 _Avoid_: Kill, cancel
 
 **Credential file**:
-Where stored OAuth credentials, Connection API keys or environment references, and AI-provider keys live on this machine — `~/.cogwork/credentials.json` by default, `--credentials` to move it. Written 0600 by renaming a fresh file over the old one, so an interrupted save can neither widen the permissions nor truncate another credential. The file is `version: 3`; versions 1 and 2 remain readable and upgrade on the next write. This file is the CLI's half of the engine's credential store.
+Where stored OAuth credentials, Connection API keys or environment references, and AI-provider keys live on this machine — `credentials.json` in the **Data folder**, which `COGWORK_HOME` moves. Written 0600 by renaming a fresh file over the old one, so an interrupted save can neither widen the permissions nor truncate another credential. The file is `version: 3`; versions 1 and 2 remain readable and upgrade on the next write. This file is the CLI's half of the engine's credential store.
 _Avoid_: Keychain, secret store (this is a plain file; a keychain-backed layer would be a different implementation of the same engine seam)
 
 **login key**:

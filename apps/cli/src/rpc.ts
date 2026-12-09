@@ -2,7 +2,7 @@ import * as os from "node:os";
 
 import { claudeCodeRunner } from "@cogwork/claude-code";
 import { codexRunner } from "@cogwork/codex-cli";
-import { DaemonRpcs, HarnessName, type WorkspaceId } from "@cogwork/contracts";
+import { DaemonRpcs, type DataFolder, HarnessName, type WorkspaceId } from "@cogwork/contracts";
 import { cursorRunner } from "@cogwork/cursor-acp";
 import { ContextAssembler, Daemon, PerformanceHealth, Provider, Replay } from "@cogwork/engine";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
@@ -36,15 +36,12 @@ import { layer as ledgerLayer } from "./ledger";
 import { magicPatternsLoginLayer } from "./magic-patterns-login";
 import { loopbackServerLayer } from "./node-http";
 import { notionLoginLayer } from "./notion-login";
-import { defaultTelemetryStorePath } from "./paths";
 import { readPerformanceHealthSnapshot } from "./performance-health";
 import { contextFsLayer, gitLayer, worktreeManagerLayer } from "./platform";
 import { slackLoginLayer } from "./slack-login";
 
 export interface DaemonOptions {
-  readonly socketPath: string;
-  readonly controlStorePath: string;
-  readonly credentialsPath: string;
+  readonly dataFolder: DataFolder;
   readonly pollIntervalMillis: number;
   readonly drainGraceMillis: number;
   readonly telemetryEnabled: boolean;
@@ -363,14 +360,12 @@ export const daemonRpcDeadlineLayer = (
   );
 
 const performanceHealthLayer = (options: DaemonOptions) =>
-  Layer.effect(
-    PerformanceHealth.PerformanceHealthSource,
-    defaultTelemetryStorePath.pipe(
-      Effect.map((storePath) => ({
-        snapshot: readPerformanceHealthSnapshot({ enabled: options.telemetryEnabled, storePath }),
-      })),
-    ),
-  );
+  Layer.succeed(PerformanceHealth.PerformanceHealthSource, {
+    snapshot: readPerformanceHealthSnapshot({
+      enabled: options.telemetryEnabled,
+      storePath: options.dataFolder.telemetryStore,
+    }),
+  });
 
 export const serverLayer = (options: DaemonOptions) =>
   Layer.unwrap(
@@ -379,27 +374,27 @@ export const serverLayer = (options: DaemonOptions) =>
       const runners = yield* harnessRunners;
       const engineEntry = yield* path.fromFileUrl(new URL(import.meta.resolve("@cogwork/engine")));
       const userAgentsDir = path.join(os.homedir(), ".agents");
-      const homeDir = path.dirname(options.controlStorePath);
+      const { dataFolder } = options;
       return Daemon.serverLayer({
-        transport: transportLayer(options.socketPath),
+        transport: transportLayer(dataFolder.socket),
         toolGateServer: loopbackServerLayer({ host: "127.0.0.1", port: 0 }),
-        credentials: credentialsLayer(options.credentialsPath),
+        credentials: credentialsLayer(dataFolder.credentials),
         granolaLogin: granolaLoginLayer(),
         slackLogin: slackLoginLayer(),
         notionLogin: notionLoginLayer,
         magicPatternsLogin: magicPatternsLoginLayer,
         contextAssembler: ContextAssembler.layer({
-          homeDir,
+          homeDir: dataFolder.root,
           userAgentsDir,
           operatingInstructionsDir: path.resolve(path.dirname(engineEntry), "../operating-instructions"),
         }).pipe(Layer.provide(contextFsLayer)),
         runLedger: ledgerLayer,
-        controlStorePath: options.controlStorePath,
+        controlStorePath: dataFolder.controlStore,
         userAgentsDir,
-        worktrees: worktreeManagerLayer(options.socketPath),
+        worktrees: worktreeManagerLayer(dataFolder.socket),
         harnessRunners: runners,
         appVersion: "0.0.1",
-        performanceEvidenceRoot: path.join(homeDir, "perf"),
+        performanceEvidenceRoot: path.join(dataFolder.root, "perf"),
         performanceHealth: performanceHealthLayer(options),
         performanceIssueWorkspace: options.performanceWorkspace,
       });

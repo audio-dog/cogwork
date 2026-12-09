@@ -3,9 +3,13 @@
 Part of the [contracts glossary](./GLOSSARY.md).
 
 **Control store**:
-The daemon's single local database of everything Cogwork itself has been told on this machine — install records, Connection records, settings at every Scope that is not a file, Runtime host bindings, minted Scope identities, daemon runtime limits, Workflows, the coordination of engine-minted Work items and every item's action plans, and the store's own schema metadata. One database per machine, under `~/.cogwork`.
+The daemon's single local database of everything Cogwork itself has been told on this machine — install records, Connection records, settings at every Scope that is not a file, Runtime host bindings, minted Scope identities, daemon runtime limits, Workflows, the coordination of engine-minted Work items and every item's action plans, and the store's own schema metadata. One database per **Data folder**.
 **It fails closed.** Unlike the Credential store it holds no secrets, and unlike the Run ledger it is not disposable — it is the authority the Engine resolves a Run Plan from, so a store it cannot open or trust stops dispatch rather than degrading it. The Run ledger's rows live here too, and stay disposable by policy rather than by sitting in a separate file. See ADR 0015.
 _Avoid_: Settings store (it holds identities and bindings, not only settings), Run ledger (that one is disposable), Credential store (that one is secret), Settings profile (a Scope, not a store), database, config
+
+**Data folder**:
+The one folder that holds everything Cogwork writes for itself on a machine: the Control store, the telemetry store, the daemon socket, the Credential store file, the provision root, and the desktop app's Electron data in `desktop/`. It is `~/.cogwork` by default. `COGWORK_HOME` moves all of it, and it must be an absolute path. Two instances on different Data folders share no data and no single-instance lock, so a second build or a test can run beside a person's own Cogwork. Workspace checkouts and their worktrees, the authoring trees `~/.agents/` and `<repo>/.agents/`, and each Harness CLI's own home are not in it. See ADR 0015.
+_Avoid_: home (the person's home folder is a different thing), data directory, `userData` (Electron's part of it)
 
 **Settings profile**:
 The principal-owned configuration source for installed plugins, connections, and defaults shared across workspaces and agent activity.

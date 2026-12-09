@@ -7,6 +7,7 @@
 - **Amended:** 2026-09-01 — migrations return as declarative convergence, see [Amendment](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-01-migrations-return-as-declarative.md#amendment-2026-09-01--migrations-return-as-declarative-convergence)
 - **Amended:** 2026-09-10 — run-event retention is bounded without breaking owned transcripts, see [Amendment](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-10-run-event-retention-is-bounded-without.md#amendment-2026-09-10--run-event-retention-is-bounded-without-breaking-owned-transcripts)
 - **Amended:** 2026-10-30 — a table that gains a required column is recreated, see [Amendment](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-10-30-a-table-that-gains-a-required-column-is.md#amendment-2026-10-30--a-table-that-gains-a-required-column-is-recreated)
+- **Amended:** 2026-12-09 — one setting moves the data folder, see [Amendment](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-09-one-setting-moves-the-data-folder.md#amendment-2026-12-09--one-setting-moves-the-data-folder)
 
 - [Context](./0015-one-control-store-with-engine-owned-migrations-context.md)
 - [Decision](./0015-one-control-store-with-engine-owned-migrations-decision.md)
@@ -19,3 +20,4 @@
 - [Amendment (2026-09-01) — migrations return as declarative convergence](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-01-migrations-return-as-declarative.md)
 - [Amendment (2026-09-10) — run-event retention is bounded without breaking owned transcripts](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-10-run-event-retention-is-bounded-without.md)
 - [Amendment (2026-10-30) — a table that gains a required column is recreated](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-10-30-a-table-that-gains-a-required-column-is.md)
+- [Amendment (2026-12-09) — one setting moves the data folder](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-09-one-setting-moves-the-data-folder.md)

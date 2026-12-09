@@ -23,7 +23,6 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { TestClock } from "effect/testing";
 
-import { defaultSocketPath } from "./paths";
 import {
   DaemonRpcTimeout,
   DaemonSocketInUse,
@@ -349,15 +348,6 @@ describe("daemon socket", () => {
       }).pipe(Effect.scoped),
     );
   });
-
-  it.effect("lives under the ~/.cogwork home", () =>
-    Effect.gen(function* () {
-      const path = yield* Path.Path;
-      const socketPath = yield* defaultSocketPath;
-      assert.strictEqual(path.basename(path.dirname(socketPath)), ".cogwork");
-      assert.strictEqual(path.basename(socketPath), "cogwork.sock");
-    }).pipe(Effect.provide(NodeServices.layer)),
-  );
 
   it.effect("binds a 0600 socket inside a freshly created 0700 directory", () =>
     Effect.gen(function* () {

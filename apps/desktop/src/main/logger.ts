@@ -2,7 +2,8 @@ import type * as Cause from "effect/Cause";
 import * as Logger from "effect/Logger";
 import log from "electron-log/main";
 
-export const startMainLogging = () => {
+export const startMainLogging = (logFile: string) => {
+  log.transports.file.resolvePathFn = () => logFile;
   log.initialize();
   // Catch anything that slips past a handler in `main` (uncaught exceptions, unhandled
   // rejections) and log it instead of tearing the process down or popping a system dialog.

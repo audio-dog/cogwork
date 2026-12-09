@@ -65,11 +65,9 @@ const descendants = (children, pid) => {
 };
 
 // The desktop shell spawns the engine as a plain Node child, so the daemon's own command line is the
-// only stable anchor: it names the socket flag in both the dev entry and the packaged entry.
+// only stable anchor: the daemon subcommand follows the dev entry or the packaged entry.
 const isEngine = (command) =>
-  command.includes("daemon") &&
-  command.includes("--socket") &&
-  (command.includes("apps/cli/src/main.ts") || command.includes("engine/index.js"));
+  command.includes("apps/cli/src/main.ts daemon") || command.includes("engine/index.js daemon");
 
 const helperRoles = new Map([
   ["renderer", "renderer"],

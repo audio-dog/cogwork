@@ -76,7 +76,7 @@ const localLayer = (storePath: string, enabled = true, sizeCapBytes = 1024 * 102
 
 describe("telemetryLayer", () => {
   it.layer(
-    telemetryLayer({ enabled: false }).pipe(
+    telemetryLayer({ enabled: false, storePath: "/unused/telemetry.db" }).pipe(
       Layer.provide(configLayer({ OTEL_EXPORTER_OTLP_ENDPOINT: "http://127.0.0.1:1" })),
       Layer.provide(NodeServices.layer),
     ),

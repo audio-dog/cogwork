@@ -7,7 +7,8 @@ identities, and store metadata — and it also holds the run history that was pr
 
 **It lives at `~/.cogwork`, not Electron's `userData`.** The daemon is hosted by the CLI as well as
 by the desktop app. A headless daemon over SSH has no `userData` directory, and the Runtime host is
-the same host either way.
+the same host either way. _(Amended — `~/.cogwork` is the default Data folder, `COGWORK_HOME` moves
+it, and Electron's `userData` now lives inside it.)_
 
 **The engine owns the migration loop. Drizzle stays the query layer and its `migrate()` is never
 called.** Boot acquires the lock with `BEGIN IMMEDIATE`, checks compatibility, copies the database

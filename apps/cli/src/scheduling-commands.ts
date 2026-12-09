@@ -3,7 +3,7 @@ import * as Command from "effect/cli/Command";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
-import { overSocket, socketFlag } from "./commands";
+import { overSocket, withDataFolder } from "./commands";
 import { DaemonClient } from "./rpc";
 
 const schedulingActions = {
@@ -20,17 +20,21 @@ const setScheduling = Effect.fn("commands.setScheduling")(
   (effect, options) => overSocket(effect, options.socketPath),
 );
 
-const schedulingPauseCommand = Command.make("pause", { socket: socketFlag }).pipe(
+const schedulingPauseCommand = Command.make("pause").pipe(
   Command.withDescription("Pause new runs; in-flight runs finish"),
-  Command.withHandler(({ socket }) =>
-    setScheduling({ socketPath: socket, desired: schedulingActions.pause }),
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      setScheduling({ socketPath: folder.socket, desired: schedulingActions.pause }),
+    ),
   ),
 );
 
-const schedulingResumeCommand = Command.make("resume", { socket: socketFlag }).pipe(
+const schedulingResumeCommand = Command.make("resume").pipe(
   Command.withDescription("Resume scheduling new runs"),
-  Command.withHandler(({ socket }) =>
-    setScheduling({ socketPath: socket, desired: schedulingActions.resume }),
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      setScheduling({ socketPath: folder.socket, desired: schedulingActions.resume }),
+    ),
   ),
 );
 

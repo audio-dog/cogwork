@@ -18,13 +18,9 @@ import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { defaultSocketPath } from "./paths";
+import { withDataFolder } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
 
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
 const envFlag = Flag.String("env").pipe(
   Flag.withDescription("Environment variable containing the token"),
   Flag.optional,
@@ -220,18 +216,22 @@ const remove = Effect.fn("connection.remove")(
 
 const mutationCommand = (operation: MutationOperation) =>
   Command.make(operation, {
-    socket: socketFlag,
     system: systemArgument,
     account: accountArgument,
     env: envFlag,
     githubCli: githubCliFlag,
     stored: storedFlag,
-  }).pipe(Command.withHandler((options) => mutate({ ...options, operation })));
+  }).pipe(
+    Command.withHandler(
+      withDataFolder((options, folder) => mutate({ ...options, socket: folder.socket, operation })),
+    ),
+  );
 
 const removeCommand = Command.make("remove", {
-  socket: socketFlag,
   connectionId: connectionIdArgument,
-}).pipe(Command.withHandler(remove));
+}).pipe(
+  Command.withHandler(withDataFolder((options, folder) => remove({ ...options, socket: folder.socket }))),
+);
 
 export const connectionCommand = Command.make("connection").pipe(
   Command.withSubcommands([mutationCommand("establish"), mutationCommand("re-connect"), removeCommand]),

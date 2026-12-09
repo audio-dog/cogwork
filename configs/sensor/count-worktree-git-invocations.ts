@@ -12,7 +12,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
-import { defaultSocketPath } from "../../apps/cli/src/paths";
+import { dataFolder } from "../../apps/cli/src/data-folder";
 import { gitLayer } from "../../apps/cli/src/platform";
 import { seatbeltSetupSandboxLayer } from "../../apps/cli/src/platform-setup-sandbox";
 import { worktreeFsLayer } from "../../apps/cli/src/platform-worktree-fs";
@@ -50,7 +50,9 @@ const platformLayer = Layer.mergeAll(
   ).pipe(Layer.provide(NodeChildProcessSpawner.layer), Layer.provide(nodeDependencies)),
   nodeDependencies,
 );
-const setupSandboxLayer = Layer.unwrap(Effect.map(defaultSocketPath, seatbeltSetupSandboxLayer));
+const setupSandboxLayer = Layer.unwrap(
+  Effect.map(dataFolder, (folder) => seatbeltSetupSandboxLayer(folder.socket)),
+);
 const countedGitLayer = countingLayer.pipe(Layer.provide(gitLayer));
 const measurementLayer = managerLayer.pipe(
   Layer.provideMerge(countedGitLayer),

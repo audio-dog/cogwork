@@ -10,13 +10,9 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { defaultSocketPath } from "./paths";
+import { withDataFolder } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
 
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
 const runIdFlag = Flag.String("id").pipe(Flag.withDescription("Run id to export"));
 const outputFlag = Flag.String("output").pipe(Flag.withDescription("Fixture file to write"));
 const baseFlag = Flag.String("base").pipe(Flag.withDescription("Base replay report"));
@@ -131,12 +127,13 @@ export const compareReplayFiles = Effect.fn("replay.compare")(function* (options
 });
 
 const exportCommand = Command.make("export", {
-  socket: socketFlag,
   id: runIdFlag,
   output: outputFlag,
 }).pipe(
   Command.withDescription("Export one run as a replay fixture"),
-  Command.withHandler(exportReplayFixture),
+  Command.withHandler(
+    withDataFolder((input, folder) => exportReplayFixture({ ...input, socket: folder.socket })),
+  ),
 );
 
 const compareCommand = Command.make("compare", { base: baseFlag, head: headFlag }).pipe(

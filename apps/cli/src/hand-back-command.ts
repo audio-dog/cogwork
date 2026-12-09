@@ -18,7 +18,7 @@ import * as RpcClient from "effect/rpc/RpcClient";
 import type { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 
-import { defaultSocketPath } from "./paths";
+import { withDataFolder } from "./commands";
 import { clientLayer } from "./rpc";
 import { terminalLine } from "./terminal-text";
 import { workspaceFlag } from "./workspace-commands";
@@ -73,11 +73,6 @@ const runHandBack = Effect.fn("handBack.run")(
   (effect, options) => effect.pipe(Effect.scoped, Effect.provide(clientLayer(options.socket))),
 );
 
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
-
 const itemArgument = Argument.String("item").pipe(
   Argument.withDescription("Parked work item to hand back: #N, ABC-N, or a GitHub or Linear URL"),
 );
@@ -88,18 +83,19 @@ const noteFlag = Flag.String("note").pipe(
 );
 
 export const handBackCommand = Command.make("hand-back", {
-  socket: socketFlag,
   workspace: workspaceFlag,
   item: itemArgument,
   note: noteFlag,
 }).pipe(
   Command.withDescription("Hand a parked work item back to cogwork"),
-  Command.withHandler(({ note, ...options }) =>
-    runHandBack(
-      Option.match(note, {
-        onNone: () => options,
-        onSome: (value) => ({ ...options, note: value }),
-      }),
+  Command.withHandler(
+    withDataFolder(({ note, ...input }, folder) =>
+      runHandBack(
+        Option.match(note, {
+          onNone: () => ({ ...input, socket: folder.socket }),
+          onSome: (value) => ({ ...input, socket: folder.socket, note: value }),
+        }),
+      ),
     ),
   ),
 );
