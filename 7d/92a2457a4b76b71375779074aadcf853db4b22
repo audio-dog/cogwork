@@ -1,0 +1,22 @@
+docs/research/cursor-sdk-live-turn-cost.md
+  s_cc2b77e2c0ba27::t_c27ec252fdf4bf 64
+  s_cc2b77e2c0ba27::t_43b968f38eaae1 84-85
+  s_cc2b77e2c0ba27::t_6866ef46c415f4 78-80
+  s_cc2b77e2c0ba27::t_8ebf0e54197209 1-63,65-77,81-83,86-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7d92a2457a4b76b71375779074aadcf853db4b22",
+  "prompts": {},
+  "sessions": {
+    "s_cc2b77e2c0ba27": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "280b760a-05b6-41de-9aaf-d7bd6f420d21",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
