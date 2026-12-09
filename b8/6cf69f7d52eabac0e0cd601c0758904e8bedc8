@@ -1,0 +1,33 @@
+packages/claude-code/src/fixtures/fake-claude-live.mjs
+  s_5f65be865dae54::t_ae3b7c667c96b8 4-7,17,19,22-24,64-65,86-92,95-100,109-112,118,120,123
+  s_e5923189bfd883::t_d9faef781258a2 106
+packages/claude-code/src/live-turn-patch.test.ts
+  s_e5923189bfd883::t_30c4311cd5c9f6 33
+  s_e5923189bfd883::t_d96981c67d2362 36
+  s_5f65be865dae54::t_c50ee0ec9735a1 10-11,47-68,73,77,85-108,111-114
+  s_5f65be865dae54::t_149c3fa52be50b 116,118-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b86cf69f7d52eabac0e0cd601c0758904e8bedc8",
+  "prompts": {},
+  "sessions": {
+    "s_5f65be865dae54": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cdd5cd6f-0a93-476d-a9fe-eb8313af9a1a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e5923189bfd883": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6b71632c-887b-4a03-93c4-8ff74b95fa93",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
