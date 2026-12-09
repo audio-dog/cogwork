@@ -1,6 +1,7 @@
 # Dependency updates
 
-Three steps for every dependency update. Each ends on its completion criterion.
+Three steps for every dependency update. Each ends on its completion criterion. A fourth step applies
+when you update a patched TanStack AI package.
 
 ## 1. Read the release notes
 
@@ -64,3 +65,75 @@ Done when the install passes and `pnpm-workspace.yaml` has no `minimumReleaseAge
    ```
 
 Done when all four pins match the table and `test:rules` passes.
+
+## 4. Make the TanStack AI live-turn patches again
+
+Cogwork carries one TanStack AI change that is not released: the live turn. With it, a Harness
+adapter takes a steer, and waits for an approval or an answer, during one CLI process.
+[The ticket](https://github.com/audio-dog/cogwork/issues/1519) has the proof. The change is four
+`pnpm patch` files, which `patchedDependencies` in `pnpm-workspace.yaml` names:
+
+| Patch in `patches/`                   | Files (in `src/` and in `dist/esm/`)                                                                                                        |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@tanstack__ai@<version>`             | `activities/chat/middleware/live-turn` (new): the `LiveTurn` capability. `adapter-internals`: its exports.                                  |
+| `@tanstack__ai-sandbox@<version>`     | `runner`: the `onStdin` option of `spawnNdjson`, which keeps the stdin open.                                                                |
+| `@tanstack__ai-claude-code@<version>` | `adapters/live-turn` (new), `adapters/text`, `messages/prompt`, `stream/sdk-types`: `stream-json` input, and a permission tool that waits.  |
+| `@tanstack__ai-harness@<version>`     | `commands`, and `base`, `harness-session`, `requests`, `turn-parts`, `turn` in `session/`: steers go to the adapter; its request is a wait. |
+
+Each patch makes the same change to the source in `src/` and to the built `.js` and `.d.ts` files in
+`dist/esm/`. The `.js.map` files stay as published, so a stack trace through a patched file can name a
+wrong line.
+
+A patch applies to one exact version. When the version of a patched package changes, the install
+stops with `ERR_PNPM_UNUSED_PATCH`. Then make the four patches again:
+
+1. In a clone of `TanStack/ai`, check out the commit that released the new versions. This command
+   finds that commit for one package:
+
+   ```sh
+   git log --format=%h -S'"version": "<version>"' -- packages/<package>/package.json | tail -1
+   ```
+
+2. Apply the source part of each old patch, and correct each conflict:
+
+   ```sh
+   for spec in ai@<old> ai-sandbox@<old> ai-claude-code@<old> ai-harness@<old>; do
+     package=${spec%%@*}
+     git apply --3way --directory="packages/$package" --include="packages/$package/src/*" \
+       "<cogwork>/patches/@tanstack__$spec.patch"
+   done
+   ```
+
+3. Build the four packages and run their tests, with the Node and pnpm versions of that repository:
+
+   ```sh
+   pnpm install
+   pnpm nx run-many --targets=build,test:lib \
+     --projects=@tanstack/ai,@tanstack/ai-sandbox,@tanstack/ai-claude-code,@tanstack/ai-harness
+   ```
+
+4. In Cogwork, delete the old patch files and their `patchedDependencies` lines, set the new versions
+   in the `catalog`, and install. Then write each new patch from the build:
+
+   ```sh
+   for spec in ai@<new> ai-sandbox@<new> ai-claude-code@<new> ai-harness@<new>; do
+     package=${spec%%@*}
+     edit=$(mktemp -d)/$package
+     pnpm patch "@tanstack/$spec" --edit-dir "$edit"
+     rsync -rc --exclude '*.map' "<clone>/packages/$package/dist/" "$edit/dist/"
+     rsync -rc "<clone>/packages/$package/src/" "$edit/src/"
+     pnpm patch-commit "$edit"
+   done
+   ```
+
+   The build is the same as the published package for each file that the change does not touch, so
+   `rsync -c` copies only the changed files. A patch that holds other files shows a wrong commit in
+   step 1.
+
+5. Run the proof: `pnpm --filter @cogwork/claude-code exec vitest run src/live-turn-patch.test.ts`.
+
+Done when the four patches name the installed versions and the proof passes.
+
+When TanStack AI releases the live turn, delete the four patches, the `patchedDependencies` block,
+`packages/claude-code/src/live-turn-patch.test.ts` with its fixture `fake-claude-live.mjs`, and this
+step.
