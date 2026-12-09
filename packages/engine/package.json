@@ -18,6 +18,7 @@
     "@tanstack/ai-anthropic": "catalog:",
     "@tanstack/ai-effect": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
+    "@tanstack/ai-harness": "catalog:",
     "@tanstack/ai-openai": "catalog:",
     "@tanstack/ai-persistence": "catalog:",
     "@tanstack/ai-sandbox": "catalog:",

@@ -23,6 +23,7 @@ catalog:
   "@tanstack/ai-codex": "1.3.0"
   "@tanstack/ai-effect": "0.1.2"
   "@tanstack/ai-gemini": "1.4.1"
+  "@tanstack/ai-harness": "0.8.0"
   "@tanstack/ai-openai": "1.3.0"
   "@tanstack/ai-sandbox": "1.7.2"
   "@tanstack/ai-sandbox-local-process": "1.0.1"
