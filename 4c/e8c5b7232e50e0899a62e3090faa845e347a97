@@ -1,0 +1,41 @@
+docs/adr/0007-autonomous-with-override-triage-self-halts.md
+  s_1e0f5420da2281::t_c9f639821a9ec0 6-11
+docs/adr/0035-freeze-output-actions-before-writing.md
+  s_1e0f5420da2281::t_056416d7d2e67d 7-8
+docs/adr/0030-work-context-carries-the-work-item-prose.md
+  s_1e0f5420da2281::t_9acc2a285eefa9 6-12
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_1e0f5420da2281::t_8f3fec4391aee8 10
+  s_1e0f5420da2281::t_6424bc34881b71 9
+packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md
+  s_1e0f5420da2281::t_1e3748b6d5e309 3-8
+docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md
+  s_1e0f5420da2281::t_dfacb24fb4c0dd 11
+  s_1e0f5420da2281::t_d9f9108d6daa60 139-141,143-148
+  s_1e0f5420da2281::t_6e5899a5709327 1-10,12-138,142,149-165
+packages/engine/docs/adr/0006-first-party-runtime-behind-the-harness-seam.md
+  s_1e0f5420da2281::t_137ca588b14ef1 3-9
+packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md
+  s_1e0f5420da2281::t_707f844d9ff8ae 3-7
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_1e0f5420da2281::t_fc704333382e71 9-14
+  s_1e0f5420da2281::t_87981018500f7e 8
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_1e0f5420da2281::t_7ebdabbb89e9d1 6-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4ce8c5b7232e50e0899a62e3090faa845e347a97",
+  "prompts": {},
+  "sessions": {
+    "s_1e0f5420da2281": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd8c78a7-a779-451b-b4ab-33dad2c4395b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
