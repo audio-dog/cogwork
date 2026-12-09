@@ -18,7 +18,8 @@ The heuristics are from `docs/agents/technical-disposition.md`.
    `@tanstack/ai-harness` patches only for a live turn [R].
 
 These are technical decisions, made by an agent. The maintainer reviews them. The sign-in question
-is not one of them: see [sign-in and terms](./codex-app-server-adapter-sign-in-and-terms.md).
+is not one of them. The maintainer answered it on 2026-12-09: Host login stays the mode of the Codex
+Harness. See [sign-in and terms](./codex-app-server-adapter-sign-in-and-terms.md).
 
 ## The transport
 

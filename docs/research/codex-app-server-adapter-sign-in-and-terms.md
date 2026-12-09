@@ -1,9 +1,9 @@
-# Sign-in and terms: the facts, and the question for the maintainer
+# Sign-in and terms: the facts, and the answer of the maintainer
 
 Part of [the Codex adapter on `codex app-server`](./codex-app-server-adapter.md).
 
-This part gives the text of OpenAI, what Cogwork does, what t3code does, and the question. The agent
-did not decide it. It is not legal advice.
+This part gives the text of OpenAI, what Cogwork does, what t3code does, the question, and the answer
+that the maintainer gave on 2026-12-09. The agent did not decide it. It is not legal advice.
 
 Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs on 2026-12-09, **[I]** inference.
 
@@ -68,7 +68,7 @@ t3code is a product with an MIT license.
   the route that point 3 names for a commercial or hosted service. The agent read only the
   constants of these files.
 
-## The question
+## The question, and its answer
 
 **OpenAI writes that "app-server authentication has never been permitted for commercial or hosted
 services", and that a local or open-source application can continue to use it. Does the Codex
@@ -80,10 +80,22 @@ CLI. If "app-server authentication" means the sign-in requests of the protocol, 
 use it. If it means each use of a ChatGPT sign-in through the app-server, the answer depends on
 what Cogwork is: a local application, or a commercial service. The maintainer knows that.
 
-The answers that are possible, and what each one does to the transport:
+**Answer of the maintainer, 2026-12-09: yes, as t3code does for the installed Codex. Cogwork is a
+local application.** The Codex Harness keeps Host login on `codex app-server`.
 
-| Answer                                                                         | Result for the transport                                                                                                                                                                                   |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Keep Host login on the app-server, as t3code does for the Codex of the person. | The adapter of Cogwork uses the app-server. The spec says that Cogwork is a local application, that the person signs in with `codex login`, and that Cogwork does not read, store or send the credentials. |
-| Ask OpenAI first, or join the partner program for Sign in with ChatGPT.        | The technical result does not change. The Codex part of the chat waits for the answer, or uses an API key until then.                                                                                      |
-| Do not use the app-server with a ChatGPT sign-in.                              | The chat on Codex needs an API key. `codex exec` has no steer and no wait, so it is not a second route for the chat.                                                                                       |
+The answers that were possible, and what each one does to the transport:
+
+| Answer                                                                         | Result for the transport                                                                                                                                                                                               |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keep Host login on the app-server, as t3code does for the Codex of the person. | **Chosen.** The adapter of Cogwork uses the app-server. The spec says that Cogwork is a local application, that the person signs in with `codex login`, and that Cogwork does not read, store or send the credentials. |
+| Ask OpenAI first, or join the partner program for Sign in with ChatGPT.        | The technical result does not change. The Codex part of the chat waits for the answer, or uses an API key until then.                                                                                                  |
+| Do not use the app-server with a ChatGPT sign-in.                              | The chat on Codex needs an API key. `codex exec` has no steer and no wait, so it is not a second route for the chat.                                                                                                   |
+
+What the answer asks of the build [I, from points 2, 3 and 5 and from t3code]:
+
+- Cogwork starts the Codex CLI that the person installed, and does not change it.
+- The sign-in is `codex login` of that CLI. Cogwork does not read, store or send its credentials,
+  and does not give a token to the app-server (`chatgptAuthTokens`).
+- `clientInfo.name` of `initialize` names Cogwork, with one fixed value.
+- The answer depends on the fact that Cogwork is a local application. If Cogwork becomes a
+  commercial or hosted service, point 3 applies, and the question opens again.

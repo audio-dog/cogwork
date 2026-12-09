@@ -32,9 +32,10 @@ adapter runs a turn on a connection that an owner gives it. The owner decides ho
 lives: one turn for a Run of today, and the life of a thread for the chat. The move needs no change
 to a patch and no new patch. See [the decision](./codex-app-server-adapter-decision.md).
 
-**A question for the maintainer.** OpenAI writes that "app-server authentication has never been
-permitted for commercial or hosted services", and that a local or open-source application can
-continue to use it. Does the Codex Harness keep Host login on the app-server? See
+**The answer of the maintainer, 2026-12-09.** Host login stays the mode of the Codex Harness on the
+app-server, as t3code does for the installed Codex. Cogwork is a local application. OpenAI writes
+that "app-server authentication has never been permitted for commercial or hosted services", and
+that a local or open-source application can continue to use it. See
 [sign-in and terms](./codex-app-server-adapter-sign-in-and-terms.md).
 
 Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs, **[I]** inference. "Real" means the
