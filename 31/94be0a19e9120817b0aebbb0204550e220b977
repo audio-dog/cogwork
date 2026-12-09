@@ -1,0 +1,29 @@
+packages/engine/src/granola-http.test.ts
+  s_d61e2e54b8b893::t_a20218e6682326 1-32
+packages/engine/src/granola-http.ts
+  s_d61e2e54b8b893::t_eb8285b199ac32 12,42-46
+packages/engine/src/request-budget.test.ts
+  s_d61e2e54b8b893::t_5019a68376800a 1-26
+packages/engine/src/request-budget.ts
+  s_d61e2e54b8b893::t_bafc9cf19247e4 4,9,46-54
+packages/engine/src/slack-client.test.ts
+  s_d61e2e54b8b893::t_13d3aaefa58593 46-76
+packages/engine/src/slack-client.ts
+  s_d61e2e54b8b893::t_a0136d3059ba21 17,292,315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3194be0a19e9120817b0aebbb0204550e220b977",
+  "prompts": {},
+  "sessions": {
+    "s_d61e2e54b8b893": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0fc87c15-5e06-480a-8a37-7205aa6a340a",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
