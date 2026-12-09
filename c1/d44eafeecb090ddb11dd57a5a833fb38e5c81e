@@ -1,0 +1,19 @@
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-09-one-setting-moves-the-data-folder.md
+  s_be94881f8c35c8::t_842cc078483ce0 20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c1d44eafeecb090ddb11dd57a5a833fb38e5c81e",
+  "prompts": {},
+  "sessions": {
+    "s_be94881f8c35c8": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "551279d6-186e-4040-9c99-388fe4e1751d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
