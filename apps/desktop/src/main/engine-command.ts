@@ -7,7 +7,7 @@ export interface EngineCommand {
 }
 
 export interface ResolveEngineCommandInput {
-  readonly socketPath: string;
+  readonly diagnosticsDirectory: string;
   readonly packaged: boolean;
   readonly baseDir: string;
   readonly drainGraceSeconds?: number;
@@ -18,13 +18,10 @@ export interface ResolveEngineCommandInput {
 }
 
 const daemonArgs = (
-  socketPath: string,
   drainGraceSeconds: number,
   performanceWorkspace: string | undefined,
 ): readonly string[] => [
   "daemon",
-  "--socket",
-  socketPath,
   "--drain-grace",
   String(drainGraceSeconds),
   ...(performanceWorkspace ? ["--performance-workspace", performanceWorkspace] : []),
@@ -46,8 +43,8 @@ export const resolveEngineShutdownBudgets = (drainGraceSeconds = defaultDrainGra
 
 export const resolveEngineCommand = (path: Path.Path, input: ResolveEngineCommandInput): EngineCommand => {
   const drainGraceSeconds = input.drainGraceSeconds ?? defaultDrainGraceSeconds;
-  const args = daemonArgs(input.socketPath, drainGraceSeconds, input.performanceWorkspace);
-  const diagnostics = diagnosticArgs(path.dirname(input.socketPath), input.profiling ?? false);
+  const args = daemonArgs(drainGraceSeconds, input.performanceWorkspace);
+  const diagnostics = diagnosticArgs(input.diagnosticsDirectory, input.profiling ?? false);
 
   if (input.packaged) {
     const entry = input.engineEntry ?? path.join(input.baseDir, "engine", "index.js");

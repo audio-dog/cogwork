@@ -1,13 +1,19 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { join } from "node:path";
 
 import * as Predicate from "effect/Predicate";
 
-import { daemonHome, describe, readManifest, say, stamp } from "./perf-campaign-context.mjs";
+import {
+  daemonHome,
+  describe,
+  desktopDirectory,
+  readManifest,
+  say,
+  stamp,
+} from "./perf-campaign-context.mjs";
 
-const desktopLogPath = join(homedir(), "Library", "Logs", "@cogwork", "desktop", "main.log");
+const desktopLogPath = join(desktopDirectory, "logs", "main.log");
 
 // A live daemon keeps recent rows in the write-ahead log. `immutable=1` ignores that log, so it is
 // only safe once the daemon has stopped and checkpointed — and it is the only thing that opens the

@@ -2,7 +2,6 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import * as net from "node:net";
-import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { scheduler } from "node:timers/promises";
 
@@ -12,6 +11,7 @@ import {
   campaignDirectory,
   daemonHome,
   describe,
+  desktopDirectory,
   manifestPath,
   readManifest,
   say,
@@ -24,14 +24,7 @@ const socketPath = join(daemonHome, "cogwork.sock");
 const telemetryPath = join(daemonHome, "telemetry.db");
 const csvPath = join(campaignDirectory, "process-pressure.csv");
 const samplerPath = join(import.meta.dirname, "process-pressure-sampler.mjs");
-const preferencesPath = join(
-  homedir(),
-  "Library",
-  "Application Support",
-  "@cogwork",
-  "desktop",
-  "window-preferences.json",
-);
+const preferencesPath = join(desktopDirectory, "window-preferences.json");
 
 const windowPlan = [6, 8];
 const socketPollMillis = 5_000;

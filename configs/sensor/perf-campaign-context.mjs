@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-export const daemonHome = join(homedir(), ".cogwork");
+export const daemonHome = process.env.COGWORK_HOME || join(homedir(), ".cogwork");
+export const desktopDirectory = join(daemonHome, "desktop");
 export const campaignDirectory = join(homedir(), "campaign");
 export const manifestPath = join(campaignDirectory, "manifest.json");
 

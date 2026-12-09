@@ -4,7 +4,7 @@ import { Effect, Path } from "effect";
 
 import { type EngineCommand, resolveEngineCommand, resolveEngineShutdownBudgets } from "./engine-command";
 
-const socketPath = "/home/me/.cogwork/cogwork.sock";
+const diagnosticsDirectory = "/home/me/.cogwork";
 const drainGraceSeconds = (command: EngineCommand) =>
   Number(command.args[command.args.indexOf("--drain-grace") + 1]);
 
@@ -20,7 +20,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
   it.effect("starts development diagnostics before the CLI's tsx loader", () =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
-      const command = resolveEngineCommand(path, { socketPath, packaged: false, baseDir: "/repo" });
+      const command = resolveEngineCommand(path, { diagnosticsDirectory, packaged: false, baseDir: "/repo" });
 
       assert.strictEqual(command.command, "node");
       assert.deepStrictEqual(command.args, [
@@ -30,8 +30,6 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
         "/repo/apps/cli/node_modules/tsx/dist/cli.mjs",
         "/repo/apps/cli/src/main.ts",
         "daemon",
-        "--socket",
-        socketPath,
         "--drain-grace",
         "5",
       ]);
@@ -43,14 +41,13 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, {
-        socketPath,
+        diagnosticsDirectory,
         packaged: true,
         baseDir: "/Applications/cogwork.app/Contents/Resources",
       });
 
       assert.strictEqual(command.command, "node");
       assert.include(command.args, "/Applications/cogwork.app/Contents/Resources/engine/index.js");
-      assert.include(command.args, socketPath);
     }),
   );
 
@@ -58,7 +55,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, {
-        socketPath,
+        diagnosticsDirectory,
         packaged: true,
         baseDir: "/res",
         nodeBinary: "/opt/node/bin/node",
@@ -74,7 +71,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, {
-        socketPath,
+        diagnosticsDirectory,
         packaged: false,
         baseDir: "/repo",
         drainGraceSeconds: 30,
@@ -89,7 +86,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, {
-        socketPath,
+        diagnosticsDirectory,
         packaged: true,
         baseDir: "/res",
         performanceWorkspace: "cogwork",
@@ -104,7 +101,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const command = resolveEngineCommand(path, {
-        socketPath,
+        diagnosticsDirectory,
         packaged: false,
         baseDir: "/repo",
         profiling: true,

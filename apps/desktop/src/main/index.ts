@@ -1,3 +1,4 @@
+import { dataFolderSetting } from "@cogwork/contracts";
 import { makeLiveProcessProfiler, type ProcessProfileInput } from "@cogwork/process-diagnostics";
 import * as NodeChildProcessSpawner from "@effect/platform-node/NodeChildProcessSpawner";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
@@ -31,7 +32,7 @@ import {
 } from "electron";
 
 import appIdentity from "../../app-identity.json";
-import { defaultSocketPath } from "./daemon-paths";
+import { adoptDataFolder } from "./data-folder";
 import { resolveDesktopEnvironment } from "./desktop-environment";
 import {
   createDesktopNotifications,
@@ -59,7 +60,9 @@ import {
   type WindowPreferencesStoreService,
 } from "./window-preferences";
 
-startMainLogging();
+const dataFolder = adoptDataFolder();
+const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
+startMainLogging(path.join(dataFolder.desktop, "logs", "main.log"));
 
 const control = { quitting: false };
 
@@ -68,9 +71,8 @@ const requestQuit = () => {
   app.quit();
 };
 
-const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
-const socketPath = defaultSocketPath(path);
-const diagnosticsDirectory = path.dirname(socketPath);
+const socketPath = dataFolder.socket;
+const diagnosticsDirectory = dataFolder.root;
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
@@ -161,13 +163,13 @@ const makeSupervisorLayer = (
         command: () =>
           resolveEngineCommand(path, {
             ...overrides,
-            socketPath,
+            diagnosticsDirectory,
             packaged: app.isPackaged,
             baseDir,
             drainGraceSeconds: shutdown.drainGraceSeconds,
             profiling: windowPreferences.get().profiling,
           }),
-        environment,
+        environment: { ...environment, [dataFolderSetting]: dataFolder.root },
         socketPath,
         probe: isDaemonListening,
         awaitReachable: waitForDaemonListening,
