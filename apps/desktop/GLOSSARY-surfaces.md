@@ -45,7 +45,9 @@ _Avoid_: Detail tab, dynamic tab (the difference is the subject key, not that th
 The shell's mission-control home surface — live, queued, and recently-done work items as cards.
 Queued items stand in the order the scheduler will run them; below them, a collapsed **Waiting**
 group holds admitted items that fail a Trigger filter, each with the engine's reason. Clicking a
-card opens that item's tab in the side panel. It stays mission-control; there is no chat-first home.
+card opens that item's tab in the side panel. _Provisional:_ the chat becomes the main interface
+(ADR [0048](../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)),
+and [#1535](https://github.com/audio-dog/cogwork/issues/1535) decides where the Feed goes.
 _Avoid_: Dashboard, home screen, Board / Inbox (both deleted).
 
 **Waiting**:
