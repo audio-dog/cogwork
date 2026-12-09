@@ -4,7 +4,7 @@ import * as Command from "effect/cli/Command";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
-import { controlStoreFlag, daemonOrStore, socketFlag } from "./commands";
+import { daemonOrStore, withDataFolder } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
 import { formatOfflineStatus, formatStatus, formatStatusWithStore } from "./status";
 
@@ -33,11 +33,10 @@ const runStatus = Effect.fn("commands.runStatus")(function* (options: {
   ).pipe(Effect.flatMap(Console.log));
 });
 
-export const statusCommand = Command.make("status", {
-  socket: socketFlag,
-  controlStore: controlStoreFlag,
-}).pipe(
-  Command.withHandler(({ socket, controlStore }) =>
-    runStatus({ socketPath: socket, controlStorePath: controlStore }),
+export const statusCommand = Command.make("status").pipe(
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      runStatus({ socketPath: folder.socket, controlStorePath: folder.controlStore }),
+    ),
   ),
 );

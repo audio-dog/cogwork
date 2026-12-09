@@ -5,7 +5,7 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { overSocket, socketFlag } from "./commands";
+import { overSocket, withDataFolder } from "./commands";
 import { DaemonClient } from "./rpc";
 
 const runIdFlag = Flag.String("id").pipe(Flag.withDescription("Run id to inspect"));
@@ -63,15 +63,15 @@ const runEvents = Effect.fn("commands.runEvents")(
   (effect, options) => overSocket(effect, options.socketPath),
 );
 
-export const runsCommand = Command.make("runs", { socket: socketFlag }).pipe(
-  Command.withHandler(({ socket }) => runRuns({ socketPath: socket })),
+export const runsCommand = Command.make("runs").pipe(
+  Command.withHandler(withDataFolder((_input, folder) => runRuns({ socketPath: folder.socket }))),
 );
 
-export const metricsCommand = Command.make("metrics", { socket: socketFlag }).pipe(
+export const metricsCommand = Command.make("metrics").pipe(
   Command.withDescription("Dump live daemon metrics"),
-  Command.withHandler(({ socket }) => runMetrics({ socketPath: socket })),
+  Command.withHandler(withDataFolder((_input, folder) => runMetrics({ socketPath: folder.socket }))),
 );
 
-export const runEventsCommand = Command.make("run-events", { socket: socketFlag, id: runIdFlag }).pipe(
-  Command.withHandler(({ socket, id }) => runEvents({ socketPath: socket, id })),
+export const runEventsCommand = Command.make("run-events", { id: runIdFlag }).pipe(
+  Command.withHandler(withDataFolder(({ id }, folder) => runEvents({ socketPath: folder.socket, id }))),
 );

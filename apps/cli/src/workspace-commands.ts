@@ -6,13 +6,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 
-import { defaultSocketPath } from "./paths";
+import { withSocket } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
-
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
 
 const inputFlag = Flag.String("input").pipe(Flag.withDescription("One-time JSON registration input"));
 export const workspaceFlag = Flag.String("workspace").pipe(Flag.withDescription("WorkspaceId to manage"));
@@ -102,25 +97,23 @@ export const updateWorkspace = Effect.fn("workspace.update")(
   (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
-const registerCommand = Command.make("register", { socket: socketFlag, input: inputFlag }).pipe(
-  Command.withHandler(registerWorkspace),
+const registerCommand = Command.make("register", { input: inputFlag }).pipe(
+  Command.withHandler(withSocket(registerWorkspace)),
 );
 
-const deregisterCommand = Command.make("deregister", { socket: socketFlag, workspace: workspaceFlag }).pipe(
-  Command.withHandler(deregisterWorkspace),
+const deregisterCommand = Command.make("deregister", { workspace: workspaceFlag }).pipe(
+  Command.withHandler(withSocket(deregisterWorkspace)),
 );
 
 const updateCommand = Command.make("update", {
-  socket: socketFlag,
   workspace: workspaceFlag,
   input: inputFlag,
-}).pipe(Command.withHandler(updateWorkspace));
+}).pipe(Command.withHandler(withSocket(updateWorkspace)));
 
 const rebindCommand = Command.make("re-bind", {
-  socket: socketFlag,
   workspace: workspaceFlag,
   checkout: checkoutFlag,
-}).pipe(Command.withHandler(rebindWorkspace));
+}).pipe(Command.withHandler(withSocket(rebindWorkspace)));
 
 export const workspaceCommand = Command.make("workspace").pipe(
   Command.withSubcommands([registerCommand, updateCommand, deregisterCommand, rebindCommand]),

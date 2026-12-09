@@ -16,13 +16,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import {
-  type ControlStoreReadOptions,
-  controlStoreFlag,
-  currentControlStore,
-  overSocket,
-  socketFlag,
-} from "./commands";
+import { type ControlStoreReadOptions, currentControlStore, overSocket, withDataFolder } from "./commands";
 import { DaemonClient } from "./rpc";
 
 const contributionSettingArgument = Argument.String("contribution");
@@ -107,17 +101,15 @@ const changeContributionSetting = Effect.fn("commands.changeContributionSetting"
   (effect, options) => overSocket(effect, options.socketPath),
 );
 
-const contributionSettingsShowCommand = Command.make("show", {
-  socket: socketFlag,
-  controlStore: controlStoreFlag,
-}).pipe(
-  Command.withHandler(({ socket, controlStore }) =>
-    showContributionSettings({ socketPath: socket, controlStorePath: controlStore }),
+const contributionSettingsShowCommand = Command.make("show").pipe(
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      showContributionSettings({ socketPath: folder.socket, controlStorePath: folder.controlStore }),
+    ),
   ),
 );
 
 const contributionSettingOptions = {
-  socket: socketFlag,
   contribution: contributionSettingArgument,
   scope: contributionSettingScopeFlag,
   workspace: contributionSettingWorkspaceFlag,
@@ -127,14 +119,18 @@ const contributionSettingsSetCommand = Command.make("set", {
   ...contributionSettingOptions,
   value: contributionSettingValueArgument,
 }).pipe(
-  Command.withHandler(({ socket, value, ...options }) =>
-    changeContributionSetting({ socketPath: socket, ...options, value: Option.some(value) }),
+  Command.withHandler(
+    withDataFolder(({ value, ...options }, folder) =>
+      changeContributionSetting({ socketPath: folder.socket, ...options, value: Option.some(value) }),
+    ),
   ),
 );
 
 const contributionSettingsClearCommand = Command.make("clear", contributionSettingOptions).pipe(
-  Command.withHandler(({ socket, ...options }) =>
-    changeContributionSetting({ socketPath: socket, ...options, value: Option.none() }),
+  Command.withHandler(
+    withDataFolder((options, folder) =>
+      changeContributionSetting({ socketPath: folder.socket, ...options, value: Option.none() }),
+    ),
   ),
 );
 

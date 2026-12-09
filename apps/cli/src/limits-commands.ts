@@ -3,13 +3,7 @@ import * as Command from "effect/cli/Command";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
-import {
-  type ControlStoreReadOptions,
-  controlStoreFlag,
-  currentControlStore,
-  overSocket,
-  socketFlag,
-} from "./commands";
+import { type ControlStoreReadOptions, currentControlStore, overSocket, withDataFolder } from "./commands";
 import { DaemonClient } from "./rpc";
 import { formatDaemonLimits } from "./status";
 
@@ -45,20 +39,22 @@ const setLimit = Effect.fn("commands.setLimit")(
   (effect, options) => overSocket(effect, options.socketPath),
 );
 
-const limitsShowCommand = Command.make("show", {
-  socket: socketFlag,
-  controlStore: controlStoreFlag,
-}).pipe(
-  Command.withHandler(({ socket, controlStore }) =>
-    showLimits({ socketPath: socket, controlStorePath: controlStore }),
+const limitsShowCommand = Command.make("show").pipe(
+  Command.withHandler(
+    withDataFolder((_input, folder) =>
+      showLimits({ socketPath: folder.socket, controlStorePath: folder.controlStore }),
+    ),
   ),
 );
 
 const limitsSetCommand = Command.make("set", {
-  socket: socketFlag,
   limit: daemonLimitKeyArgument,
   value: daemonLimitValueArgument,
-}).pipe(Command.withHandler(({ socket, limit, value }) => setLimit({ socketPath: socket, limit, value })));
+}).pipe(
+  Command.withHandler(
+    withDataFolder(({ limit, value }, folder) => setLimit({ socketPath: folder.socket, limit, value })),
+  ),
+);
 
 export const limitsCommand = Command.make("limits").pipe(
   Command.withSubcommands([limitsShowCommand, limitsSetCommand]),

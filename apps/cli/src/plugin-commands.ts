@@ -1,17 +1,11 @@
 import type { PluginMutationResult } from "@cogwork/contracts";
 import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
-import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 
-import { defaultSocketPath } from "./paths";
+import { withDataFolder } from "./commands";
 import { clientLayer, DaemonClient } from "./rpc";
-
-const socketFlag = Flag.String("socket").pipe(
-  Flag.withDescription("Path to the daemon control socket"),
-  Flag.withDefault(defaultSocketPath),
-);
 
 const pluginIdArgument = Argument.String("plugin-id");
 
@@ -36,16 +30,15 @@ const mutatePlugin = Effect.fn("plugin.mutate")(
   (effect, options) => effect.pipe(Effect.provide(clientLayer(options.socket))),
 );
 
-const installCommand = Command.make("install", {
-  socket: socketFlag,
-  pluginId: pluginIdArgument,
-}).pipe(Command.withHandler((options) => mutatePlugin({ ...options, operation: "install" })));
-
-const uninstallCommand = Command.make("uninstall", {
-  socket: socketFlag,
-  pluginId: pluginIdArgument,
-}).pipe(Command.withHandler((options) => mutatePlugin({ ...options, operation: "uninstall" })));
+const pluginMutationCommand = (operation: "install" | "uninstall") =>
+  Command.make(operation, {
+    pluginId: pluginIdArgument,
+  }).pipe(
+    Command.withHandler(
+      withDataFolder(({ pluginId }, folder) => mutatePlugin({ socket: folder.socket, pluginId, operation })),
+    ),
+  );
 
 export const pluginCommand = Command.make("plugin").pipe(
-  Command.withSubcommands([installCommand, uninstallCommand]),
+  Command.withSubcommands([pluginMutationCommand("install"), pluginMutationCommand("uninstall")]),
 );

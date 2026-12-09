@@ -25,7 +25,7 @@ import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-import { controlStoreFlag, currentControlStore, overSocket, socketFlag } from "./commands";
+import { currentControlStore, overSocket, withDataFolder } from "./commands";
 import { DaemonClient } from "./rpc";
 import { terminalLine } from "./terminal-text";
 
@@ -175,21 +175,20 @@ const changeOperationSetting = Effect.fn("commands.changeOperationSetting")(
 );
 
 const operationSettingsShowCommand = Command.make("show", {
-  socket: socketFlag,
-  controlStore: controlStoreFlag,
   workspace: operationSettingWorkspaceFlag,
 }).pipe(
-  Command.withHandler(({ socket, controlStore, workspace }) =>
-    showOperationSettings({
-      socketPath: socket,
-      controlStorePath: controlStore,
-      workspace,
-    }),
+  Command.withHandler(
+    withDataFolder(({ workspace }, folder) =>
+      showOperationSettings({
+        socketPath: folder.socket,
+        controlStorePath: folder.controlStore,
+        workspace,
+      }),
+    ),
   ),
 );
 
 const operationSettingOptions = {
-  socket: socketFlag,
   setting: operationSettingArgument,
   scope: operationSettingScopeFlag,
   workspace: operationSettingWorkspaceFlag,
@@ -199,14 +198,18 @@ const operationSettingsSetCommand = Command.make("set", {
   ...operationSettingOptions,
   value: operationSettingValueArgument,
 }).pipe(
-  Command.withHandler(({ socket, value, ...options }) =>
-    changeOperationSetting({ socketPath: socket, ...options, value: Option.some(value) }),
+  Command.withHandler(
+    withDataFolder(({ value, ...options }, folder) =>
+      changeOperationSetting({ socketPath: folder.socket, ...options, value: Option.some(value) }),
+    ),
   ),
 );
 
 const operationSettingsClearCommand = Command.make("clear", operationSettingOptions).pipe(
-  Command.withHandler(({ socket, ...options }) =>
-    changeOperationSetting({ socketPath: socket, ...options, value: Option.none() }),
+  Command.withHandler(
+    withDataFolder((options, folder) =>
+      changeOperationSetting({ socketPath: folder.socket, ...options, value: Option.none() }),
+    ),
   ),
 );
 

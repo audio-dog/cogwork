@@ -19,7 +19,7 @@ import * as RpcClient from "effect/rpc/RpcClient";
 import type { RpcClientError } from "effect/rpc/RpcClientError";
 import * as Schema from "effect/Schema";
 
-import { socketFlag } from "./commands";
+import { withDataFolder } from "./commands";
 import { clientLayer } from "./rpc";
 import { terminalLine } from "./terminal-text";
 import { workspaceFlag } from "./workspace-commands";
@@ -101,11 +101,10 @@ const yesFlag = Flag.Boolean("yes").pipe(
 );
 
 export const startOverCommand = Command.make("start-over", {
-  socket: socketFlag,
   workspace: workspaceFlag,
   item: itemArgument,
   yes: yesFlag,
 }).pipe(
   Command.withDescription("Delete what cogwork knows about a work item so its Triggers admit it again"),
-  Command.withHandler(runStartOver),
+  Command.withHandler(withDataFolder((input, folder) => runStartOver({ ...input, socket: folder.socket }))),
 );
