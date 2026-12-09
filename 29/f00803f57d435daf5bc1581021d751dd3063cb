@@ -1,0 +1,14 @@
+apps/cli/src/platform-setup-sandbox.test.ts
+  h_46518a29d4dd91 288,293-294
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "29f00803f57d435daf5bc1581021d751dd3063cb",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
