@@ -23,6 +23,10 @@ skills-lock.json
 packages/*/.agents/skills/drizzle*
 packages/*/.claude/
 
+# Results of `pnpm scenarios` and `pnpm scenarios:prove`
+/packages/scenarios/test-results/
+/packages/scenarios/.prove/
+
 .DS_Store
 *.log
 .turbo

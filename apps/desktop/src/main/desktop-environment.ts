@@ -16,6 +16,9 @@ const loginShellTimeout = "5 seconds";
 const launchctlTimeout = "2 seconds";
 const processTerminateGrace = "1 second";
 const outputLimit = 65_536;
+// A launcher that gives the complete environment sets this to "1". VS Code has the same rule: it
+// reads no shell environment when its own CLI started it.
+const skipLoginShellSetting = "COGWORK_SKIP_LOGIN_SHELL";
 const startMarker = "__COGWORK_PATH_START__";
 const endMarker = "__COGWORK_PATH_END__";
 const printPathCommand = [
@@ -171,6 +174,7 @@ export const resolveDesktopEnvironment = Effect.fn("DesktopEnvironment.resolve")
   input: DesktopEnvironmentInput,
 ) {
   if (input.platform !== "darwin" && input.platform !== "linux") return input.inherited;
+  if (input.inherited[skipLoginShellSetting] === "1") return input.inherited;
   const loginPath = yield* readLoginPath(input);
   if (loginPath || input.platform === "linux") return withPath(input.inherited, loginPath);
   const launchctlPath = yield* readLaunchctlPath();
