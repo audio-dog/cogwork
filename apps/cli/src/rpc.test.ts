@@ -1,4 +1,5 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import { assert, describe, it, layer } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -25,6 +26,7 @@ import { TestClock } from "effect/testing";
 import { defaultSocketPath } from "./paths";
 import {
   DaemonRpcTimeout,
+  DaemonSocketInUse,
   daemonRpcDeadline,
   daemonRpcDeadlineLayer,
   makeDaemonClient,
@@ -174,6 +176,13 @@ const socketTestLayer = <E, R>(fixtureLayer: Layer.Layer<SocketFixture, E, R>) =
       transportLayer(socketPath).pipe(Layer.provide(RpcSerialization.layerNdjson)),
     ),
   ).pipe(Layer.provideMerge(fixtureLayer), Layer.provideMerge(NodeServices.layer));
+
+const acceptsConnections = (socketPath: string) =>
+  NodeSocket.makeNet({ path: socketPath }).pipe(
+    Effect.flatMap((socket) => Effect.scoped(socket.reader)),
+    Effect.as(true),
+    Effect.orElseSucceed(() => false),
+  );
 
 const withTransport = <A, E, R>(socketPath: string, effect: Effect.Effect<A, E, R>) =>
   effect.pipe(
@@ -382,6 +391,39 @@ describe("daemon socket", () => {
       assert.isFalse(yield* fs.exists(socketPath));
 
       yield* withTransport(socketPath, Effect.void);
+    }).pipe(Effect.provide(Layer.provideMerge(SocketFixture.layer, NodeServices.layer))),
+  );
+
+  it.effect("refuses to take the socket of a daemon that still listens on it", () =>
+    Effect.gen(function* () {
+      const { socketPath } = yield* SocketFixture;
+
+      yield* withTransport(
+        socketPath,
+        Effect.gen(function* () {
+          const error = yield* Effect.flip(withTransport(socketPath, Effect.void));
+
+          assert.instanceOf(error, DaemonSocketInUse);
+          assert.include(error.message, socketPath);
+          assert.isTrue(yield* acceptsConnections(socketPath));
+        }),
+      );
+    }).pipe(Effect.provide(Layer.provideMerge(SocketFixture.layer, NodeServices.layer))),
+  );
+
+  it.effect("replaces a socket file that no daemon listens on", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { socketPath } = yield* SocketFixture;
+      const boundPath = `${socketPath}.bound`;
+      yield* withTransport(boundPath, fs.rename(boundPath, socketPath));
+      assert.strictEqual((yield* fs.stat(socketPath)).type, "Socket");
+      assert.isFalse(yield* acceptsConnections(socketPath));
+
+      yield* withTransport(
+        socketPath,
+        Effect.map(acceptsConnections(socketPath), (accepts) => assert.isTrue(accepts)),
+      );
     }).pipe(Effect.provide(Layer.provideMerge(SocketFixture.layer, NodeServices.layer))),
   );
 });

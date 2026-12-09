@@ -11,15 +11,20 @@ import {
 import { assert, describe, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Metric from "effect/Metric";
+import type { PlatformError } from "effect/PlatformError";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import { Coordination } from "./coordination";
+import * as Daemon from "./daemon";
 import {
   enableGithubCodingPipeline,
+  Fixture,
   harnessName,
   runner,
   startHeartbeats,
@@ -87,16 +92,18 @@ const issueRun = (id: string, status: RunRecord["status"], startedAtMillis: numb
 
 const blockedRun = () => {
   const started = Deferred.makeUnsafe<void>();
+  const stopped = Deferred.makeUnsafe<void>();
   const harnessRunner = {
     ...runner,
     run: () =>
       Stream.fromEffect(
         Deferred.succeed(started, undefined).pipe(
           Effect.andThen(Deferred.await(Deferred.makeUnsafe<never>())),
+          Effect.onInterrupt(() => Deferred.succeed(stopped, undefined)),
         ),
       ),
   };
-  return { started, layer: testLayer({ harnessRunner }) };
+  return { started, stopped, layer: testLayer({ harnessRunner }) };
 };
 
 const keepsJobClaim = (scenario: ReturnType<typeof blockedRun>) =>
@@ -112,7 +119,64 @@ const keepsJobClaim = (scenario: ReturnType<typeof blockedRun>) =>
     assert.isTrue((yield* (yield* Coordination).read(issue)).claimedByUs);
   }).pipe(Effect.provide(scenario.layer), Effect.scoped);
 
+const stopWithJobInFlight = (
+  scenario: ReturnType<typeof blockedRun>,
+  stop: (
+    daemon: Fiber.Fiber<unknown, unknown>,
+  ) => Effect.Effect<unknown, PlatformError, FileSystem.FileSystem | Fixture>,
+) =>
+  Effect.gen(function* () {
+    const { rpc, workspace } = yield* enableGithubCodingPipeline();
+    const coordination = yield* Coordination;
+    const issue = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1") });
+    yield* rpc.SetScheduling({ desired: "running" });
+    const daemon = yield* Daemon.heartbeats({
+      pollIntervalMillis: 60_000,
+      drain: { graceMillis: 0, abort: Deferred.await(Deferred.makeUnsafe<void>()) },
+    }).pipe(Effect.forkScoped);
+    yield* TestClock.adjust("1 second");
+    yield* Deferred.await(scenario.started);
+    const claimBefore = (yield* coordination.read(issue)).claim;
+    assert.isNotNull(claimBefore);
+
+    yield* stop(daemon);
+    yield* Fiber.await(daemon);
+
+    return {
+      jobStopped: yield* Deferred.isDone(scenario.stopped),
+      claimBefore,
+      claimAfter: (yield* coordination.read(issue)).claim,
+    };
+  }).pipe(Effect.provide(scenario.layer), Effect.scoped);
+
+const takeOverDaemonLock = Effect.fn("DaemonCompositionTest.takeOverDaemonLock")(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const { controlStorePath } = yield* Fixture;
+  yield* fs.remove(`${controlStorePath}.daemon.lock`, { recursive: true });
+});
+
 describe("daemon composition", () => {
+  it.effect("stops its job and keeps its Claim in the store when the Daemon lock is lost", () =>
+    Effect.gen(function* () {
+      const { jobStopped, claimBefore, claimAfter } = yield* stopWithJobInFlight(
+        blockedRun(),
+        takeOverDaemonLock,
+      );
+
+      assert.isTrue(jobStopped);
+      assert.deepStrictEqual(claimAfter, claimBefore);
+    }),
+  );
+
+  it.effect("stops its job and releases its Claim when the daemon stops with its lock", () =>
+    Effect.gen(function* () {
+      const { jobStopped, claimAfter } = yield* stopWithJobInFlight(blockedRun(), Fiber.interrupt);
+
+      assert.isTrue(jobStopped);
+      assert.isNull(claimAfter);
+    }),
+  );
+
   it.effect("marks a Run the stopped daemon left running as crashed", () =>
     Effect.gen(function* () {
       const ledger = yield* RunLedger.RunLedger;

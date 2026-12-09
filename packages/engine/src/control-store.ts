@@ -411,6 +411,11 @@ export const controlStoreClientLayer = (storePath: string, options: ControlStore
     ),
   );
 
+export const setConnectionReadOnly = Effect.fn("ControlStore.setConnectionReadOnly")(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  yield* sql`PRAGMA query_only = ON`;
+});
+
 const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
   (storePath: string, options: ControlStoreClientOptions) =>
     withSchemaPreflightLock(

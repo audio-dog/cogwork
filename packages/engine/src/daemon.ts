@@ -2,6 +2,7 @@ import { DaemonRpcs, localOwner, Principal, PrincipalMiddleware } from "@cogwork
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
@@ -10,7 +11,8 @@ import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as RpcServer from "effect/rpc/RpcServer";
 import * as Schedule from "effect/Schedule";
 
-import { ControlStore } from "./control-store";
+import { ControlStore, setConnectionReadOnly } from "./control-store";
+import { type ControlStoreBootError, DaemonLock, daemonLockLayer } from "./control-store-boot";
 import type { ActiveClaim } from "./coordination";
 import { checkStackedOnPullRequests } from "./coordination-stacked-on";
 import { recoverCrashedRuns, sweepUnheldClaims } from "./crash-recovery";
@@ -40,6 +42,7 @@ export const serverLayer = <E, R>(adapters: HostAdapters<E, R>) =>
     Layer.provide(serializationLayer),
     Layer.provideMerge(engineLayer(adapters)),
     Layer.provide(FetchHttpClient.layer),
+    Layer.provideMerge(daemonLockLayer(adapters.controlStorePath)),
   );
 
 const continueAfterHeartbeatFailure = <A, E, R>(effect: Effect.Effect<A, E, R>, message: string) =>
@@ -119,7 +122,30 @@ const operationalHeartbeats = (options: HeartbeatOptions) =>
     controlStore.health === "unavailable" ? awaitHeartbeatInterruption() : activeHeartbeats(options),
   );
 
+const readOnlyOnLoss = (lost: Effect.Effect<never, ControlStoreBootError>) =>
+  lost.pipe(
+    Effect.tapError(() =>
+      continueAfterHeartbeatFailure(
+        setConnectionReadOnly(),
+        "Control store connection did not become read-only",
+      ),
+    ),
+    Effect.forkChild({ startImmediately: true }),
+  );
+
 export const heartbeats = (options: HeartbeatOptions) =>
-  Effect.all([operationalHeartbeats(options), reportDaemonProcessHealth, performanceRegressionHeartbeat()], {
-    concurrency: "unbounded",
+  Effect.gen(function* () {
+    const lost = Fiber.join(yield* readOnlyOnLoss((yield* DaemonLock).lost));
+    const drain = {
+      ...options.drain,
+      abort: options.drain.abort.pipe(Effect.raceFirst(lost), Effect.ignore),
+    };
+    return yield* Effect.all(
+      [
+        operationalHeartbeats({ ...options, drain }),
+        reportDaemonProcessHealth,
+        performanceRegressionHeartbeat(),
+      ],
+      { concurrency: "unbounded" },
+    ).pipe(Effect.raceFirst(lost));
   });
