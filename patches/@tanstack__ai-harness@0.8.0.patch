@@ -1,0 +1,468 @@
+diff --git a/dist/esm/commands.d.ts b/dist/esm/commands.d.ts
+index dad0b5d83e78b25bf7d7aabc74a9a9b5cd82757b..8dd1a7d409c91a02fae2eab2fc975a91277ef9be 100644
+--- a/dist/esm/commands.d.ts
++++ b/dist/esm/commands.d.ts
+@@ -31,14 +31,16 @@ export interface Question<TSchema extends SchemaInput | undefined = undefined> {
+      */
+     signal?: AbortSignal;
+     /**
+-     * A live wait of a tool call, by its name: the harness keeps the answer
+-     * in the memory of this host, so the host keeps the session while it
+-     * waits. Only an MCP elicitation (`'mcp-elicitation'`) asks this way. The
+-     * wait belongs to `run`, the run of the tool call: its user may answer,
+-     * and the wait ends `cancelled` when that run stops.
++     * A live wait, by its name: the harness keeps the answer in the memory
++     * of this host, so the host keeps the session while it waits. Only an
++     * MCP elicitation (`'mcp-elicitation'`) and a request of the adapter of
++     * a turn (`'adapter-request'`, a coding-agent CLI that asks for an
++     * approval or an answer) ask this way. The wait belongs to `run`, the
++     * run of the tool call or of the turn: its user may answer, and the wait
++     * ends `cancelled` when that run stops.
+      */
+     live?: {
+-        name: 'mcp-elicitation';
++        name: 'mcp-elicitation' | 'adapter-request';
+         run: RunContext;
+     };
+ }
+diff --git a/dist/esm/session/base.d.ts b/dist/esm/session/base.d.ts
+index af635fe3a01962bf4e05e3de56896d47194f9088..5212101dfa0c9c4f3afad4fc0aec2c21b7debdc6 100644
+--- a/dist/esm/session/base.d.ts
++++ b/dist/esm/session/base.d.ts
+@@ -182,6 +182,12 @@ export declare abstract class SessionBase<THarness extends AnyHarness = AnyHarne
+     }>;
+     protected readonly queue: Array<QueuedTurn>;
+     protected readonly steerQueue: Array<WaitingSteer>;
++    /**
++     * Gives the waiting steers to the adapter of the running turn, while
++     * that adapter takes input during its turn (see `liveTurn`). Call it
++     * after a steer goes on `steerQueue`.
++     */
++    protected liveSteers: (() => void) | undefined;
+     /**
+      * Waiting steers with an abort request. An id lands here before the abort
+      * append, so a join that runs during that append skips the steer.
+diff --git a/dist/esm/session/base.js b/dist/esm/session/base.js
+index db55403516f94513ea55a1f9ed7ca041bd92cf63..ba1e93031edf95f02c692e5874acd1774b7cede1 100644
+--- a/dist/esm/session/base.js
++++ b/dist/esm/session/base.js
+@@ -230,6 +230,12 @@ var SessionBase = class {
+ 	queue = [];
+ 	steerQueue = [];
+ 	/**
++	* Gives the waiting steers to the adapter of the running turn, while
++	* that adapter takes input during its turn (see `liveTurn`). Call it
++	* after a steer goes on `steerQueue`.
++	*/
++	liveSteers;
++	/**
+ 	* Waiting steers with an abort request. An id lands here before the abort
+ 	* append, so a join that runs during that append skips the steer.
+ 	*/
+diff --git a/dist/esm/session/harness-session.js b/dist/esm/session/harness-session.js
+index e03f2cb05530fdf8a78d4165202e9ec4d648edd2..5eb1ae30c3021172eaddb4bc6a6fcf9b1a60d962 100644
+--- a/dist/esm/session/harness-session.js
++++ b/dist/esm/session/harness-session.js
+@@ -796,6 +796,7 @@ var SessionImpl = class extends SessionTurn {
+ 				};
+ 				if (input.delivery === "steer" && this.activeTurn) {
+ 					this.steerQueue.push(steer);
++					this.liveSteers?.();
+ 					continue;
+ 				}
+ 				this.enqueueTurn(this.steerTurn(steer));
+diff --git a/dist/esm/session/requests.js b/dist/esm/session/requests.js
+index 96ad6208e89b954259f7c1b7f2d6e784ce82feb3..0cea1aa702f65ec99a93d7e30f7c5acd473820f1 100644
+--- a/dist/esm/session/requests.js
++++ b/dist/esm/session/requests.js
+@@ -148,6 +148,7 @@ var SessionRequests = class extends SessionState {
+ 					...sent
+ 				});
+ 				this.publishQueued(inputId, "steer");
++				this.liveSteers?.();
+ 				return;
+ 			}
+ 			this.enqueueTurn({
+@@ -659,8 +660,10 @@ var SessionRequests = class extends SessionState {
+ 		if (this.waitingInputs().find((input) => input.inputId === target)?.delivery !== delivery) {
+ 			const taken = this.takeWaiting(target);
+ 			if (!taken) return this.reject(inputId, "not_waiting");
+-			if (delivery === "steer" && this.activeTurn) this.steerQueue.push(taken);
+-			else this.enqueueTurn(this.steerTurn(taken));
++			if (delivery === "steer" && this.activeTurn) {
++				this.steerQueue.push(taken);
++				this.liveSteers?.();
++			} else this.enqueueTurn(this.steerTurn(taken));
+ 		}
+ 		await this.applyControl(inputId, {
+ 			type: "harness.input.delivery",
+diff --git a/dist/esm/session/turn-parts.d.ts b/dist/esm/session/turn-parts.d.ts
+index d6012fbc06f3070daa67ef449634c04efe14b881..add51df99eaa54f0390aabbf6d01be6cf5706051 100644
+--- a/dist/esm/session/turn-parts.d.ts
++++ b/dist/esm/session/turn-parts.d.ts
+@@ -205,6 +205,30 @@ export declare abstract class SessionTurnParts<THarness extends AnyHarness = Any
+     protected steering(ephemeral: Array<ModelMessage>, routed?: {
+         operationId: string;
+     }): AnyChatMiddleware;
++    /**
++     * Middleware that gives the adapter of the turn `operationId` a live
++     * turn (`LiveTurnCapability`). It is for an adapter whose one model call
++     * is a full agent turn (a coding-agent CLI), so `steering` never runs
++     * during its work.
++     *
++     * - A steer goes to the adapter when it comes, as soon as the adapter
++     *   takes steers (`onSteer`). An adapter that takes none never asks, and
++     *   the steers wait for `steering`, as before.
++     * - A request of the adapter (an approval, a question) is a live wait of
++     *   the turn `run`. The turn stays open, and `answer` ends the wait.
++     */
++    protected liveTurn(operationId: string, run: RunContext): AnyChatMiddleware;
++    /**
++     * Give the waiting steers to the adapter of the running turn
++     * `operationId`, as far as `claimJoins` lets them. Each one joins the turn
++     * after the adapter has it: one append commits its message and its join
++     * record. A steer that the adapter refuses stays in the queue.
++     *
++     * A steer can leave the queue while a delivery waits: the model call
++     * ends and `joinSteers` takes it for the next call, or its sender takes
++     * it back. That steer is not stored here.
++     */
++    private deliverSteers;
+     /**
+      * Queued steers join the running turn `operationId` in admission order, as
+      * far as `claimJoins` lets them. `turn.onJoin` adds its messages after
+diff --git a/dist/esm/session/turn-parts.js b/dist/esm/session/turn-parts.js
+index b184827a361c30b9a0bbe1b0b1145b8637b6093d..3b38e4b91c816147c49fa4a4d4de991fccfb4ebf 100644
+--- a/dist/esm/session/turn-parts.js
++++ b/dist/esm/session/turn-parts.js
+@@ -1,4 +1,5 @@
+ import { LogRecordsCapability, chat, convertSchemaToJsonSchema, isStandardSchema, provideLogRecords, validateJsonSchema, validateWithStandardSchema } from "@tanstack/ai";
++import { provideLiveTurn } from "@tanstack/ai/adapter-internals";
+ import { bindDurable, createToolStep } from "../durable-tool.js";
+ import { expiryOf } from "../waits.js";
+ import { errorsOnlyDebug } from "../logger.js";
+@@ -650,6 +651,87 @@ var SessionTurnParts = class extends SessionRequests {
+ 		};
+ 	}
+ 	/**
++	* Middleware that gives the adapter of the turn `operationId` a live
++	* turn (`LiveTurnCapability`). It is for an adapter whose one model call
++	* is a full agent turn (a coding-agent CLI), so `steering` never runs
++	* during its work.
++	*
++	* - A steer goes to the adapter when it comes, as soon as the adapter
++	*   takes steers (`onSteer`). An adapter that takes none never asks, and
++	*   the steers wait for `steering`, as before.
++	* - A request of the adapter (an approval, a question) is a live wait of
++	*   the turn `run`. The turn stays open, and `answer` ends the wait.
++	*/
++	liveTurn(operationId, run) {
++		return {
++			name: "harness:live-turn",
++			setup: (ctx) => {
++				provideLiveTurn(ctx, {
++					onSteer: (deliver) => {
++						let last = Promise.resolve();
++						const flush = () => {
++							last = last.then(() => this.deliverSteers(operationId, deliver)).catch((error) => this.warnSession("harness:live-turn", error));
++						};
++						this.liveSteers = flush;
++						flush();
++						return () => {
++							if (this.liveSteers === flush) this.liveSteers = void 0;
++						};
++					},
++					request: ({ message, schema, signal }) => this.ask({
++						message,
++						...schema ? { schema } : {},
++						...signal ? { signal } : {},
++						live: {
++							name: "adapter-request",
++							run
++						}
++					})
++				});
++			}
++		};
++	}
++	/**
++	* Give the waiting steers to the adapter of the running turn
++	* `operationId`, as far as `claimJoins` lets them. Each one joins the turn
++	* after the adapter has it: one append commits its message and its join
++	* record. A steer that the adapter refuses stays in the queue.
++	*
++	* A steer can leave the queue while a delivery waits: the model call
++	* ends and `joinSteers` takes it for the next call, or its sender takes
++	* it back. That steer is not stored here.
++	*/
++	async deliverSteers(operationId, deliver) {
++		if (this.activeTurn?.id !== operationId) return;
++		const count = await this.claimJoins();
++		const steers = this.steerQueue.slice(0, count);
++		try {
++			const hostInput = this.operationInputs.get(operationId);
++			for (const steer of steers) {
++				if (!this.steerQueue.includes(steer)) continue;
++				await deliver({ content: steer.message });
++				if (!this.steerQueue.includes(steer)) continue;
++				await this.writer.commit({
++					messages: [...this.writer.state.messages, {
++						id: inputMessageId(steer.inputId),
++						role: "user",
++						content: steer.message,
++						...steer.wake ? { metadata: WAKE_METADATA } : {}
++					}],
++					records: hostInput ? [{
++						type: "harness.input.joined",
++						inputId: steer.inputId,
++						into: hostInput
++					}] : []
++				});
++				this.steerQueue.splice(this.steerQueue.indexOf(steer), 1);
++				this.join(operationId, steer);
++			}
++		} finally {
++			for (const steer of steers) this.joining.delete(steer.inputId);
++		}
++	}
++	/**
+ 	* Queued steers join the running turn `operationId` in admission order, as
+ 	* far as `claimJoins` lets them. `turn.onJoin` adds its messages after
+ 	* theirs. One append commits the engine's `messages`, the steer messages,
+diff --git a/dist/esm/session/turn.js b/dist/esm/session/turn.js
+index 9eacbb7ad681ab643b83ad0adc3ed6b3b8e8c8c7..d14814c205e0801470754d62dcfa3c79dbf7f712 100644
+--- a/dist/esm/session/turn.js
++++ b/dist/esm/session/turn.js
+@@ -744,6 +744,7 @@ var SessionTurn = class extends SessionAgents {
+ 							checkpoint,
+ 							truncationMiddleware(this.harness.durability?.truncatedToolResult),
+ 							...rootBag || isToolTurn ? [] : [this.steering(ephemeral)],
++							...rootBag || isToolTurn ? [] : [this.liveTurn(operation.id, run)],
+ 							resetCut,
+ 							this.usageCounter(operation, sender),
+ 							this.toolCallTracker(operation),
+diff --git a/src/commands.ts b/src/commands.ts
+index 7579a80fefe39c6da1350c0786b445e9825f90a6..0bea317ceaec5f6c27a8db79325fdfaf408a71b2 100644
+--- a/src/commands.ts
++++ b/src/commands.ts
+@@ -41,13 +41,15 @@ export interface Question<TSchema extends SchemaInput | undefined = undefined> {
+    */
+   signal?: AbortSignal
+   /**
+-   * A live wait of a tool call, by its name: the harness keeps the answer
+-   * in the memory of this host, so the host keeps the session while it
+-   * waits. Only an MCP elicitation (`'mcp-elicitation'`) asks this way. The
+-   * wait belongs to `run`, the run of the tool call: its user may answer,
+-   * and the wait ends `cancelled` when that run stops.
++   * A live wait, by its name: the harness keeps the answer in the memory
++   * of this host, so the host keeps the session while it waits. Only an
++   * MCP elicitation (`'mcp-elicitation'`) and a request of the adapter of
++   * a turn (`'adapter-request'`, a coding-agent CLI that asks for an
++   * approval or an answer) ask this way. The wait belongs to `run`, the
++   * run of the tool call or of the turn: its user may answer, and the wait
++   * ends `cancelled` when that run stops.
+    */
+-  live?: { name: 'mcp-elicitation'; run: RunContext }
++  live?: { name: 'mcp-elicitation' | 'adapter-request'; run: RunContext }
+ }
+ 
+ export type AnswerOf<TSchema> = TSchema extends SchemaInput
+diff --git a/src/session/base.ts b/src/session/base.ts
+index e6e26779f9c6004bc166bb8c088702f4b1e46c52..5b82c677f552378766f63972d5f032996c9a8310 100644
+--- a/src/session/base.ts
++++ b/src/session/base.ts
+@@ -377,6 +377,12 @@ export abstract class SessionBase<THarness extends AnyHarness = AnyHarness> {
+   >()
+   protected readonly queue: Array<QueuedTurn> = []
+   protected readonly steerQueue: Array<WaitingSteer> = []
++  /**
++   * Gives the waiting steers to the adapter of the running turn, while
++   * that adapter takes input during its turn (see `liveTurn`). Call it
++   * after a steer goes on `steerQueue`.
++   */
++  protected liveSteers: (() => void) | undefined
+   /**
+    * Waiting steers with an abort request. An id lands here before the abort
+    * append, so a join that runs during that append skips the steer.
+diff --git a/src/session/harness-session.ts b/src/session/harness-session.ts
+index 8ecbbc19aa5688882922a1b110eac3c98c9dd5a0..235b254d5a047bb180d3ab58b79d7d591095421f 100644
+--- a/src/session/harness-session.ts
++++ b/src/session/harness-session.ts
+@@ -1217,6 +1217,7 @@ export class SessionImpl<THarness extends AnyHarness = AnyHarness>
+         // Else it runs as its own turn, as `steer()` does when no turn runs.
+         if (input.delivery === 'steer' && this.activeTurn) {
+           this.steerQueue.push(steer)
++          this.liveSteers?.()
+           continue
+         }
+         this.enqueueTurn(this.steerTurn(steer))
+diff --git a/src/session/requests.ts b/src/session/requests.ts
+index 1547c8cb93b755c9e23cae927c575ab141d8a901..efbccb7f763c184e2221caa73ff94659b283bfb5 100644
+--- a/src/session/requests.ts
++++ b/src/session/requests.ts
+@@ -325,6 +325,7 @@ export abstract class SessionRequests<
+               ...sent,
+             })
+             this.publishQueued(inputId, 'steer')
++            this.liveSteers?.()
+             return
+           }
+           this.enqueueTurn({
+@@ -1047,8 +1048,10 @@ export abstract class SessionRequests<
+     if (current?.delivery !== delivery) {
+       const taken = this.takeWaiting(target)
+       if (!taken) return this.reject(inputId, 'not_waiting')
+-      if (delivery === 'steer' && this.activeTurn) this.steerQueue.push(taken)
+-      else this.enqueueTurn(this.steerTurn(taken))
++      if (delivery === 'steer' && this.activeTurn) {
++        this.steerQueue.push(taken)
++        this.liveSteers?.()
++      } else this.enqueueTurn(this.steerTurn(taken))
+     }
+     await this.applyControl(inputId, {
+       type: 'harness.input.delivery',
+diff --git a/src/session/turn-parts.ts b/src/session/turn-parts.ts
+index 43f6a61db8675f9a2f07ffdf10fc719b942637e8..0f33d0804e5a6cccab51ba214be79835cd06df9b 100644
+--- a/src/session/turn-parts.ts
++++ b/src/session/turn-parts.ts
+@@ -7,6 +7,7 @@ import {
+   validateJsonSchema,
+   validateWithStandardSchema,
+ } from '@tanstack/ai'
++import { provideLiveTurn } from '@tanstack/ai/adapter-internals'
+ import { bindDurable, createToolStep } from '../durable-tool'
+ import { expiryOf } from '../waits'
+ import { errorsOnlyDebug } from '../logger'
+@@ -42,6 +43,7 @@ import type {
+   SchemaInput,
+   ToolExecutionContext,
+ } from '@tanstack/ai'
++import type { LiveTurnSteer } from '@tanstack/ai/adapter-internals'
+ import type { LogRecord } from '@tanstack/ai-persistence'
+ import type { DurableBind, StepQuestion } from '../durable-tool'
+ import type { WaitState } from '../log-records'
+@@ -938,6 +940,107 @@ export abstract class SessionTurnParts<
+     }
+   }
+ 
++  /**
++   * Middleware that gives the adapter of the turn `operationId` a live
++   * turn (`LiveTurnCapability`). It is for an adapter whose one model call
++   * is a full agent turn (a coding-agent CLI), so `steering` never runs
++   * during its work.
++   *
++   * - A steer goes to the adapter when it comes, as soon as the adapter
++   *   takes steers (`onSteer`). An adapter that takes none never asks, and
++   *   the steers wait for `steering`, as before.
++   * - A request of the adapter (an approval, a question) is a live wait of
++   *   the turn `run`. The turn stays open, and `answer` ends the wait.
++   */
++  protected liveTurn(operationId: string, run: RunContext): AnyChatMiddleware {
++    return {
++      name: 'harness:live-turn',
++      setup: (ctx) => {
++        provideLiveTurn(ctx, {
++          onSteer: (deliver) => {
++            // One delivery at a time, in admission order.
++            let last: Promise<void> = Promise.resolve()
++            const flush = () => {
++              last = last
++                .then(() => this.deliverSteers(operationId, deliver))
++                .catch((error: unknown) =>
++                  this.warnSession('harness:live-turn', error),
++                )
++            }
++            this.liveSteers = flush
++            // The steers that came before the adapter took any.
++            flush()
++            return () => {
++              if (this.liveSteers === flush) this.liveSteers = undefined
++            }
++          },
++          request: ({ message, schema, signal }) =>
++            this.ask({
++              message,
++              ...(schema ? { schema } : {}),
++              ...(signal ? { signal } : {}),
++              live: { name: 'adapter-request', run },
++            }),
++        })
++      },
++    }
++  }
++
++  /**
++   * Give the waiting steers to the adapter of the running turn
++   * `operationId`, as far as `claimJoins` lets them. Each one joins the turn
++   * after the adapter has it: one append commits its message and its join
++   * record. A steer that the adapter refuses stays in the queue.
++   *
++   * A steer can leave the queue while a delivery waits: the model call
++   * ends and `joinSteers` takes it for the next call, or its sender takes
++   * it back. That steer is not stored here.
++   */
++  // ponytail: no `turn.onJoin` here. It adds messages for the next model
++  // call, and the adapter is in the middle of its only one.
++  private async deliverSteers(
++    operationId: string,
++    deliver: (steer: LiveTurnSteer) => Promise<void>,
++  ) {
++    if (this.activeTurn?.id !== operationId) return
++    const count = await this.claimJoins()
++    const steers = this.steerQueue.slice(0, count)
++    try {
++      const hostInput = this.operationInputs.get(operationId)
++      for (const steer of steers) {
++        if (!this.steerQueue.includes(steer)) continue
++        await deliver({ content: steer.message })
++        if (!this.steerQueue.includes(steer)) continue
++        await this.writer.commit({
++          messages: [
++            ...this.writer.state.messages,
++            {
++              // Under the id of its input, as `joinSteers` does.
++              id: inputMessageId(steer.inputId),
++              role: 'user',
++              content: steer.message,
++              ...(steer.wake ? { metadata: WAKE_METADATA } : {}),
++            },
++          ],
++          records: hostInput
++            ? [
++                {
++                  type: 'harness.input.joined',
++                  inputId: steer.inputId,
++                  into: hostInput,
++                },
++              ]
++            : [],
++        })
++        // Only now, so a delivery or an append that fails leaves it waiting.
++        this.steerQueue.splice(this.steerQueue.indexOf(steer), 1)
++        this.join(operationId, steer)
++      }
++    } finally {
++      for (const steer of steers) this.joining.delete(steer.inputId)
++    }
++  }
++
+   /**
+    * Queued steers join the running turn `operationId` in admission order, as
+    * far as `claimJoins` lets them. `turn.onJoin` adds its messages after
+diff --git a/src/session/turn.ts b/src/session/turn.ts
+index a3c0987d255c59ddad6f46c24930d035ad6f6b0d..67d4ff3140f75f599cd51b145fbed3d967efda85 100644
+--- a/src/session/turn.ts
++++ b/src/session/turn.ts
+@@ -1241,6 +1241,12 @@ export abstract class SessionTurn<
+               // The root agents of a routed part take steers in their own
+               // middleware (above). A tool turn takes none.
+               ...(rootBag || isToolTurn ? [] : [this.steering(ephemeral)]),
++              // An adapter that takes input during its model call (a
++              // coding-agent CLI) gets the steers and asks the user through
++              // this. Another adapter never reads it.
++              ...(rootBag || isToolTurn
++                ? []
++                : [this.liveTurn(operation.id, run)]),
+               // Before the harness middleware, so a compaction sees only the
+               // context after a reset.
+               resetCut,

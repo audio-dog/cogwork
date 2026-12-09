@@ -1,0 +1,111 @@
+diff --git a/dist/esm/runner.d.ts b/dist/esm/runner.d.ts
+index 10a4051efacb0d6671d79e2637740e691b4df659..24c03a25e20895e781ca1010907309a55274a324 100644
+--- a/dist/esm/runner.d.ts
++++ b/dist/esm/runner.d.ts
+@@ -1,4 +1,4 @@
+-import { ProcessOptions, SandboxHandle } from './contracts.js';
++import { ProcessOptions, SandboxHandle, SpawnHandle } from './contracts.js';
+ import { RunStore } from '@tanstack/ai';
+ export interface SpawnNdjsonOptions extends ProcessOptions {
+     /**
+@@ -11,6 +11,13 @@ export interface SpawnNdjsonOptions extends ProcessOptions {
+      * e.g. the agent prompt for `claude -p`. Avoids putting the prompt in argv.
+      */
+     input?: string;
++    /**
++     * Called with the process stdin after `input` is written. The stdin then
++     * stays open: the caller writes more input while the process runs (a live
++     * turn), and calls `end()`. With `journal` it is not called, and the stdin
++     * closes after `input`.
++     */
++    onStdin?: (stdin: SpawnHandle['stdin']) => void;
+     /**
+      * Route the agent's stdout through an in-sandbox journal rather than holding
+      * its pipe directly.
+diff --git a/dist/esm/runner.js b/dist/esm/runner.js
+index a2bc9b1cf1ef8bc89135a8d94da6c4b1ef9d05b0..27d3a034ef807023b7fe4739fe85f198a2dd87b5 100644
+--- a/dist/esm/runner.js
++++ b/dist/esm/runner.js
+@@ -34,7 +34,7 @@ function resolvePaths(options) {
+ * {@link toJournaledSpawnOptions}.
+ */
+ function toProcessOptions(options) {
+-	const { onNonJsonLine, input, journal, ...rest } = options;
++	const { onNonJsonLine, input, onStdin, journal, ...rest } = options;
+ 	return rest;
+ }
+ /**
+@@ -236,12 +236,11 @@ async function* spawnNdjson(handle, command, options = {}) {
+ 		yield* readJournalNdjson(handle, options);
+ 		return;
+ 	}
+-	const { onNonJsonLine, input, ...processOptions } = options;
++	const { onNonJsonLine, input, onStdin, ...processOptions } = options;
+ 	const proc = await handle.process.spawn(command, processOptions);
+-	if (input !== void 0) {
+-		await proc.stdin.write(input);
+-		await proc.stdin.end();
+-	}
++	if (input !== void 0) await proc.stdin.write(input);
++	if (onStdin) onStdin(proc.stdin);
++	else if (input !== void 0) await proc.stdin.end();
+ 	const stderrChunks = [];
+ 	const stderrDrained = (async () => {
+ 		try {
+diff --git a/src/runner.ts b/src/runner.ts
+index 13c0f4c08d4c33ed931cc0801e863f5c1a50835f..30281ba225c672348dce0eea3cc12b955c4325ad 100644
+--- a/src/runner.ts
++++ b/src/runner.ts
+@@ -25,7 +25,7 @@ import { readJournal } from './journal-reader'
+ import { decodeBase64Stream } from './journal-bytes'
+ import { awaitAttachableJournal } from './attach-preflight'
+ import type { JournalPaths } from './journal'
+-import type { ProcessOptions, SandboxHandle } from './contracts'
++import type { ProcessOptions, SandboxHandle, SpawnHandle } from './contracts'
+ import type { RunStore } from '@tanstack/ai'
+ 
+ export interface SpawnNdjsonOptions extends ProcessOptions {
+@@ -39,6 +39,13 @@ export interface SpawnNdjsonOptions extends ProcessOptions {
+    * e.g. the agent prompt for `claude -p`. Avoids putting the prompt in argv.
+    */
+   input?: string
++  /**
++   * Called with the process stdin after `input` is written. The stdin then
++   * stays open: the caller writes more input while the process runs (a live
++   * turn), and calls `end()`. With `journal` it is not called, and the stdin
++   * closes after `input`.
++   */
++  onStdin?: (stdin: SpawnHandle['stdin']) => void
+   /**
+    * Route the agent's stdout through an in-sandbox journal rather than holding
+    * its pipe directly.
+@@ -104,9 +111,10 @@ function resolvePaths(options: JournaledOptions) {
+  * {@link toJournaledSpawnOptions}.
+  */
+ function toProcessOptions(options: SpawnNdjsonOptions): ProcessOptions {
+-  const { onNonJsonLine, input, journal, ...rest } = options
++  const { onNonJsonLine, input, onStdin, journal, ...rest } = options
+   void onNonJsonLine
+   void input
++  void onStdin
+   void journal
+   return rest
+ }
+@@ -394,13 +402,12 @@ export async function* spawnNdjson(
+     return
+   }
+ 
+-  const { onNonJsonLine, input, ...processOptions } = options
++  const { onNonJsonLine, input, onStdin, ...processOptions } = options
+   const proc = await handle.process.spawn(command, processOptions)
+ 
+-  if (input !== undefined) {
+-    await proc.stdin.write(input)
+-    await proc.stdin.end()
+-  }
++  if (input !== undefined) await proc.stdin.write(input)
++  if (onStdin) onStdin(proc.stdin)
++  else if (input !== undefined) await proc.stdin.end()
+ 
+   // Drain stderr concurrently. A CLI that fails before producing stdout (a
+   // broken install, an auth/permission refusal, …) prints to stderr and exits

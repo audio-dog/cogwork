@@ -1,0 +1,182 @@
+diff --git a/dist/esm/activities/chat/middleware/live-turn.d.ts b/dist/esm/activities/chat/middleware/live-turn.d.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0c25d219db43e0cf67c1ee9d84813f3f9ffe9d6
+--- /dev/null
++++ b/dist/esm/activities/chat/middleware/live-turn.d.ts
+@@ -0,0 +1,35 @@
++import { ContentPart, JSONSchema } from '../../../types.js';
++/** A message that a person sends into the running turn. */
++export interface LiveTurnSteer {
++    content: string | Array<ContentPart>;
++}
++/** Something the agent asks a person, and waits for, during the turn. */
++export interface LiveTurnRequest {
++    /** `approval`: a yes or no for a tool call. `question`: the agent asks. */
++    kind: 'approval' | 'question';
++    /** The text to show the person. */
++    message: string;
++    /** The shape of the answer, as JSON Schema. */
++    schema?: JSONSchema;
++    /** Stop the wait. `request` rejects with the reason of the signal. */
++    signal?: AbortSignal;
++}
++export interface LiveTurn {
++    /**
++     * The adapter calls this when its agent can take messages during the
++     * turn. `deliver` gives one steer to the agent and resolves when the agent
++     * has it. The layer above calls `deliver` for each steer, in order, and
++     * keeps a steer whose `deliver` rejects. Returns a function that stops
++     * the delivery: call it when the agent takes no more input.
++     */
++    onSteer: (deliver: (steer: LiveTurnSteer) => Promise<void>) => () => void;
++    /**
++     * Ask a person and wait. The turn stays open. Resolves with the answer.
++     * `schema` tells the person the shape. The layer above may not check the
++     * answer against it, so check the answer before use. Rejects when the
++     * turn stops or `signal` aborts.
++     */
++    request: (request: LiveTurnRequest) => Promise<unknown>;
++}
++export declare const LiveTurnCapability: import('./capabilities.js').Capability<LiveTurn, "live-turn">;
++export declare const getLiveTurn: import('./capabilities.js').CapabilityGetter<LiveTurn>, provideLiveTurn: import('./capabilities.js').CapabilityProvider<LiveTurn>;
+diff --git a/dist/esm/activities/chat/middleware/live-turn.js b/dist/esm/activities/chat/middleware/live-turn.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..7873252706571f501f1e50ac398e0bfe8a6b4ff7
+--- /dev/null
++++ b/dist/esm/activities/chat/middleware/live-turn.js
+@@ -0,0 +1,21 @@
++import { createCapability } from "./capabilities.js";
++// src/activities/chat/middleware/live-turn.ts
++/**
++* Internal seam between the layer above `chat()` and an adapter that keeps
++* one agent process open for the turn (a coding-agent CLI).
++*
++* `chatStream(options)` has no input after the call. Such an agent takes
++* more input while it works: a message from the person (a steer), and the
++* answer to something it asks the person (an approval, a question). The
++* layer above provides a {@link LiveTurn} in `setup`. The adapter reads it
++* with `getLiveTurn(options.capabilities, { optional: true })`.
++*
++* The capability is optional on both sides. Without it, the adapter runs
++* as before. With it, an adapter that cannot take input during its turn
++* never calls `onSteer`, so the layer above keeps its steers.
++*/
++var LiveTurnCapability = createCapability()("live-turn");
++var [getLiveTurn, provideLiveTurn] = LiveTurnCapability;
++export { LiveTurnCapability, getLiveTurn, provideLiveTurn };
++
++//# sourceMappingURL=live-turn.js.map
+\ No newline at end of file
+diff --git a/dist/esm/adapter-internals.d.ts b/dist/esm/adapter-internals.d.ts
+index f2b3290784afb73f32a3ab5af0817b3390ef2985..00d521a9092c336bdd9b2aea1df0c0fc9b7c1ac4 100644
+--- a/dist/esm/adapter-internals.d.ts
++++ b/dist/esm/adapter-internals.d.ts
+@@ -8,6 +8,8 @@ export { toRunErrorPayload, toRunErrorRawEvent, toRunErrorDetails, toRetryAfterM
+ export { getSandboxRuntime, provideSandboxRuntime, SandboxRuntimeCapability, } from './activities/chat/middleware/sandbox-runtime.js';
+ export { getRunDisconnect, provideRunDisconnect, RunDisconnectCapability, } from './activities/chat/middleware/run-disconnect.js';
+ export { getPendingTurn, PendingTurnCapability, providePendingTurn, } from './activities/chat/middleware/pending-turn.js';
++export { getLiveTurn, LiveTurnCapability, provideLiveTurn, } from './activities/chat/middleware/live-turn.js';
++export type { LiveTurn, LiveTurnRequest, LiveTurnSteer, } from './activities/chat/middleware/live-turn.js';
+ export { getGenericInterruptDefinitionRegistry, GenericInterruptDefinitionRegistryCapability, provideGenericInterruptDefinitionRegistry, } from './activities/chat/middleware/generic-interrupts.js';
+ export type { GenericInterruptDefinitionRegistry } from './activities/chat/middleware/generic-interrupts.js';
+ export { createInterruptBinding, getInterruptRequestInput, rehydrateInterruptRequest, } from './interrupt-definition.js';
+diff --git a/dist/esm/adapter-internals.js b/dist/esm/adapter-internals.js
+index 0b20ee266f24a722423be7a17c2ebdf98e1337a6..d4430e4a7c2b1883a28572f64f2b7898fac7ce3e 100644
+--- a/dist/esm/adapter-internals.js
++++ b/dist/esm/adapter-internals.js
+@@ -5,6 +5,7 @@ import { toRetryAfterMs, toRunErrorDetails, toRunErrorPayload, toRunErrorRawEven
+ import { SandboxRuntimeCapability, getSandboxRuntime, provideSandboxRuntime } from "./activities/chat/middleware/sandbox-runtime.js";
+ import { RunDisconnectCapability, getRunDisconnect, provideRunDisconnect } from "./activities/chat/middleware/run-disconnect.js";
+ import { PendingTurnCapability, getPendingTurn, providePendingTurn } from "./activities/chat/middleware/pending-turn.js";
++import { LiveTurnCapability, getLiveTurn, provideLiveTurn } from "./activities/chat/middleware/live-turn.js";
+ import { GenericInterruptDefinitionRegistryCapability, getGenericInterruptDefinitionRegistry, provideGenericInterruptDefinitionRegistry } from "./activities/chat/middleware/generic-interrupts.js";
+ import { createInterruptBinding, getInterruptRequestInput, rehydrateInterruptRequest } from "./interrupt-definition.js";
+ import { applyActivityDeltaToRecords, applyActivitySnapshotToRecords, isActivityChunk, mergeActivityRecords } from "./activities/chat/activity-records.js";
+@@ -19,4 +20,4 @@ import { planMidConversationChanges, promptHash, splitMidConversationChanges } f
+ import { buildBlockOrder, orderedAssistantBlocks } from "./utilities/block-order.js";
+ import { getComputerUseToolMetadata } from "./tools/computer-use.js";
+ import { hashToolCallId, transformMessagesForReplay } from "./utilities/replay-messages.js";
+-export { DEFAULT_REASONING_BUDGETS, DuplicateToolNameError, GenericInterruptDefinitionRegistryCapability, InternalLogger, PendingTurnCapability, REDACTED_THINKING_ID_PREFIX, RunDisconnectCapability, SandboxRuntimeCapability, appMetadata, appendOutputSchemaInstruction, applyActivityDeltaToRecords, applyActivitySnapshotToRecords, assertUniqueToolNames, buildBlockOrder, createInterruptBinding, getComputerUseToolMetadata, getGenericInterruptDefinitionRegistry, getInterruptRequestInput, getPendingTurn, getRunDisconnect, getSandboxRuntime, hashToolCallId, isActivityChunk, isSpecTopLevelKey, mergeActivityRecords, orderedAssistantBlocks, parseJsonFromAssistantText, planMidConversationChanges, promptHash, provideGenericInterruptDefinitionRegistry, providePendingTurn, provideRunDisconnect, provideSandboxRuntime, readInterruptBinding, reasoningBudget, rehydrateInterruptRequest, resolveDebugOption, resolveReasoning, splitMidConversationChanges, structuredOutputCompleteChunk, structuredOutputStartChunk, tanstackMetadata, tanstackOnlyMetadata, toRetryAfterMs, toRunErrorDetails, toRunErrorPayload, toRunErrorRawEvent, transformMessagesForReplay, validateInterruptResumeBatch };
++export { DEFAULT_REASONING_BUDGETS, DuplicateToolNameError, GenericInterruptDefinitionRegistryCapability, InternalLogger, LiveTurnCapability, PendingTurnCapability, REDACTED_THINKING_ID_PREFIX, RunDisconnectCapability, SandboxRuntimeCapability, appMetadata, appendOutputSchemaInstruction, applyActivityDeltaToRecords, applyActivitySnapshotToRecords, assertUniqueToolNames, buildBlockOrder, createInterruptBinding, getComputerUseToolMetadata, getGenericInterruptDefinitionRegistry, getInterruptRequestInput, getLiveTurn, getPendingTurn, getRunDisconnect, getSandboxRuntime, hashToolCallId, isActivityChunk, isSpecTopLevelKey, mergeActivityRecords, orderedAssistantBlocks, parseJsonFromAssistantText, planMidConversationChanges, promptHash, provideGenericInterruptDefinitionRegistry, provideLiveTurn, providePendingTurn, provideRunDisconnect, provideSandboxRuntime, readInterruptBinding, reasoningBudget, rehydrateInterruptRequest, resolveDebugOption, resolveReasoning, splitMidConversationChanges, structuredOutputCompleteChunk, structuredOutputStartChunk, tanstackMetadata, tanstackOnlyMetadata, toRetryAfterMs, toRunErrorDetails, toRunErrorPayload, toRunErrorRawEvent, transformMessagesForReplay, validateInterruptResumeBatch };
+diff --git a/src/activities/chat/middleware/live-turn.ts b/src/activities/chat/middleware/live-turn.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..9a7ee6d9ed75d51d0c40910575e334839a0bcaa9
+--- /dev/null
++++ b/src/activities/chat/middleware/live-turn.ts
+@@ -0,0 +1,55 @@
++/**
++ * Internal seam between the layer above `chat()` and an adapter that keeps
++ * one agent process open for the turn (a coding-agent CLI).
++ *
++ * `chatStream(options)` has no input after the call. Such an agent takes
++ * more input while it works: a message from the person (a steer), and the
++ * answer to something it asks the person (an approval, a question). The
++ * layer above provides a {@link LiveTurn} in `setup`. The adapter reads it
++ * with `getLiveTurn(options.capabilities, { optional: true })`.
++ *
++ * The capability is optional on both sides. Without it, the adapter runs
++ * as before. With it, an adapter that cannot take input during its turn
++ * never calls `onSteer`, so the layer above keeps its steers.
++ */
++import { createCapability } from './capabilities'
++import type { ContentPart, JSONSchema } from '../../../types'
++
++/** A message that a person sends into the running turn. */
++export interface LiveTurnSteer {
++  content: string | Array<ContentPart>
++}
++
++/** Something the agent asks a person, and waits for, during the turn. */
++export interface LiveTurnRequest {
++  /** `approval`: a yes or no for a tool call. `question`: the agent asks. */
++  kind: 'approval' | 'question'
++  /** The text to show the person. */
++  message: string
++  /** The shape of the answer, as JSON Schema. */
++  schema?: JSONSchema
++  /** Stop the wait. `request` rejects with the reason of the signal. */
++  signal?: AbortSignal
++}
++
++export interface LiveTurn {
++  /**
++   * The adapter calls this when its agent can take messages during the
++   * turn. `deliver` gives one steer to the agent and resolves when the agent
++   * has it. The layer above calls `deliver` for each steer, in order, and
++   * keeps a steer whose `deliver` rejects. Returns a function that stops
++   * the delivery: call it when the agent takes no more input.
++   */
++  onSteer: (deliver: (steer: LiveTurnSteer) => Promise<void>) => () => void
++  /**
++   * Ask a person and wait. The turn stays open. Resolves with the answer.
++   * `schema` tells the person the shape. The layer above may not check the
++   * answer against it, so check the answer before use. Rejects when the
++   * turn stops or `signal` aborts.
++   */
++  request: (request: LiveTurnRequest) => Promise<unknown>
++}
++
++export const LiveTurnCapability = createCapability<LiveTurn>()('live-turn')
++
++export const [getLiveTurn, provideLiveTurn] = LiveTurnCapability
+diff --git a/src/adapter-internals.ts b/src/adapter-internals.ts
+index 7e753a41ab040af4117aff3c87c39654a440c603..5c2c3e96e1b338ed88f5724d6f82133fb2da509e 100644
+--- a/src/adapter-internals.ts
++++ b/src/adapter-internals.ts
+@@ -33,6 +33,16 @@ export {
+   PendingTurnCapability,
+   providePendingTurn,
+ } from './activities/chat/middleware/pending-turn'
++export {
++  getLiveTurn,
++  LiveTurnCapability,
++  provideLiveTurn,
++} from './activities/chat/middleware/live-turn'
++export type {
++  LiveTurn,
++  LiveTurnRequest,
++  LiveTurnSteer,
++} from './activities/chat/middleware/live-turn'
+ export {
+   getGenericInterruptDefinitionRegistry,
+   GenericInterruptDefinitionRegistryCapability,
