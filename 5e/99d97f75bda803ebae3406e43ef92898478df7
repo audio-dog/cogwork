@@ -1,0 +1,34 @@
+apps/cli/src/login.test.ts
+  s_69ac205c4c8775::t_9a109b8c8d3eb3 185,193
+  s_69ac205c4c8775::t_00bc6f74efa5db 200-201
+  s_69ac205c4c8775::t_f3e1d98cee2bc0 186-191,194,199
+  s_69ac205c4c8775::t_56ff62fb54956b 72,74
+  s_69ac205c4c8775::t_39c715d3a0873e 192,195-198
+  s_69ac205c4c8775::t_32376795ad2ebe 19
+  s_69ac205c4c8775::t_dbb32b0e6523c0 4
+  s_69ac205c4c8775::t_070e3b4160e451 70-71,73,75-77,205
+  s_69ac205c4c8775::t_5e6900c7e8492a 202-204,206
+apps/cli/src/mcp-oauth-login.ts
+  s_69ac205c4c8775::t_3db1ee980969fa 20,88
+apps/cli/src/slack-login.ts
+  s_69ac205c4c8775::t_3db1ee980969fa 19,201
+apps/cli/src/login.ts
+  s_69ac205c4c8775::t_7829f070fa2db7 15
+  s_69ac205c4c8775::t_3db1ee980969fa 174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5e99d97f75bda803ebae3406e43ef92898478df7",
+  "prompts": {},
+  "sessions": {
+    "s_69ac205c4c8775": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6c71e580-c1e2-4542-8321-a592e53e2ed8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
