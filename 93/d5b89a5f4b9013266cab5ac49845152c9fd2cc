@@ -1,0 +1,19 @@
+docs/spec/next-phase.md
+  s_1e0f5420da2281::t_baa8dba997febc 3-8,10,12-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "93d5b89a5f4b9013266cab5ac49845152c9fd2cc",
+  "prompts": {},
+  "sessions": {
+    "s_1e0f5420da2281": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd8c78a7-a779-451b-b4ab-33dad2c4395b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
