@@ -266,7 +266,7 @@ catalogs:
       version: 4.2.1
 
 patchedDependencies:
-  '@tanstack/ai-claude-code@1.2.0': d6fbc7885db8df2d546c5237c882b3e928dc5ad9f25f43ed60c15a8d2ecbfcee
+  '@tanstack/ai-claude-code@1.2.0': ddaa4f108d3e86ffb98fc499b8dbd55b34ab7b26d0a778a8b5c0d1515051c236
   '@tanstack/ai-harness@0.8.0': 353453381845817f9ba21126038ebb6b54eaee72dc05ac335714604d8ea6856e
   '@tanstack/ai-sandbox@1.7.2': 235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69
   '@tanstack/ai@1.12.0': 6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8
@@ -619,7 +619,7 @@ importers:
         version: 1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4)
       '@tanstack/ai-claude-code':
         specifier: 'catalog:'
-        version: 1.2.0(patch_hash=d6fbc7885db8df2d546c5237c882b3e928dc5ad9f25f43ed60c15a8d2ecbfcee)(@tanstack/ai-sandbox@1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))
+        version: 1.2.0(patch_hash=ddaa4f108d3e86ffb98fc499b8dbd55b34ab7b26d0a778a8b5c0d1515051c236)(@tanstack/ai-sandbox@1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))
       '@tanstack/ai-sandbox':
         specifier: 'catalog:'
         version: 1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160)
@@ -7714,7 +7714,7 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@tanstack/ai-claude-code@1.2.0(patch_hash=d6fbc7885db8df2d546c5237c882b3e928dc5ad9f25f43ed60c15a8d2ecbfcee)(@tanstack/ai-sandbox@1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))':
+  '@tanstack/ai-claude-code@1.2.0(patch_hash=ddaa4f108d3e86ffb98fc499b8dbd55b34ab7b26d0a778a8b5c0d1515051c236)(@tanstack/ai-sandbox@1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))':
     dependencies:
       '@tanstack/ai': 1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4)
       '@tanstack/ai-sandbox': 1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160)

@@ -1,9 +1,9 @@
 diff --git a/dist/esm/adapters/live-turn.d.ts b/dist/esm/adapters/live-turn.d.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..f412c9c9091dd2dc55ba6660eaad1b1e04af9101
+index 0000000000000000000000000000000000000000..b256bfb192c71c7bbb5dfdc383a2eab253d2ec9d
 --- /dev/null
 +++ b/dist/esm/adapters/live-turn.d.ts
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,49 @@
 +import { LiveTurn } from '@tanstack/ai/adapter-internals';
 +import { PermissionToolResult, SpawnHandle } from '@tanstack/ai-sandbox';
 +import { AgentSdkMessage } from '../stream/sdk-types.js';
@@ -26,8 +26,13 @@ index 0000000000000000000000000000000000000000..f412c9c9091dd2dc55ba6660eaad1b1e
 + * the `answers` input that the tool gives back to the agent.
 + */
 +export declare function askQuestions(liveTurn: LiveTurn, input: unknown, signal: AbortSignal | undefined): Promise<PermissionToolResult>;
-+/** True for the tool that asks the person a question. */
-+export declare function isQuestionTool(toolName: string): boolean;
++/**
++ * What the person reads before the answer to an approval. The approval
++ * permits the full input of the tool call, so the message shows all of it.
++ * A Bash call with no field that changes how its command runs shows as the
++ * command.
++ */
++export declare function approvalMessage(toolName: string, input: unknown, command: string | undefined): string;
 +/**
 + * Ask the person to approve one tool call, and wait. `message` says what
 + * the agent wants to do.
@@ -50,10 +55,10 @@ index 0000000000000000000000000000000000000000..f412c9c9091dd2dc55ba6660eaad1b1e
 +};
 diff --git a/dist/esm/adapters/live-turn.js b/dist/esm/adapters/live-turn.js
 new file mode 100644
-index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168a9e5a51f
+index 0000000000000000000000000000000000000000..6995bf72f6fc0fe7e10ef80ce238077deeee9580
 --- /dev/null
 +++ b/dist/esm/adapters/live-turn.js
-@@ -0,0 +1,165 @@
+@@ -0,0 +1,183 @@
 +import { extractText } from "../messages/prompt.js";
 +// src/adapters/live-turn.ts
 +/**
@@ -81,8 +86,6 @@ index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168
 +		}
 +	})}\n`;
 +}
-+/** The tool that Claude Code asks the person with. */
-+var QUESTION_TOOL = "AskUserQuestion";
 +/** The answer shape of an approval request. */
 +var APPROVAL_SCHEMA = {
 +	type: "object",
@@ -98,10 +101,18 @@ index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168
 +function isRecord(value) {
 +	return typeof value === "object" && value !== null;
 +}
-+/** The questions of an `AskUserQuestion` call. */
++/** The questions of an `AskUserQuestion` call: each text and its options. */
 +function questionsOf(input) {
 +	const questions = isRecord(input) ? input.questions : void 0;
-+	return Array.isArray(questions) ? questions.filter(isRecord) : [];
++	if (!Array.isArray(questions)) return [];
++	return questions.flatMap((question) => {
++		if (!isRecord(question) || typeof question.question !== "string") return [];
++		const options = Array.isArray(question.options) ? question.options : [];
++		return [{
++			text: question.question,
++			labels: options.flatMap((option) => isRecord(option) && typeof option.label === "string" ? [option.label] : [])
++		}];
++	});
 +}
 +/**
 +* Ask the person the questions of an `AskUserQuestion` call. The answer is
@@ -109,20 +120,17 @@ index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168
 +* the `answers` input that the tool gives back to the agent.
 +*/
 +async function askQuestions(liveTurn, input, signal) {
-+	const questions = questionsOf(input).filter((question) => typeof question.question === "string");
++	const questions = questionsOf(input);
 +	const answers = await liveTurn.request({
 +		kind: "question",
-+		message: questions.map((question) => question.question).join("\n"),
++		message: questions.map(({ text }) => text).join("\n"),
 +		schema: {
 +			type: "object",
-+			properties: Object.fromEntries(questions.map((question) => {
-+				const labels = (Array.isArray(question.options) ? question.options : []).flatMap((option) => isRecord(option) && typeof option.label === "string" ? [option.label] : []);
-+				return [String(question.question), {
-+					type: "string",
-+					...labels.length ? { examples: labels } : {}
-+				}];
-+			})),
-+			required: questions.map((question) => String(question.question))
++			properties: Object.fromEntries(questions.map(({ text, labels }) => [text, {
++				type: "string",
++				...labels.length ? { examples: labels } : {}
++			}])),
++			required: questions.map(({ text }) => text)
 +		},
 +		...signal ? { signal } : {}
 +	});
@@ -138,9 +146,24 @@ index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168
 +		}
 +	};
 +}
-+/** True for the tool that asks the person a question. */
-+function isQuestionTool(toolName) {
-+	return toolName === QUESTION_TOOL;
++/** The fields of a Bash call that do not change what runs. */
++var BASH_DISPLAY_FIELDS = /* @__PURE__ */ new Set(["command", "description"]);
++/**
++* Write each control and format character but the line feed and the tab as
++* its code point. Such a character can hide a part of the text: a carriage
++* return in a terminal, a direction override in each display.
++*/
++function showHiddenCharacters(text) {
++	return text.replace(/[\p{Cc}\p{Cf}]/gu, (character) => character === "\n" || character === "	" ? character : `\\u{${(character.codePointAt(0) ?? 0).toString(16)}}`);
++}
++/**
++* What the person reads before the answer to an approval. The approval
++* permits the full input of the tool call, so the message shows all of it.
++* A Bash call with no field that changes how its command runs shows as the
++* command.
++*/
++function approvalMessage(toolName, input, command) {
++	return showHiddenCharacters(`Approve ${toolName}: ${command !== void 0 && isRecord(input) && Object.keys(input).every((field) => BASH_DISPLAY_FIELDS.has(field)) ? command : JSON.stringify(input ?? {})}`);
 +}
 +/**
 +* Ask the person to approve one tool call, and wait. `message` says what
@@ -216,7 +239,7 @@ index 0000000000000000000000000000000000000000..4d66c89b4ef02a98d414d16d49ca0168
 +		}
 +	};
 +}
-+export { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, askApproval, askQuestions, isQuestionTool, liveInput, userLine };
++export { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, approvalMessage, askApproval, askQuestions, liveInput, userLine };
 +
 +//# sourceMappingURL=live-turn.js.map
 \ No newline at end of file
@@ -236,7 +259,7 @@ index f4d57c9ce74d45a7b4694c45f1601db9efd73d9f..8174aa6123be89f0baaffa956b0ad240
      private buildPermissionResolver;
      chatStream(options: TextOptions<ClaudeCodeTextProviderOptions>): AsyncIterable<AdapterYieldChunk>;
 diff --git a/dist/esm/adapters/text.js b/dist/esm/adapters/text.js
-index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..2ab700b086844c0f9243f373ef3eeac0159e8c0a 100644
+index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..f82851fedf0b6951182bfd0f29dc2eafb04063e4 100644
 --- a/dist/esm/adapters/text.js
 +++ b/dist/esm/adapters/text.js
 @@ -1,5 +1,5 @@
@@ -250,7 +273,7 @@ index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..2ab700b086844c0f9243f373ef3eeac0
  import { mapPolicyToClaudeFlags } from "./policy-map.js";
  import { projectClaudeWorkspace } from "./projection.js";
  import { CLAUDE_CODE_MODEL_REASONING } from "../model-meta.js";
-+import { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, askApproval, askQuestions, isQuestionTool, liveInput, userLine } from "./live-turn.js";
++import { LIVE_INPUT_ARGS, LIVE_REQUEST_TIMEOUT_MS, approvalMessage, askApproval, askQuestions, liveInput, userLine } from "./live-turn.js";
  import { CLAUDE_JSON_SCHEMA_PLACEHOLDER, CLAUDE_RUNNER_SOURCE } from "./claude-run-source.js";
  // src/adapters/text.ts
  var DEFAULT_WORKDIR = "/workspace";
@@ -310,7 +333,7 @@ index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..2ab700b086844c0f9243f373ef3eeac0
  		return (request) => {
  			const toolName = request.tool_name ?? "tool";
  			const cmdInput = request.input;
-+			if (liveTurn && isQuestionTool(toolName)) return askQuestions(liveTurn, cmdInput, signal);
++			if (liveTurn && toolName === "AskUserQuestion") return askQuestions(liveTurn, cmdInput, signal);
  			const command = toolName === "Bash" && cmdInput !== null && typeof cmdInput === "object" && "command" in cmdInput && typeof cmdInput.command === "string" ? cmdInput.command : void 0;
  			const capability = writeTools.has(toolName) ? "fileWrite" : networkTools.has(toolName) ? "network" : void 0;
  			const id = approvalId({
@@ -318,7 +341,7 @@ index 1954bc5e1746cfbe7ff921f3f50829ff0d95dd95..2ab700b086844c0f9243f373ef3eeac0
  				...command !== void 0 ? { command } : {},
  				...capability !== void 0 ? { capability } : {}
  			});
-+			if (outcome.needsApproval && liveTurn) return askApproval(liveTurn, command !== void 0 ? `Approve ${toolName}: ${command}` : `Approve ${toolName}: ${JSON.stringify(cmdInput ?? {}).slice(0, 500)}`, cmdInput, signal);
++			if (outcome.needsApproval && liveTurn) return askApproval(liveTurn, approvalMessage(toolName, cmdInput, command), cmdInput, signal);
  			if (outcome.needsApproval) {
  				const approval = {
  					approvalId: id,
@@ -420,10 +443,10 @@ index f860874bb41c086fb5c966ec3c1e8a9e06615704..6c10f88d4b56f6fdffcc3258cc50b2e9
  export type SdkRawStreamEvent = {
 diff --git a/src/adapters/live-turn.ts b/src/adapters/live-turn.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63de8923f8
+index 0000000000000000000000000000000000000000..505023d37f6d0045b61e800d3d3e1d8fe1d72f73
 --- /dev/null
 +++ b/src/adapters/live-turn.ts
-@@ -0,0 +1,197 @@
+@@ -0,0 +1,230 @@
 +import { extractText } from '../messages/prompt'
 +import type { JSONSchema } from '@tanstack/ai'
 +import type { LiveTurn } from '@tanstack/ai/adapter-internals'
@@ -453,9 +476,6 @@ index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63
 +  return `${JSON.stringify({ type: 'user', message: { role: 'user', content: text } })}\n`
 +}
 +
-+/** The tool that Claude Code asks the person with. */
-+const QUESTION_TOOL = 'AskUserQuestion'
-+
 +/** The answer shape of an approval request. */
 +const APPROVAL_SCHEMA: JSONSchema = {
 +  type: 'object',
@@ -470,10 +490,26 @@ index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63
 +  return typeof value === 'object' && value !== null
 +}
 +
-+/** The questions of an `AskUserQuestion` call. */
-+function questionsOf(input: unknown): Array<Record<string, unknown>> {
++/** The questions of an `AskUserQuestion` call: each text and its options. */
++function questionsOf(
++  input: unknown,
++): Array<{ text: string; labels: Array<string> }> {
 +  const questions = isRecord(input) ? input.questions : undefined
-+  return Array.isArray(questions) ? questions.filter(isRecord) : []
++  if (!Array.isArray(questions)) return []
++  return questions.flatMap((question) => {
++    if (!isRecord(question) || typeof question.question !== 'string') return []
++    const options = Array.isArray(question.options) ? question.options : []
++    return [
++      {
++        text: question.question,
++        labels: options.flatMap((option) =>
++          isRecord(option) && typeof option.label === 'string'
++            ? [option.label]
++            : [],
++        ),
++      },
++    ]
++  })
 +}
 +
 +/**
@@ -486,32 +522,21 @@ index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63
 +  input: unknown,
 +  signal: AbortSignal | undefined,
 +): Promise<PermissionToolResult> {
-+  const questions = questionsOf(input).filter(
-+    (question) => typeof question.question === 'string',
-+  )
++  const questions = questionsOf(input)
 +  const answers = await liveTurn.request({
 +    kind: 'question',
-+    message: questions.map((question) => question.question).join('\n'),
++    message: questions.map(({ text }) => text).join('\n'),
 +    schema: {
 +      type: 'object',
 +      properties: Object.fromEntries(
-+        questions.map((question) => {
-+          const labels = (
-+            Array.isArray(question.options) ? question.options : []
-+          ).flatMap((option) =>
-+            isRecord(option) && typeof option.label === 'string'
-+              ? [option.label]
-+              : [],
-+          )
++        questions.map(({ text, labels }) => [
++          text,
 +          // ponytail: the options are examples, not an enum, so the person
 +          // can type another answer. A multi-select answer is one text.
-+          return [
-+            String(question.question),
-+            { type: 'string', ...(labels.length ? { examples: labels } : {}) },
-+          ]
-+        }),
++          { type: 'string', ...(labels.length ? { examples: labels } : {}) },
++        ]),
 +      ),
-+      required: questions.map((question) => String(question.question)),
++      required: questions.map(({ text }) => text),
 +    },
 +    ...(signal ? { signal } : {}),
 +  })
@@ -524,9 +549,40 @@ index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63
 +  }
 +}
 +
-+/** True for the tool that asks the person a question. */
-+export function isQuestionTool(toolName: string): boolean {
-+  return toolName === QUESTION_TOOL
++/** The fields of a Bash call that do not change what runs. */
++const BASH_DISPLAY_FIELDS = new Set(['command', 'description'])
++
++/**
++ * Write each control and format character but the line feed and the tab as
++ * its code point. Such a character can hide a part of the text: a carriage
++ * return in a terminal, a direction override in each display.
++ */
++function showHiddenCharacters(text: string): string {
++  return text.replace(/[\p{Cc}\p{Cf}]/gu, (character) =>
++    character === '\n' || character === '\t'
++      ? character
++      : `\\u{${(character.codePointAt(0) ?? 0).toString(16)}}`,
++  )
++}
++
++/**
++ * What the person reads before the answer to an approval. The approval
++ * permits the full input of the tool call, so the message shows all of it.
++ * A Bash call with no field that changes how its command runs shows as the
++ * command.
++ */
++export function approvalMessage(
++  toolName: string,
++  input: unknown,
++  command: string | undefined,
++): string {
++  const isCommandOnly =
++    command !== undefined &&
++    isRecord(input) &&
++    Object.keys(input).every((field) => BASH_DISPLAY_FIELDS.has(field))
++  return showHiddenCharacters(
++    `Approve ${toolName}: ${isCommandOnly ? command : JSON.stringify(input ?? {})}`,
++  )
 +}
 +
 +/**
@@ -622,7 +678,7 @@ index 0000000000000000000000000000000000000000..bc99bdf3fbb8dcabbcb35bf446b30f63
 +  }
 +}
 diff --git a/src/adapters/text.ts b/src/adapters/text.ts
-index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68eec7233f06 100644
+index 5e859bb2c56be33a72970787c48f44092fbec767..d6a006b2f8630de9ca193946735c6503f00435d5 100644
 --- a/src/adapters/text.ts
 +++ b/src/adapters/text.ts
 @@ -3,6 +3,7 @@ import {
@@ -640,9 +696,9 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
 +import {
 +  LIVE_INPUT_ARGS,
 +  LIVE_REQUEST_TIMEOUT_MS,
++  approvalMessage,
 +  askApproval,
 +  askQuestions,
-+  isQuestionTool,
 +  liveInput,
 +  userLine,
 +} from './live-turn'
@@ -721,23 +777,20 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
      return (request) => {
        const toolName = request.tool_name ?? 'tool'
        const cmdInput = request.input
-+      if (liveTurn && isQuestionTool(toolName)) {
++      if (liveTurn && toolName === 'AskUserQuestion') {
 +        return askQuestions(liveTurn, cmdInput, signal)
 +      }
        const command =
          toolName === 'Bash' &&
          cmdInput !== null &&
-@@ -431,6 +461,17 @@ export class ClaudeCodeTextAdapter<
+@@ -431,6 +461,14 @@ export class ClaudeCodeTextAdapter<
          ...(command !== undefined ? { command } : {}),
          ...(capability !== undefined ? { capability } : {}),
        })
 +      if (outcome.needsApproval && liveTurn) {
 +        return askApproval(
 +          liveTurn,
-+          // A file tool has no command: the person sees its input.
-+          command !== undefined
-+            ? `Approve ${toolName}: ${command}`
-+            : `Approve ${toolName}: ${JSON.stringify(cmdInput ?? {}).slice(0, 500)}`,
++          approvalMessage(toolName, cmdInput, command),
 +          cmdInput,
 +          signal,
 +        )
@@ -745,7 +798,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
        if (outcome.needsApproval) {
          const approval = {
            approvalId: id,
-@@ -511,10 +552,28 @@ export class ClaudeCodeTextAdapter<
+@@ -511,10 +549,28 @@ export class ClaudeCodeTextAdapter<
          ? getSandboxPolicy(options.capabilities, { optional: true })
          : undefined
  
@@ -776,7 +829,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
            ? {
                toolName: 'approval_prompt',
                resolve: this.buildPermissionResolver(
-@@ -524,6 +583,8 @@ export class ClaudeCodeTextAdapter<
+@@ -524,6 +580,8 @@ export class ClaudeCodeTextAdapter<
                  channel,
                  threadId,
                  runId,
@@ -785,7 +838,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
                ),
              }
            : undefined
-@@ -588,7 +649,14 @@ export class ClaudeCodeTextAdapter<
+@@ -588,7 +646,14 @@ export class ClaudeCodeTextAdapter<
          const mcpConfigFile = `.tanstack-mcp-bridge-${runIdSegment}.json`
          const mcpConfigPath = `${cwd}/${mcpConfigFile}`
          pendingWrites.push(
@@ -801,7 +854,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
          )
          tempFiles.push(mcpConfigPath)
          mcpConfigArg = mcpConfigFile
-@@ -616,6 +684,7 @@ export class ClaudeCodeTextAdapter<
+@@ -616,6 +681,7 @@ export class ClaudeCodeTextAdapter<
            ? `mcp__${bridge.name}__${permission.toolName}`
            : undefined,
          jsonSchemaFile !== undefined,
@@ -809,7 +862,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
        )
        // Filenames only on the shell line. JSON (schema, system prompt, MCP
        // config path) lives in the argv file so git-bash cannot retokenize it.
-@@ -634,7 +703,7 @@ export class ClaudeCodeTextAdapter<
+@@ -634,7 +700,7 @@ export class ClaudeCodeTextAdapter<
        // can't accept that write, so write the prompt to a file and redirect the
        // CLI's stdin from it in-shell (`claude -p … < file`) — still out of argv.
        let runCommand = command
@@ -818,7 +871,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
        if (sandbox.capabilities.writableStdin === false) {
          const promptPath = `/tmp/tanstack-claude-prompt-${runIdSegment}`
          pendingWrites.push(sandbox.fs.write(promptPath, prompt))
-@@ -664,6 +733,8 @@ export class ClaudeCodeTextAdapter<
+@@ -664,6 +730,8 @@ export class ClaudeCodeTextAdapter<
        const rawEvents = spawnNdjson(sandbox, runCommand, {
          cwd,
          ...(stdinInput !== undefined ? { input: stdinInput } : {}),
@@ -827,7 +880,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
          // Isolated sandboxes often run as root. Claude refuses
          // `--dangerously-skip-permissions` as root unless IS_SANDBOX=1.
          // CLAUDE_CODE_SANDBOXED marks a real isolation boundary. Do not set
-@@ -700,6 +771,7 @@ export class ClaudeCodeTextAdapter<
+@@ -700,6 +768,7 @@ export class ClaudeCodeTextAdapter<
        async function* asMessages(): AsyncIterable<AgentSdkMessage> {
          for await (const event of rawEvents) yield event as AgentSdkMessage
        }
@@ -835,7 +888,7 @@ index 5e859bb2c56be33a72970787c48f44092fbec767..66181802a6263fab5e68e180bc4e68ee
  
        // `mergeChunkStreams` splices `channel.stream` (host-tool-bridge CUSTOM
        // events from LIVE tool execution) into the deterministic translator
-@@ -719,7 +791,7 @@ export class ClaudeCodeTextAdapter<
+@@ -719,7 +788,7 @@ export class ClaudeCodeTextAdapter<
        yield* alignedIfAttaching(
          mergeChunkStreams(
            afterRunStarted(
