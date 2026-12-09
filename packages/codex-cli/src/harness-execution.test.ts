@@ -1,4 +1,4 @@
-import { agUiIsFileDiffEvent } from "@cogwork/contracts";
+import { agUiIsFileDiffEvent, agUiIsSessionHandleEvent } from "@cogwork/contracts";
 import { Harness } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import { EventType } from "@tanstack/ai";
@@ -178,7 +178,7 @@ describe("codexRunner execution", { timeout: 30_000 }, () => {
               mcpSkills: authenticatedMcp("abort-secret"),
             }),
           )
-          .pipe(Stream.take(2), Stream.runDrain);
+          .pipe(Stream.takeUntil(agUiIsSessionHandleEvent), Stream.runDrain);
 
         const pid = yield* Schema.decodeEffect(Schema.FiniteFromString)(
           yield* Effect.promise(() => handle.fs.read("/workspace/.pid")),

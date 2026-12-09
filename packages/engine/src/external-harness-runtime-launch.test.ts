@@ -1,4 +1,4 @@
-import { type AgUiEvent, RunPlan } from "@cogwork/contracts";
+import { AgUiEvent, RunPlan } from "@cogwork/contracts";
 import { assert, describe, it } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import { SandboxDurabilityCapability } from "@tanstack/ai-sandbox";
@@ -36,19 +36,11 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
     it.effect("resolves the native session handle before descriptor projection", () =>
       Effect.gen(function* () {
         const probe = new ControlledProbe();
-        const harness = makeHarness(
-          descriptor(
-            [
-              { type: EventType.RUN_STARTED, threadId: resumedSession, runId: request.id },
-              { type: EventType.RUN_FINISHED, threadId: resumedSession, runId: request.id },
-            ],
-            probe,
-          ),
-        );
+        const harness = makeHarness(descriptor(terminalEvents, probe));
 
         yield* harness
           .run({ plan: request, session: resumedSession, access: ungrantedAccess, mcpCredentials: new Map() })
-          .pipe(Stream.take(1), Stream.runDrain);
+          .pipe(Stream.runDrain);
 
         assert.deepNestedInclude(probe.resolved[0]?.request, {
           identity: {
@@ -96,6 +88,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         const probe = new ControlledProbe();
         const events: ReadonlyArray<StreamChunk> = [
           { type: EventType.RUN_STARTED, threadId: "session-147", runId: "run-external-test" },
+          { type: EventType.TEXT_MESSAGE_START, messageId: "message-147", role: "assistant" },
           { type: EventType.RUN_FINISHED, threadId: "session-147", runId: "run-external-test" },
         ];
         const base = descriptor(events, probe);
@@ -109,7 +102,7 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
 
         yield* harness
           .run({ plan: request, session: freshSession, access: ungrantedAccess, mcpCredentials: new Map() })
-          .pipe(Stream.take(1), Stream.runDrain);
+          .pipe(Stream.takeUntil(AgUiEvent.guards.TEXT_MESSAGE_START), Stream.runDrain);
 
         assert.deepStrictEqual(probe.cancellations, [true]);
         assert.isTrue(probe.chatOptions[0]?.request?.signal?.aborted);
@@ -215,9 +208,9 @@ describe("external Harness runtime launch", { timeout: 30_000 }, () => {
         assert.strictEqual(error.reason, "turn");
         assert.strictEqual(error.retryable, true);
         assert.strictEqual(error.message, "controlled turn failed");
-        assert.strictEqual(seen[1]?.type, EventType.RUN_ERROR);
-        assert.strictEqual(seen[1]?.code, "CONTROLLED_FAILURE");
-        assert.deepNestedInclude(seen[1]?.metadata, { controlled: { retryAfter: 3 } });
+        const runError = seen.find(AgUiEvent.guards.RUN_ERROR);
+        assert.strictEqual(runError?.code, "CONTROLLED_FAILURE");
+        assert.deepNestedInclude(runError?.metadata, { controlled: { retryAfter: 3 } });
       }),
     );
   });

@@ -23,6 +23,8 @@ import {
   layer as engineSupervisorLayer,
 } from "./engine-supervisor";
 
+const { Exited } = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const decodeProfileRequest = Schema.decodeUnknownEffect(Schema.fromJsonString(ProcessProfileRequest));
@@ -55,7 +57,7 @@ export class FakeChild {
   readonly pid = 1234;
   readonly stdout = new FakeOutput();
   readonly stderr = new FakeOutput();
-  readonly signals: NodeJS.Signals[] = [];
+  readonly signals: ChildProcess.Signal[] = [];
   readonly killOptions: ChildProcess.KillOptions[] = [];
   readonly messages: ProcessProfileRequest[] = [];
   unrefCount = 0;
@@ -74,6 +76,7 @@ export class FakeChild {
     stderr: this.stderr.stream,
     all: Stream.empty,
     exitCode: Deferred.await(this.exited),
+    exitStatus: Deferred.await(this.exited).pipe(Effect.map((code) => Exited({ code }))),
     isRunning: Deferred.isDone(this.exited).pipe(Effect.map((done) => !done)),
     kill: (options) =>
       Effect.sync(() => {
@@ -101,7 +104,7 @@ export class FakeChild {
   });
 
   constructor(
-    private readonly exitOnSignal: NodeJS.Signals | null = "SIGTERM",
+    private readonly exitOnSignal: ChildProcess.Signal | null = "SIGTERM",
     private readonly killFailure?: PlatformError.PlatformError,
   ) {}
 

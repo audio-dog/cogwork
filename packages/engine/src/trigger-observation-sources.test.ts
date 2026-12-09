@@ -88,15 +88,10 @@ describe("TriggerObservation", () => {
       assert.strictEqual(yield* Ref.get(observed), 1);
       assert.lengthOf(yield* scripted.subscriptions, 1);
 
-      const redelivery = yield* observation.changes.pipe(
-        Stream.take(1),
-        Stream.runCollect,
-        Effect.timeoutOption("1 second"),
-        Effect.forkChild({ startImmediately: true }),
-      );
       yield* scripted.emit(event);
       yield* TestClock.adjust("1 second");
-      assert.isTrue(Option.isNone(yield* Fiber.join(redelivery)));
+      assert.lengthOf(yield* observation.eligible, 1);
+      assert.strictEqual(yield* Ref.get(observed), 2);
 
       yield* Ref.set(current, record(false));
       const declined = yield* observation.changes.pipe(

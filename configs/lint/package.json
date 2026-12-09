@@ -8,6 +8,6 @@
     "test:rules": "node --test --test-reporter=spec tests/rules.test.mjs tests/node-builtin-edges.test.mjs"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.94.0"
+    "@oxlint/plugins": "1.96.0"
   }
 }

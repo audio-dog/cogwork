@@ -15,6 +15,8 @@ import { TestClock } from "effect/testing";
 
 import { makeCliCredentialSource } from "./cli-credential";
 
+const { Exited } = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
+
 type SystemErrorReason = Data.TaggedEnum<{
   NotFound: Omit<ConstructorParameters<typeof PlatformError.SystemError>[0], "_tag">;
 }>;
@@ -30,6 +32,7 @@ const handle = (exitCode: number, stdout = "", stderr = "") =>
     stderr: stderr === "" ? Stream.empty : output(stderr),
     all: Stream.empty,
     exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitStatus: Effect.succeed(Exited({ code: ChildProcessSpawner.ExitCode(exitCode) })),
     isRunning: Effect.succeed(false),
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,

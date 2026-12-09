@@ -18,6 +18,8 @@ import { TestClock } from "effect/testing";
 
 import { resolveDesktopEnvironment } from "./desktop-environment";
 
+const { Exited } = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
+
 const encode = new TextEncoder();
 
 const processHandle = (stdout = "", exitCode = 0) =>
@@ -28,6 +30,7 @@ const processHandle = (stdout = "", exitCode = 0) =>
     stderr: Stream.empty,
     all: Stream.empty,
     exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitStatus: Effect.succeed(Exited({ code: ChildProcessSpawner.ExitCode(exitCode) })),
     isRunning: Effect.succeed(false),
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,

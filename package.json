@@ -25,8 +25,8 @@
     "@types/node": "catalog:",
     "effect": "catalog:effect",
     "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "tsx": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
