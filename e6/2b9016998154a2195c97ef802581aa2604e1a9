@@ -1,0 +1,32 @@
+docs/agents/technical-disposition-engine-and-trust.md
+  s_1e0f5420da2281::t_1070850d12151e 86-91
+  s_1e0f5420da2281::t_f9d9b396b5853a 9-26
+  s_1e0f5420da2281::t_ca9fba697f687d 109-110
+docs/agents/technical-disposition.md
+  s_1e0f5420da2281::t_50103187369032 85
+docs/agents/product.md
+  s_1e0f5420da2281::t_7643141de8941d 22-28,33-36,65,68-69,74-79,87,90-101,108-111,120-122,133-137,152-157,161-164,175-176
+  s_1e0f5420da2281::t_50970700645a03 66-67
+  s_1e0f5420da2281::t_b6701f7cab7982 105-106
+  s_1e0f5420da2281::t_08c9760a9f4efd 29-32
+docs/agents/technical-disposition-evidence-and-scope.md
+  s_1e0f5420da2281::t_e6961c4a1c28c4 46-47,50
+docs/agents/technical-disposition-failures-and-limits.md
+  s_1e0f5420da2281::t_50e631c8a301d5 24-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e62b9016998154a2195c97ef802581aa2604e1a9",
+  "prompts": {},
+  "sessions": {
+    "s_1e0f5420da2281": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd8c78a7-a779-451b-b4ab-33dad2c4395b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}

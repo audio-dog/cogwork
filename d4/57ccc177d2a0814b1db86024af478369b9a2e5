@@ -1,0 +1,27 @@
+docs/spec/customizable-workflows-standing-constraints.md
+  s_1e0f5420da2281::t_9624eb2cb08e39 8
+docs/spec/desktop-shell-revamp.md
+  s_1e0f5420da2281::t_7e86db5e9d192c 5-10
+docs/spec/desktop-shell-revamp-out-of-scope.md
+  s_1e0f5420da2281::t_3e0c256609f6ae 4
+docs/spec/customizable-workflows.md
+  s_1e0f5420da2281::t_03c328eb380088 3-10
+docs/spec/customizable-workflows-out-of-scope.md
+  s_1e0f5420da2281::t_e451e47c0deb46 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d457ccc177d2a0814b1db86024af478369b9a2e5",
+  "prompts": {},
+  "sessions": {
+    "s_1e0f5420da2281": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dd8c78a7-a779-451b-b4ab-33dad2c4395b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
