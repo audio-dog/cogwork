@@ -1,0 +1,20 @@
+.github/workflows/pull-request.yml
+  s_5af09520dce2ce::t_94f3c2ca6ef2ad 106-130,132-134
+  s_5af09520dce2ce::t_cba90d906ab273 131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a70101e229711eccbdd52e26b53b9cb222af6664",
+  "prompts": {},
+  "sessions": {
+    "s_5af09520dce2ce": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "6d9c96ba-2639-4107-bbde-389af6f147f9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
