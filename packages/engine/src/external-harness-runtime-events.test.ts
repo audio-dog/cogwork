@@ -1,4 +1,4 @@
-import { agUiIsFileDiffEvent, FILE_DIFF_EVENT, type RunRecord } from "@cogwork/contracts";
+import { AgUiEvent, agUiIsFileDiffEvent, FILE_DIFF_EVENT, type RunRecord } from "@cogwork/contracts";
 import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import { EventType, type StreamChunk } from "@tanstack/ai";
 import { createSecrets, getSandboxPolicy, getWorkspaceProjection } from "@tanstack/ai-sandbox";
@@ -240,10 +240,8 @@ describe("external Harness runtime events", { timeout: 30_000 }, () => {
         const options = probe.chatOptions[0];
         if (!options) return yield* Effect.die("external Harness opened no chat");
 
-        assert.strictEqual(output[0]?.type, EventType.RUN_STARTED);
-        assert.strictEqual(output[0]?.threadId, identifierSecret);
-        assert.strictEqual(output[1]?.name, identifierSecret);
-        assert.deepStrictEqual(output[1]?.value, {
+        assert.strictEqual(output.findLast(AgUiEvent.guards.RUN_FINISHED)?.threadId, identifierSecret);
+        assert.deepStrictEqual(output.find((event) => event.name === identifierSecret)?.value, {
           message: "rejected [redacted] and [redacted] as [redacted]",
         });
         // The native adapter's own logger is the one channel cogwork cannot scrub on

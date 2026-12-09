@@ -28,6 +28,7 @@ const retryableByReason = {
   AlreadyExists: false,
   BadArgument: false,
   BadResource: false,
+  DirectoryNotEmpty: false,
   NotFound: false,
   PermissionDenied: false,
   Busy: true,

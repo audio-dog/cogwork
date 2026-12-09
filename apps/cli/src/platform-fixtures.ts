@@ -25,6 +25,8 @@ import { gitLayer } from "./platform";
 import { SetupSandbox } from "./platform-setup-sandbox";
 import { worktreeFsLayer } from "./platform-worktree-fs";
 
+const { Exited } = Data.taggedEnum<ChildProcessSpawner.ExitStatus>();
+
 const interruptionGate = Latch.makeUnsafe();
 
 export const gitFixtureEnvironment = {
@@ -74,6 +76,7 @@ export const processHandle = (
     stderr,
     all: Stream.empty,
     exitCode,
+    exitStatus: Effect.map(exitCode, (code) => Exited({ code })),
     isRunning: Effect.succeed(true),
     kill: () => Effect.void,
     getInputFd: () => Sink.drain,

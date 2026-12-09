@@ -1,4 +1,5 @@
 import {
+  AgUiEvent,
   agUiIsSubagentEvent,
   agUiUsage,
   type ModelLevel,
@@ -280,13 +281,20 @@ describe("external Harness runtime", { timeout: 30_000 }, () => {
             childEvents.map(({ type }) => type),
             [
               "SUBAGENT_STARTED",
+              "CUSTOM",
+              "ACTIVITY_SNAPSHOT",
+              "CUSTOM",
+              "ACTIVITY_SNAPSHOT",
               "TEXT_MESSAGE_START",
               "TEXT_MESSAGE_CONTENT",
               "TEXT_MESSAGE_END",
               "SUBAGENT_FINISHED",
             ],
           );
-          assert.strictEqual(childEvents[2]?.delta, "child saw [redacted]");
+          assert.strictEqual(
+            childEvents.find(AgUiEvent.guards.TEXT_MESSAGE_CONTENT)?.delta,
+            "child saw [redacted]",
+          );
           const finished = events.at(-1);
           assert.strictEqual(finished?.type, EventType.RUN_FINISHED);
           assert.strictEqual(finished ? agUiUsage(finished)?.outputTokens : null, 0);

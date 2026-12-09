@@ -1,3 +1,4 @@
+import { agUiIsSessionHandleEvent } from "@cogwork/contracts";
 import { Harness, SessionStore } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import { toolDefinition } from "@tanstack/ai";
@@ -239,7 +240,9 @@ describe("Claude Code host Harness", { timeout: 30_000 }, () => {
       Effect.gen(function* () {
         const { handle, harness } = yield* makeLiveHarness(" --hang");
 
-        yield* harness.run(makeRequest(handle.id)).pipe(Stream.take(2), Stream.runDrain);
+        yield* harness
+          .run(makeRequest(handle.id))
+          .pipe(Stream.takeUntil(agUiIsSessionHandleEvent), Stream.runDrain);
 
         const pid = yield* Schema.decodeEffect(Schema.FiniteFromString)(
           yield* Effect.promise(() => handle.fs.read("/workspace/.claude-pid")),
