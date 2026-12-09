@@ -18,7 +18,8 @@ lock, daemon, socket, and Control store. It cannot reach the app or the data of 
 - **Home.** `HOME` is an empty folder: no `~/.agents`, no `gh` login, no Harness login.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
   (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
-  a Scenario makes no model call.
+  a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
+  `PATH` and not to add the `PATH` of a login shell.
 - **App.** The app is the build in `apps/desktop/out`. `pnpm scenarios` builds it first. If you run
   Playwright directly (`pnpm --filter @cogwork/scenarios scenarios <file>`), build first:
   `pnpm --filter @cogwork/desktop build`.
@@ -40,7 +41,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
 - One file holds one test. `prove` refuses a file with more.
 - `cogwork.window` is a Playwright `Page`. Find a control by its role and name, as a person does.
 - Put an `expect` only on the behaviour that the change makes. `prove` counts a failed `expect` as
-  "the bug shows". A control that the Scenario does not find is "the Scenario is wrong".
+  "the bug shows": Playwright marks that step with the category `expect`. A control that the
+  Scenario does not find is "the Scenario is wrong".
 - Each Scenario gets a picture with the label `end` when it stops. `cogwork.capture("label")` saves
   one more picture at a moment that you choose.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
