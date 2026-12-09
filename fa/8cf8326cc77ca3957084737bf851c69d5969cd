@@ -1,0 +1,19 @@
+docs/research/cursor-sdk-live-turn-decision.md
+  s_cc2b77e2c0ba27::t_825b4650613205 126-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fa8cf8326cc77ca3957084737bf851c69d5969cd",
+  "prompts": {},
+  "sessions": {
+    "s_cc2b77e2c0ba27": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "280b760a-05b6-41de-9aaf-d7bd6f420d21",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
