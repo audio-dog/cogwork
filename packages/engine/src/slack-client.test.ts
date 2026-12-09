@@ -43,6 +43,37 @@ describe("Slack HTTP client", () => {
     }),
   );
 
+  it.effect("reports a Slack ratelimited body with no Retry-After as the default cooldown", () =>
+    Effect.gen(function* () {
+      const http = HttpClient.make((request) =>
+        Effect.succeed(
+          HttpClientResponse.fromWeb(request, Response.json({ ok: false, error: "ratelimited" })),
+        ),
+      );
+      const failure = yield* Effect.flip(makeHttpClient(http).emojis(session));
+
+      assert.strictEqual(failure.reason, "rate-limited");
+      assert.strictEqual(failure.retryAfterMillis, 60_000);
+    }),
+  );
+
+  it.effect("reports a Slack HTTP 429 with an exponent Retry-After as a failure", () =>
+    Effect.gen(function* () {
+      const http = HttpClient.make((request) =>
+        Effect.succeed(
+          HttpClientResponse.fromWeb(
+            request,
+            new Response(null, { status: 429, headers: { "retry-after": "1e306" } }),
+          ),
+        ),
+      );
+      const failure = yield* Effect.flip(makeHttpClient(http).emojis(session));
+
+      assert.strictEqual(failure.reason, "rate-limited");
+      assert.strictEqual(failure.retryAfterMillis, 60_000);
+    }),
+  );
+
   it.effect("reads search result channel IDs", () =>
     Effect.gen(function* () {
       const http = HttpClient.make((request) =>

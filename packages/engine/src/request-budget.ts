@@ -1,11 +1,12 @@
 import { CallerClass, type RequestBudgetLimit, type RequestBudgetStatus } from "@cogwork/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import { IssueTrackerError } from "./issue-tracker";
+import { defaultTrackerCooldown, IssueTrackerError } from "./issue-tracker";
 import { isoMillis } from "./time";
 
 /** @effect-leakable-service */
@@ -41,6 +42,15 @@ const minuteOf = (millis: number) => Math.floor(millis / minuteMillis);
 
 const withinProviderWindow = (untilMillis: number, nowMillis: number) =>
   Math.min(untilMillis, nowMillis + providerWindowMillis);
+
+const delaySeconds = /^\d+$/;
+
+export const retryAfterWait = (header: string | undefined) => {
+  const value = header?.trim() ?? "";
+  return delaySeconds.test(value)
+    ? Math.min(Number(value) * 1000, providerWindowMillis)
+    : Duration.toMillis(defaultTrackerCooldown);
+};
 
 const isWithinLastHour = (minute: number, nowMillis: number) =>
   minute > minuteOf(nowMillis) - lastHourMinutes;
