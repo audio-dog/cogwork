@@ -15,10 +15,6 @@ const fakeClis = {
   agent: "packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs",
 };
 
-// The desktop app puts the PATH of a login shell before the PATH that it gets. This shell reads no
-// login files, so the PATH of the instance stays the one below, and a real Harness CLI stays out.
-const shellWithoutLoginFiles = '#!/bin/sh\nshift\nexec /bin/sh -c "$@"\n';
-
 const displayVariables = ["DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"];
 
 const writeExecutable = async (file, contents) => {
@@ -33,7 +29,6 @@ const prepareInstance = async () => {
   const home = path.join(root, "home");
   await mkdir(bin);
   await mkdir(home);
-  await writeExecutable(path.join(bin, "shell"), shellWithoutLoginFiles);
   await Promise.all(
     Object.entries(fakeClis).map(([name, cli]) =>
       writeExecutable(
@@ -54,9 +49,13 @@ const prepareInstance = async () => {
       ...display,
       COGWORK_HOME: path.join(root, "data"),
       COGWORK_NODE: process.execPath,
+      // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
+      // real Harness CLI in that PATH comes before the fake one.
+      COGWORK_SKIP_LOGIN_SHELL: "1",
+      // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
+      // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
       HOME: home,
       PATH: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":"),
-      SHELL: path.join(bin, "shell"),
     },
   };
 };
@@ -77,7 +76,7 @@ export const test = base.extend({
     const instance = await prepareInstance();
     const app = await playwright._electron.launch({
       executablePath: electronBinary(),
-      // Chromium asks the macOS keychain for a key, and the keychain can show a dialog.
+      // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
       args: [desktop, "--use-mock-keychain"],
       cwd: desktop,
       env: instance.environment,
