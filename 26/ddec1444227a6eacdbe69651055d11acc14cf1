@@ -1,0 +1,25 @@
+packages/claude-code/package.json
+  s_5f65be865dae54::t_473af6dd3c98af 31
+packages/claude-code/src/fixtures/fake-claude-live.mjs
+  s_5f65be865dae54::t_1e27ddc7003942 1-112
+packages/claude-code/src/live-turn-patch.test.ts
+  s_5f65be865dae54::t_0cbdc12ab0c7bb 1-121
+pnpm-lock.yaml
+  s_5f65be865dae54::t_42d4e1db9e7580 645-647
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "26ddec1444227a6eacdbe69651055d11acc14cf1",
+  "prompts": {},
+  "sessions": {
+    "s_5f65be865dae54": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cdd5cd6f-0a93-476d-a9fe-eb8313af9a1a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
