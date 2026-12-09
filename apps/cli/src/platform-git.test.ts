@@ -105,7 +105,10 @@ describe("subprocess deadlines", () => {
       yield* TestClock.adjust("1 minute");
       yield* Fiber.interrupt(fiber);
 
-      assert.deepStrictEqual(yield* Ref.get(commands), ["git rebase origin/main main", "git rebase --abort"]);
+      assert.deepStrictEqual(yield* Ref.get(commands), [
+        "git rebase --fork-point origin/main main",
+        "git rebase --abort",
+      ]);
     }).pipe(Effect.provide(interruptedGitLayer())),
   );
 });

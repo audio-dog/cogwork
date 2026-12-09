@@ -32,6 +32,7 @@ const checkRun = (status: string, conclusion: string | null) => [
 ];
 const passing = checkRun("completed", "success");
 const failing = checkRun("completed", "failure");
+const failedActionsJob = (actionsJobId: number) => failing.map((run) => ({ ...run, actionsJobId }));
 const unchanged: PullScript = {
   pull: (_poll, listed) => listed,
   checks: () => passing,
@@ -207,14 +208,22 @@ describe("GitHub pull request reads", () => {
     }),
   );
 
-  it.effect(
-    "reports a check that runs again and fails on an unchanged, settled head within one rolling full pass",
-    () =>
-      Effect.gen(function* () {
-        const target = { ...unchanged, checks: (poll: number) => (poll === 1 ? passing : failing) };
-        const { reports } = yield* observePolls(42, target, 4);
+  it.effect.each([
+    {
+      case: "a check that runs again and fails",
+      checks: (poll: number) => (poll === 1 ? passing : failing),
+      reported: "checks:head-42:test:failure",
+    },
+    {
+      case: "a failed GitHub Actions job that runs again and fails again",
+      checks: (poll: number) => failedActionsJob(poll === 1 ? 801 : 802),
+      reported: "checks:head-42:test:failure:802",
+    },
+  ])("reports $case on an unchanged, settled head within one rolling full pass", ({ checks, reported }) =>
+    Effect.gen(function* () {
+      const { reports } = yield* observePolls(42, { ...unchanged, checks }, 4);
 
-        assert.deepStrictEqual(reports, [{ poll: 3, revisions: "checks:head-42:test:failure" }]);
-      }),
+      assert.deepStrictEqual(reports, [{ poll: 3, revisions: reported }]);
+    }),
   );
 });

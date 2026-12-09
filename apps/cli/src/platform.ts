@@ -63,16 +63,15 @@ export const gitLayer = Layer.effect(
 
     const trackingRef = ({ remote, branch }: Git.BranchPush) => `refs/remotes/${remote}/${branch}`;
 
-    const pushThenTrack = (push: Git.BranchPush, options: ReadonlyArray<string>) =>
-      runGit(push.repoPath, [
-        "push",
-        ...options,
-        push.remoteUrl,
-        `refs/heads/${push.branch}:refs/heads/${push.branch}`,
-      ]).pipe(
-        Effect.andThen(runGit(push.repoPath, ["update-ref", trackingRef(push), `refs/heads/${push.branch}`])),
-        Effect.asVoid,
-      );
+    const pushThenTrack = Effect.fn("Git.pushThenTrack")(function* (
+      push: Git.BranchPush,
+      options: ReadonlyArray<string>,
+    ) {
+      const branchRef = `refs/heads/${push.branch}`;
+      const head = (yield* runGit(push.repoPath, ["rev-parse", "--verify", branchRef])).trim();
+      yield* runGit(push.repoPath, ["push", ...options, push.remoteUrl, `${head}:${branchRef}`]);
+      yield* runGit(push.repoPath, ["update-ref", trackingRef(push), head]);
+    });
 
     const staleLease = (branch: string, error: Git.GitError) =>
       new Git.GitError({
@@ -292,7 +291,7 @@ export const gitLayer = Layer.effect(
       recordedOperation,
       recordOperation,
       rebase: (worktreePath, remote, branch) =>
-        runGit(worktreePath, ["rebase", `${remote}/${branch}`, branch]).pipe(
+        runGit(worktreePath, ["rebase", "--fork-point", `${remote}/${branch}`, branch]).pipe(
           Effect.onError(() => Effect.ignore(runGit(worktreePath, ["rebase", "--abort"]))),
           Effect.asVoid,
         ),

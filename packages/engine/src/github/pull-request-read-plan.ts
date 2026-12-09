@@ -31,8 +31,12 @@ export type ObservationReads = ReadonlyMap<WorkspaceId, WorkspaceReads>;
 const designTargetOpenItemsPerWorkspace = 10_000 / 50;
 const pullsPerRollingRead = Math.ceil(designTargetOpenItemsPerWorkspace / fullPassPolls);
 
+// GitHub Actions gives a job that runs again a new id, so a second failure of that job is a new failure.
+const failureIdentityOf = ({ name, conclusion, actionsJobId }: CheckRun) =>
+  [name, conclusion, ...(actionsJobId == null ? [] : [actionsJobId])].join(":");
+
 export const checkFactsOf = (checks: ReadonlyArray<CheckRun>): CheckFacts => ({
-  failed: checks.flatMap((run) => (isFailing(run) ? [`${run.name}:${run.conclusion}`] : [])).toSorted(),
+  failed: checks.flatMap((run) => (isFailing(run) ? [failureIdentityOf(run)] : [])).toSorted(),
   failedAtMillis: latestFailingCheckAtMillis(checks),
   settled: checks.length > 0 && checks.every(({ status }) => status === "completed"),
 });

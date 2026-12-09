@@ -27,7 +27,7 @@ The Engine's hold that lets one Run at a time work on a branch, across all Work 
 _Avoid_: Claim (that is one Work item, not one branch), worktree lock, branch lock
 
 **Branch divergence**:
-A worktree branch holding commits its remote branch lacks while the remote holds commits the branch lacks, so no fast-forward can bring them together. The worktree manager resolves it by rebasing the local commits onto the remote; when that rebase will not apply, the divergence is a non-retryable prepare failure that hands the item to a human with its commits untouched (see ADR 0002).
+A worktree branch holding commits its remote branch lacks while the remote holds commits the branch lacks, so no fast-forward can bring them together. The worktree manager resolves it by rebasing onto the remote the local commits that the remote branch never held, so a rewrite of the remote branch replaces the commits that were pushed before. When that rebase will not apply, the divergence is a non-retryable prepare failure that hands the item to a human with its commits untouched (see ADR 0002).
 _Avoid_: Conflict (that's one reason a rebase fails), drift, stale branch (that's just being behind)
 
 **Base divergence**:
