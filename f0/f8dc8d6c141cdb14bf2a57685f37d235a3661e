@@ -1,0 +1,38 @@
+packages/contracts/GLOSSARY-configuration.md
+  s_50a6728d246518::t_9733807fb1b988 11
+AGENTS.md
+  s_50a6728d246518::t_75a59a7aa9755c 65-66
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_50a6728d246518::t_75a59a7aa9755c 11,25
+docs/adr/0020-telemetry-is-local-first-in-its-own-store.md
+  s_50a6728d246518::t_479c5c37e25c4d 29-30
+docs/spec/performance-observability.md
+  s_50a6728d246518::t_d75fe7b220db5f 39
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-09-one-setting-moves-the-data-folder.md
+  s_50a6728d246518::t_75a59a7aa9755c 29-31
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md
+  s_50a6728d246518::t_9182167348501d 1-16,23-41,49-51,54-55,66,72,75-79,81,85-89,93-95
+  s_50a6728d246518::t_7b23ab64efcda6 44-48,60-65
+  s_50a6728d246518::t_9733807fb1b988 19,22,52-53,56-58,67,71,80,82-84,96-97
+  s_50a6728d246518::t_3013489f999d9a 17-18,20-21,42-43,59,68-70,73-74,90-92
+packages/engine/GLOSSARY-performance.md
+  s_50a6728d246518::t_75a59a7aa9755c 6
+docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-09-01-migrations-return-as-declarative.md
+  s_50a6728d246518::t_75a59a7aa9755c 68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f0f8dc8d6c141cdb14bf2a57685f37d235a3661e",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
