@@ -16,7 +16,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { awaitLoopbackAuthorization, BrowserOpener, browserOpenerLayer } from "./login";
-import { loopbackServerLayer } from "./node-http";
+import { oauthCallbackServerLayer } from "./node-http";
 
 const slackClientId = "663911259169.12446984597813";
 const slackAppId = "A0CD4UYHKPX";
@@ -198,7 +198,7 @@ type CallbackServerLayer = Layer.Layer<HttpServer.HttpServer, HttpServerError.Se
 
 const callbackServerLayer = (redirectUri: string): CallbackServerLayer => {
   const callback = new URL(redirectUri);
-  return loopbackServerLayer({ host: callback.hostname, port: Number(callback.port) });
+  return oauthCallbackServerLayer({ host: callback.hostname, port: Number(callback.port) });
 };
 
 const authorizationCode = (

@@ -1,6 +1,7 @@
 import { CredentialStore } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import { afterEach, assert, describe, it, vi } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -15,6 +16,7 @@ import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Redacted from "effect/Redacted";
+import * as Scope from "effect/Scope";
 import { TestClock } from "effect/testing";
 
 import { makeFileStore } from "./credentials";
@@ -64,6 +66,14 @@ const callbackUrl = (url: string) => {
 
 const completeCallback = (url: string) =>
   Effect.promise(() => realFetch(callbackUrl(url)).then(() => undefined));
+
+const holdUnfinishedRequest = (port: number) =>
+  NodeSocket.makeNet({ host: "127.0.0.1", port }).pipe(
+    Effect.tap((socket) => socket.reader),
+    Effect.flatMap((socket) => socket.writer),
+    Effect.flatMap((writer) => writer.write("GET /favicon.ico HTTP/1.1\r\nHost: 127.0.0.1\r\n")),
+    Effect.orDie,
+  );
 
 const fakeBrowser = Layer.succeed(BrowserOpener, {
   open: completeCallback,
@@ -167,6 +177,28 @@ describe("login linear", () => {
       });
 
       const result = yield* loginLinear(config).pipe((effect) => withLoginTest(effect, hangingBrowser));
+
+      assert.deepStrictEqual(result, { organization: "acme", actorUserId: "bot-user" });
+    }),
+  );
+
+  it.live("completes while the browser holds a connection with an unfinished request", () =>
+    Effect.gen(function* () {
+      vi.stubGlobal("fetch", vi.fn(routedFetch));
+      const config: LinearLoginConfig = yield* loopbackServer({ port: 0 }).pipe(
+        Effect.map(loginConfigFromServer),
+        Effect.scoped,
+      );
+      const testScope = yield* Effect.scope;
+      const lingeringBrowser = Layer.succeed(BrowserOpener, {
+        open: (url: string) =>
+          holdUnfinishedRequest(config.redirectPort).pipe(
+            Scope.provide(testScope),
+            Effect.andThen(completeCallback(url)),
+          ),
+      });
+
+      const result = yield* loginLinear(config).pipe((effect) => withLoginTest(effect, lingeringBrowser));
 
       assert.deepStrictEqual(result, { organization: "acme", actorUserId: "bot-user" });
     }),
