@@ -75,13 +75,27 @@ Attach to the real Electron window over the Chrome DevTools Protocol instead.
    and wait. Starting the dev server yourself refocuses someone's window and attaches you to nothing.
 
 2. Use the `cogwork-app` MCP server. It runs `chrome-devtools-mcp` against `http://127.0.0.1:9333`
-   and gives you `list_pages`, `take_snapshot`, `take_screenshot`, `click`, `evaluate_script`, and
+   and gives you `take_snapshot`, `take_screenshot`, `click`, `wait_for`, `evaluate_script`, and
    the console and network readers — all against the live window, with the preload bridge intact.
+   - **Act on a `uid` of the latest snapshot.** `take_snapshot` gives each control a `uid`. Set
+     `includeSnapshot: true` on `click`, `fill`, and `hover`: the answer holds the next snapshot,
+     so one call does the action and shows its result.
+   - **Check in the snapshot, or with `wait_for`.** `wait_for` passes when its text is an
+     accessible name or is in the DOM text, and it fails at its timeout.
+   - **When `take_screenshot` refuses a `filePath`, use the OS temp folder** (`$TMPDIR`; on macOS,
+     `/tmp` is a different folder). The server permits only the roots that the harness gives it.
+   - **Read the main process and the engine daemon in `<Data folder>/desktop/logs/main.log`.** The
+     MCP server reaches only the window.
 
-   It is declared once per harness, in each harness's own project scope: `<repo>/.mcp.json` for
-   Claude Code, `<repo>/.codex/config.toml` for Codex. Keep the two in step. A third harness needs
-   its own file — there is no shared location, and `.agents/` is not one: nothing scans that tree
-   for an MCP server yet.
+   `.mcp.json` pins the version and sets `--no-page-id-routing`: the app has one window, so a call
+   needs no page id. With `@latest`, version 1.8.0 made the page id necessary on each call, and
+   nothing in this repository changed. Read the release notes before you change the version.
+
+   The server is declared once per harness, in each harness's own project scope. Only
+   `<repo>/.mcp.json` exists, for Claude Code. `<repo>/.codex/config.toml` is the place for Codex,
+   and that file does not exist yet. When a second harness gets the server, keep the files in
+   step — there is no shared location, and `.agents/` is not one: nothing scans that tree for an
+   MCP server yet.
 
    `.mcp.json` cannot move into `.claude/`. Project scope is that one path, no setting relocates it,
    and the `.claude` directory reference states the constraint outright: "Lives at the project root,
@@ -92,6 +106,15 @@ ships Chromium 150, well clear of the Chromium 144 floor that its `Target.getDev
 needs ([issue #1197](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/1197)). If an
 Electron downgrade ever breaks the attach, that is the cause — fix the floor, and do not swap in one
 of the single-author Electron MCP forks.
+
+`electron-debug-mcp` (the repository `amafjarkasi/electron-mcp-server`) ran the same Scenario on the
+same instance, and `chrome-devtools-mcp` stays
+([the comparison](https://github.com/audio-dog/cogwork/issues/1534)). `chrome-devtools-mcp` needs 5
+calls for it, and `electron-debug-mcp` needs 6. The tool list of `electron-debug-mcp` is 2.3 times
+larger, and its snapshot of one view is 15 times larger. Its `start_app` tool gives the app the
+environment of the MCP server: without `COGWORK_HOME` there, the app starts on the Data folder of
+the person. Its main-process and IPC tools show the relay in the main process, and the desktop log
+shows that relay and the engine daemon.
 
 For a check that must run with no human-started app (CI, a `tester` agent), write a Scenario. It
 drives the built app on a new Data folder with Playwright's
