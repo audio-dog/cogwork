@@ -425,3 +425,69 @@ export const workspaces = sqliteTable("workspaces", {
   worktreeReapAfterMillis: integer("worktree_reap_after_millis"),
   concurrency: integer("concurrency"),
 });
+export const threadLogOwners = sqliteTable(
+  "thread_log_owners",
+  {
+    logId: text("log_id").primaryKey(),
+    epoch: integer("epoch").notNull().default(0),
+    head: integer("head").notNull().default(0),
+    firstSeq: integer("first_seq").notNull().default(1),
+    harness: text("harness"),
+    ownerId: text("owner_id"),
+    expiresAt: integer("expires_at"),
+    released: integer("released", { mode: "boolean" }).notNull().default(false),
+    deleted: integer("deleted", { mode: "boolean" }).notNull().default(false),
+    affinity: text("affinity"),
+    wakeAt: integer("wake_at"),
+  },
+  (table) => [check("thread_log_owners_positions", sql`${table.head} >= ${table.firstSeq} - 1`)],
+);
+export const threadLogRecords = sqliteTable(
+  "thread_log_records",
+  {
+    logId: text("log_id").notNull(),
+    seq: integer("seq").notNull(),
+    record: text("record").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.logId, table.seq] }),
+    check("thread_log_records_json", sql`json_valid(${table.record})`),
+  ],
+);
+export const threadLogOffers = sqliteTable(
+  "thread_log_offers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    logId: text("log_id").notNull(),
+    inputId: text("input_id").notNull(),
+    harness: text("harness").notNull(),
+    record: text("record").notNull(),
+    offeredAt: integer("offered_at").notNull(),
+    consumed: integer("consumed", { mode: "boolean" }).notNull().default(false),
+  },
+  (table) => [uniqueIndex("thread_log_offers_input").on(table.logId, table.inputId)],
+);
+export const threadLogSnapshots = sqliteTable("thread_log_snapshots", {
+  logId: text("log_id").primaryKey(),
+  seq: integer("seq").notNull(),
+  snapshot: text("snapshot").notNull(),
+});
+export const threadLogHosts = sqliteTable("thread_log_hosts", {
+  hostId: text("host_id").primaryKey(),
+  expiresAt: integer("expires_at").notNull(),
+});
+export const threadIndex = sqliteTable(
+  "thread_index",
+  {
+    revision: integer("revision").primaryKey({ autoIncrement: true }),
+    tenantId: text("tenant_id").notNull(),
+    threadId: text("thread_id").notNull(),
+    updatedAt: integer("updated_at").notNull(),
+    entry: text("entry").notNull(),
+  },
+  (table) => [
+    uniqueIndex("thread_index_thread").on(table.tenantId, table.threadId),
+    index("thread_index_newest").on(table.tenantId, desc(table.updatedAt), table.threadId),
+    check("thread_index_json", sql`json_valid(${table.entry})`),
+  ],
+);
