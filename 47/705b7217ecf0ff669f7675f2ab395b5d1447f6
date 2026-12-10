@@ -1,0 +1,21 @@
+docs/research/feature-decisions-conversation.md
+  s_03e112bf443711::t_59a63d848bd0fc 1-174
+docs/research/feature-decisions-agent-control.md
+  s_03e112bf443711::t_db34a45448f410 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "47705b7217ecf0ff669f7675f2ab395b5d1447f6",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
