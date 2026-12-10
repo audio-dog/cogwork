@@ -1,0 +1,25 @@
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_ab280a1f9322dd::t_091aa619ebe7a4 24
+packages/contracts/GLOSSARY-harness-contract.md
+  s_ab280a1f9322dd::t_b60c650eb96752 51
+packages/engine/GLOSSARY-runs.md
+  s_ab280a1f9322dd::t_9f75e9451f18d1 16
+packages/contracts/GLOSSARY-operations.md
+  s_ab280a1f9322dd::t_703fb3b1b979b8 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7e93b03105ffeaee7320fac49b76c84d20c1440d",
+  "prompts": {},
+  "sessions": {
+    "s_ab280a1f9322dd": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "891d8581-e7ab-4da8-9cc3-530011b4d4f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
