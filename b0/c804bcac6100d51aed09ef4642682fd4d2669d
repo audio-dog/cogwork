@@ -1,0 +1,36 @@
+docs/research/agent-check-mcp-comparison/calls.jsonl
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-49
+docs/research/agent-check-mcp-comparison/instance.mjs
+  s_62daca428ffd73::t_11ddc809d6cc39 7-9
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-6,10-43
+docs/research/agent-check-mcp-comparison/launch-instance.mjs
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-29
+  s_62daca428ffd73::t_31dd97876f5b86 30-36
+docs/research/agent-check-mcp-comparison/bridge.mjs
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-16,20-23,25-60,62-109
+  s_62daca428ffd73::t_5263a2fc16baf0 17-19,24
+  s_62daca428ffd73::t_f3a130208ef151 61
+docs/research/agent-check-mcp-comparison/call.mjs
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-7
+docs/research/agent-check-mcp-comparison/electron-debug-mcp-run-script.json
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-8
+  s_62daca428ffd73::t_a625a293b1e7d3 9-25
+docs/research/agent-check-mcp-comparison/toolsize.mjs
+  s_62daca428ffd73::t_8c2ee87cc3e5fe 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0c804bcac6100d51aed09ef4642682fd4d2669d",
+  "prompts": {},
+  "sessions": {
+    "s_62daca428ffd73": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d61b4f92-39e4-49cc-82a8-bee1b37757bf",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
