@@ -1,0 +1,26 @@
+docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md
+  s_03e112bf443711::t_c0f0afa2e85e8c 1-67
+  s_03e112bf443711::t_76171f29020aae 68
+apps/desktop/GLOSSARY-settings.md
+  s_03e112bf443711::t_bf194361855474 24
+docs/adr/0018-contribution-files-live-in-three-authoring-trees.md
+  s_03e112bf443711::t_a14e3bb8d28657 7-10
+packages/contracts/GLOSSARY-configuration.md
+  s_03e112bf443711::t_ad0283f4be3928 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "544b3550d50adf45b20fc349caf23d400cf49665",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
