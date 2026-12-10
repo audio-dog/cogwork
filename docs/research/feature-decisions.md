@@ -1,0 +1,124 @@
+# Feature decisions for the chat spec
+
+Date: 2026-12-10. Resolves [#1523](https://github.com/audio-dog/cogwork/issues/1523). Part of the map
+[#1510](https://github.com/audio-dog/cogwork/issues/1510).
+
+**Question:** Which features does the chat spec contain, which come later, and which never?
+
+The maintainer decided each row in a grilling session. An agent found the facts and gave a
+recommendation for each row. This branch is not for merge.
+
+## Sources
+
+- **t3code:** the vendored copy at `.repos/t3code`, commit `61ee644f16f3` (2026-12-10).
+- **The inventory:** [t3code feature inventory](./t3code-feature-inventory.md), 282 rows, written at
+  commit `cb0bdcc00b8b` (2026-12-02). t3code has 1,959 commits after it.
+- **The audit:** nine agents compared the inventory with the new source. Their reports are in
+  [`feature-inventory-audit/`](./feature-inventory-audit/). Each claim there is read in source or
+  read in docs. No agent ran t3code.
+
+## Parts
+
+| Part | Areas |
+|---|---|
+| [conversation](./feature-decisions-conversation.md) | Threads, Projects, composer, turn control, timeline |
+| [agent control](./feature-decisions-agent-control.md) | Approvals, plans, models, Harness setup |
+| [surfaces](./feature-decisions-surfaces.md) | Git, diffs, files, terminal, browser, pull requests, issues |
+| [other](./feature-decisions-other.md) | Subagents, MCP servers, secrets, automation, settings, notifications, usage, search, remote |
+
+## The answers
+
+- **In:** the chat spec has the feature, with a Scenario. An In row of the automation area goes to the
+  Workflows spec.
+- **Later:** Cogwork wants it. It is not in the spec, and no design may block it.
+- **Never:** Cogwork refuses it. The row gives the reason.
+- **Out (map):** the feature depends fully on an item that the map put out of scope: remote access,
+  mobile, multi-user, pull request review in the app, or a call to a model provider API. It got no
+  new decision. Only a local part got one.
+- **#1524 decides:** the row is a limit on the agent.
+  [Grill: what an agent may do, and what the person sees and controls](https://github.com/audio-dog/cogwork/issues/1524)
+  decides it.
+
+## Totals
+
+| Answer | Rows |
+|---|---|
+| In | 287 |
+| Later | 87 |
+| Never | 2 |
+| Out (map) | 54 |
+| #1524 decides | 3 |
+| #1535 decides (TH-47, a feature that t3code does not have) | 1 |
+| **Total** | **434** |
+
+An agent counted these. A feature that has two answers is two rows. A row that names a range of IDs
+counts once for each ID.
+
+## The rules that the maintainer set
+
+1. **Settings.** When a behaviour is In, its setting is In also, as in t3code. A setting of a Later
+   feature is Later.
+2. **Tools for the agent.** When a feature for the person is In, the Tool that lets the agent do the
+   same thing is In. Reason: the chat agent must be able to help a person make a Workflow, so it must
+   be able to control the app.
+3. **Labs and beta features of t3code** are Later by default.
+4. **Harnesses.** Claude, Codex and Cursor. Each other Harness or provider is Later.
+5. **The UI of t3code is the model.** The maintainer likes its UI decisions. Many features work
+   because of specific UI and interaction details. Cogwork brings those over. The prototype tickets
+   use the t3code UI as the model.
+6. **Spending.** Cogwork does not spend tokens or money without a choice of the person.
+
+## Decisions that change the Cogwork model
+
+- **Project.** Cogwork takes the t3code model. A **Project** is a folder that a person registers. It
+  holds one **Repository**, many, or none. Project replaces the term Workspace. Reason of the
+  maintainer: when Cogwork started, most Harnesses worked on one repository; a folder with several
+  repositories is now the usual model.
+- **Settings file in the Project folder (PJ-09).** In. Data in the file applies immediately. A value
+  in the app has priority. A command in the file is an offer: it is off until a person turns it on,
+  and it is off again when its text changes. Reason: the cost now is lower than the cost later.
+- **Portable handoff (SH-09).** In. When the Harness of a thread changes, the new session gets a
+  selection of the earlier conversation. Fork and side chat on Cursor use it.
+- **Fallback model (PJ-17).** In, and the maintainer wants it much. As in t3code, a new thread uses
+  it when the provider of the default model has no usage left. More than t3code: a thread with a
+  person that stops at a limit offers "Continue on (fallback model)". An automatic change for a
+  thread that a Trigger started is off by default, and a person can configure it.
+- **Many accounts for one Harness (PS-05).** In. A model selection is "account plus model". Proposed
+  term: **Harness instance**.
+- **Plan mode.** As t3code has it. No control for a person, and no "Implement" button.
+
+## What the agent inferred, and the maintainer accepted
+
+1. A feature that is In is In for each of the three Harnesses on which t3code has it.
+2. Without the built-in browser, a URL in the terminal, a dev server, a link in a reply, and the
+   preview URL of a Project action open the system browser.
+3. New, clone and publish a Project work with GitHub only.
+4. Import reads the history of Claude Code and Codex.
+5. AU-15 for Cogwork: a palette command and a CLI command start an agent that reads the logs of
+   Cogwork and drafts a bug report for the Cogwork repository. The person files it.
+6. In a Project with many Repositories, the issue tracker and the Workflow settings stay on the
+   Project. The code host comes from each Repository.
+7. "Thread" is the working word until
+   [Grill: the conversation model](https://github.com/audio-dog/cogwork/issues/1525) decides.
+8. The Feed, the Attention tab and the Item tab got no decision here.
+
+## Corrections to the inventory
+
+The audit found these rows wrong at the new commit:
+
+- **PL-01, PL-03, CO-10.** t3code has no control that lets a person set plan mode. `/plan` and
+  `/default` are not commands.
+- **MS-01.** A settings page for MCP servers exists now (MS-07).
+- **TC-10.** Retry shows only when the preparation of the workspace failed.
+- **TC-07.** The person uses a "Force stop" button; the named command is internal.
+- **GI-12.** `merge_back` moves the conversation of a fork to its parent thread.
+- **ST-02.** Keybindings are on the machine of the environment, not on the device.
+- **ST-19.** There is no Beta page; it redirects to Labs.
+- **US-04.** A Codex account that connects through ChatGPT shows no limits.
+- **AQ-08.** Claude also shows an MCP elicitation as an approval.
+
+## IDs
+
+The decision tables hold the final IDs. An audit report gives proposal IDs, and two reports can give
+different IDs to one feature. The tables say where two IDs are one feature (for example "CO-26 is
+TH-36").
