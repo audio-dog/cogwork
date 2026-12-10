@@ -1,0 +1,35 @@
+packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md
+  s_ff9fd727ca830c::t_a3be1ee74bfd74 12-13
+  s_ff9fd727ca830c::t_808793a0112500 9-11
+  s_ff9fd727ca830c::t_d144988430a094 14
+docs/adr/0025-cursor-declares-only-the-full-profile.md
+  s_ff9fd727ca830c::t_5043b657397976 5-8
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_ff9fd727ca830c::t_3934092cedb5b8 15-18
+docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md
+  s_ff9fd727ca830c::t_b3f6ed1f396eb1 10-15
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_ff9fd727ca830c::t_26fe788d327b11 1-164
+docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md
+  s_ff9fd727ca830c::t_b4977def6c6668 12-15
+docs/adr/0013-two-settings-families-with-different-scope-sets.md
+  s_ff9fd727ca830c::t_f69a5be0c629ff 121-129
+packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md
+  s_ff9fd727ca830c::t_282d2881968749 11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1df86165c2ee38052b4a558aa44781a716c2c407",
+  "prompts": {},
+  "sessions": {
+    "s_ff9fd727ca830c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d52c9780-e943-4904-82e6-c203513dd44c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
