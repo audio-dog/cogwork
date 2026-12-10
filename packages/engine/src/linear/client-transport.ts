@@ -1,17 +1,17 @@
 import { LinearClient, type LinearRawResponse, LinearSdk, parseLinearError } from "@linear/sdk";
 import * as Clock from "effect/Clock";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as Schema from "effect/Schema";
 
 import type { Credential, CredentialAccount, CredentialStoreService } from "../credential-store";
-import { defaultTrackerCooldown, IssueTrackerError } from "../issue-tracker";
+import { IssueTrackerError } from "../issue-tracker";
 import { RequestBudget } from "../request-budget";
 import {
   fromSdkFailure,
   isTransient,
+  type LinearRequestFailure,
   nonRetryableFailure,
   transientBackoff,
   unavailable,
@@ -97,12 +97,6 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
 
   const admit = (ref: LinearAccountRef) => budget.admit(budgetKeyOf(ref), requestsResource);
 
-  const noteRateLimit = (ref: LinearAccountRef, nowMillis: number, error: IssueTrackerError) =>
-    budget.hold(
-      budgetKeyOf(ref),
-      nowMillis + (error.retryAfterMillis ?? Duration.toMillis(defaultTrackerCooldown)),
-    );
-
   const observeLimit = (ref: LinearAccountRef, headers: Headers | undefined) =>
     Option.match(requestLimitOf(headers), {
       onNone: () => Effect.void,
@@ -114,11 +108,19 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
 
   // Client credentials have no refresh token, so local invalidation mints a replacement. Reconcile
   // also revokes the connection so operators can see and repair the rejected credential.
-  const noteFailure = (ref: LinearAccountRef, nowMillis: number, error: IssueTrackerError) => {
-    if (error.reason === "rate-limited") return noteRateLimit(ref, nowMillis, error);
-    if (error.reason === "auth") return credentials.invalidate(ref.account);
-    return Effect.void;
-  };
+  const settleFailure = Effect.fn("linear.settleFailure")(function* (
+    ref: LinearAccountRef,
+    failure: LinearRequestFailure,
+  ) {
+    if (failure.error.reason === "rate-limited") {
+      const retryAfterMillis = yield* budget.hold(budgetKeyOf(ref), failure.resumeAtMillis);
+      return yield* nonRetryableFailure(
+        new IssueTrackerError({ reason: "rate-limited", message: failure.error.message, retryAfterMillis }),
+      );
+    }
+    if (failure.error.reason === "auth") yield* credentials.invalidate(ref.account);
+    return yield* failure;
+  });
 
   const credentialFor = (ref: LinearAccountRef) =>
     Effect.mapError(
@@ -139,7 +141,10 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
           try: (signal) => run(observingSdk(credential, signal, responses)),
           catch: (cause) => fromSdkFailure(cause, attemptStartedAt),
         }),
-      ).pipe(Effect.ensuring(observeResponses(ref, responses)));
+      ).pipe(
+        Effect.ensuring(observeResponses(ref, responses)),
+        Effect.catch((failure) => settleFailure(ref, failure)),
+      );
     });
 
   const callWithCredential = Effect.fn("linear.callWithCredential")(function* <A>(
@@ -149,11 +154,7 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
   ) {
     return yield* Effect.gen(function* () {
       yield* Effect.mapError(admit(ref), nonRetryableFailure);
-      return yield* attempt(ref, credential, run).pipe(
-        Effect.tapError((failure) =>
-          Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, failure.error)),
-        ),
-      );
+      return yield* attempt(ref, credential, run);
     }).pipe(
       Effect.retry({ while: isTransient, schedule: transientBackoff, times: 3 }),
       Effect.mapError((failure) => failure.error),
@@ -174,12 +175,7 @@ export const make = Effect.fn("linear.client.makeTransport")(function* (credenti
     run: (sdk: LinearApi) => PromiseLike<A>,
   ) {
     yield* admit(ref);
-    return yield* attempt(ref, credential, run).pipe(
-      Effect.mapError((failure) => failure.error),
-      Effect.tapError((error) =>
-        Effect.flatMap(Clock.currentTimeMillis, (nowMillis) => noteFailure(ref, nowMillis, error)),
-      ),
-    );
+    return yield* attempt(ref, credential, run).pipe(Effect.mapError((failure) => failure.error));
   });
 
   const callOnce = Effect.fn("linear.callOnce")(function* <A>(

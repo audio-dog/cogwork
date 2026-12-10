@@ -2,7 +2,6 @@ import { type ConnectionId, connectionAccountOf, type RequestBudgetLimit } from 
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Data from "effect/Data";
-import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import type * as Headers from "effect/http/Headers";
 import type * as HttpClient from "effect/http/HttpClient";
@@ -16,8 +15,8 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 
 import { CredentialStore } from "../credential-store";
-import { defaultTrackerCooldown, IssueTrackerError } from "../issue-tracker";
-import { RequestBudget, type RequestBudgetService } from "../request-budget";
+import { IssueTrackerError } from "../issue-tracker";
+import { rateLimitWait, RequestBudget, type RequestBudgetService } from "../request-budget";
 import { isoMillis } from "../time";
 import type { GitHubRepoRef } from "./client";
 import { decodeGraphQl, graphQlData } from "./client-graphql";
@@ -39,11 +38,11 @@ export const unavailable = (message: string, writeMayHaveCommitted?: boolean) =>
   });
 export const toUnavailable = (error: { readonly message: string }) => unavailable(error.message);
 
-const rateLimited = (resumeAtMillis: number, nowMillis: number) =>
+const rateLimited = (retryAfterMillis: number, nowMillis: number) =>
   new IssueTrackerError({
     reason: "rate-limited",
-    message: `GitHub rate limit exceeded; resuming after ${isoMillis(resumeAtMillis)}`,
-    retryAfterMillis: resumeAtMillis - nowMillis,
+    message: `GitHub rate limit exceeded; resuming after ${isoMillis(nowMillis + retryAfterMillis)}`,
+    retryAfterMillis,
     writeMayHaveCommitted: false,
   });
 
@@ -56,7 +55,7 @@ const rateLimitResumeAt = (headers: Headers.Headers, nowMillis: number) => {
   const retryAfter = headerSeconds(headers["retry-after"]);
   if (retryAfter !== null) return nowMillis + retryAfter * 1000;
   const reset = headers["x-ratelimit-remaining"] === "0" ? headerSeconds(headers["x-ratelimit-reset"]) : null;
-  return reset === null ? null : reset * 1000;
+  return reset === null ? undefined : reset * 1000;
 };
 
 const resourcePaths = [
@@ -85,10 +84,14 @@ const providerLimitOf = (headers: Headers.Headers, resource: string) =>
 
 interface ResponseLimits {
   readonly observe: (limit: RequestBudgetLimit) => Effect.Effect<void>;
-  readonly hold: (untilMillis: number) => Effect.Effect<void>;
+  readonly hold: (untilMillis: number | undefined) => Effect.Effect<number>;
 }
 
-const unbudgeted: ResponseLimits = { observe: () => Effect.void, hold: () => Effect.void };
+const unbudgeted: ResponseLimits = {
+  observe: () => Effect.void,
+  hold: (untilMillis) =>
+    Effect.map(Clock.currentTimeMillis, (nowMillis) => rateLimitWait(untilMillis, nowMillis)),
+};
 
 const budgetLimits = (budget: RequestBudgetService, credential: string): ResponseLimits => ({
   observe: (limit) => budget.observe(credential, limit),
@@ -264,12 +267,13 @@ export const make = Effect.fn("github.client.makeTransport")(function* (client: 
       response.status === 403 ? yield* classifyForbiddenResponse(response, remaining) : "unknown";
     const throttled = response.status === 429 || forbidden === "rate-limited";
     if (throttled) {
-      const until = resumeAt ?? now + Duration.toMillis(defaultTrackerCooldown);
       const onlyThisResourceExhausted =
         Option.exists(reading, (limit) => limit.remaining === 0) &&
         response.headers["retry-after"] === undefined;
-      if (!onlyThisResourceExhausted) yield* limits.hold(until);
-      return yield* permanentAttemptError(rateLimited(until, now));
+      const retryAfterMillis = onlyThisResourceExhausted
+        ? rateLimitWait(resumeAt, now)
+        : yield* limits.hold(resumeAt);
+      return yield* permanentAttemptError(rateLimited(retryAfterMillis, now));
     }
     if (isTransientStatus(response.status)) {
       return yield* transientAttemptError(`GitHub request failed (${response.status})`);
