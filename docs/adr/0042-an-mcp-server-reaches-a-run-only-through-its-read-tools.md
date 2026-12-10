@@ -16,6 +16,12 @@
   (2026-12-10). The Permission profile goes, so the Tool gate has no `read-only` or `full` to read.
   #1524 still decides what an MCP server may do, with the heuristic **A rule lives in the system
   that owns the thing** as an input.
+- **Replaced in part by:** ADR
+  [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
+  (2026-12-10). The tool lists go: an MCP server that is on gives a Run all its tools, and Cogwork
+  filters none. The part "the vendor token stays inside the engine" is not decided there;
+  [#1532](https://github.com/audio-dog/cogwork/issues/1532) decides it. The Tool gate stays on `main`
+  until the build ticket that deletes the lists closes.
 
 ## Context
 

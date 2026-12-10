@@ -17,6 +17,10 @@
 - **Changes:** the glossary terms **Permission profile**, **Policy profile**, **Run access**,
   **Ask-compiles-to-deny** and **Hard-deny rule**. Their entries have a dated note. Each mechanism
   stays on `main` until the build ticket that deletes it closes.
+- **Amended by:** ADR
+  [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
+  (2026-12-10). It answers the point "Still open on #1524" below: an MCP server that is on gives all
+  its tools, and a Cogwork Tool keeps the Permission mode of its thread.
 
 ## Context
 

@@ -9,6 +9,10 @@
   declarative data), ADR [0013](./0013-two-settings-families-with-different-scope-sets.md) (a
   repository offers, a person enables), and ADR
   [0049](./0049-a-project-is-a-folder-with-one-or-more-repositories.md).
+- **Amended by:** ADR
+  [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
+  (2026-12-10). It answers the point "An agent and an offer" below: an agent cannot turn an offer
+  on. An agent in Full access can save its own Project action.
 
 ## Context
 
