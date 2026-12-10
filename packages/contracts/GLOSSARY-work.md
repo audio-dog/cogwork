@@ -16,7 +16,7 @@ A tracker item carries a title and, once observed, its roles, claim, and attempt
 _Avoid_: Task, job, ticket (except when naming the tracker's own UI), Trigger event (it names an item; it is not one)
 
 **Remaining-work ticket**:
-A Work item that an agent files from a Run on another Work item, for work that is outside that item's brief: an adjacent defect, a fix of a wider class, or a hardening that a reviewer found. It names the item that it came from, each piece of remaining work, and why the Run did not do it. It goes to triage like any other new item.
+A Work item that an agent files from a Run on another Work item, for verified work that is too large for that Run's pull request: a redesign, new product direction, or a change that would hide the item's own behaviour change from the reviewer. Work that the item's problem needs, and work that is small, is not remaining work: the Run does it. The ticket states one problem. It names the item that it came from, the evidence, the harm of leaving the work, and why the Run did not do it. It goes to triage like any other new item.
 _Avoid_: Follow-up ticket (**Follow-up** names the work on an open pull request), spin-off, child ticket
 
 **Workspace**:
