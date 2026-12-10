@@ -285,10 +285,10 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
           questions: [
             {
               id: nodeId("remaining-work"),
-              text: "Does work remain that this pull request does not do?",
+              text: "Does discovered work pass the bar for a Remaining-work ticket?",
               choices: [
-                { id: nodeId("none"), name: "None" },
-                { id: nodeId("follow-up-ticket"), name: "File a follow-up ticket" },
+                { id: nodeId("none"), name: "No" },
+                { id: nodeId("follow-up-ticket"), name: "File a Remaining-work ticket" },
               ],
             },
           ],
@@ -310,10 +310,10 @@ const codingPipelineTemplate = (system: "github" | "linear") => {
             },
           ],
           hints: [
-            { field: "issue_title", text: "Name the remaining work, not this work item." },
+            { field: "issue_title", text: "Name the problem in plain words, not this work item." },
             {
               field: "issue_body",
-              text: "Link this work item, state the remaining work and why this pull request does not do it.",
+              text: "Write for a person who never saw this Run: link this work item, then state what is wrong, the evidence, what done looks like, and why this pull request does not do it.",
             },
           ],
         },
