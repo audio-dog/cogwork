@@ -363,7 +363,7 @@ const performanceHealthLayer = (options: DaemonOptions) =>
   Layer.succeed(PerformanceHealth.PerformanceHealthSource, {
     snapshot: readPerformanceHealthSnapshot({
       enabled: options.telemetryEnabled,
-      storePath: options.dataFolder.telemetryStore,
+      storePath: options.dataFolder.cache.telemetryStore,
     }),
   });
 
@@ -394,7 +394,7 @@ export const serverLayer = (options: DaemonOptions) =>
         worktrees: worktreeManagerLayer(dataFolder.socket),
         harnessRunners: runners,
         appVersion: "0.0.1",
-        performanceEvidenceRoot: path.join(dataFolder.root, "perf"),
+        performanceEvidenceRoot: dataFolder.cache.performanceEvidence,
         performanceHealth: performanceHealthLayer(options),
         performanceIssueWorkspace: options.performanceWorkspace,
       });
