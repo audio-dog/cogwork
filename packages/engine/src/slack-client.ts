@@ -14,6 +14,7 @@ import * as Stream from "effect/Stream";
 
 import type { ConnectionStoreService } from "./connection";
 import { readJsonEventStream } from "./json-event-stream";
+import { retryAfterWait } from "./request-budget";
 import { SourceFailure } from "./trigger-source";
 
 export interface SlackSession {
@@ -247,11 +248,6 @@ const slackApi = "https://slack.com/api";
 const slackRequestDeadline = "30 seconds";
 const slackResponseByteLimit = 16 * 1024 * 1024;
 
-const retryAfterMillis = (value: string | undefined) => {
-  const seconds = Number(value);
-  return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1_000 : 0;
-};
-
 const authSlackErrors = new Set([
   "account_inactive",
   "invalid_auth",
@@ -293,7 +289,7 @@ function callSlack(
           sourceFailure(
             "rate-limited",
             "Slack rate limited the request",
-            retryAfterMillis(response.headers["retry-after"]),
+            retryAfterWait(response.headers["retry-after"]),
           ),
       ],
     ]);
@@ -316,7 +312,7 @@ function callSlack(
           sourceFailure(
             "rate-limited",
             "Slack rate limited the request",
-            retryAfterMillis(response.headers["retry-after"]),
+            retryAfterWait(response.headers["retry-after"]),
           ),
       ],
     ]);

@@ -9,6 +9,7 @@ import * as Schema from "effect/Schema";
 
 import type { Credential } from "./credential-store";
 import { readJsonEventStream } from "./json-event-stream";
+import { retryAfterWait } from "./request-budget";
 
 const responseByteLimit = 16 * 1024 * 1024;
 const requestDeadline = "10 seconds";
@@ -28,11 +29,6 @@ const failure = (
   retryAfterMillis: number | null = null,
 ) => new GranolaHttpFailure({ reason, retryAfterMillis, message });
 
-const retryAfterMillis = (response: HttpClientResponse.HttpClientResponse) => {
-  const seconds = Number(response.headers["retry-after"]);
-  return Number.isFinite(seconds) && seconds >= 0 ? seconds * 1_000 : null;
-};
-
 const responseFailures = [
   {
     matches: (response: HttpClientResponse.HttpClientResponse) =>
@@ -43,7 +39,11 @@ const responseFailures = [
   {
     matches: (response: HttpClientResponse.HttpClientResponse) => response.status === 429,
     make: (response: HttpClientResponse.HttpClientResponse, label: string) =>
-      failure("rate-limited", `${label} rate limited the request`, retryAfterMillis(response)),
+      failure(
+        "rate-limited",
+        `${label} rate limited the request`,
+        retryAfterWait(response.headers["retry-after"]),
+      ),
   },
   {
     matches: (response: HttpClientResponse.HttpClientResponse) =>

@@ -19,27 +19,25 @@ const respondJsonAfter =
   };
 
 describe("Slack HTTP client", () => {
-  it.effect("reports Slack HTTP 429 Retry-After as milliseconds", () =>
+  it.effect.each([
+    { label: "HTTP 429 Retry-After 12", status: 429, retryAfter: "12", millis: 12_000 },
+    { label: "HTTP 429 Retry-After 1e306", status: 429, retryAfter: "1e306", millis: 60_000 },
+    { label: "ratelimited body with no Retry-After", status: 200, retryAfter: undefined, millis: 60_000 },
+  ])("reports a Slack $label as a wait of $millis ms", ({ status, retryAfter, millis }) =>
     Effect.gen(function* () {
+      const headers = retryAfter === undefined ? undefined : { "retry-after": retryAfter };
       const http = HttpClient.make((request) =>
         Effect.succeed(
           HttpClientResponse.fromWeb(
             request,
-            Response.json(
-              { ok: false, error: "ratelimited" },
-              {
-                status: 429,
-                headers: { "retry-after": "12" },
-              },
-            ),
+            Response.json({ ok: false, error: "ratelimited" }, { status, headers }),
           ),
         ),
       );
-      const client = makeHttpClient(http);
-      const failure = yield* Effect.flip(client.emojis(session));
+      const failure = yield* Effect.flip(makeHttpClient(http).emojis(session));
 
       assert.strictEqual(failure.reason, "rate-limited");
-      assert.strictEqual(failure.retryAfterMillis, 12_000);
+      assert.strictEqual(failure.retryAfterMillis, millis);
     }),
   );
 
