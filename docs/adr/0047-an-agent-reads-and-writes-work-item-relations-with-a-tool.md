@@ -13,6 +13,9 @@
   (2026-12-10). The `read-only` Permission profile goes, and no mode takes its place. The Tool and
   the rule that the instructions hold the limits stand. The parts below that name a `read-only`
   Operation describe the code on `main` and change with the build.
+- **Amended by:** ADR
+  [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
+  (2026-12-10). The tool lists of an MCP server go, so an Operation does not name MCP write tools.
 
 ## Context
 

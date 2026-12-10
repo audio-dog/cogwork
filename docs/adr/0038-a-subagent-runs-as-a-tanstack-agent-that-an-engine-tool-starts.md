@@ -2,6 +2,11 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-17
+- **Amended by:** ADR
+  [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
+  (2026-12-10). For a thread that an agent starts, the depth and count limits of `SubagentBudget`
+  go, and the child gets the same Cogwork Tools as its parent. Its only limit is the Permission
+  mode. The limits stay on `main` until the build ticket that deletes them closes.
 
 ## Context
 
