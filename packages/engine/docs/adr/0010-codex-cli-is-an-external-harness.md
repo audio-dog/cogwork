@@ -6,6 +6,12 @@
 > [#1520](https://github.com/audio-dog/cogwork/issues/1520) closes. Codex stays an external Harness
 > that owns its login.
 
+> **Amendment (2026-12-10).** ADR [0052](../../../../docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)
+> replaces the rule "unattended Runs never default to `danger-full-access`". The Permission mode of
+> the thread selects the approval policy and the sandbox policy of Codex for each turn, and Full
+> access is the default. The settings below stay on `main` until the build ticket that replaces
+> them closes.
+
 > **Vocabulary note (2026-08-24).** This ADR predates the current domain language and uses retired terms. `MCP skill` is now **MCP server**; `playbook` is now **Operation Definition** plus **Operation Settings**; `playbook skill` is now **Operating Instructions**; `stage` is now **Operation**; `Run Manifest` is now **Run Plan**; and `capability` as an umbrella noun is retired outright — there is no collective term, so name the kind (MCP server, Skill, Subagent, Rules, Command, Hook). The decisions below stand; only the words changed. See `packages/contracts/GLOSSARY.md`.
 
 Cogwork needs a second subscription-backed coding path without taking ownership of OpenAI authentication. We register Codex as an external CLI **harness runner**, beside Cursor and the owned provider runner: Codex CLI owns `codex login`, its native agent loop, tools, and opaque conversation handle, while Cogwork owns stage selection, required instruction assembly, MCP-skill assembly, the worktree, run recording, and failure policy. Harness selection is explicit and has no fallback.

@@ -118,3 +118,12 @@ unchanged, as is the Connection amendment above — a Connection has no Scope an
 ADR [0023](./0023-codex-runs-trust-ambient-hooks.md) makes a narrow Harness exception to the original
 repository-Hook prohibition. A Codex Run trusts the ambient Hooks that Codex discovers in a
 registered Workspace. This does not add Hook contributions or settle their Cogwork setting model.
+
+## Amendment (2026-12-10) — a Harness applies the configuration that it finds
+
+ADR [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md) makes the
+exception of ADR 0023 general. The person's own Harness configuration applies for each Harness, and
+a Harness applies the configuration that it finds in the Project folder by its own trust rules. So a
+Hook or an MCP server in the native configuration of a Harness can start a process. The offer rule
+of this ADR stays for the contributions and the settings file of Cogwork (ADR
+[0050](./0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md)).

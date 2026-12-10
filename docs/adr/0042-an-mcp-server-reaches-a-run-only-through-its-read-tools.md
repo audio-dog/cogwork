@@ -12,6 +12,10 @@
   and the Tool gate stays on `main` until then. The research note of
   [#1517](https://github.com/audio-dog/cogwork/issues/1517) found that this rule stopped no useful
   work and no harmful action.
+- **Amended by:** ADR [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)
+  (2026-12-10). The Permission profile goes, so the Tool gate has no `read-only` or `full` to read.
+  #1524 still decides what an MCP server may do, with the heuristic **A rule lives in the system
+  that owns the thing** as an input.
 
 ## Context
 

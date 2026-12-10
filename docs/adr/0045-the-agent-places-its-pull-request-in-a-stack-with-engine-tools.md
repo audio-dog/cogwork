@@ -7,6 +7,12 @@
 - **Builds on:** the direction of the wayfinder map
   [#1510](https://github.com/audio-dog/cogwork/issues/1510): what the Engine does before and after a
   Run becomes a Tool that the agent calls during the Run. This decision is a pilot of that direction.
+- **Amended by:** ADR [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)
+  (2026-12-10). Rules 1 to 4 stand. In the shell they are held only by the instructions of the
+  stacked Workflow templates: the stacked command rules, the agent push rules and the blocked push
+  URL go. Rule 2 stays in the Tools. The option "the agent pushes as it wants" is now the answer for
+  the whole product: Cogwork has no push rule of its own. The mechanisms stay on `main` until the
+  build ticket that deletes them closes.
 
 ## Context
 
