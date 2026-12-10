@@ -75,7 +75,7 @@ background work of a Harness.
 - **Background work** is work that an agent starts in a turn and that continues after the turn: a
   Subagent, a command, or a Monitor. Each Harness adapter maps its own events into one list.
 - A Subagent always holds the session. A command or a Monitor holds it only when the agent marks it
-  with a Tool. Thus a dev server does not keep a session *working*.
+  with a Tool. Thus a dev server does not keep a session _working_.
 - The Tool does not block. The agent marks the work as "I wait for this" or as "this needs the
   person", and then it ends its turn.
 - The report of the work starts a wake turn. Claude Code starts that turn itself. For Codex and
@@ -85,7 +85,7 @@ background work of a Harness.
 ### What each system does with the activity
 
 - **The chat** shows it as the status of the thread, and it can send a notification.
-- **A Run does not end while the activity is *working* or *waiting for a person*.** This is the one
+- **A Run does not end while the activity is _working_ or _waiting for a person_.** This is the one
   rule that this decision gives the AFK system.
 
 ### Nothing forces a result at the end of a turn
