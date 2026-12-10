@@ -101,9 +101,11 @@ person. A copy of such a rule in the engine has gaps, differs for each Harness, 
 exception for each tool. Two things are not such a rule and stay: a check inside a Cogwork Tool,
 which is the behaviour of that Tool, and a setting with a default that a person changes, such as
 who can start a Run through a Trigger. The test: **does another system already own this thing, and
-can the person set the rule there?** Then Cogwork does not copy it. What an MCP server and a Tool
-may do is open on [#1524](https://github.com/audio-dog/cogwork/issues/1524).
-(ADR [0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md))
+can the person set the rule there?** Then Cogwork does not copy it. So an MCP server that is on
+gives an agent all its tools, with no filter in Cogwork. A Cogwork Tool keeps the Permission mode of
+the thread that calls it: that check is the behaviour of the Tool.
+(ADRs [0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md) and
+[0054](../adr/0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md))
 
 **A bundle names a secret; the engine holds it.** A Plugin declares which credential it needs and
 never carries one, so the engine owns every credential and hands it in at dispatch. This is what
