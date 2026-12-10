@@ -1,0 +1,21 @@
+apps/cli/src/ledger.ts
+  s_100c226b5d642c::t_a3f662837eb64f 415,430,476,543,547
+apps/cli/src/ledger.test.ts
+  s_100c226b5d642c::t_b194d784e7b5c2 129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "48c73e7282ee4c58773a2df0fbb3e3b749909c52",
+  "prompts": {},
+  "sessions": {
+    "s_100c226b5d642c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "584a9335-0661-43f3-8255-3d67092b461b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
