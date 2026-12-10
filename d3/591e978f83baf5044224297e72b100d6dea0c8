@@ -1,0 +1,32 @@
+packages/scenarios/AGENTS.md
+  s_50a6728d246518::t_f1eab5c319153f 48-49
+packages/scenarios/src/cogwork.mjs
+  s_50a6728d246518::t_b66eeae96e6130 71
+  s_fbf0908427d4a9::t_9695c49e60e39a 91-92,96
+packages/scenarios/src/desktop-writes-cache-data-to-cache-folder.scenario.mjs
+  s_50a6728d246518::t_e6b5679b601c5e 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d3591e978f83baf5044224297e72b100d6dea0c8",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_fbf0908427d4a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "eb67392e-7705-4905-9ebc-4deba1a46392",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
