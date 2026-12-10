@@ -224,6 +224,14 @@ const confinedRunCommand = (daemonSocketPath: string, cwd: string, command: stri
     return yield* worktreeFs.runCommand(cwd, command);
   }).pipe(Effect.provide(confinedWorktreeFsLayer(daemonSocketPath)));
 
+const confinedRefusal = (daemonSocketPath: string, cwd: string, command: string) =>
+  confinedRunCommand(daemonSocketPath, cwd, command).pipe(
+    Effect.matchEffect({
+      onFailure: Effect.succeed,
+      onSuccess: () => Effect.die(new Error(`the setup sandbox allowed: ${command}`)),
+    }),
+  );
+
 const connectScript =
   'require("node:net").connect(process.argv[1]).on("connect", () => process.exit(0)).on("error", (error) => { console.error(error.code); process.exit(3); })';
 
@@ -246,17 +254,14 @@ describe("worktree setup sandbox on a host that applies it", () => {
         yield* NodeSocketServer.make({ path: daemonSocket });
         yield* NodeSocketServer.make({ path: otherSocket });
         yield* fs.symlink(daemonSocket, alias);
-        const connect = (socketPath: string) =>
-          confinedRunCommand(daemonSocket, worktree, connectCommand(socketPath));
-
         const refusals = yield* Effect.forEach(
           [daemonSocket, alias],
-          (socketPath) => Effect.flip(connect(socketPath)),
+          (socketPath) => confinedRefusal(daemonSocket, worktree, connectCommand(socketPath)),
           {
             concurrency: 1,
           },
         );
-        yield* connect(otherSocket);
+        yield* confinedRunCommand(daemonSocket, worktree, connectCommand(otherSocket));
 
         assert.deepStrictEqual(
           refusals.map(({ exitCode, output }) => ({ exitCode, output })),
@@ -280,12 +285,13 @@ describe("worktree setup sandbox on a host that applies it", () => {
         const engineSibling = yield* fs.makeTempDirectoryScoped({ prefix: "cw-sibling-" });
         const daemonSocket = path.join(daemonHome, "cogwork.sock");
         const run = (command: string) => confinedRunCommand(daemonSocket, worktree, command);
+        const refuse = (command: string) => confinedRefusal(daemonSocket, worktree, command);
 
         yield* run('touch "$TMPDIR/written" && printf %s "$TMPDIR" > tmpdir-path');
         const pnpmLock = `/private/tmp/pnpm-store-operation-locks-$(id -u)/${path.basename(worktree)}`;
         yield* run(`mkdir -p "$(dirname "${pnpmLock}")" && touch "${pnpmLock}" && rm "${pnpmLock}"`);
-        const sharedTemporary = yield* Effect.flip(run(`touch /private/tmp/${path.basename(worktree)}`));
-        const engineTemporary = yield* Effect.flip(run(`touch '${engineSibling}/written'`));
+        const sharedTemporary = yield* refuse(`touch /private/tmp/${path.basename(worktree)}-outside`);
+        const engineTemporary = yield* refuse(`touch '${engineSibling}/written'`);
         const stepTemporary = yield* fs.readFileString(path.join(worktree, "tmpdir-path"));
 
         assert.include(sharedTemporary.message, "Operation not permitted");
