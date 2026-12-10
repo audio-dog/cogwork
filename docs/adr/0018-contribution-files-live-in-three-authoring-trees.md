@@ -4,6 +4,10 @@
 - **Date:** 2026-08-25
 - **Amended:** 2026-09-01 — [the private overlay tree may replace an Operating Instructions package](#amendment-2026-09-01--the-private-overlay-tree-may-replace-an-operating-instructions-package)
 - **Amended:** 2026-11-05 — [Commands are retired](#amendment-2026-11-05--commands-are-retired)
+- **Amended by:** ADR [0050](./0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md)
+  (2026-12-10). "The Workspace input has no settings file" is no longer the target: a Project can
+  have a settings file in its folder, and a command in it is an offer. The record columns stay on
+  `main` until the build ticket that replaces them closes.
 
 ## Context
 
