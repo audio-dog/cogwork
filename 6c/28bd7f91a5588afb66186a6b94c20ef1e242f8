@@ -1,0 +1,20 @@
+packages/engine/src/testing/scripted-adapter.ts
+  s_100c226b5d642c::t_692f422e11553a 89-102
+  s_100c226b5d642c::t_6e7819fc38e4d9 68,70,84,88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6c28bd7f91a5588afb66186a6b94c20ef1e242f8",
+  "prompts": {},
+  "sessions": {
+    "s_100c226b5d642c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "584a9335-0661-43f3-8255-3d67092b461b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
