@@ -1,0 +1,27 @@
+packages/engine/src/context-assembler-layers.test.ts
+  s_50a6728d246518::t_a42ee70cce7465 42
+apps/cli/src/rpc.ts
+  s_50a6728d246518::t_3b46ac346ff13b 388
+packages/engine/src/context-assembler-operating-instructions.test.ts
+  s_50a6728d246518::t_a42ee70cce7465 58,63,67,185,296,324
+packages/engine/src/context-assembler-fixtures.ts
+  s_50a6728d246518::t_a42ee70cce7465 26
+packages/engine/src/context-assembler.ts
+  s_50a6728d246518::t_3b46ac346ff13b 45,161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b8be9fea9d42da9e447a757df990c27db7eaf6e6",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
