@@ -1,0 +1,21 @@
+docs/adr/0049-a-project-is-a-folder-with-one-or-more-repositories.md
+  s_03e112bf443711::t_7f0b3c5cd3834b 1-70
+packages/contracts/GLOSSARY-work.md
+  s_03e112bf443711::t_0536b727860023 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eed75ac92ecd954dcf74632dfa1a0f90755e4fb0",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
