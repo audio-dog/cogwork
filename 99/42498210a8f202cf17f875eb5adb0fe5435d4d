@@ -1,0 +1,19 @@
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_ff9fd727ca830c::t_53fa2c88663607 53-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9942498210a8f202cf17f875eb5adb0fe5435d4d",
+  "prompts": {},
+  "sessions": {
+    "s_ff9fd727ca830c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d52c9780-e943-4904-82e6-c203513dd44c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
