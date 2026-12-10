@@ -1,0 +1,26 @@
+docs/agents/technical-disposition-failures-and-limits.md
+  s_ff9fd727ca830c::t_3df1a978cbb77f 25-27
+docs/agents/technical-disposition.md
+  s_ff9fd727ca830c::t_75ef1002f84e40 87
+docs/agents/technical-disposition-engine-and-trust.md
+  s_ff9fd727ca830c::t_b390da806a1932 91,96-106
+  s_ff9fd727ca830c::t_10d916a5bdb6e9 21-23
+  s_ff9fd727ca830c::t_295fd9155db2f2 53-55
+  s_ff9fd727ca830c::t_ad9574a578d4a3 107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "671b0ede986e7004f21e913ba8d25145dc806eaa",
+  "prompts": {},
+  "sessions": {
+    "s_ff9fd727ca830c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d52c9780-e943-4904-82e6-c203513dd44c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
