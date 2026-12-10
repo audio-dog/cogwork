@@ -37,6 +37,7 @@ _Avoid_: Installed, runtime `serverInfo`, UI-only validation
 **Tool gate**:
 The Engine-owned MCP endpoint between a Run and one MCP server. It lists and passes only the Tools that the server's file allows for that Run, so the limit holds the same on every Harness and does not depend on a prompt or on a Harness's own tool filter. Every MCP server a Plugin contributes reaches a Run through one. The gate holds the server's bearer and calls the vendor itself; the Harness gets only the gate's address and a gate token that ends with the Run, so the agent never holds the person's token for that system (ADR 0042).
 _Avoid_: proxy (the Sandbox has a network proxy), filter, allowlist
+_Note (2026-12-10)_: ADR [0054](../../docs/adr/0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md) changes the target: the tool lists go, and an MCP server that is on gives a Run all its tools. The same applies to the lists in the **MCP server** entry. [#1532](https://github.com/audio-dog/cogwork/issues/1532) decides if an Engine-owned endpoint stays to hold the server's bearer. This entry describes the code on `main` and changes with the build.
 
 **Rules**:
 Reusable advisory guidance contributed at any scope, authored as markdown with frontmatter carrying glob-based path scoping and an always-apply flag. A contribution kind that is _not_ a Run Plan member — Rules resolve into Instructions.
