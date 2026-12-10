@@ -1,0 +1,30 @@
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  s_d7861cbb3e16b2::t_92dd86d5ce7ed8 60
+  s_d7861cbb3e16b2::t_39abaafee90518 41,43
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  s_d7861cbb3e16b2::t_0e47814823ab54 145,147-150
+  s_d7861cbb3e16b2::t_8444a247fcf2d5 51-76,80
+  s_d7861cbb3e16b2::t_ba3022c607481c 82
+  s_d7861cbb3e16b2::t_c085b1e7f433e4 25
+  s_d7861cbb3e16b2::t_eaea2d63de7539 103
+  s_d7861cbb3e16b2::t_669640e2da8fdc 119
+  s_d7861cbb3e16b2::t_d9443147eaeb4d 98
+  s_d7861cbb3e16b2::t_2e66cbd04bacb1 155
+  s_d7861cbb3e16b2::t_1bf66362da3a71 156
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f97019c6bcb9fe6541851c135a93c256e79bd9d9",
+  "prompts": {},
+  "sessions": {
+    "s_d7861cbb3e16b2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5463ff93-66c9-4af6-82b9-9d23217c4bbd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
