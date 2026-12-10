@@ -7,10 +7,10 @@ Date: 2026-12-10. Ticket:
 request?
 
 **Answer.** `chrome-devtools-mcp` stays. The two tools ran the same Scenario on the same instance.
-The two need the same number of calls. `electron-debug-mcp` puts 2.3 times more tool definitions in
-the context, and its snapshot of one view is 15 times larger. What only `electron-debug-mcp` can do
-gives little for Cogwork, and its `start_app` tool can start the app on the Data folder of the
-person.
+`chrome-devtools-mcp` needs 5 calls and `electron-debug-mcp` needs 6. The tool list of
+`electron-debug-mcp` is 2.3 times larger, and its snapshot of one view is 15 times larger. What only
+`electron-debug-mcp` can do gives little for Cogwork, and its `start_app` tool can start the app on
+the Data folder of the person.
 
 **Decision.** The `cogwork-app` MCP server stays on `chrome-devtools-mcp`, with two changes: the
 version is pinned, and `--no-page-id-routing` removes the page id from each call. Cogwork does not
