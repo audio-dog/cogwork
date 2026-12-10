@@ -1,0 +1,20 @@
+docs/research/agent-check-mcp-comparison.md
+  s_62daca428ffd73::t_14b0d89e9a5f6e 11-13
+  s_62daca428ffd73::t_9bbdb6ffe9d5a1 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "170fb557a404ffe4d5ee73e5e5b5fe08ee963335",
+  "prompts": {},
+  "sessions": {
+    "s_62daca428ffd73": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d61b4f92-39e4-49cc-82a8-bee1b37757bf",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
