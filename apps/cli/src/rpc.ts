@@ -385,6 +385,7 @@ export const serverLayer = (options: DaemonOptions) =>
         magicPatternsLogin: magicPatternsLoginLayer,
         contextAssembler: ContextAssembler.layer({
           homeDir: dataFolder.root,
+          runPlansDir: dataFolder.cache.runPlans,
           userAgentsDir,
           operatingInstructionsDir: path.resolve(path.dirname(engineEntry), "../operating-instructions"),
         }).pipe(Layer.provide(contextFsLayer)),
