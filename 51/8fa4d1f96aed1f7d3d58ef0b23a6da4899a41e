@@ -1,0 +1,23 @@
+packages/engine/src/control-store-creation.test.ts
+  s_100c226b5d642c::t_5f039e83b63c8a 26-28
+  s_100c226b5d642c::t_d0a2ec305cf0e2 50-55
+packages/engine/src/control-store-schema.ts
+  s_100c226b5d642c::t_532c311c2d49e8 428-481,483-488,490-493
+  s_100c226b5d642c::t_7ab50dfb2301c5 482,489
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "518fa4d1f96aed1f7d3d58ef0b23a6da4899a41e",
+  "prompts": {},
+  "sessions": {
+    "s_100c226b5d642c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "584a9335-0661-43f3-8255-3d67092b461b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
