@@ -1,0 +1,19 @@
+docs/agents/technical-disposition-engine-and-trust.md
+  s_e01a13fb0788d5::t_add3b0c0178ed5 104-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b193792299e9efb85f0ce574c5d863f513957360",
+  "prompts": {},
+  "sessions": {
+    "s_e01a13fb0788d5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e55a9dd-a913-41d1-beca-c50d5cd0c2f4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
