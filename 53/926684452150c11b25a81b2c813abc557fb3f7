@@ -1,0 +1,30 @@
+packages/contracts/src/data-folder.ts
+  s_50a6728d246518::t_d75fe7b220db5f 35
+  s_50a6728d246518::t_c70df0379d9e40 19-28,36-45,52
+configs/sensor/perf-campaign.mjs
+  s_50a6728d246518::t_4e10babeaf0ce8 11,25
+apps/cli/src/rpc.ts
+  s_50a6728d246518::t_3b46ac346ff13b 366,397
+configs/sensor/perf-campaign-context.mjs
+  s_50a6728d246518::t_4e10babeaf0ce8 7
+apps/cli/src/daemon-commands.ts
+  s_50a6728d246518::t_3c7ee76969b53f 78
+packages/contracts/src/data-folder.test.ts
+  s_50a6728d246518::t_82ec5417fca2ab 16,19,29-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "53926684452150c11b25a81b2c813abc557fb3f7",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
