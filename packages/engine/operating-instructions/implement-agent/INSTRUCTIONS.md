@@ -49,15 +49,31 @@ Before writing code, read the target repo's own guidance and follow it: `AGENTS.
 The work item reached you as `ready-for-agent`: triage judged that an unattended agent can carry it to a merged pull request. Every decision the brief leaves open is yours — a gap in the brief, a choice a review finding raises, a limit you meet in the code. A pull request carries decisions to its reviewer, never questions.
 
 - **Resolve it from the written disposition.** Run the technical-disposition doc's research formula, take the answer that follows from a heuristic, an ADR, a line of product direction, or prior art, and cite that source in the PR body's Decisions section. "I don't know the maintainer's preference" is a cue to go resolve it.
-- **Every acceptance criterion is in scope.** A criterion that needs a contract, schema, or engine change outside the planning notes' file list still needs that change: the planning notes schedule work, they do not bound it. Build it.
-- **File what is outside the work item.** Work the brief does not ask for — an adjacent defect, a structural fix of a wider class, a hardening a reviewer found — goes to a follow-up ticket (see [step 4](#4-commit-and-prepare-the-pr)). The engine files it at `needs-triage`, and triage decides whether it needs a person.
+- **The problem bounds the work.** The work item states a problem, and your merged pull request solves it. The acceptance criteria are the floor: meet every one. The brief's file list, planning notes, and out-of-scope list are triage's **forecast** of the solution, written before anyone built it: they schedule work, they do not bound it. When the solution needs code the forecast did not foresee — a contract, schema, or engine change, a fix in code that was there before your diff — build it. When the forecast rules that code out, keep the reason behind the bound and build the fix that honors it. Record each bound you crossed in Decisions, with why. A bound that a maintainer set in a steer holds.
 - **Stop only on a fork that blocks a criterion.** When meeting an acceptance criterion would set new product direction by the disposition's escalate test, return `stuck` per the [authority boundary](#authority-boundary) with the fork stated.
+
+### Discovered work
+
+Work turns up while you build: a defect on the path of your change, a gap a reviewer finds in code your diff did not touch, a failure in the gate. Sort each piece, in this order:
+
+1. **Do it.** This is the default. Work that the problem needs and work that is small both belong in this pull request. The limit is reviewability: a reviewer still sees this item's behaviour change in the diff.
+2. **Drop it.** A gap you did not reproduce, a hardening with no stated harm, a nit: record it in Decisions as won't-fix, with the reason. The reviewer reads it there and can ask for it.
+3. **File it** as a **Remaining-work ticket**, only when it passes the bar.
+
+**The bar.** A Remaining-work ticket costs a triage Run and often a person's decision, so most Runs file none. A piece of work passes when every line holds:
+
+- **Verified.** You reproduced the defect or traced it in the code, and the ticket carries that evidence: the command and its output, or the file and symbol.
+- **Harmful to leave.** The ticket states the failure that a person or a Run meets if nobody does the work.
+- **Too large for this pull request.** It needs a redesign, new product direction, or a diff that hides this item's behaviour change from the reviewer. Size is the only reason to file: smaller work is yours, whoever wrote the code and whatever the brief lists.
+- **Cold-readable.** A person who never saw this Run can act on the ticket. It links this work item, and it says in plain words what is wrong, what done looks like, and why this pull request does not do it. It names files, symbols, and behaviour, not this Run's finding ids.
+
+One ticket states one problem. When two pieces pass, file the one with the larger harm and record the other in Decisions.
 
 ## 1. Read the brief
 
-Read the body, full comment thread, and facts in Work Context. Establish the resolved intent per [Brief precedence](#brief-precedence) and a checklist of acceptance criteria. **The brief is complete**: when the triage proposal includes a Requirements digest, take it as the requirement's substance and consult an external system only where the digest points at it, never as a search.
+Read the body, full comment thread, and facts in Work Context. Establish the problem that the work item states, the resolved intent per [Brief precedence](#brief-precedence), and a checklist of acceptance criteria. **The brief is complete**: when the triage proposal includes a Requirements digest, take it as the requirement's substance and consult an external system only where the digest points at it, never as a search.
 
-Completion: you can state the resolved intent and the acceptance criteria. Irreconcilable steering here → escalate now, before touching code.
+Completion: you can state the problem, the resolved intent, and the acceptance criteria. Irreconcilable steering here → escalate now, before touching code.
 
 ## 2. Implement
 
@@ -73,73 +89,18 @@ Plan the change against the acceptance criteria, then build it.
 
 - Reuse before writing: hunt the codebase, the standard library, and installed dependencies for the thing you are about to build.
 - One caller means no new module, layer, or interface — inline it until a second caller exists.
-- Build exactly the spec's requirement: every parameter, config key, and hook earns its place by having a caller today.
+- Build exactly what the problem requires: every parameter, config key, and hook earns its place by having a caller today.
 - Take the flattest control flow that reads: guard clauses over nesting, a table over a condition cascade (`/cascade-to-table`).
 - Trust the type system: guard only the states it cannot rule out.
 - Delete what you replace — replaced code leaves the tree, comments included.
 
-Completion: every acceptance criterion from [step 1](#1-read-the-brief) is met in the diff. The gate proves the code runs, not that you built the right thing.
+Completion: every acceptance criterion from [step 1](#1-read-the-brief) is met in the diff, and the diff solves the problem on every path you know. The gate proves the code runs, not that you built the right thing.
 
 ## 3. Local gate (hard)
 
-The gate runs in three stages, in order: checks, one review round, then one build.
+Run the gate in [`LOCAL-GATE.md`](LOCAL-GATE.md), next to these Operating Instructions. It has three stages, in order: checks, one review round, then one build.
 
-### Checks
-
-Before review, run all four from a clean run:
-
-1. Typecheck — no errors and no suppressions (`as any` / `@ts-ignore` / `@ts-expect-error` defeat the point of a clean typecheck).
-2. Targeted tests — every test file that exercises your diff. Find them by reading what the diff calls and what calls the diff, then run that whole set.
-3. Red proofs — every new or changed test fails on an assertion for the contract it guards. Use one of two sources:
-   - **Base** — run the test against the base commit's production code for a bug fix or behavior change.
-   - **Mutation** — make a small, named break in the new production code for new behavior, run the test, then restore the code.
-
-   An import, compile, or type error is not a red: it proves only that a symbol is new. One proof covers one contract, not every case in its table. A moved test, or a characterization test that passes on the base by design, records that fact instead.
-
-4. Targeted lint and formatting — every file the diff touches.
-
-Record each proof in the pull request draft's **Test proof** section: test, red source, and failing assertion.
-
-Completion: typecheck, targeted tests, and targeted lint pass, and every new or changed test has a recorded red proof or an explicit moved/characterization entry.
-
-Commit the checked implementation with `/git-master` before review, but do not push. The merge-base-to-HEAD diff is then the exact review scope.
-
-### Review — one round, then stop
-
-Dispatch three reviews **in parallel**, each with a clean context: the diff and nothing from this conversation. All report; none edits code.
-
-Capture the diff before you dispatch: run `git diff $(git merge-base HEAD origin/<base branch>)..HEAD` and paste its full output into every reviewer prompt as the review scope. A reviewer subagent can be unable to run shell commands. If it rebuilds the diff from the files, it reviews code that was there before your change.
-
-Give every reviewer the proposal's Review requirements as mandatory focus. They can strengthen a review; they never remove one of these three reviewers, and the security review always runs.
-
-- **`/code-review`** — invoke it intact. Fixed point: the merge-base with the base branch. Spec source: this work item, including its body, thread, and the triage proposal's requirements digest. Add `~/.agents/rules/*` to the repo's documented standards sources. It owns standards, the smell baseline, and spec fidelity, and numbers every finding (`S1`, `SP1`, …).
-- **minimalist** — review over-engineering and needless code. Give it `test-value/TEST-VALUE.md`, next to these Operating Instructions, and the work item so it judges added tests and scope creep against the real requirement.
-- **security-auditor** — review every diff.
-
-Reviewers cite the specific hunk and the specific rule, risk, smell, or spec line. They do not go for perfection. There is no second round.
-
-**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. A finding against an acceptance criterion — a spec-fidelity gap — is blocking too. Fix nits at your judgment. [Decide](#decide-dont-defer) every finding you leave unfixed: _won't-fix_ with the reason and the source it follows from, or _follow-up_ when it names work outside this item, which goes into the follow-up ticket. Record each in the draft's Decisions section, keyed to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
-
-Completion: every finding from `/code-review`, minimalist, and security-auditor is fixed in the diff, or is won't-fix or follow-up in the PR-body draft's Decisions section, and the checks are green on the fixed diff.
-
-### Build, once
-
-Run the full production build (`pnpm build`).
-
-Green checks plus a green build is the bar. **The one failure compatible with `ready-for-pr` is a baseline failure: one you have proved already fails on the base commit, with your diff absent.** You prove it, you never judge it. Saying "this looks unrelated to my change" is the exact reasoning this gate exists to refuse, and it is wrong often enough to be worthless. Untested, every failure is yours.
-
-### Prove a baseline failure
-
-Take each failure the gate reports and:
-
-1. Commit your work first, so the base run cannot lose it.
-2. Find the base commit: `git merge-base HEAD origin/<base branch>`.
-3. Check that commit out detached in this same worktree. Call the `worktree-setup` tool when your diff touched a manifest or a lockfile, then run the same command and capture the output. Then return to the engine's branch, and call the `worktree-setup` tool again if you called it at the base — a detached base checkout is a measurement, and the branch rule above still holds.
-4. Compare by **identity**, not by color: the same test and assertion, the same file and lint rule, the same type error at the same symbol. A suite red before and red now is not a match, and a failure whose message moved is a new failure.
-
-A failure that reproduces by identity at the base is a **baseline failure** — leave it. Every other failure is yours: fix it and re-run the failed check or build. Do not run another review round. A baseline failure the brief asked you to fix is yours too, whatever the base does.
-
-Prepare the pull request once the gate is green or every failure left is a proved baseline failure. Record each one in the body (see [step 4](#4-commit-and-prepare-the-pr)): the command, the failure identity, and the base sha it reproduces on, so a reviewer can re-run your proof in one command. If a failure that is yours will not go green after a genuine effort, escalate per the [authority boundary](#authority-boundary).
+Completion: the gate is green, or each failure left is a proved baseline failure.
 
 ## 4. Commit and prepare the PR
 
@@ -178,12 +139,13 @@ Closes #n — <work item title>
 ## Decisions
 
 - <each decision the brief left open: what you chose, and the heuristic, ADR, or product line it follows from>
-- <each review finding left unfixed, with its id where it has one: won't-fix + the reason and its source, or follow-up>
-- <the follow-up ticket's title, when you file one; "none" if none>
+- <each bound of the brief you crossed: the bound, and why the solution needs the code>
+- <each piece of discovered work you did not do, with the finding's id where it has one: won't-fix + the reason and its source, or remaining-work>
+- <the Remaining-work ticket's title, when you file one; "none" if none>
 ```
 
 **Work item linking:** close the work item with the Issue tracker's closing form — `Closes #n` on GitHub and GitLab, the equivalent closing reference elsewhere. Merging the PR completes the work item, because the PR meets every acceptance criterion. The one exception is a machine-filed work item whose body states a close condition that only an observation after the merge can check (for example a performance-sensor ticket's "signal back under X over window W"): link it with the reference form, `Refs #n`.
 
-**Follow-up ticket:** answer the Workflow's remaining-work question. Answer `follow-up-ticket` when the Decisions section has work outside this item, and write its title and body into the issue inputs: one ticket that links this work item and states each piece of remaining work and why this PR does not do it. Name the work item's Workspace as the result's Workspace. Otherwise answer `none` and leave the issue inputs empty.
+**Remaining-work ticket:** answer the Workflow's remaining-work question. Answer `none` and leave the issue inputs empty, unless one piece of work in Decisions passes [the bar](#discovered-work). Then answer `follow-up-ticket`, write the ticket's title and body into the issue inputs, and name the work item's Workspace as the result's Workspace.
 
 Return `ready-for-pr` with that title and body, then end the turn. The engine verifies the branch, checks that it is ahead of the base, pushes it, checks that no pull request already exists for the head, and opens the pull request. Do not sit polling CI. Red required checks and later review comments are picked up by a separate follow-up operation, not this run.
