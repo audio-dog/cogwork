@@ -311,4 +311,52 @@ layer(pushSchemaMockLayer)((it) => {
       assert.isTrue(yield* fs.exists(storePath));
     }),
   );
+
+  it.effect("replaces an index that became unique under the same name", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* pokeConvergedStore(
+        storePath,
+        `DROP INDEX run_events_at;
+         CREATE UNIQUE INDEX run_events_at ON run_events (at);`,
+      );
+
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      yield* poke(
+        storePath,
+        `INSERT INTO run_events (run_id, seq, type, data, at)
+         VALUES ('run-1', 0, 'RUN_STARTED', '{}', 1000), ('run-1', 1, 'RUN_FINISHED', '{}', 1000);`,
+      );
+
+      assert.deepStrictEqual(yield* query(storePath, "SELECT seq FROM run_events ORDER BY seq"), [
+        { seq: 0 },
+        { seq: 1 },
+      ]);
+    }),
+  );
+
+  it.effect("drops a table and the table that references it while a row holds the reference", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* pokeConvergedStore(
+        storePath,
+        `CREATE TABLE legacy_owner (id TEXT PRIMARY KEY);
+         CREATE TABLE legacy_owner_note (
+           id TEXT PRIMARY KEY,
+           owner TEXT NOT NULL REFERENCES legacy_owner (id)
+         );
+         INSERT INTO legacy_owner (id) VALUES ('owner-1');
+         INSERT INTO legacy_owner_note (id, owner) VALUES ('note-1', 'owner-1');`,
+      );
+
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      assert.deepStrictEqual(
+        yield* query(
+          storePath,
+          "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('legacy_owner', 'legacy_owner_note')",
+        ),
+        [],
+      );
+    }),
+  );
 });
