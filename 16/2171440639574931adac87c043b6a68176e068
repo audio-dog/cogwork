@@ -1,0 +1,50 @@
+apps/cli/src/login.test.ts
+  h_46518a29d4dd91 4,19,70-77,185-206
+apps/cli/src/login.ts
+  h_46518a29d4dd91 15,174
+apps/cli/src/mcp-oauth-login.ts
+  h_46518a29d4dd91 20,88
+apps/cli/src/node-http.ts
+  h_46518a29d4dd91 5-7,14-47
+apps/cli/src/platform-setup-sandbox.test.ts
+  h_46518a29d4dd91 227-234,259,264,288,293-294
+apps/cli/src/slack-login.ts
+  h_46518a29d4dd91 19,201
+docs/adr/0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md
+  h_46518a29d4dd91 39-41
+packages/contracts/GLOSSARY-work.md
+  h_46518a29d4dd91 19
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 52,55-71,74,76,92,97,101,103,142-144,149
+packages/engine/operating-instructions/implement-agent/LOCAL-GATE.md
+  h_46518a29d4dd91 1-60
+packages/engine/operating-instructions/stacked-implement-agent/INSTRUCTIONS.md
+  h_46518a29d4dd91 25,51-76,80,82,98,103,119,145,147-150,155-156
+packages/engine/operating-instructions/stacked-implement-agent/LOCAL-GATE.md
+  h_46518a29d4dd91 41,43,60
+packages/engine/src/granola-http.test.ts
+  h_46518a29d4dd91 1-32
+packages/engine/src/granola-http.ts
+  h_46518a29d4dd91 12,42-46
+packages/engine/src/issue-workflow-catalog.ts
+  h_46518a29d4dd91 288,290-291,313,316
+packages/engine/src/request-budget.test.ts
+  h_46518a29d4dd91 1-25
+packages/engine/src/request-budget.ts
+  h_46518a29d4dd91 51-59
+packages/engine/src/slack-client.test.ts
+  h_46518a29d4dd91 22-26,28,33,37,40
+packages/engine/src/slack-client.ts
+  h_46518a29d4dd91 17,292,315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "162171440639574931adac87c043b6a68176e068",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
