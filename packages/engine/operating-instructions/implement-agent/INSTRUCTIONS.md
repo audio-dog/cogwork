@@ -49,15 +49,31 @@ Before writing code, read the target repo's own guidance and follow it: `AGENTS.
 The work item reached you as `ready-for-agent`: triage judged that an unattended agent can carry it to a merged pull request. Every decision the brief leaves open is yours — a gap in the brief, a choice a review finding raises, a limit you meet in the code. A pull request carries decisions to its reviewer, never questions.
 
 - **Resolve it from the written disposition.** Run the technical-disposition doc's research formula, take the answer that follows from a heuristic, an ADR, a line of product direction, or prior art, and cite that source in the PR body's Decisions section. "I don't know the maintainer's preference" is a cue to go resolve it.
-- **Every acceptance criterion is in scope.** A criterion that needs a contract, schema, or engine change outside the planning notes' file list still needs that change: the planning notes schedule work, they do not bound it. Build it.
-- **File what is outside the work item.** Work the brief does not ask for — an adjacent defect, a structural fix of a wider class, a hardening a reviewer found — goes to a follow-up ticket (see [step 4](#4-commit-and-prepare-the-pr)). The engine files it at `needs-triage`, and triage decides whether it needs a person.
+- **The problem bounds the work.** The work item states a problem, and your merged pull request solves it. The acceptance criteria are the floor: meet every one. The brief's file list, planning notes, and out-of-scope list are triage's **forecast** of the solution, written before anyone built it: they schedule work, they do not bound it. When the solution needs code the forecast did not foresee — a contract, schema, or engine change, a fix in code that was there before your diff — build it. When the forecast rules that code out, keep the reason behind the bound and build the fix that honors it. Record each bound you crossed in Decisions, with why. A bound that a maintainer set in a steer holds.
 - **Stop only on a fork that blocks a criterion.** When meeting an acceptance criterion would set new product direction by the disposition's escalate test, return `stuck` per the [authority boundary](#authority-boundary) with the fork stated.
+
+### Discovered work
+
+Work turns up while you build: a defect on the path of your change, a gap a reviewer finds in code your diff did not touch, a failure in the gate. Sort each piece, in this order:
+
+1. **Do it.** This is the default. Work that the problem needs and work that is small both belong in this pull request. The limit is reviewability: a reviewer still sees this item's behaviour change in the diff.
+2. **Drop it.** A gap you did not reproduce, a hardening with no stated harm, a nit: record it in Decisions as won't-fix, with the reason. The reviewer reads it there and can ask for it.
+3. **File it** as a **Remaining-work ticket**, only when it passes the bar.
+
+**The bar.** A Remaining-work ticket costs a triage Run and often a person's decision, so most Runs file none. A piece of work passes when every line holds:
+
+- **Verified.** You reproduced the defect or traced it in the code, and the ticket carries that evidence: the command and its output, or the file and symbol.
+- **Harmful to leave.** The ticket states the failure that a person or a Run meets if nobody does the work.
+- **Too large for this pull request.** It needs a redesign, new product direction, or a diff that hides this item's behaviour change from the reviewer. Size is the only reason to file: smaller work is yours, whoever wrote the code and whatever the brief lists.
+- **Cold-readable.** A person who never saw this Run can act on the ticket. It links this work item, and it says in plain words what is wrong, what done looks like, and why this pull request does not do it. It names files, symbols, and behaviour, not this Run's finding ids.
+
+One ticket states one problem. When two pieces pass, file the one with the larger harm and record the other in Decisions.
 
 ## 1. Read the brief
 
-Read the body, full comment thread, and facts in Work Context. Establish the resolved intent per [Brief precedence](#brief-precedence) and a checklist of acceptance criteria. **The brief is complete**: when the triage proposal includes a Requirements digest, take it as the requirement's substance and consult an external system only where the digest points at it, never as a search.
+Read the body, full comment thread, and facts in Work Context. Establish the problem that the work item states, the resolved intent per [Brief precedence](#brief-precedence), and a checklist of acceptance criteria. **The brief is complete**: when the triage proposal includes a Requirements digest, take it as the requirement's substance and consult an external system only where the digest points at it, never as a search.
 
-Completion: you can state the resolved intent and the acceptance criteria. Irreconcilable steering here → escalate now, before touching code.
+Completion: you can state the problem, the resolved intent, and the acceptance criteria. Irreconcilable steering here → escalate now, before touching code.
 
 ## 2. Implement
 
@@ -73,12 +89,12 @@ Plan the change against the acceptance criteria, then build it.
 
 - Reuse before writing: hunt the codebase, the standard library, and installed dependencies for the thing you are about to build.
 - One caller means no new module, layer, or interface — inline it until a second caller exists.
-- Build exactly the spec's requirement: every parameter, config key, and hook earns its place by having a caller today.
+- Build exactly what the problem requires: every parameter, config key, and hook earns its place by having a caller today.
 - Take the flattest control flow that reads: guard clauses over nesting, a table over a condition cascade (`/cascade-to-table`).
 - Trust the type system: guard only the states it cannot rule out.
 - Delete what you replace — replaced code leaves the tree, comments included.
 
-Completion: every acceptance criterion from [step 1](#1-read-the-brief) is met in the diff. The gate proves the code runs, not that you built the right thing.
+Completion: every acceptance criterion from [step 1](#1-read-the-brief) is met in the diff, and the diff solves the problem on every path you know. The gate proves the code runs, not that you built the right thing.
 
 ## 3. Local gate (hard)
 
@@ -123,12 +139,13 @@ Closes #n — <work item title>
 ## Decisions
 
 - <each decision the brief left open: what you chose, and the heuristic, ADR, or product line it follows from>
-- <each review finding left unfixed, with its id where it has one: won't-fix + the reason and its source, or follow-up>
-- <the follow-up ticket's title, when you file one; "none" if none>
+- <each bound of the brief you crossed: the bound, and why the solution needs the code>
+- <each piece of discovered work you did not do, with the finding's id where it has one: won't-fix + the reason and its source, or remaining-work>
+- <the Remaining-work ticket's title, when you file one; "none" if none>
 ```
 
 **Work item linking:** close the work item with the Issue tracker's closing form — `Closes #n` on GitHub and GitLab, the equivalent closing reference elsewhere. Merging the PR completes the work item, because the PR meets every acceptance criterion. The one exception is a machine-filed work item whose body states a close condition that only an observation after the merge can check (for example a performance-sensor ticket's "signal back under X over window W"): link it with the reference form, `Refs #n`.
 
-**Follow-up ticket:** answer the Workflow's remaining-work question. Answer `follow-up-ticket` when the Decisions section has work outside this item, and write its title and body into the issue inputs: one ticket that links this work item and states each piece of remaining work and why this PR does not do it. Name the work item's Workspace as the result's Workspace. Otherwise answer `none` and leave the issue inputs empty.
+**Remaining-work ticket:** answer the Workflow's remaining-work question. Answer `none` and leave the issue inputs empty, unless one piece of work in Decisions passes [the bar](#discovered-work). Then answer `follow-up-ticket`, write the ticket's title and body into the issue inputs, and name the work item's Workspace as the result's Workspace.
 
 Return `ready-for-pr` with that title and body, then end the turn. The engine verifies the branch, checks that it is ahead of the base, pushes it, checks that no pull request already exists for the head, and opens the pull request. Do not sit polling CI. Red required checks and later review comments are picked up by a separate follow-up operation, not this run.
