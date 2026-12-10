@@ -1,0 +1,35 @@
+docs/research/feature-inventory-audit/agent-control.md
+  s_03e112bf443711::t_6d8a7292a531c3 1-158
+docs/research/feature-inventory-audit/automation.md
+  s_03e112bf443711::t_af0e30b05af488 1-209
+docs/research/feature-inventory-audit/browser-hosts.md
+  s_03e112bf443711::t_2f972d7c97727c 1-72
+docs/research/feature-inventory-audit/composer.md
+  s_03e112bf443711::t_88b2c2fffaa5ba 1-68
+docs/research/feature-inventory-audit/git-diffs-terminal.md
+  s_03e112bf443711::t_b53f97a3350571 1-79
+docs/research/feature-inventory-audit/search-remote.md
+  s_03e112bf443711::t_f472a4c6a5d96b 1-82
+docs/research/feature-inventory-audit/settings.md
+  s_03e112bf443711::t_1edc62a2e7a8df 1-178
+docs/research/feature-inventory-audit/sweep.md
+  s_03e112bf443711::t_efe4a1dad7eb5e 1-113
+docs/research/feature-inventory-audit/threads.md
+  s_03e112bf443711::t_13eae27f63e7af 1-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "815e1b575d78df96a9b8b713f65dc62e2cd2c8bd",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
