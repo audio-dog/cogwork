@@ -21,6 +21,7 @@ _Avoid_: Reset, re-observe, forget, hand back (that keeps the history and moves 
 **Approval**:
 A person's consent to one frozen action plan, named by the plan's digest. _Wait for my approval_ on any matched Transition holds the element's whole plan behind it. The person approves (the plan runs verbatim), edits agent-input text and approves the new digest, rejects (as _Stop_), or hands back with a note; a new source revision withdraws the plan and admits the item again.
 _Avoid_: Approve (the fixed pipeline's triage button, which **Choose an answer** replaces), review (a pull request review is an output action), confirmation
+_Note (2026-12-10)_: ADR [0053](../../docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md) adds a different term, **approval request**: an agent asks the person to permit one action during a turn. It is not this term. This entry describes the code on `main` and changes with the build.
 
 **Choose an answer**:
 The command a person uses on a `handed-to-you` park: they choose the parked element's answers and write any empty agent input the matched Transitions need, and the engine builds and runs the plan as if the agent had answered. It names the parked attempt and refuses when that attempt is not current.
