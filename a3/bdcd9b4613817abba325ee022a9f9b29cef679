@@ -1,0 +1,29 @@
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_e01a13fb0788d5::t_01063a00982598 20-23
+docs/adr/0038-a-subagent-runs-as-a-tanstack-agent-that-an-engine-tool-starts.md
+  s_e01a13fb0788d5::t_66e40ca627ddae 5-9
+docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md
+  s_e01a13fb0788d5::t_e5474100efa6b3 12-15
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_e01a13fb0788d5::t_6d90bfd87f3b20 19-24
+docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md
+  s_e01a13fb0788d5::t_374356dd210604 16-18
+docs/adr/0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md
+  s_e01a13fb0788d5::t_ae4d810e64f029 1-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a3bdcd9b4613817abba325ee022a9f9b29cef679",
+  "prompts": {},
+  "sessions": {
+    "s_e01a13fb0788d5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e55a9dd-a913-41d1-beca-c50d5cd0c2f4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
