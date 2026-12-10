@@ -1,0 +1,20 @@
+docs/research/tanstack-ai-harness-log-store-prototype.md
+  s_100c226b5d642c::t_36e45e76e38b5d 1-12,16,21-22,32-33,35-37,39-41,43-45,47-51,57,59-63,67-73,76-84,87-114,119-122,128-132,135-139,146-156,164,166-181,183,186-190,193-196
+  s_100c226b5d642c::t_417c60363c453f 13-15,17-20,23-31,34,38,42,46,52-56,58,64-66,74-75,85-86,115-118,123-127,133-134,140-145,157-163,165,182,184-185,191-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c27f274526240c1115dd0012c2da02ca360e219a",
+  "prompts": {},
+  "sessions": {
+    "s_100c226b5d642c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "584a9335-0661-43f3-8255-3d67092b461b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
