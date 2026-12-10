@@ -48,6 +48,15 @@ export const rateLimitWait = (untilMillis: number | undefined, nowMillis: number
     ? Math.ceil(withinProviderWindow(untilMillis, nowMillis)) - nowMillis
     : Duration.toMillis(defaultTrackerCooldown);
 
+const delaySeconds = /^\d+$/;
+
+export const retryAfterWait = (header: string | undefined) => {
+  const value = header?.trim() ?? "";
+  return delaySeconds.test(value)
+    ? Math.min(Number(value) * 1000, providerWindowMillis)
+    : Duration.toMillis(defaultTrackerCooldown);
+};
+
 const isWithinLastHour = (minute: number, nowMillis: number) =>
   minute > minuteOf(nowMillis) - lastHourMinutes;
 

@@ -17,7 +17,7 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import { awaitLoopbackAuthorization } from "./login";
-import { loopbackServerLayer } from "./node-http";
+import { oauthCallbackServerLayer } from "./node-http";
 
 const oauthRequestDeadline = "30 seconds";
 
@@ -85,7 +85,7 @@ const browserAuthorizationCode = (
 ) =>
   awaitLoopbackAuthorization({ authorizationUrl, expectedState, loginName: config.loginName }).pipe(
     Effect.mapError((error) => failure(error.message)),
-    Effect.provide(loopbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
+    Effect.provide(oauthCallbackServerLayer({ host: "127.0.0.1", port: config.redirectPort })),
     Effect.scoped,
     Effect.catchTag("ServeError", () =>
       Effect.fail(
