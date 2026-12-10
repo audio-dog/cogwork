@@ -1,0 +1,21 @@
+docs/research/feature-decisions-other.md
+  s_03e112bf443711::t_f9ff51da82a0be 1-177
+docs/research/feature-decisions-surfaces.md
+  s_03e112bf443711::t_de67036bea912d 1-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5493775c92adff0fb14bbf85f65e429e3c86f356",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
