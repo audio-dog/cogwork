@@ -18,8 +18,9 @@ makes after a Run can fail where the agent cannot see it. Each of them becomes a
 calls during the Run. The Tool is idempotent, it returns a failure as data with its cause, and the
 shell stays as the fallback. What stays in the engine is what one agent cannot see: the Claim, the
 branch lease, and the request budget. The test: **can the agent see this step, and correct it when
-it is wrong?** If it cannot, make the step a Tool. Which actions ask the person first is open on
-[#1524](https://github.com/audio-dog/cogwork/issues/1524).
+it is wrong?** If it cannot, make the step a Tool. Which actions ask the person first is the
+decision of the Permission mode of the thread, which each Harness enforces
+(ADR [0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)).
 (ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md);
 ADRs [0045](../adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md) and
 [0047](../adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md) are this rule
@@ -49,7 +50,9 @@ and [0006](../../packages/engine/docs/adr/0006-first-party-runtime-behind-the-ha
 **Explicit over ambient.** Anything mandatory arrives because the engine supplied it. Ambient
 discovery — a CLI finding a config file, a tool the host happens to have installed — may add optional
 context and may never carry a requirement. The test: **would this still work on a clean machine the
-engine had just provisioned?**
+engine had just provisioned?** This is a rule about what Cogwork depends on. It is not a reason to
+exclude the person's own Harness configuration, which applies for each Harness (ADR
+[0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)).
 (engine ADRs [0007](../../packages/engine/docs/adr/0007-context-assembler-layers-and-playbook-skill-provision.md)
 and [0010](../../packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md))
 
@@ -85,11 +88,22 @@ explicit, opt-in plugin layer trusted by provenance. This sidesteps sandboxing e
 the schema, or the policy makes the alternative impossible — not because a prompt asked for it or a
 tool allowlist named it. The `publish-pull-request` Tool refuses a pull request that the connected
 account did not open, so that rule holds in the Tool and not only in the instructions. This
-heuristic says how to make a guarantee hold. Which guarantees Cogwork makes is open on
-[#1524](https://github.com/audio-dog/cogwork/issues/1524).
+heuristic says how to make a guarantee hold. The next heuristic says which guarantees Cogwork makes.
 (ADR [0045](../adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md); engine
 ADRs [0005](../../packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md)
 and [0010](../../packages/engine/docs/adr/0010-codex-cli-is-an-external-harness.md))
+
+**A rule lives in the system that owns the thing.** Cogwork holds no rule about what an agent may
+do: no command pattern, no deny list, no sandbox of its own. A person who wants a rule puts it in
+the settings of the Harness, in the instructions, or in the system that owns the thing. "Never push
+to `main`" is a branch protection rule on GitHub, where it holds for each Harness and for each
+person. A copy of such a rule in the engine has gaps, differs for each Harness, and gets a new
+exception for each tool. Two things are not such a rule and stay: a check inside a Cogwork Tool,
+which is the behaviour of that Tool, and a setting with a default that a person changes, such as
+who can start a Run through a Trigger. The test: **does another system already own this thing, and
+can the person set the rule there?** Then Cogwork does not copy it. What an MCP server and a Tool
+may do is open on [#1524](https://github.com/audio-dog/cogwork/issues/1524).
+(ADR [0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md))
 
 **A bundle names a secret; the engine holds it.** A Plugin declares which credential it needs and
 never carries one, so the engine owns every credential and hands it in at dispatch. This is what

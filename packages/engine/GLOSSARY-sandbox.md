@@ -2,6 +2,8 @@
 
 Part of the [engine glossary](./GLOSSARY.md).
 
+_Note (2026-12-10)_: ADR [0052](../../docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md) removes four terms of this part: **Policy profile**, **Run access**, **Ask-compiles-to-deny**, and **Hard-deny rule**. A thread has one **Permission mode**, each Harness enforces it with its own native settings, and Cogwork holds no rule about what an agent may do. An approval request goes to the person. These entries describe the code on `main` and change with the build.
+
 **Owned tool set**:
 The owned tools the engine hands a run instead of leaning on the harness's built-ins: `read`, `write`, `edit`, `bash`, `glob`, `grep`, and `webfetch`. Each is a TanStack `toolDefinition` with an Effect handler, and each runs through the run's worktree sandbox rather than touching the host directly. There is no tracker or PR tool — `git` and `gh` ride in on `bash`. File-touching tools go through path confinement first; failures surface as a typed `ToolError`.
 _Avoid_: Built-in tools (those are the harness's), MCP server (one server exposes Tools; this set is native)

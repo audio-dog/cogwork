@@ -9,6 +9,10 @@
   [0045](./0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md): what the Engine
   does before and after a Run becomes a Tool that the agent calls during the Run.
 - **Decided in:** [#1649](https://github.com/audio-dog/cogwork/issues/1649), with the maintainer.
+- **Amended by:** ADR [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)
+  (2026-12-10). The `read-only` Permission profile goes, and no mode takes its place. The Tool and
+  the rule that the instructions hold the limits stand. The parts below that name a `read-only`
+  Operation describe the code on `main` and change with the build.
 
 ## Context
 

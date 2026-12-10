@@ -2,6 +2,10 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-17
+- **Replaced by:** ADR [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)
+  (2026-12-10). The Permission profile goes. A thread has one Permission mode, and Cursor offers the
+  four modes. Below Full access, Cursor blocks a command and does not ask. The profile below stays
+  on `main` until the build ticket that replaces it closes.
 
 ## Context
 

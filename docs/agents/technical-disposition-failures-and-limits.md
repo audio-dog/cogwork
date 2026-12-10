@@ -22,8 +22,9 @@ _self-halts_, parking as `needs-info` or `ready-for-human` **with its reasoning*
 are unclear, conflict with the code, or the work is too big for one session. A new surface's default
 posture is to inform and offer override; when autonomy quality is the question, invest in the agent's
 self-halt judgment rather than building a gate. This is the posture for a Run that no person
-attends. In a chat a person is present, and which actions ask that person first is open on
-[#1524](https://github.com/audio-dog/cogwork/issues/1524).
+attends. In a chat a person is present, and the Permission mode of the thread decides which actions
+ask that person first (ADR
+[0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)).
 (ADR [0007](../adr/0007-autonomous-with-override-triage-self-halts.md))
 
 ## Limits and cost
