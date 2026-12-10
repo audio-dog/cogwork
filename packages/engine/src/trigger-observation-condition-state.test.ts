@@ -337,7 +337,9 @@ layer(NodeServices.layer)((it) => {
         const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-condition-state-" });
         yield* Effect.provide(
           startAfterStoredDecisions(),
-          bootControlStoreLayer(path.join(directory, "control.db")),
+          bootControlStoreLayer(path.join(directory, "control.db"), {
+            backupDirectory: path.join(directory, "backups"),
+          }),
         );
       }).pipe(Effect.scoped),
   );

@@ -103,7 +103,9 @@ interface PluginFixtureState {
 }
 
 const storeLayerAt = (storePath: string) =>
-  Layer.effect(ControlStore, ControlStore).pipe(Layer.provide(bootControlStoreLayer(storePath)));
+  Layer.effect(ControlStore, ControlStore).pipe(
+    Layer.provide(bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` })),
+  );
 
 export class PluginFixture extends Context.Service<PluginFixture, PluginFixtureState>()(
   "@cogwork/engine/plugin-fixtures/PluginFixture",

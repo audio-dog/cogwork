@@ -5,6 +5,7 @@ import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Deferred from "effect/Deferred";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -55,6 +56,8 @@ type SqliteJournalMode = {
 };
 
 const PageCount = Schema.Struct({ page_count: Schema.Finite });
+
+const maximumBackupAge = Duration.days(30);
 
 const walBackupFailure = (cause: unknown) =>
   new ControlStoreBootError({
@@ -300,13 +303,15 @@ const ensureWalSidecarsAreAbsent = Effect.fn("ControlStore.ensureWalSidecarsAreA
 
 const backupStoreForRenameDiff = Effect.fn("ControlStore.backupStoreForRenameDiff")(function* (
   storePath: string,
+  backupDirectory: string,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* ensureWalSidecarsAreAbsent(storePath);
+  yield* fs.makeDirectory(backupDirectory, { recursive: true, mode: 0o700 });
   const timestamp = yield* Clock.currentTimeMillis;
   const reservationPath = yield* fs.makeTempDirectory({
-    directory: path.dirname(storePath),
+    directory: backupDirectory,
     prefix: `${path.basename(storePath)}.${timestamp}.`,
   });
   const backupPath = `${reservationPath}.backup`;
@@ -315,10 +320,44 @@ const backupStoreForRenameDiff = Effect.fn("ControlStore.backupStoreForRenameDif
   yield* Effect.logWarning("backed up rename-shaped Control store", { backupPath });
 });
 
-export const backupStoreForRenameDiffIfRequired = (storePath: string, required: boolean) => {
+export const backupStoreForRenameDiffIfRequired = (
+  storePath: string,
+  backupDirectory: string,
+  required: boolean,
+) => {
   if (!required) return Effect.void;
-  return backupStoreForRenameDiff(storePath);
+  return backupStoreForRenameDiff(storePath, backupDirectory);
 };
+
+// A boot names a backup `<store name>.<epoch milliseconds>.<random>.backup`. The 13 digits keep a
+// copy that a person named with a date, such as `control.db.20261201.mine.backup`.
+const backupNameTail = /^\.(\d{13})\.[^.]+\.backup$/;
+
+const isBackupMadeBefore = (name: string, storeName: string, cutoffMillis: number) => {
+  if (!name.startsWith(storeName)) return false;
+  const madeAtMillis = backupNameTail.exec(name.slice(storeName.length))?.[1];
+  return madeAtMillis !== undefined && Number(madeAtMillis) < cutoffMillis;
+};
+
+export const removeExpiredBackups = Effect.fn("ControlStore.removeExpiredBackups")(
+  function* (storePath: string, backupDirectory: string) {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const storeName = path.basename(storePath);
+    const cutoffMillis = (yield* Clock.currentTimeMillis) - Duration.toMillis(maximumBackupAge);
+    const names = yield* fs
+      .readDirectory(backupDirectory)
+      .pipe(Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed([])));
+    const expired = names.filter((name) => isBackupMadeBefore(name, storeName, cutoffMillis));
+    if (expired.length === 0) return;
+    yield* Effect.forEach(expired, (name) => fs.remove(path.join(backupDirectory, name)), {
+      concurrency: 1,
+      discard: true,
+    });
+    yield* Effect.logInfo("removed expired Control store backups", { backupDirectory, backups: expired });
+  },
+  Effect.catch((error) => Effect.logWarning("Control store backup removal failed", { error })),
+);
 
 const failOnCompromise =
   (compromised: Deferred.Deferred<never, ControlStoreBootError>, lockName: string) => (error: Error) =>

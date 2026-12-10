@@ -93,6 +93,7 @@ export interface HostAdapters<E = never, R = never> {
   readonly contextAssembler: Layer.Layer<ContextAssembler, E, R>;
   readonly runLedger: Layer.Layer<CoreRunLedger, E, SqliteClient.SqliteClient | R>;
   readonly controlStorePath: string;
+  readonly controlStoreBackupDirectory: string;
   readonly userAgentsDir: string;
   readonly pluginCatalogPath?: string;
   readonly pluginProvisionRoot?: string;
@@ -132,7 +133,9 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   // within one instance — so the issue-tracker reads and the MCP-skill bearer must draw from the same
   // one, or they would mint and rotate the app-actor token independently.
   const credentials = adapters.credentials;
-  const controlStore = bootControlStoreLayer(adapters.controlStorePath);
+  const controlStore = bootControlStoreLayer(adapters.controlStorePath, {
+    backupDirectory: adapters.controlStoreBackupDirectory,
+  });
   const workflowArtifacts = workflowArtifactStoreLayer.pipe(Layer.provide(controlStore));
   // One GitHub client, built once: the issue tracker and the establish-time credential check must
   // share it, or the second instance resolves its own credentials and drifts from the first.

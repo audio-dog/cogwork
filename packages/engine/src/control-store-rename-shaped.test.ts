@@ -17,17 +17,17 @@ import {
 } from "./control-store-fixtures";
 
 layer(NodeServices.layer)((it) => {
-  it.effect("backs up a rename-shaped store and converges a fresh store", () =>
+  it.effect("moves a rename-shaped store to the backup folder and converges a fresh store", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeRenameDiffIntoStore(storePath);
 
       assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
-      const backups = controlStoreBackups(yield* fs.readDirectory(dir));
+      const backups = controlStoreBackups(yield* fs.readDirectory(backupDirectory));
       assert.strictEqual(backups.length, 1);
-      const backupPath = path.join(dir, backups[0] ?? "missing");
+      const backupPath = path.join(backupDirectory, backups[0] ?? "missing");
       assert.deepStrictEqual(
         yield* query(backupPath, "SELECT id, name, source_control_old FROM workspaces"),
         [{ id: "workspace-1", name: "kept", source_control_old: "original" }],
@@ -41,10 +41,38 @@ layer(NodeServices.layer)((it) => {
     }),
   );
 
+  it.effect("removes a backup that a boot made more than 30 days ago", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const { backupDirectory, storePath } = yield* temporaryStore();
+      const now = 1_800_000_000_000;
+      const thirtyDaysAgo = now - 30 * 24 * 60 * 60 * 1000;
+      const expired = path.join(backupDirectory, `control.db.${thirtyDaysAgo - 1}.Ab12Cd.backup`);
+      const retained = path.join(backupDirectory, `control.db.${thirtyDaysAgo}.Ef34Gh.backup`);
+      const namedByAPerson = path.join(backupDirectory, "control.db.before-upgrade.backup");
+      const datedByAPerson = path.join(backupDirectory, "control.db.20260101.mine.backup");
+      const backups = [expired, retained, namedByAPerson, datedByAPerson];
+      yield* fs.makeDirectory(backupDirectory);
+      yield* Effect.forEach(backups, (backup) => fs.writeFileString(backup, "backup"), {
+        concurrency: 1,
+        discard: true,
+      });
+      yield* TestClock.setTime(now);
+
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      assert.deepStrictEqual(yield* Effect.filter(backups, (backup) => fs.exists(backup)), [
+        retained,
+        namedByAPerson,
+        datedByAPerson,
+      ]);
+    }),
+  );
+
   it.effect("leaves a rename-shaped store untouched when its WAL is active", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeConvergedStore(
         storePath,
         "ALTER TABLE workspaces RENAME COLUMN source_control TO source_control_old",
@@ -64,7 +92,7 @@ layer(NodeServices.layer)((it) => {
       assert.strictEqual(store.health, "unavailable");
       assert.isTrue(store.health === "unavailable" && store.message.includes("WAL"));
       assert.isTrue(yield* fs.exists(storePath));
-      assert.strictEqual(controlStoreBackups(yield* fs.readDirectory(dir)).length, 0);
+      assert.isFalse(yield* fs.exists(backupDirectory));
       assert.deepStrictEqual(writer.prepare("SELECT id FROM workspaces").all(), [{ id: "workspace-1" }]);
     }),
   );
@@ -72,9 +100,11 @@ layer(NodeServices.layer)((it) => {
   it.effect("preserves an existing backup from the same timestamp", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { dir, storePath } = yield* temporaryStore();
-      const existingBackupPath = `${storePath}.1234.backup`;
+      const path = yield* Path.Path;
+      const { backupDirectory, storePath } = yield* temporaryStore();
+      const existingBackupPath = path.join(backupDirectory, "control.db.1234.backup");
       yield* TestClock.setTime(1234);
+      yield* fs.makeDirectory(backupDirectory);
       yield* poke(
         existingBackupPath,
         "CREATE TABLE evidence (value TEXT NOT NULL); INSERT INTO evidence VALUES ('first');",
@@ -89,7 +119,7 @@ layer(NodeServices.layer)((it) => {
         { value: "first" },
       ]);
       assert.strictEqual(
-        (yield* fs.readDirectory(dir)).filter(
+        (yield* fs.readDirectory(backupDirectory)).filter(
           (name) => name.startsWith("control.db.1234") && name.endsWith(".backup"),
         ).length,
         2,

@@ -391,6 +391,7 @@ export const serverLayer = (options: DaemonOptions) =>
         }).pipe(Layer.provide(contextFsLayer)),
         runLedger: ledgerLayer,
         controlStorePath: dataFolder.controlStore,
+        controlStoreBackupDirectory: dataFolder.cache.controlStoreBackups,
         userAgentsDir,
         worktrees: worktreeManagerLayer(dataFolder.socket),
         harnessRunners: runners,
