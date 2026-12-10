@@ -1,0 +1,77 @@
+packages/engine/src/daemon-engine.ts
+  s_50a6728d246518::t_3b46ac346ff13b 96,136-138
+packages/engine/src/daemon-composition-slack-review-fixtures.ts
+  s_50a6728d246518::t_3c7ee76969b53f 274
+  s_50a6728d246518::t_d75fe7b220db5f 279
+packages/engine/src/daemon-composition-fixtures.ts
+  s_50a6728d246518::t_3c7ee76969b53f 300
+  s_50a6728d246518::t_d75fe7b220db5f 305
+packages/engine/src/registry.ts
+  s_50a6728d246518::t_d75fe7b220db5f 260
+apps/cli/src/ledger-fixtures.ts
+  s_50a6728d246518::t_d75fe7b220db5f 51-55
+packages/engine/src/control-store-rename-shaped.test.ts
+  s_fbf0908427d4a9::t_78655405ce966e 57-60,64-65,68
+  s_50a6728d246518::t_fdd84b77cc9b4c 63
+  s_50a6728d246518::t_b6315d3d39eb76 20,24,28,30,47-56,61,66-67,75,95,103-105,107,122
+  s_50a6728d246518::t_67c88e07858b10 44-46,62,69-71
+packages/engine/src/control-store-locking.test.ts
+  s_50a6728d246518::t_fdd84b77cc9b4c 79,85,91
+packages/engine/src/trigger-observation-store.test.ts
+  s_50a6728d246518::t_d75fe7b220db5f 41-43
+packages/engine/src/control-store.ts
+  s_50a6728d246518::t_91ff6db63eaf32 422
+  s_50a6728d246518::t_78f56751f0f87b 436
+  s_50a6728d246518::t_d75fe7b220db5f 36,100,434-435,437,484
+packages/engine/src/coordination-control-store.test.ts
+  s_50a6728d246518::t_d75fe7b220db5f 126-129
+packages/engine/src/control-store-convergence.test.ts
+  s_50a6728d246518::t_fdd84b77cc9b4c 271,287
+packages/engine/src/trigger-observation-condition-state.test.ts
+  s_50a6728d246518::t_d75fe7b220db5f 340-342
+packages/engine/src/control-store-fail-closed.test.ts
+  s_50a6728d246518::t_fdd84b77cc9b4c 53,62,74,81,90,95
+packages/engine/src/testing/temporary-control-store.ts
+  s_50a6728d246518::t_d75fe7b220db5f 14-16
+packages/engine/src/workflow-fixtures.ts
+  s_50a6728d246518::t_d75fe7b220db5f 186
+packages/engine/src/control-store-fixtures.ts
+  s_50a6728d246518::t_fdd84b77cc9b4c 17-24,29,37,70-71
+packages/engine/src/plugin-fixtures.ts
+  s_50a6728d246518::t_d75fe7b220db5f 106-108
+packages/engine/src/control-store-boot.ts
+  s_fbf0908427d4a9::t_2b89231dc60fb4 346,351
+  s_50a6728d246518::t_7287ef0eab0e6c 8
+  s_50a6728d246518::t_d75fe7b220db5f 323-327,329-330,334-335,342
+  s_50a6728d246518::t_78f56751f0f87b 336-339,347
+  s_50a6728d246518::t_55e602cb1963f1 60-61
+  s_50a6728d246518::t_b6315d3d39eb76 332-333
+  s_50a6728d246518::t_2b62fd1fd5e6ac 306,311,314,331,343-345,348-350,352-360
+  s_50a6728d246518::t_bc303513b10bfe 361
+apps/cli/src/rpc.ts
+  s_50a6728d246518::t_637dc5a93d10c5 394
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0cb0ae76a58ab5febef90c58b4182e8048c3309f",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_fbf0908427d4a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "eb67392e-7705-4905-9ebc-4deba1a46392",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
