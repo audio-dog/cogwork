@@ -1,0 +1,21 @@
+pnpm-workspace.yaml
+  s_100c226b5d642c::t_4b0b211dd2879f 17-18
+pnpm-lock.yaml
+  s_100c226b5d642c::t_e6ba9ba5d5b49e 225-226,228-229,379,827,830,3933-3935,3939,3943-3944,3946-3948,3979,3989,8819,8821,8823
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "220e457200ca9f151aa5ced211bded9b263e49ee",
+  "prompts": {},
+  "sessions": {
+    "s_100c226b5d642c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "584a9335-0661-43f3-8255-3d67092b461b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
