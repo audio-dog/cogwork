@@ -44,63 +44,63 @@ recommendation for each row. This branch is not for merge.
 | Answer | Rows |
 |---|---|
 | In | 287 |
-| Later | 87 |
+| Later | 86 |
 | Never | 2 |
-| Out (map) | 54 |
+| Out (map) | 53 |
 | #1524 decides | 3 |
 | #1535 decides (TH-47, a feature that t3code does not have) | 1 |
-| **Total** | **434** |
+| **Total** | **432** |
 
-An agent counted these. A feature that has two answers is two rows. A row that names a range of IDs
-counts once for each ID.
+A script counted the rows of the four part files. A feature that has two answers is two rows. Each
+row is one feature.
 
 ## The rules that the maintainer set
 
-1. **Settings.** When a behaviour is In, its setting is In also, as in t3code. A setting of a Later
+1. **R1. Settings.** When a behaviour is In, its setting is In also, as in t3code. A setting of a Later
    feature is Later.
-2. **Tools for the agent.** When a feature for the person is In, the Tool that lets the agent do the
+2. **R2. Tools for the agent.** When a feature for the person is In, the Tool that lets the agent do the
    same thing is In. Reason: the chat agent must be able to help a person make a Workflow, so it must
    be able to control the app.
-3. **Labs and beta features of t3code** are Later by default.
-4. **Harnesses.** Claude, Codex and Cursor. Each other Harness or provider is Later.
-5. **The UI of t3code is the model.** The maintainer likes its UI decisions. Many features work
+3. **R3. Labs and beta features of t3code** are Later by default.
+4. **R4. Harnesses.** Claude, Codex and Cursor. Each other Harness or provider is Later.
+5. **R5. The UI of t3code is the model.** The maintainer likes its UI decisions. Many features work
    because of specific UI and interaction details. Cogwork brings those over. The prototype tickets
    use the t3code UI as the model.
-6. **Spending.** Cogwork does not spend tokens or money without a choice of the person.
+6. **R6. Spending.** Cogwork does not spend tokens or money without a choice of the person.
 
 ## Decisions that change the Cogwork model
 
-- **Project.** Cogwork takes the t3code model. A **Project** is a folder that a person registers. It
+- **D1. Project.** Cogwork takes the t3code model. A **Project** is a folder that a person registers. It
   holds one **Repository**, many, or none. Project replaces the term Workspace. Reason of the
   maintainer: when Cogwork started, most Harnesses worked on one repository; a folder with several
   repositories is now the usual model.
-- **Settings file in the Project folder (PJ-09).** In. Data in the file applies immediately. A value
+- **D2. Settings file in the Project folder (PJ-09).** In. Data in the file applies immediately. A value
   in the app has priority. A command in the file is an offer: it is off until a person turns it on,
   and it is off again when its text changes. Reason: the cost now is lower than the cost later.
-- **Portable handoff (SH-09).** In. When the Harness of a thread changes, the new session gets a
+- **D3. Portable handoff (SH-09).** In. When the Harness of a thread changes, the new session gets a
   selection of the earlier conversation. Fork and side chat on Cursor use it.
-- **Fallback model (PJ-17).** In, and the maintainer wants it much. As in t3code, a new thread uses
+- **D4. Fallback model (PJ-17).** In, and the maintainer wants it much. As in t3code, a new thread uses
   it when the provider of the default model has no usage left. More than t3code: a thread with a
   person that stops at a limit offers "Continue on (fallback model)". An automatic change for a
   thread that a Trigger started is off by default, and a person can configure it.
-- **Many accounts for one Harness (PS-05).** In. A model selection is "account plus model". Proposed
+- **D5. Many accounts for one Harness (PS-05).** In. A model selection is "account plus model". Proposed
   term: **Harness instance**.
-- **Plan mode.** As t3code has it. No control for a person, and no "Implement" button.
+- **D6. Plan mode.** As t3code has it. No control for a person, and no "Implement" button.
 
 ## What the agent inferred, and the maintainer accepted
 
-1. A feature that is In is In for each of the three Harnesses on which t3code has it.
-2. Without the built-in browser, a URL in the terminal, a dev server, a link in a reply, and the
+1. **A1.** A feature that is In is In for each of the three Harnesses on which t3code has it.
+2. **A2.** Without the built-in browser, a URL in the terminal, a dev server, a link in a reply, and the
    preview URL of a Project action open the system browser.
-3. New, clone and publish a Project work with GitHub only.
-4. Import reads the history of Claude Code and Codex.
-5. AU-15 for Cogwork: a palette command and a CLI command start an agent that reads the logs of
+3. **A3.** New, clone and publish a Project work with GitHub only.
+4. **A4.** Import reads the history of Claude Code and Codex.
+5. **A5.** AU-15 for Cogwork: a palette command and a CLI command start an agent that reads the logs of
    Cogwork and drafts a bug report for the Cogwork repository. The person files it.
-6. In a Project with many Repositories, the issue tracker and the Workflow settings stay on the
+6. **A6.** In a Project with many Repositories, the issue tracker and the Workflow settings stay on the
    Project. The code host comes from each Repository.
-7. "Thread" is the working word until
+7. **A7.** "Thread" is the working word until
    [Grill: the conversation model](https://github.com/audio-dog/cogwork/issues/1525) decides.
-8. The Feed, the Attention tab and the Item tab got no decision here.
+8. **A8.** The Feed, the Attention tab and the Item tab got no decision here.
 
 ## Corrections to the inventory
 
@@ -118,6 +118,9 @@ The audit found these rows wrong at the new commit:
 - **AQ-08.** Claude also shows an MCP elicitation as an approval.
 
 ## IDs
+
+Each rule (R1 to R6), each model decision (D1 to D6) and each accepted inference (A1 to A8) has an
+ID, so that the spec and a build ticket can cite it.
 
 The decision tables hold the final IDs. An audit report gives proposal IDs, and two reports can give
 different IDs to one feature. The tables say where two IDs are one feature (for example "CO-26 is

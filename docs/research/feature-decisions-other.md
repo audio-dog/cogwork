@@ -107,8 +107,11 @@ AU-18 is TH-34. AU-19 is TL-10.
 | ST-29 | Install the `cogwork` command from Settings (N) | In | |
 | ST-30 | Recovery window when the app cannot start (N) | Later | |
 | ST-31 | The agent reads and changes preferences (N) (T) | In | |
-| CF-01 to CF-03 | Custom frontend on desktop (N) | Later | |
-| CF-04, CF-05 | Custom frontend from a second machine (N) | Out (map) | Remote access |
+| CF-01 | Custom frontend: the desktop app loads a different web UI (N) | Later | |
+| CF-02 | Restore the bundled frontend; recovery (N) | Later | |
+| CF-03 | Procedures for a fork of the UI (N) | Later | |
+| CF-04 | Custom frontend from a dev server on a second machine (N) | Out (map) | Remote access |
+| CF-05 | Remote sign-in stays with a custom frontend (N) | Out (map) | Remote access |
 | XX-3 | Error screen (N) | In | |
 | XX-5 | Move threads from version 1 of t3code (N) | Never | Only t3code has a version 1 |
 | XX-6 | Open source licences page (N) | Later | |
@@ -164,12 +167,39 @@ t3code has no export of a thread.
 
 | ID | Feature | Answer | Note |
 |---|---|---|---|
-| RM-01 to RM-11, RM-13 to RM-15 | The inventory rows | Out (map) | |
-| RM-08 local part | List of local MCP clients | Later | With AU-09 |
-| RM-10a | A thread continues when the person closes the window (+) | In | The daemon stays alive |
-| RM-12, RM-25 | WSL backend on Windows | Later | |
-| RM-16 to RM-23, RM-26 to RM-30 | New remote rows (N) | Out (map) | |
-| RM-24 | Machine load in the thread details (N) | Later | With TH-31 |
+| RM-01 | Relay that links the host to the other devices of the person | Out (map) | Remote access |
+| RM-02 | Pair a device on a LAN or Tailscale | Out (map) | Remote access |
+| RM-03 | SSH environments | Out (map) | Remote access |
+| RM-04 | Many machines in one client | Out (map) | Remote access |
+| RM-05 | Load balancing between machines | Out (map) | Remote access |
+| RM-06 | Linked environments | Out (map) | Remote access |
+| RM-07 | Continue a thread on another machine | Out (map) | Remote access |
+| RM-08 | Access management for paired devices | Out (map) | Remote access, multi-user |
+| RM-08a | List of local MCP clients, with revoke | Later | Local part. With AU-09 |
+| RM-09 | Hosted web app | Out (map) | Remote access |
+| RM-10 | Desktop app as a remote only | Out (map) | Remote access |
+| RM-10a | A thread continues when the person closes the window (+) | In | Local part. The daemon stays alive |
+| RM-11 | Environments map | Out (map) | Remote access |
+| RM-12 | WSL backend on Windows | Later | Local |
+| RM-13 | Mobile app | Out (map) | Mobile |
+| RM-14 | Devices: simulators and emulators beside the thread | Out (map) | Mobile |
+| RM-15 | Device hosts | Out (map) | Mobile, remote access |
+| RM-16 | Add a machine by an email request (N) | Out (map) | Remote access |
+| RM-17 | Name and icon of an environment (N) | Out (map) | One machine |
+| RM-18 | Pair directly on a found route (N) | Out (map) | Remote access |
+| RM-19 | Machines that are often offline (N) | Out (map) | Remote access |
+| RM-20 | Read a thread on a linked machine (N) | Out (map) | Remote access |
+| RM-21 | Connection diagnosis (N) | Out (map) | Remote access |
+| RM-22 | Switch off, remove or pin an environment (N) | Out (map) | Remote access |
+| RM-24 | Machine load in the thread details (N) | Later | Local. With TH-31 |
+| RM-25 | Two local backends on Windows (N) | Later | Local. With RM-12 |
+| RM-26 | The desktop app and a background service that owns the data folder (N) | Out (map) | Local in t3code. Cogwork has one lock on its Data folder |
+| RM-27 | CLI commands for remote access (N) | Out (map) | Remote access |
+| RM-28 | Expo Simulators device source (N) | Out (map) | Mobile |
+| RM-29 | Hold webhooks while the machine is offline (N) | Out (map) | Remote access |
+| RM-30 | Second mobile client (N) | Out (map) | Mobile |
+
+RM-23 is PJ-19.
 
 ## Voice
 

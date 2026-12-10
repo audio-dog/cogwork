@@ -88,10 +88,26 @@ The area is Later. BR-10, BR-11 and BR-12 are in the timeline table.
 
 | ID | Feature | Answer | Note |
 |---|---|---|---|
-| BR-01 to BR-07 | Browser tab, profiles, viewport, element picker, recording, agent access, floating preview | Later | |
+| BR-01 | Built-in browser tab: address bar, find, zoom | Later | |
+| BR-02 | Browser profiles and cookie import | Later | |
+| BR-03 | Viewport sizes and appearance | Later | |
+| BR-04 | Element picker and annotations | Later | |
+| BR-05 | Screen recording | Later | |
+| BR-06 | The agent controls the browser (T) | Later | |
+| BR-07 | Floating preview | Later | |
 | BR-08 | Browser on a remote machine | Out (map) | Remote access |
 | BR-09 | Default browser on macOS | Later | |
-| BR-13 to BR-22 | Screenshot button, style editor, annotation tools, tools menu, separate window, new-tab page, page dialogs, agent cursor, more agent tools, HTML preview width (N) | Later | |
+| BR-13 | Screenshot of a browser tab (N) | Later | |
+| BR-14 | Style editor on a picked element (N) | Later | |
+| BR-15 | Annotation tools: select, region, draw, erase (N) | Later | |
+| BR-16 | Browser tools menu: reload, DevTools, clear cookies and cache (N) | Later | |
+| BR-17 | Separate preview window (N) | Later | |
+| BR-18 | New-tab page with local servers and recent URLs (N) | Later | |
+| BR-19 | Page dialogs, HTTP sign-in, file chooser, downloads (N) | Later | |
+| BR-20 | Agent cursor on the page (N) | Later | |
+| BR-21 | More browser Tools for the agent (N) (T) | Later | |
+
+BR-22 (HTML preview width) is a setting of BR-10. It is part of ST-26, which is In.
 
 ## Pull requests and source control (SC)
 
@@ -102,7 +118,12 @@ Pull request review in the app is out of scope by the map. A person reviews and 
 | SC-01a | GitHub as the source control host | In | |
 | SC-01b | The other hosts | Later | |
 | SC-02 | Open a pull request from a thread (S) | In | |
-| SC-03 to SC-08 | Pull requests page, detail and review, merge, files viewed, review guides, stacks | Out (map) | Review in the app |
+| SC-03 | Pull requests page | Out (map) | Review in the app |
+| SC-04 | Pull request detail and review | Out (map) | Review in the app |
+| SC-05 | Merge, auto-merge, revert pull request | Out (map) | Merge in the app |
+| SC-06 | Mark files viewed | Out (map) | Review in the app |
+| SC-07 | Review guides | Out (map) | Review in the app |
+| SC-08 | GitHub stacks on the pull requests page | Out (map) | Review in the app |
 | SC-09 | Link a pull request to a thread | In | |
 | SC-10 | Watch a pull request and wake the agent | In | |
 | SC-11a | The agent reads, opens, updates pull requests; replies; reads CI logs; runs checks again (T) | In | |
