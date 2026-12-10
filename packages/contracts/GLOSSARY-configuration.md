@@ -23,6 +23,7 @@ _Avoid_: Device, machine config, workspace
 **Workspace input**:
 The committed contribution Scope represented solely by a registered repository's `.agents/` Authoring tree. It has no settings file. Workspace bindings, including worktree setup, linked paths, and MCP skills, live in the Control store and enter through `register`.
 _Avoid_: Repo settings, private workspace overlay
+_Note (2026-12-10)_: ADR [0050](../../docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md) changes the target: a Project can have a settings file in its folder, and a command in it is an offer. This entry describes the code on `main` and changes with the build.
 
 **Private workspace overlay**:
 Principal-owned configuration scoped to one workspace but stored outside its repository, for repo-specific customization that must not be committed.
