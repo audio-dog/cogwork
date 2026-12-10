@@ -1,0 +1,20 @@
+packages/engine/src/issue-workflow-catalog.ts
+  s_d7861cbb3e16b2::t_17582973d520a8 313,316
+  s_d7861cbb3e16b2::t_dce90c442f0be8 288,290-291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "54f4a974c864da29914f0a8ae14ed5e1f0c599f6",
+  "prompts": {},
+  "sessions": {
+    "s_d7861cbb3e16b2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5463ff93-66c9-4af6-82b9-9d23217c4bbd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
