@@ -45,6 +45,7 @@ _Avoid_: Session resume, retry, replacement Run, human attach
 **Harness switch**:
 A run selecting a different harness from the branch's latest session. It begins a new session with the full operating instructions while preserving the worktree, branch, code progress, claim, and historical run records; only conversation continuity is discarded. Switching back never resurrects an older session from that harness.
 _Avoid_: Session migration, session transfer, cross-harness resume
+_Note (2026-12-10)_: ADR [0051](../../docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md) changes the target for a thread: the new Session gets a selection of the earlier conversation. This entry describes the code on `main` and changes with the build.
 
 **Run Plan resolution**:
 The decision that combines the published Operation, Default settings, Operating Instructions, Work Context, contributions, Sandbox Policy, and the tool needs its Action entries declare into one immutable Run Plan — or into a **Run Plan rejection** with its reason when the machine cannot satisfy the Operation. It decides over facts Run preparation gathered and performs no side effect.
