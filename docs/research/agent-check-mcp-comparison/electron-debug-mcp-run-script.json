@@ -1,0 +1,25 @@
+{
+  "script": [
+    { "name": "open the Account menu", "tool": "click_ax", "args": { "name": "Account", "role": "button" } },
+    { "name": "open Settings", "tool": "click_ax", "args": { "name": "Settings", "role": "menuitem" } },
+    { "name": "open Providers", "tool": "click_ax", "args": { "name": "Providers", "role": "link" } },
+    {
+      "name": "wait for a Ready row",
+      "tool": "wait_for",
+      "args": { "text": "codex-cli 1.0.0", "timeoutMs": 15000 }
+    },
+    {
+      "name": "check the three Ready rows",
+      "tool": "assert_ui",
+      "args": {
+        "expression": "[\"Claude Code v2.1.238 (Claude Code) Ready\",\"Codex codex-cli 1.0.0 Ready\",\"Cursor v2026.08.11-fake Ready\"].every(n => [...document.querySelectorAll(\"button\")].some(b => b.innerText.replace(/\\s+/g, \" \").trim() === n))"
+      },
+      "expect": { "js": "result.pass === true" }
+    },
+    {
+      "name": "evidence picture",
+      "tool": "save_screenshot",
+      "args": { "path": "/tmp/wf1534/bench/out/edm-run-script.png" }
+    }
+  ]
+}

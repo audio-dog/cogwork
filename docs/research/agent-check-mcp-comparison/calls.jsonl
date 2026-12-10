@@ -1,0 +1,49 @@
+{"run":"cdm","sequence":1,"tool":"list_pages","isError":false,"requestTokens":10,"responseTokens":38,"imageBytes":0,"durationMs":160,"note":"find the window"}
+{"run":"cdm","sequence":2,"tool":"take_snapshot","isError":false,"requestTokens":13,"responseTokens":418,"imageBytes":0,"durationMs":9,"note":"find the Account button"}
+{"run":"cdm","sequence":3,"tool":"click","isError":false,"requestTokens":23,"responseTokens":491,"imageBytes":0,"durationMs":247,"note":"open the Account menu"}
+{"run":"cdm","sequence":4,"tool":"click","isError":false,"requestTokens":23,"responseTokens":378,"imageBytes":0,"durationMs":245,"note":"open Settings"}
+{"run":"cdm","sequence":5,"tool":"click","isError":false,"requestTokens":23,"responseTokens":476,"imageBytes":0,"durationMs":244,"note":"open Providers and check the three Ready rows"}
+{"run":"cdm","sequence":6,"tool":"take_screenshot","isError":true,"requestTokens":32,"responseTokens":50,"imageBytes":0,"durationMs":3,"note":"evidence picture"}
+{"run":"cdm","sequence":7,"tool":"take_screenshot","isError":false,"requestTokens":14,"responseTokens":38,"imageBytes":179528,"durationMs":250,"note":"evidence picture, attached"}
+{"run":"cdm","sequence":8,"tool":"click","isError":false,"requestTokens":23,"responseTokens":420,"imageBytes":0,"durationMs":240,"note":"RESET, not counted"}
+{"run":"cdm","sequence":9,"tool":"take_snapshot","isError":false,"requestTokens":13,"responseTokens":472,"imageBytes":0,"durationMs":10,"note":"RESET, not counted"}
+{"run":"cdm","sequence":10,"tool":"click","isError":true,"requestTokens":18,"responseTokens":16,"imageBytes":0,"durationMs":8,"note":"PROBE: stale uid"}
+{"run":"cdm","sequence":11,"tool":"take_snapshot","isError":true,"requestTokens":10,"responseTokens":22,"imageBytes":0,"durationMs":2,"note":"PROBE: no pageId"}
+{"run":"cdm","sequence":12,"tool":"wait_for","isError":false,"requestTokens":38,"responseTokens":573,"imageBytes":0,"durationMs":21,"note":"PROBE: wait_for an accessible name"}
+{"run":"cdm","sequence":13,"tool":"wait_for","isError":true,"requestTokens":34,"responseTokens":40,"imageBytes":0,"durationMs":3001,"note":"PROBE: wait_for a name that is absent"}
+{"run":"cdm3","sequence":1,"tool":"take_snapshot","isError":false,"requestTokens":10,"responseTokens":414,"imageBytes":0,"durationMs":224,"note":"find the Account button"}
+{"run":"cdm3","sequence":2,"tool":"click","isError":false,"requestTokens":18,"responseTokens":487,"imageBytes":0,"durationMs":287,"note":"open the Account menu"}
+{"run":"cdm3","sequence":3,"tool":"click","isError":false,"requestTokens":18,"responseTokens":378,"imageBytes":0,"durationMs":265,"note":"open Settings"}
+{"run":"cdm3","sequence":4,"tool":"click","isError":false,"requestTokens":18,"responseTokens":478,"imageBytes":0,"durationMs":290,"note":"open Providers and read the three Ready rows"}
+{"run":"cdm3","sequence":5,"tool":"take_screenshot","isError":false,"requestTokens":11,"responseTokens":39,"imageBytes":179416,"durationMs":39,"note":"evidence picture"}
+{"run":"edm","sequence":1,"tool":"attach","isError":false,"requestTokens":13,"responseTokens":228,"imageBytes":0,"durationMs":37,"note":"attach to the instance"}
+{"run":"edm","sequence":2,"tool":"snapshot","isError":false,"requestTokens":9,"responseTokens":6242,"imageBytes":0,"durationMs":7,"note":"find the Account button"}
+{"run":"edm","sequence":3,"tool":"click_ax","isError":false,"requestTokens":16,"responseTokens":81,"imageBytes":0,"durationMs":18,"note":"open the Account menu"}
+{"run":"edm","sequence":4,"tool":"click_ax","isError":false,"requestTokens":17,"responseTokens":82,"imageBytes":0,"durationMs":17,"note":"open Settings"}
+{"run":"edm","sequence":5,"tool":"act_and_verify","isError":false,"requestTokens":116,"responseTokens":208,"imageBytes":0,"durationMs":340,"note":"open Providers and check the three Ready rows in one call"}
+{"run":"edm","sequence":6,"tool":"save_screenshot","isError":false,"requestTokens":27,"responseTokens":64,"imageBytes":0,"durationMs":62,"note":"evidence picture"}
+{"run":"edm","sequence":7,"tool":"click_ax","isError":false,"requestTokens":18,"responseTokens":83,"imageBytes":0,"durationMs":23,"note":"RESET, not counted"}
+{"run":"edm","sequence":8,"tool":"run_script","isError":false,"requestTokens":249,"responseTokens":1003,"imageBytes":0,"durationMs":100,"note":"the whole Scenario in one call"}
+{"run":"edm","sequence":9,"tool":"assert_ui","isError":false,"requestTokens":54,"responseTokens":80,"imageBytes":0,"durationMs":4,"note":"PROBE: a check that must fail"}
+{"run":"edm","sequence":10,"tool":"act_and_verify","isError":false,"requestTokens":42,"responseTokens":345,"imageBytes":0,"durationMs":418,"note":"PROBE: act_and_verify, failed check"}
+{"run":"edm","sequence":11,"tool":"click_ax","isError":false,"requestTokens":13,"responseTokens":84,"imageBytes":0,"durationMs":11,"note":"PROBE: ambiguous name"}
+{"run":"edm","sequence":12,"tool":"click_ax","isError":true,"requestTokens":18,"responseTokens":57,"imageBytes":0,"durationMs":4,"note":"PROBE: missing element"}
+{"run":"edm","sequence":13,"tool":"start_app","isError":true,"requestTokens":37,"responseTokens":47,"imageBytes":0,"durationMs":9,"note":"PROBE: start_app with the default configuration (no ELECTRON_PATH, no instance environment)"}
+{"run":"edm","sequence":14,"tool":"click_ax","isError":false,"requestTokens":18,"responseTokens":84,"imageBytes":0,"durationMs":78,"note":"RESET, not counted"}
+{"run":"edm","sequence":15,"tool":"vision","isError":false,"requestTokens":9,"responseTokens":389,"imageBytes":125479,"durationMs":101,"note":"PROBE: vision, the one-shot look"}
+{"run":"edm","sequence":16,"tool":"snapshot","isError":false,"requestTokens":11,"responseTokens":2772,"imageBytes":0,"durationMs":3,"note":"PROBE: snapshot with depth 6"}
+{"run":"edm","sequence":17,"tool":"click_ax","isError":false,"requestTokens":18,"responseTokens":84,"imageBytes":0,"durationMs":21,"note":"RESET, not counted"}
+{"run":"edm2","sequence":1,"tool":"start_app","isError":false,"requestTokens":48,"responseTokens":570,"imageBytes":0,"durationMs":1760,"note":"start the app on its own Data folder, with the main-process inspector"}
+{"run":"edm2","sequence":2,"tool":"main_state","isError":false,"requestTokens":10,"responseTokens":1354,"imageBytes":0,"durationMs":15,"note":"PROBE: main process state"}
+{"run":"edm2","sequence":3,"tool":"evaluate_main","isError":false,"requestTokens":56,"responseTokens":434,"imageBytes":0,"durationMs":1,"note":"PROBE: read the Data folder from the main process"}
+{"run":"edm2","sequence":4,"tool":"evaluate_main","isError":false,"requestTokens":29,"responseTokens":293,"imageBytes":0,"durationMs":12,"note":"PROBE: read COGWORK_HOME from the main process"}
+{"run":"edm2","sequence":5,"tool":"ipc_tap","isError":false,"requestTokens":11,"responseTokens":78,"imageBytes":0,"durationMs":2,"note":"PROBE: start the IPC tap"}
+{"run":"edm2","sequence":6,"tool":"click_ax","isError":false,"requestTokens":16,"responseTokens":88,"imageBytes":0,"durationMs":47,"note":"open the Account menu"}
+{"run":"edm2","sequence":7,"tool":"click_ax","isError":true,"requestTokens":17,"responseTokens":51,"imageBytes":0,"durationMs":5,"note":"open Settings"}
+{"run":"edm2","sequence":8,"tool":"click_ax","isError":true,"requestTokens":16,"responseTokens":50,"imageBytes":0,"durationMs":4,"note":"open Providers"}
+{"run":"edm2","sequence":9,"tool":"get_ipc_log","isError":false,"requestTokens":14,"responseTokens":454,"imageBytes":0,"durationMs":9,"note":"PROBE: read the IPC log"}
+{"run":"edm2","sequence":10,"tool":"save_screenshot","isError":false,"requestTokens":28,"responseTokens":71,"imageBytes":0,"durationMs":145,"note":"PROBE: look at the window after the failed step"}
+{"run":"edm2","sequence":11,"tool":"click_ax","isError":false,"requestTokens":17,"responseTokens":89,"imageBytes":0,"durationMs":83,"note":"open Settings, second attempt"}
+{"run":"edm2","sequence":12,"tool":"act_and_verify","isError":false,"requestTokens":107,"responseTokens":223,"imageBytes":0,"durationMs":381,"note":"open Providers and check the three Ready rows"}
+{"run":"edm2","sequence":13,"tool":"get_ipc_log","isError":false,"requestTokens":14,"responseTokens":2163,"imageBytes":0,"durationMs":6,"note":"PROBE: read the IPC log after the Providers page"}
+{"run":"edm2","sequence":14,"tool":"stop_app","isError":false,"requestTokens":10,"responseTokens":28,"imageBytes":0,"durationMs":907,"note":"stop the app that start_app started"}
