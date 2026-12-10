@@ -23,6 +23,7 @@ export interface StubFsOptions {
 
 export const config = {
   homeDir: "/home/.cogwork",
+  runPlansDir: "/home/.cogwork/cache/run-plans",
   userAgentsDir: "/home/.agents",
   operatingInstructionsDir: "/engine/operating-instructions",
 };

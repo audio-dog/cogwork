@@ -68,6 +68,7 @@ const electronBinary = () => createRequire(path.join(desktop, "package.json"))("
  *   new Data folder.
  * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
  *   gets a picture with the label `end` when it stops.
+ * @property {string} dataFolder The Data folder of the instance.
  */
 
 export const test = base.extend({
@@ -87,13 +88,12 @@ export const test = base.extend({
       await window.screenshot({ path: file });
       await testInfo.attach(label, { path: file, contentType: "image/png" });
     };
-    await provide({ window, capture });
+    const dataFolder = instance.environment.COGWORK_HOME;
+    await provide({ window, capture, dataFolder });
     // `prove` puts the pictures of the base and of the change with the same label in one row.
     await capture("end");
     if (testInfo.status !== testInfo.expectedStatus) {
-      await testInfo.attach("desktop log", {
-        path: path.join(instance.environment.COGWORK_HOME, "desktop/logs/main.log"),
-      });
+      await testInfo.attach("desktop log", { path: path.join(dataFolder, "cache/logs/main.log") });
     }
     await app.close();
     await rm(instance.root, { recursive: true, force: true });

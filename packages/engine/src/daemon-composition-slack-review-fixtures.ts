@@ -271,11 +271,12 @@ function makeSlackReviewServerFixture() {
         contextAssembler: contextAssemblerLayer,
         runLedger: RunLedger.layerMemoryCore,
         controlStorePath: path.join(root, "control.db"),
+        controlStoreBackupDirectory: path.join(root, "cache", "backups"),
         userAgentsDir: path.join(root, ".agents"),
         worktrees: worktreeLayer,
         harnessRunners: [slackReviewRunner(probe)],
         appVersion: "test",
-        performanceEvidenceRoot: path.join(root, "perf"),
+        performanceEvidenceRoot: path.join(root, "cache", "perf"),
         performanceHealth: Layer.succeed(PerformanceHealthSource, {
           snapshot: Effect.succeed({ sampledAtMillis: 0 }),
         }),

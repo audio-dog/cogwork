@@ -33,6 +33,7 @@ import {
   prepareStoreDirectory,
   prepareStoreForRenameBackup,
   recoverSchemaPreflightFailure,
+  removeExpiredBackups,
   runDatabasePragma,
   withSchemaPreflightLock,
 } from "./control-store-boot";
@@ -96,6 +97,7 @@ export type ControlStoreService = {
     })
 );
 type ControlStoreClientOptions = Pick<SqliteClient.SqliteClientConfig, "busyTimeout">;
+type ControlStoreBootOptions = ControlStoreClientOptions & { readonly backupDirectory: string };
 
 type AutoVacuumMode = {
   readonly auto_vacuum: number;
@@ -417,7 +419,7 @@ export const setConnectionReadOnly = Effect.fn("ControlStore.setConnectionReadOn
 });
 
 const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
-  (storePath: string, options: ControlStoreClientOptions) =>
+  (storePath: string, options: ControlStoreBootOptions) =>
     withSchemaPreflightLock(
       storePath,
       Effect.andThen(
@@ -429,7 +431,10 @@ const prepareSchemaFallback = Effect.fn("ControlStore.prepareSchemaFallback")(
             Effect.provide(controlStoreClientLayer(storePath, options)),
           ),
         ).pipe(
-          Effect.flatMap((requiresBackup) => backupStoreForRenameDiffIfRequired(storePath, requiresBackup)),
+          Effect.flatMap((requiresBackup) =>
+            backupStoreForRenameDiffIfRequired(storePath, options.backupDirectory, requiresBackup),
+          ),
+          Effect.andThen(removeExpiredBackups(storePath, options.backupDirectory)),
           Effect.andThen(initializeStoreFile(storePath)),
           Effect.as<ControlStoreBootError | null>(null),
         ),
@@ -476,7 +481,7 @@ const bootControlStore = (storePath: string, preflightError: ControlStoreBootErr
   );
 };
 
-export const bootControlStoreLayer = (storePath: string, options: ControlStoreClientOptions = {}) =>
+export const bootControlStoreLayer = (storePath: string, options: ControlStoreBootOptions) =>
   Layer.unwrap(
     Effect.map(prepareSchemaFallback(storePath, options), (preflightError) =>
       Layer.effect(ControlStore, bootControlStore(storePath, preflightError)).pipe(

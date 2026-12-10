@@ -38,7 +38,9 @@ const temporaryStorePath = Effect.fn("TriggerObservationStoreTest.temporaryStore
 const withStoreAt =
   (storePath: string) =>
   <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-    effect.pipe(Effect.provide(bootControlStoreLayer(storePath)));
+    effect.pipe(
+      Effect.provide(bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` })),
+    );
 
 const settleTwoWorkflows = Effect.fn("TriggerObservationStoreTest.settleTwoWorkflows")(function* (
   actingFirst: boolean,

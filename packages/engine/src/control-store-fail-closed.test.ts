@@ -3,7 +3,6 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
 import {
-  controlStoreBackups,
   pokeConvergedStore,
   query,
   schemaDiff,
@@ -51,7 +50,7 @@ layer(pushSchemaMockLayer)((it) => {
   it.effect("fails closed on an unexpected schema diff error and leaves the store untouched", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeConvergedStore(
         storePath,
         `CREATE TABLE extra_data (value TEXT NOT NULL);
@@ -60,7 +59,7 @@ layer(pushSchemaMockLayer)((it) => {
       pushSchemaMock.mockRejectedValueOnce(new Error("unexpected converge failure"));
 
       const store = yield* storeAt(storePath);
-      const backups = controlStoreBackups(yield* fs.readDirectory(dir));
+      const backupMade = yield* fs.exists(backupDirectory);
 
       assert.strictEqual(store.health, "unavailable");
       assert.isTrue(store.health === "unavailable" && store.message.includes("unexpected converge failure"));
@@ -72,14 +71,14 @@ layer(pushSchemaMockLayer)((it) => {
         ),
         [{ name: "extra_data" }],
       );
-      assert.strictEqual(backups.length, 0);
+      assert.isFalse(backupMade);
     }),
   );
 
   it.effect("fails closed on a schema preflight defect and leaves the store untouched", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeConvergedStore(
         storePath,
         `CREATE TABLE extra_data (value TEXT NOT NULL);
@@ -88,12 +87,12 @@ layer(pushSchemaMockLayer)((it) => {
       pushSchemaMock.mockResolvedValueOnce(defectiveSchemaDiff);
 
       const store = yield* storeAt(storePath);
-      const backups = controlStoreBackups(yield* fs.readDirectory(dir));
+      const backupMade = yield* fs.exists(backupDirectory);
 
       assert.strictEqual(store.health, "unavailable");
       assert.isTrue(store.health === "unavailable" && store.message.includes("unexpected preflight defect"));
       assert.deepStrictEqual(yield* query(storePath, "SELECT value FROM extra_data"), [{ value: "kept" }]);
-      assert.strictEqual(backups.length, 0);
+      assert.isFalse(backupMade);
     }),
   );
 });

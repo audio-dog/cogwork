@@ -55,16 +55,16 @@ describe("ContextAssembler.assemble", () => {
 
       assert.strictEqual(
         assembled.operatingInstructionsPath,
-        "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent",
+        "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent",
       );
       assert.deepStrictEqual(yield* Ref.get(copies), [
         {
           source: "/engine/operating-instructions/implement-agent",
-          dest: "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent",
+          dest: "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent",
         },
         {
           source: "/engine/operating-instructions/shared/test-value",
-          dest: "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent/test-value",
+          dest: "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent/test-value",
         },
       ]);
       assert.isTrue(assembled.operatingInstructionsPath.startsWith(config.homeDir));
@@ -182,7 +182,7 @@ describe("ContextAssembler.assemble", () => {
 
       assert.strictEqual(
         assembled.operatingInstructionsPath,
-        "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/workflow-operation",
+        "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/workflow-operation",
       );
       assert.deepStrictEqual(
         assembled.layers.slice(-2).map(({ content }) => content),
@@ -293,7 +293,7 @@ describe("ContextAssembler.assemble", () => {
       yield* assembler.cleanup(request.runId);
 
       assert.deepStrictEqual(yield* Ref.get(removals), [
-        "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74",
+        "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74",
       ]);
     }),
   );
@@ -321,7 +321,7 @@ describe("ContextAssembler.assemble", () => {
       const assembler = make(config, {
         ...base,
         readFile: (target) =>
-          target.startsWith(`${config.homeDir}/run-plans/`) ? Effect.succeed(null) : base.readFile(target),
+          target.startsWith(`${config.runPlansDir}/`) ? Effect.succeed(null) : base.readFile(target),
       });
 
       const error = yield* Effect.flip(assembler.assemble(request));

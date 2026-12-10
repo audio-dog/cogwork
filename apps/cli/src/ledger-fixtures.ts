@@ -48,7 +48,11 @@ export class LedgerLogProbe extends Context.Service<LedgerLogProbe, LedgerLogPro
 }
 
 export const bootedLedgerLayer = (storePath: string) =>
-  ledgerLayer.pipe(Layer.provideMerge(bootControlStoreLayer(storePath, { busyTimeout: "25 millis" })));
+  ledgerLayer.pipe(
+    Layer.provideMerge(
+      bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups`, busyTimeout: "25 millis" }),
+    ),
+  );
 
 const runRow = (run: RunRecord) =>
   [

@@ -8,8 +8,12 @@ const refuseToStart = (message: string) => {
   return process.exit(1);
 };
 
-// Electron keys the single-instance lock, the session data, and the crash dumps on `userData`, so
-// it must point into the data folder before the lock is requested and before `ready`.
+// `disk-cache-size` is in bytes and bounds only the HTTP cache. Chromium sets the limit of the code
+// cache from the free disk space, and Electron has no switch for it.
+const httpCacheLimitBytes = 128 * 1024 * 1024;
+
+// Electron keys the single-instance lock on `userData`, and it reads the three paths and the switch
+// when it starts the browser, so set them before the lock is requested and before `ready`.
 export const adoptDataFolder = () => {
   const folder: DataFolder = resolveDataFolder(app.getPath("home")).pipe(
     Effect.provide(NodePath.layer),
@@ -18,5 +22,8 @@ export const adoptDataFolder = () => {
     Result.getOrElse((error) => refuseToStart(error.message)),
   );
   app.setPath("userData", folder.desktop);
+  app.setPath("sessionData", folder.cache.desktopSession);
+  app.setPath("crashDumps", folder.cache.crashDumps);
+  app.commandLine.appendSwitch("disk-cache-size", String(httpCacheLimitBytes));
   return folder;
 };
