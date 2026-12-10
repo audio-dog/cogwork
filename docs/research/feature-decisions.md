@@ -35,24 +35,41 @@ recommendation for each row. This branch is not for merge.
 - **Out (map):** the feature depends fully on an item that the map put out of scope: remote access,
   mobile, multi-user, pull request review in the app, or a call to a model provider API. It got no
   new decision. Only a local part got one.
-- **#1524 decides:** the row is a limit on the agent.
+- **#1524 decides:** the row was a limit on the agent. No row has this answer now.
   [Grill: what an agent may do, and what the person sees and controls](https://github.com/audio-dog/cogwork/issues/1524)
-  decides it.
+  decided the three rows on 2026-12-10: see "Rows that #1524 decided".
 
 ## Totals
 
 | Answer | Rows |
 |---|---|
-| In | 287 |
-| Later | 86 |
-| Never | 2 |
+| In | 289 |
+| Later | 88 |
+| Never | 3 |
 | Out (map) | 53 |
-| #1524 decides | 3 |
+| #1524 decides | 0 |
 | #1535 decides (TH-47, a feature that t3code does not have) | 1 |
-| **Total** | **432** |
+| **Total** | **434** |
 
 A script counted the rows of the four part files. A feature that has two answers is two rows. Each
 row is one feature.
+
+## Rows that #1524 decided
+
+Changed on 2026-12-10. The decisions and their facts are in the
+[resolution](https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332) of that
+ticket, and in ADR 0054.
+
+| ID | Answer | Decision |
+|---|---|---|
+| AQ-14 | Never | AM-05. An agent cannot answer the approval request of a second thread. |
+| SC-11b | In | AM-06. The merge and review Tools check the host, the write access, and the head. |
+| MS-10b | In | AM-02. Only for a thread in Full access that is not in plan mode. |
+| MS-11 | Later | AM-12. New row: a switch for an MCP server on one thread. |
+| MS-12 | Later | AM-12. New row: a list of the tools of an MCP server. |
+
+That ticket also decided that an agent cannot turn on an offer of the settings file (PJ-09, GI-10),
+and that no Tool changes a Permission mode (MO-05, MO-06). These are exceptions to R2.
 
 ## The rules that the maintainer set
 

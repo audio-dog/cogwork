@@ -33,7 +33,9 @@ more than t3code has.
 | MS-08 | "Found in your agents" (N) | In | |
 | MS-09 | MCP gateway (N) | Later | Labs |
 | MS-10a | The agent lists the MCP servers (T) | In | |
-| MS-10b | The agent adds, changes, removes an MCP server (T) | #1524 decides | The maintainer expects In |
+| MS-10b | The agent adds, changes, removes an MCP server (T) | In | #1524, AM-02: only for a thread in Full access |
+| MS-11 | A switch for an MCP server on one thread (+) | Later | #1524, AM-12. t3code stores the switch and has no UI for it |
+| MS-12 | A list of the tools of an MCP server (+) | Later | #1524, AM-12 |
 
 ## Secrets (SE)
 

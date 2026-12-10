@@ -127,7 +127,7 @@ Pull request review in the app is out of scope by the map. A person reviews and 
 | SC-09 | Link a pull request to a thread | In | |
 | SC-10 | Watch a pull request and wake the agent | In | |
 | SC-11a | The agent reads, opens, updates pull requests; replies; reads CI logs; runs checks again (T) | In | |
-| SC-11b | The agent merges a pull request or submits a review (T) | #1524 decides | |
+| SC-11b | The agent merges a pull request or submits a review (T) | In | #1524, AM-06: the Tools check the host, the write access, and the head |
 | SC-12 | Start a thread on a pull request | In | |
 | SC-13 | Pull request status on the thread | In | |
 | SC-14 | Open pull request links in the app | Out (map) | Review in the app |

@@ -21,7 +21,7 @@ more than t3code has.
 | AQ-11 | "Why am I being asked this?" (N) | In | Claude |
 | AQ-12 | A request whose agent process is gone says so (N) | In | |
 | AQ-13 | An agent answers the pending question of a second thread (N) (T) | In | `t3_pending_request` |
-| AQ-14 | An agent answers the pending approval of a second thread (N) (T) | #1524 decides | |
+| AQ-14 | An agent answers the pending approval of a second thread (N) (T) | Never | #1524, AM-05: the person chose a mode that asks the person |
 
 ## Plans (PL)
 
