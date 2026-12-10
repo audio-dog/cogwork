@@ -1,0 +1,23 @@
+docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md
+  s_03e112bf443711::t_4d0cfd35dd8a91 1-61
+packages/engine/GLOSSARY-runs.md
+  s_03e112bf443711::t_376dce75c03a17 48
+packages/engine/docs/adr/0002-restart-recovery-resumes-sessions.md
+  s_03e112bf443711::t_5527e281ac37f1 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b276b9bc3d9cc9a3627bc1d94a5c7110ec0d89d2",
+  "prompts": {},
+  "sessions": {
+    "s_03e112bf443711": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f7f58bf-ecc6-4529-85bc-f0a808eb59b4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
