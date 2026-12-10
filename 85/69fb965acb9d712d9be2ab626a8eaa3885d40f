@@ -1,0 +1,19 @@
+docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md
+  s_ab280a1f9322dd::t_b8c62c762622a1 1-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8569fb965acb9d712d9be2ab626a8eaa3885d40f",
+  "prompts": {},
+  "sessions": {
+    "s_ab280a1f9322dd": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "891d8581-e7ab-4da8-9cc3-530011b4d4f2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
