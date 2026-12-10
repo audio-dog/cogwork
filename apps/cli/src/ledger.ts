@@ -412,7 +412,7 @@ const make = Effect.fn("ledger.make")(function* () {
     consecutiveCrashes: (workspace: WorkspaceId, workItem: WorkItemId, sinceMillis: number) =>
       readRows("consecutiveCrashes", () =>
         db
-          .select({ count: sql<number>`count(*)` })
+          .select({ count: sql`count(*)`.mapWith(Number) })
           .from(runs)
           .where(
             and(
@@ -427,7 +427,7 @@ const make = Effect.fn("ledger.make")(function* () {
             ),
           )
           .all(),
-      ).pipe(Effect.map((rows) => Number(rows[0]?.count ?? 0))),
+      ).pipe(Effect.map((rows) => rows[0]?.count ?? 0)),
 
     appendEvent: Effect.fn("RunLedger.appendEvent")(function* (runId: RunId, event: RunEvent) {
       const values = {
@@ -473,7 +473,7 @@ const make = Effect.fn("ledger.make")(function* () {
     latestSeq: (runId: RunId) =>
       hardOperation(RunLedger.readRunEventsOperation, () =>
         db
-          .select({ seq: sql<number | null>`max(${runEvents.seq})` })
+          .select({ seq: sql`max(${runEvents.seq})`.mapWith(Number) })
           .from(runEvents)
           .where(eq(runEvents.runId, runId))
           .all(),
@@ -540,11 +540,11 @@ const make = Effect.fn("ledger.make")(function* () {
     launchedRunsSince: (sinceMillis: number) =>
       hardOperation(RunLedger.countRunsOperation, () =>
         db
-          .select({ count: sql<number>`count(*)` })
+          .select({ count: sql`count(*)`.mapWith(Number) })
           .from(runs)
           .where(launchedSince(sinceMillis))
           .all(),
-      ).pipe(Effect.map((rows) => Number(rows[0]?.count ?? 0))),
+      ).pipe(Effect.map((rows) => rows[0]?.count ?? 0)),
 
     resolveWatchTarget: (workItem: WorkItemId) =>
       readRun("resolveWatchTarget", () =>

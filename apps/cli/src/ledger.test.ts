@@ -126,6 +126,7 @@ describe("sqlite RunLedger", () => {
         const ledger = yield* RunLedger.CoreRunLedger;
         const id = runId("happy-1");
         yield* ledger.insertRun(record("happy-1", 1000, { session }));
+        assert.isNull(yield* ledger.latestSeq(id));
         const before = (yield* Metric.value(runLedgerAppendDuration)).count;
         yield* ledger.appendEvent(id, {
           seq: 1,
