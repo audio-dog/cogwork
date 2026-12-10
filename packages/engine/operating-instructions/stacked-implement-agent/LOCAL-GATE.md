@@ -38,9 +38,9 @@ Give every reviewer the proposal's Review requirements as mandatory focus. They 
 
 Reviewers cite the specific hunk and the specific rule, risk, smell, or spec line. They do not go for perfection. There is no second round.
 
-**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. Fix nits at your judgment. Every finding left unfixed gets a recorded disposition in the draft's Open questions section: _won't-fix_ with a concrete reason, or _escalated_ as a question for the reviewer. Key it to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
+**One fix round.** Fix every blocking finding. A React composition violation is a blocking finding. A finding against an acceptance criterion — a spec-fidelity gap — is blocking too. Fix nits at your judgment. Sort every other finding as [discovered work](INSTRUCTIONS.md#discovered-work), also a finding about code your diff did not touch: fix it, or record it in the draft's Decisions section as _won't-fix_ with the reason and the source it follows from, or as _remaining-work_ when it passes the bar. Key each record to the finding's id when `/code-review` supplied one. Then re-run the checks above on what the fixes touched. Findings a reviewer would raise against the fixes wait for human review.
 
-Completion: every finding from `/code-review`, minimalist, and security-auditor is fixed in the diff or has a disposition in the PR-body draft, and the checks are green on the fixed diff.
+Completion: every finding from `/code-review`, minimalist, and security-auditor is fixed in the diff, or is won't-fix or remaining-work in the PR-body draft's Decisions section, and the checks are green on the fixed diff.
 
 ## Build, once
 
@@ -57,6 +57,6 @@ Take each failure the gate reports and:
 3. Check that commit out detached in this same worktree. Call the `worktree-setup` tool when your diff touched a manifest or a lockfile, then run the same command and capture the output. Then return to the engine's branch, and call the `worktree-setup` tool again if you called it at the base — a detached base checkout is a measurement, and the branch rule in [`INSTRUCTIONS.md`](INSTRUCTIONS.md) still holds.
 4. Compare by **identity**, not by color: the same test and assertion, the same file and lint rule, the same type error at the same symbol. A suite red before and red now is not a match, and a failure whose message moved is a new failure.
 
-A failure that reproduces by identity at the base is a **baseline failure** — leave it. Every other failure is yours: fix it and re-run the failed check or build. Do not run another review round. A baseline failure the brief asked you to fix is yours too, whatever the base does.
+A failure that reproduces by identity at the base is a **baseline failure**: it does not block the pull request, and it is [discovered work](INSTRUCTIONS.md#discovered-work) to sort. Every other failure is yours: fix it and re-run the failed check or build. Do not run another review round. A baseline failure the brief asked you to fix is yours too, whatever the base does.
 
 Prepare the pull request once the gate is green or every failure left is a proved baseline failure. Record each one in the body (see [step 4](INSTRUCTIONS.md#4-commit-and-publish-the-pr)): the command, the failure identity, and the base sha it reproduces on, so a reviewer can re-run your proof in one command. If a failure that is yours will not go green after a genuine effort, escalate per the [authority boundary](INSTRUCTIONS.md#authority-boundary).
