@@ -1,0 +1,22 @@
+packages/engine/operating-instructions/implement-agent/INSTRUCTIONS.md
+  s_d7861cbb3e16b2::t_6447571b3aae43 85,87
+packages/engine/operating-instructions/implement-agent/LOCAL-GATE.md
+  s_d7861cbb3e16b2::t_6447571b3aae43 1-38,40,42-57,59-60
+  s_d7861cbb3e16b2::t_16c9d3c708e844 39,41,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b2df7f4ce87fc10b774b85e64a9cfab7b91df64a",
+  "prompts": {},
+  "sessions": {
+    "s_d7861cbb3e16b2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5463ff93-66c9-4af6-82b9-9d23217c4bbd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
