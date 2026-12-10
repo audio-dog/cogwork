@@ -1,0 +1,23 @@
+apps/desktop/AGENTS.md
+  s_62daca428ffd73::t_4ff7b4f5da5759 114-117
+  s_62daca428ffd73::t_1a086efc117f01 78,80-98
+  s_62daca428ffd73::t_cf005280c57607 112-113
+  s_62daca428ffd73::t_819bd57f10b1e0 118
+  s_62daca428ffd73::t_b624f46ed4f162 110-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cdc0050b596a56e72807bbce6936930b1125681e",
+  "prompts": {},
+  "sessions": {
+    "s_62daca428ffd73": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d61b4f92-39e4-49cc-82a8-bee1b37757bf",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
