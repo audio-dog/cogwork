@@ -1,0 +1,29 @@
+configs/sensor/perf-campaign-readout.mjs
+  s_50a6728d246518::t_9ee4b9ac2df04d 7
+  s_50a6728d246518::t_4e10babeaf0ce8 9
+apps/desktop/src/main/index.ts
+  s_50a6728d246518::t_d75fe7b220db5f 226,246
+  s_50a6728d246518::t_0ac374d5b01635 220,223
+  s_50a6728d246518::t_3c7ee76969b53f 65,75
+apps/desktop/src/main/data-folder.ts
+  s_50a6728d246518::t_3c7ee76969b53f 11-16,25-27
+apps/desktop/src/main/engine-command.test.ts
+  s_50a6728d246518::t_b6315d3d39eb76 28,112
+  s_50a6728d246518::t_d75fe7b220db5f 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e570653ebf11685a01c53912bbe230b8dd2435d5",
+  "prompts": {},
+  "sessions": {
+    "s_50a6728d246518": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de2a2d18-0547-45d0-b70b-ac1b2b16e3c5",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
