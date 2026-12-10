@@ -23,6 +23,7 @@ _Avoid_: Follow-up ticket (**Follow-up** names the work on an open pull request)
 A repo registered with the daemon under a minted `WorkspaceId`: a checkout path bound to an issue tracker and, optionally, a source control provider, plus workflow and operation settings. Checkout path is a re-binding hint, never identity. The unit of isolation and per-repo configuration.
 When either Engine port uses GitHub, its `owner/repository` is runtime data derived from the checkout's selected worktree remote (`origin` by default). It is not a second configurable repository.
 _Avoid_: Project; not pnpm's or TanStack's "workspace"
+_Note (2026-12-10)_: ADR [0049](../../docs/adr/0049-a-project-is-a-folder-with-one-or-more-repositories.md) replaces this term. The target term is **Project**: a folder that a person registers, with one **Repository**, many, or none. This entry describes the code on `main` and changes with the build.
 
 **Assignee allowlist**:
 `issueTracker.assigneeAllowlist` — an optional, non-empty-when-present list of tracker-native identities whose assigned tickets this workspace is _allowed to pick up_. Absent means no gate: every item is eligible, as before. Distinct from the actor identity: this is whose work the daemon may take, not who it acts as. Enforced by the engine's Trigger observation, not here.
