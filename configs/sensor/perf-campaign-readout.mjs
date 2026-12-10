@@ -4,16 +4,9 @@ import { join } from "node:path";
 
 import * as Predicate from "effect/Predicate";
 
-import {
-  daemonHome,
-  describe,
-  desktopDirectory,
-  readManifest,
-  say,
-  stamp,
-} from "./perf-campaign-context.mjs";
+import { cacheDirectory, daemonHome, describe, readManifest, say, stamp } from "./perf-campaign-context.mjs";
 
-const desktopLogPath = join(desktopDirectory, "logs", "main.log");
+const desktopLogPath = join(cacheDirectory, "logs", "main.log");
 
 // A live daemon keeps recent rows in the write-ahead log. `immutable=1` ignores that log, so it is
 // only safe once the daemon has stopped and checkpointed — and it is the only thing that opens the

@@ -4,7 +4,7 @@ import { Effect, Path } from "effect";
 
 import { type EngineCommand, resolveEngineCommand, resolveEngineShutdownBudgets } from "./engine-command";
 
-const diagnosticsDirectory = "/home/me/.cogwork";
+const diagnosticsDirectory = "/home/me/.cogwork/cache/diagnostics";
 const drainGraceSeconds = (command: EngineCommand) =>
   Number(command.args[command.args.indexOf("--drain-grace") + 1]);
 
@@ -25,7 +25,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
       assert.strictEqual(command.command, "node");
       assert.deepStrictEqual(command.args, [
         "--report-on-fatalerror",
-        "--diagnostic-dir=/home/me/.cogwork",
+        "--diagnostic-dir=/home/me/.cogwork/cache/diagnostics",
         "--heapsnapshot-near-heap-limit=3",
         "/repo/apps/cli/node_modules/tsx/dist/cli.mjs",
         "/repo/apps/cli/src/main.ts",
@@ -109,7 +109,7 @@ layer(NodePath.layer)("resolveEngineCommand", (it) => {
 
       assert.deepStrictEqual(command.args.slice(0, 5), [
         "--report-on-fatalerror",
-        "--diagnostic-dir=/home/me/.cogwork",
+        "--diagnostic-dir=/home/me/.cogwork/cache/diagnostics",
         "--heapsnapshot-near-heap-limit=3",
         "--cpu-prof",
         "--heap-prof",
