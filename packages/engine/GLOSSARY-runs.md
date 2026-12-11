@@ -38,6 +38,7 @@ _Avoid_: Session resume, replacement Run, Run takeover
 **Replacement Run**:
 The new Run started after an interrupted or crashed Run. It can resume the same Session, but it starts a new native invocation with a continuation Message that treats the prepared Worktree as ground truth.
 _Avoid_: Retry (interruption and crash are not attempts), Run takeover
+_Note (2026-12-10)_: ADR [0055](../../docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md) removes this term. A Run continues in its thread after a daemon restart, with a continuation message on the Session of the Harness. This entry describes the code on `main` and changes with the build.
 
 **Run takeover**:
 A successor driver adopting the same live native invocation and continuing the same Run after driver loss. It requires an exact delivery log, persistent native status, durable cancellation, distributed locking and fencing, and scheduled reaping. Cogwork does not enable it.
