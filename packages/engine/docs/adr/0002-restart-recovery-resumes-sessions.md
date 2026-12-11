@@ -1,5 +1,7 @@
 # A daemon restart resumes the agent session and does not count as an attempt
 
+Amended by ADR [0055](../../../../docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md) (2026-12-10). A Run continues in its thread after a daemon restart, and after three restarts in a row it ends as failed. The Replacement Run goes. The mechanism below stays on `main` until the build ticket that replaces it closes.
+
 Amended by ADR [0051](../../../../docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md) (2026-12-10). For a thread, a Harness switch no longer discards the conversation: the new Session gets a selection of it. The mechanism below stays on `main` until the build ticket that replaces it closes.
 
 Amended by ADR [0036](../../../../docs/adr/0036-every-work-item-is-coordinated-in-the-control-store.md). A Workflow Run the daemon left `running` is marked `crashed` at boot and its Claim is released, so the item is admitted again; three crashed Runs in a row park it `exhausted`. Holding the Claim to resume the Session does not apply to Workflow Runs.

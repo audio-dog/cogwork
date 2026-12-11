@@ -10,6 +10,10 @@
   [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md). ADR 0052
   ([#1716](https://github.com/audio-dog/cogwork/pull/1716)) decides the approval request that waits
   with no person.
+- **Amended by:** ADR
+  [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md)
+  (2026-12-10). The activity is a value of a thread, not of a session: a Session is now the
+  conversation of one Harness inside a thread.
 - **Changes:** the glossary terms **Operation result**, **Run completion**, **Approval** and
   **Question**. Each entry has a dated note. The mechanism stays on `main` until the build ticket
   that replaces it closes.

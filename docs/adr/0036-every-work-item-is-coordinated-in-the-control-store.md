@@ -5,6 +5,11 @@
 - **Supersedes:** ADR [0003](./0003-work-source-as-coordination-substrate.md)
 - **Amends:** ADR [0033](./0033-work-items-without-a-tracker-are-coordinated-in-the-control-store.md),
   engine ADR [0002](../../packages/engine/docs/adr/0002-restart-recovery-resumes-sessions.md)
+- **Amended by:** ADR
+  [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md)
+  (2026-12-10). A Run continues in its thread after a daemon restart: it is not marked `crashed` and
+  admitted again. After three restarts in a row it ends as failed. The mechanism below stays on
+  `main` until the build ticket that replaces it closes.
 
 ## Context
 
