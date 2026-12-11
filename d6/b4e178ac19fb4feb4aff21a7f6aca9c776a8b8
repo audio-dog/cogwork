@@ -1,0 +1,25 @@
+docs/adr/0036-every-work-item-is-coordinated-in-the-control-store.md
+  s_699fe3ec986a45::t_88fd9b54fc0164 8-12
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_699fe3ec986a45::t_446b06e8297c85 1-159
+packages/engine/docs/adr/0002-restart-recovery-resumes-sessions.md
+  s_699fe3ec986a45::t_f35ab9dca7dc1a 3-4
+docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md
+  s_699fe3ec986a45::t_45f265f7e618ab 13-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d6b4e178ac19fb4feb4aff21a7f6aca9c776a8b8",
+  "prompts": {},
+  "sessions": {
+    "s_699fe3ec986a45": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cfa7073c-1bed-44be-9327-309a6cd5f647",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
