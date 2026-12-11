@@ -18,6 +18,7 @@ _Avoid_: Retry (the control plane's own automatic re-attempt of a _retryable_ fa
 **Lineage**:
 The chain of Runs that one person's act or one source event started: a root, and for each Claim and Attempt record its parent, held in the item's own coordination authority. A hand-off, a fan-out child, and an event whose **cause** is Cogwork's own write keep the lineage; an event a person caused, a schedule tick, and a sweep start a new root.
 _Avoid_: Trace, thread, history, Session (one Harness conversation)
+_Note (2026-12-10)_: ADR [0055](../../docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md) adds a different term, **Thread lineage**: the parent of a thread and its relation to that parent (fork, side chat, or Subagent). This entry is the chain of Runs. It describes the code on `main` and changes with the build.
 
 **Hop**:
 One step that extends a lineage — a hand-off, a fan-out child, a Workflow start that inherits a lineage, or a Run admitted on a source revision the lineage itself caused, such as a follow-up push that CI then fails. The **hop cap** for each lineage is engine policy and a failure counter: reaching it parks the item with `hop-cap`.
