@@ -13,6 +13,12 @@
   URL go. Rule 2 stays in the Tools. The option "the agent pushes as it wants" is now the answer for
   the whole product: Cogwork has no push rule of its own. The mechanisms stay on `main` until the
   build ticket that deletes them closes.
+- **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
+  (2026-12-14). `stack-state`, `publish-pull-request` and `restack-pull-request` stay as Cogwork
+  Tools, because a Run that joins two stacks needs a fact that one agent cannot see.
+  `verify-publication` goes: the `result` Tool does that check, so the read "After the Run" is a
+  part of that Tool call and the agent can correct what it finds. A Tool failure that names a time
+  does not end the attempt by itself; the agent decides.
 
 ## Context
 

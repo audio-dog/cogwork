@@ -5,6 +5,7 @@ Part of the [contracts glossary](./GLOSSARY.md).
 **Human touchpoint**:
 A point where a Workflow reaches the person instead of a shared system: the Cogwork action entries _Notify me_, _Wait for my approval_, and _Hand to me_, and the parks the engine makes by itself. An author routes to them like any output action, and every client shows them on the **Board**. Human gates are the author's choice; the engine adds no approval gate of its own.
 _Avoid_: Human-in-the-loop step, checkpoint, gate (the engine has no approval guard)
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes the three action entries. _Notify me_ becomes the Tool that tells the person, _Hand to me_ becomes an agent question in the thread, and _Wait for my approval_ goes: the Permission mode of the agent step decides which actions ask the person (ADR 0052). This entry describes the code on `main` and changes with the build.
 
 **Park**:
 The engine holding a Work item for the person, with a **park reason**, until a person acts: approves, rejects, chooses an answer, or hands it back. A `stacked-on-closed` park is different: the engine derives it from the closed pull request, so a hand back or a later Claim does not clear it. The person opens that pull request again or uses **Start over**. Any client may send those commands as the Principal; each names what it acts on — a plan digest, a parked attempt — and refuses when that is no longer current. A Workflow Run never gets them as Tools.
@@ -22,6 +23,7 @@ _Avoid_: Reset, re-observe, forget, hand back (that keeps the history and moves 
 A person's consent to one frozen action plan, named by the plan's digest. _Wait for my approval_ on any matched Transition holds the element's whole plan behind it. The person approves (the plan runs verbatim), edits agent-input text and approves the new digest, rejects (as _Stop_), or hands back with a note; a new source revision withdraws the plan and admits the item again.
 _Avoid_: Approve (the fixed pipeline's triage button, which **Choose an answer** replaces), review (a pull request review is an output action), confirmation
 _Note (2026-12-10)_: ADR [0053](../../docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md) adds a different term, **approval request**: an agent asks the person to permit one action during a turn. It is not this term. This entry describes the code on `main` and changes with the build.
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes this term with the Action plan, and **Choose an answer** with the `handed-to-you` park. Cogwork adds no approval of its own.
 
 **Choose an answer**:
 The command a person uses on a `handed-to-you` park: they choose the parked element's answers and write any empty agent input the matched Transitions need, and the engine builds and runs the plan as if the agent had answered. It names the parked attempt and refuses when that attempt is not current.

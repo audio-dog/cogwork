@@ -9,22 +9,36 @@ needs synthesis, reasoning, or creativity — putting pieces of information toge
 new. Everything else is deterministic code: it is cheaper, it is faster, and it gives the same
 result on each run. The test: **could two runs on the same input disagree, and would that
 disagreement be a bug?** Then it belongs in code. Where that code acts for an agent, it is a Tool
-that the agent calls during the Run, as the next heuristic says.
+that the agent calls during the Run, inside the limits that the next two heuristics give.
 
 **The engine computes; the agent decides; Tools act.** The engine gives the agent reliable Tools and
 facts, and it shows the person what the agent can do. It does not withhold work that the agent can
 complete. A decision that the engine makes before a Run can go stale, and a write that the engine
-makes after a Run can fail where the agent cannot see it. Each of them becomes a Tool that the agent
-calls during the Run. The Tool is idempotent, it returns a failure as data with its cause, and the
-shell stays as the fallback. What stays in the engine is what one agent cannot see: the Claim, the
-branch lease, and the request budget. The test: **can the agent see this step, and correct it when
-it is wrong?** If it cannot, make the step a Tool. Which actions ask the person first is the
-decision of the Permission mode of the thread, which each Harness enforces
+makes after a Run can fail where the agent cannot see it. Each of them becomes work that the agent
+does during the Run, and the next heuristic says with what. A Cogwork Tool sets a state and reads
+the authority first, it returns a failure as data with its cause, and the shell stays as the
+fallback. What stays in the engine is what one agent cannot see: the Claim, the branch lease, and
+the request budget. The test: **can the agent see this step, and correct it when it is wrong?** If
+it cannot, move the step into the Run. Which actions ask the person first is the decision of the
+Permission mode of the thread, which each Harness enforces
 (ADR [0052](../adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md)).
 (ADR [0048](../adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md);
 ADRs [0045](../adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md) and
 [0047](../adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md) are this rule
 applied.)
+
+**A general tool first, then a Skill, then a Cogwork Tool.** For each thing that an agent must do,
+take the first answer that works. A general tool is the shell (`git`, `gh`) or the MCP server of
+the vendor. A Skill is the answer when the general tool can do the work and the agent does not know
+how. A Cogwork Tool exists only when one of three rules is true. _Only Cogwork can do it_: the thing
+is Cogwork itself, such as a thread, a Workflow, a setting, or the result of a Run. _Only Cogwork
+knows it_: the Tool needs a fact that one agent cannot see, such as the Claim, the branch lease, or
+the stack across Work items. _Proven hard_: the agent fails from the shell, also with a Skill, and a
+recorded Run shows it; such a Tool names its evidence, and it goes when a newer model does not need
+it. A boundary is not a fourth rule: the shell is always open, so a check holds only where the Tool
+is the only path, and that is the first rule. The test: **can the shell or the MCP server of the
+vendor do this, and does the agent know how?** Then Cogwork adds no Tool.
+(ADR [0057](../adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md))
 
 **Build the environment, not the prompt.** What surrounds a model matters more to its success than
 the model itself. Give it prepared context and deterministic checks up front rather than making it

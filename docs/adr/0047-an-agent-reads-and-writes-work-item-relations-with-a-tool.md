@@ -16,6 +16,12 @@
 - **Amended by:** ADR
   [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
   (2026-12-10). The tool lists of an MCP server go, so an Operation does not name MCP write tools.
+- **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
+  (2026-12-14). The decision stands: the agent decides each relation and writes it during the Run,
+  and the tracker is the authority. The mechanism changes. The relation Tool becomes a Skill that
+  gives the procedure, and the agent writes with `gh` on GitHub and with the Linear MCP server on
+  Linear. The filing Tool goes: the agent files a Remaining-work ticket with the same general
+  tools and sees its number. This answers the first open point.
 
 ## Context
 

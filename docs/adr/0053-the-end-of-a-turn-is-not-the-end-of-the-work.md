@@ -14,6 +14,9 @@
   [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md)
   (2026-12-10). The activity is a value of a thread, not of a session: a Session is now the
   conversation of one Harness inside a thread.
+- **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
+  (2026-12-14). It decides the Tool that gives the result of a Run, and what Cogwork does when a
+  thread of a Run is idle with no result: 2 reminders, then the Run ends as failed.
 - **Changes:** the glossary terms **Operation result**, **Run completion**, **Approval** and
   **Question**. Each entry has a dated note. The mechanism stays on `main` until the build ticket
   that replaces it closes.
