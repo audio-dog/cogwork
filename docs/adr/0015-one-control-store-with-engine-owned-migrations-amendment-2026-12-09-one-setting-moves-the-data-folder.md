@@ -26,8 +26,9 @@ specification and in Effect's environment `ConfigProvider`.
 **What changes in the decision.** "Not Electron's `userData`" now reads the other way round:
 Electron's `userData` lives inside the Data folder. The reason for the decision stands — the daemon
 also runs without the desktop app — and it is why the folder is not in `~/Library/Application Support`.
-Electron's caches now sit in the Data folder too;
-[#1533](https://github.com/audio-dog/cogwork/issues/1533) sorts the folder by kind.
+Electron's caches now sit in the Data folder too. _(Amended — the
+[amendment of 2026-12-10](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md)
+sorts the folder by kind: the desktop log and Electron's session data are in `cache/`.)_
 
 **Prior art, a convergence and not a standard.** t3code reads `T3CODE_HOME` (default `~/.t3`) and
 derives its own state from it, but keeps Electron's `userData` in the platform folder, named by dev

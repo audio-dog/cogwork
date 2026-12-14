@@ -39,7 +39,7 @@ describe("ContextAssembler.assemble", () => {
           {
             kind: "operating-instructions",
             source:
-              "/home/.cogwork/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent/INSTRUCTIONS.md",
+              "/home/.cogwork/cache/run-plans/run-72-75-6e-2d-63-6f-6e-74-65-78-74-2d-74-65-73-74/operating-instructions/implement-agent/INSTRUCTIONS.md",
             content: "implement instructions body",
           },
         ],

@@ -13,10 +13,10 @@ const resolveWith = (env: Record<string, string>) =>
     Effect.provide(Layer.merge(Path.layer, ConfigProvider.layer(ConfigProvider.fromEnv({ env })))),
   );
 
-const locations = (folder: DataFolder) => Object.values(folder);
+const locations = ({ cache, ...records }: DataFolder) => [...Object.values(records), ...Object.values(cache)];
 
 describe("resolveDataFolder", () => {
-  it.effect("puts every location in ~/.cogwork when the setting is absent", () =>
+  it.effect("puts the records in ~/.cogwork and the data that is safe to delete in its cache folder", () =>
     Effect.gen(function* () {
       const folder = yield* resolveWith({});
 
@@ -24,9 +24,18 @@ describe("resolveDataFolder", () => {
         root: "/Users/person/.cogwork",
         socket: "/Users/person/.cogwork/cogwork.sock",
         controlStore: "/Users/person/.cogwork/control.db",
-        telemetryStore: "/Users/person/.cogwork/telemetry.db",
         credentials: "/Users/person/.cogwork/credentials.json",
         desktop: "/Users/person/.cogwork/desktop",
+        cache: {
+          controlStoreBackups: "/Users/person/.cogwork/cache/backups",
+          crashDumps: "/Users/person/.cogwork/cache/crash-dumps",
+          desktopLog: "/Users/person/.cogwork/cache/logs/main.log",
+          desktopSession: "/Users/person/.cogwork/cache/desktop",
+          diagnostics: "/Users/person/.cogwork/cache/diagnostics",
+          performanceEvidence: "/Users/person/.cogwork/cache/perf",
+          runPlans: "/Users/person/.cogwork/cache/run-plans",
+          telemetryStore: "/Users/person/.cogwork/cache/telemetry.db",
+        },
       });
     }),
   );

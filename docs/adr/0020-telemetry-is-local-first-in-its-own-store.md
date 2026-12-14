@@ -26,7 +26,8 @@ name, duration, trace id, attributes, exit — as a row, batched, and a timer-dr
 `Metric.snapshot` writes metric readings beside them. The OTLP export path stays exactly as it is,
 an opt-in addition; local persistence is the default, not the fallback.
 
-**The sink is its own SQLite file: `~/.cogwork/telemetry.db`.** Not the Control store. See
+**The sink is its own SQLite file: `~/.cogwork/telemetry.db`.** _(Amended by ADR 0015 — the file is
+`cache/telemetry.db` in the Data folder.)_ Not the Control store. See
 Considered Options — this is a deliberate, argued exception to ADR
 [0015](./0015-one-control-store-with-engine-owned-migrations.md).
 

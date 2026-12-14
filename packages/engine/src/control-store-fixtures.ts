@@ -14,15 +14,19 @@ import * as Path from "effect/Path";
 import { bootControlStoreLayer, ControlStore, type ControlStoreService } from "./control-store";
 import { PushSchema } from "./sqlite-schema";
 
-export const storeAt = (
-  storePath: string,
-  options: NonNullable<Parameters<typeof bootControlStoreLayer>[1]> = {},
-) =>
+type BootOptions = Omit<Parameters<typeof bootControlStoreLayer>[1], "backupDirectory">;
+
+const backupDirectoryOf = (storePath: string) => `${storePath}.backups`;
+
+const bootLayerAt = (storePath: string, options: BootOptions = {}) =>
+  bootControlStoreLayer(storePath, { ...options, backupDirectory: backupDirectoryOf(storePath) });
+
+export const storeAt = (storePath: string, options: BootOptions = {}) =>
   Effect.map(ControlStore, (store) =>
     store.health === "available"
       ? { health: store.health }
       : { health: store.health, message: store.message },
-  ).pipe(Effect.provide(bootControlStoreLayer(storePath, options)));
+  ).pipe(Effect.provide(bootLayerAt(storePath, options)));
 
 export const withStore = <A, E, R>(
   storePath: string,
@@ -30,7 +34,7 @@ export const withStore = <A, E, R>(
 ) =>
   Effect.flatMap(ControlStore, (store) =>
     store.health === "unavailable" ? Effect.die(new Error(store.message)) : use(store),
-  ).pipe(Effect.provide(bootControlStoreLayer(storePath)));
+  ).pipe(Effect.provide(bootLayerAt(storePath)));
 
 export const openDatabase = (storePath: string) =>
   Effect.sync(() => new DatabaseSync(storePath)).pipe(Effect.acquireDisposable);
@@ -63,7 +67,8 @@ export const temporaryStore = Effect.fn("test.temporaryStore")(function* (name =
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dir = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-control-store-" });
-  return { dir, storePath: path.join(dir, name) };
+  const storePath = path.join(dir, name);
+  return { dir, storePath, backupDirectory: backupDirectoryOf(storePath) };
 });
 
 export const schemaDiff = (sqlStatements: ReadonlyArray<string>) => ({

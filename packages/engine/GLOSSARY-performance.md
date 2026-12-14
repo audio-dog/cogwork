@@ -3,7 +3,7 @@
 Part of the [engine glossary](./GLOSSARY.md).
 
 **Telemetry store**:
-The dedicated local SQLite file (`~/.cogwork/telemetry.db`) holding the app's own spans and metric snapshots — observations about the process, disposable and pruned, never authoritative product records (ADR 0020). Deliberately not the Control store, so the instrument never queues behind the write lock it measures.
+The dedicated local SQLite file (`telemetry.db` in the `cache/` folder of the **Data folder**) holding the app's own spans and metric snapshots — observations about the process, disposable and pruned, never authoritative product records (ADR 0020). Deliberately not the Control store, so the instrument never queues behind the write lock it measures.
 _Avoid_: Control store (the authoritative store; ADR 0015's one-database rule stands for product records), run ledger (a run's harness events, which are product history), log file
 
 **Performance regression sensor**:

@@ -75,7 +75,7 @@ const runDaemon = Effect.fn("commands.runDaemon")(
           serverLayer(options),
           telemetryLayer({
             enabled: options.telemetryEnabled,
-            storePath: options.dataFolder.telemetryStore,
+            storePath: options.dataFolder.cache.telemetryStore,
             maintenanceInterval: options.pollIntervalMillis,
           }),
         ),

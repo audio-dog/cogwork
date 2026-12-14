@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 export const daemonHome = process.env.COGWORK_HOME || join(homedir(), ".cogwork");
 export const desktopDirectory = join(daemonHome, "desktop");
+export const cacheDirectory = join(daemonHome, "cache");
 export const campaignDirectory = join(homedir(), "campaign");
 export const manifestPath = join(campaignDirectory, "manifest.json");
 

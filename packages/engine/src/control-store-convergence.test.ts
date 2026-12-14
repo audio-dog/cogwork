@@ -6,7 +6,6 @@ import * as Schema from "effect/Schema";
 
 import {
   ControlStoreLogProbe,
-  controlStoreBackups,
   poke,
   pokeConvergedStore,
   query,
@@ -269,7 +268,7 @@ layer(pushSchemaMockLayer)((it) => {
   it.effect("drops the one-artifact-per-item index in place and keeps the stored artifacts", () =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeConvergedStore(
         storePath,
         `DROP INDEX workflow_action_artifacts_workspace_issue;
@@ -285,7 +284,7 @@ layer(pushSchemaMockLayer)((it) => {
          VALUES ('issue:repo:%23943', 'push', 'repo', '#943', '{}');`,
       );
 
-      assert.strictEqual(controlStoreBackups(yield* fs.readDirectory(dir)).length, 0);
+      assert.isFalse(yield* fs.exists(backupDirectory));
       assert.deepStrictEqual(
         yield* query(storePath, "SELECT write_key FROM workflow_action_artifacts ORDER BY write_key"),
         [{ write_key: "open" }, { write_key: "push" }],

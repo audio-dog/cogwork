@@ -76,19 +76,19 @@ layer(pushSchemaMockLayer)((it) => {
       pushSchemaMock.mockImplementation(countingConcurrency(concurrency));
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
-      const { dir, storePath } = yield* temporaryStore();
+      const { backupDirectory, storePath } = yield* temporaryStore();
       yield* pokeRenameDiffIntoStore(storePath);
 
       const results = yield* Effect.all([storeAt(storePath), storeAt(storePath)], {
         concurrency: "unbounded",
       });
-      const backups = controlStoreBackups(yield* fs.readDirectory(dir));
+      const backups = controlStoreBackups(yield* fs.readDirectory(backupDirectory));
 
       assert.strictEqual(MutableRef.get(concurrency).maximum, 1);
       assert.isTrue(results.some((store) => store.health === "available"));
       assert.strictEqual(backups.length, 1);
       assert.deepStrictEqual(
-        yield* query(path.join(dir, backups[0] ?? "missing"), "SELECT id FROM workspaces"),
+        yield* query(path.join(backupDirectory, backups[0] ?? "missing"), "SELECT id FROM workspaces"),
         [{ id: "workspace-1" }],
       );
     }),

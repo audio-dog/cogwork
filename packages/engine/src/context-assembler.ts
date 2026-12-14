@@ -42,6 +42,7 @@ export interface AssembleRequest {
 
 export interface ContextAssemblerConfig {
   readonly homeDir: string;
+  readonly runPlansDir: string;
   readonly userAgentsDir: string;
   readonly operatingInstructionsDir: string;
 }
@@ -157,7 +158,7 @@ export class ContextAssembler extends Context.Service<ContextAssembler, ContextA
 ) {}
 
 export const make = (config: ContextAssemblerConfig, fs: ContextFsService): ContextAssemblerService => {
-  const runPath = (runId: RunId) => joinPath(joinPath(config.homeDir, "run-plans"), runPathSegment(runId));
+  const runPath = (runId: RunId) => joinPath(config.runPlansDir, runPathSegment(runId));
 
   const trimmedContent = (content: string | null) => {
     const trimmed = content?.trim() ?? "";

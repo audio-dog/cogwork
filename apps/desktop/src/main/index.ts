@@ -62,7 +62,7 @@ import {
 
 const dataFolder = adoptDataFolder();
 const path: Path.Path = Path.Path.pipe(Effect.provide(NodePath.layer), Effect.runSync);
-startMainLogging(path.join(dataFolder.desktop, "logs", "main.log"));
+startMainLogging(dataFolder.cache.desktopLog);
 
 const control = { quitting: false };
 
@@ -72,7 +72,7 @@ const requestQuit = () => {
 };
 
 const socketPath = dataFolder.socket;
-const diagnosticsDirectory = dataFolder.root;
+const diagnosticsDirectory = dataFolder.cache.diagnostics;
 
 const windowDeps: MainWindowDeps = {
   shouldQuit: () => control.quitting,
@@ -217,13 +217,13 @@ const systemResumePublisherLayer = Layer.effectDiscard(
 
 const nodePlatformLayer = Layer.merge(NodeFileSystem.layer, NodePath.layer);
 
-const prepareDiagnosticsDirectory = Effect.fn("DesktopMain.prepareDiagnosticsDirectory")(function* () {
+const prepareDataFolder = Effect.fn("DesktopMain.prepareDataFolder")(function* () {
   const fs = yield* FileSystem.FileSystem;
   yield* fs.makeDirectory(diagnosticsDirectory, { recursive: true, mode: 0o700 });
-  yield* fs.chmod(diagnosticsDirectory, 0o700);
+  yield* fs.chmod(dataFolder.root, 0o700);
 }, Effect.orDie);
 
-const diagnosticsDirectoryLayer = Layer.effectDiscard(prepareDiagnosticsDirectory()).pipe(
+const preparedDataFolderLayer = Layer.effectDiscard(prepareDataFolder()).pipe(
   Layer.provide(NodeFileSystem.layer),
 );
 
@@ -243,7 +243,7 @@ const makeRuntimeLayer = (
     Layer.provide(engineLoggerLayer),
   );
   return Layer.mergeAll(
-    diagnosticsDirectoryLayer,
+    preparedDataFolderLayer,
     supervisor,
     publisher,
     systemResumePublisherLayer,

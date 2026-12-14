@@ -36,7 +36,7 @@ SQLite connection and write gate; (5) the run-start IO spike; (6) sliding event-
 
 ## Phase 1 — instrumentation (ADR 0020)
 
-1. **Telemetry store.** `~/.cogwork/telemetry.db`, its own `SqliteClient` layer, never the Control
+1. **Telemetry store.** `~/.cogwork/cache/telemetry.db`, its own `SqliteClient` layer, never the Control
    store connection. Tables: `spans` (name, trace id, span id, parent, start, duration, exit,
    attributes JSON), `metrics` (timestamp, name, type, attributes JSON, state JSON). Batched
    writes copying `OtlpTracer`'s batching pattern; a custom `Tracer.make` whose `span().end`

@@ -257,7 +257,7 @@ export const layer = (controlStorePath: string, userAgentsDir: string) =>
   );
 
 export const layerAt = (storePath: string, userAgentsDir = `${storePath}.agents`) => {
-  const store = bootControlStoreLayer(storePath);
+  const store = bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` });
   return layer(storePath, userAgentsDir).pipe(Layer.provideMerge(store));
 };
 

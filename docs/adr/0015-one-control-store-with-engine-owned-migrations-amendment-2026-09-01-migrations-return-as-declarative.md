@@ -65,7 +65,8 @@ be needed, because pre-alpha data loss is acceptable.
 **Policy until the first release, and the flip after it.** Destructive statements execute without
 ceremony. A rename-shaped diff — the one case the differ refuses to resolve non-interactively — moves
 the store file aside as a timestamped backup and recreates from schema; the developer loses local
-state, never the file. Before the first release this flips, and the flip is part of shipping:
+state, never the file. _(Amended — the backup goes to `cache/backups/`, and a boot removes it after
+30 days.)_ Before the first release this flips, and the flip is part of shipping:
 destructive statements and rename-shaped diffs fail closed — daemon up, RPC served, store reported
 unavailable, file untouched — until a transform or an explicit resolution ships. Unexpected converge
 failures fail closed the same way today; that posture is unchanged.

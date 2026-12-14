@@ -8,6 +8,7 @@ import { scheduler } from "node:timers/promises";
 import * as Predicate from "effect/Predicate";
 
 import {
+  cacheDirectory,
   campaignDirectory,
   daemonHome,
   describe,
@@ -21,7 +22,7 @@ import { readout } from "./perf-campaign-readout.mjs";
 
 const repoRoot = resolve(import.meta.dirname, "../..");
 const socketPath = join(daemonHome, "cogwork.sock");
-const telemetryPath = join(daemonHome, "telemetry.db");
+const telemetryPath = join(cacheDirectory, "telemetry.db");
 const csvPath = join(campaignDirectory, "process-pressure.csv");
 const samplerPath = join(import.meta.dirname, "process-pressure-sampler.mjs");
 const preferencesPath = join(desktopDirectory, "window-preferences.json");

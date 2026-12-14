@@ -45,6 +45,8 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   Scenario does not find is "the Scenario is wrong".
 - Each Scenario gets a picture with the label `end` when it stops. `cogwork.capture("label")` saves
   one more picture at a moment that you choose.
+- `cogwork.dataFolder` is the path of the Data folder of the instance. Use it for a change to the
+  files that the app writes.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
   to `.ts` files.
 - When a Scenario fails, its pictures and the desktop log are in `packages/scenarios/test-results/`.

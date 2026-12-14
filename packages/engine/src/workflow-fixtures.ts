@@ -183,7 +183,7 @@ export const testLayer = (
   storePath: string,
   busLayer: Layer.Layer<DaemonEventBus.DaemonEventBus> = DaemonEventBus.layer,
 ) => {
-  const controlStore = bootControlStoreLayer(storePath);
+  const controlStore = bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` });
   const readiness = MachineReadinessSource.testLayer(machine);
   const harness = Harness.layer([]);
   const workflows = workflowsLayer.pipe(

@@ -14,22 +14,42 @@ export interface DataFolder {
   readonly root: string;
   readonly socket: string;
   readonly controlStore: string;
-  readonly telemetryStore: string;
   readonly credentials: string;
   readonly desktop: string;
+  readonly cache: {
+    readonly controlStoreBackups: string;
+    readonly crashDumps: string;
+    readonly desktopLog: string;
+    readonly desktopSession: string;
+    readonly diagnostics: string;
+    readonly performanceEvidence: string;
+    readonly runPlans: string;
+    readonly telemetryStore: string;
+  };
 }
 
 export class DataFolderError extends Data.TaggedError("DataFolderError")<{
   readonly message: string;
 }> {}
 
+const cacheAt = (path: Path.Path, cache: string) => ({
+  controlStoreBackups: path.join(cache, "backups"),
+  crashDumps: path.join(cache, "crash-dumps"),
+  desktopLog: path.join(cache, "logs", "main.log"),
+  desktopSession: path.join(cache, "desktop"),
+  diagnostics: path.join(cache, "diagnostics"),
+  performanceEvidence: path.join(cache, "perf"),
+  runPlans: path.join(cache, "run-plans"),
+  telemetryStore: path.join(cache, "telemetry.db"),
+});
+
 const layoutAt = (path: Path.Path, root: string): DataFolder => ({
   root,
   socket: path.join(root, "cogwork.sock"),
   controlStore: path.join(root, "control.db"),
-  telemetryStore: path.join(root, "telemetry.db"),
   credentials: path.join(root, "credentials.json"),
   desktop: path.join(root, "desktop"),
+  cache: cacheAt(path, path.join(root, "cache")),
 });
 
 export const resolveDataFolder = Effect.fn("DataFolder.resolve")(function* (homeDirectory: string) {

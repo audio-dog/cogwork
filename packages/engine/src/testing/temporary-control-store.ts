@@ -11,6 +11,8 @@ export const temporaryControlStoreLayer = Layer.unwrap(
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-control-store-" });
-    return bootControlStoreLayer(path.join(directory, "control.db"));
+    return bootControlStoreLayer(path.join(directory, "control.db"), {
+      backupDirectory: path.join(directory, "backups"),
+    });
   }),
 ).pipe(Layer.provide(NodeServices.layer));

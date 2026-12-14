@@ -123,7 +123,10 @@ const recordAfterLaterClaims = Effect.fn("coordination-control-store.test.record
 const withCoordination = <A, E, R>(
   storePath: string,
   use: (coordination: StoreCoordination) => Effect.Effect<A, E, R>,
-) => Effect.flatMap(makeControlStoreCoordination, use).pipe(Effect.provide(bootControlStoreLayer(storePath)));
+) =>
+  Effect.flatMap(makeControlStoreCoordination, use).pipe(
+    Effect.provide(bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` })),
+  );
 
 const duplicateAndStaleClaims = Effect.fn("coordination-control-store.test.duplicateAndStaleClaims")(
   function* (coordination: StoreCoordination) {

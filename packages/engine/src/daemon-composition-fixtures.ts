@@ -297,11 +297,12 @@ function makeFixture(scenario: CompositionScenario) {
         contextAssembler: contextAssemblerLayer,
         runLedger: RunLedger.layerMemoryCore,
         controlStorePath,
+        controlStoreBackupDirectory: path.join(root, "cache", "backups"),
         userAgentsDir: path.join(root, ".agents"),
         worktrees: scenario.worktrees ?? worktreeLayer,
         harnessRunners: [scenario.harnessRunner ?? runner],
         appVersion: "test",
-        performanceEvidenceRoot: path.join(root, "perf"),
+        performanceEvidenceRoot: path.join(root, "cache", "perf"),
         performanceHealth: Layer.succeed(PerformanceHealthSource, {
           snapshot: Effect.succeed({ sampledAtMillis: 0 }),
         }),
