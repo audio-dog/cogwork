@@ -20,6 +20,7 @@ _Avoid_: Readiness (unqualified), MCP server readiness, established (one of its 
 **Tool**:
 A typed function an agent may call during a Run. A Tool may be engine-owned, provider-native, or exposed by an MCP server, but its source remains explicit.
 _Avoid_: MCP server (one server may expose many Tools)
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) names the engine-owned kind a **Cogwork Tool**; "Engine tool" goes. An agent uses a general tool first (the shell, or the MCP server of the vendor), then a Skill, and a Cogwork Tool only for what Cogwork alone can do or know. ADR [0058](../../docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md) decides how a Cogwork Tool reaches a Harness: one MCP endpoint in the daemon, and a **Tool host** that runs each call and returns a result or a **Tool failure**.
 
 **Skill**:
 A discoverable package of instructions and supporting resources an agent may use during a Run. It remains distinct from mandatory Operating Instructions.
@@ -56,6 +57,7 @@ _Avoid_: Middleware
 **Subagent**:
 A named agent definition available for delegation by a parent agent. It remains a distinct Run Plan field even when a Harness projects it as a Tool; the engine projects each Available one as a tool that starts a child chat (see the engine's **Subagent runner**). A person writes one as `agents/<name>.md` in an **Authoring tree**: YAML frontmatter with a required `name` (lowercase letters, digits, and hyphens, equal to the file name), a required `description`, an optional `tools` list (a YAML list or a comma-separated string), and an optional `metadata.model-level` (a **Model level**; absent means `standard`), then the prompt as the body. A file that does not decode still reaches the Run Plan, with the reason. A vendor `model` value is one such reason; `model: inherit` is not.
 _Avoid_: Tool, Harness, Operation
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) changes the target: the engine no longer projects a Subagent as a tool that starts a child chat. A parent starts a second agent with the thread Tools, and the child is a thread. This entry describes the code on `main` and changes with the build.
 
 **Sandbox policy**:
 The allow, ask, and deny rules governing Tools, file writes, commands, and network access during a Run: the permission profile's preset plus the Operation's `commands` rules. The hosts that a `connections` grant allows are a separate part of [Run access](../engine/GLOSSARY-sandbox.md).

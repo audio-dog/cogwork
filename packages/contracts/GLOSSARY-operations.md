@@ -25,10 +25,12 @@ _Avoid_: Playbook, operation definition, run plan, target (say default / Workflo
 What an Operation's author asks the agent to decide, with a closed set of **choices**; the agent's pick is its **answer**, and Transitions route on answers. The engine adds what an author never writes: the `stuck` flag, and — when an action takes its Workspace from the agent — the Workspace the element is about. Each Action entry's Workspace source decides this: an `item-else-agent` action takes the Workspace of an issue or pull request item from the item, and takes it from the agent only when the item has no Workspace; an `agent` action always takes it from the agent.
 _Avoid_: Outcome (overloaded — say answer, or Operation result for the whole value), route condition, enum, disposition
 _Note (2026-12-10)_: ADR [0053](../../docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md) adds a different term, **agent question**: an agent asks the person during a turn. It has the opposite direction of this term. This entry describes the code on `main` and changes with the build.
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes this term. The instructions of the Workflow tell the agent what to decide, and a value that the Workflow needs is a field of the result of the Run. [#1528](https://github.com/audio-dog/cogwork/issues/1528) decides if a Workflow has steps that depend on such a value. This entry describes the code on `main` and changes with the build.
 
 **Agent input**:
 A field the agent fills in its result for an output action to use — `issue_title`, `pr_body`, `review_comments`. It is a required string, or a list of one engine-defined shape (a review line comment). It is empty when no matched Transition uses it, and refused at decode when a matched Transition needs it and it is empty. Its **hint** is the author's guidance for it, one per field, so two actions that share a field share one value and one hint.
 _Avoid_: Output field, template variable, parameter (the author sets that)
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes this term with the Output actions. The agent writes the text itself when it does the write. This entry describes the code on `main` and changes with the build.
 
 **Fan-out**:
 An Operation that answers _for each_ finding instead of _once_. Its result is a list of **elements**, up to an engine cap, each with its own summary, answers, and agent inputs; each element becomes a child Work item that the engine routes by itself, and an empty list means there is nothing to do. The engine does the split; the author writes only the cardinality.
@@ -37,6 +39,7 @@ _Avoid_: Split, map, batch, loop
 **Transition**:
 What follows one combination of an Operation's answers: the **output actions** to perform and at most one **hand-off**. A Transition is identified by the answers it matches, and the engine owns the routing. Every combination must reach a Transition that does something — _Stop_ is how an author says "nothing" — or the document cannot be published; when several Transitions match, their actions join, and together they may name only one hand-off. A failed Run follows the engine's own failure path — retry, then exhaustion, then a park — on which an author cannot route yet.
 _Avoid_: Route (the prototype's word), edge, branch, workflow step, condition (a Trigger entry kind), Operation
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes the Output actions of a Transition. [#1528](https://github.com/audio-dog/cogwork/issues/1528) decides if the Transition and the Hand-off stay. This entry describes the code on `main` and changes with the build.
 
 **Hand-off**:
 A Transition passing its Work item to another Operation of the same Workflow. A Transition has at most one, because a Work item holds one Claim; the next Operation reads the item again at its own admission and also receives the previous Operation's result. An Operation never hands off to itself, and every hand-off is a **hop**.
@@ -45,10 +48,12 @@ _Avoid_: Route, next step, _hand off to a person_ (the older sense — say **par
 **Output action**:
 One write a Workflow makes on a shared system — create an issue, open a pull request, post a review, reply in Slack, add a label — named on a Transition by its action entry and parameter values. The engine performs every output action. An agent with a `github` grant may also write to GitHub with `gh`, only to move its pull request forward. That write is not an output action (engine ADR 0019). A write that an engine-owned Tool makes during a Run, such as the pull request that the agent publishes in a stacked Workflow, is not an output action either (ADR 0044). Each acts through the person's **Connection** for its app, so a Workflow acts as the person, within what the person published.
 _Avoid_: Tool (an agent calls that during a Run), side effect, step
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes this term. The agent does each write during the Run: with `gh`, with the MCP server of the vendor, or with a Cogwork Tool when only Cogwork can do or know the thing. This entry describes the code on `main` and changes with the build.
 
 **Action plan**:
 The frozen, typed list of writes that one element's matched Transitions produce, recorded before the first write: each step's action entry, parameters, agent inputs, target, and write key. The engine runs it in a fixed order — approval, then writes in document order, then _Notify me_, then the hand-off or _Stop_ — and a write key makes a repeated step do nothing. A failed write never runs the agent again: a retryable one is tried again later, and a permanent one parks the item with `write-failed`, whose handback runs the rest of the plan.
 _Avoid_: Run Plan (the resolved input of one Run), outbox, script, batch
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes this term, with its write keys and its markers. A Cogwork Tool that writes sets a state and reads the authority first. This entry describes the code on `main` and changes with the build.
 
 **Operating instructions**:
 Reusable guidance an agent must follow when performing an operation, resolved separately from the work-specific facts supplied for one run. For a Workflow Operation they are the **Operating-instructions package** it names, if any, and its inline instruction, with the engine's short framing and the Operation's questions and hints in the same layer — last and highest, above every Rule.
@@ -111,3 +116,4 @@ _Avoid_: Depends-on (the inverse framing); needs-info / ready-for-human (those a
 **Relation**:
 The issue tracker's own link between two Work items: blocking, related, duplicate, or sub-issue. The tracker is the authority. An agent reads, adds, and removes relations with a Tool, and the Workflow's instructions, not Cogwork, say which relations it may write and to which items, also items in another repository. Only blocking changes when an item can start; the other kinds are context for the agent and the person (ADR 0047).
 _Avoid_: Link, dependency (that is only blocking), parent / child (fan-out lineage)
+_Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) changes the mechanism: a Skill gives the procedure, and the agent writes a relation with `gh` on GitHub and with the Linear MCP server on Linear. No Cogwork Tool writes a relation.
