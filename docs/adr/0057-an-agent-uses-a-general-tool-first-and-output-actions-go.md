@@ -24,8 +24,9 @@
 ## Context
 
 On `main` an agent does not write to a shared system. It returns an **Operation result**, and the
-Engine then does each write as an **Output action**: 23 catalog keys for the issue tracker, the
-source control provider, Slack, and Cogwork itself (read in source). ADR 0048 decided that "an
+Engine then does each write as an **Output action**: 23 actions for the issue tracker, the source
+control provider, Slack, and Cogwork itself, under 29 catalog keys, because the six issue actions
+exist for GitHub and for Linear (read in source). ADR 0048 decided that "an
 outcome is a Tool": what the Engine does after a Run becomes a Tool that the agent calls during the
 Run. It left the Tools to this decision.
 
