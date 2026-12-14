@@ -7,6 +7,12 @@
   (2026-12-10). For a thread that an agent starts, the depth and count limits of `SubagentBudget`
   go, and the child gets the same Cogwork Tools as its parent. Its only limit is the Permission
   mode. The limits stay on `main` until the build ticket that deletes them closes.
+- **Amended by:** ADRs
+  [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) and
+  [0058](./0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md) (2026-12-14). The one
+  Tool for each Subagent goes: a parent starts a second agent with the thread Tools, and the child
+  is a thread. The MCP tool bridge carries no Cogwork Tool. The Subagent runner stays on `main`
+  until the build ticket that deletes it closes.
 
 ## Context
 
