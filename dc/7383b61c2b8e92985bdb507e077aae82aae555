@@ -1,0 +1,25 @@
+docs/agents/technical-disposition.md
+  s_ae084749937078::t_e383a2ed5d3146 85
+docs/agents/product.md
+  s_ae084749937078::t_8508724ddfaa8f 98-102
+docs/agents/technical-disposition-engine-and-trust.md
+  s_ae084749937078::t_2d9e7baa9c15e7 12
+  s_ae084749937078::t_b223cb5ab44eb9 17-23,30-41
+  s_ae084749937078::t_665658f35334e3 42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dc7383b61c2b8e92985bdb507e077aae82aae555",
+  "prompts": {},
+  "sessions": {
+    "s_ae084749937078": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "90588f98-6c22-4292-9e12-9f69af532368",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
