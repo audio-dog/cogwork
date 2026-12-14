@@ -1,0 +1,22 @@
+docs/adr/0038-a-subagent-runs-as-a-tanstack-agent-that-an-engine-tool-starts.md
+  s_ae084749937078::t_bc1f06869ee84f 10-15
+docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md
+  s_ae084749937078::t_b9ff3c20f2536b 1-92,95-127
+  s_ae084749937078::t_f18ca18bd811a0 93-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4ad403de4e5dab2e826c59dc41bd2f32a9b9e7ac",
+  "prompts": {},
+  "sessions": {
+    "s_ae084749937078": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "90588f98-6c22-4292-9e12-9f69af532368",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
