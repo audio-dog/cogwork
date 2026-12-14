@@ -1,0 +1,19 @@
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_ae084749937078::t_c36abff59b5691 27-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "aed507314289c76112243a91f99d98d8c1c2d3b8",
+  "prompts": {},
+  "sessions": {
+    "s_ae084749937078": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "90588f98-6c22-4292-9e12-9f69af532368",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
