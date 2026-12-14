@@ -1,0 +1,30 @@
+apps/desktop/package.json
+  s_e483b090904469::t_68b2a1d8a9ea78 51-53
+  s_a9423767674f7a::t_c1f78f426d1877 42-44
+pnpm-lock.yaml
+  s_a9423767674f7a::t_1c2f18738894b4 447-455,477-482,2632-2645,2837-2839,2890-2903,3050-3060,3823-3826,4812-4815,5412-5415,7609-7613,7795-7804,7863-7876,8034-8037,8780-8781,9695-9698,10119-10120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "232aa3690539c2d987125c7b8c24f46447a5e87d",
+  "prompts": {},
+  "sessions": {
+    "s_a9423767674f7a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7b9d50d0-b7d6-465c-bd7c-14ab7c16c818",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e483b090904469": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7f08be6f-c446-43fc-b4cc-cb0effc982aa",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
