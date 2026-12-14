@@ -1,0 +1,31 @@
+docs/research/thread-store-probes/control-store-size.sql
+  s_b8f87f7e916c7a::t_6cb764a0eb820d 1-22
+docs/research/thread-store-probes/waits-probe.mjs
+  s_b8f87f7e916c7a::t_2e9130a3215ea5 1-150
+docs/research/thread-store-probes/harness-probe.mjs
+  s_b8f87f7e916c7a::t_9a70c5c4317596 1-255
+docs/research/thread-store-probes/st-probe.mjs
+  s_b8f87f7e916c7a::t_3b1110d0edb345 1-51
+docs/research/thread-store-probes/chat-client-probe.mjs
+  s_b8f87f7e916c7a::t_7c30b10680b73d 1-124
+docs/research/thread-store-probes/fold-probe.mjs
+  s_b8f87f7e916c7a::t_2057616ccd39c2 1-79
+docs/research/thread-store-probes/processor-probe.mjs
+  s_b8f87f7e916c7a::t_6bc2991462e729 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c81ed4e536a13d1a1ef1a40c344e3c288ef91f2a",
+  "prompts": {},
+  "sessions": {
+    "s_b8f87f7e916c7a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "184ee5c3-3e31-4b02-8b4a-29e0514e7536",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
