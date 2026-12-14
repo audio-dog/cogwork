@@ -1,0 +1,186 @@
+# Work items that waited with no Run: the tickets, cases 4 of 5
+
+Part of [Work items that waited with no Run: the tickets](./work-items-that-waited-with-no-run-tickets.md).
+
+Cases #1517 to PR #876, 30 rows. The classes are in the [tickets index](./work-items-that-waited-with-no-run-tickets.md).
+
+- **[#1517 Research: Runs that stopped because Cogwork restricted the agent](https://github.com/audio-dog/cogwork/issues/1517)** Class: C3 (also C4) (research, many Runs). Opened 2026-12-03. Closed: 2026-12-03.
+  - Cause: Research: of 947 Runs with Run events, 503 met a Cogwork restriction, 18 stopped, and about 145 "did less than the brief asked and reported success". The sandbox is the cause in almost each case.
+  - Wait: not stated
+  - Who was able to correct it: a person ran the command outside the sandbox and handed back
+  - Seen in the UI: partly. A `stuck` park shows. A Run that did less and reported success shows nothing.
+  - Fix: Research, closed 2026-12-03.
+- **[#1539 Start over leaves a Work item that never runs, and its failed starts use the daily budget](https://github.com/audio-dog/cogwork/issues/1539)** Class: C2 (also C13, C8). Opened 2026-12-03. Closed: 2026-12-03.
+  - Cause: ADR 0043 moved item state into memory, Start over did not clear it, each Claim was refused, and the Scheduler started the item 74 times in 7 minutes.
+  - Wait: No Run. The daily budget of 75 was used from 09:05:33 to 09:12:33 on 2026-12-03 (times from PR #1540).
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. Found in telemetry spans.
+  - Fix: #1540
+- **[#1557 A label revision falls back to the issue creation time when issue events do not date the label yet](https://github.com/audio-dog/cogwork/issues/1557)** Class: C8. Opened 2026-12-03. Closed: 2026-12-04.
+  - Cause: A label revision used the issue creation time when the events did not date the label yet, so a later read gave a different revision for the same label.
+  - Wait: not stated (the risk is a second Run, not a wait)
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: #1558
+- **[#1571 Run mandates the worktree-setup tool, but it is not always present — and every manual fallback is sandbox-blocked](https://github.com/audio-dog/cogwork/issues/1571)** Class: C3. Opened 2026-12-04. Closed: 2026-12-06.
+  - Cause: The instructions required the `worktree-setup` tool, the Run did not have it, and each manual install failed in the sandbox.
+  - Wait: about 30 minutes of the Run (REC-4497)
+  - Who was able to correct it: agent (workaround). After the fix the engine declines before the Claim.
+  - Seen in the UI: After the fix: the item waits with a reason, and #1602 adds a Workflow Diagnostic.
+  - Fix: #1600
+- **[#1572 structured-output enforcement fires while a mandated gate step is still running, forcing a premature stuck](https://github.com/audio-dog/cogwork/issues/1572)** Class: C4 (also C3). Opened 2026-12-04. Closed: open.
+  - Cause: Claude Code forced the result when the agent ended its turn to wait for background reviewers, so the Run ended before the required review.
+  - Wait: REC-4497: the reviewer took about 12.5 minutes and reported after the result. REC-4518: three Runs ended at 18:19, 18:40 and 19:09 on 2026-12-07, and the item parked `Exhausted` (cost about $19).
+  - Who was able to correct it: only a person (resumed the session by hand)
+  - Seen in the UI: partly. The park said "The agent did not publish the pull request".
+  - Fix: open. #1576 was closed with no merge. The fix is a design change (ADR 0053).
+- **[#1573 Sandbox read-deny on \*_/.env._ makes git report phantom deletions, breaking pre-commit --from-ref and any git op that stashes](https://github.com/audio-dog/cogwork/issues/1573)** Class: C3. Opened 2026-12-04. Closed: open.
+  - Cause: The sandbox denies reads of `**/.env.*`, git reports tracked template files as deleted, and `pre-commit --from-ref` fails before a hook runs.
+  - Wait: not stated
+  - Who was able to correct it: agent (workaround `pre-commit run --files`)
+  - Seen in the UI: no
+  - Fix: open
+- **[#1574 Sandbox hides processes, so a slow build and a hung build are indistinguishable — agents burn turns polling](https://github.com/audio-dog/cogwork/issues/1574)** Class: C3. Opened 2026-12-04. Closed: open.
+  - Cause: The sandbox hides processes, the agent was not able to tell a slow build from a hung build, and the Run returned `stuck`.
+  - Wait: `next build` ran for 25 minutes or more in two attempts (REC-4497)
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. A `stuck` result showed.
+  - Fix: open
+- **[#1585 Each Workspace polls on its own](https://github.com/audio-dog/cogwork/issues/1585)** Class: C9. Opened 2026-12-05. Closed: 2026-12-07.
+  - Cause: One poll read each Workspace in turn and reported only at the end, and the colony Workspace (466 open pull requests) took about 14 minutes.
+  - Wait: 27.5 minutes (PR #1561: the check failed at 18:16:59 UTC on 2026-12-05, the Run started at 18:44:35, and a slot was free; times from ADR 0043)
+  - Who was able to correct it: engine
+  - Seen in the UI: no. The latency metric did not include the read (#1589).
+  - Fix: #1608
+- **[#1588 A base branch that moves is read once, not through every pull request](https://github.com/audio-dog/cogwork/issues/1588)** Class: C6. Opened 2026-12-05. Closed: 2026-12-07.
+  - Cause: A base branch that moves does not change the pull request record, so a conflict from a base move was not read.
+  - Wait: not stated (#1579 showed base `54efd1f6` while `main` was at `9475a7b5`)
+  - Who was able to correct it: engine after the fix
+  - Seen in the UI: no
+  - Fix: #1644
+- **[#1602 Let a person declare 'Worktree setup not needed' from desktop, and flag writable Operations over undeclared Workspaces](https://github.com/audio-dog/cogwork/issues/1602)** Class: V (visibility fix). Opened 2026-12-05. Closed: 2026-12-07.
+  - Cause: The desktop lets a person declare "Worktree setup not needed", and a Workflow Diagnostic flags a writable Operation on a Workspace with no declared Worktree setup.
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI reason before items queue.
+  - Fix: #1603
+- **[#1609 Provider Trigger sources: end observe([]), mark auth failures as failed, stagger the first Workspace reads](https://github.com/audio-dog/cogwork/issues/1609)** Class: C9. Opened 2026-12-06. Closed: open.
+  - Cause: After #1585 a failed Workspace read for an auth reason shows as `observing`, and `observe([])` can hold the refresh gate with no end.
+  - Wait: not stated (no incident)
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The message names the Workspace, but the status stays `observing`.
+  - Fix: open
+- **[#1612 Keep pull request detail-read filtering on when one linked Work item is unreadable](https://github.com/audio-dog/cogwork/issues/1612)** Class: C9. Opened 2026-12-07. Closed: open.
+  - Cause: One linked Work item that cannot be read turns off the detail-read filter for the full Workspace on each poll.
+  - Wait: not stated
+  - Who was able to correct it: engine
+  - Seen in the UI: no. "no failed health shows"
+  - Fix: open
+- **[#1622 A Branch lease lets one Run at a time work on a branch, across Work items](https://github.com/audio-dog/cogwork/issues/1622)** Class: C5. Opened 2026-12-07. Closed: 2026-12-07.
+  - Cause: A Claim is for one Work item and the worktree is keyed by branch, so the implement Run of REC-4505 and the follow-up Run of its PR #33416 ran together on `rec-4505`.
+  - Wait: not stated (2026-12-07: "The second Run stopped")
+  - Who was able to correct it: engine after the fix (Branch lease)
+  - Seen in the UI: After the fix: the second Run waits "with a reason that names the branch and the Run that holds it".
+  - Fix: #1632
+- **[#1633 Engine writes to a leased branch outside a Run: action plans and Start over ignore the Branch lease](https://github.com/audio-dog/cogwork/issues/1633)** Class: C5. Opened 2026-12-07. Closed: open.
+  - Cause: Action plans and Start over write to a leased branch and do not take the Branch lease.
+  - Wait: not stated (review finding)
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: open
+- **[#1646 Bound the rate-limited wait that a provider response reports to its caller](https://github.com/audio-dog/cogwork/issues/1646)** Class: C9. Opened 2026-12-07. Closed: 2026-12-10.
+  - Cause: A rate-limited error carried the raw provider wait with no bound, so one header value can make a Workspace poll wait for about 74 years.
+  - Wait: not stated (a scenario, not an incident)
+  - Who was able to correct it: only a person (restart)
+  - Seen in the UI: no
+  - Fix: #1701
+- **[#1648 Attention: settle condition parks whose item ended while the daemon was stopped, or left a source's scope](https://github.com/audio-dog/cogwork/issues/1648)** Class: C14. Opened 2026-12-07. Closed: open.
+  - Cause: A condition park stays in Attention when its item ended while the daemon was stopped, and a park leaves Attention when its item leaves the assignee or trust scope.
+  - Wait: not stated
+  - Who was able to correct it: only a person (hand-back)
+  - Seen in the UI: partly
+  - Fix: open
+- **[#1651 Claude Code Runs deny the scheduling tools, so a wakeup cannot hold a Run open](https://github.com/audio-dog/cogwork/issues/1651)** Class: C3 (also C4, C15). Opened 2026-12-07. Closed: 2026-12-08.
+  - Cause: A Claude Code Run called `ScheduleWakeup`, the `claude -p` process stayed open, and the agent did not apply the review findings or publish.
+  - Wait: 16:21:39 to 16:40 on 2026-12-07: the Run stayed `running` with no work (REC-4515)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. The Run showed `running`.
+  - Fix: #1658
+- **[#1668 A Claim stays held after a drain, so its Work item never runs again](https://github.com/audio-dog/cogwork/issues/1668)** Class: C7. Opened 2026-12-08. Closed: open.
+  - Cause: The host killed the daemon after the drain marked five Runs `interrupted` and before the finalizers released their Claims. Crash recovery read only `running` Runs.
+  - Wait: 15 hours (2026-12-07 17:18:21 to 2026-12-08 08:42, UTC-7), five items
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "Nothing in the app shows them as held, and no park or Attention item names them."
+  - Fix: PR #1669 merged 2026-12-08. The issue is still open.
+- **[#1671 A Claim on the base branch clears an old stacked-on record, and the behind-merged poll reads each stack once](https://github.com/audio-dog/cogwork/issues/1671)** Class: C6. Opened 2026-12-08. Closed: 2026-12-08.
+  - Cause: A Claim that selected the base branch kept an old stacked-on record, so a new worktree can start from the head of a merged pull request, and a false `stacked-on-closed` park can occur.
+  - Wait: not stated (review finding)
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: #1674
+- **[#1675 The daemon frees and reports a Claim that no in-flight job holds, at boot and on each heartbeat](https://github.com/audio-dog/cogwork/issues/1675)** Class: C7. Opened 2026-12-08. Closed: 2026-12-08.
+  - Cause: While the daemon runs, a failed release write leaves a Claim held until the next boot.
+  - Wait: see #1668
+  - Who was able to correct it: engine after the fix (the heartbeat frees the Claim and reports it)
+  - Seen in the UI: no before the fix: "nobody knew until a person looked in the Control store". The fix adds a log line and a counter, not a UI item.
+  - Fix: #1677
+- **[#1678 Enforce one daemon per Control store before two daemons free each other's Claims](https://github.com/audio-dog/cogwork/issues/1678)** Class: C7. Opened 2026-12-08. Closed: open.
+  - Cause: The claimant is the constant `cogwork`, so two daemons on one Control store free the live Claims of each other.
+  - Wait: not stated (no incident)
+  - Who was able to correct it: engine after the fix (Daemon lock)
+  - Seen in the UI: no
+  - Fix: PR #1682 merged 2026-12-09. The issue is still open.
+- **[#1680 Research: Work items that waited with no Run, and what a person saw](https://github.com/audio-dog/cogwork/issues/1680)** Class: C9 (cause not known). Opened 2026-12-08. Closed: open.
+  - Cause: Case 1 of PR #1677: a late Run. No Run was in flight, and "the daemon made provider calls without a stop".
+  - Wait: 58 minutes (the `test` check failed at 18:01 UTC on 2026-12-08, and the follow-up Run started at 18:59). Two triage Runs waited also, one of them from 17:37.
+  - Who was able to correct it: engine
+  - Seen in the UI: no
+  - Fix: open
+- **[#1680 Research: Work items that waited with no Run, and what a person saw](https://github.com/audio-dog/cogwork/issues/1680)** Class: C4. Opened 2026-12-08. Closed: open.
+  - Cause: Case 2 of PR #1677: the Run judged that the test fails only in CI, asked "a maintainer" in a pull request comment to run the job again, and ended as `succeeded` with `stuck: false`.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "There was no Park and no hand-back, so Cogwork recorded nothing that a person must do."
+  - Fix: open
+- **[#1680 Research: Work items that waited with no Run, and what a person saw](https://github.com/audio-dog/cogwork/issues/1680)** Class: C8. Opened 2026-12-08. Closed: open.
+  - Cause: Case 3 of PR #1677: the revision `checks:<head SHA>:<check name>:<conclusion>` is the same when the check fails again on the same head, so the gate is `Quiet` and no Run starts.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no
+  - Fix: PR #1686 added the job id to the revision for GitHub Actions jobs.
+- **[#1683 A daemon that loses its Daemon lock still writes to the Control store, and the lock follows how the store path is spelled](https://github.com/audio-dog/cogwork/issues/1683)** Class: C7. Opened 2026-12-08. Closed: 2026-12-09.
+  - Cause: A daemon that lost its Daemon lock still wrote Run and Claim records while it stopped.
+  - Wait: not stated
+  - Who was able to correct it: engine
+  - Seen in the UI: no
+  - Fix: #1684
+- **[#1685 Fence the Control store connection for the daemon's whole life, not only while heartbeats run](https://github.com/audio-dog/cogwork/issues/1685)** Class: C7. Opened 2026-12-08. Closed: open.
+  - Cause: The read-only fence on the Control store exists only while the heartbeats run.
+  - Wait: not stated
+  - Who was able to correct it: engine
+  - Seen in the UI: no
+  - Fix: open
+- **[PR #376 fix: a refused claim holds off and parks instead of looping](https://github.com/audio-dog/cogwork/pull/376)** Class: C13 (also C1). Opened 2026-09-01. Closed: 2026-09-01 (merged).
+  - Cause: The claim label was missing in one Linear team, the credential was not able to make it, and the failed claim was free, so the Scheduler picked the item again with no limit.
+  - Wait: REC-3659 was "picked on **410 consecutive generations** and never ran" (time not stated)
+  - Who was able to correct it: only a person (the label and the permission)
+  - Seen in the UI: no. Only the daemon log showed it. The fix makes it fail "loudly on the item".
+  - Fix: this pull request (#376)
+- **[PR #584 Release claims after mixed interruption failures](https://github.com/audio-dog/cogwork/pull/584)** Class: C7. Opened 2026-09-08. Closed: 2026-09-09 (merged).
+  - Cause: A Claim stayed held when an executor exit had an interrupt together with a failure.
+  - Wait: not stated
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: this pull request (#584) (closes #545)
+- **[PR #720 fix(engine): keep blocked work items out of ready-for-human](https://github.com/audio-dog/cogwork/pull/720)** Class: C4. Opened 2026-09-22. Closed: 2026-09-22 (merged).
+  - Cause: The triage agent sent a ticket with clear requirements (PROD-8069) to `ready-for-human` because its blockers were open.
+  - Wait: not stated
+  - Who was able to correct it: only a person ("needs a manual relabel")
+  - Seen in the UI: partly. The `ready-for-human` label showed.
+  - Fix: this pull request (#720)
+- **[PR #876 Reserve stuck for Runs that cannot move forward](https://github.com/audio-dog/cogwork/pull/876)** Class: C4. Opened 2026-11-03. Closed: 2026-11-18 (closed, no merge).
+  - Cause: Implement agents returned `stuck` for a judgement call, and each stop parked the item, "often with the work complete and green, and with no pull request" (GRO-6825, GRO-6826, #809).
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. A `ready-for-human` park showed.
+  - Fix: Closed with no merge.

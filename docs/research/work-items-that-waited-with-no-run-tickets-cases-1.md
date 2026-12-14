@@ -1,0 +1,180 @@
+# Work items that waited with no Run: the tickets, cases 1 of 5
+
+Part of [Work items that waited with no Run: the tickets](./work-items-that-waited-with-no-run-tickets.md).
+
+Cases #81 to #749, 29 rows. The classes are in the [tickets index](./work-items-that-waited-with-no-run-tickets.md).
+
+- **[#81 Follow-up agent writes its own coordination marker, so a wrong marker makes it trigger itself](https://github.com/audio-dog/cogwork/issues/81)** Class: C1. Opened 2026-08-19. Closed: 2026-08-19.
+  - Cause: The follow-up agent wrote a wrong coordination marker, so the engine read the comment of the agent as human feedback and started a new round each time.
+  - Wait: Not a wait. A loop on PRs #69, #74, #76, #77, #79.
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: #86
+- **[#82 A follow-up round with nothing to do is recorded as a failure and parks the PR under a human](https://github.com/audio-dog/cogwork/issues/82)** Class: C4 (also C14). Opened 2026-08-19. Closed: 2026-08-19.
+  - Cause: A follow-up round with nothing to do had to return `stuck`, and the engine parked a green pull request under a person after one round.
+  - Wait: not stated (PRs #69, #74, #76, #77, #79 were parked `ready-for-human`)
+  - Who was able to correct it: only a person
+  - Seen in the UI: not stated
+  - Fix: #83
+- **[#245 Supervise the ReconcileWorker loop and bound submit](https://github.com/audio-dog/cogwork/issues/245)** Class: C9. Opened 2026-08-27. Closed: 2026-08-27.
+  - Cause: A defect in the reconcile worker fiber killed it with no log, and each later `submit` waited with no end.
+  - Wait: not stated (no incident in the issue)
+  - Who was able to correct it: only a person (restart)
+  - Seen in the UI: no. "the daemon wedges with no log output"
+  - Fix: #258
+- **[#265 fix: a failed claim leaks its label and pins the work item forever](https://github.com/audio-dog/cogwork/issues/265)** Class: C7. Opened 2026-08-28. Closed: 2026-08-28.
+  - Cause: A claim write failed after the `cogwork:claimed` label went on, the failure path did not release it, and the item classified as claimed with no end.
+  - Wait: Label on at 02:30:19Z on 2026-08-28. Still not reachable when the issue was opened at 03:25Z. A human comment at 03:15:14Z started nothing.
+  - Who was able to correct it: only a person, or a daemon restart (claim recovery ran one time for each boot)
+  - Seen in the UI: no. The proof was the run-id counter and the daemon log.
+  - Fix: #266
+- **[#276 Worktree.ensure must refuse a worktree with a git operation in progress](https://github.com/audio-dog/cogwork/issues/276)** Class: C5. Opened 2026-08-28. Closed: 2026-08-31.
+  - Cause: `Worktree.ensure` used a worktree again that had a merge in progress, `git merge --ff-only` failed, and each Run failed with a raw git message.
+  - Wait: not stated (two follow-up Runs each failed three times, then the item went to a person)
+  - Who was able to correct it: only a person (finish or abort the merge)
+  - Seen in the UI: partly. The hand-off note said "Exhausted after 3 failed attempts" with a raw git message.
+  - Fix: #280
+- **[#277 The engine believes in worktrees git has already marked prunable](https://github.com/audio-dog/cogwork/issues/277)** Class: C5 (not sure: a stale worktree record, not a branch in use). Opened 2026-08-28. Closed: 2026-09-01.
+  - Cause: The engine read a worktree that git marked `prunable` as live, so the Run used three attempts on a directory that did not exist.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: not stated
+  - Fix: #323
+- **[#331 A linked pull request the daemon did not open must still enter follow-up](https://github.com/audio-dog/cogwork/issues/331)** Class: C10. Opened 2026-09-01. Closed: 2026-09-01.
+  - Cause: The ownership gate let the reconcile worker read only pull requests that the daemon opened, so a pull request that the maintainer opened (#322, with a base divergence) got no follow-up.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "The daemon never reads the signal."
+  - Fix: #333
+- **[#359 Worktree setup commands run non-interactively but are never told so, and their failure diagnostic is discarded](https://github.com/audio-dog/cogwork/issues/359)** Class: C3. Opened 2026-09-01. Closed: 2026-09-01.
+  - Cause: Worktree setup ran `pnpm install` with no TTY and no CI signal, pnpm stopped with exit code 1, and the engine discarded the diagnostic on stdout.
+  - Wait: not stated (one follow-up Run on PR #352 was lost)
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The coordination comment said only "`pnpm install: exited with code 1`".
+  - Fix: #365
+- **[#390 Finder-launched daemon inherits a minimal PATH and cannot find host-installed CLIs](https://github.com/audio-dog/cogwork/issues/390)** Class: C3. Opened 2026-09-01. Closed: 2026-09-10.
+  - Cause: A daemon that Finder started got a short PATH, so no Harness CLI was found.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The Providers settings showed each Harness as not installed. They did not show the PATH cause.
+  - Fix: #611
+- **[#394 Recovery replays the frozen Claim stage, so an item with an open PR re-runs implement](https://github.com/audio-dog/cogwork/issues/394)** Class: C7 (also C1). Opened 2026-09-01. Closed: 2026-09-01.
+  - Cause: Recovery ran a claimed item again at the stage frozen in its Claim marker, so items with an open pull request ran `implement` and not `follow-up`.
+  - Wait: #150: wrong stage from 11:01 to 12:25 (about 84 minutes, three Runs)
+  - Who was able to correct it: engine (the failed Run released the Claim)
+  - Seen in the UI: no. "Observed on 2026-09-01 in the live Control store."
+  - Fix: #401
+- **[#395 Quitting the desktop app never drains the daemon, so in-flight Runs are recorded crashed](https://github.com/audio-dog/cogwork/issues/395)** Class: C1 (also C15). Opened 2026-09-01. Closed: 2026-09-01.
+  - Cause: A quit of the desktop app did not drain the daemon, so Runs in flight were recorded `crashed` and counted against the crash limit of the item.
+  - Wait: Four Runs in flight at 12:06 got their end time from the next boot at 12:24.
+  - Who was able to correct it: engine (next boot)
+  - Seen in the UI: no. Read from the Control store.
+  - Fix: #397
+- **[#396 Codex harness does not await sandbox teardown, so detached Codex processes outlive the Run and hold the thread writer lock](https://github.com/audio-dog/cogwork/issues/396)** Class: C3. Opened 2026-09-01. Closed: 2026-09-01.
+  - Cause: The Codex harness did not wait for the sandbox teardown, a detached `codex exec` kept the thread writer lock, and each resume failed.
+  - Wait: About 5.5 minutes after the restart. Three Runs failed (12:24:09, 12:26:11, 12:26:42) before one started at 12:29.
+  - Who was able to correct it: engine (after the orphan process ended)
+  - Seen in the UI: no. Found in the Run ledger and the process list.
+  - Fix: #400
+- **[#417 Reconcile observation window is one unpaginated page of 100 open issues](https://github.com/audio-dog/cogwork/issues/417)** Class: C10. Opened 2026-09-01. Closed: 2026-09-02.
+  - Cause: Reconcile read one page of 100 open issues with no pagination, so an issue after the first 100 gets no observation.
+  - Wait: not stated (no incident; the board had about 40 open issues)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "work simply stops being observed, with no signal"
+  - Fix: #420
+- **[#434 Worktree probe reads a leftover REBASE_HEAD as a live rebase and permanently halts follow-up Runs](https://github.com/audio-dog/cogwork/issues/434)** Class: C5. Opened 2026-09-02. Closed: 2026-09-02.
+  - Cause: The worktree probe read a leftover `REBASE_HEAD` file as a rebase in progress, so each later Run of the item stopped with a non-retryable error.
+  - Wait: not stated (#408 lost its follow-up Run; no later Run was able to recover)
+  - Who was able to correct it: only a person (delete the file)
+  - Seen in the UI: partly. The hand-off message named a rebase that did not exist ("no unmerged paths remain").
+  - Fix: #436
+- **[#476 Do not hand off a work item whose branch has an open pull request](https://github.com/audio-dog/cogwork/issues/476)** Class: C14. Opened 2026-09-03. Closed: 2026-09-09.
+  - Cause: After failed implement attempts the engine gave the item to a person and did not check that the branch had an open pull request.
+  - Wait: not stated
+  - Who was able to correct it: only a person (change the label)
+  - Seen in the UI: partly. The item showed as "requiring human implementation" while an open pull request existed.
+  - Fix: #592
+- **[#518 An Operation checkout acquires a pnpm store and a re-rooted host path](https://github.com/audio-dog/cogwork/issues/518)** Class: C3. Opened 2026-09-04. Closed: 2026-09-10.
+  - Cause: The sandbox path mapper put an absolute host path below the checkout, and a pnpm store of 305 MB appeared in the Operation checkout (found after the OOM crash of #512).
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. Found on disk and in the Run events.
+  - Fix: #632
+- **[#556 Classify GitHub permanent refusals so refused claims can park](https://github.com/audio-dog/cogwork/issues/556)** Class: C14. Opened 2026-09-08. Closed: 2026-09-09.
+  - Cause: The GitHub client did not class a 403 as permanent, so a refused claim was polled again with no end and did not park.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no
+  - Fix: #576
+- **[#613 A Run's pnpm install builds a private store inside its own checkout](https://github.com/audio-dog/cogwork/issues/613)** Class: C3. Opened 2026-09-10. Closed: 2026-09-10.
+  - Cause: Below the Codex `workspace-write` seatbelt, pnpm was not able to link to the shared store, and it made a private store in each checkout (305 MB and 1.2 GB seen).
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no
+  - Fix: none. Closed 2026-09-10: "Closed, it's a pnpm issue".
+- **[#641 Observation reads only the first page of open pull requests, so older PRs never get follow-up](https://github.com/audio-dog/cogwork/issues/641)** Class: C10. Opened 2026-09-11. Closed: 2026-09-11.
+  - Cause: The provider read only the first page (100) of 376 open pull requests, so an older pull request got no follow-up, and its item started `implement` again.
+  - Wait: colony PR #29229: last update 2026-09-04, found 2026-09-11 (about 7 days with no follow-up)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. The pull request "becomes invisible to the reconcile worker", and the issue calls the failure "self-sealing".
+  - Fix: #642
+- **[#695 Worktree reconcile force-removes the worktree of a Run in flight](https://github.com/audio-dog/cogwork/issues/695)** Class: C5 (also C1). Opened 2026-09-17. Closed: 2026-09-18.
+  - Cause: One worktree maintenance tick read an empty poll result as "no active tickets" and force-removed 13 worktrees of Runs in flight.
+  - Wait: 12 Runs started at 15:03:57 on 2026-09-17. The worktrees were removed from 15:12:42 to 15:13:50. Seven Runs ended `exhausted`, three `interrupted`, one was declined.
+  - Who was able to correct it: only a person (#694 was opened by hand)
+  - Seen in the UI: no. Found with a query of the telemetry store. The cause of the empty poll "is **not** established".
+  - Fix: #712 (through #705). #698 was closed with no merge. The maintainer doubted the diagnosis.
+- **[#696 The pull request gate blames the Run when the engine removed its worktree](https://github.com/audio-dog/cogwork/issues/696)** Class: C7 (also C5). Opened 2026-09-17. Closed: 2026-09-18.
+  - Cause: The pull request gate declined a Run whose worktree the engine removed, recorded the Run as `failed`, and held the Claim, which Recovery did not touch.
+  - Wait: not stated ("Only a human noticing it moves it forward.")
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. The UI showed a Run failure, and the cause was in the daemon log.
+  - Fix: #699
+- **[#704 Worktree ensure recovers a target path left behind on disk](https://github.com/audio-dog/cogwork/issues/704)** Class: C5. Opened 2026-09-21. Closed: 2026-09-21.
+  - Cause: A leftover directory (`.pnpm-store`) at the worktree path made `git worktree add` fail each time, and #680 parked after three attempts.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The park showed three failures, and CI was green.
+  - Fix: #711
+- **[#705 Worktree maintenance never removes a worktree an in-flight Run owns](https://github.com/audio-dog/cogwork/issues/705)** Class: C5. Opened 2026-09-21. Closed: 2026-09-21.
+  - Cause: Worktree maintenance did not read the Run ledger, so an item that one poll missed lost the worktree of its Run.
+  - Wait: see #695
+  - Who was able to correct it: engine after the fix
+  - Seen in the UI: no
+  - Fix: #712
+- **[#707 The pull request gate fails the Run when its git fetch loses a race with a sibling Run](https://github.com/audio-dog/cogwork/issues/707)** Class: C5 (not sure: a ref lock race between Runs in one repository, not a branch in use). Opened 2026-09-21. Closed: 2026-09-22.
+  - Cause: The pull request gate ran `git fetch --prune` and lost a ref lock race with a sibling Run in the same repository, so a pushed branch got a `failed` Run and no pull request.
+  - Wait: not stated (PROD-8059; the gate failed after 2.6 s)
+  - Who was able to correct it: engine (a retry runs the full implement stage again)
+  - Seen in the UI: partly. The daemon wrote the raw git error to the ticket, and the UI showed a Run failure.
+  - Fix: #713
+- **[#723 Worktree maintenance blocks the reconcile tick, so one long Run stalls work discovery everywhere](https://github.com/audio-dog/cogwork/issues/723)** Class: C2 (also C9). Opened 2026-09-22. Closed: 2026-09-22.
+  - Cause: The lock that the fix for #705 added made worktree maintenance wait for the longest Run, and that stopped the reconcile tick for each Workspace.
+  - Wait: 64 minutes or more (the tick started at about 09:58:04 and was "Still blocked 64 minutes later")
+  - Who was able to correct it: only a person found it; the tick returns when the Run ends
+  - Seen in the UI: no. Found in the daemon spans. A pull request with new review comments "sat untouched, because no poll ran to see them".
+  - Fix: #727
+- **[#724 A standing change request stops waking a follow-up](https://github.com/audio-dog/cogwork/issues/724)** Class: C1 (inverse of C8). Opened 2026-09-22. Closed: 2026-09-22.
+  - Cause: A standing `changes-requested` review decision woke a follow-up on each poll, and the agent was not able to clear it.
+  - Wait: Not a wait. PROD-8018 took 11 follow-up Runs, and 5 of them pushed nothing.
+  - Who was able to correct it: only a person (the reviewer)
+  - Seen in the UI: not stated
+  - Fix: #728 (decision in PR #721)
+- **[#733 A trusted bot's diff finding never wakes a Follow-up because the API omits in_reply_to_id](https://github.com/audio-dog/cogwork/issues/733)** Class: C2. Opened 2026-09-23. Closed: 2026-09-23.
+  - Cause: The change for #714 tested the thread parent for `null`, but GitHub omits the key, so no finding of a trusted bot woke a follow-up.
+  - Wait: not stated. #714 closed on 2026-09-22 and the fault was found on 2026-09-23. In the check, the daemon polled for four minutes and started nothing for the item.
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. Found in the coordination ledger (`bot=0`) and the API response.
+  - Fix: #734
+- **[#735 Linear adapter reports a phantom open blocker on densely linked work items](https://github.com/audio-dog/cogwork/issues/735)** Class: C10. Opened 2026-09-23. Closed: 2026-09-23.
+  - Cause: The Linear adapter read one page of 8 relations and reported 1 open blocker when the page was full, so the item stayed `blocked`.
+  - Wait: PROD-8015: its blocker was Done from 2026-09-22, and the item was still blocked on 2026-09-23. Three more items.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The board showed "1 open blocker", which was not true.
+  - Fix: #736
+- **[#749 A full reconcile poll costs 5–15 seconds for two workspaces](https://github.com/audio-dog/cogwork/issues/749)** Class: C9. Opened 2026-09-23. Closed: 2026-09-30.
+  - Cause: A full reconcile poll of two Workspaces took 5 to 15 seconds.
+  - Wait: 5 to 15 seconds for each poll
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated (a metric existed)
+  - Fix: #754

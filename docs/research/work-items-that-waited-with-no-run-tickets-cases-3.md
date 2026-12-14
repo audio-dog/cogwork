@@ -1,0 +1,186 @@
+# Work items that waited with no Run: the tickets, cases 3 of 5
+
+Part of [Work items that waited with no Run: the tickets](./work-items-that-waited-with-no-run-tickets.md).
+
+Cases #1030 to #1476, 30 rows. The classes are in the [tickets index](./work-items-that-waited-with-no-run-tickets.md).
+
+- **[#1030 A follow-up cannot install the dependencies that a base merge brings in, so it parks](https://github.com/audio-dog/cogwork/issues/1030)** Class: C6 (also C3). Opened 2026-11-19. Closed: 2026-11-20.
+  - Cause: After `main` changed dependencies, a follow-up that merged the base was not able to install in the sandbox (`ERR_PNPM_STORE_DIR_OPEN_OPERATION_LOCK`), so it did not push and it parked `Stuck`.
+  - Wait: not stated (2026-11-18 and 2026-11-19: #995, #977, #973, #966)
+  - Who was able to correct it: only a person. "A Hand Back does not help."
+  - Seen in the UI: partly. A `Stuck` park showed.
+  - Fix: #1035
+- **[#1031 Agent commits fail in the Run sandbox because prek cannot write ~/.cache/prek/prek.log](https://github.com/audio-dog/cogwork/issues/1031)** Class: C3. Opened 2026-11-19. Closed: 2026-12-01.
+  - Cause: `git commit` failed in the Run sandbox because prek was not able to write `~/.cache/prek/prek.log`. Some agents found a workaround, and others parked.
+  - Wait: not stated (2026-11-19: the #977 follow-up parked with its merge not committed)
+  - Who was able to correct it: agent (workaround) or only a person
+  - Seen in the UI: partly. A park showed.
+  - Fix: #1316 (through #1307). #1255 closed this issue by accident.
+- **[#1033 An issue that a poll misses never matches "Issue has label" again, and a restart does not catch it up](https://github.com/audio-dog/cogwork/issues/1033)** Class: C8 (also C10). Opened 2026-11-19. Closed: 2026-11-19.
+  - Cause: The tracker source read "Issue has label" as a change feed and sent `since=1970-01-01`, so an issue that one poll missed got no admission, also after a restart.
+  - Wait: #993: label at 2026-11-18 16:53:10 UTC, still no record on 2026-11-19 (about 25 hours). Four more issues.
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "The issue stays labelled with no admission, no Work item, and no park." The five issues had "no record in the Control store".
+  - Fix: #1038
+- **[#1037 A follow-up Run does not get its pull request's checks in Work Context, so it cannot see why it started](https://github.com/audio-dog/cogwork/issues/1037)** Class: C4 (also C8, C3). Opened 2026-11-19. Closed: 2026-11-20.
+  - Cause: The follow-up Run did not get the checks in its Work Context, `gh` failed with a TLS error in the Claude Code sandbox, the Run ended as a successful no-op, and the engine marked the revision processed.
+  - Wait: not stated (#1022 "stayed red until a person pushed a fix"). `gh` failed in all 25 follow-up Runs on 2026-11-18.
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "Cogwork recorded a success and marked the revision processed."
+  - Fix: #1041
+- **[#1042 CancelRun only marks the ledger: a cancelled Workflow Run keeps running and still pushes and comments](https://github.com/audio-dog/cogwork/issues/1042)** Class: C15 (also C5). Opened 2026-11-19. Closed: 2026-11-30.
+  - Cause: `CancelRun` changed only the ledger row. The Harness continued, pushed, and commented.
+  - Wait: Cancel at 11:01:34 on 2026-11-19. The agent worked until 11:09:59.
+  - Who was able to correct it: only a person (stopped the process by hand)
+  - Seen in the UI: no. The ledger said `interrupted` while the Run was active.
+  - Fix: #1181
+- **[#1177 Waiting admissions hold every scheduler slot, so a ready issue never starts](https://github.com/audio-dog/cogwork/issues/1177)** Class: C13. Opened 2026-11-20. Closed: 2026-11-20.
+  - Cause: Admissions that failed their recheck (`Waiting`) took all 4 scheduler slots on each tick, so ready issues behind them did not start.
+  - Wait: about 21 hours (#1018 and #1042, seen 2026-11-20)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. The header showed "4 running · 4 / 50 runs today" with 0 Runs in flight.
+  - Fix: #1179. The docs PR #1197 closed the issue too early.
+- **[#1186 Show queued items on the Feed in the order the scheduler will run them](https://github.com/audio-dog/cogwork/issues/1186)** Class: V (visibility fix). Opened 2026-11-20. Closed: 2026-11-30.
+  - Cause: The Feed shows a Queued section in scheduler order.
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI surface.
+  - Fix: #1200
+- **[#1188 Show Waiting items with the filter they fail in a collapsed Feed group](https://github.com/audio-dog/cogwork/issues/1188)** Class: V (visibility fix). Opened 2026-11-20. Closed: 2026-11-30.
+  - Cause: The Feed shows a Waiting group with the name of the filter that each item fails.
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI reason.
+  - Fix: #1235
+- **[#1190 Show the item's queue state on the Item tab](https://github.com/audio-dog/cogwork/issues/1190)** Class: V (visibility fix). Opened 2026-11-20. Closed: 2026-11-30.
+  - Cause: The Item tab shows the queue state: running, queued, waiting, parked, or "not admitted".
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI reason.
+  - Fix: #1243
+- **[#1191 Name the open blockers in a Waiting reason](https://github.com/audio-dog/cogwork/issues/1191)** Class: V (visibility fix). Opened 2026-11-20. Closed: 2026-11-30.
+  - Cause: A Waiting reason names the open blockers, for example "blocked by #1050".
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI reason.
+  - Fix: #1246
+- **[#1203 The header counts scheduler reservations as running Runs](https://github.com/audio-dog/cogwork/issues/1203)** Class: C15. Opened 2026-11-20. Closed: 2026-11-24.
+  - Cause: The header counted scheduler reservations as running Runs.
+  - Wait: up to about 60 seconds after each restart
+  - Who was able to correct it: engine
+  - Seen in the UI: no. The header showed "4 running" while the Run ledger had no running Run.
+  - Fix: #1204
+- **[#1207 A candidate that returns waiting still takes a scheduler slot on every tick](https://github.com/audio-dog/cogwork/issues/1207)** Class: C13. Opened 2026-11-23. Closed: 2026-11-23.
+  - Cause: A candidate that returned `waiting` took a slot again on each tick, for the cases that #1179 did not cover.
+  - Wait: not stated (PR #1183 got no Run; three blocked issues were checked 37 times each in 3 minutes)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no
+  - Fix: #1218
+- **[#1216 Decide how a Run can bind local sockets safely](https://github.com/audio-dog/cogwork/issues/1216)** Class: C3. Opened 2026-11-23. Closed: 2026-11-23.
+  - Cause: About 36 tests fail in a Run with `listen EPERM`, so the follow-up on PR #1183 was not able to reproduce the CI failure, and that was one reason for its `stuck` result.
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. A `stuck` park showed.
+  - Fix: Replaced by #1223 (closed 2026-12-07; no linked PR found).
+- **[#1217 Decide when a stuck park clears, and when missing input counts as stuck](https://github.com/audio-dog/cogwork/issues/1217)** Class: C14 (also C6). Opened 2026-11-23. Closed: 2026-11-23.
+  - Cause: A `stuck` park on PR #1183 did not clear when a base conflict started after the park.
+  - Wait: not stated ("until a person handed the PR back")
+  - Who was able to correct it: only a person
+  - Seen in the UI: not stated
+  - Fix: #1228 (through #1222)
+- **[#1219 A Trigger source keeps its poll checkpoint when its stream restarts](https://github.com/audio-dog/cogwork/issues/1219)** Class: C9. Opened 2026-11-23. Closed: 2026-11-30.
+  - Cause: The poll checkpoint lived only as long as one stream, so a source that failed read from its catch-up bound again about each 5 seconds.
+  - Wait: not stated
+  - Who was able to correct it: engine after the fix
+  - Seen in the UI: not stated
+  - Fix: #1225
+- **[#1220 One Linear team that fails does not discard the Trigger reads of the other teams](https://github.com/audio-dog/cogwork/issues/1220)** Class: C9 (also C10). Opened 2026-11-23. Closed: 2026-11-30.
+  - Cause: One Linear team that failed made the full read fail, so no team of the Workspace admitted an issue.
+  - Wait: see #986
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The source went to `failed`. The fix puts the team name in the health message.
+  - Fix: #1242
+- **[#1222 A stuck or exhausted follow-up park clears on a new trigger after the failed attempt](https://github.com/audio-dog/cogwork/issues/1222)** Class: C14 (also C6). Opened 2026-11-23. Closed: 2026-11-24.
+  - Cause: A `stuck` or `exhausted` follow-up park did not clear on a new trigger that started after the failed attempt. The spec had the rule, and "The engine does not do it yet."
+  - Wait: see #1217
+  - Who was able to correct it: engine after the fix
+  - Seen in the UI: not stated
+  - Fix: #1228
+- **[#1262 Trigger polls read each labeled issue again, also when the issue did not change](https://github.com/audio-dog/cogwork/issues/1262)** Class: C9. Opened 2026-11-30. Closed: 2026-12-01.
+  - Cause: Each poll read each labelled issue again with about 4 requests, so one poll of 107 labelled issues took about 4 minutes.
+  - Wait: 14 minutes for #1195 (13:27 to 13:41) and 8 minutes for #1058 (13:32 to 13:40) by the times in the issue. The issue text says "8 to 13 minutes", and a daemon restart at 13:36 "is part of this delay".
+  - Who was able to correct it: engine
+  - Seen in the UI: not stated
+  - Fix: #1265
+- **[#1288 A failed item read in a provider Trigger source skips the item without a record](https://github.com/audio-dog/cogwork/issues/1288)** Class: C10. Opened 2026-12-01. Closed: 2026-12-01.
+  - Cause: A failed item read in a provider Trigger source skipped the item with only a log line. For an occurrence Trigger the event was lost.
+  - Wait: not stated (no incident)
+  - Who was able to correct it: engine for a condition; nobody for an occurrence
+  - Seen in the UI: no. "the health stays `observing` with no message"
+  - Fix: #1300
+- **[#1289 The assignee gate drops a pull request event when it cannot read the linked issue's assignees](https://github.com/audio-dog/cogwork/issues/1289)** Class: C10. Opened 2026-12-01. Closed: 2026-12-01.
+  - Cause: The assignee gate dropped a pull request event when it was not able to read the assignees of the linked issue.
+  - Wait: not stated (no incident)
+  - Who was able to correct it: only a person
+  - Seen in the UI: no. "Nothing goes to the Trigger source health."
+  - Fix: #1302
+- **[#1301 Worktree setup runs with CI=true, so worktree-setup can never update pnpm-lock.yaml](https://github.com/audio-dog/cogwork/issues/1301)** Class: C3. Opened 2026-12-01. Closed: 2026-12-01.
+  - Cause: The engine ran Worktree setup with `CI=true`, pnpm used a frozen lockfile, and a Run was not able to change a dependency.
+  - Wait: not stated (the #1297 follow-up Run parked as stuck)
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. A stuck park showed.
+  - Fix: #1303
+- **[#1304 Dropping a Trigger admission without a Run closes its source revision, so an unblocked issue never starts](https://github.com/audio-dog/cogwork/issues/1304)** Class: C8. Opened 2026-12-01. Closed: 2026-12-01.
+  - Cause: Paths that dropped an admission with no Run (Workflow off, not startable, recheck `Ended`) also closed its source revision, so an issue that lost its blocker did not start.
+  - Wait: not stated. The admissions were from 2026-11-19, the backup of 2026-11-30 had 86 such `Implement` admissions, and the fault was seen on 2026-12-01.
+  - Who was able to correct it: only a person ("The maintainer already repaired the known ones by hand", PR #1318)
+  - Seen in the UI: no. "No Run, Claim or park exists for them, and no Run will start." Found in the Control store.
+  - Fix: #1318
+- **[#1307 Each Run gets its own XDG_CACHE_HOME, so prek hooks run in the Run sandbox without a workaround](https://github.com/audio-dog/cogwork/issues/1307)** Class: C3. Opened 2026-12-01. Closed: 2026-12-01.
+  - Cause: The same fault as #1031: a Run had no `XDG_CACHE_HOME`, so prek was not able to write its cache.
+  - Wait: not stated (2026-12-01, the #1291 implement Run)
+  - Who was able to correct it: agent (workaround)
+  - Seen in the UI: not stated
+  - Fix: #1316
+- **[#1387 Keep unclaimed condition matches in memory, not in pending admission rows](https://github.com/audio-dog/cogwork/issues/1387)** Class: C9 (also C8). Opened 2026-12-02. Closed: 2026-12-02.
+  - Cause: Each poll wrote admission rows with a frozen filter result, and a stale result delayed an item that was not blocked.
+  - Wait: about 3 minutes (#1364, 2026-12-02, from ADR 0043; the issue says "minutes")
+  - Who was able to correct it: engine
+  - Seen in the UI: no. "Nothing measured the delay" (ADR 0043).
+  - Fix: #1426
+- **[#1392 The Scheduler wakes on change instead of a 5-second tick](https://github.com/audio-dog/cogwork/issues/1392)** Class: C9. Opened 2026-12-02. Closed: 2026-12-03.
+  - Cause: The Scheduler read the store on a 5-second tick. The ticket makes it start work when ready work changes.
+  - Wait: up to 5 seconds for each tick (design ticket)
+  - Who was able to correct it: engine
+  - Seen in the UI: not applicable
+  - Fix: #1550
+- **[#1393 The Waiting group shows when Cogwork last read each item](https://github.com/audio-dog/cogwork/issues/1393)** Class: V (visibility fix). Opened 2026-12-02. Closed: 2026-12-03.
+  - Cause: The Waiting group shows when Cogwork last read each item.
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket adds a UI fact. The maintainer decided on no "check now" control.
+  - Fix: #1546
+- **[#1394 An item the engine writes is read again at once, not on the next poll](https://github.com/audio-dog/cogwork/issues/1394)** Class: C9. Opened 2026-12-02. Closed: 2026-12-04.
+  - Cause: An item that the engine wrote was read again only on the next poll, so a Workflow that starts a second Workflow waited for a poll.
+  - Wait: up to one poll interval (60 s) (design ticket)
+  - Who was able to correct it: engine
+  - Seen in the UI: not applicable
+  - Fix: #1556
+- **[#1408 Attention has no way to remove a park whose work is already done, except a hand-back](https://github.com/audio-dog/cogwork/issues/1408)** Class: C14. Opened 2026-12-02. Closed: 2026-12-02.
+  - Cause: A park stayed in Attention after the work was done, and the only command was Hand back, which starts a full Run.
+  - Wait: not stated (#1073, #1129, PR #1233, PR #1297 on 2026-12-02)
+  - Who was able to correct it: only a person
+  - Seen in the UI: yes, but the park was stale.
+  - Fix: Not planned. The class fix is #1647 (through #1476).
+- **[#1463 A Work item parks, with a Park notice, when the pull request it is stacked on closes unmerged](https://github.com/audio-dog/cogwork/issues/1463)** Class: C6. Opened 2026-12-02. Closed: 2026-12-07.
+  - Cause: When the pull request that an item is stacked on closes with no merge, the item must park and a person must know. The ticket adds the park reason `StackedOnClosed`.
+  - Wait: not stated (design ticket)
+  - Who was able to correct it: only a person (open the pull request again, or Start over)
+  - Seen in the UI: yes after the fix. A Park notice on the issue and a plain label in the Item tab.
+  - Fix: #1613
+- **[#1476 Attention lists a condition park only while a condition still holds for its item](https://github.com/audio-dog/cogwork/issues/1476)** Class: C14. Opened 2026-12-02. Closed: 2026-12-07.
+  - Cause: Attention kept a condition park after its item ended (#1073 and #1076 were closed).
+  - Wait: "until a person handed each one back"
+  - Who was able to correct it: engine after the fix
+  - Seen in the UI: yes, but the park was stale.
+  - Fix: #1647

@@ -1,0 +1,174 @@
+# Work items that waited with no Run: the tickets, cases 2 of 5
+
+Part of [Work items that waited with no Run: the tickets](./work-items-that-waited-with-no-run-tickets.md).
+
+Cases #818 to #1018, 28 rows. The classes are in the [tickets index](./work-items-that-waited-with-no-run-tickets.md).
+
+- **[#818 OS notifications from the desktop shell for every park](https://github.com/audio-dog/cogwork/issues/818)** Class: V (visibility fix). Opened 2026-10-28. Closed: open.
+  - Cause: Each park gives one OS notification whose click opens Attention.
+  - Wait: not applicable
+  - Who was able to correct it: not applicable
+  - Seen in the UI: This ticket is a fix for visibility.
+  - Fix: PR #871 merged 2026-11-02. The issue is still open. It has a "Human verification after merge" section.
+- **[#845 A failed hand-off write leaves the item unparked, and the engine runs it again](https://github.com/audio-dog/cogwork/issues/845)** Class: C1. Opened 2026-10-28. Closed: 2026-10-28.
+  - Cause: A hand-off write failed after a `stuck` follow-up, the item did not park, and the engine started the follow-up again.
+  - Wait: Not a wait. Three Runs in three minutes (2026-10-27, 21:18 to 21:20 UTC), about 20M tokens each.
+  - Who was able to correct it: engine (after three failed attempts)
+  - Seen in the UI: no. "The tracker error itself is lost"
+  - Fix: #848
+- **[#846 New pull request activity clears a failed follow-up park](https://github.com/audio-dog/cogwork/issues/846)** Class: C14 (also C8). Opened 2026-10-28. Closed: 2026-10-29.
+  - Cause: The classifier checked exhaustion before triggers, so a new review after three `stuck` follow-ups started no Run.
+  - Wait: The review was posted on 2026-10-28 at 17:02 UTC. No Run had started when the issue was opened at 17:39 UTC.
+  - Who was able to correct it: only a person (hand-back)
+  - Seen in the UI: no. "Nothing on the item showed why: the Linear label still said `ready-for-agent`."
+  - Fix: #849
+- **[#857 Hand back fails on a needs-human item that has no coordination comment](https://github.com/audio-dog/cogwork/issues/857)** Class: C14. Opened 2026-10-30. Closed: 2026-10-30.
+  - Cause: Hand back failed on a needs-human item that had no coordination comment.
+  - Wait: not stated
+  - Who was able to correct it: only a person (manual label change)
+  - Seen in the UI: yes, for the error only. The desktop showed `IssueTrackerError: Cannot hand back a work item without a coordination comment`.
+  - Fix: #860
+- **[#892 Show a home-page alert when a Harness that an enabled Workflow uses is not signed in](https://github.com/audio-dog/cogwork/issues/892)** Class: C3 (also C14). Opened 2026-11-04. Closed: 2026-11-10.
+  - Cause: The Claude Code login expired, four Runs failed, and the engine parked eight items as `MissingOperation`. A new login did not bring them back.
+  - Wait: not stated (2026-11-04)
+  - Who was able to correct it: only a person (login, then a hand-back for each item)
+  - Seen in the UI: partly. "The only sign is a failed Run in the sidebar", and the parks had a wrong reason.
+  - Fix: #922
+- **[#935 A short readiness failure parks a Work item as MissingOperation](https://github.com/audio-dog/cogwork/issues/935)** Class: C3 (also C14). Opened 2026-11-11. Closed: 2026-11-17.
+  - Cause: A network loss of 13 minutes failed a readiness check before the Claim, and the runner parked the item as `MissingOperation`.
+  - Wait: Network down from 13:51:39 to 14:04:41 on 2026-11-11. Park at 14:03:26. The item stayed parked until a hand-back.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. Attention showed a wrong reason: "The published Workflow no longer has this Operation".
+  - Fix: #941
+- **[#940 A slow Cursor model list fails the Run launch and counts as a failed attempt](https://github.com/audio-dog/cogwork/issues/940)** Class: C3. Opened 2026-11-11. Closed: 2026-11-30.
+  - Cause: A slow `agent --list-models` probe (limit 5 s) failed the launch, and the engine counted a failed attempt toward the `exhausted` park.
+  - Wait: The Run failed 7 seconds after it started. The item had used 2 of 3 attempts, and it parked later the same day.
+  - Who was able to correct it: only a person after the park
+  - Seen in the UI: partly. The park notice said "The Operation failed too many times in a row."
+  - Fix: #1236
+- **[#944 A malformed Operation result is repaired without notice, and the retry cannot learn why it was refused](https://github.com/audio-dog/cogwork/issues/944)** Class: C1. Opened 2026-11-11. Closed: 2026-11-30.
+  - Cause: A prompt-and-parse result with a key after the closed object was repaired with no notice, the engine refused it, and the retry got raw `Cause` text that it was not able to use.
+  - Wait: About 25 minutes of work in two Runs was lost. Then an `exhausted` park.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. Attention showed the raw text `Cause([Fail(SchemaError(Missing key at ["workspace"]))])`.
+  - Fix: #948, #1234, #966
+- **[#950 A Workflow Run stays running after its Action plan fails, and the crash loop uses the daily budget](https://github.com/audio-dog/cogwork/issues/950)** Class: C13 (also C15). Opened 2026-11-12. Closed: 2026-11-17.
+  - Cause: An Action plan failure left four Runs `running`, the Scheduler ran the jobs again 44 times in about 2 minutes, and the daily budget went to 50 of 50.
+  - Wait: The Runs showed `running` for more than 15 minutes. From 16:36 on 2026-11-11 "no Workspace could start work". The three follow-up Runs settled on 2026-11-12 at 11:52 (#962).
+  - Who was able to correct it: only a person (fix, then restart)
+  - Seen in the UI: no. The app showed four Runs as `running` with no work.
+  - Fix: #954, #956, #955
+- **[#960 Retro from issue #883](https://github.com/audio-dog/cogwork/issues/960)** Class: C4. Opened 2026-11-12. Closed: 2026-12-04.
+  - Cause: Retro of the #883 Run: a resumed Run lost the gate record of the earlier session, because nothing is kept "when a Run ends without a result".
+  - Wait: not stated
+  - Who was able to correct it: agent (did the six proofs again)
+  - Seen in the UI: no
+  - Fix: none (closed 2026-12-04)
+- **[#962 A Run from an earlier daemon session settles as succeeded on a later start, with no record of the restart](https://github.com/audio-dog/cogwork/issues/962)** Class: C15. Opened 2026-11-12. Closed: open.
+  - Cause: At boot the engine ran the remaining steps of a pending Action plan on the old Run and changed its status from `crashed` to `succeeded`, with no event for the later work.
+  - Wait: The round summary of PR #943 was posted 19 hours late.
+  - Who was able to correct it: engine
+  - Seen in the UI: no. "From the Run, a person cannot see what happened after the restart."
+  - Fix: PR #1004 merged 2026-11-18. The issue is still open.
+- **[#967 Retro from issue #947](https://github.com/audio-dog/cogwork/issues/967)** Class: C3. Opened 2026-11-12. Closed: 2026-11-30.
+  - Cause: Retro of the #947 Run: the worktree had no `node_modules` and no `.repos` link, "which can block a headless Run with no human".
+  - Wait: not stated
+  - Who was able to correct it: agent (ran the install)
+  - Seen in the UI: no
+  - Fix: Workspace setup config; #1249, #1250, #1281
+- **[#970 Retro from issue #904](https://github.com/audio-dog/cogwork/issues/970)** Class: C3. Opened 2026-11-17. Closed: 2026-12-04.
+  - Cause: Retro of the #904 Run: a fresh worktree had no `node_modules`, and the reviewer subagents had no shell.
+  - Wait: not stated
+  - Who was able to correct it: agent
+  - Seen in the UI: no
+  - Fix: none
+- **[#972 Retro from issue #965](https://github.com/audio-dog/cogwork/issues/972)** Class: C3. Opened 2026-11-17. Closed: 2026-12-04.
+  - Cause: Retro of the #965 Run: the worktree had no dependencies and no Effect reference. "A stricter agent stops the Run there."
+  - Wait: not stated
+  - Who was able to correct it: agent
+  - Seen in the UI: no
+  - Fix: none
+- **[#974 Retro from #964](https://github.com/audio-dog/cogwork/issues/974)** Class: C4. Opened 2026-11-17. Closed: 2026-12-04.
+  - Cause: Retro of the #964 Run: the triage brief asked for two pull requests, a Run opens one, the issue stayed open, and "The next Run has no explicit brief for PR 2".
+  - Wait: not stated
+  - Who was able to correct it: only a person
+  - Seen in the UI: no
+  - Fix: none
+- **[#981 A Workflow Run that resumes a Session refuses the worktree its earlier Run left in the middle of a merge](https://github.com/audio-dog/cogwork/issues/981)** Class: C2 (also C5). Opened 2026-11-17. Closed: 2026-11-18.
+  - Cause: The cut-over to Workflows removed the `resume` option, so a Run that continued a Session refused the worktree that its earlier Run left in a merge.
+  - Wait: see #1013
+  - Who was able to correct it: only a person (`git merge --abort`)
+  - Seen in the UI: partly. The error named the branch and the unmerged path.
+  - Fix: #1001 (#1013 says that it did not correct the #966 incident)
+- **[#982 The Cursor Harness reports a rate-limit error as agent text, so the Run fails as an unparseable Operation result](https://github.com/audio-dog/cogwork/issues/982)** Class: C3. Opened 2026-11-17. Closed: open.
+  - Cause: The Cursor Harness gave a provider rate-limit error to the engine as agent text, so the Run failed as a bad Operation result and counted as a failed attempt.
+  - Wait: not stated
+  - Who was able to correct it: only a person after a park
+  - Seen in the UI: no. The Run showed `structured-output-parse-failed`, not a rate limit.
+  - Fix: open
+- **[#985 Cursor Runs park because the Cursor Harness does not project Skills or Tools](https://github.com/audio-dog/cogwork/issues/985)** Class: C2. Opened 2026-11-18. Closed: 2026-11-19.
+  - Cause: The Skills check from #959 rejected each Cursor Run Plan, so each Implement and Follow-Up item parked before the Claim.
+  - Wait: not stated. #1517 counts 424 `PlanRejected` Parks for 170 Work items on 17 and 18 Nov.
+  - Who was able to correct it: only a person (hand-back after the fix)
+  - Seen in the UI: yes. The park notice gave the reason "cursor does not project Skills, so it cannot supply the required Skill ...".
+  - Fix: #995
+- **[#986 One unknown Linear team fails the whole Workspace read and drains the rate limit](https://github.com/audio-dog/cogwork/issues/986)** Class: C9 (also C10). Opened 2026-11-18. Closed: 2026-12-01.
+  - Cause: A Linear team name that was not a team key failed the full Workspace read, the source started again and read all history again, and the hourly limit ran out.
+  - Wait: not stated (2026-11-17 to 2026-11-18). "No colony issue was admitted."
+  - Who was able to correct it: only a person (correct the team key)
+  - Seen in the UI: partly. The source health changed between `failed` and `observing`, and it showed a rate-limit message on 2026-11-17.
+  - Fix: #1225, #1242, #1226
+- **[#987 Pull request Trigger events skip the assignee allowlist](https://github.com/audio-dog/cogwork/issues/987)** Class: C1. Opened 2026-11-18. Closed: 2026-11-20.
+  - Cause: Pull request Triggers did not apply the assignee allowlist, so the Follow-Up Workflow parked the pull requests of teammates.
+  - Wait: Not a wait. 145 pull requests were parked 309 times in about 13 minutes.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. Parks existed, but "The parks posted no comments".
+  - Fix: #996
+- **[#988 The assignee gate treats a failed lookup as "not assigned" and drops the event without a record](https://github.com/audio-dog/cogwork/issues/988)** Class: C10. Opened 2026-11-18. Closed: 2026-12-01.
+  - Cause: The assignee gate read a failed lookup as "not assigned" and dropped the event with no record.
+  - Wait: not stated (GRO-7022 was dropped on each poll while the Linear key was rate-limited)
+  - Who was able to correct it: engine for a condition, after the limit reset; nobody for an occurrence
+  - Seen in the UI: no. "The person sees no Run, no park, and no Attention entry."
+  - Fix: #1298
+- **[#989 Linear Trigger observation reads far more than it needs and uses up the hourly rate limit](https://github.com/audio-dog/cogwork/issues/989)** Class: C9. Opened 2026-11-18. Closed: 2026-11-19.
+  - Cause: The assignee gate read the full Workspace after each 60-second cache miss, and the first poll read all history, so the Linear hourly limit ran out two times.
+  - Wait: not stated
+  - Who was able to correct it: engine after the limit reset
+  - Seen in the UI: not stated
+  - Fix: #994
+- **[#990 A Plan-rejected park does not hold the item, so the same item parks again every few seconds](https://github.com/audio-dog/cogwork/issues/990)** Class: C13 (also C14). Opened 2026-11-18. Closed: 2026-12-04.
+  - Cause: A `PlanRejected` park was written again for each new revision of each item, and each attempt held a scheduler slot.
+  - Wait: Not a wait. 10 parks in less than one minute for colony PR 32547. 309 parks for 145 pull requests in about 13 minutes.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. The header showed "3 running" while "Live now" was empty.
+  - Fix: No linked PR. Closed 2026-12-04. The Skills cause went with #995 (inference).
+- **[#1013 PR #966 stopped getting follow-ups after a Run left a merge in its worktree](https://github.com/audio-dog/cogwork/issues/1013)** Class: C5. Opened 2026-11-18. Closed: 2026-12-01.
+  - Cause: A follow-up Run ended with a merge in progress, the next attempts failed in `prepareCheckout`, and a hand-back changed nothing.
+  - Wait: 2026-11-17: the Run failed at 10:42:30 and the item parked. A hand-back at 10:44:03 parked again at 10:45:04. A person ran `git merge --abort` at 10:52:46, and the item stayed parked.
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. Attention showed raw `Cause([Fail(WorktreeError: ...)])` text, and "Hand Back seemed to do nothing".
+  - Fix: #1022, #1023, #1028, #1180
+- **[#1014 A git operation that a Run leaves in its worktree blocks every later Run of the item](https://github.com/audio-dog/cogwork/issues/1014)** Class: C5. Opened 2026-11-18. Closed: 2026-11-19.
+  - Cause: Nothing owned the worktree state between Runs, so a git operation that one Run left blocked each later Run of the item.
+  - Wait: see #1013
+  - Who was able to correct it: agent after the fix (the next Run finishes or aborts the operation)
+  - Seen in the UI: see #1013
+  - Fix: #1022
+- **[#1015 A Run preparation failure that cannot clear on retry uses the attempt limit and parks with raw Cause text](https://github.com/audio-dog/cogwork/issues/1015)** Class: C2 (also C14). Opened 2026-11-18. Closed: 2026-11-18.
+  - Cause: The cut-over lost the rule "one attempt, then a hand-off" for a non-retryable preparation failure, so it failed three times in seconds and parked `Exhausted` with raw `Cause` text.
+  - Wait: three attempts "in a few seconds"
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly before the fix (raw `Cause` text). The fix added the park reason `WorktreeBlocked` with readable text.
+  - Fix: #1023
+- **[#1017 Hand Back on a WorktreeBlocked park clears it while the worktree is still blocked](https://github.com/audio-dog/cogwork/issues/1017)** Class: C14. Opened 2026-11-18. Closed: 2026-11-20.
+  - Cause: Hand Back on a `WorktreeBlocked` park cleared it while the cause was still there, so the item parked again.
+  - Wait: 10:44:03 to 10:45:04 in the #966 incident
+  - Who was able to correct it: only a person
+  - Seen in the UI: partly. "To the person, Hand Back did nothing."
+  - Fix: #1028
+- **[#1018 A retryable Harness failure retries on the next 5-second heartbeat, with no backoff](https://github.com/audio-dog/cogwork/issues/1018)** Class: C3 (not sure: an engine retry rule for a Harness failure). Opened 2026-11-18. Closed: 2026-11-30.
+  - Cause: A retryable Harness failure ran again on the next 5-second heartbeat with no backoff, so a rate limit can use three attempts in about 15 seconds.
+  - Wait: The next attempts came 7 and 4 seconds later in the #966 incident.
+  - Who was able to correct it: engine after the fix (a retry delay)
+  - Seen in the UI: not stated
+  - Fix: #1180
