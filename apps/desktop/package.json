@@ -39,13 +39,18 @@
     "@electron-toolkit/utils": "^4.0.0",
     "@react-hookz/web": "^26.1.0",
     "@remixicon/react": "^4.9.0",
+    "@shadcn/helpers": "0.3.0",
+    "@tanstack/ai-client": "1.5.0",
+    "@tanstack/ai-react": "1.4.0",
     "@tanstack/highlight": "catalog:",
     "@tanstack/markdown": "^0.0.13",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-router": "^1.170.32",
     "effect": "catalog:effect",
     "electron-log": "^5.2.0",
-    "electron-window-state": "^5.0.3"
+    "electron-window-state": "^5.0.3",
+    "katex": "0.19.1",
+    "pele": "1.13.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
