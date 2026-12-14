@@ -1,0 +1,68 @@
+/*
+ * PROTOTYPE — throwaway. The shimmer of the live rows of the work log of the chat home layout
+ * prototype (wayfinder ticket #1535). A copy of the `live-activity-focus` utilities in
+ * `apps/web/src/index.css` of t3code: a highlighted copy of the label moves under a soft mask, in
+ * 30 steps over 2.2 s. `ActivityShimmerOverlay` in `layout-prototype-work-log.tsx` uses it.
+ *
+ * Delete this file with the other layout-prototype files.
+ */
+
+@keyframes live-activity-focus {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes live-activity-focus-counter {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.live-activity-focus {
+  --live-activity-focus-width: 4.5rem;
+
+  right: auto;
+  left: calc(-1 * var(--live-activity-focus-width));
+  width: calc(100% + var(--live-activity-focus-width) + var(--live-activity-focus-width));
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    rgb(0 0 0 / 12%) 0.675rem,
+    rgb(0 0 0 / 55%) 1.575rem,
+    black 2.25rem,
+    rgb(0 0 0 / 55%) 2.925rem,
+    rgb(0 0 0 / 12%) 3.825rem,
+    transparent var(--live-activity-focus-width),
+    transparent 100%
+  );
+  mask-repeat: no-repeat;
+  animation: live-activity-focus 2.2s steps(30) infinite;
+}
+
+.live-activity-focus-counter {
+  width: 100%;
+  animation: live-activity-focus-counter 2.2s steps(30) infinite;
+}
+
+.live-activity-focus-aligned {
+  width: calc(100% - var(--live-activity-focus-width) - var(--live-activity-focus-width));
+  margin-inline-start: var(--live-activity-focus-width);
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .live-activity-focus {
+    animation: none;
+    opacity: 0;
+  }
+
+  .live-activity-focus-counter {
+    animation: none;
+  }
+}

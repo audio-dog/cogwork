@@ -1,0 +1,25 @@
+/*
+ * PROTOTYPE — throwaway. The paint of find in thread of the chat home layout prototype (wayfinder
+ * ticket #1535), with the colours of t3code (`index.css`, `t3-thread-find`). The find bar sets the
+ * ranges with the CSS Custom Highlight API, so the text of the timeline does not change.
+ *
+ * A bare `::highlight` rule makes every element compute a highlight style each time it restyles, so
+ * each rule is under the timeline.
+ *
+ * Delete this file with the other layout-prototype files.
+ */
+
+[data-thread-timeline] ::highlight(thread-find) {
+  color: oklch(0.216164 0.028283 77.423);
+  background-color: oklch(0.915 0.11 85);
+}
+
+.dark [data-thread-timeline] ::highlight(thread-find) {
+  color: oklch(0.970151 0 0);
+  background-color: oklch(0.55 0.1 85);
+}
+
+[data-thread-timeline] ::highlight(thread-find-active) {
+  color: oklch(0.216164 0.028283 77.423);
+  background-color: oklch(0.774202 0.151946 74.331);
+}
