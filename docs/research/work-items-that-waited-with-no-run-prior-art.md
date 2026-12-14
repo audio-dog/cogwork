@@ -36,22 +36,26 @@ disposition: _Prior art is a fact, not a decision_).
 ## The classes
 
 The maps use the maintainer's list from the ticket, C1 to C9, and three classes that the data added.
+The tickets added C13 to C15; they are not in the maps.
 The column "Data" gives the classes of this note that belong to each.
 
-| Class | In words                                                                                 | Data                   |
-| ----- | ---------------------------------------------------------------------------------------- | ---------------------- |
-| C1    | A defect in new engine code                                                              | W-03 (9 Parks), W-19   |
-| C2    | A change to one system that stopped admission in a different system                      | W-01, W-03, W-11, W-18 |
-| C3    | A Park for an environment fault: the sandbox, a dependency install, a Harness stop       | W-02, W-03, W-04, W-05 |
-| C4    | An agent that reported an unmet precondition, or asked a person to act, and did no more  | W-10, W-14             |
-| C5    | A branch that a different worktree used, or a worktree that diverged                     | W-06, W-07, W-08       |
-| C6    | A pull request whose base changed                                                        | W-09                   |
-| C7    | A Claim that no job held                                                                 | W-12                   |
-| C8    | A Trigger revision that the engine recorded as processed while the condition stayed true | W-14, W-15             |
-| C9    | A poll that was slow or stopped                                                          | W-13                   |
-| C10   | A gate that drops the item before the engine observes it                                 | W-16                   |
-| C11   | The daemon did not run                                                                   | W-17                   |
-| C12   | A condition that the agent cannot clear starts a Run again and again                     | W-14                   |
+| Class | In words                                                                                 | Data                 |
+| ----- | ---------------------------------------------------------------------------------------- | -------------------- |
+| C1    | A defect in new engine code                                                              | W-03 (9 Parks), W-19 |
+| C2    | A change to one system that stopped admission in a different system                      | W-01, W-03, W-18     |
+| C3    | A Park for an environment fault: the sandbox, a dependency install, a Harness stop       | W-02 to W-05, W-11   |
+| C4    | An agent that reported an unmet precondition, or asked a person to act, and did no more  | W-10, W-14           |
+| C5    | A branch that a different worktree used, or a worktree that diverged                     | W-06, W-07, W-08     |
+| C6    | A pull request whose base changed                                                        | W-09                 |
+| C7    | A Claim that no job held                                                                 | W-12                 |
+| C8    | A Trigger revision that the engine recorded as processed while the condition stayed true | W-14, W-15           |
+| C9    | A poll that was slow or stopped                                                          | W-13                 |
+| C10   | A gate that drops the item before the engine observes it                                 | W-16                 |
+| C11   | The daemon did not run                                                                   | W-17                 |
+| C12   | A condition that the agent cannot clear starts a Run again and again                     | W-14                 |
+| C13   | Scheduler slots or the daily budget used by work that cannot start                       | tickets only         |
+| C14   | A Park that stayed after its cause was gone, or that had a wrong reason                  | W-11, tickets        |
+| C15   | A Run record or the UI showed a state that was not true                                  | tickets only         |
 
 ## The map
 

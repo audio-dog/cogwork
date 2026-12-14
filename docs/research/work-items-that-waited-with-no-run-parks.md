@@ -25,7 +25,7 @@ store. Wait times are from the Park to the hand back or the next Claim.
 | W-08 | A Git operation in progress, or a second writer on the branch   | 5     | 2    | 4     | 22.5 h      | 47.7 h       | 1           | person 3, engine 1  |
 | W-09 | The base of a pull request changed (`Exhausted`, `WriteFailed`) | 8     | 7    | 7     | 27 min      | 2.0 h        | 5           | engine 3            |
 | W-10 | The agent stopped and gave a reason (`Stuck`)                   | 27    | 18   | 26    | 17.7 h      | 6.2 d        | 9           | person 16, engine 2 |
-| W-11 | The published Workflow lost the Operation (`MissingOperation`)  | 10    | 0    | 10    | 10 min      | 2.4 h        | 1           | person 9            |
+| W-11 | A readiness failure, parked as `MissingOperation`               | 10    | 0    | 10    | 10 min      | 2.4 h        | 1           | person 9            |
 | —    | Not a fault: `Cancelled` 3, `NoWorkspaceRecognized` 1           | 4     | 3    | 4     | —           | —            | —           | —                   |
 
 Total: 543 Parks, 80 of them in the last 14 days. Without W-01, a Park was made 119 times in 37 days.
@@ -36,8 +36,10 @@ Total: 543 Parks, 80 of them in the last 14 days. Without W-01, a Park was made 
   418 were on Colony pull requests. **[R]**
 - The reason on each: "cursor does not project Skills, so it cannot supply the required Skill". The
   Operation required a Skill, and the Harness of the Operation was Cursor. **[R]**
-- 165 of the 170 items got no Claim after that. **[R]** The Trigger was new on that Workspace, so the
-  engine admitted each old comment and each old failed check of each open pull request. **[I]**
+- 165 of the 170 items got no Claim after that. **[R]**
+- Two tickets give the cause. A new check rejected each Run Plan whose Harness does not project Skills
+  ([#985](https://github.com/audio-dog/cogwork/issues/985)). And the pull request Triggers did not apply the assignee allowlist, so the
+  follow-up Workflow observed the pull requests of each teammate ([#987](https://github.com/audio-dog/cogwork/issues/987)). **[D]**
 - This is the maintainer's class "a change to one system that stopped admission in a different system".
 - Only a person was able to correct it. The person saw the reason, but as 424 Parks.
 
@@ -63,8 +65,8 @@ Total: 543 Parks, 80 of them in the last 14 days. Without W-01, a Park was made 
 - **W-06.** `fatal: '<branch>' is already used by worktree at …`. In 9 of 10 the other worktree was a
   worktree of the maintainer's editor (7) or the main checkout (2). **[R]** 5 Parks were never cleared.
 - **W-07.** 15 Parks on 2026-12-08: one at 16:07 and 14 between 19:25 and 19:44, all on the pull
-  requests of one Colony stack. A person handed back 14 of them. **[R]** A rewrite of the stack on
-  GitHub moved each remote branch. **[I]**
+  requests of one Colony stack. A person handed back 14 of them. **[R]** A teammate rebased the stack
+  and force pushed each branch ([PR #1686](https://github.com/audio-dog/cogwork/pull/1686)). **[D]**
 - **W-08.** "branch 947 has a merge in progress" twice on Cw pull request 966 (47.7 hours), a locked
   `.git/config` once (22.5 hours), and two `Stuck` Parks where the agent found a person at work on the
   same branch. **[R]**
@@ -96,11 +98,14 @@ act, and did no more", in the cases where the agent set `stuck: true`.
   the precondition became true. A person handed it back with the note "The prerequisites are on main
   now". **[R]**
 
-## W-11: the published Workflow lost the Operation
+## W-11: a readiness failure, parked as `MissingOperation`
 
-- 8 of the 10 Parks are at 2026-11-04 17:06, the first minute of the store. **[R]** A new revision of
-  the Workflow had no Operation with the old id, so each item in progress parked. **[I]**
-- A person handed back 9 of them in about 10 minutes.
+- 8 of the 10 Parks are at 2026-11-04 17:06. **[R]** The Claude Code login expired, the Harness preflight
+  failed, and the engine parked each item with the reason `MissingOperation`. A new login did not
+  bring the items back ([#892](https://github.com/audio-dog/cogwork/issues/892)). **[D]**
+- The Park of 2026-11-11 22:03 came from a network loss of 13 minutes ([#935](https://github.com/audio-dog/cogwork/issues/935)). **[D]**
+- The Park gave a wrong reason: "The published Workflow no longer has this Operation". A person handed
+  back 9 of the 10, most in about 10 minutes.
 
 ## What a hand back shows
 

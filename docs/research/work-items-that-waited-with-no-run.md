@@ -42,7 +42,7 @@ data added.
 | W-08 | A Git operation in progress, or a second writer on the branch | C5     | 5 Parks, 4 items                      | 47.7 h       | only a person              | yes                      |
 | W-09 | The base of a pull request changed                            | C6     | 8 Parks, 7 items                      | 2.0 h        | the engine, or a person    | yes                      |
 | W-10 | The agent stopped and gave a reason (`stuck: true`)           | C4     | 27 Parks, 26 items                    | 6.2 d        | only a person              | yes                      |
-| W-11 | The published Workflow lost the Operation                     | C2     | 10 Parks, 10 items                    | 2.4 h        | only a person              | yes                      |
+| W-11 | A readiness failure, parked as `MissingOperation`             | C3     | 10 Parks, 10 items                    | 2.4 h        | only a person              | a wrong reason           |
 | W-12 | A Claim that no job held                                      | C7     | 5 Claims, one incident                | 19.3 h       | the engine (now it does)   | no                       |
 | W-13 | A Run that started late                                       | C9     | 194 of 396 events over 5 minutes      | days         | the engine                 | only while it waited     |
 | W-14 | A Run that ended as `succeeded` with the condition still true | C4, C8 | 18 of 41 failed-check Runs, in 9 days | not ended    | only a person              | no                       |
@@ -58,7 +58,9 @@ data added.
 - [The classes that have a Park](./work-items-that-waited-with-no-run-parks.md) (W-01 to W-11)
 - [The classes that have no record](./work-items-that-waited-with-no-run-no-record.md) (W-12 to W-19)
 - [What a person saw](./work-items-that-waited-with-no-run-what-a-person-saw.md)
-- [Prior art](./work-items-that-waited-with-no-run-prior-art.md), in 8 files
+- [The tickets](./work-items-that-waited-with-no-run-tickets.md): 123 cases from the issues and the
+  pull requests, in 9 files
+- [Prior art](./work-items-that-waited-with-no-run-prior-art.md), in 9 files
 
 ## Facts that apply to more than one class
 
@@ -83,6 +85,29 @@ data added.
 7. **Some Runs have no work.** 67 of 167 follow-up Runs that succeeded made no commit. Most of them
    came from one comment each, in groups of 4 to 6 Runs in 5 minutes on one pull request. **[R]** They
    are not a wait, but they fill the Feed.
+
+## What the tickets add
+
+A research agent read 148 issues and 17 pull request bodies. All of this section is **[D]**; the
+detail is in [the tickets](./work-items-that-waited-with-no-run-tickets.md).
+
+- **The classes come back after a fix.** A Claim that no job holds: 4 times before the fix that frees
+  it on each heartbeat. A worktree that a Run left in a Git operation: 3 times. Scheduler slots or the
+  daily budget used by work that cannot start: 5 times. The cost of a poll: with each new reader (ADR
+  0046, "Seven tickets fixed one reader each"). pnpm in the sandbox: 5 times.
+- **The long waits are the ones with no record.** The four waits of 15 hours or more in the tickets
+  (#1668, #1177, #1033, #641) had no Park, and the item was in no list.
+- **A person found the cause outside the UI.** Of 116 cases with a cause, the UI showed the real
+  reason in 6, part of it in 35, and nothing in 54. Only a person was able to correct 71.
+- **Three more classes.** Slots or budget used by work that cannot start (C13), a Park that stayed
+  after its cause was gone or that had a wrong reason (C14), and a Run record or a UI state that was
+  not true (C15). The 37 days of the store show C14 in W-11. They do not show C13 as a count, because
+  the store does not record why a slot was in use.
+- **An instruction is a probable source of W-14.** PR #1232 (2026-11-30) tells the follow-up agent, for
+  a failure that occurs only in CI, to "push the merge of main, or speak and ask for a re-run". That
+  is an inference of the research agent.
+- **The surface for a wait came after the worst case.** The Queued and Waiting groups of the Feed were
+  built after a wait of 21 hours (#1177). An item with a processed revision is in neither group.
 
 ## Not answered
 

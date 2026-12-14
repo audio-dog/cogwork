@@ -36,18 +36,18 @@ daemon stops. **[S]**
 
 ## Each class against the question "did a person see the reason?"
 
-| Class                                                       | A reason on a surface that lasts         | Without a query of the Control store |
-| ----------------------------------------------------------- | ---------------------------------------- | ------------------------------------ |
-| W-01 to W-11: each class that has a Park                    | Yes, the Park                            | Yes                                  |
-| W-03, W-04: a dependency install, a Harness stop            | Yes, but the raw error, not the cause    | Partly                               |
-| W-12: a Claim that no job held                              | No. The item looks like work in progress | No                                   |
-| W-13: a Run that started late                               | No. The queue reason is in memory        | Only while the wait lasted           |
-| W-14: a Run that ended as `succeeded`, condition still true | No. The Feed shows a Run that succeeded  | No                                   |
-| W-15: a revision recorded as processed hides an event       | No                                       | No                                   |
-| W-16: a gate that drops the item before observation         | No. The item has no row                  | No, and a query finds nothing also   |
-| W-17: the daemon did not run                                | No                                       | No                                   |
-| W-18: a Workflow that a person switched off or replaced     | Only the Park of the old Workflow        | Partly                               |
-| W-19: a check inside the engine failed                      | Only the desktop log                     | No                                   |
+| Class                                                                       | A reason on a surface that lasts                        | Without a query of the Control store |
+| --------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------ |
+| W-01 to W-11: each class that has a Park                                    | Yes, the Park                                           | Yes                                  |
+| W-03, W-04, W-11: a dependency install, a Harness stop, a readiness failure | Yes, but the raw error or a wrong reason, not the cause | Partly                               |
+| W-12: a Claim that no job held                                              | No. The item looks like work in progress                | No                                   |
+| W-13: a Run that started late                                               | No. The queue reason is in memory                       | Only while the wait lasted           |
+| W-14: a Run that ended as `succeeded`, condition still true                 | No. The Feed shows a Run that succeeded                 | No                                   |
+| W-15: a revision recorded as processed hides an event                       | No                                                      | No                                   |
+| W-16: a gate that drops the item before observation                         | No. The item has no row                                 | No, and a query finds nothing also   |
+| W-17: the daemon did not run                                                | No                                                      | No                                   |
+| W-18: a Workflow that a person switched off or replaced                     | Only the Park of the old Workflow                       | Partly                               |
+| W-19: a check inside the engine failed                                      | Only the desktop log                                    | No                                   |
 
 ## Three facts from the hand backs
 
