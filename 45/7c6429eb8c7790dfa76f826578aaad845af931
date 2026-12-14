@@ -1,0 +1,43 @@
+docs/research/work-items-that-waited-with-no-run-tickets-cases-1.md
+  s_1835fcd34e6d23::t_2e7a74b726bad7 1-180
+docs/research/work-items-that-waited-with-no-run-tickets-cases-2.md
+  s_1835fcd34e6d23::t_52a3af6856ff30 1-174
+docs/research/work-items-that-waited-with-no-run-tickets-cases-3.md
+  s_1835fcd34e6d23::t_97e03c6e10ee7a 1-186
+docs/research/work-items-that-waited-with-no-run-tickets-cases-4.md
+  s_1835fcd34e6d23::t_2a9bf95bfee7c4 1-186
+docs/research/work-items-that-waited-with-no-run-tickets-cases-5.md
+  s_1835fcd34e6d23::t_e5f1f8f89836c4 1-42
+docs/research/work-items-that-waited-with-no-run-tickets-patterns-1.md
+  s_1d4642143a3809::t_c0c7944120f574 1-31
+docs/research/work-items-that-waited-with-no-run-tickets-patterns-2.md
+  s_1d4642143a3809::t_f22134cd01d7d4 1-30
+docs/research/work-items-that-waited-with-no-run-tickets-quotes.md
+  s_1d4642143a3809::t_aba34888497c7a 1-35
+docs/research/work-items-that-waited-with-no-run-tickets.md
+  s_1835fcd34e6d23::t_40aa2645579890 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "457c6429eb8c7790dfa76f826578aaad845af931",
+  "prompts": {},
+  "sessions": {
+    "s_1835fcd34e6d23": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dbfc7741-be16-453a-a036-07f001db3266",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_1d4642143a3809": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "32235ec1-0ce8-4392-bfcf-9fd810b197da",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
