@@ -19,6 +19,10 @@
   [0019](../../packages/engine/docs/adr/0019-full-runs-act-on-github-with-the-connection-token.md).
   Each one has a dated note. The mechanisms that they describe stay on `main` until the ticket that
   replaces a mechanism closes.
+- **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
+  (2026-12-14). Decision 3 gets a narrower meaning: what the Engine does after a Run becomes work
+  that the agent does during the Run. The agent uses a general tool first (`gh`, or the MCP server
+  of the vendor), and a Cogwork Tool only for what Cogwork alone can do or know.
 
 ## Context
 

@@ -6,6 +6,8 @@ Accepted. Amended by ADR [0044](./0044-a-blocked-work-item-starts-on-the-stack-o
 
 Amended by ADR [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md) (2026-12-09): what the Engine does after a Run becomes a Tool that the agent calls during the Run. The Action plan stays on `main` until [#1527](https://github.com/audio-dog/cogwork/issues/1527) decides what replaces Output actions.
 
+Replaced by ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) (2026-12-14): Output actions, the Action plan and the Action entries go. The agent does each write during the Run, with `gh`, the MCP server of the vendor, or a Cogwork Tool. Cogwork keeps no write key and no marker. The mechanism stays on `main` until the build ticket that deletes it closes.
+
 ## Context
 
 A Workflow Run can finish its reasoning before an output write fails. Running the agent again can produce different text or repeat writes. Tracker retries also need stable targets and identities across daemon restarts.

@@ -16,6 +16,11 @@
   [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md),
   [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md) and
   [0053](./0053-the-end-of-a-turn-is-not-the-end-of-the-work.md).
+- **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
+  (2026-12-14). The merge Tool and the review Tool go: an agent merges a pull request and submits a
+  review with `gh`, so the Permission mode of the thread applies to them on each Harness, and the
+  consequence "the merge Tool and the shell differ on Claude" goes. The checks inside a Cogwork
+  Tool stand for the Tools that stay.
 - **Changes:** the glossary terms **Tool gate** and **Subagent runner**. Their entries have a dated
   note. Each mechanism stays on `main` until the build ticket that deletes it closes.
 
