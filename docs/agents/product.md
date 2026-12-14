@@ -95,8 +95,11 @@ that a Workflow cannot make alone. For that unattended work the app informs and 
 does not gate.
 
 **Agent-driven Workflows** — a Trigger starts an agent that has instructions and Tools. What the
-engine did after a Run becomes a Tool that the agent calls during the Run, so the agent sees a
-failure and can correct it. The person sees what an agent can do. A person, or the chat agent,
+engine did after a Run, the agent does during the Run, so the agent sees a failure and can correct
+it. The agent uses a general tool first, such as `gh` or the MCP server of a vendor, and a Cogwork
+Tool only for what cogwork alone can do or know
+(ADR [0057](../adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)). The person
+sees what an agent can do. A person, or the chat agent,
 writes a Workflow in a chat-like editor. An agent can start another thread, send it a message, and
 read its result, through Tools.
 
