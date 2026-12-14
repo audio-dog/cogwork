@@ -1,0 +1,24 @@
+packages/contracts/GLOSSARY-configuration.md
+  s_b8f87f7e916c7a::t_32c55be40f20a5 9
+packages/contracts/GLOSSARY-runs.md
+  s_b8f87f7e916c7a::t_b3b174a5caf41e 24
+  s_b8f87f7e916c7a::t_98ec5409670a77 33
+packages/engine/GLOSSARY-runs.md
+  s_b8f87f7e916c7a::t_f10a7361180a51 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d7d310c8836360b4e96c24acd665263714bc9b74",
+  "prompts": {},
+  "sessions": {
+    "s_b8f87f7e916c7a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "184ee5c3-3e31-4b02-8b4a-29e0514e7536",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
