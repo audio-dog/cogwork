@@ -1,0 +1,25 @@
+docs/adr/0020-telemetry-is-local-first-in-its-own-store.md
+  s_b8f87f7e916c7a::t_7b79923544ba82 5-8
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_b8f87f7e916c7a::t_82f128028bd156 16-20
+docs/adr/0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md
+  s_b8f87f7e916c7a::t_840331df72040f 1-174
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_b8f87f7e916c7a::t_bdbc791af87f80 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e7529674e67b70cb976507fdf899bd139f457df5",
+  "prompts": {},
+  "sessions": {
+    "s_b8f87f7e916c7a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "184ee5c3-3e31-4b02-8b4a-29e0514e7536",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
