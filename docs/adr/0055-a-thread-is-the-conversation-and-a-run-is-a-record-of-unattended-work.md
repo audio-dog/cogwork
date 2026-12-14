@@ -13,6 +13,11 @@
   [0002](../../packages/engine/docs/adr/0002-restart-recovery-resumes-sessions.md) (what a daemon
   restart does to a Run), and ADR 0053 in one word (the activity is a value of a thread). Each one
   has a dated note.
+- **Amended by:** ADR
+  [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md)
+  (2026-12-14). A turn can have more than one operation of the package, and the id of the turn is
+  the id of the first one. Cogwork reads the facts of a turn from the events that the package
+  documents as its wire protocol.
 - **Changes:** the glossary terms **Run**, **Run ledger**, **Session**, **Interrupted / crashed**,
   **Lineage** and **Replacement Run**. Each entry has a dated note. The mechanism stays on `main`
   until the build ticket that replaces it closes.

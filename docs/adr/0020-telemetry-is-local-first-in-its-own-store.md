@@ -2,6 +2,10 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-01
+- **Amended by:** ADR
+  [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md)
+  (2026-12-14). The Thread store is a second database file beside the Control store, and it holds
+  records. The telemetry store stays the only store that is safe to delete.
 
 ## Context
 
