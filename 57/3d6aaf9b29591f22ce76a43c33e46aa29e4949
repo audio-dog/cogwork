@@ -1,0 +1,31 @@
+docs/adr/0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md
+  s_ae084749937078::t_e6a0f811f9dc25 19-23
+docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md
+  s_ae084749937078::t_12fd3e250369e7 16-21
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_ae084749937078::t_d8e11b0b0ffc29 1-178
+docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md
+  s_ae084749937078::t_c77d02e181757b 17-19
+docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md
+  s_ae084749937078::t_6068edc88b9faf 22-25
+docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md
+  s_ae084749937078::t_f1c988eabf9c1a 19-24
+docs/adr/0035-freeze-output-actions-before-writing.md
+  s_ae084749937078::t_58230018caba13 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "573d6aaf9b29591f22ce76a43c33e46aa29e4949",
+  "prompts": {},
+  "sessions": {
+    "s_ae084749937078": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "90588f98-6c22-4292-9e12-9f69af532368",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
