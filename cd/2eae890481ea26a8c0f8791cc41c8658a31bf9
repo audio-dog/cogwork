@@ -1,0 +1,27 @@
+docs/research/work-items-that-waited-with-no-run-no-record.md
+  s_1835fcd34e6d23::t_7f40902069cc95 18-20,44,46-48,72-73,93-95,116-117
+docs/research/work-items-that-waited-with-no-run-parks.md
+  s_1835fcd34e6d23::t_aa17336e2cde5a 28,39-42,68-69,101,103-108
+docs/research/work-items-that-waited-with-no-run-prior-art.md
+  s_1835fcd34e6d23::t_da49e88a5c3d43 39,42-58
+docs/research/work-items-that-waited-with-no-run-what-a-person-saw.md
+  s_1835fcd34e6d23::t_9fed8db3fbdfe6 39-50
+docs/research/work-items-that-waited-with-no-run.md
+  s_1835fcd34e6d23::t_09949a5ce4868f 45,61-63,89-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cd2eae890481ea26a8c0f8791cc41c8658a31bf9",
+  "prompts": {},
+  "sessions": {
+    "s_1835fcd34e6d23": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dbfc7741-be16-453a-a036-07f001db3266",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
