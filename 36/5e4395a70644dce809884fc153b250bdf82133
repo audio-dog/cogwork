@@ -1,0 +1,25 @@
+packages/contracts/GLOSSARY.md
+  s_c4de825f05c658::t_0968ca85a24641 16
+packages/contracts/GLOSSARY-operations.md
+  s_c4de825f05c658::t_adf385b9e067a7 23
+docs/adr/0061-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_c4de825f05c658::t_240fd05af6e4cf 75-79
+packages/contracts/GLOSSARY-configuration.md
+  s_c4de825f05c658::t_2c074f9e75f5c2 10,20,34,60,67,85-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "365e4395a70644dce809884fc153b250bdf82133",
+  "prompts": {},
+  "sessions": {
+    "s_c4de825f05c658": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "05a6e258-0789-4302-9eae-22725f309b90",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
