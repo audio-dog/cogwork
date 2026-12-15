@@ -1,0 +1,19 @@
+packages/engine/docs/adr/0008-assignee-ownership-gate.md
+  s_0c4420d4d8bdbf::t_45d5dfd8ac811f 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "de3c109719a86e7428087aadf3eab44f4070a54b",
+  "prompts": {},
+  "sessions": {
+    "s_0c4420d4d8bdbf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aea481e9-1d91-4ba3-9dec-389c74e3e9a4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
