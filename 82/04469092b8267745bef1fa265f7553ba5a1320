@@ -1,0 +1,19 @@
+docs/adr/0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md
+  s_d3b5456f0987c1::t_8ced5bb5d2c75b 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8204469092b8267745bef1fa265f7553ba5a1320",
+  "prompts": {},
+  "sessions": {
+    "s_d3b5456f0987c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5224fdc4-f10b-4dee-8134-b1b006b276b0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
