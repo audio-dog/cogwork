@@ -1,0 +1,21 @@
+docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md
+  s_edcb808bb272cc::t_21ffc149ebe98a 20-22
+docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md
+  s_edcb808bb272cc::t_e1a6de992629e5 14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e059fb82a903551e23d1c5bb7fdbfba38d394de2",
+  "prompts": {},
+  "sessions": {
+    "s_edcb808bb272cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9bfb4cb2-c334-4e55-9ad5-59bf59dbd607",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
