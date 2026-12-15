@@ -127,3 +127,12 @@ a Harness applies the configuration that it finds in the Project folder by its o
 Hook or an MCP server in the native configuration of a Harness can start a process. The offer rule
 of this ADR stays for the contributions and the settings file of Cogwork (ADR
 [0050](./0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md)).
+
+## Amendment (2026-12-15) — a setting has a definition, and its value is in a file
+
+ADR [0062](./0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md) changes where a setting is. Each setting has one Setting definition, which names
+the Scopes that can hold it, so the two scope tables of this ADR become data of the definitions. The
+value is in a Settings file, not in a row of the Control store. The direction of this ADR stays, and
+the maintainer confirmed it for the settings file of the Project folder: that file has priority over
+the machine value, and the value that a person sets for the Project in the app has priority over the
+file. The offer rule stays.

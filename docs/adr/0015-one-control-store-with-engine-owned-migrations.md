@@ -11,6 +11,7 @@
 - **Amended:** 2026-12-10 — the Data folder is sorted by kind, see [Amendment](./0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md#amendment-2026-12-10--the-data-folder-is-sorted-by-kind)
 - **Amended by:** ADR [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md) (2026-12-14) — the Thread store, `threads.db`, is a second database file for records, and the run-event retention goes with the Run ledger
 - **Amended by:** ADR [0060](./0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) (2026-12-15) — the Data folder gets one more place for files that the person writes: `scratch/`, with one folder for each thread that has no Project. `workspaces/` becomes `projects/`
+- **Amended by:** ADR [0062](./0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md) (2026-12-15) — the Control store holds no setting. Each setting is in a Settings file, and a person can edit that file by hand. The install records, the Connection records and the bindings of a Project stay in the Control store.
 
 - [Context](./0015-one-control-store-with-engine-owned-migrations-context.md)
 - [Decision](./0015-one-control-store-with-engine-owned-migrations-decision.md)
