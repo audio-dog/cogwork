@@ -1,5 +1,7 @@
 # The assignee allowlist gates eligibility as a passive precondition
 
+Amended by ADR [0059](../../../../docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md) (2026-12-15). The gate still only declines, and it still posts nothing. When a person asks why a Work item gets no Run, Cogwork reads that item and gives the reason of the gate.
+
 The daemon picks up any issue carrying `ready-for-agent` (or `needs-triage`, or a daemon-owned PR). That is fine when one person owns the backlog. It breaks the moment a shared team adopts the same labels: onboarding `colony`'s Growth team means other engineers use `ready-for-agent` for their own tickets, and the daemon would happily claim work that was never meant for it — stepping on people who share the tracker.
 
 We gate eligibility on an **assignee allowlist**. A workspace may set `issueTracker.assigneeAllowlist` to a non-empty list of tracker-native identities (GitHub logins, Linear user UUIDs). When set, `classify` drops any observed item whose assignees don't intersect the list — across _every_ stage and bucket, not just `implement`. When absent, the gate is off and behavior is exactly as before, so no existing single-owner workspace changes. Both adapters now fetch assignees (GitHub's many, Linear's one) and carry them onto the observed item, even though only `colony` uses the gate today — so a future shared GitHub workspace can't silently pick up everyone's tickets for lack of the data.
