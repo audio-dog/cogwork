@@ -1,0 +1,21 @@
+docs/adr/0049-a-project-is-a-folder-with-one-or-more-repositories.md
+  s_2ad6a98cd5768e::t_7d8374e0b440bf 12-17
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_2ad6a98cd5768e::t_039bc787f1f113 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f4194835aa2004180f1a4a923b15f7d804def055",
+  "prompts": {},
+  "sessions": {
+    "s_2ad6a98cd5768e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "55907a16-2258-48a8-bbd4-30493ea7640e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
