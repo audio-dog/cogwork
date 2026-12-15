@@ -66,7 +66,8 @@ Three more things that the adapter needs:
 
 - **A child process that the sandbox starts.** The SDK runs the agent loop in the process that loads
   it. See [the cost](./cursor-sdk-live-turn-cost.md). The requests of the custom tool go from the
-  child to the adapter, and the answers go back. Not run.
+  child to the adapter, and the answers go back. **Ran on 2026-12-15**: see
+  [the child process](./cursor-sdk-live-turn-child-process.md).
 - **A mark for a tool call that a steer stopped.** The SDK reports it as a success with exit code 0
   [R, cases 1 and 2]. The adapter knows when it gave each steer. Without a mark, the chat shows a
   success for a command that did not finish. The rule for the mark is not designed here.
@@ -83,8 +84,9 @@ applies to Cursor as it applies to Codex and Claude Code.
 
 - The Cursor test makes no change to the contents of the patches.
 - The place of the Cursor work is Cogwork only. It adds nothing to the pull request.
-- The Cursor adapter does not need the `onStdin` option of the `@tanstack/ai-sandbox` patch [S]. One
-  condition is not proven: the child process through `sandbox.process.spawn`.
+- The Cursor adapter does not need the `onStdin` option of the `@tanstack/ai-sandbox` patch. The
+  condition, the child process through `sandbox.process.spawn`, is proven [R, 2026-12-15]. After the
+  three moves, Cogwork has no user of the option.
 - The gap "an approval wait shows as a wait of the kind `question`" shows on Cursor also [R].
 - A new gap: the contract has no word for a steer that the service takes as a follow-up run
   (`queued`) [S].
@@ -115,24 +117,27 @@ applies to Cursor as it applies to Codex and Claude Code.
 **[Grill: Tools, and what replaces Output actions](https://github.com/audio-dog/cogwork/issues/1527).**
 "Ask the person" is a Tool that Cogwork needs for Cursor. The SDK takes a Tool as a callback in the
 host process (`customTools`), or as an MCP server (`mcpServers`) [S]. The types say that a custom tool
-never asks for an approval. Which route carries the Cogwork Tools on this Harness is not tested.
+never asks for an approval. The two routes ran on 2026-12-15 [R]. With the sandbox of the SDK on, the
+SDK refused each call to the MCP server, and the custom tool ran. See
+[the child process](./cursor-sdk-live-turn-child-process.md).
 
 **[Grill: the test set that each Harness must pass](https://github.com/audio-dog/cogwork/issues/1531).**
 The 17 cases are a start for Cursor. The fake for this Harness replaces a module, not a CLI on `PATH`.
 
 ## Not verified
 
-- **The SDK in a child process that the sandbox starts**, with the steer, the cancel, and the question
-  across the process boundary. This is the first thing to prove before the build. The ticket
-  [Prototype the Cursor SDK in a child process that the sandbox starts](https://github.com/audio-dog/cogwork/issues/1705)
-  holds it.
-- **Cogwork Tools on the SDK**: through the Tool bridge as an MCP server, or as custom tools.
+- The first two items of this list ran on 2026-12-15, in the ticket
+  [Prototype the Cursor SDK in a child process that the sandbox starts](https://github.com/audio-dog/cogwork/issues/1705):
+  the SDK in a child process that the sandbox starts, and a Cogwork Tool on the SDK. See
+  [the child process](./cursor-sdk-live-turn-child-process.md), which has its own list of what is not
+  verified.
 - **Instructions, Skills, Subagents, structured output, and the model list on the SDK.** The earlier
   research read them in the types. No case of this ticket used them.
 - **A steer that the service does not deliver, a steer during a wait, and many steers.**
 - **The default time limit of a hook, a hook that fails, and a hook for a tool call of a Subagent or
   of an MCP server.**
 - **The source of the 114 Skills** that the SDK loaded with `settingSources: ["project"]`.
-- **A resume in a new process** (`Agent.resume`), and what a daemon restart does to a run.
-- **`@cursor/sdk` 1.5.6**, and Windows and Linux.
+- **What a daemon restart does to a run.** A resume in a new process (`Agent.resume`) ran on
+  2026-12-15.
+- **Windows and Linux.** `@cursor/sdk` 1.6.0 ran on 2026-12-15, for the cases of the child process.
 - **A free Cursor account.**

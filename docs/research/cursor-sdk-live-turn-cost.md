@@ -39,7 +39,8 @@ are those of [what ran](./cursor-sdk-live-turn-proof.md).
   lines: the prompt, the steers, the cancel, the events, and the requests of the custom tool and the
   hook. t3code does this with a worker process: `CursorAgentSdkWorker.ts` (663 lines),
   `CursorAgentSdkWorkerProtocol.ts` (330 lines) and `CursorAgentSdkProcessRunner.ts` (1,194 lines)
-  [S]. **Not run.** It is the largest part that this ticket did not prove.
+  [S]. **Ran on 2026-12-15**, with a program of 247 lines: see
+  [the child process](./cursor-sdk-live-turn-child-process.md).
 - **The sign-in.** A browser sign-in and a pasted key, in the Credential store. See
   [the sign-in](./cursor-sdk-live-turn-sign-in.md).
 - **The fake and the tests.** `fake-cursor-agent.mjs` (161 lines) speaks ACP. A fake for the SDK
@@ -63,7 +64,7 @@ bounds the design**).
 | ------------------------------------------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `@tanstack/ai` (the `LiveTurn` contract)                                  | Yes, for a live turn. No, for a turn with no person. | [R] The cases with it. A turn with no patch was not run for Cursor: see the note below. |
 | `@tanstack/ai-harness` (the session gives steers and waits to an adapter) | Yes, for a live turn through a session.              | [R]                                                                                     |
-| `@tanstack/ai-sandbox` (the `onStdin` option of `spawnNdjson`)            | **No.**                                              | [S] The probe does not call `spawnNdjson`. See the note below.                          |
+| `@tanstack/ai-sandbox` (the `onStdin` option of `spawnNdjson`)            | **No.**                                              | [R, 2026-12-15] The child process ran on the published package, which has no `onStdin`. |
 | `@tanstack/ai-claude-code`                                                | No.                                                  | It is not a part of this adapter.                                                       |
 | A patch to `@cursor/sdk`                                                  | **No.**                                              | [R] Each case ran on the published 1.5.5.                                               |
 
@@ -71,13 +72,14 @@ bounds the design**).
   move removes a dependency and no patch.
 - **The contract did not change.** The probe uses `onSteer` and `request` of `LiveTurn` as the patch
   ticket made them.
-- **The `@tanstack/ai-sandbox` patch has no user after the three moves** [I]. The Claude Code note
-  and the Codex note report the same for their adapters. One condition: the child process of the
-  Cursor adapter needs an open stdin. The Codex adapter gets one from `sandbox.process.spawn` of the
-  published package [R, the Codex note]. The Cursor adapter can use the same call. Not run for Cursor.
-- **The move does not depend on the patches** [I]. An adapter that does not find `getLiveTurn` runs a
-  turn with no person on the published packages: the Codex probe ran that. The Cursor probe imports
-  `getLiveTurn` directly, so it did not run on a package with no patch.
+- **The `@tanstack/ai-sandbox` patch has no user after the three moves.** The Claude Code note and
+  the Codex note report the same for their adapters. The condition was an open stdin for the child
+  process of the Cursor adapter. **Confirmed on 2026-12-15** [R]: the child process ran through
+  `sandbox.process.spawn` of the published package. See
+  [the child process](./cursor-sdk-live-turn-child-process.md).
+- **The move does not depend on the patches.** An adapter that does not find `getLiveTurn` runs a
+  turn with no person on the published packages. **Ran on 2026-12-15** [R]: five cases of the child
+  process passed on the published packages with no patch.
 
 ## The patch of t3code to the SDK
 
@@ -98,7 +100,10 @@ package.
 
 ## The SDK versions
 
-- **1.5.5** is the version of each run. t3code pins it.
+- **1.5.5** is the version of each run of 2026-12-09. t3code pins it.
+- **1.6.0** came out on 2026-12-12. The cases of the child process passed on it on 2026-12-15 [R].
+  The cases of 2026-12-09 that the child process does not have (the hook, the sandbox, the question
+  tool of the agent) did not run on it.
 - **1.5.6** came out on 2026-12-08. The release-age gate of pnpm does not permit it yet. Only its
   types were read [S]:
   - No callback for an approval or a question. `answerLocalInteractionQuery` has the same parameters.

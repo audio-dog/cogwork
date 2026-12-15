@@ -20,7 +20,8 @@ not run: it had no credential. This ticket added the credential, the waits, and 
   [the sign-in](./cursor-sdk-live-turn-sign-in.md).
 - **`real-cursor.mjs`** is the driver. It opens one `@tanstack/ai-harness` session for each case.
 - **The SDK runs in the process of the probe.** It has no `cursor-agent` process. The probe did not
-  start the SDK through the sandbox of `withSandbox`.
+  start the SDK through the sandbox of `withSandbox`. A second probe did that on 2026-12-15: see
+  [the child process](./cursor-sdk-live-turn-child-process.md).
 
 The settings of the SDK agent: `settingSources: []`, `sandboxOptions: { enabled: false }`,
 `autoReview: false`, and a JSONL agent store in the folder of the probe. The hook cases use
@@ -76,14 +77,14 @@ The packages of Cogwork are those of `packages/claude-code/node_modules`: `@tans
 
 ## Not run
 
-- **The SDK in a child process, started through the sandbox.** See
-  [the cost](./cursor-sdk-live-turn-cost.md).
+- The SDK in a child process, started through the sandbox, ran on 2026-12-15, with a resume of an SDK
+  agent in a new process and with `@cursor/sdk` 1.6.0. See
+  [the child process](./cursor-sdk-live-turn-child-process.md).
 - **A steer that the service does not deliver** (`revert_to_followup`, or `queued`). The patch ticket
   ran it with the stand-in SDK only.
 - **A steer during an open wait, and many steers.**
 - **A steer with an image.** `run.steer` takes text only [S].
-- **`@cursor/sdk` 1.5.6.** It was one day old. Only its types were read.
-- **A resume of an SDK agent in a new process** (`Agent.resume`).
+- **The cases of this part on a version after 1.5.5.**
 - **A tool call of a `Task` Subagent, and an MCP tool call, with the hook.**
 - **Windows and Linux.**
 

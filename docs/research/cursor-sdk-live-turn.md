@@ -3,6 +3,11 @@
 Date: 2026-12-09. Ticket:
 [Test steer and questions through @cursor/sdk, then decide the Cursor move](https://github.com/audio-dog/cogwork/issues/1521).
 
+Addition of 2026-12-15, from the ticket
+[Prototype the Cursor SDK in a child process that the sandbox starts](https://github.com/audio-dog/cogwork/issues/1705):
+the part [the child process](./cursor-sdk-live-turn-child-process.md), and a dated line in each part
+that it changes.
+
 **Question.** Does `@cursor/sdk` give steer and questions from the agent, and does the Cursor Harness
 move from ACP to the SDK? ACP gave an approval wait and no steer. The Cursor driver of t3code, on
 the SDK, declares steer and no approvals and no questions. Can one transport give both, and what does
@@ -27,6 +32,12 @@ unchanged `LiveTurn` capability, passed each case against the real Cursor servic
 - **The hook has a cost.** The SDK reads a project hook only from `.cursor/hooks.json` in the working
   folder of the agent. A hook file in a second folder had no effect.
 - **The SDK does not use the sign-in of the Cursor CLI.** It needs a Cursor API key.
+- **The SDK runs in a child process that the sandbox starts** (2026-12-15). The adapter starts a small
+  program with `sandbox.process.spawn`, and the program loads the SDK. The steer, the cancel, a
+  question, a second turn and a Cogwork Tool passed across the process boundary, on `@cursor/sdk`
+  1.5.5 and 1.6.0. The sandbox sets the working folder and the environment of the child, and the API
+  key goes to the child as an option on stdin. A kill of the child does not stop the command of the
+  agent, and with the sandbox of the SDK on, the SDK refuses a call to an MCP server.
 
 **Decision.** The Cursor Harness moves to an adapter that Cogwork owns, on `@cursor/sdk`.
 `packages/cursor-acp` and the dependency on `@tanstack/ai-acp` go. The first build gives steer, cancel
@@ -53,3 +64,6 @@ that account.
   and what it means for the authentication modes of Cogwork.
 - [The decision](./cursor-sdk-live-turn-decision.md): the transport, what the adapter needs to fit
   the live-turn capability, the results for other tickets, and what is not verified.
+- [The child process](./cursor-sdk-live-turn-child-process.md): the SDK in a program that the sandbox
+  starts, the lines between the adapter and the program, the environment of the shell of the agent,
+  the two routes for a Cogwork Tool, how the child ends, and the patches.
