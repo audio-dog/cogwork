@@ -7,6 +7,7 @@ The immutable, engine-validated resolution of one Operation and its Work Context
 Run Plan members are **not** the same list as contribution kinds. Rules is a kind but not a member — it resolves into Instructions. Tools, Connections, and Middleware are members but never contributions.
 Every plan carries a mandatory **provenance stamp**: a Plugin item's declared version where it has one, a content revision where it does not. No contribution carries its own version — no platform in the field versions the capabilities inside a bundle. The plan is accepted before dispatch and never changed by runtime observations.
 _Avoid_: Run manifest, resolved stage, harness request, operation settings
+_Note (2026-12-15)_: ADR [0064](../../docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md) removes the stored Run plan and the table `run_plans`. The Run record holds the Workflow and its revision, and Cogwork keeps each revision that a Run used. This entry describes the code on `main` and changes with the build.
 
 **Run**:
 One execution of one run plan by one harness, captured with its events, outcome, usage, and timings. The run records what was projected and observed without changing its plan.
@@ -45,8 +46,10 @@ _Note (2026-12-15)_: ADR [0061](../../docs/adr/0061-the-harness-interaction-modu
 **Exhausted / stuck**:
 The two failure outcomes that stop spending tokens after work starts. A Run is _exhausted_ after three consecutive failed attempts for one Workflow Operation. An agent is _stuck_ when its result reports it cannot proceed; the item parks at once with the summary. A new qualifying source revision can clear the park as a handback. Both are distinct from _blocked_, which is unresolved dependencies before an attempt.
 _Avoid_: Blocked (dependencies now), failed (the single, still-retryable attempt status).
+_Note (2026-12-15)_: ADR [0065](../../docs/adr/0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md) removes these two outcomes. The end of a Run is one of four values: done, not done, failed with a cause, or cancelled.
 
 **Interrupted / crashed**:
 The two restart outcomes, distinct from the failure outcomes above: neither is an **attempt record**, and neither advances an item toward _exhausted_. A run is _interrupted_ when the daemon stops it gracefully during a drain. A run is _crashed_ when startup finds it still `running` because the daemon died ungracefully. Neither Run resumes: Workflow Runs have no resume path, so the item is admitted again and a new Run starts. A small per-item cap on consecutive crashes tips the item to _exhausted_, so a poison-pill item cannot restart forever. Neither keeps its **claim** across the restart: the next boot frees it (ADR 0036).
 _Avoid_: Failed (a real, still-retryable attempt), exhausted (the terminal failure outcome).
 _Note (2026-12-10)_: ADR [0055](../../docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md) changes the target. A Run continues in its thread after a daemon restart, and after three restarts in a row it ends as failed. This entry describes the code on `main` and changes with the build.
+_Note (2026-12-15)_: ADR [0065](../../docs/adr/0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md) changes the count: a Run ends as failed after 3 continuations in a row, which is the count of the shared layer (ADR 0061).

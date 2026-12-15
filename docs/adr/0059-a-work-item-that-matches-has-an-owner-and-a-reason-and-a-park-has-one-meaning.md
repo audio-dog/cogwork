@@ -17,6 +17,12 @@
   [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md) and
   [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md), and engine ADR
   [0013](../../packages/engine/docs/adr/0013-a-follow-up-trigger-must-be-a-condition-the-agent-can-clear.md).
+- **Amended by:** ADR
+  [0065](./0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md)
+  (2026-12-15). It decides the points that this ADR left for #1528. A Park is calculated, and it has
+  two actions: "Try again" and "Dismiss". The work is done when the item no longer matches the
+  Trigger that started the Run. The name of the state is **Work item state**. The **Park notice**
+  goes.
 - **Changes:** the glossary terms **Park**, **Park reason**, **Handback record**, **Claim**,
   **Condition / occurrence** and **Source revision**. Each entry has a dated note. Each mechanism stays on `main` until the
   build ticket that replaces it closes.

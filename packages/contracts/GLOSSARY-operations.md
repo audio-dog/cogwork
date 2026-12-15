@@ -5,6 +5,7 @@ Part of the [contracts glossary](./GLOSSARY.md).
 **Operation**:
 One unit of agent work in a Workflow: each Run executes one Operation, with one Work item's context in and one typed **Operation result** out. An Operation has no kind — any registered Harness runs any Operation — and the one thing that varies is its **permission profile**. Triage, implement, and follow-up are the coding pipeline's Operations.
 _Avoid_: Lifecycle stage (retired), stage, step, task type, Operation kind
+_Note (2026-12-15)_: ADR [0063](../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes this term. A Workflow is one agent, and a Run does the work of one Workflow.
 
 **Permission profile**:
 What an Operation may do to files — `read-only`, the default, or `full` — and so the checkout the engine gives it: a scratch directory when no Workspace applies, the Workspace's own checkout for `read-only`, and a branch worktree for the item for `full`. A `full` Run in the person's own checkout cannot be expressed.
@@ -36,15 +37,18 @@ _Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool
 **Fan-out**:
 An Operation that answers _for each_ finding instead of _once_. Its result is a list of **elements**, up to an engine cap, each with its own summary, answers, and agent inputs; each element becomes a child Work item that the engine routes by itself, and an empty list means there is nothing to do. The engine does the split; the author writes only the cardinality.
 _Avoid_: Split, map, batch, loop
+_Note (2026-12-15)_: ADR [0063](../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes this term. The agent makes each item itself.
 
 **Transition**:
 What follows one combination of an Operation's answers: the **output actions** to perform and at most one **hand-off**. A Transition is identified by the answers it matches, and the engine owns the routing. Every combination must reach a Transition that does something — _Stop_ is how an author says "nothing" — or the document cannot be published; when several Transitions match, their actions join, and together they may name only one hand-off. A failed Run follows the engine's own failure path — retry, then exhaustion, then a park — on which an author cannot route yet.
 _Avoid_: Route (the prototype's word), edge, branch, workflow step, condition (a Trigger entry kind), Operation
 _Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md) removes the Output actions of a Transition. [#1528](https://github.com/audio-dog/cogwork/issues/1528) decides if the Transition and the Hand-off stay. This entry describes the code on `main` and changes with the build.
+_Note (2026-12-15)_: ADR [0063](../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes this term, with the **Hand-off**. A chain of Workflows is the Trigger "a Run of a Workflow ended", with a match on fields of the result.
 
 **Hand-off**:
 A Transition passing its Work item to another Operation of the same Workflow. A Transition has at most one, because a Work item holds one Claim; the next Operation reads the item again at its own admission and also receives the previous Operation's result. An Operation never hands off to itself, and every hand-off is a **hop**.
 _Avoid_: Route, next step, _hand off to a person_ (the older sense — say **park**), Trigger (the other way to start an Operation, through an artifact)
+_Note (2026-12-15)_: ADR [0063](../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes this term. See **Transition**.
 
 **Output action**:
 One write a Workflow makes on a shared system — create an issue, open a pull request, post a review, reply in Slack, add a label — named on a Transition by its action entry and parameter values. The engine performs every output action. An agent with a `github` grant may also write to GitHub with `gh`, only to move its pull request forward. That write is not an output action (engine ADR 0019). A write that an engine-owned Tool makes during a Run, such as the pull request that the agent publishes in a stacked Workflow, is not an output action either (ADR 0044). Each acts through the person's **Connection** for its app, so a Workflow acts as the person, within what the person published.
@@ -59,11 +63,13 @@ _Note (2026-12-14)_: ADR [0057](../../docs/adr/0057-an-agent-uses-a-general-tool
 **Operating instructions**:
 Reusable guidance an agent must follow when performing an operation, resolved separately from the work-specific facts supplied for one run. For a Workflow Operation they are the **Operating-instructions package** it names, if any, and its inline instruction, with the engine's short framing and the Operation's questions and hints in the same layer — last and highest, above every Rule.
 _Avoid_: Skill, playbook skill, prompt, work context
+_Note (2026-12-15)_: ADR [0064](../../docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md) changes the target. The instructions are the body of the Workflow document, and the Operating-instructions package goes. A long procedure that Cogwork ships is a Skill. This entry describes the code on `main` and changes with the build.
 
 **Work context**:
 The work-specific facts supplied to a run, in one frozen shape for each item kind: an issue's body and comments; a pull request's description, review comments, checks with a log excerpt for each failed GitHub Actions job, and changed files, but never its diff; a Granola transcript; a Slack message or conversation with its thread; a schedule tick's fire times. It also records which Trigger fired and when, and the artifacts this item's lineage already created. After a hand-off, the next Operation gets the item read again plus the previous Operation's result. No source has options: one shape per kind.
 **The engine supplies them; the agent never fetches its own brief.** The work item's prose — and, for follow-up, its pull request's description and review comments — is read once, at admission, and frozen into the Run Plan, so a Run starts with its brief and a tracker MCP server is at most optional context. A steer posted mid-Run reaches the next round, not this one. See ADR 0030.
 _Avoid_: Operating instructions, prompt template, workflow settings
+_Note (2026-12-15)_: ADR [0064](../../docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md) and ADR [0066](../../docs/adr/0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md) change the target. The Work context is the first message of the thread of a Run. It also lists the earlier Runs for the item, and it marks the text of an author without write access. This entry describes the code on `main` and changes with the build.
 
 The relationship is:
 
