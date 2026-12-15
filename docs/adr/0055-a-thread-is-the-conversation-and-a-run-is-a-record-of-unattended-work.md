@@ -19,6 +19,13 @@
   the id of the first one. Cogwork reads the facts of a turn from the events that the package
   documents as its wire protocol.
 - **Amended by:** ADR
+  [0065](./0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md)
+  (2026-12-15). A Run has four ends: done, not done, failed with a cause, and cancelled. A Run ends
+  as failed after 3 continuations in a row, which is the count of ADR 0061, and a daemon restart is
+  one cause of a continuation. ADR
+  [0063](./0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes the
+  **Lineage** and the **Hop** of coordination.
+- **Amended by:** ADR
   [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md)
   (2026-12-15). It answers the open point of this ADR: a chat thread takes no Branch lease. The
   thread of a Run and a chat thread can point at one worktree folder, and Cogwork does not keep a
