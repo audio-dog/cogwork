@@ -1,0 +1,23 @@
+packages/engine/GLOSSARY-sandbox.md
+  s_26c349385bfaee::t_3decd97297d71b 22
+packages/engine/GLOSSARY-coordination.md
+  s_26c349385bfaee::t_681ad24ea56732 34
+  s_26c349385bfaee::t_1b9d7a22f517d7 29
+  s_26c349385bfaee::t_b9e275a8bfe26b 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4307fd37b92794273696707ceb9f94f6564888de",
+  "prompts": {},
+  "sessions": {
+    "s_26c349385bfaee": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "64fd16c7-7491-45ef-bfb5-33a9dbaee41f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
