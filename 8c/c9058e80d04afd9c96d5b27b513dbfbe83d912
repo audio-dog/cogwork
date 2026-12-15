@@ -1,0 +1,23 @@
+docs/adr/0013-two-settings-families-with-different-scope-sets.md
+  s_c4de825f05c658::t_549c51e746d5cd 130-138
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_c4de825f05c658::t_3b62c4a6820e85 13
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_c4de825f05c658::t_190d8d3ad92df1 177-183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8cc9058e80d04afd9c96d5b27b513dbfbe83d912",
+  "prompts": {},
+  "sessions": {
+    "s_c4de825f05c658": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "05a6e258-0789-4302-9eae-22725f309b90",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
