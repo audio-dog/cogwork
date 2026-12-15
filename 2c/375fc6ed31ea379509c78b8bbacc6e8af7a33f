@@ -1,0 +1,20 @@
+docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md
+  s_2ad6a98cd5768e::t_70e175bf9a7965 12
+  s_2ad6a98cd5768e::t_fd3c7a5109a343 1-11,13-193
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2c375fc6ed31ea379509c78b8bbacc6e8af7a33f",
+  "prompts": {},
+  "sessions": {
+    "s_2ad6a98cd5768e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "55907a16-2258-48a8-bbd4-30493ea7640e",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
