@@ -174,3 +174,10 @@ credentials, and Connections are unchanged.
 The daemon returns and publishes the whole Control store picture, then refreshes Workspace
 availability. The CLI and desktop Providers surface expose the same act. An unknown Harness is
 refused because the registered names are enumerable in memory.
+
+## Amendment (2026-12-15) — a command that changes a setting writes a Settings file
+
+ADR [0062](./0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md) moves each setting from the Control store to a Settings file. The management
+contract stays the one path for the app, the CLI and the `settings` Tool: the daemon is the one part
+of Cogwork that writes a Settings file. A person can also edit the file by hand, and the daemon
+watches the file, so a change does not always come through this contract.
