@@ -75,6 +75,7 @@ Cogwork form is the decision of #1528.
 | AU-17 | Structured output from a thread (N) (T) | In | |
 | AU-20 | Force stop from an outside client (N) | Later | |
 | AU-21 | Other CLI commands (N) | Later | |
+| AU-22 | Days that Cogwork keeps the conversation of the thread of a Run (S) (+) | In | SS-02, SET-22 of #1709. For the machine only. The default is 30, and "never" is a value |
 
 AU-18 is TH-34. AU-19 is TL-10.
 
@@ -108,7 +109,8 @@ AU-18 is TH-34. AU-19 is TL-10.
 | ST-28 | Response streaming mode (N) (S) | In | |
 | ST-29 | Install the `cogwork` command from Settings (N) | In | |
 | ST-30 | Recovery window when the app cannot start (N) | Later | |
-| ST-31 | The agent reads and changes preferences (N) (T) | In | |
+| ST-31 | The agent reads and changes preferences (N) (T) | In | SET-21 of #1709. The Tool has the name `settings`. It changes each setting but the default Permission mode |
+| ST-32 | Settings files and a keybindings file that a person edits by hand | In | SET-02 and SET-12 of #1709. As in t3code |
 | CF-01 | Custom frontend: the desktop app loads a different web UI (N) | Later | |
 | CF-02 | Restore the bundled frontend; recovery (N) | Later | |
 | CF-03 | Procedures for a fork of the UI (N) | Later | |

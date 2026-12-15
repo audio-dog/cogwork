@@ -43,13 +43,13 @@ recommendation for each row. This branch is not for merge.
 
 | Answer | Rows |
 |---|---|
-| In | 289 |
+| In | 291 |
 | Later | 88 |
 | Never | 3 |
 | Out (map) | 53 |
 | #1524 decides | 0 |
 | #1535 decides (TH-47, a feature that t3code does not have) | 1 |
-| **Total** | **434** |
+| **Total** | **436** |
 
 A script counted the rows of the four part files. A feature that has two answers is two rows. Each
 row is one feature.
@@ -70,6 +70,19 @@ ticket, and in ADR 0054.
 
 That ticket also decided that an agent cannot turn on an offer of the settings file (PJ-09, GI-10),
 and that no Tool changes a Permission mode (MO-05, MO-06). These are exceptions to R2.
+
+## Rows that #1709 added
+
+Added on 2026-12-15. The decisions are in the
+[resolution](https://github.com/audio-dog/cogwork/issues/1709) of
+[Grill: the settings system for the machine and for one Project](https://github.com/audio-dog/cogwork/issues/1709),
+and in ADR 0061.
+
+| ID | Answer | Decision |
+|---|---|---|
+| ST-32 | In | SET-02, SET-12. New row: a person can edit the settings and the keybindings in a file, as in t3code. |
+| AU-22 | In | SS-02, SET-22. New row: the days that Cogwork keeps the conversation of the thread of a Run. It goes to the Workflows spec. |
+| ST-31 | In | SET-21. No new answer. The Tool has the name `settings`, and "preference" is not a term. |
 
 ## The rules that the maintainer set
 
