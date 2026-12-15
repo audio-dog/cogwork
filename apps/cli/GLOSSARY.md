@@ -62,6 +62,7 @@ _Avoid_: A typed account, pasted token, API key, or separate establish step
 **workspace**:
 The daemon-backed management group. `register` admits a checkout and mints its `WorkspaceId`; `update` replaces its mutable non-path record from schema-decoded JSON; `re-bind` changes that identity's checkout path; `deregister` removes the registration and private tree without erasing Run history. All four require a running daemon.
 _Avoid_: The `worktree` command, which manages disposable checkouts under one registered Workspace
+_Note (2026-12-15)_: ADR [0060](../../docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) changes the target. The group becomes `project`. An add takes only a folder and mints a `ProjectId`. This entry describes the code on `main` and changes with the build.
 
 **Watch**:
 The live view — the `watch` subcommand streams run activity over RPC and folds it into per-run terminal output.
