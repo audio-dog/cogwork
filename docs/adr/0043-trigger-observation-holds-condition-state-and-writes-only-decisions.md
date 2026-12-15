@@ -6,6 +6,12 @@
 - **Amended by:** ADR [0046](./0046-each-provider-credential-has-one-request-budget.md). Each
   provider credential has one request budget, and a request-count test holds the rule that the
   budget of a poll grows with changes.
+- **Amended by:** ADR
+  [0059](./0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md)
+  (2026-12-15). The decision for a Work item has four values, each with an owner and a reason, and
+  the value "done" goes. The Scheduler also makes a pass when a poll ends, so a wake signal that is
+  not sent costs one poll interval. The mechanism below stays on `main` until the build ticket that
+  replaces it closes.
 
 ## Context
 

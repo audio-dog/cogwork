@@ -13,6 +13,7 @@ _Avoid_: Condition (a Trigger entry kind), parameter (an author-set value, not a
 **Condition / occurrence**:
 The two kinds of Trigger entry. A **condition** (_Issue has label_) fires for every item that matches, including items that already match at switch-on; its source revision is the moment it became true. An **occurrence** (_New comment from a person_) fires only for events after switch-on, and events while the Workflow is off are skipped, never replayed. An entry's name states its kind.
 _Avoid_: State / event, _filter_ (that is a **Trigger filter**), _condition_ for what a Transition matches (say its answers)
+_Note (2026-12-15)_: ADR [0059](../../docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md) makes the difference a rule. A condition is a state of the item that a Run must make false, and the engine reads it again when the Run ends: if it is still true, the item goes to the person. An occurrence stays on record until a Run acted on it or the engine refused it. This entry describes the code on `main` and changes with the build.
 
 **Parameter**:
 An author-set, typed value on a Trigger or an output action — a label, a channel, a schedule time, a review event — with fixed choices or a live list a Connection supplies. Only the author sets one; where the agent must choose, the author asks a **question** and routes on its answer.
@@ -25,3 +26,4 @@ _Avoid_: Sensor (the self-correction layer's health watcher), connector, listene
 **Source revision**:
 The value from a source that moves only when its event happens again — a newest comment id, a head SHA, a Granola update time, a Slack `ts`, a scheduled instant. The observed source revision is per Work item, so edits during a Run combine into one next Run. The processed source revision is per Workflow: a Workflow's Trigger admission row for the revision is processed when the engine acted on it. An item is eligible for a Workflow when its observed revision is not that Workflow's processed revision and no claim is held. The engine owns revisions; no author writes one.
 _Avoid_: Bare _revision_ (a Workflow has a **published revision**), version, watermark (a read position, not the authority)
+_Note (2026-12-15)_: With ADR [0059](../../docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md), the processed source revision only stops a second Run on the same input. It no longer makes the item quiet: an item whose condition is still true after its Run goes to the person.
