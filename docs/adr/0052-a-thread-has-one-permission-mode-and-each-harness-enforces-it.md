@@ -21,6 +21,10 @@
   [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
   (2026-12-10). It answers the point "Still open on #1524" below: an MCP server that is on gives all
   its tools, and a Cogwork Tool keeps the Permission mode of its thread.
+- **Amended by:** ADR
+  [0066](./0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md)
+  (2026-12-15). The Work context marks the text of a person without write access as data. It does
+  not hide that text.
 
 ## Context
 

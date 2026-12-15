@@ -1,5 +1,7 @@
 # Workflows replace the fixed coding pipeline
 
+Amended by ADR [0063](../../../../docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) and ADR [0064](../../../../docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md) (2026-12-15). A Workflow is one agent: the Operation, the Transition, the Hand-off, the Fan-out and the hop cap go. A person no longer publishes a Workflow: a save applies to the next Run. The mechanism stays on `main` until the build ticket that replaces it closes.
+
 The engine no longer owns a coding pipeline. A fresh daemon has no active Workflow. It offers GitHub and Linear coding templates, and work starts only after a person creates a Workflow from one, publishes it, and switches it on.
 
 Trigger observation is the waiting-work authority. The scheduler orders open admissions by whether the Workflow has already acted on the item, then priority, then the oldest observed revision. Coordination keys attempts by Workflow and Operation. Old stage-keyed records do not participate. Operation settings have only the Default level. A template names no model, so the person's Default setting supplies it.

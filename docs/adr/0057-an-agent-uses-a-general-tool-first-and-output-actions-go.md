@@ -13,6 +13,10 @@
   [0053](./0053-the-end-of-a-turn-is-not-the-end-of-the-work.md) and
   [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md).
   Each one has a dated note.
+- **Amended by:** ADR
+  [0066](./0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md)
+  (2026-12-15). Cogwork keeps one marker: an agent of a Run puts the agent mark at the end of each
+  comment that it posts, because a Trigger "from a person" must not fire for that comment.
 - **Builds on:** ADRs 0048,
   [0052](./0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md), 0053, 0054 and
   [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md).
