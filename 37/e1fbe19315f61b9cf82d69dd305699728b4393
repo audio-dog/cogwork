@@ -1,0 +1,23 @@
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_0c4420d4d8bdbf::t_0e33966dddb791 1-229
+docs/adr/0034-trigger-observation-is-level-triggered.md
+  s_0c4420d4d8bdbf::t_22a3efbf3eeaa6 8-13
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_0c4420d4d8bdbf::t_4df3cf172b34f3 9-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "37e1fbe19315f61b9cf82d69dd305699728b4393",
+  "prompts": {},
+  "sessions": {
+    "s_0c4420d4d8bdbf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aea481e9-1d91-4ba3-9dec-389c74e3e9a4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
