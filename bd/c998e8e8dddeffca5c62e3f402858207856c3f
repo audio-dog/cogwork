@@ -1,0 +1,23 @@
+packages/contracts/GLOSSARY-coordination.md
+  s_0c4420d4d8bdbf::t_a1a9cb5994468f 8,18
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_0c4420d4d8bdbf::t_8e26d47932d338 13,18
+packages/contracts/GLOSSARY-triggers.md
+  s_0c4420d4d8bdbf::t_b3861ef528ec82 16,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bdc998e8e8dddeffca5c62e3f402858207856c3f",
+  "prompts": {},
+  "sessions": {
+    "s_0c4420d4d8bdbf": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aea481e9-1d91-4ba3-9dec-389c74e3e9a4",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
