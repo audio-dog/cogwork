@@ -19,6 +19,7 @@ _Avoid_: Sandboxing (that's the process boundary), chroot, jail
 **File-diff feed**:
 The stream of file-change events the live run view consumes. One watcher serves both paths: it batches events, asks `git check-ignore` what to withhold, debounces per path, and computes a unified diff per change against the Run's base SHA, capped per file. Owned tools consume it directly, and an External Harness with no native file events has it merged into its Run. An External Harness that does report native events normalizes them to the same `AgUiEvent`: a `CUSTOM` event named `sandbox.file.diff`. Payload and metadata remain whole, so fidelity stays runner-declared instead of inferred by the client.
 _Avoid_: Event log (that's the durable run record), file watcher (that's the mechanism, this is the diff stream on top of it)
+_Note (2026-12-15)_: ADR [0067](../../docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md) removes this feed in the target. Cogwork takes a **checkpoint** of the files at each turn, as a commit on a hidden ref of each Repository, and the diff of a turn is the difference of two checkpoints. This entry describes the code on `main` and changes with the build.
 
 **Policy profile**:
 The allow/ask/deny rules a Run's owned tools are gated by. A Workflow Operation chooses `read-only` or `full`. The Harness request carries the immutable choice, and a Harness declares which profiles it can enforce.
