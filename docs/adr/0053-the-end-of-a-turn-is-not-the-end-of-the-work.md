@@ -17,6 +17,9 @@
 - **Amended by:** ADR [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md)
   (2026-12-14). It decides the Tool that gives the result of a Run, and what Cogwork does when a
   thread of a Run is idle with no result: 2 reminders, then the Run ends as failed.
+- **Amended by:** ADR [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md)
+  (2026-12-15). The Harness interaction module owns the Harness process, and it sets no time limit
+  on background work: the time limit of a Run is the only one.
 - **Changes:** the glossary terms **Operation result**, **Run completion**, **Approval** and
   **Question**. Each entry has a dated note. The mechanism stays on `main` until the build ticket
   that replaces it closes.
