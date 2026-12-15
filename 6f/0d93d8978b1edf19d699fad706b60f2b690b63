@@ -1,0 +1,28 @@
+docs/research/cursor-sdk-live-turn-cost.md
+  s_078348dea2b047::t_edc7cafda4308f 42-43,78-79
+  s_078348dea2b047::t_9f5f791e7c3820 67,75-77,80-82,103-106
+docs/research/cursor-sdk-live-turn.md
+  s_078348dea2b047::t_edc7cafda4308f 8-9
+  s_078348dea2b047::t_9f5f791e7c3820 6-7,10,35-40,67-69
+docs/research/cursor-sdk-live-turn-decision.md
+  s_078348dea2b047::t_edc7cafda4308f 132-133
+  s_078348dea2b047::t_9f5f791e7c3820 69-70,87-89,120-122,129-131,140-142
+docs/research/cursor-sdk-live-turn-proof.md
+  s_078348dea2b047::t_9f5f791e7c3820 23-24,80-82,87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6f0d93d8978b1edf19d699fad706b60f2b690b63",
+  "prompts": {},
+  "sessions": {
+    "s_078348dea2b047": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bf49bb36-a138-47e6-951b-5bf46b7a3782",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
