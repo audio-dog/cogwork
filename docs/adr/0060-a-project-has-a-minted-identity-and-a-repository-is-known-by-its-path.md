@@ -16,6 +16,12 @@
   **Source control provider** in place of "code host") and ADR
   [0015](./0015-one-control-store-with-engine-owned-migrations.md) (the Data folder gets one more
   place, `scratch/`). Each one has a dated note.
+- **Amended by:** ADR
+  [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md)
+  (2026-12-15). A Project holds no GitHub Connection: the GitHub credential is for the machine, as
+  in t3code. That ADR also decides the points that this ADR left open: the layout of the worktree
+  folder, the branch of each Repository, the Branch lease for more than one Repository, and the
+  delete of a Scratch folder.
 - **Changes:** the glossary terms **Workspace**, **Issue tracker**, **Source control provider**,
   **Workspace input**, **Private workspace overlay**, **Authoring tree**, **Data folder**,
   **Workspace selection**, **Workspace registry**, **Workspaces** and the CLI command `workspace`.

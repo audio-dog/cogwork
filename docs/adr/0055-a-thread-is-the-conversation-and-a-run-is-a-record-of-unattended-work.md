@@ -18,6 +18,12 @@
   (2026-12-14). A turn can have more than one operation of the package, and the id of the turn is
   the id of the first one. Cogwork reads the facts of a turn from the events that the package
   documents as its wire protocol.
+- **Amended by:** ADR
+  [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md)
+  (2026-12-15). It answers the open point of this ADR: a chat thread takes no Branch lease. The
+  thread of a Run and a chat thread can point at one worktree folder, and Cogwork does not keep a
+  Run and a chat turn apart. Worktree cleanup never deletes a branch, so a person can continue the
+  thread of a Run after cleanup removed its folder.
 - **Changes:** the glossary terms **Run**, **Run ledger**, **Session**, **Interrupted / crashed**,
   **Lineage** and **Replacement Run**. Each entry has a dated note. The mechanism stays on `main`
   until the build ticket that replaces it closes.

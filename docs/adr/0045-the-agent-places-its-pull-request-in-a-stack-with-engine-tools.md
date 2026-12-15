@@ -19,6 +19,12 @@
   `verify-publication` goes: the `result` Tool does that check, so the read "After the Run" is a
   part of that Tool call and the agent can correct what it finds. A Tool failure that names a time
   does not end the attempt by itself; the agent decides.
+- **Amended by:** ADR
+  [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md)
+  (2026-12-15). The key of a Branch lease is one Repository and one branch name, and a Run holds a
+  lease for each Repository of its worktree folder. A chat thread takes no lease. A stack Tool takes
+  the lease of each branch that it changes for the time of the call, also in a chat thread; when a
+  Run holds the lease, that call fails and names the Run.
 
 ## Context
 
