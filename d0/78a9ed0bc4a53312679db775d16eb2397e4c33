@@ -1,0 +1,53 @@
+docs/adr/0019-per-workspace-operating-instructions-overrides.md
+  s_26c349385bfaee::t_55c673e9ffd32c 5-9
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_26c349385bfaee::t_d9701c1e0548a5 24-27
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_26c349385bfaee::t_78ca862f904636 21-27
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_26c349385bfaee::t_97e1182494c691 16-19
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_26c349385bfaee::t_9430f8212ba985 20-25
+docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md
+  s_26c349385bfaee::t_858ef7ff53cf30 1-134
+docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md
+  s_26c349385bfaee::t_528feef1c04606 1-160
+docs/adr/0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md
+  s_26c349385bfaee::t_85f967386874e0 1-175
+docs/adr/0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md
+  s_26c349385bfaee::t_d98ffe66ea8e5e 1-94
+packages/contracts/GLOSSARY-coordination.md
+  s_26c349385bfaee::t_d6ed0465664718 13,20,26,31
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_26c349385bfaee::t_c621ae9a19af45 14,20
+packages/contracts/GLOSSARY-operations.md
+  s_26c349385bfaee::t_ae3625b51946ac 8,40,46,51,66,72
+packages/contracts/GLOSSARY-runs.md
+  s_26c349385bfaee::t_2a8a082b802adf 10,49,55
+packages/contracts/GLOSSARY-triggers.md
+  s_26c349385bfaee::t_6855648f8dde4a 8
+packages/contracts/GLOSSARY-workflows.md
+  s_26c349385bfaee::t_29add646bb3c52 9,14,19,24,29,34,48
+packages/engine/GLOSSARY-coordination.md
+  s_26c349385bfaee::t_5a71136f80ccfa 16
+packages/engine/GLOSSARY-triggers.md
+  s_26c349385bfaee::t_b16f21e5420bba 8,17,22
+packages/engine/docs/adr/0015-workflows-replace-the-fixed-pipeline.md
+  s_26c349385bfaee::t_0e78beae16318f 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d078a9ed0bc4a53312679db775d16eb2397e4c33",
+  "prompts": {},
+  "sessions": {
+    "s_26c349385bfaee": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "64fd16c7-7491-45ef-bfb5-33a9dbaee41f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
