@@ -5,6 +5,12 @@
 Accepted. Amended by ADR [0043](./0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md),
 which keeps this decision and replaces how admission and eligibility are built.
 
+Amended by ADR [0059](./0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md)
+(2026-12-15). A processed revision only stops a second Run on the same input. It no longer makes the
+item quiet: the engine reads a condition again when its Run ends, and an item whose condition is still
+true goes to the person. The mechanism below stays on `main` until the build ticket that replaces it
+closes.
+
 ## Context
 
 Trigger sources can repeat events, reconnect after downtime, and observe a changed subscription set. The engine must not start two Runs for one source revision. It must also recover without a second coordination system.
