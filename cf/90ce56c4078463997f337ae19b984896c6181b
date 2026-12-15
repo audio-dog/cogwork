@@ -1,0 +1,19 @@
+docs/adr/0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md
+  s_edcb808bb272cc::t_4ca2e1a99e4f64 1-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "cf90ce56c4078463997f337ae19b984896c6181b",
+  "prompts": {},
+  "sessions": {
+    "s_edcb808bb272cc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9bfb4cb2-c334-4e55-9ad5-59bf59dbd607",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
