@@ -1,0 +1,29 @@
+docs/adr/0019-per-workspace-operating-instructions-overrides.md
+  s_d3b5456f0987c1::t_53b4e0602c5d4a 5-9
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_d3b5456f0987c1::t_322a543b5db17a 24-27
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_d3b5456f0987c1::t_38f37eb4049a57 21-27
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_d3b5456f0987c1::t_4790f62ec61c75 16-19
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_d3b5456f0987c1::t_38392cdd692f9d 20-25
+packages/engine/docs/adr/0015-workflows-replace-the-fixed-pipeline.md
+  s_d3b5456f0987c1::t_3efb050121eac7 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f87387906c647459b07a14e07e43a599ae91fe0",
+  "prompts": {},
+  "sessions": {
+    "s_d3b5456f0987c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5224fdc4-f10b-4dee-8134-b1b006b276b0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
