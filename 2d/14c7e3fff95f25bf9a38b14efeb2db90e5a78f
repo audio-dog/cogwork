@@ -1,0 +1,27 @@
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_26c349385bfaee::t_a33b31e126df66 15
+docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md
+  s_26c349385bfaee::t_14b25079f74668 22-27
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_26c349385bfaee::t_1fa2d8347c8e47 24-29
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_26c349385bfaee::t_cd978633285326 21-26
+docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md
+  s_26c349385bfaee::t_9aff70c679c6bd 19-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2d14c7e3fff95f25bf9a38b14efeb2db90e5a78f",
+  "prompts": {},
+  "sessions": {
+    "s_26c349385bfaee": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "64fd16c7-7491-45ef-bfb5-33a9dbaee41f",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
