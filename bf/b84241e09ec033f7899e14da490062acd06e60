@@ -1,0 +1,53 @@
+docs/research/workflow-model-examples/refused/a-chain-from-a-workflow-that-is-not-there.md
+  s_d3b5456f0987c1::t_cbfa673b49201d 1-9
+docs/research/workflow-model-examples/refused/a-match-on-a-field-that-the-result-does-not-have.md
+  s_d3b5456f0987c1::t_9c751a3a1028c8 1-10
+docs/research/workflow-model-examples/refused/a-match-on-a-value-that-the-field-cannot-have.md
+  s_d3b5456f0987c1::t_f66dcabdc6105e 1-10
+docs/research/workflow-model-examples/refused/a-transition.md
+  s_d3b5456f0987c1::t_fdef7a8c537cb3 1-12
+docs/research/workflow-model-examples/refused/message-with-a-harness.md
+  s_d3b5456f0987c1::t_b220c31a747b7c 1-10
+docs/research/workflow-model-examples/refused/message-with-an-issue-trigger.md
+  s_d3b5456f0987c1::t_6b948ed6a1397f 1-8
+docs/research/workflow-model-examples/refused/no-instructions.md
+  s_d3b5456f0987c1::t_b1cc5f968445ba 1-6
+docs/research/workflow-model-examples/refused/started-by-on-a-schedule.md
+  s_d3b5456f0987c1::t_e7536c2a28bacb 1-10
+docs/research/workflow-model-examples/valid/correct-the-findings.md
+  s_d3b5456f0987c1::t_0ea3af47144c51 1-11
+docs/research/workflow-model-examples/valid/follow-up-github.md
+  s_d3b5456f0987c1::t_33ff35935505e9 1-17
+docs/research/workflow-model-examples/valid/granola-to-issue-linear.md
+  s_d3b5456f0987c1::t_04a4d5aa23e9c5 1-16
+docs/research/workflow-model-examples/valid/implement-github.md
+  s_d3b5456f0987c1::t_d9e6e9f8e9c420 1-27
+docs/research/workflow-model-examples/valid/morning-summary.md
+  s_d3b5456f0987c1::t_b95afb1bf0a5c2 1-11
+docs/research/workflow-model-examples/valid/review.md
+  s_d3b5456f0987c1::t_708e9212e58860 1-20
+docs/research/workflow-model-examples/valid/stacked-follow-up-github.md
+  s_d3b5456f0987c1::t_c700fcdb8d4b5e 1-16
+docs/research/workflow-model-examples/valid/stacked-implement-github.md
+  s_d3b5456f0987c1::t_157b1f73e45d0b 1-16
+docs/research/workflow-model-examples/valid/triage-github.md
+  s_d3b5456f0987c1::t_df25c7ebd44148 1-20
+docs/research/workflow-model-examples/valid/verify-a-pull-request.md
+  s_d3b5456f0987c1::t_3f33178bc7b35c 1-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bfb84241e09ec033f7899e14da490062acd06e60",
+  "prompts": {},
+  "sessions": {
+    "s_d3b5456f0987c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5224fdc4-f10b-4dee-8134-b1b006b276b0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
