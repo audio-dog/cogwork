@@ -1,0 +1,20 @@
+docs/research/workflow-model-examples/check.mjs
+  s_d3b5456f0987c1::t_acb145cf0cf7a8 1-207
+  s_d3b5456f0987c1::t_6d10c9b66966ba 208-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b34ca409a0d2329e60ab626def04ff64f3cf7116",
+  "prompts": {},
+  "sessions": {
+    "s_d3b5456f0987c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5224fdc4-f10b-4dee-8134-b1b006b276b0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
