@@ -30,6 +30,7 @@ _Avoid_: Error, warning, lint, validation failure (an incomplete working copy is
 **Workspace selection**:
 Which Workspaces a Workflow observes and acts in: every Workspace, or a listed set, which may be empty. A field of the document, not a **Scope** — a Scope is where a setting lives, and this is what the Workflow is about. For a tracker or pull request Trigger it is where the Trigger observes; for a Granola or Slack item, which names no Workspace, it is the candidates the agent chooses from, plus _none recognized_.
 _Avoid_: Scope, workspace filter, target
+_Note (2026-12-15)_: ADR [0060](../../docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) gives the target term, **Project selection**: each Project, or a listed set. The nearest Project owns a Work item that names a **Repository**. A Run works in a Project, not in one Repository, and it gets a worktree for the Repository that its Work item names. [#1528](https://github.com/audio-dog/cogwork/issues/1528) decides if a Workflow can name Repositories. This entry describes the code on `main` and changes with the build.
 
 **Workflow template**:
 A Workflow document that Cogwork ships. Using one is _create_ with its document, and the result is the person's own Workflow: an app update never changes that copy, which changes only through what it names — an Operating-instructions package, a catalog entry's code. The Workflow records no template, so a copy is deleted like any other, and nothing installs or switches on by itself.
