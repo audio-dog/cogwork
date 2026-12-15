@@ -76,7 +76,7 @@ and that no Tool changes a Permission mode (MO-05, MO-06). These are exceptions 
 Added on 2026-12-15. The decisions are in the
 [resolution](https://github.com/audio-dog/cogwork/issues/1709) of
 [Grill: the settings system for the machine and for one Project](https://github.com/audio-dog/cogwork/issues/1709),
-and in ADR 0061.
+and in ADR 0062.
 
 | ID | Answer | Decision |
 |---|---|---|
