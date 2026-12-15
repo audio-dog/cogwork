@@ -1,0 +1,33 @@
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_d3b5456f0987c1::t_5d33b1bc3caf2c 14,20
+packages/contracts/GLOSSARY-operations.md
+  s_d3b5456f0987c1::t_a5c8d51d224a60 8,40,46,51,66,72
+packages/contracts/GLOSSARY-coordination.md
+  s_d3b5456f0987c1::t_392e7fb5ba243a 13,20,26,31
+packages/contracts/GLOSSARY-runs.md
+  s_d3b5456f0987c1::t_9b0b68601e6f9f 10,49,55
+packages/engine/GLOSSARY-coordination.md
+  s_d3b5456f0987c1::t_b5a9fc498ac28e 16
+packages/contracts/GLOSSARY-triggers.md
+  s_d3b5456f0987c1::t_013e01fa175fe2 8
+packages/engine/GLOSSARY-triggers.md
+  s_d3b5456f0987c1::t_eb548b163d0f8e 8,17,22
+packages/contracts/GLOSSARY-workflows.md
+  s_d3b5456f0987c1::t_babf5325f564a3 9,14,19,24,29,34,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7597cda3181f8a800d5bcb426f0e8dbbcbc6223e",
+  "prompts": {},
+  "sessions": {
+    "s_d3b5456f0987c1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5224fdc4-f10b-4dee-8134-b1b006b276b0",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
