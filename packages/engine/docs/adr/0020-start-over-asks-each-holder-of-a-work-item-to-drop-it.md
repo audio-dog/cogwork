@@ -2,6 +2,8 @@
 
 Amends ADR [0018](./0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md).
 
+Amended by the [amendment of 2026-12-16](./0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md#amendment-2026-12-16-start-over-stays-in-the-rework-as-a-full-reset) to ADR 0018. The rule of this ADR stands in the rework: each module that holds knowledge of a Work item has a Start over operation. The holders change: the Workflow action plan store and the Run ledger go, and the modules for the Run records, the stack record, the threads of a Run and the worktree folder are new holders.
+
 ADR 0018 made Start over delete what Cogwork knows about one tracker item. It did that with a list of table names in the Start over module, because the Control store held all of that knowledge. ADR [0043](../../../../docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md) then moved a part of it into memory. Trigger observation holds the item's Condition state and the source revisions it settled, a Trigger source holds the Condition state it last reported, and the Workflow runner holds the last result it refused for the item. Start over cleared none of these.
 
 On 2026-12-03 a person started #1156 over. The rows went, but Trigger observation still held the item's source revision as observed, so it did not write the item row again. The item's state changed in the same minute, the item became ready, and each Claim was refused with "source revision must be observed first". The Scheduler started the item 74 times and used the daily budget. Without that state change the result is silent: a source reports a Condition state only when it changes, so nothing reads the item again, and the Triggers never admit it.
