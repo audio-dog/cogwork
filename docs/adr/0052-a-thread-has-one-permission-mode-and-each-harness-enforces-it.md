@@ -31,6 +31,12 @@
   token saved in Settings, then a token in the environment of the daemon, then the token of `gh`.
   A Project selects no GitHub Connection. Two Git accounts stay possible, and Cogwork shows no
   warning.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). The Sandbox policy of TanStack AI does not carry the Permission mode. The Engine
+  gives the mode to each adapter as data. Each use of the Permission profile as a key goes, and the
+  provider runner goes with its three layers: the Owned tool set gate, Path confinement and the
+  Worktree sandbox.
 
 ## Context
 

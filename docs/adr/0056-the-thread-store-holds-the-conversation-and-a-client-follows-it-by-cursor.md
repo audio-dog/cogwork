@@ -17,6 +17,12 @@
 - **Changes:** the glossary terms **Control store**, **Run ledger**, **Run activity** and **Run
   recorder**. Each entry has a dated note. The mechanism stays on `main` until the build ticket that
   replaces it closes.
+- **Amended by:** ADR
+  [0070](./0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)
+  (2026-12-16). The Thread store is the module `thread-store` of the engine, with its own
+  `SqlClient`. One module, `sqlite`, holds the schema convergence for the Control store, the Thread
+  store and the telemetry store. The `harness` package gets the Thread store as a service. The fold
+  of a thread and the three read calls are in `contracts`.
 
 ## Context
 

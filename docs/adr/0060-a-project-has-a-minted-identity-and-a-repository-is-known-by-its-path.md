@@ -27,6 +27,11 @@
   **Workspace selection**, **Workspace registry**, **Workspaces** and the CLI command `workspace`.
   Each entry has a dated note. The code and the glossaries on `main` keep "Workspace" until the
   build ticket that replaces it closes.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). Cogwork keeps no scan of `.agents/`. Each Harness loads the skills, the rules and
+  the subagents of the person itself, and the private overlay of a Project holds no contribution
+  file.
 
 ## Context
 

@@ -4,6 +4,12 @@
 - **Date:** 2026-11-19
 - **Amended by:** [0041](./0041-node-built-ins-that-effect-requires-live-in-one-edge-module.md). A Node
   built-in that an Effect API requires is imported in one edge module, which keeps the suppression.
+- **Amended by:** ADR
+  [0070](./0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)
+  (2026-12-16). Decision 3 said that the `import` plugin stays off. It comes on for one rule,
+  `import/no-cycle`. Official rules and tools hold the structure of the code:
+  `no-restricted-imports` from one table of modules, `import/no-cycle`, `turbo boundaries` and Knip.
+  Decision 5 stands: Cogwork writes no rule of its own for this.
 
 ## Context
 

@@ -17,6 +17,17 @@
   closes.
 - **Not verified:** the module did not run in the engine.
   [#1735](https://github.com/audio-dog/cogwork/issues/1735) runs it before the build depends on it.
+- **Amended by:** ADR
+  [0070](./0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)
+  (2026-12-16). The Harness interaction module is in the package `harness`. Of the workspace
+  packages, that package imports only `contracts`, so it cannot import the code of a Run, of a Claim
+  or of the queue. The record of the processes that the module started is one file at the root of
+  the Data folder.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). `@tanstack/ai-sandbox` does not stay for another thing: it goes. The Engine gives an
+  adapter the Permission mode, the MCP servers, the instructions and the Skills as data, and the
+  adapter writes each one in the native form of its Harness.
 
 ## Context
 
