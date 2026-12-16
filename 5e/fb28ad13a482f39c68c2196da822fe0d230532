@@ -1,0 +1,24 @@
+packages/engine/docs/adr/0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md
+  s_75b1a6818d14a9::t_27be6b7e5ea91a 19-55
+  s_75b1a6818d14a9::t_9d27688a578893 3-4
+packages/engine/docs/adr/0020-start-over-asks-each-holder-of-a-work-item-to-drop-it.md
+  s_75b1a6818d14a9::t_57fa59b45b4bbe 5-6
+docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md
+  s_75b1a6818d14a9::t_5b58e68eae0c3b 33-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5efb28ad13a482f39c68c2196da822fe0d230532",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
