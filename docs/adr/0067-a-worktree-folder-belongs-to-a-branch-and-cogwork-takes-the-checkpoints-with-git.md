@@ -23,6 +23,11 @@
   thread takes no Branch lease), and engine ADR
   [0002](../../packages/engine/docs/adr/0002-diverged-worktree-branches-rebase-then-hand-off.md)
   (Cogwork does not change a worktree that exists). Each one has a dated note.
+- **Amended by:** ADR
+  [0069](./0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md)
+  (2026-12-16). A Project overrides the cleanup rules in the app only, not in the Project file. The
+  Project file holds the default mode, the submodule mode, the sparse pattern file and the custom
+  worktree commands. The linked paths go.
 - **Changes:** the glossary terms **Worktree manager**, **Branch lease**, **Branch divergence**,
   **File-diff feed**, **Connection** and **Data folder**. Each entry has a dated note. The mechanism
   stays on `main` until the build ticket that replaces it closes.
