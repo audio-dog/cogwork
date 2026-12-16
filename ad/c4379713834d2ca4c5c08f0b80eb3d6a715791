@@ -1,0 +1,21 @@
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_75b1a6818d14a9::t_91be09c8395843 25
+packages/engine/GLOSSARY-performance.md
+  s_75b1a6818d14a9::t_cfb77d4d80f4f3 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "adc4379713834d2ca4c5c08f0b80eb3d6a715791",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
