@@ -1,0 +1,19 @@
+.pre-commit-config.yaml
+  s_cdf9234d8aa876::t_0876ee37f55a84 27-28,32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "473daffd2d7eb4fd9bbf0d7a716e2d9f57a57cec",
+  "prompts": {},
+  "sessions": {
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
