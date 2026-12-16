@@ -1,0 +1,5 @@
+# The root .gitignore ignores `out/` and `*.log`. The output of each case is the evidence of the probe.
+!out/
+!*.log
+node_modules
+package-lock.json
