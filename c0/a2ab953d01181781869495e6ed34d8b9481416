@@ -1,0 +1,42 @@
+docs/adr/0011-contribution-kinds-are-flat-and-have-no-umbrella-noun.md
+  s_75b1a6818d14a9::t_16c1ce95a44fdc 11-12
+  s_75b1a6818d14a9::t_8aff16f3de899e 9-10
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_75b1a6818d14a9::t_77a549df94eb14 16
+docs/adr/0018-contribution-files-live-in-three-authoring-trees.md
+  s_75b1a6818d14a9::t_14da69f5fcce19 11-16
+docs/adr/0037-commands-are-retired-and-subagent-files-follow-the-claude-code-shape.md
+  s_75b1a6818d14a9::t_1c8a2d68f4a37d 7-10
+docs/adr/0038-oxlint-and-oxfmt-replace-biome-and-official-rules-win.md
+  s_75b1a6818d14a9::t_b497b891e6a0d5 7-12
+docs/adr/0042-an-mcp-server-reaches-a-run-only-through-its-read-tools.md
+  s_75b1a6818d14a9::t_9c87403f59b3fd 25-30
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_75b1a6818d14a9::t_31e5a21c6666b0 34-39
+docs/adr/0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md
+  s_75b1a6818d14a9::t_0eec29ff6cb209 26-30
+docs/adr/0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md
+  s_75b1a6818d14a9::t_01ba4875f6b65b 20-25
+docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md
+  s_75b1a6818d14a9::t_cf9d5b1e041a84 19-23
+docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md
+  s_75b1a6818d14a9::t_6c365f7393d079 30-34
+docs/adr/0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md
+  s_75b1a6818d14a9::t_91d402cbb22146 20-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0a2ab953d01181781869495e6ed34d8b9481416",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
