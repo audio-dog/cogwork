@@ -1,0 +1,25 @@
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_becbb65cef3701::t_d5e63042a9aaf1 24-28
+docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md
+  s_becbb65cef3701::t_194b5fd57bec55 25-28
+docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md
+  s_becbb65cef3701::t_31c5184a68d9cf 16-21
+docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md
+  s_becbb65cef3701::t_8604bee8f8eb99 26-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51658cb658f7076a90ddfa8074afdaeb08c11eda",
+  "prompts": {},
+  "sessions": {
+    "s_becbb65cef3701": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e5005b9-5afa-4494-8df7-989c50011418",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
