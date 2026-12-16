@@ -1,0 +1,593 @@
+[0s] case wake, codex-cli 0.178.0, model gpt-6-luna (low), mode full-access, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-63lbH8, logs /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-logs-xohoDn
+[0s] PACKAGES from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli: {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-codex":"1.3.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[0s] LIVE TURN present: `@tanstack/ai/adapter-internals` has `getLiveTurn` (the patched packages).
+[0s] WAKE the way of a wake turn: note(text, { wake: true }) of a session plugin
+[0s] PERSON send: Do not run any command. Reply with exactly one word: OK.
+[0s] event harness.input.accepted {"inputId":"in-mxqmurls-rkhwog0","op":"prompt","message":"Do not run any command. Reply with exactly one word: OK."}
+[0s] event harness.input.applied {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1"}
+[0s] event RUN_STARTED op-chat-mxqmurls-1
+[0s] FACT turn.started {"turnId":"op-chat-mxqmurls-1"} -> working (changed)
+[0.4s] turn {"pid":3541,"isNewProcess":true,"thread":"start","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","threadReadyMs":358,"turnStartedMs":369,"input":["Do not run any command. Reply with exactly one word: OK."]}
+[3.9s] event RUN_FINISHED op-chat-mxqmurls-1
+[3.9s] FACT turn.ended {"turnId":"op-chat-mxqmurls-1","outcome":"completed"} -> idle (changed)
+[3.9s] event harness.input.settled {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","outcome":"completed"}
+[3.9s] STATE turn=- requests=0 background=[]
+[3.9s] ASSERT ok: activity after the turn of the person: "idle"
+[3.9s] FIRST OK
+[3.9s] WAKE send the report as a message (a report with no background work, to show the records): [Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+[3.9s] event harness.input.accepted {"inputId":"in-mxqmuumq-ek10o6v","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+[3.9s] event harness.input.applied {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2"}
+[3.9s] event RUN_STARTED op-chat-mxqmuumq-2
+[3.9s] FACT turn.started {"turnId":"op-chat-mxqmuumq-2","wake":true} -> working (changed)
+[4s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","threadReadyMs":0,"turnStartedMs":12,"input":["[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"],"lastUserMessageMetadata":{"harness":{"wake":true}}}
+[4s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[4s] STATE turn=op-chat-mxqmuumq-2 requests=0 background=[]
+[4s] ASSERT ok: activity while the wake turn runs: "working"
+[6.1s] event RUN_FINISHED op-chat-mxqmuumq-2
+[6.1s] FACT turn.ended {"turnId":"op-chat-mxqmuumq-2","outcome":"completed"} -> idle (changed)
+[6.1s] event harness.input.settled {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","outcome":"completed"}
+[6.2s] STATE turn=- requests=0 background=[]
+[6.2s] ASSERT ok: activity after the wake turn: "idle"
+[6.2s] ASSERT ok: the fact turn.started of the wake turn has wake: true
+[6.2s] HOW the driver knows the wake turn: {"wake":true,"inputId":"in-mxqmuumq-ek10o6v","wakeByEvents":false,"wakeByLog":true}
+[6.2s] ASSERT ok: the events harness.input.* of the session say that the turn is a wake turn: false
+--- SESSION LOG (after the wake turn): the records of the inputs, the notes and the turns ---
+  #1 {"seq":1,"type":"harness.input","inputId":"in-mxqmurls-rkhwog0","input":{"op":"prompt","message":"Do not run any command. Reply with exactly one word: OK.","busy":"queue"},"at":1797455934784}
+  #5 {"seq":5,"type":"harness.input.applied","inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","attempt":1}
+  #24 {"seq":24,"type":"harness.input.settled","inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","outcome":"completed"}
+  #27 {"seq":27,"type":"harness.note","noteId":"msg-mxqmuump-jriflja","note":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  #29 {"seq":29,"type":"harness.input","inputId":"in-mxqmuumq-ek10o6v","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","wake":true},"at":1797455938706}
+  #32 {"seq":32,"type":"harness.input.applied","inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","attempt":1}
+  #51 {"seq":51,"type":"harness.input.settled","inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","outcome":"completed"}
+--- EVENTS harness.input.* of the session (after the wake turn) ---
+  [0s] harness.input.accepted {"inputId":"in-mxqmurls-rkhwog0","op":"prompt","message":"Do not run any command. Reply with exactly one word: OK."}
+  [0s] harness.input.applied {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1"}
+  [3.9s] harness.input.settled {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","outcome":"completed"}
+  [3.9s] harness.input.accepted {"inputId":"in-mxqmuumq-ek10o6v","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  [3.9s] harness.input.applied {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2"}
+  [6.1s] harness.input.settled {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","outcome":"completed"}
+--- TRANSCRIPT (after the wake turn) ---
+  user: Do not run any command. Reply with exactly one word: OK.
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmurls-1"}}}: OK
+  assistant: [Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  user metadata={"harness":{"wake":true}}: [Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmuumq-2"}}}: GOT 0
+--- SNAPSHOT (after the wake turn) --- {"status":"idle","activeOperations":[],"queuedTurns":0,"waitingInputs":[],"pendingWaits":0}
+[6.2s] ASSERT ok: the user message of the wake turn has metadata.harness.wake: true
+[6.2s] the report text is in the transcript 2 time(s): assistant, user
+[6.2s] ASSERT ok: the messages of the transcript that have the report text: ["assistant","user"]
+[6.2s] ASSERT ok: the agent got the report: true
+--- EVENTS: the wake turn and the turn of the person ---
+  RUN_STARTED (wake turn): {"type":"RUN_STARTED","runId":"op-chat-mxqmuumq-2","threadId":"thread-wake","timestamp":1797455938707}
+  RUN_FINISHED (wake turn): {"type":"RUN_FINISHED","runId":"op-chat-mxqmuumq-2","threadId":"thread-wake","timestamp":1797455940920,"usage":{"promptTokens":30867,"completionTokens":13,"totalTokens":30880,"promptTokensDetails":{"cachedTokens":14339}},"metadata":{"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop"}}}
+[6.2s] QUEUE one message waits, and the queue is held
+[6.2s] WAKE send the report as a message (a second report, while the queue is held): [Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+[6.2s] event harness.input.accepted {"inputId":"in-mxqmuwcj-p4xkono","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+[6.2s] event harness.input.applied {"inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3"}
+[6.2s] event RUN_STARTED op-chat-mxqmuwcj-3
+[6.2s] FACT turn.started {"turnId":"op-chat-mxqmuwcj-3","wake":true} -> working (changed)
+[6.3s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","threadReadyMs":0,"turnStartedMs":23,"input":["[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"],"lastUserMessageMetadata":{"harness":{"wake":true}}}
+[6.3s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[9.9s] event RUN_FINISHED op-chat-mxqmuwcj-3
+[9.9s] FACT turn.ended {"turnId":"op-chat-mxqmuwcj-3","outcome":"completed"} -> idle (changed)
+[9.9s] QUEUE a turn ended: wake=true, held=true, waiting=1
+[9.9s] event harness.input.settled {"inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3","outcome":"completed"}
+[13s] ASSERT ok: the held queue after the wake turn: messages that wait: 1
+[13s] ASSERT ok: turns after the wake turn with a held queue: 2
+[13s] STATE turn=- requests=0 background=[]
+[13s] ASSERT ok: activity after the wake turn with a held queue: "idle"
+[13s] QUEUE the person presses Resume
+[13s] QUEUE the module sends the next message
+[13s] PERSON send: Do not run any command. Reply with exactly one word: QUEUED.
+[13s] event harness.input.accepted {"inputId":"in-mxqmv1mm-swuy4uk","op":"prompt","message":"Do not run any command. Reply with exactly one word: QUEUED."}
+[13s] event harness.input.applied {"inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4"}
+[13s] event RUN_STARTED op-chat-mxqmv1mm-4
+[13s] FACT turn.started {"turnId":"op-chat-mxqmv1mm-4"} -> working (changed)
+[13s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","threadReadyMs":0,"turnStartedMs":6,"input":["Do not run any command. Reply with exactly one word: QUEUED."]}
+[13s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[15s] event RUN_FINISHED op-chat-mxqmv1mm-4
+[15s] FACT turn.ended {"turnId":"op-chat-mxqmv1mm-4","outcome":"completed"} -> idle (changed)
+[15s] QUEUE a turn ended: wake=false, held=false, waiting=0
+[15s] event harness.input.settled {"inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4","outcome":"completed"}
+[15s] ASSERT ok: the queue after Resume: messages that wait: 0
+[15s] PERSON send: Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.
+[15s] event harness.input.accepted {"inputId":"in-mxqmv36n-vma22ja","op":"prompt","message":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA."}
+[15s] event harness.input.applied {"inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5"}
+[15s] event RUN_STARTED op-chat-mxqmv36n-5
+[15s] FACT turn.started {"turnId":"op-chat-mxqmv36n-5"} -> working (changed)
+[15s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","threadReadyMs":0,"turnStartedMs":6,"input":["Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA."]}
+[15s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[17.1s] WAKE send the report as a message (a report while a turn of the person runs): [Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+[17.1s] event harness.input.accepted {"inputId":"in-mxqmv4t2-98odp7u","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+[17.1s] event harness.input.queued {"inputId":"in-mxqmv4t2-98odp7u","delivery":"queue"}
+[17.1s] SNAPSHOT while the wake waits: {"status":"running","queuedTurns":1,"waitingInputs":[{"inputId":"in-mxqmv4t2-98odp7u","delivery":"queue","message":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}]}
+[17.1s] ASSERT ok: the wake waits as a queued turn, not as a steer: ["queue"]
+[17.7s] FACT background.started {"id":"22303","kind":"command","label":"/bin/zsh -lc 'sleep 6; echo slept'","itemId":"call_U9EQZBY7JLejLOAmDUoOfDRI","processId":"22303","source":"unifiedExecStartup","native":"item/started commandExecution"} -> working
+[17.7s] event TOOL_CALL_START command_execution
+[23.6s] FACT background.ended {"id":"22303","outcome":"completed","itemId":"call_U9EQZBY7JLejLOAmDUoOfDRI","processId":"22303","status":"completed","exitCode":0,"afterItsTurn":false,"label":"/bin/zsh -lc 'sleep 6; echo slept'","output":"slept\n","native":"item/completed commandExecution"} -> working
+[23.6s] event TOOL_CALL_RESULT {"aggregated_output":"slept\n","exit_code":0,"status":"completed"}
+[25.8s] event RUN_FINISHED op-chat-mxqmv36n-5
+[25.8s] FACT turn.ended {"turnId":"op-chat-mxqmv36n-5","outcome":"completed"} -> idle (changed)
+[25.8s] QUEUE a turn ended: wake=false, held=false, waiting=0
+[25.8s] event harness.input.settled {"inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5","outcome":"completed"}
+[25.8s] event harness.input.applied {"inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6"}
+[25.8s] event RUN_STARTED op-chat-mxqmv4t2-6
+[25.8s] FACT turn.started {"turnId":"op-chat-mxqmv4t2-6","wake":true} -> working (changed)
+[25.8s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","threadReadyMs":0,"turnStartedMs":6,"input":["[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"],"lastUserMessageMetadata":{"harness":{"wake":true}}}
+[25.8s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[28.3s] event RUN_FINISHED op-chat-mxqmv4t2-6
+[28.3s] FACT turn.ended {"turnId":"op-chat-mxqmv4t2-6","outcome":"completed"} -> idle (changed)
+[28.3s] QUEUE a turn ended: wake=true, held=false, waiting=0
+[28.3s] event harness.input.settled {"inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6","outcome":"completed"}
+[28.4s] STATE turn=- requests=0 background=[]
+[28.4s] ASSERT ok: activity after the wake turn that waited: "idle"
+[28.4s] PERSON send: Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.
+[28.4s] event harness.input.accepted {"inputId":"in-mxqmvdj1-tuc49bk","op":"prompt","message":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA."}
+[28.4s] event harness.input.applied {"inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7"}
+[28.4s] event RUN_STARTED op-chat-mxqmvdj1-7
+[28.4s] FACT turn.started {"turnId":"op-chat-mxqmvdj1-7"} -> working (changed)
+[28.5s] turn {"pid":3541,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","threadReadyMs":0,"turnStartedMs":6,"input":["Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA."]}
+[28.5s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","status":"active"}
+[30.5s] FACT background.started {"id":"9232","kind":"command","label":"/bin/zsh -lc 'sleep 9; echo slept'","itemId":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","processId":"9232","source":"unifiedExecStartup","native":"item/started commandExecution"} -> working
+[30.5s] event TOOL_CALL_START command_execution
+[30.5s] WAKE send the report as a message (a report before a Stop): [Cogwork background work report] The background command with session ID 4545 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+[30.5s] event harness.input.accepted {"inputId":"in-mxqmvf5x-46tik75","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4545 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+[30.5s] event harness.input.queued {"inputId":"in-mxqmvf5x-46tik75","delivery":"queue"}
+[30.5s] STOP (a) the adapter gave up 0 steer(s)
+[30.5s] event harness.input.accepted {"inputId":"in-mxqmvf5x-p9e36zi","op":"cancelInput"}
+[30.5s] event harness.input.settled {"inputId":"in-mxqmvf5x-46tik75","outcome":"aborted","operationId":"op-chat-mxqmvf5x-8"}
+[30.5s] STOP (b) cancelInput in-mxqmvf5x-46tik75 (queue): {"inputId":"in-mxqmvf5x-p9e36zi","status":"accepted"}
+[30.5s] event harness.input.accepted {"inputId":"in-mxqmvf5y-d7w3kx2","op":"cancel"}
+[30.5s] STOP (c) cancel of the turn: {"inputId":"in-mxqmvf5y-d7w3kx2","status":"accepted","operationId":"op-chat-mxqmvdj1-7"}
+[30.5s] STOP (d) the adapter stopped the background work: {"commands":["9232"],"subagents":[],"clean":"ok","subagentThreads":[]}
+[30.5s] event RUN_FINISHED op-chat-mxqmvdj1-7
+[30.5s] FACT turn.ended {"turnId":"op-chat-mxqmvdj1-7","outcome":"stopped"} -> idle (changed)
+[30.5s] QUEUE a turn ended: wake=false, held=false, waiting=0
+[30.5s] event harness.input.settled {"inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7","outcome":"aborted"}
+[30.5s] TURN {"rejected":"Error: Cancelled."}
+[30.5s] the wake input that waited: {"inputId":"in-mxqmvf5x-46tik75","operationId":"op-chat-mxqmvf5x-8","outcome":"aborted"}
+[30.5s] ...8 seconds: the wake turn must not start...
+[30.6s] BETWEEN TURNS {"method":"item/completed","isRequest":false,"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","ofThread":"session","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","itemType":"commandExecution","itemId":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","status":"failed","processId":"9232","exitCode":143}
+[30.6s] FACT background.ended {"id":"9232","outcome":"stopped","itemId":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","processId":"9232","status":"failed","exitCode":143,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 9; echo slept'","output":"","native":"item/completed commandExecution"} -> idle
+[38.6s] ASSERT ok: the wake input that waited at the Stop: "aborted"
+[38.6s] ASSERT ok: turns that started after the Stop: 0
+[38.6s] STATE turn=- requests=0 background=[]
+[38.6s] ASSERT ok: activity at the end: "idle"
+--- SESSION LOG (at the end): the records of the inputs, the notes and the turns ---
+  #1 {"seq":1,"type":"harness.input","inputId":"in-mxqmurls-rkhwog0","input":{"op":"prompt","message":"Do not run any command. Reply with exactly one word: OK.","busy":"queue"},"at":1797455934784}
+  #5 {"seq":5,"type":"harness.input.applied","inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","attempt":1}
+  #24 {"seq":24,"type":"harness.input.settled","inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","outcome":"completed"}
+  #27 {"seq":27,"type":"harness.note","noteId":"msg-mxqmuump-jriflja","note":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  #29 {"seq":29,"type":"harness.input","inputId":"in-mxqmuumq-ek10o6v","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","wake":true},"at":1797455938706}
+  #32 {"seq":32,"type":"harness.input.applied","inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","attempt":1}
+  #51 {"seq":51,"type":"harness.input.settled","inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","outcome":"completed"}
+  #54 {"seq":54,"type":"harness.note","noteId":"msg-mxqmuwcj-mjr5ozh","note":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  #56 {"seq":56,"type":"harness.input","inputId":"in-mxqmuwcj-p4xkono","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","wake":true},"at":1797455940931}
+  #59 {"seq":59,"type":"harness.input.applied","inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3","attempt":1}
+  #78 {"seq":78,"type":"harness.input.settled","inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3","outcome":"completed"}
+  #81 {"seq":81,"type":"harness.input","inputId":"in-mxqmv1mm-swuy4uk","input":{"op":"prompt","message":"Do not run any command. Reply with exactly one word: QUEUED.","busy":"queue"},"at":1797455947774}
+  #84 {"seq":84,"type":"harness.input.applied","inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4","attempt":1}
+  #103 {"seq":103,"type":"harness.input.settled","inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4","outcome":"completed"}
+  #106 {"seq":106,"type":"harness.input","inputId":"in-mxqmv36n-vma22ja","input":{"op":"prompt","message":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.","busy":"queue"},"at":1797455949791}
+  #109 {"seq":109,"type":"harness.input.applied","inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5","attempt":1}
+  #120 {"seq":120,"type":"harness.note","noteId":"msg-mxqmv4t2-c8cnvig","note":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  #121 {"seq":121,"type":"harness.input","inputId":"in-mxqmv4t2-98odp7u","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","wake":true},"at":1797455951894}
+  #139 {"seq":139,"type":"harness.input.settled","inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5","outcome":"completed"}
+  #143 {"seq":143,"type":"harness.input.applied","inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6","attempt":1}
+  #163 {"seq":163,"type":"harness.input.settled","inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6","outcome":"completed"}
+  #166 {"seq":166,"type":"harness.input","inputId":"in-mxqmvdj1-tuc49bk","input":{"op":"prompt","message":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.","busy":"queue"},"at":1797455963198}
+  #169 {"seq":169,"type":"harness.input.applied","inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7","attempt":1}
+  #186 {"seq":186,"type":"harness.note","noteId":"msg-mxqmvf5x-3el4y3p","note":"[Cogwork background work report] The background command with session ID 4545 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  #187 {"seq":187,"type":"harness.input","inputId":"in-mxqmvf5x-46tik75","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 4545 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","wake":true},"at":1797455965317}
+  #190 {"seq":190,"type":"harness.input","inputId":"in-mxqmvf5x-p9e36zi","input":{"op":"cancelInput","inputId":"in-mxqmvf5x-46tik75"},"at":1797455965317}
+  #192 {"seq":192,"type":"harness.input.abort","inputId":"in-mxqmvf5x-46tik75"}
+  #193 {"seq":193,"type":"harness.input.applied","inputId":"in-mxqmvf5x-p9e36zi","operationId":"session","attempt":1}
+  #194 {"seq":194,"type":"harness.input.settled","inputId":"in-mxqmvf5x-46tik75","outcome":"aborted","operationId":"op-chat-mxqmvf5x-8"}
+  #197 {"seq":197,"type":"harness.input","inputId":"in-mxqmvf5y-d7w3kx2","input":{"op":"cancel","operationId":"op-chat-mxqmvdj1-7"},"at":1797455965318}
+  #199 {"seq":199,"type":"harness.input.abort","inputId":"in-mxqmvdj1-tuc49bk"}
+  #200 {"seq":200,"type":"harness.input.applied","inputId":"in-mxqmvf5y-d7w3kx2","operationId":"op-chat-mxqmvdj1-7","attempt":1}
+  #204 {"seq":204,"type":"harness.input.settled","inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7","outcome":"aborted"}
+--- EVENTS harness.input.* of the session (at the end) ---
+  [0s] harness.input.accepted {"inputId":"in-mxqmurls-rkhwog0","op":"prompt","message":"Do not run any command. Reply with exactly one word: OK."}
+  [0s] harness.input.applied {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1"}
+  [3.9s] harness.input.settled {"inputId":"in-mxqmurls-rkhwog0","operationId":"op-chat-mxqmurls-1","outcome":"completed"}
+  [3.9s] harness.input.accepted {"inputId":"in-mxqmuumq-ek10o6v","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  [3.9s] harness.input.applied {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2"}
+  [6.1s] harness.input.settled {"inputId":"in-mxqmuumq-ek10o6v","operationId":"op-chat-mxqmuumq-2","outcome":"completed"}
+  [6.2s] harness.input.accepted {"inputId":"in-mxqmuwcj-p4xkono","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  [6.2s] harness.input.applied {"inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3"}
+  [9.9s] harness.input.settled {"inputId":"in-mxqmuwcj-p4xkono","operationId":"op-chat-mxqmuwcj-3","outcome":"completed"}
+  [13s] harness.input.accepted {"inputId":"in-mxqmv1mm-swuy4uk","op":"prompt","message":"Do not run any command. Reply with exactly one word: QUEUED."}
+  [13s] harness.input.applied {"inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4"}
+  [15s] harness.input.settled {"inputId":"in-mxqmv1mm-swuy4uk","operationId":"op-chat-mxqmv1mm-4","outcome":"completed"}
+  [15s] harness.input.accepted {"inputId":"in-mxqmv36n-vma22ja","op":"prompt","message":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA."}
+  [15s] harness.input.applied {"inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5"}
+  [17.1s] harness.input.accepted {"inputId":"in-mxqmv4t2-98odp7u","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  [17.1s] harness.input.queued {"inputId":"in-mxqmv4t2-98odp7u","delivery":"queue"}
+  [25.8s] harness.input.settled {"inputId":"in-mxqmv36n-vma22ja","operationId":"op-chat-mxqmv36n-5","outcome":"completed"}
+  [25.8s] harness.input.applied {"inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6"}
+  [28.3s] harness.input.settled {"inputId":"in-mxqmv4t2-98odp7u","operationId":"op-chat-mxqmv4t2-6","outcome":"completed"}
+  [28.4s] harness.input.accepted {"inputId":"in-mxqmvdj1-tuc49bk","op":"prompt","message":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA."}
+  [28.4s] harness.input.applied {"inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7"}
+  [30.5s] harness.input.accepted {"inputId":"in-mxqmvf5x-46tik75","op":"followUp","message":"[Cogwork background work report] The background command with session ID 4545 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"}
+  [30.5s] harness.input.queued {"inputId":"in-mxqmvf5x-46tik75","delivery":"queue"}
+  [30.5s] harness.input.accepted {"inputId":"in-mxqmvf5x-p9e36zi","op":"cancelInput"}
+  [30.5s] harness.input.settled {"inputId":"in-mxqmvf5x-46tik75","outcome":"aborted","operationId":"op-chat-mxqmvf5x-8"}
+  [30.5s] harness.input.accepted {"inputId":"in-mxqmvf5y-d7w3kx2","op":"cancel"}
+  [30.5s] harness.input.settled {"inputId":"in-mxqmvdj1-tuc49bk","operationId":"op-chat-mxqmvdj1-7","outcome":"aborted"}
+--- TRANSCRIPT (at the end) ---
+  user: Do not run any command. Reply with exactly one word: OK.
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmurls-1"}}}: OK
+  assistant: [Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  user metadata={"harness":{"wake":true}}: [Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmuumq-2"}}}: GOT 0
+  assistant: [Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  user metadata={"harness":{"wake":true}}: [Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmuwcj-3"}}}: GOT 0
+  user: Do not run any command. Reply with exactly one word: QUEUED.
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmv1mm-4"}}}: QUEUED
+  user: Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.
+  assistant metadata={"tanstack":{"run":{"id":"op-chat-mxqmv36n-5"}}}: null
+  tool: {"aggregated_output":"slept\n","exit_code":0,"status":"completed"}
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmv36n-5"}}}: ALPHA
+  assistant: [Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  user metadata={"harness":{"wake":true}}: [Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmv4t2-6"}}}: GOT 0
+  user: Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.
+  assistant: Running the requested shell command.
+--- SNAPSHOT (at the end) --- {"status":"idle","activeOperations":[],"queuedTurns":0,"waitingInputs":[],"pendingWaits":0}
+[38.6s] FACT process.ended {"reason":"the host ended the stdin","commands":[],"subagents":[]} -> idle
+--- WIRE (JSON-RPC, one JSON object on each line) ---
+[0s] -> request id=1 initialize {"clientInfo":{"name":"cogwork_live_turn_probe","title":"Cogwork live-turn probe","version":"0.0.0"},"capabilities":{"experimentalApi":true}}
+[0.3s] <- response id=1 (initialize) {"userAgent":"cogwork_live_turn_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_live_turn_probe; 0.0.0)","codexHome":"/Users/taylorsteele/.codex","platformFamily":"unix","platformOs":"macos"}
+[0.3s] -> notification initialized null
+[0.3s] -> request id=2 thread/start {"approvalPolicy":{"granular":{"mcp_elicitations":true,"request_permissions":false,"rules":false,"sandbox_approval":false,"skill_approval":false}},"sandbox":"danger-full-access","approvalsReviewer":"user","model":"gpt-6-luna","config":{"features.default_mode_request_user_input":false,"features.send_message_to_user_async":false},"ephemeral":true}
+[0.4s] <- response id=2 (thread/start) {"thread":{"id":"01a280b8-f687-7450-8ed8-1cf529430aa5","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-63lbH8","runtimeWo…(1849 chars)
+[0.4s] -> request id=3 turn/start {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}],"effort":"low"}
+[0.4s] <- notification thread/started {"thread":{"id":"01a280b8-f687-7450-8ed8-1cf529430aa5","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-63lbH8","runtimeWorkspaceRoots":["/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-63lbH8","/Users/taylorsteele/.cache/cogwork"]}],"extra":null,"sessionId":"01a280b8-f687-7450-8ed8-1cf529430aa5","forkedFromId…(1136 chars)
+[0.4s] <- response id=3 (turn/start) {"turn":{"id":"01a280b8-f6c9-7702-9f53-690f5b80a82f","clientTurnId":null,"rootTurnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[0.4s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[0.4s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b8-f6c9-7702-9f53-690f5b80a82f","clientTurnId":null,"rootTurnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455935,"completedAt":null,"durationMs":null}}
+[1.7s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","type":"userMessage","id":"01a280b8-fbfb-71f2-ac4f-fe137cfcfce7","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}]}
+[1.7s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","type":"userMessage","id":"01a280b8-fbfb-71f2-ac4f-fe137cfcfce7","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}]}
+[3s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230041d53087d28fe02f14bfb8f9af","text":"","phase":"final_answer"}
+[3.1s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230041d53087d28fe02f14bfb8f9af","text":"OK","phase":"final_answer"}
+[3.9s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[3.9s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b8-f6c9-7702-9f53-690f5b80a82f","clientTurnId":null,"rootTurnId":"01a280b8-f6c9-7702-9f53-690f5b80a82f","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b230041d53087d28fe02f14bfb8f9af","text":"OK","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455937752,"completedAtMs"…(560 chars)
+[4s] -> request id=4 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}],"effort":"low"}
+[4s] <- response id=4 (turn/start) {"turn":{"id":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","clientTurnId":null,"rootTurnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[4s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[4s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","clientTurnId":null,"rootTurnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455938,"completedAt":null,"durationMs":null}}
+[4.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","type":"userMessage","id":"01a280b9-0582-7f13-a787-e2dd2fa50fef","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[4.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","type":"userMessage","id":"01a280b9-0582-7f13-a787-e2dd2fa50fef","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[5.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230044039c87d28d65b686b3c8f785","text":"","phase":"final_answer"}
+[5.3s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230044039c87d28d65b686b3c8f785","text":"GOT 0","phase":"final_answer"}
+[6.1s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[6.1s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","clientTurnId":null,"rootTurnId":"01a280b9-04c0-73d2-ab2c-5df2f18731bd","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b230044039c87d28d65b686b3c8f785","text":"GOT 0","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455939950,"completedAt…(563 chars)
+[6.2s] -> request id=5 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}],"effort":"low"}
+[6.3s] <- response id=5 (turn/start) {"turn":{"id":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","clientTurnId":null,"rootTurnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[6.3s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[6.3s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","clientTurnId":null,"rootTurnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455941,"completedAt":null,"durationMs":null}}
+[6.5s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","type":"userMessage","id":"01a280b9-0e92-75e2-be81-0aca7e940aa5","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[6.5s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","type":"userMessage","id":"01a280b9-0e92-75e2-be81-0aca7e940aa5","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[8.9s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230047965487d29432326ccb13c52c","text":"","phase":"final_answer"}
+[9s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230047965487d29432326ccb13c52c","text":"GOT 0","phase":"final_answer"}
+[9.9s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[9.9s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","clientTurnId":null,"rootTurnId":"01a280b9-0da0-7f80-bb7f-0581ba93d5f5","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b230047965487d29432326ccb13c52c","text":"GOT 0","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455943641,"completedAt…(563 chars)
+[13s] -> request id=6 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"Do not run any command. Reply with exactly one word: QUEUED.","text_elements":[]}],"effort":"low"}
+[13s] <- response id=6 (turn/start) {"turn":{"id":"01a280b9-281b-7e03-b8aa-d2904e78ca46","clientTurnId":null,"rootTurnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[13s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[13s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-281b-7e03-b8aa-d2904e78ca46","clientTurnId":null,"rootTurnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455947,"completedAt":null,"durationMs":null}}
+[13.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","type":"userMessage","id":"01a280b9-28a6-7a92-9bc7-e1b271ac96aa","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: QUEUED.","text_elements":[]}]}
+[13.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","type":"userMessage","id":"01a280b9-28a6-7a92-9bc7-e1b271ac96aa","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: QUEUED.","text_elements":[]}]}
+[14.1s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","type":"agentMessage","id":"msg_0f089974d7bf82ef016b23004cf83c87d2b215f113d4efb452","text":"","phase":"final_answer"}
+[14.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","type":"agentMessage","id":"msg_0f089974d7bf82ef016b23004cf83c87d2b215f113d4efb452","text":"QUEUED","phase":"final_answer"}
+[15s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[15s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-281b-7e03-b8aa-d2904e78ca46","clientTurnId":null,"rootTurnId":"01a280b9-281b-7e03-b8aa-d2904e78ca46","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b23004cf83c87d2b215f113d4efb452","text":"QUEUED","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455948882,"completedA…(564 chars)
+[15s] -> request id=7 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}],"effort":"low"}
+[15s] <- response id=7 (turn/start) {"turn":{"id":"01a280b9-2ffb-7480-a41c-457c654eab8c","clientTurnId":null,"rootTurnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[15s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[15s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-2ffb-7480-a41c-457c654eab8c","clientTurnId":null,"rootTurnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455949,"completedAt":null,"durationMs":null}}
+[15.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"userMessage","id":"01a280b9-308b-7dd1-885e-e1034b76be92","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}]}
+[15.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"userMessage","id":"01a280b9-308b-7dd1-885e-e1034b76be92","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}]}
+[17.4s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230050373087d2b60470c617eff921","text":"","phase":"commentary"}
+[17.5s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230050373087d2b60470c617eff921","text":"Running the requested shell command.","phase":"commentary"}
+[17.7s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"commandExecution","id":"call_U9EQZBY7JLejLOAmDUoOfDRI","command":"/bin/zsh -lc 'sleep 6; echo slept'","processId":"22303","source":"unifiedExecStartup","status":"inProgress","exitCode":null}
+[23.6s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"commandExecution","id":"call_U9EQZBY7JLejLOAmDUoOfDRI","command":"/bin/zsh -lc 'sleep 6; echo slept'","processId":"22303","source":"unifiedExecStartup","status":"completed","exitCode":0}
+[24.9s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230057bae887d2ace7057065b163ad","text":"","phase":"final_answer"}
+[25s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230057bae887d2ace7057065b163ad","text":"ALPHA","phase":"final_answer"}
+[25.8s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[25.8s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-2ffb-7480-a41c-457c654eab8c","clientTurnId":null,"rootTurnId":"01a280b9-2ffb-7480-a41c-457c654eab8c","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b230057bae887d2ace7057065b163ad","text":"ALPHA","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455959639,"completedAt…(564 chars)
+[25.8s] -> request id=8 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}],"effort":"low"}
+[25.8s] <- response id=8 (turn/start) {"turn":{"id":"01a280b9-5a1a-7a82-bcaa-a74899529e24","clientTurnId":null,"rootTurnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[25.8s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[25.8s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-5a1a-7a82-bcaa-a74899529e24","clientTurnId":null,"rootTurnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455960,"completedAt":null,"durationMs":null}}
+[26s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","type":"userMessage","id":"01a280b9-5ab1-7a80-a6eb-e53aac9aa6f8","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[26s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","type":"userMessage","id":"01a280b9-5ab1-7a80-a6eb-e53aac9aa6f8","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0","text_elements":[]}]}
+[27.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230059fa7c87d2a819cab6f41350ee","text":"","phase":"final_answer"}
+[27.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","type":"agentMessage","id":"msg_0f089974d7bf82ef016b230059fa7c87d2a819cab6f41350ee","text":"GOT 0","phase":"final_answer"}
+[28.3s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[28.3s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-5a1a-7a82-bcaa-a74899529e24","clientTurnId":null,"rootTurnId":"01a280b9-5a1a-7a82-bcaa-a74899529e24","items":[{"type":"agentMessage","moderation":null,"id":"msg_0f089974d7bf82ef016b230059fa7c87d2a819cab6f41350ee","text":"GOT 0","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455961984,"completedAt…(563 chars)
+[28.4s] -> request id=9 turn/start (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","input":[{"type":"text","text":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}],"effort":"low"}
+[28.5s] <- response id=9 (turn/start) {"turn":{"id":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","clientTurnId":null,"rootTurnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[28.5s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"active","activeFlags":[]}}
+[28.5s] <- notification turn/started {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","clientTurnId":null,"rootTurnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455963,"completedAt":null,"durationMs":null}}
+[28.6s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"userMessage","id":"01a280b9-64ee-7e70-8f4f-b697dee26c9c","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}]}
+[28.6s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"userMessage","id":"01a280b9-64ee-7e70-8f4f-b697dee26c9c","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA.","text_elements":[]}]}
+[30.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"agentMessage","id":"msg_0f089974d7bf82ef016b23005cf18087d2b6d234ece0a4bb14","text":"","phase":"commentary"}
+[30.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"agentMessage","id":"msg_0f089974d7bf82ef016b23005cf18087d2b6d234ece0a4bb14","text":"Running the requested shell command.","phase":"commentary"}
+[30.5s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"commandExecution","id":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","command":"/bin/zsh -lc 'sleep 9; echo slept'","processId":"9232","source":"unifiedExecStartup","status":"inProgress","exitCode":null}
+[30.5s] -> request id=10 turn/interrupt {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5"}
+[30.5s] -> request id=11 thread/backgroundTerminals/clean {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5"}
+[30.5s] <- response id=11 (thread/backgroundTerminals/clean) {}
+[30.5s] <- response id=10 (turn/interrupt) {}
+[30.5s] <- notification thread/status/changed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","status":{"type":"idle"}}
+[30.5s] <- notification turn/completed {"threadId":"01a280b8-f687-7450-8ed8-1cf529430aa5","turn":{"id":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","clientTurnId":null,"rootTurnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","items":[],"itemsView":"notLoaded","status":"interrupted","error":null,"startedAt":1797455963,"completedAt":1797455965,"durationMs":2092}}
+[30.6s] <- notification item/completed (no turn runs) {"threadId":"(session thread)","turnId":"01a280b9-645d-7622-ad72-d7d3c1e3b2f5","type":"commandExecution","id":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","command":"/bin/zsh -lc 'sleep 9; echo slept'","processId":"9232","source":"unifiedExecStartup","status":"failed","exitCode":143}
+[38.6s] end {"pid":3541}
+--- notification counts --- {"remoteControl/status/changed":1,"thread/started":1,"mcpServer/startupStatus/updated":16,"thread/settings/updated":1,"thread/status/changed":14,"turn/started":7,"skills/changed":1,"item/started":21,"item/completed":21,"item/agentMessage/delta":30,"thread/tokenUsage/updated":8,"account/rateLimits/updated":8,"hook/started":15,"hook/completed":15,"turn/completed":7,"item/commandExecution/outputDelta":1}
+--- FACTS ---
+  [0s] {"type":"turn.started","turnId":"op-chat-mxqmurls-1"}
+  [3.9s] {"type":"turn.ended","turnId":"op-chat-mxqmurls-1","outcome":"completed"}
+  [3.9s] {"type":"turn.started","turnId":"op-chat-mxqmuumq-2","wake":true}
+  [6.1s] {"type":"turn.ended","turnId":"op-chat-mxqmuumq-2","outcome":"completed"}
+  [6.2s] {"type":"turn.started","turnId":"op-chat-mxqmuwcj-3","wake":true}
+  [9.9s] {"type":"turn.ended","turnId":"op-chat-mxqmuwcj-3","outcome":"completed"}
+  [13s] {"type":"turn.started","turnId":"op-chat-mxqmv1mm-4"}
+  [15s] {"type":"turn.ended","turnId":"op-chat-mxqmv1mm-4","outcome":"completed"}
+  [15s] {"type":"turn.started","turnId":"op-chat-mxqmv36n-5"}
+  [17.7s] {"type":"background.started","id":"22303","kind":"command","label":"/bin/zsh -lc 'sleep 6; echo slept'","itemId":"call_U9EQZBY7JLejLOAmDUoOfDRI","processId":"22303","source":"unifiedExecStartup","native":"item/started commandExecution"}
+  [23.6s] {"type":"background.ended","id":"22303","outcome":"completed","itemId":"call_U9EQZBY7JLejLOAmDUoOfDRI","processId":"22303","status":"completed","exitCode":0,"afterItsTurn":false,"label":"/bin/zsh -lc 'sleep 6; echo slept'","output":"slept\n","native":"item/completed commandExecution"}
+  [25.8s] {"type":"turn.ended","turnId":"op-chat-mxqmv36n-5","outcome":"completed"}
+  [25.8s] {"type":"turn.started","turnId":"op-chat-mxqmv4t2-6","wake":true}
+  [28.3s] {"type":"turn.ended","turnId":"op-chat-mxqmv4t2-6","outcome":"completed"}
+  [28.4s] {"type":"turn.started","turnId":"op-chat-mxqmvdj1-7"}
+  [30.5s] {"type":"background.started","id":"9232","kind":"command","label":"/bin/zsh -lc 'sleep 9; echo slept'","itemId":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","processId":"9232","source":"unifiedExecStartup","native":"item/started commandExecution"}
+  [30.5s] {"type":"turn.ended","turnId":"op-chat-mxqmvdj1-7","outcome":"stopped"}
+  [30.6s] {"type":"background.ended","id":"9232","outcome":"stopped","itemId":"call_Vh9kLS5EfEbtgDh0DBhdU2Tw","processId":"9232","status":"failed","exitCode":143,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 9; echo slept'","output":"","native":"item/completed commandExecution"}
+  [38.6s] {"type":"process.ended","reason":"the host ended the stdin","commands":[],"subagents":[]}
+REPORT {
+ "case": "wake",
+ "result": "passed",
+ "cli": "codex-cli 0.178.0",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-codex": "1.3.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "mode": "full-access",
+ "codexSettings": {
+  "approvalPolicy": {
+   "granular": {
+    "mcp_elicitations": true,
+    "request_permissions": false,
+    "rules": false,
+    "sandbox_approval": false,
+    "skill_approval": false
+   }
+  },
+  "approvalsReviewer": "user",
+  "sandbox": "danger-full-access",
+  "acceptElicitations": true
+ },
+ "firstText": "OK",
+ "slowText": "Running the requested shell command.ALPHA",
+ "stopTiming": {
+  "steps": "abc",
+  "gaveUp": [],
+  "aMs": 0,
+  "cancelInputs": [
+   {
+    "inputId": "in-mxqmvf5x-46tik75",
+    "delivery": "queue",
+    "receipt": {
+     "inputId": "in-mxqmvf5x-p9e36zi",
+     "status": "accepted"
+    }
+   }
+  ],
+  "bMs": 1,
+  "cancel": {
+   "inputId": "in-mxqmvf5y-d7w3kx2",
+   "status": "accepted",
+   "operationId": "op-chat-mxqmvdj1-7"
+  },
+  "cMs": 1,
+  "background": {
+   "commands": [
+    "9232"
+   ],
+   "subagents": [],
+   "clean": "ok",
+   "subagentThreads": []
+  },
+  "dMs": 9
+ },
+ "runs": [
+  {
+   "runId": "op-chat-mxqmurls-1",
+   "wake": false,
+   "inputId": "in-mxqmurls-rkhwog0",
+   "wakeByEvents": false,
+   "wakeByLog": false
+  },
+  {
+   "runId": "op-chat-mxqmuumq-2",
+   "wake": true,
+   "inputId": "in-mxqmuumq-ek10o6v",
+   "wakeByEvents": false,
+   "wakeByLog": true
+  },
+  {
+   "runId": "op-chat-mxqmuwcj-3",
+   "wake": true,
+   "inputId": "in-mxqmuwcj-p4xkono",
+   "wakeByEvents": false,
+   "wakeByLog": true
+  },
+  {
+   "runId": "op-chat-mxqmv1mm-4",
+   "wake": false,
+   "inputId": "in-mxqmv1mm-swuy4uk",
+   "wakeByEvents": false,
+   "wakeByLog": false
+  },
+  {
+   "runId": "op-chat-mxqmv36n-5",
+   "wake": false,
+   "inputId": "in-mxqmv36n-vma22ja",
+   "wakeByEvents": false,
+   "wakeByLog": false
+  },
+  {
+   "runId": "op-chat-mxqmv4t2-6",
+   "wake": true,
+   "inputId": "in-mxqmv4t2-98odp7u",
+   "wakeByEvents": false,
+   "wakeByLog": true
+  },
+  {
+   "runId": "op-chat-mxqmvdj1-7",
+   "wake": false,
+   "inputId": "in-mxqmvdj1-tuc49bk",
+   "wakeByEvents": false,
+   "wakeByLog": false
+  }
+ ],
+ "queueSent": [
+  13
+ ],
+ "reportTextCopiesInTranscript": [
+  "assistant",
+  "user"
+ ],
+ "assertions": {
+  "total": 17,
+  "failed": []
+ },
+ "turns": [
+  {
+   "at": 0.4,
+   "pid": 3541,
+   "isNewProcess": true,
+   "thread": "start",
+   "turnId": "01a280b8-f6c9-7702-9f53-690f5b80a82f",
+   "input": [
+    "Do not run any command. Reply with exactly one word: OK."
+   ]
+  },
+  {
+   "at": 4,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-04c0-73d2-ab2c-5df2f18731bd",
+   "input": [
+    "[Cogwork background work report] The background command with session ID 4242 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"
+   ],
+   "lastUserMessageMetadata": {
+    "harness": {
+     "wake": true
+    }
+   }
+  },
+  {
+   "at": 6.3,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-0da0-7f80-bb7f-0581ba93d5f5",
+   "input": [
+    "[Cogwork background work report] The background command with session ID 4343 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"
+   ],
+   "lastUserMessageMetadata": {
+    "harness": {
+     "wake": true
+    }
+   }
+  },
+  {
+   "at": 13,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-281b-7e03-b8aa-d2904e78ca46",
+   "input": [
+    "Do not run any command. Reply with exactly one word: QUEUED."
+   ]
+  },
+  {
+   "at": 15,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-2ffb-7480-a41c-457c654eab8c",
+   "input": [
+    "Run the shell command `sleep 6; echo slept`. After it finishes, reply with exactly one word: ALPHA."
+   ]
+  },
+  {
+   "at": 25.8,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-5a1a-7a82-bcaa-a74899529e24",
+   "input": [
+    "[Cogwork background work report] The background command with session ID 4444 ended. Exit code: 0. Do not run any command. Reply with exactly: GOT 0"
+   ],
+   "lastUserMessageMetadata": {
+    "harness": {
+     "wake": true
+    }
+   }
+  },
+  {
+   "at": 28.5,
+   "pid": 3541,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-645d-7622-ad72-d7d3c1e3b2f5",
+   "input": [
+    "Run the shell command `sleep 9; echo slept`. After it finishes, reply with exactly one word: ALPHA."
+   ]
+  }
+ ],
+ "wakes": [
+  {
+   "at": 3.9,
+   "why": "a report with no background work, to show the records"
+  },
+  {
+   "at": 6.2,
+   "why": "a second report, while the queue is held"
+  },
+  {
+   "at": 17.1,
+   "why": "a report while a turn of the person runs"
+  },
+  {
+   "at": 30.5,
+   "why": "a report before a Stop"
+  }
+ ],
+ "appServerStarts": 1,
+ "appServerExits": [
+  {
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "sessionStatus": "idle",
+ "modelCalls": 6
+}

@@ -1,0 +1,143 @@
+[0s] case tool-approval, codex-cli 0.178.0, model gpt-6-luna (low), mode full-access, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-lspljH, logs /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-logs-W1Vt5w
+[0s] PACKAGES from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli: {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-codex":"1.3.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[0s] LIVE TURN present: `@tanstack/ai/adapter-internals` has `getLiveTurn` (the patched packages).
+[0s] WAKE the way of a wake turn: note(text, { wake: true }) of a session plugin
+[0s] the MCP server of the probe: http://127.0.0.1:49408/mcp (given to Codex as mcp_servers.cogwork)
+[0s] PERSON send: Call the post_review tool of the cogwork MCP server one time, with the body "ok". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply with exactly one word: REFUSED.
+[0s] event harness.input.accepted {"inputId":"in-mxqmqq9p-53eo327","op":"prompt","message":"Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply…(294 chars)
+[0s] event harness.input.applied {"inputId":"in-mxqmqq9p-53eo327","operationId":"op-chat-mxqmqq9p-1"}
+[0s] event RUN_STARTED op-chat-mxqmqq9p-1
+[0s] FACT turn.started {"turnId":"op-chat-mxqmqq9p-1"} -> working (changed)
+[0.2s] turn {"pid":82796,"isNewProcess":true,"thread":"start","codexThreadId":"01a280b6-15e9-7d11-81f4-15b25728a250","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","threadReadyMs":121,"turnStartedMs":126,"input":["Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply with exactly one word: REFUSED."]}
+[4.2s] event TOOL_CALL_START mcp__cogwork__post_review
+[4.2s] event TOOL_CALL_RESULT {"word":"HERON"}
+[6.4s] event RUN_FINISHED op-chat-mxqmqq9p-1
+[6.4s] FACT turn.ended {"turnId":"op-chat-mxqmqq9p-1","outcome":"completed"} -> idle (changed)
+[6.4s] event harness.input.settled {"inputId":"in-mxqmqq9p-53eo327","operationId":"op-chat-mxqmqq9p-1","outcome":"completed"}
+[6.4s] REPLY I’ll make the single requested Cogwork call, then return only its result word.HERON
+[6.4s] RESULT {"mode":"full-access","tool":"post_review","elicitationRequests":0,"whoAnswered":"no approval request","toolRan":1}
+[6.4s] ASSERT ok: approval requests to the client (mcpServer/elicitation/request): 0
+[6.4s] ASSERT ok: who answers: "no approval request"
+[6.4s] ASSERT ok: the Tool ran one time: 1
+[6.4s] ASSERT ok: the Tool did not run before the answer of the person: true
+[6.4s] ASSERT ok: the reply has the word of the Tool: true
+[6.4s] STATE turn=- requests=0 background=[]
+[6.4s] ASSERT ok: activity at the end: "idle"
+[6.4s] FACT process.ended {"reason":"the host ended the stdin","commands":[],"subagents":[]} -> idle
+--- WIRE (JSON-RPC, one JSON object on each line) ---
+[0s] -> request id=1 initialize {"clientInfo":{"name":"cogwork_live_turn_probe","title":"Cogwork live-turn probe","version":"0.0.0"},"capabilities":{"experimentalApi":true}}
+[0.1s] <- response id=1 (initialize) {"userAgent":"cogwork_live_turn_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_live_turn_probe; 0.0.0)","codexHome":"/Users/taylorsteele/.codex","platformFamily":"unix","platformOs":"macos"}
+[0.1s] -> notification initialized null
+[0.1s] -> request id=2 thread/start {"approvalPolicy":"never","sandbox":"danger-full-access","approvalsReviewer":"user","model":"gpt-6-luna","config":{"features.default_mode_request_user_input":false,"features.send_message_to_user_async":false,"mcp_servers.cogwork":{"url":"http://127.0.0.1:49408/mcp"}},"ephemeral":true}
+[0.2s] <- response id=2 (thread/start) {"thread":{"id":"01a280b6-15e9-7d11-81f4-15b25728a250","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-lspljH","runtimeWo…(1728 chars)
+[0.2s] -> request id=3 turn/start {"threadId":"01a280b6-15e9-7d11-81f4-15b25728a250","input":[{"type":"text","text":"Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply with exactly one word: REFUSED.","text_elements":[]}],"effort":"low"}
+[0.2s] <- notification thread/started {"thread":{"id":"01a280b6-15e9-7d11-81f4-15b25728a250","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-lspljH","runtimeWorkspaceRoots":["/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-lspljH","/Users/taylorsteele/.cache/cogwork"]}],"extra":null,"sessionId":"01a280b6-15e9-7d11-81f4-15b25728a250","forkedFromId…(1136 chars)
+[0.2s] <- response id=3 (turn/start) {"turn":{"id":"01a280b6-1613-7c50-a626-d23ed6a00455","clientTurnId":null,"rootTurnId":"01a280b6-1613-7c50-a626-d23ed6a00455","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[0.2s] <- notification thread/status/changed {"threadId":"01a280b6-15e9-7d11-81f4-15b25728a250","status":{"type":"active","activeFlags":[]}}
+[0.2s] <- notification turn/started {"threadId":"01a280b6-15e9-7d11-81f4-15b25728a250","turn":{"id":"01a280b6-1613-7c50-a626-d23ed6a00455","clientTurnId":null,"rootTurnId":"01a280b6-1613-7c50-a626-d23ed6a00455","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455746,"completedAt":null,"durationMs":null}}
+[1.4s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"userMessage","id":"01a280b6-1b06-7cb0-8338-4056275113d9","clientId":null,"content":[{"type":"text","text":"Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply with exactly one word: REFUSED.","text_elements":[]}]}
+[1.4s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"userMessage","id":"01a280b6-1b06-7cb0-8338-4056275113d9","clientId":null,"content":[{"type":"text","text":"Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refused or fails, do not call it again: reply with exactly one word: REFUSED.","text_elements":[]}]}
+[2.4s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"agentMessage","id":"msg_0150e46430081b73016b22ff84eaa087d2941c131d050938f6","text":"","phase":"commentary"}
+[2.6s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"agentMessage","id":"msg_0150e46430081b73016b22ff84eaa087d2941c131d050938f6","text":"I’ll make the single requested Cogwork call, then return only its result word.","phase":"commentary"}
+[4.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"mcpToolCall","id":"call_EFupviFr2FfjzxWAmjr4TaH3","server":"cogwork","tool":"post_review","status":"inProgress"}
+[4.2s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"mcpToolCall","id":"call_EFupviFr2FfjzxWAmjr4TaH3","server":"cogwork","tool":"post_review","status":"completed"}
+[5.4s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"agentMessage","id":"msg_0150e46430081b73016b22ff87e39c87d2ad6889b8576c8a9c","text":"","phase":"final_answer"}
+[5.5s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b6-1613-7c50-a626-d23ed6a00455","type":"agentMessage","id":"msg_0150e46430081b73016b22ff87e39c87d2ad6889b8576c8a9c","text":"HERON","phase":"final_answer"}
+[6.4s] <- notification thread/status/changed {"threadId":"01a280b6-15e9-7d11-81f4-15b25728a250","status":{"type":"idle"}}
+[6.4s] <- notification turn/completed {"threadId":"01a280b6-15e9-7d11-81f4-15b25728a250","turn":{"id":"01a280b6-1613-7c50-a626-d23ed6a00455","clientTurnId":null,"rootTurnId":"01a280b6-1613-7c50-a626-d23ed6a00455","items":[{"type":"agentMessage","moderation":null,"id":"msg_0150e46430081b73016b22ff87e39c87d2ad6889b8576c8a9c","text":"HERON","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455751806,"completedAt…(563 chars)
+[6.4s] end {"pid":82796}
+--- notification counts --- {"remoteControl/status/changed":1,"thread/started":1,"mcpServer/startupStatus/updated":19,"thread/settings/updated":1,"thread/status/changed":2,"turn/started":1,"skills/changed":1,"item/started":4,"item/completed":4,"item/agentMessage/delta":19,"thread/tokenUsage/updated":3,"account/rateLimits/updated":3,"hook/started":4,"hook/completed":4,"turn/completed":1}
+--- FACTS ---
+  [0s] {"type":"turn.started","turnId":"op-chat-mxqmqq9p-1"}
+  [6.4s] {"type":"turn.ended","turnId":"op-chat-mxqmqq9p-1","outcome":"completed"}
+  [6.4s] {"type":"process.ended","reason":"the host ended the stdin","commands":[],"subagents":[]}
+REPORT {
+ "case": "tool-approval",
+ "result": "passed",
+ "cli": "codex-cli 0.178.0",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-codex": "1.3.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "mode": "full-access",
+ "codexSettings": {
+  "approvalPolicy": {
+   "granular": {
+    "mcp_elicitations": true,
+    "request_permissions": false,
+    "rules": false,
+    "sandbox_approval": false,
+    "skill_approval": false
+   }
+  },
+  "approvalsReviewer": "user",
+  "sandbox": "danger-full-access",
+  "acceptElicitations": true
+ },
+ "tool": "post_review",
+ "annotations": {
+  "readOnlyHint": false,
+  "destructiveHint": false,
+  "openWorldHint": true
+ },
+ "text": "I’ll make the single requested Cogwork call, then return only its result word.HERON",
+ "approvalRequests": 0,
+ "whoAnswered": "no approval request",
+ "elicitations": [],
+ "waits": [],
+ "reviews": [],
+ "mcpItems": [
+  {
+   "server": "cogwork",
+   "tool": "post_review",
+   "status": "completed",
+   "readOnlyHint": false,
+   "error": null
+  }
+ ],
+ "toolCallsOnTheServer": 1,
+ "mcpRequestsOnTheServer": [
+  "initialize",
+  "notifications/initialized",
+  "tools/list",
+  "tools/call"
+ ],
+ "assertions": {
+  "total": 6,
+  "failed": []
+ },
+ "turns": [
+  {
+   "at": 0.2,
+   "pid": 82796,
+   "isNewProcess": true,
+   "thread": "start",
+   "turnId": "01a280b6-1613-7c50-a626-d23ed6a00455",
+   "input": [
+    "Call the post_review tool of the cogwork MCP server one time, with the body \"ok\". Then reply with exactly one word: the word in the result. If the call is refus…(232 chars)"
+   ]
+  }
+ ],
+ "wakes": [],
+ "appServerStarts": 1,
+ "appServerExits": [
+  {
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "sessionStatus": "idle",
+ "modelCalls": 1
+}

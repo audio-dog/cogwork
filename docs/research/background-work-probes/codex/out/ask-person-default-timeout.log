@@ -1,0 +1,150 @@
+[0s] case ask-person, codex-cli 0.178.0, model gpt-6-luna (low), mode full-access, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-NptK2H, logs /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-logs-V9zy0u
+[0s] PERSON send: Call the ask-person tool one time with the question "Which color: red or blue?". Then reply with exactly one word: the answer of the person. If the tool call fails, do not call it again: reply with exactly `FAILED` and then the error text.
+[0s] event RUN_STARTED op-chat-mxqlfidz-1
+[0s] FACT turn.started {"turnId":"op-chat-mxqlfidz-1"} -> working (changed)
+[0.7s] turn {"pid":31713,"isNewProcess":true,"thread":"start","codexThreadId":"01a28094-79d1-7112-afdc-3891f0533399","turnId":"01a28094-7a51-7e12-b032-40a968541189","threadReadyMs":570,"turnStartedMs":587,"input":["Call the ask-person tool one time with the question \"Which color: red or blue?\". Then reply with exactly one word: the answer of the person. If the tool call fails, do not call it again: reply with exactly `FAILED` and then the error text."]}
+[6.5s] SERVER REQUEST {"method":"mcpServer/elicitation/request","threadId":"01a28094-79d1-7112-afdc-3891f0533399","ofThread":"session","turnId":"01a28094-7a51-7e12-b032-40a968541189","duringTurn":true}
+[6.5s] ELICITATION {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","turnId":"01a28094-7a51-7e12-b032-40a968541189","serverName":"tanstack","environmentId":null,"mode":"form","_meta":{"codex_approval_kind":"mcp_tool_call","persist":["session","always"],"tool_name":"ask-person","tool_description":"Ask the person one question, and wait for the answer of the person.","tool_params":{"question":"Which color: red or blue?"},"tool_params_display":[{"name":"question","value":"Which color: red or blue?","display_name":"question"}]},"message":"Allow the tanstack MCP server to run tool \"ask-person\"?","requestedSchema":{"type":"object","properties":{}}}
+[6.5s] event TOOL_CALL_START ask-person
+[6.5s] TOOL ask-person {"question":"Which color: red or blue?"}: the call waits for the person
+[6.5s] FACT request.opened {"requestId":"question-1","kind":"question"} -> waiting-for-person (changed)
+[6.6s] ASSERT ok: the agent called ask-person: true
+[6.6s] STATE turn=op-chat-mxqlfidz-1 requests=1 background=[]
+[6.6s] ASSERT ok: activity while the question waits: "waiting-for-person"
+[6.6s] ...the person waits 330 seconds (the tool_timeout_sec of the bridge: default)...
+[306.5s] event TOOL_CALL_RESULT tool call error: tool call failed for `tanstack/ask-person`
+
+Caused by:
+    timed out awaiting tools/call after 300s
+[306.6s] TOOL ask-person: the abort signal of the call fired after 300.003 s
+[306.6s] FACT request.closed {"requestId":"question-1"} -> working (changed)
+[306.6s] TOOL ask-person returns undefined after 300.003 s
+[308.4s] event RUN_FINISHED op-chat-mxqlfidz-1
+[308.4s] FACT turn.ended {"turnId":"op-chat-mxqlfidz-1","outcome":"completed"} -> idle (changed)
+[308.4s] BEFORE THE ANSWER {"turnIsOpen":false,"turnEndedEarly":{"resolved":"I’ll ask once, then relay the response exactly.FAILED tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s"},"appServerIsAlive":true}
+[308.4s] ASSERT ok: with the default limit, the turn ended before the answer: true
+[308.4s] the person answers: blue
+[308.4s] TURN {"resolved":"I’ll ask once, then relay the response exactly.FAILED tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s"}
+[309.4s] STATE turn=- requests=0 background=[]
+[309.4s] ASSERT ok: activity at the end: "idle"
+[309.4s] MCP tool call items: [{"server":"tanstack","tool":"ask-person","status":"failed","durationMs":300004,"error":{"message":"tool call error: tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s"},"result":"null"}]
+[309.4s] FACT process.ended {"reason":"the host ended the stdin","commands":[],"subagents":[]} -> idle
+--- WIRE (JSON-RPC, one JSON object on each line) ---
+[0.1s] -> request id=1 initialize {"clientInfo":{"name":"cogwork_live_turn_probe","title":"Cogwork live-turn probe","version":"0.0.0"},"capabilities":{"experimentalApi":true}}
+[0.5s] <- response id=1 (initialize) {"userAgent":"cogwork_live_turn_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_live_turn_probe; 0.0.0)","codexHome":"/Users/taylorsteele/.codex","platformFamily":"unix","platformOs":"macos"}
+[0.5s] -> notification initialized null
+[0.5s] -> request id=2 thread/start {"approvalPolicy":{"granular":{"mcp_elicitations":true,"request_permissions":false,"rules":false,"sandbox_approval":false,"skill_approval":false}},"sandbox":"danger-full-access","approvalsReviewer":"user","model":"gpt-6-luna","config":{"features.default_mode_request_user_input":false,"features.send_message_to_user_async":false,"mcp_servers.tanstack":{"url":"http://127.0.0.1:50255/mcp","http_headers":{"Authorization":"Bearer (not logged)"}}},"ephemeral":true}
+[0.6s] <- response id=2 (thread/start) {"thread":{"id":"01a28094-79d1-7112-afdc-3891f0533399","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-NptK2H","runtimeWo…(1849 chars)
+[0.6s] <- notification thread/started {"thread":{"id":"01a28094-79d1-7112-afdc-3891f0533399","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-NptK2H","runtimeWorkspaceRoots":["/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-NptK2H","/Users/taylorsteele/.cache/cogwork"]}],"extra":null,"sessionId":"01a28094-79d1-7112-afdc-3891f0533399","forkedFromId…(1136 chars)
+[0.6s] -> request id=3 turn/start {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","input":[{"type":"text","text":"Call the ask-person tool one time with the question \"Which color: red or blue?\". Then reply with exactly one word: the answer of the person. If the tool call fails, do not call it again: reply with exactly `FAILED` and then the error text.","text_elements":[]}],"effort":"low"}
+[0.7s] <- response id=3 (turn/start) {"turn":{"id":"01a28094-7a51-7e12-b032-40a968541189","clientTurnId":null,"rootTurnId":"01a28094-7a51-7e12-b032-40a968541189","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[0.7s] <- notification thread/status/changed {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","status":{"type":"active","activeFlags":[]}}
+[0.7s] <- notification turn/started {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","turn":{"id":"01a28094-7a51-7e12-b032-40a968541189","clientTurnId":null,"rootTurnId":"01a28094-7a51-7e12-b032-40a968541189","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797453544,"completedAt":null,"durationMs":null}}
+[2.6s] <- notification item/started {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"userMessage","id":"01a28094-81cb-7331-a2ae-20fb955f010a","clientId":null,"content":[{"type":"text","text":"Call the ask-person tool one time with the question \"Which color: red or blue?\". Then reply with exactly one word: the answer of the person. If the tool call fails, do not call it again: reply with exactly `FAILED` and then the error text.","text_elements":[]}]}
+[2.6s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"userMessage","id":"01a28094-81cb-7331-a2ae-20fb955f010a","clientId":null,"content":[{"type":"text","text":"Call the ask-person tool one time with the question \"Which color: red or blue?\". Then reply with exactly one word: the answer of the person. If the tool call fails, do not call it again: reply with exactly `FAILED` and then the error text.","text_elements":[]}]}
+[3.8s] <- notification item/started {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"agentMessage","id":"msg_0a8d19697f0c06ff016b22f6eb3ef487d28b2d6331edc07714","text":"","phase":"commentary"}
+[3.9s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"agentMessage","id":"msg_0a8d19697f0c06ff016b22f6eb3ef487d28b2d6331edc07714","text":"I’ll ask once, then relay the response exactly.","phase":"commentary"}
+[6.5s] <- notification item/started {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"mcpToolCall","id":"call_dfkJ0QAYJPBWel8dOAAsMBrI","server":"tanstack","tool":"ask-person","status":"inProgress"}
+[6.5s] <- notification thread/status/changed {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","status":{"type":"active","activeFlags":["waitingOnApproval"]}}
+[6.5s] <- SERVER REQUEST id=0 mcpServer/elicitation/request {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","turnId":"01a28094-7a51-7e12-b032-40a968541189","serverName":"tanstack","environmentId":null,"mode":"form","_meta":{"codex_approval_kind":"mcp_tool_call","persist":["session","always"],"tool_name":"ask-person","tool_description":"Ask the person one question, and wait for the answer of the person.","tool_params":{"question":"Which color: red or blue?"},"tool_params_display":[{"name":"question","value":"Which color: red or blue?","display_name":"q…(634 chars)
+[6.5s] -> response id=0 (mcpServer/elicitation/request) {"action":"accept","content":{}}
+[6.5s] <- notification serverRequest/resolved {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","requestId":0}
+[6.5s] <- notification thread/status/changed {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","status":{"type":"active","activeFlags":[]}}
+[306.5s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"mcpToolCall","id":"call_dfkJ0QAYJPBWel8dOAAsMBrI","server":"tanstack","tool":"ask-person","status":"failed"}
+[308s] <- notification item/started {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"agentMessage","id":"msg_0a8d19697f0c06ff016b22f81b7a8887d2b402f9f797c0ce50","text":"","phase":"final_answer"}
+[308.3s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a28094-7a51-7e12-b032-40a968541189","type":"agentMessage","id":"msg_0a8d19697f0c06ff016b22f81b7a8887d2b402f9f797c0ce50","text":"FAILED tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s","phase":"final_answer"}
+[308.4s] <- notification thread/status/changed {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","status":{"type":"idle"}}
+[308.4s] <- notification turn/completed {"threadId":"01a28094-79d1-7112-afdc-3891f0533399","turn":{"id":"01a28094-7a51-7e12-b032-40a968541189","clientTurnId":null,"rootTurnId":"01a28094-7a51-7e12-b032-40a968541189","items":[{"type":"agentMessage","moderation":null,"id":"msg_0a8d19697f0c06ff016b22f81b7a8887d2b402f9f797c0ce50","text":"FAILED tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s","phase":"final…(669 chars)
+[309.4s] end {"pid":31713}
+--- notification counts --- {"remoteControl/status/changed":1,"thread/started":1,"mcpServer/startupStatus/updated":19,"thread/settings/updated":1,"thread/status/changed":4,"turn/started":1,"skills/changed":1,"hook/started":3,"hook/completed":3,"item/started":4,"item/completed":4,"item/agentMessage/delta":38,"thread/tokenUsage/updated":3,"account/rateLimits/updated":3,"serverRequest/resolved":1,"turn/completed":1}
+--- FACTS ---
+  [0s] {"type":"turn.started","turnId":"op-chat-mxqlfidz-1"}
+  [6.5s] {"type":"request.opened","requestId":"question-1","kind":"question"}
+  [306.6s] {"type":"request.closed","requestId":"question-1"}
+  [308.4s] {"type":"turn.ended","turnId":"op-chat-mxqlfidz-1","outcome":"completed"}
+  [309.4s] {"type":"process.ended","reason":"the host ended the stdin","commands":[],"subagents":[]}
+REPORT {
+ "case": "ask-person",
+ "result": "passed",
+ "cli": "codex-cli 0.178.0",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-codex": "1.3.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli"
+ ],
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "mode": "full-access",
+ "codexSettings": {
+  "approvalPolicy": {
+   "granular": {
+    "mcp_elicitations": true,
+    "request_permissions": false,
+    "rules": false,
+    "sandbox_approval": false,
+    "skill_approval": false
+   }
+  },
+  "approvalsReviewer": "user",
+  "sandbox": "danger-full-access",
+  "acceptElicitations": true
+ },
+ "personWaitMs": 330000,
+ "toolTimeoutSec": "default",
+ "turn": {
+  "resolved": "I’ll ask once, then relay the response exactly.FAILED tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s"
+ },
+ "turnEndedBeforeTheAnswer": true,
+ "abortSignalOfTheCallFiredAt": 306.6,
+ "mcpItems": [
+  {
+   "server": "tanstack",
+   "tool": "ask-person",
+   "status": "failed",
+   "durationMs": 300004,
+   "error": {
+    "message": "tool call error: tool call failed for `tanstack/ask-person`\n\nCaused by:\n    timed out awaiting tools/call after 300s"
+   },
+   "result": "null"
+  }
+ ],
+ "elicitations": [
+  {
+   "serverName": "tanstack",
+   "message": "Allow the tanstack MCP server to run tool \"ask-person\"?"
+  }
+ ],
+ "assertions": {
+  "total": 4,
+  "failed": []
+ },
+ "turns": [
+  {
+   "at": 0.7,
+   "pid": 31713,
+   "isNewProcess": true,
+   "thread": "start",
+   "turnId": "01a28094-7a51-7e12-b032-40a968541189",
+   "input": [
+    "Call the ask-person tool one time with the question \"Which color: red or blue?\". Then reply with exactly one word: the answer of the person. If the tool call fa…(239 chars)"
+   ]
+  }
+ ],
+ "wakes": [],
+ "appServerStarts": 1,
+ "appServerExits": [
+  {
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "sessionStatus": "idle",
+ "modelCalls": 1
+}

@@ -1,0 +1,9 @@
+codex-cli 0.178.0
+--- initialize with capabilities.experimentalApi: false ---
+thread/backgroundTerminals/list -> {"error":{"code":-32600,"message":"thread/backgroundTerminals/list requires experimentalApi capability"}}
+thread/backgroundTerminals/terminate -> {"error":{"code":-32600,"message":"thread/backgroundTerminals/terminate requires experimentalApi capability"}}
+thread/backgroundTerminals/clean -> {"error":{"code":-32600,"message":"thread/backgroundTerminals/clean requires experimentalApi capability"}}
+--- initialize with capabilities.experimentalApi: true ---
+thread/backgroundTerminals/list -> {"data":[],"nextCursor":null}
+thread/backgroundTerminals/terminate -> {"terminated":false}
+thread/backgroundTerminals/clean -> {}

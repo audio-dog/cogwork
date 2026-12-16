@@ -1,0 +1,282 @@
+[0s] case stop-with-steer, codex-cli 0.178.0, model gpt-6-luna (low), mode full-access, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-AOLUgb, logs /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-logs-I2a1wl
+[0s] PACKAGES from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli: {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-codex":"1.3.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[0s] LIVE TURN present: `@tanstack/ai/adapter-internals` has `getLiveTurn` (the patched packages).
+[0s] WAKE the way of a wake turn: note(text, { wake: true }) of a session plugin
+[0s] PERSON send: Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.
+[0s] event harness.input.accepted {"inputId":"in-mxqmodgr-fk35nax","op":"prompt","message":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else."}
+[0s] event harness.input.applied {"inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1"}
+[0s] event RUN_STARTED op-chat-mxqmodgr-1
+[0s] FACT turn.started {"turnId":"op-chat-mxqmodgr-1"} -> working (changed)
+[0.2s] turn {"pid":62883,"isNewProcess":true,"thread":"start","codexThreadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","threadReadyMs":133,"turnStartedMs":139,"input":["Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else."]}
+[2.8s] FACT background.started {"id":"57782","kind":"command","label":"/bin/zsh -lc 'sleep 14; echo slept'","itemId":"call_sorSN3aQXcTQ1G13bzPEc2Ss","processId":"57782","source":"unifiedExecStartup","native":"item/started commandExecution"} -> working
+[2.8s] event TOOL_CALL_START command_execution
+[5.8s] PERSON steer: New instruction: reply with exactly one word, BRAVO, not ALPHA.
+[5.8s] event harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}
+[5.8s] event harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+[5.8s] steer sent 
+[5.8s] steer accepted 
+[5.8s] Codex accepted the steer (the response of turn/steer). It did not record it.
+[6.8s] SNAPSHOT before the Stop: {"status":"running","waitingInputs":[{"inputId":"in-steer","delivery":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}]}
+[6.8s] event harness.input.accepted {"inputId":"in-mxqmoipk-wwklm53","op":"cancelInput"}
+[6.8s] event harness.input.rejected {"inputId":"in-mxqmoipk-wwklm53","reason":"not_waiting"}
+[6.8s] cancelInput BEFORE step (a), while deliver waits: {"inputId":"in-mxqmoipk-wwklm53","status":"rejected","reason":"not_waiting"}
+[6.8s] ASSERT ok: cancelInput while deliver waits: ["rejected","not_waiting"]
+[6.8s] steer not-taken Codex ended the turn at a Stop before it took the steer.
+[6.8s] STOP (a) the adapter interrupted the Codex turn, then gave up the steers: {"interrupted":true,"gaveUp":["4a81b00a-afca-48e5-8644-29cf107e3ccd"]}
+[6.8s] event harness.input.accepted {"inputId":"in-mxqmoiqj-0vri8mg","op":"cancelInput"}
+[6.8s] event harness.input.settled {"inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqmohxl-2"}
+[6.8s] STEER OPERATION rejected: Error: Cancelled before it started.
+[6.8s] STOP (b) cancelInput in-steer (steer): {"inputId":"in-mxqmoiqj-0vri8mg","status":"accepted"}
+[6.8s] event harness.input.accepted {"inputId":"in-mxqmoiqj-283taga","op":"cancel"}
+[6.8s] STOP (c) cancel of the turn: {"inputId":"in-mxqmoiqj-283taga","status":"accepted","operationId":"op-chat-mxqmodgr-1"}
+[6.8s] event RUN_FINISHED op-chat-mxqmodgr-1
+[6.8s] FACT turn.ended {"turnId":"op-chat-mxqmodgr-1","outcome":"stopped"} -> idle (changed)
+[6.8s] event harness.input.settled {"inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1","outcome":"aborted"}
+[6.8s] STOP (d) the adapter stopped the background work: {"commands":["57782"],"subagents":[],"clean":"ok","subagentThreads":[]}
+[6.8s] TURN {"rejected":"Error: Cancelled."} 38 ms after the Stop
+[6.8s] STEER settled: {"inputId":"in-steer","operationId":"op-chat-mxqmohxl-2","outcome":"aborted"}
+[6.8s] ...15 seconds: the steer must not run...
+[6.9s] BETWEEN TURNS {"method":"item/completed","isRequest":false,"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","ofThread":"session","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","itemType":"commandExecution","itemId":"call_sorSN3aQXcTQ1G13bzPEc2Ss","status":"failed","processId":"57782","exitCode":143}
+[6.9s] FACT background.ended {"id":"57782","outcome":"stopped","itemId":"call_sorSN3aQXcTQ1G13bzPEc2Ss","processId":"57782","status":"failed","exitCode":143,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 14; echo slept'","output":"","native":"item/completed commandExecution"} -> idle
+[21.8s] ASSERT ok: the steer settled: "aborted"
+[21.8s] ASSERT ok: turns of the session (the steer did not run as a turn): 1
+[21.8s] WINDOW from step (a) to turn/interrupt on the wire: -34 ms. Codex recorded the steer in the window: false
+[21.8s] Codex items (user and agent messages): [{"type":"userMessage","clientId":null,"text":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else."}]
+[21.8s] ASSERT ok: the Codex thread has the steer: false
+[21.8s] PERSON send: Do not run any command. Reply with exactly one word: OK.
+[21.8s] event harness.input.accepted {"inputId":"in-mxqmoubc-7ip78ap","op":"prompt","message":"Do not run any command. Reply with exactly one word: OK."}
+[21.8s] event harness.input.applied {"inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3"}
+[21.8s] event RUN_STARTED op-chat-mxqmoubc-3
+[21.8s] FACT turn.started {"turnId":"op-chat-mxqmoubc-3"} -> working (changed)
+[21.9s] turn {"pid":62883,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","threadReadyMs":0,"turnStartedMs":13,"input":["Do not run any command. Reply with exactly one word: OK."]}
+[21.9s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","ofThread":"session","status":"active"}
+[23.6s] event RUN_FINISHED op-chat-mxqmoubc-3
+[23.6s] FACT turn.ended {"turnId":"op-chat-mxqmoubc-3","outcome":"completed"} -> idle (changed)
+[23.6s] event harness.input.settled {"inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3","outcome":"completed"}
+[23.6s] NEXT OK
+[23.6s] ASSERT ok: the next turn does not act on the steer: false
+[23.6s] ASSERT ok: the give-up came after Codex ended the turn (no window): true
+--- SESSION LOG (at the end): the records of the inputs, the notes and the turns ---
+  #1 {"seq":1,"type":"harness.input","inputId":"in-mxqmodgr-fk35nax","input":{"op":"prompt","message":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.","busy":"queue"},"at":1797455636523}
+  #5 {"seq":5,"type":"harness.input.applied","inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1","attempt":1}
+  #19 {"seq":19,"type":"harness.input","inputId":"in-steer","input":{"op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."},"at":1797455642313}
+  #22 {"seq":22,"type":"harness.input","inputId":"in-mxqmoipk-wwklm53","input":{"op":"cancelInput","inputId":"in-steer"},"at":1797455643320}
+  #24 {"seq":24,"type":"harness.input.rejected","inputId":"in-mxqmoipk-wwklm53","reason":"not_waiting"}
+  #27 {"seq":27,"type":"harness.input","inputId":"in-mxqmoiqj-0vri8mg","input":{"op":"cancelInput","inputId":"in-steer"},"at":1797455643355}
+  #29 {"seq":29,"type":"harness.input.abort","inputId":"in-steer"}
+  #30 {"seq":30,"type":"harness.input.applied","inputId":"in-mxqmoiqj-0vri8mg","operationId":"session","attempt":1}
+  #31 {"seq":31,"type":"harness.input.settled","inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqmohxl-2"}
+  #34 {"seq":34,"type":"harness.input","inputId":"in-mxqmoiqj-283taga","input":{"op":"cancel","operationId":"op-chat-mxqmodgr-1"},"at":1797455643355}
+  #36 {"seq":36,"type":"harness.input.abort","inputId":"in-mxqmodgr-fk35nax"}
+  #37 {"seq":37,"type":"harness.input.applied","inputId":"in-mxqmoiqj-283taga","operationId":"op-chat-mxqmodgr-1","attempt":1}
+  #40 {"seq":40,"type":"harness.input.settled","inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1","outcome":"aborted"}
+  #43 {"seq":43,"type":"harness.input","inputId":"in-mxqmoubc-7ip78ap","input":{"op":"prompt","message":"Do not run any command. Reply with exactly one word: OK.","busy":"queue"},"at":1797455658360}
+  #46 {"seq":46,"type":"harness.input.applied","inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3","attempt":1}
+  #65 {"seq":65,"type":"harness.input.settled","inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3","outcome":"completed"}
+--- EVENTS harness.input.* of the session (at the end) ---
+  [0s] harness.input.accepted {"inputId":"in-mxqmodgr-fk35nax","op":"prompt","message":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else."}
+  [0s] harness.input.applied {"inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1"}
+  [5.8s] harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}
+  [5.8s] harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+  [6.8s] harness.input.accepted {"inputId":"in-mxqmoipk-wwklm53","op":"cancelInput"}
+  [6.8s] harness.input.rejected {"inputId":"in-mxqmoipk-wwklm53","reason":"not_waiting"}
+  [6.8s] harness.input.accepted {"inputId":"in-mxqmoiqj-0vri8mg","op":"cancelInput"}
+  [6.8s] harness.input.settled {"inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqmohxl-2"}
+  [6.8s] harness.input.accepted {"inputId":"in-mxqmoiqj-283taga","op":"cancel"}
+  [6.8s] harness.input.settled {"inputId":"in-mxqmodgr-fk35nax","operationId":"op-chat-mxqmodgr-1","outcome":"aborted"}
+  [21.8s] harness.input.accepted {"inputId":"in-mxqmoubc-7ip78ap","op":"prompt","message":"Do not run any command. Reply with exactly one word: OK."}
+  [21.8s] harness.input.applied {"inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3"}
+  [23.6s] harness.input.settled {"inputId":"in-mxqmoubc-7ip78ap","operationId":"op-chat-mxqmoubc-3","outcome":"completed"}
+--- TRANSCRIPT (at the end) ---
+  user: Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.
+  user: Do not run any command. Reply with exactly one word: OK.
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmoubc-3"}}}: OK
+--- SNAPSHOT (at the end) --- {"status":"idle","activeOperations":[],"queuedTurns":0,"waitingInputs":[],"pendingWaits":0}
+[23.6s] FACT process.ended {"reason":"the host ended the stdin","commands":[],"subagents":[]} -> idle
+--- WIRE (JSON-RPC, one JSON object on each line) ---
+[0s] -> request id=1 initialize {"clientInfo":{"name":"cogwork_live_turn_probe","title":"Cogwork live-turn probe","version":"0.0.0"},"capabilities":{"experimentalApi":true}}
+[0.1s] <- response id=1 (initialize) {"userAgent":"cogwork_live_turn_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_live_turn_probe; 0.0.0)","codexHome":"/Users/taylorsteele/.codex","platformFamily":"unix","platformOs":"macos"}
+[0.1s] -> notification initialized null
+[0.1s] -> request id=2 thread/start {"approvalPolicy":{"granular":{"mcp_elicitations":true,"request_permissions":false,"rules":false,"sandbox_approval":false,"skill_approval":false}},"sandbox":"danger-full-access","approvalsReviewer":"user","model":"gpt-6-luna","config":{"features.default_mode_request_user_input":false,"features.send_message_to_user_async":false},"ephemeral":true}
+[0.2s] <- response id=2 (thread/start) {"thread":{"id":"01a280b4-68a8-75a3-ac11-617a20ebef83","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-AOLUgb","runtimeWo…(1849 chars)
+[0.2s] -> request id=3 turn/start {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","input":[{"type":"text","text":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.","text_elements":[]}],"effort":"low"}
+[0.2s] <- notification thread/started {"thread":{"id":"01a280b4-68a8-75a3-ac11-617a20ebef83","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-AOLUgb","runtimeWorkspaceRoots":["/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-AOLUgb","/Users/taylorsteele/.cache/cogwork"]}],"extra":null,"sessionId":"01a280b4-68a8-75a3-ac11-617a20ebef83","forkedFromId…(1136 chars)
+[0.2s] <- response id=3 (turn/start) {"turn":{"id":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","clientTurnId":null,"rootTurnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[0.2s] <- notification thread/status/changed {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","status":{"type":"active","activeFlags":[]}}
+[0.2s] <- notification turn/started {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turn":{"id":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","clientTurnId":null,"rootTurnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455636,"completedAt":null,"durationMs":null}}
+[1.3s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","type":"userMessage","id":"01a280b4-6d54-7ff2-84dd-78b348949b91","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.","text_elements":[]}]}
+[1.3s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","type":"userMessage","id":"01a280b4-6d54-7ff2-84dd-78b348949b91","clientId":null,"content":[{"type":"text","text":"Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else.","text_elements":[]}]}
+[2.8s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","type":"commandExecution","id":"call_sorSN3aQXcTQ1G13bzPEc2Ss","command":"/bin/zsh -lc 'sleep 14; echo slept'","processId":"57782","source":"unifiedExecStartup","status":"inProgress","exitCode":null}
+[5.8s] -> request id=4 turn/steer {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","expectedTurnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","clientUserMessageId":"4a81b00a-afca-48e5-8644-29cf107e3ccd","input":[{"type":"text","text":"New instruction: reply with exactly one word, BRAVO, not ALPHA.","text_elements":[]}]}
+[5.8s] <- response id=4 (turn/steer) {"turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55"}
+[6.8s] -> request id=5 turn/interrupt {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55"}
+[6.8s] <- response id=5 (turn/interrupt) {}
+[6.8s] <- notification thread/status/changed {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","status":{"type":"idle"}}
+[6.8s] <- notification turn/completed {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turn":{"id":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","clientTurnId":null,"rootTurnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","items":[],"itemsView":"notLoaded","status":"interrupted","error":null,"startedAt":1797455636,"completedAt":1797455643,"durationMs":6656}}
+[6.8s] -> request id=6 thread/backgroundTerminals/clean (no turn runs) {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83"}
+[6.8s] <- response id=6 (thread/backgroundTerminals/clean) {}
+[6.9s] <- notification item/completed (no turn runs) {"threadId":"(session thread)","turnId":"01a280b4-68ce-78b3-83d4-2dbb8acd8e55","type":"commandExecution","id":"call_sorSN3aQXcTQ1G13bzPEc2Ss","command":"/bin/zsh -lc 'sleep 14; echo slept'","processId":"57782","source":"unifiedExecStartup","status":"failed","exitCode":143}
+[21.9s] -> request id=7 turn/start (no turn runs) {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","input":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}],"effort":"low"}
+[21.9s] <- response id=7 (turn/start) {"turn":{"id":"01a280b4-bd8b-7841-855b-7d5d7238db56","clientTurnId":null,"rootTurnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[21.9s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","status":{"type":"active","activeFlags":[]}}
+[21.9s] <- notification turn/started {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turn":{"id":"01a280b4-bd8b-7841-855b-7d5d7238db56","clientTurnId":null,"rootTurnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455658,"completedAt":null,"durationMs":null}}
+[22s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","type":"userMessage","id":"01a280b4-be28-7520-b25c-ebc41f867345","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}]}
+[22s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","type":"userMessage","id":"01a280b4-be28-7520-b25c-ebc41f867345","clientId":null,"content":[{"type":"text","text":"Do not run any command. Reply with exactly one word: OK.","text_elements":[]}]}
+[22.9s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","type":"agentMessage","id":"msg_05b26186e4ab559c016b22ff2b824887d2b14852237c1a9773","text":"","phase":"final_answer"}
+[23s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","type":"agentMessage","id":"msg_05b26186e4ab559c016b22ff2b824887d2b14852237c1a9773","text":"OK","phase":"final_answer"}
+[23.6s] <- notification thread/status/changed {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","status":{"type":"idle"}}
+[23.6s] <- notification turn/completed {"threadId":"01a280b4-68a8-75a3-ac11-617a20ebef83","turn":{"id":"01a280b4-bd8b-7841-855b-7d5d7238db56","clientTurnId":null,"rootTurnId":"01a280b4-bd8b-7841-855b-7d5d7238db56","items":[{"type":"agentMessage","moderation":null,"id":"msg_05b26186e4ab559c016b22ff2b824887d2b14852237c1a9773","text":"OK","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455659454,"completedAtMs"…(560 chars)
+[23.6s] end {"pid":62883}
+--- notification counts --- {"remoteControl/status/changed":1,"thread/started":1,"mcpServer/startupStatus/updated":17,"thread/settings/updated":1,"thread/status/changed":4,"turn/started":2,"skills/changed":1,"item/started":4,"item/completed":4,"hook/started":3,"hook/completed":3,"thread/tokenUsage/updated":2,"account/rateLimits/updated":2,"turn/completed":2,"item/agentMessage/delta":1}
+--- FACTS ---
+  [0s] {"type":"turn.started","turnId":"op-chat-mxqmodgr-1"}
+  [2.8s] {"type":"background.started","id":"57782","kind":"command","label":"/bin/zsh -lc 'sleep 14; echo slept'","itemId":"call_sorSN3aQXcTQ1G13bzPEc2Ss","processId":"57782","source":"unifiedExecStartup","native":"item/started commandExecution"}
+  [6.8s] {"type":"turn.ended","turnId":"op-chat-mxqmodgr-1","outcome":"stopped"}
+  [6.9s] {"type":"background.ended","id":"57782","outcome":"stopped","itemId":"call_sorSN3aQXcTQ1G13bzPEc2Ss","processId":"57782","status":"failed","exitCode":143,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 14; echo slept'","output":"","native":"item/completed commandExecution"}
+  [21.8s] {"type":"turn.started","turnId":"op-chat-mxqmoubc-3"}
+  [23.6s] {"type":"turn.ended","turnId":"op-chat-mxqmoubc-3","outcome":"completed"}
+  [23.6s] {"type":"process.ended","reason":"the host ended the stdin","commands":[],"subagents":[]}
+REPORT {
+ "case": "stop-with-steer",
+ "result": "passed",
+ "cli": "codex-cli 0.178.0",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-codex": "1.3.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/codex-cli"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "mode": "full-access",
+ "codexSettings": {
+  "approvalPolicy": {
+   "granular": {
+    "mcp_elicitations": true,
+    "request_permissions": false,
+    "rules": false,
+    "sandbox_approval": false,
+    "skill_approval": false
+   }
+  },
+  "approvalsReviewer": "user",
+  "sandbox": "danger-full-access",
+  "acceptElicitations": true
+ },
+ "steps": "interrupt-first",
+ "turn": {
+  "rejected": "Error: Cancelled."
+ },
+ "turnEndedAfterMs": 38,
+ "timing": {
+  "steps": "interrupt-first",
+  "interrupt": {
+   "interrupted": true,
+   "gaveUp": [
+    "4a81b00a-afca-48e5-8644-29cf107e3ccd"
+   ]
+  },
+  "aMs": 34,
+  "cancelInputs": [
+   {
+    "inputId": "in-steer",
+    "delivery": "steer",
+    "receipt": {
+     "inputId": "in-mxqmoiqj-0vri8mg",
+     "status": "accepted"
+    }
+   }
+  ],
+  "bMs": 35,
+  "cancel": {
+   "inputId": "in-mxqmoiqj-283taga",
+   "status": "accepted",
+   "operationId": "op-chat-mxqmodgr-1"
+  },
+  "cMs": 36,
+  "background": {
+   "commands": [
+    "57782"
+   ],
+   "subagents": [],
+   "clean": "ok",
+   "subagentThreads": []
+  },
+  "dMs": 38
+ },
+ "windowMs": -34,
+ "steerReceipt": {
+  "inputId": "in-steer",
+  "status": "accepted",
+  "operationId": "op-chat-mxqmodgr-1"
+ },
+ "steerSettled": {
+  "inputId": "in-steer",
+  "operationId": "op-chat-mxqmohxl-2",
+  "outcome": "aborted"
+ },
+ "steerRecordedByCodexInTheWindow": false,
+ "codexThreadHasTheSteer": false,
+ "turnsOfTheSession": 2,
+ "nextText": "OK",
+ "codexThreadId": "01a280b4-68a8-75a3-ac11-617a20ebef83",
+ "assertions": {
+  "total": 6,
+  "failed": []
+ },
+ "turns": [
+  {
+   "at": 0.2,
+   "pid": 62883,
+   "isNewProcess": true,
+   "thread": "start",
+   "turnId": "01a280b4-68ce-78b3-83d4-2dbb8acd8e55",
+   "input": [
+    "Run the shell command `sleep 14; echo slept`. After it finishes, reply with exactly one word: ALPHA. Write nothing else."
+   ]
+  },
+  {
+   "at": 21.9,
+   "pid": 62883,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b4-bd8b-7841-855b-7d5d7238db56",
+   "input": [
+    "Do not run any command. Reply with exactly one word: OK."
+   ]
+  }
+ ],
+ "steerLifecycle": [
+  {
+   "at": 5.8,
+   "state": "sent"
+  },
+  {
+   "at": 5.8,
+   "state": "accepted"
+  },
+  {
+   "at": 6.8,
+   "state": "not-taken",
+   "reason": "Codex ended the turn at a Stop before it took the steer."
+  }
+ ],
+ "wakes": [],
+ "appServerStarts": 1,
+ "appServerExits": [
+  {
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "sessionStatus": "idle",
+ "modelCalls": 1
+}

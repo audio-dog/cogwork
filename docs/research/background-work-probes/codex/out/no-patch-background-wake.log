@@ -1,0 +1,230 @@
+[0s] case background-wake, codex-cli 0.178.0, model gpt-6-luna (low), mode full-access, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ, logs /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-logs-1wcYXG
+[0s] PACKAGES from /tmp/cw1718/published: {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-codex":"1.3.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[0s] LIVE TURN ABSENT: `@tanstack/ai/adapter-internals` has no `getLiveTurn` (the packages with NO patch). The adapter takes no steer, and it gives no request of a turn to the session.
+[0s] WAKE the way of a wake turn: note(text, { wake: true }) of a session plugin
+[0s] PERSON send: Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then rep…(502 chars)
+[0s] event harness.input.accepted {"inputId":"in-mxqmvkk9-sw34j6j","op":"prompt","message":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or …(562 chars)
+[0s] event harness.input.applied {"inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1"}
+[0s] event RUN_STARTED op-chat-mxqmvkk9-1
+[0s] FACT turn.started {"turnId":"op-chat-mxqmvkk9-1"} -> working (changed)
+[0.1s] STATE turn=op-chat-mxqmvkk9-1 requests=0 background=[]
+[0.1s] ASSERT ok: activity while the first turn runs: "working"
+[0.4s] turn {"pid":8540,"isNewProcess":true,"thread":"start","codexThreadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","threadReadyMs":311,"turnStartedMs":319,"input":["Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then reply with exactly one word: STARTED. Later, a message will report that the command ended. When you get that message, do not run any command: reply with exactly `GOT <exit code> <last line of the outpu…(707 chars)
+[3.1s] FACT background.started {"id":"48195","kind":"command","label":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","source":"unifiedExecStartup","native":"item/started commandExecution"} -> working
+[3.1s] event TOOL_CALL_START command_execution
+[6.2s] event TOOL_CALL_RESULT {"status":"interrupted"}
+[6.2s] event RUN_FINISHED op-chat-mxqmvkk9-1
+[6.2s] FACT turn.ended {"turnId":"op-chat-mxqmvkk9-1","outcome":"completed"} -> idle (changed)
+[6.2s] event harness.input.settled {"inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1","outcome":"completed"}
+[6.2s] FIRST STARTED
+[6.2s] STATE turn=- requests=0 background=[{"id":"48195","kind":"command","mark":"none","holds":false}]
+[6.2s] ASSERT ok: activity after the turn, while the command runs with no mark: "idle"
+[6.2s] ASSERT ok: items of background work after the turn: ["command"]
+[6.2s] LIST thread/backgroundTerminals/list (after the turn): [{"itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","command":"sleep 20.2136; echo done-2136","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ","osPid":null,"cpuPercent":null,"rssKb":null}]
+[6.2s] ASSERT ok: the list of Codex has the id of the item: ["48195"]
+[6.3s] OS processes of the command: ["9684 8541 9684 /bin/zsh -lc sleep 20.2136; echo done-2136","9690 9684 9684 sleep 20.2136"]
+[6.3s] ASSERT ok: the command runs after the turn (OS): true
+[23.2s] BETWEEN TURNS {"method":"item/commandExecution/outputDelta","isRequest":false,"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","ofThread":"session","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu"}
+[23.2s] BETWEEN TURNS {"method":"item/completed","isRequest":false,"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","ofThread":"session","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","itemType":"commandExecution","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","status":"completed","processId":"48195","exitCode":0}
+[23.2s] FACT background.ended {"id":"48195","outcome":"completed","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","status":"completed","exitCode":0,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","output":"done-2136\n","native":"item/completed commandExecution"} -> idle
+[23.2s] WAKE send the report as a message (item/completed commandExecution, id 48195): [Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136
+[23.2s] event harness.input.accepted {"inputId":"in-mxqmw2fd-55fv9el","op":"followUp","message":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136"}
+[23.2s] event harness.input.applied {"inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2"}
+[23.2s] event RUN_STARTED op-chat-mxqmw2fd-2
+[23.2s] FACT turn.started {"turnId":"op-chat-mxqmw2fd-2","wake":true} -> working (changed)
+[23.2s] turn {"pid":8540,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turnId":"01a280b9-e267-7970-901e-190904e97710","threadReadyMs":0,"turnStartedMs":15,"input":["[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136"],"lastUserMessageMetadata":{"harness":{"wake":true}}}
+[23.2s] BETWEEN TURNS {"method":"thread/status/changed","isRequest":false,"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","ofThread":"session","status":"active"}
+[23.2s] ASSERT ok: the end of the command came after turn/completed: true
+[23.2s] ASSERT ok: the outcome of the command: "completed"
+[25s] event RUN_FINISHED op-chat-mxqmw2fd-2
+[25s] FACT turn.ended {"turnId":"op-chat-mxqmw2fd-2","outcome":"completed"} -> idle (changed)
+[25s] event harness.input.settled {"inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2","outcome":"completed"}
+[25s] STATE turn=- requests=0 background=[]
+[25s] ASSERT ok: activity after the wake turn: "idle"
+[25s] WAKE REPLY "GOT 0 done-2136"
+[25s] ASSERT ok: the agent shows that it got the report: true
+[25s] ASSERT ok: the last turn is a wake turn: true
+[25s] LIST thread/backgroundTerminals/list (after the wake turn): []
+--- SESSION LOG (at the end): the records of the inputs, the notes and the turns ---
+  #1 {"seq":1,"type":"harness.input","inputId":"in-mxqmvkk9-sw34j6j","input":{"op":"prompt","message":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then reply with exactly one wo…(637 chars)
+  #5 {"seq":5,"type":"harness.input.applied","inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1","attempt":1}
+  #28 {"seq":28,"type":"harness.input.settled","inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1","outcome":"completed"}
+  #31 {"seq":31,"type":"harness.note","noteId":"msg-mxqmw2fc-8qttewo","note":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136"}
+  #33 {"seq":33,"type":"harness.input","inputId":"in-mxqmw2fd-55fv9el","input":{"op":"followUp","message":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136","wake":true},"at":1797455995465}
+  #36 {"seq":36,"type":"harness.input.applied","inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2","attempt":1}
+  #55 {"seq":55,"type":"harness.input.settled","inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2","outcome":"completed"}
+--- EVENTS harness.input.* of the session (at the end) ---
+  [0s] harness.input.accepted {"inputId":"in-mxqmvkk9-sw34j6j","op":"prompt","message":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not…(562 chars)
+  [0s] harness.input.applied {"inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1"}
+  [6.2s] harness.input.settled {"inputId":"in-mxqmvkk9-sw34j6j","operationId":"op-chat-mxqmvkk9-1","outcome":"completed"}
+  [23.2s] harness.input.accepted {"inputId":"in-mxqmw2fd-55fv9el","op":"followUp","message":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136"}
+  [23.2s] harness.input.applied {"inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2"}
+  [25s] harness.input.settled {"inputId":"in-mxqmw2fd-55fv9el","operationId":"op-chat-mxqmw2fd-2","outcome":"completed"}
+--- TRANSCRIPT (at the end) ---
+  user: Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait f…(502 chars)
+  assistant metadata={"tanstack":{"run":{"id":"op-chat-mxqmvkk9-1"}}}: null
+  tool: {"status":"interrupted"}
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmvkk9-1"}}}: STARTED
+  assistant: [Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136
+  user metadata={"harness":{"wake":true}}: [Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136
+  assistant metadata={"tanstack":{"source":{"provider":"codex-probe","api":"text","model":"gpt-6-luna"},"model":"gpt-6-luna","finishReason":"stop","run":{"id":"op-chat-mxqmw2fd-2"}}}: GOT 0 done-2136
+--- SNAPSHOT (at the end) --- {"status":"idle","activeOperations":[],"queuedTurns":0,"waitingInputs":[],"pendingWaits":0}
+[25.1s] FACT process.ended {"reason":"the host ended the stdin","commands":[],"subagents":[]} -> idle
+--- WIRE (JSON-RPC, one JSON object on each line) ---
+[0.1s] -> request id=1 initialize {"clientInfo":{"name":"cogwork_live_turn_probe","title":"Cogwork live-turn probe","version":"0.0.0"},"capabilities":{"experimentalApi":true}}
+[0.3s] <- response id=1 (initialize) {"userAgent":"cogwork_live_turn_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_live_turn_probe; 0.0.0)","codexHome":"/Users/taylorsteele/.codex","platformFamily":"unix","platformOs":"macos"}
+[0.3s] -> notification initialized null
+[0.3s] -> request id=2 thread/start {"approvalPolicy":{"granular":{"mcp_elicitations":true,"request_permissions":false,"rules":false,"sandbox_approval":false,"skill_approval":false}},"sandbox":"danger-full-access","approvalsReviewer":"user","model":"gpt-6-luna","config":{"features.default_mode_request_user_input":false,"features.send_message_to_user_async":false},"ephemeral":true}
+[0.4s] <- response id=2 (thread/start) {"thread":{"id":"01a280b9-8909-7cd2-8276-a07648f64d9b","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ","runtimeWo…(1849 chars)
+[0.4s] -> request id=3 turn/start {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","input":[{"type":"text","text":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then reply with exactly one word: STARTED. Later, a message will report that the command ended. When you get that message, do…(623 chars)
+[0.4s] <- notification thread/started {"thread":{"id":"01a280b9-8909-7cd2-8276-a07648f64d9b","environments":[{"environmentId":"local","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ","runtimeWorkspaceRoots":["/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ","/Users/taylorsteele/.cache/cogwork"]}],"extra":null,"sessionId":"01a280b9-8909-7cd2-8276-a07648f64d9b","forkedFromId…(1136 chars)
+[0.4s] <- response id=3 (turn/start) {"turn":{"id":"01a280b9-893e-7480-b870-020fcd7317dd","clientTurnId":null,"rootTurnId":"01a280b9-893e-7480-b870-020fcd7317dd","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[0.4s] <- notification thread/status/changed {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","status":{"type":"active","activeFlags":[]}}
+[0.4s] <- notification turn/started {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turn":{"id":"01a280b9-893e-7480-b870-020fcd7317dd","clientTurnId":null,"rootTurnId":"01a280b9-893e-7480-b870-020fcd7317dd","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455972,"completedAt":null,"durationMs":null}}
+[1.5s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"userMessage","id":"01a280b9-8dda-76e1-9fdf-31fb8ec8da35","clientId":null,"content":[{"type":"text","text":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then reply with exactly one word: STARTED. Later, a message will report that the command ended. When you get that message, do not run any command: reply with exactly `GOT <exit code> <last line of the output>`.","t…(719 chars)
+[1.5s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"userMessage","id":"01a280b9-8dda-76e1-9fdf-31fb8ec8da35","clientId":null,"content":[{"type":"text","text":"Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it. Then reply with exactly one word: STARTED. Later, a message will report that the command ended. When you get that message, do not run any command: reply with exactly `GOT <exit code> <last line of the output>`.","t…(719 chars)
+[3s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"commandExecution","id":"call_kGFVF6AwwvVU4sNW8TPfDIJu","command":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","processId":"48195","source":"unifiedExecStartup","status":"inProgress","exitCode":null}
+[5.2s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"agentMessage","id":"msg_04b0890577950129016b230069974887d2b18149811069c4b3","text":"","phase":"final_answer"}
+[5.4s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"agentMessage","id":"msg_04b0890577950129016b230069974887d2b18149811069c4b3","text":"STARTED","phase":"final_answer"}
+[6.2s] <- notification thread/status/changed {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","status":{"type":"idle"}}
+[6.2s] <- notification turn/completed {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turn":{"id":"01a280b9-893e-7480-b870-020fcd7317dd","clientTurnId":null,"rootTurnId":"01a280b9-893e-7480-b870-020fcd7317dd","items":[{"type":"agentMessage","moderation":null,"id":"msg_04b0890577950129016b230069974887d2b18149811069c4b3","text":"STARTED","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455977501,"completed…(565 chars)
+[6.2s] -> request id=4 thread/backgroundTerminals/list (no turn runs) {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b"}
+[6.2s] <- response id=4 (thread/backgroundTerminals/list) {"data":[{"itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","command":"sleep 20.2136; echo done-2136","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/background-work-codex-IQgVdJ","osPid":null,"cpuPercent":null,"rssKb":null}],"nextCursor":null}
+[23.2s] <- notification item/completed (no turn runs) {"threadId":"(session thread)","turnId":"01a280b9-893e-7480-b870-020fcd7317dd","type":"commandExecution","id":"call_kGFVF6AwwvVU4sNW8TPfDIJu","command":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","processId":"48195","source":"unifiedExecStartup","status":"completed","exitCode":0}
+[23.2s] -> request id=5 turn/start (no turn runs) {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","input":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136","text_elements":[]}],"effort":"low"}
+[23.2s] <- response id=5 (turn/start) {"turn":{"id":"01a280b9-e267-7970-901e-190904e97710","clientTurnId":null,"rootTurnId":"01a280b9-e267-7970-901e-190904e97710","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":null,"completedAt":null,"durationMs":null}}
+[23.2s] <- notification thread/status/changed (no turn runs) {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","status":{"type":"active","activeFlags":[]}}
+[23.2s] <- notification turn/started {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turn":{"id":"01a280b9-e267-7970-901e-190904e97710","clientTurnId":null,"rootTurnId":"01a280b9-e267-7970-901e-190904e97710","items":[],"itemsView":"notLoaded","status":"inProgress","error":null,"startedAt":1797455995,"completedAt":null,"durationMs":null}}
+[23.4s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-e267-7970-901e-190904e97710","type":"userMessage","id":"01a280b9-e311-7b80-a53e-5c5ee627f14e","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136","text_elements":[]}]}
+[23.4s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-e267-7970-901e-190904e97710","type":"userMessage","id":"01a280b9-e311-7b80-a53e-5c5ee627f14e","clientId":null,"content":[{"type":"text","text":"[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last output: done-2136","text_elements":[]}]}
+[24.3s] <- notification item/started {"threadId":"(session thread)","turnId":"01a280b9-e267-7970-901e-190904e97710","type":"agentMessage","id":"msg_04b0890577950129016b23007c9efc87d28a6d927755a40894","text":"","phase":"final_answer"}
+[24.4s] <- notification item/completed {"threadId":"(session thread)","turnId":"01a280b9-e267-7970-901e-190904e97710","type":"agentMessage","id":"msg_04b0890577950129016b23007c9efc87d28a6d927755a40894","text":"GOT 0 done-2136","phase":"final_answer"}
+[25s] <- notification thread/status/changed {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","status":{"type":"idle"}}
+[25s] <- notification turn/completed {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b","turn":{"id":"01a280b9-e267-7970-901e-190904e97710","clientTurnId":null,"rootTurnId":"01a280b9-e267-7970-901e-190904e97710","items":[{"type":"agentMessage","moderation":null,"id":"msg_04b0890577950129016b23007c9efc87d28a6d927755a40894","text":"GOT 0 done-2136","phase":"final_answer","memoryCitation":null,"delivery":null,"questions":null,"startedAtMs":1797455996571,"c…(573 chars)
+[25s] -> request id=6 thread/backgroundTerminals/list (no turn runs) {"threadId":"01a280b9-8909-7cd2-8276-a07648f64d9b"}
+[25s] <- response id=6 (thread/backgroundTerminals/list) {"data":[],"nextCursor":null}
+[25.1s] end {"pid":8540}
+--- notification counts --- {"remoteControl/status/changed":1,"thread/started":1,"mcpServer/startupStatus/updated":16,"thread/settings/updated":1,"thread/status/changed":4,"turn/started":2,"skills/changed":1,"item/started":5,"item/completed":5,"hook/started":5,"hook/completed":5,"thread/tokenUsage/updated":3,"account/rateLimits/updated":3,"item/agentMessage/delta":10,"turn/completed":2,"item/commandExecution/outputDelta":1}
+--- FACTS ---
+  [0s] {"type":"turn.started","turnId":"op-chat-mxqmvkk9-1"}
+  [3s] {"type":"background.started","id":"48195","kind":"command","label":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","source":"unifiedExecStartup","native":"item/started commandExecution"}
+  [6.2s] {"type":"turn.ended","turnId":"op-chat-mxqmvkk9-1","outcome":"completed"}
+  [23.2s] {"type":"background.ended","id":"48195","outcome":"completed","itemId":"call_kGFVF6AwwvVU4sNW8TPfDIJu","processId":"48195","status":"completed","exitCode":0,"afterItsTurn":true,"label":"/bin/zsh -lc 'sleep 20.2136; echo done-2136'","output":"done-2136\n","native":"item/completed commandExecution"}
+  [23.2s] {"type":"turn.started","turnId":"op-chat-mxqmw2fd-2","wake":true}
+  [25s] {"type":"turn.ended","turnId":"op-chat-mxqmw2fd-2","outcome":"completed"}
+  [25.1s] {"type":"process.ended","reason":"the host ended the stdin","commands":[],"subagents":[]}
+REPORT {
+ "case": "background-wake",
+ "result": "passed",
+ "cli": "codex-cli 0.178.0",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-codex": "1.3.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "absent",
+ "wakeVia": "note",
+ "model": "gpt-6-luna",
+ "effort": "low",
+ "mode": "full-access",
+ "codexSettings": {
+  "approvalPolicy": {
+   "granular": {
+    "mcp_elicitations": true,
+    "request_permissions": false,
+    "rules": false,
+    "sandbox_approval": false,
+    "skill_approval": false
+   }
+  },
+  "approvalsReviewer": "user",
+  "sandbox": "danger-full-access",
+  "acceptElicitations": true
+ },
+ "firstText": "STARTED",
+ "wakeReply": "\"GOT 0 done-2136\"",
+ "betweenTurns": [
+  {
+   "at": 23.2,
+   "method": "item/commandExecution/outputDelta",
+   "isRequest": false,
+   "threadId": "01a280b9-8909-7cd2-8276-a07648f64d9b",
+   "ofThread": "session",
+   "turnId": "01a280b9-893e-7480-b870-020fcd7317dd",
+   "itemId": "call_kGFVF6AwwvVU4sNW8TPfDIJu"
+  },
+  {
+   "at": 23.2,
+   "method": "item/completed",
+   "isRequest": false,
+   "threadId": "01a280b9-8909-7cd2-8276-a07648f64d9b",
+   "ofThread": "session",
+   "turnId": "01a280b9-893e-7480-b870-020fcd7317dd",
+   "itemType": "commandExecution",
+   "itemId": "call_kGFVF6AwwvVU4sNW8TPfDIJu",
+   "status": "completed",
+   "processId": "48195",
+   "exitCode": 0
+  },
+  {
+   "at": 23.2,
+   "method": "thread/status/changed",
+   "isRequest": false,
+   "threadId": "01a280b9-8909-7cd2-8276-a07648f64d9b",
+   "ofThread": "session",
+   "status": "active"
+  }
+ ],
+ "assertions": {
+  "total": 10,
+  "failed": []
+ },
+ "turns": [
+  {
+   "at": 0.4,
+   "pid": 8540,
+   "isNewProcess": true,
+   "thread": "start",
+   "turnId": "01a280b9-893e-7480-b870-020fcd7317dd",
+   "input": [
+    "Start the shell command `sleep 20.2136; echo done-2136` one time. Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when t…(502 chars)"
+   ]
+  },
+  {
+   "at": 23.2,
+   "pid": 8540,
+   "isNewProcess": false,
+   "thread": "loaded",
+   "turnId": "01a280b9-e267-7970-901e-190904e97710",
+   "input": [
+    "[Cogwork background work report] The background command with session ID 48195 ended. Exit code: 0. Command: /bin/zsh -lc 'sleep 20.2136; echo done-2136'. Last o…(176 chars)"
+   ],
+   "lastUserMessageMetadata": {
+    "harness": {
+     "wake": true
+    }
+   }
+  }
+ ],
+ "wakes": [
+  {
+   "at": 23.2,
+   "why": "item/completed commandExecution, id 48195"
+  }
+ ],
+ "appServerStarts": 1,
+ "appServerExits": [
+  {
+   "code": 0,
+   "signal": null
+  }
+ ],
+ "sessionStatus": "idle",
+ "modelCalls": 2
+}
