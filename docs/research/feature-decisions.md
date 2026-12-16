@@ -84,6 +84,23 @@ and in ADR 0062.
 | AU-22 | In | SS-02, SET-22. New row: the days that Cogwork keeps the conversation of the thread of a Run. It goes to the Workflows spec. |
 | ST-31 | In | SET-21. No new answer. The Tool has the name `settings`, and "preference" is not a term. |
 
+## Rows that #1710 decided
+
+Changed on 2026-12-16. The decisions are in the
+[resolution](https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768) of
+[Grill: the settings file in the Project folder](https://github.com/audio-dog/cogwork/issues/1710),
+and in ADR 0069. No answer changed.
+
+| ID | Answer | Decision |
+|---|---|---|
+| PJ-09 | In | PF-01 to PF-08. The file is `.cogwork/settings.json` in the Project folder, the **Project file**. The first build has the fields of `t3.json`. |
+| PJ-08 | In | PF-09, PF-10. The Project file offers actions, and a person imports one. The import is a copy, as in t3code. |
+| GI-10 | In | PF-11, PF-12. A custom worktree command is on only for its exact text. |
+| GI-09 | In | PF-06. A Project overrides the cleanup rules in the app only. |
+
+That ticket also decided that the linked paths of `main` go (PF-07). They have no feature row: a
+setup action does that work, as in t3code.
+
 ## The rules that the maintainer set
 
 1. **R1. Settings.** When a behaviour is In, its setting is In also, as in t3code. A setting of a Later
@@ -105,8 +122,10 @@ and in ADR 0062.
   maintainer: when Cogwork started, most Harnesses worked on one repository; a folder with several
   repositories is now the usual model.
 - **D2. Settings file in the Project folder (PJ-09).** In. Data in the file applies immediately. A value
-  in the app has priority. A command in the file is an offer: it is off until a person turns it on,
-  and it is off again when its text changes. Reason: the cost now is lower than the cost later.
+  in the app has priority. A command in the file is an offer. A person imports an action of the file,
+  and the import is a copy. A custom worktree command is off until a person turns it on, and it is off
+  again when its text changes. Reason: the cost now is lower than the cost later. Changed on
+  2026-12-16 (PF-09 of #1710): before, each command was off again when its text changed.
 - **D3. Portable handoff (SH-09).** In. When the Harness of a thread changes, the new session gets a
   selection of the earlier conversation. Fork and side chat on Cursor use it.
 - **D4. Fallback model (PJ-17).** In, and the maintainer wants it much. As in t3code, a new thread uses
