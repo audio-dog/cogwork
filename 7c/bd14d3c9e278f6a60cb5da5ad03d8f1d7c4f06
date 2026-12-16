@@ -1,0 +1,25 @@
+docs/research/background-work-probes/shared/background-work.test.mjs
+  s_cdf9234d8aa876::t_44c5d9baa1dcc4 1-164
+docs/research/background-work-probes/README.md
+  s_cdf9234d8aa876::t_f6baacc57b8737 1-72
+docs/research/background-work-probes/.gitignore
+  s_cdf9234d8aa876::t_0f18a1eee77937 1-5
+docs/research/background-work-probes/shared/background-work.mjs
+  s_cdf9234d8aa876::t_60881b61b58cd1 1-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7cbd14d3c9e278f6a60cb5da5ad03d8f1d7c4f06",
+  "prompts": {},
+  "sessions": {
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
