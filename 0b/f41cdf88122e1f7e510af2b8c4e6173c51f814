@@ -1,0 +1,19 @@
+packages/contracts/GLOSSARY-runs.md
+  s_dfee137ec13a2b::t_54248bbed39b14 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0bf41cdf88122e1f7e510af2b8c4e6173c51f814",
+  "prompts": {},
+  "sessions": {
+    "s_dfee137ec13a2b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5900ff35-a9d9-4fb2-9dfa-137082468547",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
