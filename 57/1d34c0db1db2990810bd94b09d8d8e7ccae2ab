@@ -1,0 +1,21 @@
+docs/research/background-work-probes/shared/background-work.mjs
+  s_cdf9234d8aa876::t_f1194dc4cae8de 22-28,58,69,112-117,141-142,150
+docs/research/background-work-probes/shared/background-work.test.mjs
+  s_cdf9234d8aa876::t_f1194dc4cae8de 106-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "571d34c0db1db2990810bd94b09d8d8e7ccae2ab",
+  "prompts": {},
+  "sessions": {
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
