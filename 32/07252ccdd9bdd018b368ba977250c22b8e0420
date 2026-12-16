@@ -1,0 +1,27 @@
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_e86721f46e3a21::t_31b71ee3c2c5e2 26-31
+docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md
+  s_e86721f46e3a21::t_d247d18a30ceb7 18-22
+docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md
+  s_e86721f46e3a21::t_481fbe47046f0a 17-21
+docs/adr/0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md
+  s_e86721f46e3a21::t_3f5e7b695292fb 18-21
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_e86721f46e3a21::t_d0276271590159 17-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3207252ccdd9bdd018b368ba977250c22b8e0420",
+  "prompts": {},
+  "sessions": {
+    "s_e86721f46e3a21": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "09c6261f-ad2d-4301-b5c3-c4920a3122b7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
