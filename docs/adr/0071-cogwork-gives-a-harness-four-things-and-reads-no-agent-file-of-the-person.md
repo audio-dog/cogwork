@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-16
 - **Decided in:** [#1532](https://github.com/audio-dog/cogwork/issues/1532), with the maintainer. The
-  resolution comment on that ticket has the table of decisions (DL-01 to DL-16) and each fact with
+  resolution comment on that ticket has the table of decisions (DL-01 to DL-17) and each fact with
   its source.
 - **Builds on:** ADRs
   [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md),
