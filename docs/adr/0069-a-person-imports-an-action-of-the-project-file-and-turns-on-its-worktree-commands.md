@@ -48,7 +48,9 @@ also said that the "on" state cannot be in a Settings file, because an agent can
   The comment in the source says: "only a person may give one: nothing an agent can call imports
   this".
 - **Nothing shows after a pull.** A prompt shows the layout commands when a person starts a worktree
-  thread. A command without an approval stops the worktree of a scheduled task (read in docs).
+  thread. A `create` command without an approval stops the worktree of a scheduled task (read in
+  docs). A `remove` command without an approval is left out, and t3code removes the worktrees
+  itself.
 - **One field that is not valid drops the full file.**
 
 **Other tools** (read in docs and in source). VS Code, Zed and Claude Code trust the full folder one
@@ -137,6 +139,9 @@ place of the layout of Cogwork. Only the Project file can hold them.
   the text. A remove of the Project removes its rows.
 - **Only the app window writes that row.** There is no Tool and no CLI command for it, so an agent
   cannot turn a command on.
+- **A command that is off does not run.** Without `create`, Cogwork makes no worktree folder for
+  that Project. Without `remove`, Cogwork removes the worktrees itself, as it does for a Project
+  that has no such command.
 
 A setup action and a custom worktree command do not run when an agent below Full access causes the
 worktree (ADR 0052). The limits copy t3code: 50 actions, 4,096 characters for a command, 512 for a
@@ -154,10 +159,10 @@ t3code, with the prefix `COGWORK_`.
 
 - **The setup action.** The Run uses the action of the person. When the person has none, no setup
   runs, and the agent installs by itself in Full access.
-- **A custom worktree command that is off.** Cogwork cannot make the worktree folder. The Work item
-  waits, its owner is the person, and the reason names the command. It shows in "Needs you", and it
+- **A `create` command that is off.** Cogwork cannot make the worktree folder. The Work item waits,
+  its owner is the person, and the reason names the command. It shows in "Needs you", and it
   continues when the person turns the command on. This is the one case where this file holds a Run
-  back.
+  back. A `remove` command that is off holds no Run back.
 
 ### A value or a file that is not valid
 
@@ -182,7 +187,7 @@ and `worktree_setup`.
   t3code has no such field.
 - **One "on" state for the worktree commands of a Project,** which a changed text does not remove.
   Rejected. No Run would wait after the first time, but it is not the rule of t3code or of ADR 0050.
-- **The standard layout when a custom worktree command is off.** Rejected. A Project has a custom
+- **The standard layout when the `create` command is off.** Rejected. A Project has a custom
   command because the standard layout is wrong for it.
 - **The cleanup override in the file.** Rejected. A pull must not delete worktree folders.
 - **A list of ignored Repositories,** as in t3code. Rejected. Nothing merges across sources.
