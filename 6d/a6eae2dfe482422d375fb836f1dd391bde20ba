@@ -1,0 +1,21 @@
+docs/research/feature-decisions.md
+  s_becbb65cef3701::t_16a8369fc921f5 87-99,103
+  s_becbb65cef3701::t_189da7dc010f7d 125-128
+  s_becbb65cef3701::t_3829eddba9b879 100-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6da6eae2dfe482422d375fb836f1dd391bde20ba",
+  "prompts": {},
+  "sessions": {
+    "s_becbb65cef3701": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e5005b9-5afa-4494-8df7-989c50011418",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
