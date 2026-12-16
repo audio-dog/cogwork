@@ -1,0 +1,278 @@
+docs/research/background-work-probes/codex/codex-cases-tools.mjs
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_22cc538a5e06c2 5,8-23,25-249
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_470cc56d00e259 6-7,24
+docs/research/background-work-probes/codex/FINDINGS-process.md
+  s_051f5e8f8657e0::t_0b3925908ba46b 9-10,32-33,79-80
+  s_051f5e8f8657e0::t_e69e09491f82c9 1-8,11-31,34-78
+docs/research/background-work-probes/codex/out/background-wake.log
+  s_23a87525244c19::t_635c421ed6ebe6 1-219
+  s_051f5e8f8657e0::t_cf29e2a5a9de68 220-231
+docs/research/background-work-probes/codex/out/process-end-sigkill.log
+  s_23a87525244c19::t_388bb8eb36f5a8 1-309
+docs/research/background-work-probes/codex/codex-logged.mjs
+  s_051f5e8f8657e0::t_36a799e80fa2b0 1-6,9-10,16-17,19-22,24,28
+  s_051f5e8f8657e0::t_470cc56d00e259 7-8,11-15,18,23,25-27,29-32
+docs/research/background-work-probes/codex/codex-cases-wake.mjs
+  s_23a87525244c19::t_186037735da454 58-60,64
+  s_051f5e8f8657e0::t_470cc56d00e259 5-15,30
+  s_051f5e8f8657e0::t_22cc538a5e06c2 16-27,29,31-55,79-81,83-84,87-92,100-174,183-198,204-282
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_07c5f9dfe1da2b 28,56-57,61-63,65-78,82,85-86,93-99,175-182,199-203
+docs/research/background-work-probes/codex/FINDINGS-tools.md
+  s_051f5e8f8657e0::t_e69e09491f82c9 1-30,37-47,50-60,63
+  s_051f5e8f8657e0::t_0b3925908ba46b 31-36,48-49,61-62
+docs/research/background-work-probes/codex/run-all.mjs
+  s_051f5e8f8657e0::t_ee075e85d070b6 42-43
+  s_051f5e8f8657e0::t_7ffe368eb11f92 33-35
+  s_23a87525244c19::t_186037735da454 75
+  s_051f5e8f8657e0::t_60fdbc851d1e3d 1-25,29-32,36-41,44-65,82-118
+  s_051f5e8f8657e0::t_686373f002e988 78
+  s_051f5e8f8657e0::t_33997f0f0f4a1f 26-28
+  s_051f5e8f8657e0::t_68912b4db24c4e 66-74,76-77,79-81
+docs/research/background-work-probes/codex/out/message-during-background.log
+  s_23a87525244c19::t_388bb8eb36f5a8 1-248
+docs/research/background-work-probes/codex/codex-turn-requests.mjs
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 5-92,94-126,128-181
+  s_051f5e8f8657e0::t_470cc56d00e259 93,127
+docs/research/background-work-probes/codex/FINDINGS.md
+  s_051f5e8f8657e0::t_ad1ada8cabb960 113
+  s_051f5e8f8657e0::t_b92cbeb3fb71b7 1-9,17-19,22,28-38,42-44,47-50,53,72,76-77,81-82,115-117,146-148,151,155,157-163,166-172,174-175,178-182,185,188
+  s_051f5e8f8657e0::t_828e1a0dd7f46d 39-41
+  s_051f5e8f8657e0::t_f5030181bc2945 10-16,20-21,23-27,45-46,51-52,54-71,73-75,78-80,83-112,114,118-145,149-150,152-154,156,164-165,173,176-177,183-184,186-187,189-204
+docs/research/background-work-probes/codex/codex-probe-adapter.mjs
+  s_051f5e8f8657e0::t_521ab02d5dc059 36-50,95,98,100,103,105,107,112-113,118,122,127-128,133,205-209,212,214,216-217,226-227,231,234-235,237-239,287,289,293-294,296,298,300,306,309,312,314-315,322,326-328,335,343,348
+  s_051f5e8f8657e0::t_36a799e80fa2b0 1-35,79-94,96-97,99,101-102,104,106,110-111,114-117,119-121,123-126,202-204,211,213,215,218-225,228-230,232-233,236,240,285-286,290,299,301-305,307-308,310,313,316-321,323-325,333,339-342,344-347,349
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 53-66
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 68-78,156-157,160-162,166-167,170-172,210,241-283,288,291-292,295,297,311,330-332,334,336
+  s_051f5e8f8657e0::t_5ce692c98be67d 108-109
+  s_051f5e8f8657e0::t_fb181206f1f054 163-164
+  s_051f5e8f8657e0::t_67c74041b7b999 329,337-338
+  s_051f5e8f8657e0::t_7d86e298bbe402 51-52
+  s_051f5e8f8657e0::t_d2089f3721c2bf 129-132,134-155,158-159,165,168-169,173-183,196-201
+  s_051f5e8f8657e0::t_f4f6fc352232c5 184-195
+  s_051f5e8f8657e0::t_0a2e5e6ba60dcb 284
+  s_051f5e8f8657e0::t_b97fce27da8e43 67
+docs/research/background-work-probes/codex/FINDINGS-stop-and-wake.md
+  s_051f5e8f8657e0::t_51dc67e8e5ec5a 28-29,53-61,78-88,90-104
+  s_051f5e8f8657e0::t_ad1ada8cabb960 62-77
+  s_051f5e8f8657e0::t_e69e09491f82c9 1-27,30-52,89
+docs/research/background-work-probes/codex/out/wake.log
+  s_23a87525244c19::t_635c421ed6ebe6 1-580
+  s_051f5e8f8657e0::t_3bf2f4594a4cd6 581-593
+docs/research/background-work-probes/codex/.gitignore
+  s_051f5e8f8657e0::t_36a799e80fa2b0 1
+docs/research/background-work-probes/codex/codex-probe-tools.mjs
+  s_051f5e8f8657e0::t_470cc56d00e259 6,93
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_b97fce27da8e43 4-5
+  s_051f5e8f8657e0::t_22cc538a5e06c2 7-92
+docs/research/background-work-probes/codex/codex-probe-cogwork.mjs
+  s_051f5e8f8657e0::t_0ca4d851e941cd 32,59-64,77-88,205-214,243-256,261-273,384-395
+  s_051f5e8f8657e0::t_470cc56d00e259 6-7
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-4,33,167-171
+  s_051f5e8f8657e0::t_b97fce27da8e43 5
+  s_051f5e8f8657e0::t_22cc538a5e06c2 8-31,34-58,65-76,89-166,172-204,215-242,257-260,274-383,396-453
+docs/research/background-work-probes/codex/FINDINGS-events.md
+  s_051f5e8f8657e0::t_e69e09491f82c9 1-44,47-50,53-56
+  s_051f5e8f8657e0::t_ef8ed35e61c85e 51-52
+  s_051f5e8f8657e0::t_4ada95ba39817e 45-46
+docs/research/background-work-probes/codex/out/no-patch-background-wake.log
+  s_051f5e8f8657e0::t_97464dda8f4b56 1-230
+docs/research/background-work-probes/codex/out/no-patch-wake-via-send.log
+  s_051f5e8f8657e0::t_686373f002e988 1-588
+docs/research/background-work-probes/codex/out/no-patch-wake.log
+  s_051f5e8f8657e0::t_97464dda8f4b56 1-574
+  s_051f5e8f8657e0::t_846141e3395fee 575-587
+docs/research/background-work-probes/codex/codex-connection.mjs
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 5-192
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+docs/research/background-work-probes/codex/codex-turn-events.mjs
+  s_051f5e8f8657e0::t_aaf6ef5fe372d4 7,131
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 5-6,8-130,132-240,244-257
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_470cc56d00e259 241-243
+docs/research/background-work-probes/codex/real-codex.mjs
+  s_051f5e8f8657e0::t_edec33de8ef57d 26-28
+  s_051f5e8f8657e0::t_404630be32c65f 1-25,29-30,65-71,81-90
+  s_051f5e8f8657e0::t_b97fce27da8e43 40-47
+  s_051f5e8f8657e0::t_22cc538a5e06c2 63-64
+  s_051f5e8f8657e0::t_0ca4d851e941cd 31-39,48-62,72-80
+docs/research/background-work-probes/codex/out/subagent-wake-flag.log
+  s_23a87525244c19::t_2f5f1cf833d1e2 1-306
+docs/research/background-work-probes/codex/codex-probe-report.mjs
+  s_051f5e8f8657e0::t_07c5f9dfe1da2b 17,29,140-143,218-223
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_470cc56d00e259 5-12,243
+  s_051f5e8f8657e0::t_0ca4d851e941cd 187-188
+  s_051f5e8f8657e0::t_22cc538a5e06c2 13-16,18-28,30-139,144-186,189-217,224-242
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+docs/research/background-work-probes/codex/codex-cases-process.mjs
+  s_051f5e8f8657e0::t_22cc538a5e06c2 6-19,21-178
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-2
+  s_051f5e8f8657e0::t_b97fce27da8e43 3-5
+  s_051f5e8f8657e0::t_470cc56d00e259 20
+docs/research/background-work-probes/codex/annotated-mcp-server.mjs
+  s_051f5e8f8657e0::t_a430e73ac01699 1-89
+docs/research/background-work-probes/codex/raw-experimental-api.mjs
+  s_051f5e8f8657e0::t_69c0eecb2aa8e3 1-65
+docs/research/background-work-probes/codex/out/stop-all.log
+  s_23a87525244c19::t_388bb8eb36f5a8 1-296
+docs/research/background-work-probes/codex/out/no-patch-subagent-approval.log
+  s_051f5e8f8657e0::t_97464dda8f4b56 1-380
+docs/research/background-work-probes/codex/out/wake-via-send.log
+  s_23a87525244c19::t_635c421ed6ebe6 1-589
+docs/research/background-work-probes/codex/codex-probe-setup.mjs
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_22cc538a5e06c2 5-41,45,47-157,164-214,216-244,246-253
+  s_051f5e8f8657e0::t_0ca4d851e941cd 42-44,46,158-163,215,245
+docs/research/background-work-probes/codex/codex-cases-stop.mjs
+  s_051f5e8f8657e0::t_22cc538a5e06c2 17-30,32-284
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_470cc56d00e259 5-16,31
+docs/research/background-work-probes/codex/codex-turn-steers.mjs
+  s_051f5e8f8657e0::t_b97fce27da8e43 3
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 4-51,59-64,68-125
+  s_051f5e8f8657e0::t_470cc56d00e259 52-58,65-67
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-2
+docs/research/background-work-probes/codex/codex-background-observer.mjs
+  s_051f5e8f8657e0::t_470cc56d00e259 24-50,52-95,98-135,137-144,146-175,177-183,185-194,262-269,279-284,286-290
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 4,6-23,51,96-97,136,145,176,184,195-261,270-278,285,291-294
+  s_051f5e8f8657e0::t_b97fce27da8e43 5
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+docs/research/background-work-probes/codex/codex-turn-start.mjs
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_470cc56d00e259 123,132
+  s_051f5e8f8657e0::t_aaf6ef5fe372d4 192-193
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_0bf8d30e14aaa1 5-122,124-131,133-191,194-202
+docs/research/background-work-probes/codex/codex-cases-background.mjs
+  s_051f5e8f8657e0::t_b97fce27da8e43 4
+  s_051f5e8f8657e0::t_470cc56d00e259 5-15,30
+  s_051f5e8f8657e0::t_3b09976b6ff7eb 1-3
+  s_051f5e8f8657e0::t_22cc538a5e06c2 16-29,31-254
+docs/research/background-work-probes/codex/out/ask-person.log
+  s_23a87525244c19::t_cc2ab337869aa8 1-143
+docs/research/background-work-probes/codex/out/background-wake-via-send.log
+  s_051f5e8f8657e0::t_506d869ee97790 1-233
+docs/research/background-work-probes/codex/out/e1-supervised-read-only.log
+  s_5585e0f100287f::t_c946fff5a828cd 1-130
+docs/research/background-work-probes/codex/out/e2-auto-accept-edits-open-world.log
+  s_5585e0f100287f::t_ccf86340fb7cdd 1-193
+docs/research/background-work-probes/codex/out/e2-supervised-open-world.log
+  s_5585e0f100287f::t_8e52b6c72e6196 1-195
+docs/research/background-work-probes/codex/out/e3-full-access-never-open-world.log
+  s_5585e0f100287f::t_33f0a018bc3ccd 1-143
+docs/research/background-work-probes/codex/out/e3-full-access-open-world.log
+  s_5585e0f100287f::t_c8ed4ec71a7a9c 1-188
+docs/research/background-work-probes/codex/out/e4-auto-open-world.log
+  s_5585e0f100287f::t_a505bf4e668d54 1-146
+docs/research/background-work-probes/codex/out/mark-supervised.log
+  s_870296fb8abe21::t_430eda30837000 1-297
+docs/research/background-work-probes/codex/out/mark.log
+  s_870296fb8abe21::t_f1fc6197af9a12 1-272
+docs/research/background-work-probes/codex/out/no-patch-process-end-sigkill.log
+  s_23a87525244c19::t_0b0db9bdc0d3fe 1-308
+docs/research/background-work-probes/codex/out/no-patch-stop-all.log
+  s_caf5ff16d4c3a3::t_c22545f0ad42ba 1-297
+docs/research/background-work-probes/codex/out/process-end-sigkill-pid.log
+  s_5585e0f100287f::t_0c49aa4dbfb1e2 1-313
+docs/research/background-work-probes/codex/out/process-end-sigterm.log
+  s_5585e0f100287f::t_0970329b78ff6e 1-318
+docs/research/background-work-probes/codex/out/process-end-stdin.log
+  s_e52e3a453ff234::t_ad7f6b56512938 1-320
+docs/research/background-work-probes/codex/out/raw-experimental-api.log
+  s_5585e0f100287f::t_4345eb82ff91d4 1-9
+docs/research/background-work-probes/codex/out/stop-with-steer-cancel-only.log
+  s_5585e0f100287f::t_addc1699ad804f 1-283
+docs/research/background-work-probes/codex/out/stop-with-steer-interrupt-first.log
+  s_af2d094a149527::t_4b70e1991e74e7 1-282
+docs/research/background-work-probes/codex/out/stop-with-steer-window.log
+  s_5585e0f100287f::t_a76947201ba102 1-292
+docs/research/background-work-probes/codex/out/stop-with-steer.log
+  s_5585e0f100287f::t_80df148a7cfd8e 1-278
+docs/research/background-work-probes/codex/out/subagent-approval.log
+  s_5585e0f100287f::t_104d42aae5d589 1-394
+docs/research/background-work-probes/codex/out/subagent.log
+  s_2de0439183d1fa::t_55aef834a38373 1-302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d68125824bef2d68aec904ccf3f624904341b44",
+  "prompts": {},
+  "sessions": {
+    "s_051f5e8f8657e0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "79ec94d1-a1ed-45fd-967e-5cf91578f572",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_23a87525244c19": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "36c0cffc-c53d-43e9-9c72-9aff68bde0c7",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_2de0439183d1fa": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280b3-e043-78c3-94d4-eedd7a8c0207",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_5585e0f100287f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "9d7572d5-d949-4146-8e96-c98ee2393a77",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_870296fb8abe21": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280b3-bc30-7c63-b3e2-e2fd111df27f",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_af2d094a149527": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280b4-9cb0-7143-8bac-e7616b5a202c",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_caf5ff16d4c3a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a280b7-1c93-7cd0-a079-1452faa89d82",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e52e3a453ff234": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "28b2efb3-35c0-4bbd-8640-04dbe651ee38",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
