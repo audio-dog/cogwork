@@ -30,6 +30,7 @@ The committed contribution Scope represented solely by a registered repository's
 _Avoid_: Repo settings, private workspace overlay
 _Note (2026-12-10)_: ADR [0050](../../docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md) changes the target: a Project can have a settings file in its folder, and a command in it is an offer. This entry describes the code on `main` and changes with the build.
 _Note (2026-12-15)_: ADR [0060](../../docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) gives the target term, **Project input**. Where Cogwork or a Harness reads committed files of a Project, the start is the working folder of the thread. A **Repository** below it adds nothing of its own. The add of a Project is the trust act. [#1532](https://github.com/audio-dog/cogwork/issues/1532) decides if Cogwork keeps its own scan of `.agents/`.
+_Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md) names the settings file of this Scope: the **Project file**, `.cogwork/settings.json` in the Project folder. Cogwork reads it only from the Project folder, not from the working folder of a thread.
 
 **Private workspace overlay**:
 Principal-owned configuration scoped to one workspace but stored outside its repository, for repo-specific customization that must not be committed.

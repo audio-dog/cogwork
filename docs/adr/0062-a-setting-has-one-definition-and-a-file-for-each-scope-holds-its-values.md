@@ -21,6 +21,11 @@
 - **Changes:** the glossary terms **Control store**, **Settings profile**, **Private workspace
   overlay**, **Scope**, **Resolution** and **Operation settings** get a dated note. The terms
   **Setting definition**, **Settings file**, **App command** and **Keybinding rule** are new.
+- **Amended by:** ADR
+  [0069](./0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md)
+  (2026-12-16). The Project actions are a setting, a list, and not a field of the Project record.
+  The settings file of the Project folder is `.cogwork/settings.json`, the **Project file**. The
+  "on" state of a custom worktree command is a row in the Control store.
 - **System:** shared. The chat and the AFK system read a setting through the same function. The
   keybindings and the Settings pages are chat only.
 
