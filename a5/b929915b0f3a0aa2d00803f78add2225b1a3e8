@@ -1,0 +1,23 @@
+packages/engine/docs/adr/0005-mcp-skills-engine-assembles-harness-runner-renders.md
+  s_75b1a6818d14a9::t_dda6e47883c434 3-7
+packages/engine/docs/adr/0006-first-party-runtime-behind-the-harness-seam.md
+  s_75b1a6818d14a9::t_dc80e1798eb831 3-11
+packages/engine/docs/adr/0007-context-assembler-layers-and-playbook-skill-provision.md
+  s_75b1a6818d14a9::t_5593a715e71b27 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5b929915b0f3a0aa2d00803f78add2225b1a3e8",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
