@@ -71,12 +71,18 @@ Attach to the real Electron window over the Chrome DevTools Protocol instead.
    saying so.
 
    Check before you attach: `curl -s http://127.0.0.1:9333/json/version` names the Electron build
-   when the app is up with the port open. If it does not answer, run a Scenario, or ask for the app
-   and wait. Starting the dev server yourself refocuses someone's window and attaches you to nothing.
+   when the app is up with the port open. If it does not answer, start an instance with
+   `pnpm scenarios:open`, or ask for the app and wait. Starting the dev server yourself refocuses
+   someone's window and attaches you to nothing.
 
-2. Use the `cogwork-app` MCP server. It runs `chrome-devtools-mcp` against `http://127.0.0.1:9333`
-   and gives you `take_snapshot`, `take_screenshot`, `click`, `wait_for`, `evaluate_script`, and
-   the console and network readers — all against the live window, with the preload bridge intact.
+   An instance is the built app on a new Data folder with the fake Harness CLIs, and its debug port
+   is 9334. See "Look at an instance" in `packages/scenarios/AGENTS.md`.
+
+2. Use the `cogwork-app` MCP server for the app of the person, and the `cogwork-instance` MCP server
+   for an instance. Each runs `chrome-devtools-mcp`, against `http://127.0.0.1:9333` and
+   `http://127.0.0.1:9334`, and gives you `take_snapshot`, `take_screenshot`, `click`, `wait_for`,
+   `evaluate_script`, and the console and network readers — all against the live window, with the
+   preload bridge intact.
    - **Act on a `uid` of the latest snapshot.** `take_snapshot` gives each control a `uid`. Set
      `includeSnapshot: true` on `click`, `fill`, and `hover`: the answer holds the next snapshot,
      so one call does the action and shows its result.
@@ -87,8 +93,8 @@ Attach to the real Electron window over the Chrome DevTools Protocol instead.
    - **Read the main process and the engine daemon in `<Data folder>/desktop/logs/main.log`.** The
      MCP server reaches only the window.
 
-   `.mcp.json` pins the version and sets `--no-page-id-routing`: the app has one window, so a call
-   needs no page id. With `@latest`, version 1.8.0 made the page id necessary on each call, and
+   `.mcp.json` pins the version and sets `--no-page-id-routing` for the two servers: the app has
+   one window, so a call needs no page id. Keep the two lines the same, except the port. With `@latest`, version 1.8.0 made the page id necessary on each call, and
    nothing in this repository changed. Read the release notes before you change the version.
 
    The server is declared once per harness, in each harness's own project scope. Only
@@ -118,4 +124,5 @@ shows that relay and the engine daemon.
 
 For a check that must run with no human-started app (CI, a `tester` agent), write a Scenario. It
 drives the built app on a new Data folder with Playwright's
-[`_electron`](https://playwright.dev/docs/api/class-electron) API. See `packages/scenarios/AGENTS.md`.
+[`_electron`](https://playwright.dev/docs/api/class-electron) API. To find the controls for it, look
+at an instance first. See `packages/scenarios/AGENTS.md`.

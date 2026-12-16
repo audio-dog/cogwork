@@ -97,7 +97,8 @@ claimed a different port. The result is that you believe you started something, 
 nothing, and you stole focus from a person.
 
 - **The app is running** — attach and verify. See `apps/desktop/AGENTS.md`.
-- **The app is not running** — run a Scenario, or say so, ask the human to start the app, and wait.
+- **The app is not running** — run a Scenario, look at an instance (`pnpm scenarios:open`), or say
+  so, ask the human to start the app, and wait.
 - **No human is in the session** — an autonomous triage, implement or follow-up Run verifies through
   tests, typecheck, build, and a Scenario, and reports what the Scenario does not cover as
   unverified.
@@ -108,7 +109,8 @@ This covers every dev server in the workspace, not only the desktop app.
 
 A Scenario starts the built app on its own Data folder, so the instance has its own lock, daemon,
 and data, and it cannot reach the app of the person. Start an instance only through a Scenario
-(`pnpm scenarios`). See `packages/scenarios/AGENTS.md`.
+(`pnpm scenarios`) or `pnpm scenarios:open`, which keeps one instance open for an agent to look at.
+See `packages/scenarios/AGENTS.md`.
 
 ## Agent skills
 
