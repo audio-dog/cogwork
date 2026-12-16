@@ -1,0 +1,21 @@
+docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md
+  s_75b1a6818d14a9::t_9b53a550e9355a 6
+docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md
+  s_75b1a6818d14a9::t_3ff0d862869642 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5c32b9fe246b415a42af64b11eba5e5d82f622fe",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
