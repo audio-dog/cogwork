@@ -1,0 +1,19 @@
+packages/contracts/GLOSSARY-settings.md
+  s_becbb65cef3701::t_6455a6efe55a6b 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9d7c7c877dd921db60cf41868066950bd90d73c",
+  "prompts": {},
+  "sessions": {
+    "s_becbb65cef3701": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e5005b9-5afa-4494-8df7-989c50011418",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
