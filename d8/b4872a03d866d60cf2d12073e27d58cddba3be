@@ -1,0 +1,21 @@
+packages/engine/package.json
+  s_f1e2a0f78a6a49::t_f3498ab37c4d70 40,42
+pnpm-lock.yaml
+  s_f1e2a0f78a6a49::t_c97b39cbf34cd1 856-858,862-864,3015-3022,4307-4310,5465-5467,7971-7975,9163-9166,10145-10146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d8b4872a03d866d60cf2d12073e27d58cddba3be",
+  "prompts": {},
+  "sessions": {
+    "s_f1e2a0f78a6a49": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "81015639-124b-4f82-8333-4eb30ad1250a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
