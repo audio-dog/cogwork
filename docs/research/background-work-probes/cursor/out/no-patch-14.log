@@ -1,0 +1,205 @@
+[  0.1s] case 14, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /tmp/cw1718/published, live turn ABSENT (the packages have no patch), wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-daTdF1, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-dnVTan
+[  0.1s] SEND 1: Start the shell command `sleep 40; echo done > bg-vyuy8m.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the background shell. Then end your turn. Do NOT wait for the command, and do not check on it.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn0r8j-dwcjiw1","op":"prompt","message":"Start the shell command `sleep 40; echo done > bg-vyuy8m.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the background shell. Then end your turn. Do NOT ...(347 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn0r8j-dwcjiw1","operationId":"op-chat-mxqn0r8j-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn0r8j-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn0r8j-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn0r8j-1
+[  4.1s] event TOOL_CALL_START shell
+[  5.5s] FACT background.started {"id":"288506","kind":"command","label":"sleep 40; echo done > bg-vyuy8m.txt"} -> working
+[  5.5s] BACKGROUND started {"event":"started","id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  5.6s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1460}}
+[  6.9s] event RUN_FINISHED op-chat-mxqn0r8j-1
+[  6.9s] event harness.input.settled {"inputId":"in-mxqn0r8j-dwcjiw1","operationId":"op-chat-mxqn0r8j-1","outcome":"completed"}
+[  6.9s] event harness.operation.finished {"operationId":"op-chat-mxqn0r8j-1","status":"completed"}
+[  6.9s] FACT turn.ended {"turnId":"op-chat-mxqn0r8j-1","outcome":"completed"} -> idle (changed)
+[  6.9s] TURN ENDED 1 {"text":"I will start the command in the background now.288506"}
+[  6.9s] LIST after turn 1 {"activeRun":null,"shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  6.9s] ASSERT ok     the shell runs after turn 1, with no turn :: {"activeRun":null,"shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  6.9s] ASSERT ok     activity is idle: only an unmarked shell runs :: {"activity":"idle","background":[{"id":"288506","kind":"command","mark":"none","holds":false}]}
+[  6.9s] event harness.input.accepted {"inputId":"in-mxqn0wgx-salmzdo","op":"prompt","message":"Reply with exactly one word: OK. Do not run a command."}
+[  6.9s] event harness.input.applied {"inputId":"in-mxqn0wgx-salmzdo","operationId":"op-chat-mxqn0wgx-2"}
+[  6.9s] event harness.operation.started {"operationId":"op-chat-mxqn0wgx-2","kind":"chat"}
+[  6.9s] FACT turn.started {"turnId":"op-chat-mxqn0wgx-2"} -> working (changed)
+[  6.9s] event RUN_STARTED op-chat-mxqn0wgx-2
+[  6.9s] ASSERT ok     activity is working: turn 2 runs :: {"activity":"working","turn":"op-chat-mxqn0wgx-2","background":[{"id":"288506","kind":"command","mark":"none","holds":false}]}
+[  6.9s] LIST during turn 2 {"activeRun":"run-2ce2d9a1-f462-43ef-a82e-b9825aa5ca30","shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  8.1s] event RUN_FINISHED op-chat-mxqn0wgx-2
+[  8.1s] event harness.input.settled {"inputId":"in-mxqn0wgx-salmzdo","operationId":"op-chat-mxqn0wgx-2","outcome":"completed"}
+[  8.1s] event harness.operation.finished {"operationId":"op-chat-mxqn0wgx-2","status":"completed"}
+[  8.1s] FACT turn.ended {"turnId":"op-chat-mxqn0wgx-2","outcome":"completed"} -> idle (changed)
+[  8.1s] TURN ENDED 2 {"text":"OK"}
+[  8.1s] LIST after turn 2 {"activeRun":null,"shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  8.1s] ASSERT ok     the message of the person started a turn immediately :: {"startMs":1,"sdkRunStartMs":56}
+[  8.1s] ASSERT ok     the shell continues during the new turn :: {"activeRun":"run-2ce2d9a1-f462-43ef-a82e-b9825aa5ca30","shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  8.1s] ASSERT ok     a NEW turn (a new SDK run, and its end) does not stop the background shell :: {"activeRun":null,"shells":[{"id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","isAlive":true}]}
+[  8.1s] NOT RUN: the steer part of case 14. The packages have no live turn.
+[ 45.7s] FACT background.ended {"id":"288506","outcome":"completed"} -> idle
+[ 45.7s] BACKGROUND ended {"event":"ended","id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","stopped":false,"exitCode":0,"ms":40183,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 45.7s] ASSERT ok     the later exit event: the shell completed by itself :: {"event":"ended","id":"288506","pid":43082,"command":"sleep 40; echo done > bg-vyuy8m.txt","description":"Background sleep then write file","toolCallId":"call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0","startedInRun":"run-a471180a-bf6a-419f-a016-34df237719dd","stopped":false,"exitCode":0,"ms":40183,"activeRun":null,"hadTurn":false,"session":{"status":"idle",...(438 chars)
+[ 45.7s] ASSERT ok     activity is idle: the shell ended :: {"activity":"idle","background":[]}
+[ 45.7s] REPORT {
+ "case": "14",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "ABSENT (the packages have no patch): no steer, no request in a turn",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn1": {
+  "text": "I will start the command in the background now.288506"
+ },
+ "turn2": {
+  "text": "OK"
+ },
+ "startMs": 1,
+ "sdkRunStartMs": 56,
+ "list1": {
+  "activeRun": null,
+  "shells": [
+   {
+    "id": "288506",
+    "pid": 43082,
+    "command": "sleep 40; echo done > bg-vyuy8m.txt",
+    "description": "Background sleep then write file",
+    "toolCallId": "call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0",
+    "startedInRun": "run-a471180a-bf6a-419f-a016-34df237719dd",
+    "isAlive": true
+   }
+  ]
+ },
+ "listDuring": {
+  "activeRun": "run-2ce2d9a1-f462-43ef-a82e-b9825aa5ca30",
+  "shells": [
+   {
+    "id": "288506",
+    "pid": 43082,
+    "command": "sleep 40; echo done > bg-vyuy8m.txt",
+    "description": "Background sleep then write file",
+    "toolCallId": "call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0",
+    "startedInRun": "run-a471180a-bf6a-419f-a016-34df237719dd",
+    "isAlive": true
+   }
+  ]
+ },
+ "list2": {
+  "activeRun": null,
+  "shells": [
+   {
+    "id": "288506",
+    "pid": 43082,
+    "command": "sleep 40; echo done > bg-vyuy8m.txt",
+    "description": "Background sleep then write file",
+    "toolCallId": "call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0",
+    "startedInRun": "run-a471180a-bf6a-419f-a016-34df237719dd",
+    "isAlive": true
+   }
+  ]
+ },
+ "ended": {
+  "event": "ended",
+  "id": "288506",
+  "pid": 43082,
+  "command": "sleep 40; echo done > bg-vyuy8m.txt",
+  "description": "Background sleep then write file",
+  "toolCallId": "call-a38973b7-740e-4782-82e4-058807ac1e59-0\nfc_0d69721b-1034-98bf-9e17-becb9fcac4e0_0",
+  "startedInRun": "run-a471180a-bf6a-419f-a016-34df237719dd",
+  "stopped": false,
+  "exitCode": 0,
+  "ms": 40183,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "children": [
+  {
+   "pid": 42435,
+   "sandboxPid": 42435,
+   "how": "create",
+   "openMs": 1083,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 40; echo done > bg-vyuy8m.txt` as a BACKGROUND command (sen"
+  },
+  {
+   "call": 2,
+   "prompt": "Reply with exactly one word: OK. Do not run a command."
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 5649
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 1221
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn0r8j-1\"}",
+  "5.5s {\"type\":\"background.started\",\"id\":\"288506\",\"kind\":\"command\",\"label\":\"sleep 40; echo done > bg-vyuy8m.txt\"}",
+  "6.9s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn0r8j-1\",\"outcome\":\"completed\"}",
+  "6.9s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn0wgx-2\"}",
+  "8.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn0wgx-2\",\"outcome\":\"completed\"}",
+  "45.7s {\"type\":\"background.ended\",\"id\":\"288506\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 2,
+ "unhandledRejections": []
+}
+[ 45.7s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 46.2s] CHILDREN AFTER CLOSE [{"pid":42435,"isAlive":false}]
+[ 46.2s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 46.2s] RESULT 14: passed

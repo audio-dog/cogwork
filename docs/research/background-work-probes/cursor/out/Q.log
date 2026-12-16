@@ -1,0 +1,179 @@
+[  0.2s] case Q, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-uPWzmR, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-R6V1NZ
+[  0.2s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.2s] event harness.input.accepted {"inputId":"in-mxqlh5kp-5r1ff97","op":"prompt","message":"Use the ask-person tool to ask me which colour I prefer, with the options red and blue. Wait for the answer of the tool for as long as it takes. Then reply with exactly one word: the colour that I chose, in upper case."}
+[  0.2s] event harness.input.applied {"inputId":"in-mxqlh5kp-5r1ff97","operationId":"op-chat-mxqlh5kq-1"}
+[  0.2s] event harness.operation.started {"operationId":"op-chat-mxqlh5kq-1","kind":"chat"}
+[  0.2s] FACT turn.started {"turnId":"op-chat-mxqlh5kq-1"} -> working (changed)
+[  0.2s] event RUN_STARTED op-chat-mxqlh5kq-1
+[  6.6s] event TOOL_CALL_START mcp
+[  6.7s] event harness.wait.opened {"waitId":"q-mxqlhal6-rp8fjlq","kind":"question","runId":"op-chat-mxqlh5kq-1","message":"Which colour do you prefer?"}
+[  6.7s] FACT request.opened {"requestId":"q-mxqlhal6-rp8fjlq","kind":"question"} -> waiting-for-person (changed)
+[  6.7s] event harness.question {"questionId":"q-mxqlhal6-rp8fjlq","message":"Which colour do you prefer?","schema":{"type":"object","properties":{"answer":{"type":"string","enum":["red","blue"]}},"required":["answer"]}}
+[  6.7s] WAIT {"waitId":"q-mxqlhal6-rp8fjlq","kind":"question","runId":"op-chat-mxqlh5kq-1","schema":{"type":"object","properties":{"answer":{"type":"string","enum":["red","blue"]}},"required":["answer"]},"message":"Which colour do you prefer?"}
+[  6.7s] ASSERT ok     activity is waiting-for-person: the question is open :: {"activity":"waiting-for-person","turn":"op-chat-mxqlh5kq-1","background":[]}
+[ 36.7s] THE PERSON WAITS +30s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[ 66.7s] THE PERSON WAITS +60s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[ 96.7s] THE PERSON WAITS +90s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[126.8s] THE PERSON WAITS +120s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[156.8s] THE PERSON WAITS +150s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[186.8s] THE PERSON WAITS +180s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[216.9s] THE PERSON WAITS +210s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[217.5s] event TOOL_CALL_START mcp
+[246.9s] THE PERSON WAITS +240s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[276.9s] THE PERSON WAITS +270s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[306.9s] THE PERSON WAITS +300s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[336.9s] THE PERSON WAITS +330s {"status":"running","pendingWaits":1,"childIsAlive":true,"sdkRunEnded":false}
+[336.9s] ASSERT ok     after the wait, the turn is open and the SDK run did not end :: {"turnIsOpen":true,"sdkRunEnded":false,"waitedMs":330151}
+[336.9s] event harness.input.accepted {"inputId":"in-mxqlodc2-n62rioo","op":"answer"}
+[336.9s] event harness.input.applied {"inputId":"in-mxqlodc2-n62rioo","operationId":"session"}
+[336.9s] event harness.question.answered {"questionId":"q-mxqlhal6-rp8fjlq"}
+[336.9s] event harness.wait.settled {"waitId":"q-mxqlhal6-rp8fjlq","outcome":"answered"}
+[336.9s] FACT request.closed {"requestId":"q-mxqlhal6-rp8fjlq"} -> working (changed)
+[336.9s] ANSWER accepted
+[336.9s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"answer\":\"blue\"}"}}],"isError":false}}
+[340.4s] event RUN_FINISHED op-chat-mxqlh5kq-1
+[340.4s] event harness.input.settled {"inputId":"in-mxqlh5kp-5r1ff97","operationId":"op-chat-mxqlh5kq-1","outcome":"completed"}
+[340.4s] event harness.operation.finished {"operationId":"op-chat-mxqlh5kq-1","status":"completed"}
+[340.4s] FACT turn.ended {"turnId":"op-chat-mxqlh5kq-1","outcome":"completed"} -> idle (changed)
+[340.4s] TURN ENDED {"text":"I'll ask you which colour you prefer with the ask-person tool, then reply with that choice only.BLUE"}
+[340.4s] ASSERT ok     the answer reached the agent :: {"text":"I'll ask you which colour you prefer with the ask-person tool, then reply with that choice only.BLUE"}
+[340.4s] ASSERT ok     activity is idle: the turn ended :: {"activity":"idle","background":[]}
+[340.4s] REPORT {
+ "case": "Q",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "text": "I'll ask you which colour you prefer with the ask-person tool, then reply with that choice only.BLUE"
+ },
+ "waitMessage": "Which colour do you prefer?",
+ "waitKind": "question",
+ "personWaitMs": 330000,
+ "beforeAnswer": {
+  "turnIsOpen": true,
+  "sdkRunEnded": false,
+  "waitedMs": 330151
+ },
+ "answerReceipt": "accepted",
+ "requests": [
+  {
+   "event": "tool/call",
+   "atSeconds": "6.7",
+   "call": 1,
+   "name": "ask-person",
+   "args": "{\"question\":\"Which colour do you prefer?\",\"options\":[\"red\",\"blue\"]}"
+  },
+  {
+   "event": "request.sent",
+   "atSeconds": "6.7",
+   "kind": "question",
+   "message": "Which colour do you prefer?"
+  },
+  {
+   "event": "request.answered",
+   "atSeconds": "336.9",
+   "kind": "question",
+   "answer": {
+    "answer": "blue"
+   }
+  }
+ ],
+ "toolEvents": [
+  {
+   "event": "tool.start",
+   "atSeconds": "6.6",
+   "name": "mcp",
+   "detail": "{\"providerIdentifier\":\"custom-user-tools\",\"toolName\":\"ask-person\",\"args\":{\"question\":\"Which colour do you prefer?\",\"options\":[\"red\",\"blue\"]}}"
+  },
+  {
+   "event": "tool.start",
+   "atSeconds": "217.5",
+   "name": "mcp",
+   "detail": "{\"providerIdentifier\":\"custom-user-tools\",\"toolName\":\"ask-person\",\"args\":{\"question\":\"Which colour do you prefer?\",\"options\":[\"red\",\"blue\"]}}"
+  },
+  {
+   "event": "tool.end",
+   "atSeconds": "336.9",
+   "name": "mcp",
+   "detail": "{\"status\":\"success\",\"value\":{\"content\":[{\"text\":{\"text\":\"{\\\"answer\\\":\\\"blue\\\"}\"}}],\"isError\":false}}"
+  }
+ ],
+ "children": [
+  {
+   "pid": 54149,
+   "sandboxPid": 54149,
+   "how": "create",
+   "openMs": 1161,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "ask-person"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Use the ask-person tool to ask me which colour I prefer, with the options red and blue. Wa"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 338952
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.2s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqlh5kq-1\"}",
+  "6.7s {\"type\":\"request.opened\",\"requestId\":\"q-mxqlhal6-rp8fjlq\",\"kind\":\"question\"}",
+  "336.9s {\"type\":\"request.closed\",\"requestId\":\"q-mxqlhal6-rp8fjlq\"}",
+  "340.4s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqlh5kq-1\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[340.4s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[340.9s] CHILDREN AFTER CLOSE [{"pid":54149,"isAlive":false}]
+[340.9s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[340.9s] RESULT Q: passed

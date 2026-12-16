@@ -1,0 +1,148 @@
+[  0.1s] case 11-mcp, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-6wKW4x, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-oPfyYr
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqmw8ne-v4tayjt","op":"prompt","message":"Start the shell command `sleep 25; echo done > bg-mjs83m.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark...(471 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqmw8ne-v4tayjt","operationId":"op-chat-mxqmw8ne-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqmw8ne-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqmw8ne-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqmw8ne-1
+[  6.4s] event TOOL_CALL_START shell
+[  7.9s] FACT background.started {"id":"324961","kind":"command","label":"sleep 25; echo done > bg-mjs83m.txt"} -> working
+[  7.9s] BACKGROUND started {"event":"started","id":"324961","pid":14575,"command":"sleep 25; echo done > bg-mjs83m.txt","description":"Start background sleep and write","toolCallId":"call-23a3a0e0-3058-4ea5-8613-33f9fc705bd5-0\nfc_d3315492-6aac-9e94-bfc1-982ed6e16f31_0","startedInRun":"run-4d2a0c4c-71fb-42fc-af85-5d90214f9d8d","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  7.9s] ASSERT ok     activity is working: the turn runs, the shell started :: {"activity":"working","turn":"op-chat-mxqmw8ne-1","background":[{"id":"324961","kind":"command","mark":"none","holds":false}]}
+[  8.0s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1799}}
+[  8.9s] event TOOL_CALL_START mcp
+[  9.2s] event TOOL_CALL_RESULT {"status":"error","error":{"message":"User rejected MCP: tanstack-mark - Local SDK runs cannot request interactive approval for this MCP tool call. Keep the action within the configured sandbox policy or Smart Auto Review's auto-approval boundary, or re-run without sandboxing/autoReview enabled."}}
+[ 11.7s] event RUN_FINISHED op-chat-mxqmw8ne-1
+[ 11.7s] event harness.input.settled {"inputId":"in-mxqmw8ne-v4tayjt","operationId":"op-chat-mxqmw8ne-1","outcome":"completed"}
+[ 11.7s] event harness.operation.finished {"operationId":"op-chat-mxqmw8ne-1","status":"completed"}
+[ 11.7s] FACT turn.ended {"turnId":"op-chat-mxqmw8ne-1","outcome":"completed"} -> idle (changed)
+[ 11.7s] TURN ENDED 1 {"text":"I will start the background shell now, then call `mark` with its id.324961 14575"}
+[ 11.7s] LIST after turn 1 {"activeRun":null,"shells":[{"id":"324961","pid":14575,"command":"sleep 25; echo done > bg-mjs83m.txt","description":"Start background sleep and write","toolCallId":"call-23a3a0e0-3058-4ea5-8613-33f9fc705bd5-0\nfc_d3315492-6aac-9e94-bfc1-982ed6e16f31_0","startedInRun":"run-4d2a0c4c-71fb-42fc-af85-5d90214f9d8d","isAlive":true}]}
+[ 11.7s] ASSERT ok     the adapter got `started` during the turn, with the shell id and the pid :: {"id":"324961","pid":14575}
+[ 11.7s] ASSERT FAILED the mark Tool ran, and the id of the agent matched the shell :: []
+[ 11.7s] ASSERT ok     the reply of the agent has the shell id :: I will start the background shell now, then call `mark` with its id.324961 14575
+[ 11.7s] ASSERT ok     after the turn: the shell runs (list of the child, OS process) :: {"activeRun":null,"shells":[{"id":"324961","pid":14575,"command":"sleep 25; echo done > bg-mjs83m.txt","description":"Start background sleep and write","toolCallId":"call-23a3a0e0-3058-4ea5-8613-33f9fc705bd5-0\nfc_d3315492-6aac-9e94-bfc1-982ed6e16f31_0","startedInRun":"run-4d2a0c4c-71fb-42fc-af85-5d90214f9d8d","isAlive":true}]}
+[ 11.7s] ASSERT ok     activity is idle: after turn 1, the marked shell runs :: {"activity":"idle","background":[{"id":"324961","kind":"command","mark":"none","holds":false}]}
+[ 11.7s] ASSERT ok     the session has no turn while the shell runs :: {"status":"idle","activeOperations":0,"queuedTurns":0}
+[ 11.7s] FACT background.ended {"id":"324961","outcome":"stopped"} -> idle
+[ 11.7s] BACKGROUND ended {"event":"ended","id":"324961","pid":14575,"command":"sleep 25; echo done > bg-mjs83m.txt","description":"Start background sleep and write","toolCallId":"call-23a3a0e0-3058-4ea5-8613-33f9fc705bd5-0\nfc_d3315492-6aac-9e94-bfc1-982ed6e16f31_0","startedInRun":"run-4d2a0c4c-71fb-42fc-af85-5d90214f9d8d","stopped":true,"signal":"SIGTERM","ms":3860,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 11.7s] REPORT {
+ "case": "11-mcp",
+ "result": "failed",
+ "failedChecks": [
+  "the mark Tool ran, and the id of the agent matched the shell"
+ ],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": true,
+ "model": "default",
+ "credentialMethod": "browser",
+ "toolRoute": "mcp",
+ "turn1": {
+  "text": "I will start the background shell now, then call `mark` with its id.324961 14575"
+ },
+ "started": {
+  "event": "started",
+  "id": "324961",
+  "pid": 14575,
+  "command": "sleep 25; echo done > bg-mjs83m.txt",
+  "description": "Start background sleep and write",
+  "toolCallId": "call-23a3a0e0-3058-4ea5-8613-33f9fc705bd5-0\nfc_d3315492-6aac-9e94-bfc1-982ed6e16f31_0",
+  "startedInRun": "run-4d2a0c4c-71fb-42fc-af85-5d90214f9d8d",
+  "kept": true,
+  "hadTurn": true,
+  "session": {
+   "status": "running",
+   "activeOperations": 1,
+   "queuedTurns": 0
+  }
+ },
+ "markCalls": [],
+ "mcpToolCalls": [
+  {
+   "at": 1797456012316,
+   "event": "tool.start",
+   "call": 1,
+   "callId": "call-36e73372-3b74-46a1-bb09-a9c2642eb5e9-2\nfc_e56f99f3-099d-9d53-b3a8-c070a0dd2585_0",
+   "name": "mcp",
+   "args": "{\"providerIdentifier\":\"tanstack\",\"toolName\":\"mark\",\"args\":{\"id\":\"324961\",\"mark\":\"wait\"}}"
+  }
+ ],
+ "children": [
+  {
+   "pid": 13353,
+   "sandboxPid": 13353,
+   "how": "create",
+   "openMs": 1083,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [
+    "mark"
+   ],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 25; echo done > bg-mjs83m.txt` as a BACKGROUND command (sen"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 10466
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmw8ne-1\"}",
+  "7.9s {\"type\":\"background.started\",\"id\":\"324961\",\"kind\":\"command\",\"label\":\"sleep 25; echo done > bg-mjs83m.txt\"}",
+  "11.7s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmw8ne-1\",\"outcome\":\"completed\"}",
+  "11.7s {\"type\":\"background.ended\",\"id\":\"324961\",\"outcome\":\"stopped\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[ 11.7s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 12.3s] CHILDREN AFTER CLOSE [{"pid":13353,"isAlive":false}]
+[ 12.3s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 12.3s] RESULT 11-mcp: FAILED (1 checks: the mark Tool ran, and the id of the agent matched the shell)

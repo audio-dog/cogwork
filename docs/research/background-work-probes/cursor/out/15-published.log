@@ -1,0 +1,122 @@
+[  0.2s] case 15-published, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-vWNdJs, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-mXyBoF
+[  0.2s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.2s] event harness.input.accepted {"inputId":"in-mxqmy1eh-3x48hth","op":"prompt","message":"Start the shell command `sleep 91; echo done > b-fvmxwm.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). After that, in a second shell call, run the shell command `sleep 33; echo fg-fvmxwm` i...(376 chars)
+[  0.2s] event harness.input.applied {"inputId":"in-mxqmy1eh-3x48hth","operationId":"op-chat-mxqmy1eh-1"}
+[  0.2s] event harness.operation.started {"operationId":"op-chat-mxqmy1eh-1","kind":"chat"}
+[  0.2s] FACT turn.started {"turnId":"op-chat-mxqmy1eh-1"} -> working (changed)
+[  0.2s] event RUN_STARTED op-chat-mxqmy1eh-1
+[  4.9s] event TOOL_CALL_START shell
+[  7.8s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":2949}}
+[  9.0s] event TOOL_CALL_START shell
+[ 11.1s] BEFORE THE STOP {"a":[],"b":["27253 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","27294 sleep 91"],"foreground":["27909 sleep 33"]}
+[ 11.1s] event harness.input.accepted {"inputId":"in-mxqmy9tk-tw01etj","op":"cancel"}
+[ 11.1s] event RUN_FINISHED op-chat-mxqmy1eh-1
+[ 11.1s] event harness.input.settled {"inputId":"in-mxqmy1eh-3x48hth","operationId":"op-chat-mxqmy1eh-1","outcome":"aborted"}
+[ 11.1s] event harness.operation.finished {"operationId":"op-chat-mxqmy1eh-1","status":"cancelled"}
+[ 11.1s] FACT turn.ended {"turnId":"op-chat-mxqmy1eh-1","outcome":"stopped"} -> idle (changed)
+[ 11.1s] session.cancel accepted TURN ENDED 2 {"rejected":"Error: Cancelled."} +50ms
+[ 13.3s] AFTER `run.cancel()` ONLY (2 s) {"a":[],"b":[],"foreground":[]}
+[ 13.3s] ASSERT ok     `run.cancel()` stopped the foreground command :: []
+[ 13.3s] ASSERT ok     PUBLISHED SDK: `run.cancel()` also ended the background shell of the run :: []
+[ 13.3s] REPORT {
+ "case": "15-published",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "none (the published SDK)",
+ "hookApplied": [],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn2": {
+  "rejected": "Error: Cancelled."
+ },
+ "before": {
+  "a": [],
+  "b": [
+   "27253 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "27294 sleep 91"
+  ],
+  "foreground": [
+   "27909 sleep 33"
+  ]
+ },
+ "afterCancel": {
+  "a": [],
+  "b": [],
+  "foreground": []
+ },
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "525283",
+   "pid": "27253",
+   "status": "aborted",
+   "command": "\"sleep 91; echo done > b-fvmxwm.txt\"",
+   "exitCode": "unknown",
+   "endedAt": "2026-12-16T21:21:38.382Z"
+  }
+ ],
+ "children": [
+  {
+   "pid": 25151,
+   "sandboxPid": 25151,
+   "how": "create",
+   "openMs": 1218,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 91; echo done > b-fvmxwm.txt` as a BACKGROUND command (send"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "cancelled",
+   "durationMs": 9645
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.2s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmy1eh-1\"}",
+  "11.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmy1eh-1\",\"outcome\":\"stopped\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 0,
+ "unhandledRejections": []
+}
+[ 13.3s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 13.8s] CHILDREN AFTER CLOSE [{"pid":25151,"isAlive":false}]
+[ 13.9s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 13.9s] RESULT 15-published: passed

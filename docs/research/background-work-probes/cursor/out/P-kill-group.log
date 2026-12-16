@@ -1,0 +1,258 @@
+[  0.1s] case P-kill-group, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-XMzXMI, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-Pdm2DO
+[  0.1s] SEND 1: Start the shell command `sleep 35; echo done > bg-l0363v.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark `wait`. Then reply with one line: the id of the background shell. Then end your turn. Do NOT wait for the command, and do not check on it.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqmz9he-f5vu4et","op":"prompt","message":"Start the shell command `sleep 35; echo done > bg-l0363v.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark...(441 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqmz9he-f5vu4et","operationId":"op-chat-mxqmz9he-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqmz9he-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqmz9he-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqmz9he-1
+[  7.0s] event TOOL_CALL_START shell
+[  8.7s] FACT background.started {"id":"808254","kind":"command","label":"sleep 35; echo done > bg-l0363v.txt"} -> working
+[  8.7s] BACKGROUND started {"event":"started","id":"808254","pid":36504,"command":"sleep 35; echo done > bg-l0363v.txt","description":"Background sleep then write file","toolCallId":"call-312a4490-12e8-43df-a380-b0c816dcf159-1\nfc_684c9321-6b15-9467-b04e-eb2acbdba79d_1","startedInRun":"run-b909ee47-8175-458e-a61a-714f13434030","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  8.7s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1853}}
+[  9.5s] event TOOL_CALL_START mcp
+[  9.7s] FACT background.marked {"id":"808254","mark":"wait"} -> working
+[  9.7s] TOOL mark {"input":{"id":"808254","mark":"wait"},"result":{"matched":true,"id":"808254","by":"id"}}
+[  9.8s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"matched\":true,\"id\":\"808254\",\"by\":\"id\"}"}}],"isError":false}}
+[ 10.9s] event RUN_FINISHED op-chat-mxqmz9he-1
+[ 10.9s] event harness.input.settled {"inputId":"in-mxqmz9he-f5vu4et","operationId":"op-chat-mxqmz9he-1","outcome":"completed"}
+[ 10.9s] event harness.operation.finished {"operationId":"op-chat-mxqmz9he-1","status":"completed"}
+[ 10.9s] FACT turn.ended {"turnId":"op-chat-mxqmz9he-1","outcome":"completed"} -> working
+[ 10.9s] TURN ENDED 1 {"text":"I'll start the command in the background, then mark it with `wait`.808254"}
+[ 10.9s] LIST after turn 1 {"activeRun":null,"shells":[{"id":"808254","pid":36504,"command":"sleep 35; echo done > bg-l0363v.txt","description":"Background sleep then write file","toolCallId":"call-312a4490-12e8-43df-a380-b0c816dcf159-1\nfc_684c9321-6b15-9467-b04e-eb2acbdba79d_1","startedInRun":"run-b909ee47-8175-458e-a61a-714f13434030","isAlive":true}]}
+[ 10.9s] ASSERT ok     the shell runs after turn 1 :: {"activeRun":null,"shells":[{"id":"808254","pid":36504,"command":"sleep 35; echo done > bg-l0363v.txt","description":"Background sleep then write file","toolCallId":"call-312a4490-12e8-43df-a380-b0c816dcf159-1\nfc_684c9321-6b15-9467-b04e-eb2acbdba79d_1","startedInRun":"run-b909ee47-8175-458e-a61a-714f13434030","isAlive":true}]}
+[ 10.9s] ASSERT ok     activity is working: the marked shell runs, no turn :: {"activity":"working","background":[{"id":"808254","kind":"command","mark":"wait","holds":true}]}
+[ 10.9s] PROCESSES BELOW THE CHILD [{"pid":36504,"parentPid":35830,"group":36504,"command":"/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","isInTheGroupOfTheChild":false},{"pid":36570,"parentPid":35830,"group":35830,"command":"(git)","isInTheGroupOfTheChild":true},{"pid":36516,"parentPid":36504,"group":36504,"command":"sleep 35","isInTheGroupOfTheChild":false}]
+[ 10.9s] END THE CHILD: SIGKILL of the process group of the child
+[ 10.9s] FACT process.ended {"reason":"the child process ended"} -> idle (changed)
+[ 11.9s] WHAT THE ADAPTER GOT {"backgroundEvents":[],"facts":[{"type":"process.ended","reason":"the child process ended"}]}
+[ 12.0s] OS PROCESSES 1 s AFTER {"childIsAlive":false,"shellIsAlive":true,"sleep":["36504 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","36516 sleep 35"],"below":["/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","sleep 35"]}
+[ 12.0s] STATE {"activity":"idle","lost":[{"id":"808254","kind":"command","label":"sleep 35; echo done > bg-l0363v.txt","mark":"wait","reports":0,"held":true}],"hasProcess":false}
+[ 12.0s] ASSERT ok     the adapter saw the end of the process :: {"sawEndMs":53}
+[ 50.9s] 40 s AFTER THE END OF THE CHILD {"wroteFile":true,"sleep":[],"terminals":[{"shellId":"808254","pid":"36504","status":"running","command":"\"sleep 35; echo done > bg-l0363v.txt\""}],"eventsAfter":0}
+[ 50.9s] SEND 2 (a new child, `Agent.resume`): Without a tool call: what do you know about the background shell that you started? Is it running, did it finish, or do you not know? Reply with one line.
+[ 50.9s] event harness.input.accepted {"inputId":"in-mxqn0co5-o7hpeyd","op":"prompt","message":"Without a tool call: what do you know about the background shell that you started? Is it running, did it finish, or do you not know? Reply with one line."}
+[ 50.9s] event harness.input.applied {"inputId":"in-mxqn0co5-o7hpeyd","operationId":"op-chat-mxqn0co6-2"}
+[ 50.9s] event harness.operation.started {"operationId":"op-chat-mxqn0co6-2","kind":"chat"}
+[ 50.9s] FACT turn.started {"turnId":"op-chat-mxqn0co6-2"} -> working (changed)
+[ 50.9s] event RUN_STARTED op-chat-mxqn0co6-2
+[ 56.1s] event RUN_FINISHED op-chat-mxqn0co6-2
+[ 56.1s] event harness.input.settled {"inputId":"in-mxqn0co5-o7hpeyd","operationId":"op-chat-mxqn0co6-2","outcome":"completed"}
+[ 56.1s] event harness.operation.finished {"operationId":"op-chat-mxqn0co6-2","status":"completed"}
+[ 56.1s] FACT turn.ended {"turnId":"op-chat-mxqn0co6-2","outcome":"completed"} -> idle (changed)
+[ 56.1s] TURN ENDED 2 (a new child, `Agent.resume`) {"text":"I do not know: I started it in the background and I did not check it."}
+[ 56.1s] LIST in the new child {"activeRun":null,"shells":[]}
+[ 56.1s] ASSERT ok     the next turn started a new child that resumed the SDK agent :: [{"how":"create","agentId":"agent-6708466a-2e9c-47b2-9954-edc35831ed65"},{"how":"resume","agentId":"agent-6708466a-2e9c-47b2-9954-edc35831ed65"}]
+[ 56.1s] ASSERT ok     the new child has no shell in its list :: {"activeRun":null,"shells":[]}
+[ 56.1s] REPORT {
+ "case": "P-kill-group",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  },
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "ended": "SIGKILL of the process group of the child",
+ "turn1": {
+  "text": "I'll start the command in the background, then mark it with `wait`.808254"
+ },
+ "markCalls": [
+  {
+   "input": {
+    "id": "808254",
+    "mark": "wait"
+   },
+   "result": {
+    "matched": true,
+    "id": "808254",
+    "by": "id"
+   }
+  }
+ ],
+ "processesBelowTheChild": [
+  {
+   "pid": 36504,
+   "parentPid": 35830,
+   "group": 36504,
+   "command": "/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "isInTheGroupOfTheChild": false
+  },
+  {
+   "pid": 36570,
+   "parentPid": 35830,
+   "group": 35830,
+   "command": "(git)",
+   "isInTheGroupOfTheChild": true
+  },
+  {
+   "pid": 36516,
+   "parentPid": 36504,
+   "group": 36504,
+   "command": "sleep 35",
+   "isInTheGroupOfTheChild": false
+  }
+ ],
+ "sawEndMs": 53,
+ "whatTheAdapterGot": {
+  "backgroundEvents": [],
+  "facts": [
+   {
+    "type": "process.ended",
+    "reason": "the child process ended"
+   }
+  ]
+ },
+ "oneSecondAfter": {
+  "childIsAlive": false,
+  "shellIsAlive": true,
+  "sleep": [
+   "36504 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "36516 sleep 35"
+  ],
+  "below": [
+   "/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "sleep 35"
+  ]
+ },
+ "stateAfterTheEnd": {
+  "activity": "idle",
+  "lost": [
+   {
+    "id": "808254",
+    "kind": "command",
+    "label": "sleep 35; echo done > bg-l0363v.txt",
+    "mark": "wait",
+    "reports": 0,
+    "held": true
+   }
+  ],
+  "hasProcess": false
+ },
+ "commandCompletedAfterTheEnd": true,
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "808254",
+   "pid": "36504",
+   "status": "running",
+   "command": "\"sleep 35; echo done > bg-l0363v.txt\""
+  }
+ ],
+ "turn2": {
+  "text": "I do not know: I started it in the background and I did not check it."
+ },
+ "listInTheNewChild": {
+  "activeRun": null,
+  "shells": []
+ },
+ "children": [
+  {
+   "pid": 35830,
+   "sandboxPid": 35830,
+   "how": "create",
+   "openMs": 1159,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": false
+  },
+  {
+   "pid": 41205,
+   "sandboxPid": 41205,
+   "how": "resume",
+   "openMs": 1063,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 35; echo done > bg-l0363v.txt` as a BACKGROUND command (sen"
+  },
+  {
+   "call": 2,
+   "prompt": "Without a tool call: what do you know about the background shell that you started? Is it r"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 9497
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 4058
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmz9he-1\"}",
+  "8.7s {\"type\":\"background.started\",\"id\":\"808254\",\"kind\":\"command\",\"label\":\"sleep 35; echo done > bg-l0363v.txt\"}",
+  "9.7s {\"type\":\"background.marked\",\"id\":\"808254\",\"mark\":\"wait\"}",
+  "10.9s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmz9he-1\",\"outcome\":\"completed\"}",
+  "10.9s {\"type\":\"process.ended\",\"reason\":\"the child process ended\"}",
+  "50.9s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn0co6-2\"}",
+  "56.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn0co6-2\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 2,
+ "unhandledRejections": []
+}
+[ 56.1s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 56.6s] CHILDREN AFTER CLOSE [{"pid":35830,"isAlive":false},{"pid":41205,"isAlive":false}]
+[ 56.6s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 56.6s] RESULT P-kill-group: passed

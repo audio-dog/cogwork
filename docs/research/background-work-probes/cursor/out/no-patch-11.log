@@ -1,0 +1,309 @@
+[  0.1s] case 11, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /tmp/cw1718/published, live turn ABSENT (the packages have no patch), wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-07rpOo, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-D8ftt6
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn07t3-qjoz59m","op":"prompt","message":"Start the shell command `sleep 25; echo done > bg-d81sn2.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark...(471 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn07t3-qjoz59m","operationId":"op-chat-mxqn07t3-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn07t3-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn07t3-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn07t3-1
+[  5.3s] event TOOL_CALL_START shell
+[  6.7s] FACT background.started {"id":"939380","kind":"command","label":"sleep 25; echo done > bg-d81sn2.txt"} -> working
+[  6.7s] BACKGROUND started {"event":"started","id":"939380","pid":41278,"command":"sleep 25; echo done > bg-d81sn2.txt","description":"Background sleep then write file","toolCallId":"call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0","startedInRun":"run-16088ebd-eae9-403f-8273-2a087cfb7095","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  6.7s] ASSERT ok     activity is working: the turn runs, the shell started :: {"activity":"working","turn":"op-chat-mxqn07t3-1","background":[{"id":"939380","kind":"command","mark":"none","holds":false}]}
+[  6.7s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1538}}
+[  8.8s] event TOOL_CALL_START mcp
+[  9.1s] FACT background.marked {"id":"939380","mark":"wait"} -> working
+[  9.1s] TOOL mark {"input":{"id":"939380","mark":"wait"},"result":{"matched":true,"id":"939380","by":"id"}}
+[  9.1s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"matched\":true,\"id\":\"939380\",\"by\":\"id\"}"}}],"isError":false}}
+[ 11.5s] event RUN_FINISHED op-chat-mxqn07t3-1
+[ 11.5s] event harness.input.settled {"inputId":"in-mxqn07t3-qjoz59m","operationId":"op-chat-mxqn07t3-1","outcome":"completed"}
+[ 11.5s] event harness.operation.finished {"operationId":"op-chat-mxqn07t3-1","status":"completed"}
+[ 11.5s] FACT turn.ended {"turnId":"op-chat-mxqn07t3-1","outcome":"completed"} -> working
+[ 11.5s] TURN ENDED 1 {"text":"I will start the command in the background, then mark it with `wait`.939380 41278"}
+[ 11.5s] LIST after turn 1 {"activeRun":null,"shells":[{"id":"939380","pid":41278,"command":"sleep 25; echo done > bg-d81sn2.txt","description":"Background sleep then write file","toolCallId":"call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0","startedInRun":"run-16088ebd-eae9-403f-8273-2a087cfb7095","isAlive":true}]}
+[ 11.5s] ASSERT ok     the adapter got `started` during the turn, with the shell id and the pid :: {"id":"939380","pid":41278}
+[ 11.5s] ASSERT ok     the mark Tool ran, and the id of the agent matched the shell :: [{"input":{"id":"939380","mark":"wait"},"result":{"matched":true,"id":"939380","by":"id"}}]
+[ 11.5s] ASSERT ok     the reply of the agent has the shell id :: I will start the command in the background, then mark it with `wait`.939380 41278
+[ 11.5s] ASSERT ok     after the turn: the shell runs (list of the child, OS process) :: {"activeRun":null,"shells":[{"id":"939380","pid":41278,"command":"sleep 25; echo done > bg-d81sn2.txt","description":"Background sleep then write file","toolCallId":"call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0","startedInRun":"run-16088ebd-eae9-403f-8273-2a087cfb7095","isAlive":true}]}
+[ 11.5s] ASSERT ok     activity is working: after turn 1, the marked shell runs :: {"activity":"working","background":[{"id":"939380","kind":"command","mark":"wait","holds":true}]}
+[ 11.5s] ASSERT ok     the session has no turn while the shell runs :: {"status":"idle","activeOperations":0,"queuedTurns":0}
+[ 31.9s] FACT background.ended {"id":"939380","outcome":"completed"} -> idle (changed)
+[ 31.9s] BACKGROUND ended {"event":"ended","id":"939380","pid":41278,"command":"sleep 25; echo done > bg-d81sn2.txt","description":"Background sleep then write file","toolCallId":"call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0","startedInRun":"run-16088ebd-eae9-403f-8273-2a087cfb7095","stopped":false,"exitCode":0,"ms":25184,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 31.9s] ASSERT ok     the exit event came with no active run and no turn of the session :: {"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 31.9s] ASSERT ok     the exit event has the same shell id, exit code 0, not stopped :: {"event":"ended","id":"939380","pid":41278,"command":"sleep 25; echo done > bg-d81sn2.txt","description":"Background sleep then write file","toolCallId":"call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0","startedInRun":"run-16088ebd-eae9-403f-8273-2a087cfb7095","stopped":false,"exitCode":0,"ms":25184,"activeRun":null,"hadTurn":false,"session":{"status":"idle",...(438 chars)
+[ 31.9s] ASSERT ok     the command completed (the file exists)
+[ 31.9s] ASSERT ok     activity is idle: the shell ended, the wake turn did not start :: {"activity":"idle","background":[]}
+[ 31.9s] WAKE note(text, { wake: true }): Background command completed (exit 0): sleep 25; echo done > bg-d81sn2.txt
+
+(This message is a report from the system, not from the person. The shell id was 939380.) Reply with one line that starts with REPORT-RECEIVED and gives the shell id and the exit code.
+[ 31.9s] event harness.input.accepted {"inputId":"in-mxqn0wb4-u4mp9z1","op":"followUp","message":"Background command completed (exit 0): sleep 25; echo done > bg-d81sn2.txt\n\n(This message is a report from the system, not from the person. The shell id was 939380.) Reply with one line that starts with REPORT-RECEIVED and gives the shell...(324 chars)
+[ 31.9s] event harness.input.applied {"inputId":"in-mxqn0wb4-u4mp9z1","operationId":"op-chat-mxqn0wb4-2"}
+[ 31.9s] event harness.operation.started {"operationId":"op-chat-mxqn0wb4-2","kind":"chat"}
+[ 31.9s] FACT turn.started {"turnId":"op-chat-mxqn0wb4-2","wake":true} -> working (changed)
+[ 31.9s] event RUN_STARTED op-chat-mxqn0wb4-2
+[ 32.0s] ASSERT ok     activity is working: the wake turn runs :: {"activity":"working","turn":"op-chat-mxqn0wb4-2","background":[]}
+[ 33.8s] event RUN_FINISHED op-chat-mxqn0wb4-2
+[ 33.8s] event harness.input.settled {"inputId":"in-mxqn0wb4-u4mp9z1","operationId":"op-chat-mxqn0wb4-2","outcome":"completed"}
+[ 33.8s] event harness.operation.finished {"operationId":"op-chat-mxqn0wb4-2","status":"completed"}
+[ 33.8s] FACT turn.ended {"turnId":"op-chat-mxqn0wb4-2","outcome":"completed"} -> idle (changed)
+[ 33.9s] ASSERT ok     activity is idle: the wake turn ended :: {"activity":"idle","background":[]}
+[ 33.9s] ASSERT ok     the agent shows that it got the report :: {"id":"probe-message-5","role":"assistant","metadata":{"tanstack":{"source":{"provider":"cursor-sdk-child-probe","api":"text","model":"default"},"model":"default","finishReason":"stop","run":{"id":"op-chat-mxqn0wb4-2"}}},"content":"REPORT-RECEIVED 939380 0"}
+[ 33.9s] ASSERT ok     the wake turn was one model call :: {"before":1,"after":2}
+[ 33.9s] REPORT {
+ "case": "11",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "ABSENT (the packages have no patch): no steer, no request in a turn",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "toolRoute": "custom",
+ "turn1": {
+  "text": "I will start the command in the background, then mark it with `wait`.939380 41278"
+ },
+ "started": {
+  "event": "started",
+  "id": "939380",
+  "pid": 41278,
+  "command": "sleep 25; echo done > bg-d81sn2.txt",
+  "description": "Background sleep then write file",
+  "toolCallId": "call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0",
+  "startedInRun": "run-16088ebd-eae9-403f-8273-2a087cfb7095",
+  "kept": true,
+  "hadTurn": true,
+  "session": {
+   "status": "running",
+   "activeOperations": 1,
+   "queuedTurns": 0
+  }
+ },
+ "shellKeys": [
+  "abortController",
+  "completed",
+  "completionListeners",
+  "disposed",
+  "id",
+  "pid",
+  "stdin"
+ ],
+ "ended": {
+  "event": "ended",
+  "id": "939380",
+  "pid": 41278,
+  "command": "sleep 25; echo done > bg-d81sn2.txt",
+  "description": "Background sleep then write file",
+  "toolCallId": "call-4e49b512-48fd-4e66-881e-bc24d5c3592e-0\nfc_87f6247a-3d10-9e8b-805c-a03052b0f894_0",
+  "startedInRun": "run-16088ebd-eae9-403f-8273-2a087cfb7095",
+  "stopped": false,
+  "exitCode": 0,
+  "ms": 25184,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "markCalls": [
+  {
+   "input": {
+    "id": "939380",
+    "mark": "wait"
+   },
+   "result": {
+    "matched": true,
+    "id": "939380",
+    "by": "id"
+   }
+  }
+ ],
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "939380",
+   "pid": "41278",
+   "status": "succeeded",
+   "command": "\"sleep 25; echo done > bg-d81sn2.txt\"",
+   "exitCode": "0",
+   "endedAt": "2026-12-16T21:23:40.808Z"
+  }
+ ],
+ "transcript": [
+  {
+   "id": "user-in-mxqn07t3-qjoz59m",
+   "role": "user",
+   "content": "Start the shell command `sleep 25; echo done > bg-d81sn2.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). The...(411 chars)"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn07t3-1"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"exitCode\":0,\"signal\":\"\",\"stdout\":\"\",\"stderr\":\"\",\"executionTime\":1538}}"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn07t3-1"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"content\":[{\"text\":{\"text\":\"{\\\"matched\\\":true,\\\"id\\\":\\\"939380\\\",\\\"by\\\":\\\"id\\\"}\"}}],\"isError\":false}}"
+  },
+  {
+   "id": "probe-message-4",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn07t3-1"
+     }
+    }
+   },
+   "content": "I will start the command in the background, then mark it with `wait`.939380 41278"
+  },
+  {
+   "id": "msg-mxqn0wb4-2ze75ab",
+   "role": "assistant",
+   "content": "Background command completed (exit 0): sleep 25; echo done > bg-d81sn2.txt\n\n(This message is a report from the system, not from the person. The shell id was 939...(260 chars)"
+  },
+  {
+   "id": "user-in-mxqn0wb4-u4mp9z1",
+   "role": "user",
+   "metadata": {
+    "harness": {
+     "wake": true
+    }
+   },
+   "content": "Background command completed (exit 0): sleep 25; echo done > bg-d81sn2.txt\n\n(This message is a report from the system, not from the person. The shell id was 939...(260 chars)"
+  },
+  {
+   "id": "probe-message-5",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn0wb4-2"
+     }
+    }
+   },
+   "content": "REPORT-RECEIVED 939380 0"
+  }
+ ],
+ "children": [
+  {
+   "pid": 40241,
+   "sandboxPid": 40241,
+   "how": "create",
+   "openMs": 1057,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 25; echo done > bg-d81sn2.txt` as a BACKGROUND command (sen"
+  },
+  {
+   "call": 2,
+   "prompt": "Background command completed (exit 0): sleep 25; echo done > bg-d81sn2.txt\n\n(This message "
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 10251
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 1925
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn07t3-1\"}",
+  "6.7s {\"type\":\"background.started\",\"id\":\"939380\",\"kind\":\"command\",\"label\":\"sleep 25; echo done > bg-d81sn2.txt\"}",
+  "9.1s {\"type\":\"background.marked\",\"id\":\"939380\",\"mark\":\"wait\"}",
+  "11.5s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn07t3-1\",\"outcome\":\"completed\"}",
+  "31.9s {\"type\":\"background.ended\",\"id\":\"939380\",\"outcome\":\"completed\"}",
+  "31.9s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn0wb4-2\",\"wake\":true}",
+  "33.8s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn0wb4-2\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 2,
+ "unhandledRejections": []
+}
+[ 33.9s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 34.4s] CHILDREN AFTER CLOSE [{"pid":40241,"isAlive":false}]
+[ 34.5s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 34.5s] RESULT 11: passed

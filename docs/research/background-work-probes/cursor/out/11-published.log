@@ -1,0 +1,129 @@
+[  0.2s] case 11-published, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-LiTbum, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-neCGVN
+[  0.2s] SEND 1: Start the shell command `sleep 12; echo done > bg-9jlvv6.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the background shell and its pid, as you know them. Then end your turn. Do NOT wait for the command, and do not check on it.
+[  0.2s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.2s] event harness.input.accepted {"inputId":"in-mxqmvz7t-2oywo0x","op":"prompt","message":"Start the shell command `sleep 12; echo done > bg-9jlvv6.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the background shell and its pid, as you know the...(377 chars)
+[  0.2s] event harness.input.applied {"inputId":"in-mxqmvz7t-2oywo0x","operationId":"op-chat-mxqmvz7u-1"}
+[  0.2s] event harness.operation.started {"operationId":"op-chat-mxqmvz7u-1","kind":"chat"}
+[  0.2s] FACT turn.started {"turnId":"op-chat-mxqmvz7u-1"} -> working (changed)
+[  0.2s] event RUN_STARTED op-chat-mxqmvz7u-1
+[  4.0s] event TOOL_CALL_START shell
+[  5.7s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1762}}
+[  7.1s] event RUN_FINISHED op-chat-mxqmvz7u-1
+[  7.1s] event harness.input.settled {"inputId":"in-mxqmvz7t-2oywo0x","operationId":"op-chat-mxqmvz7u-1","outcome":"completed"}
+[  7.1s] event harness.operation.finished {"operationId":"op-chat-mxqmvz7u-1","status":"completed"}
+[  7.1s] FACT turn.ended {"turnId":"op-chat-mxqmvz7u-1","outcome":"completed"} -> idle (changed)
+[  7.1s] TURN ENDED 1 {"text":"Starting the command in the background now.787343 11969"}
+[  7.1s] AFTER THE TURN {"processes":[],"terminals":[{"shellId":"787343","pid":"11969","status":"aborted","command":"\"sleep 12; echo done > bg-9jlvv6.txt\"","exitCode":"unknown","endedAt":"2026-12-16T21:19:58.146Z"}],"background":0,"pidsSeenAliveDuringTheTurn":["11969"]}
+[  7.1s] ASSERT ok     the shell process ran during the turn :: ["11969"]
+[  7.1s] ASSERT ok     activity is idle: after the turn (no fact came) :: {"activity":"idle","background":[]}
+[ 22.1s] ASSERT ok     the SDK gave the adapter no event for the background shell
+[ 22.1s] ASSERT ok     the SDK wrote a terminal file with the shell id and the pid :: [{"shellId":"787343","pid":"11969","status":"aborted","command":"\"sleep 12; echo done > bg-9jlvv6.txt\"","exitCode":"unknown","endedAt":"2026-12-16T21:19:58.146Z"}]
+[ 22.1s] ASSERT ok     the agent knows the shell id and the pid :: Starting the command in the background now.787343 11969
+[ 22.1s] ASSERT ok     the shell process was gone at the end of the turn :: []
+[ 22.1s] ASSERT ok     the command did not complete (no file after 15 s)
+[ 22.1s] ASSERT ok     the terminal file says `aborted` :: [{"shellId":"787343","pid":"11969","status":"aborted","command":"\"sleep 12; echo done > bg-9jlvv6.txt\"","exitCode":"unknown","endedAt":"2026-12-16T21:19:58.146Z"}]
+[ 22.1s] REPORT {
+ "case": "11-published",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "none (the published SDK)",
+ "hookApplied": [],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "text": "Starting the command in the background now.787343 11969"
+ },
+ "afterTurn": {
+  "processes": [],
+  "terminals": [
+   {
+    "shellId": "787343",
+    "pid": "11969",
+    "status": "aborted",
+    "command": "\"sleep 12; echo done > bg-9jlvv6.txt\"",
+    "exitCode": "unknown",
+    "endedAt": "2026-12-16T21:19:58.146Z"
+   }
+  ],
+  "background": 0
+ },
+ "shellToolResults": [
+  "{\"status\":\"success\",\"value\":{\"exitCode\":0,\"signal\":\"\",\"stdout\":\"\",\"stderr\":\"\",\"executionTime\":1762}}"
+ ],
+ "wroteFileAfter15s": false,
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "787343",
+   "pid": "11969",
+   "status": "aborted",
+   "command": "\"sleep 12; echo done > bg-9jlvv6.txt\"",
+   "exitCode": "unknown",
+   "endedAt": "2026-12-16T21:19:58.146Z"
+  }
+ ],
+ "children": [
+  {
+   "pid": 10801,
+   "sandboxPid": 10801,
+   "how": "create",
+   "openMs": 1297,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 12; echo done > bg-9jlvv6.txt` as a BACKGROUND command (sen"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 5497
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.2s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmvz7u-1\"}",
+  "7.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmvz7u-1\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[ 22.1s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 22.6s] CHILDREN AFTER CLOSE [{"pid":10801,"isAlive":false}]
+[ 22.7s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 22.7s] RESULT 11-published: passed

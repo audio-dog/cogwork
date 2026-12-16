@@ -1,0 +1,209 @@
+[  0.1s] case 11-stop-one, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-14DWKF, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-NcNePD
+[  0.1s] SEND 1: Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each one to the background immediately; do not wait): first `sleep 45; echo done > a-fgp2hx.txt`, then `sleep 18; echo done > b-fgp2hx.txt`. Then reply with one line: the ids of the two background shells. Then end your turn. Do NOT wait for the commands, and do not check on them.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqmwgtb-gh60ql0","op":"prompt","message":"Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each one to the background immediately; do not wait): first `sleep 45; echo done > a-fgp2hx.txt`, then `sleep 18; echo done > b-fgp2hx.txt`. Then reply with...(426 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqmwgtb-gh60ql0","operationId":"op-chat-mxqmwgtb-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqmwgtb-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqmwgtb-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqmwgtb-1
+[  4.1s] event TOOL_CALL_START shell
+[  4.1s] event TOOL_CALL_START shell
+[  5.5s] FACT background.started {"id":"973985","kind":"command","label":"sleep 18; echo done > b-fgp2hx.txt"} -> working
+[  5.5s] BACKGROUND started {"event":"started","id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  5.5s] FACT background.started {"id":"973986","kind":"command","label":"sleep 45; echo done > a-fgp2hx.txt"} -> working
+[  5.5s] BACKGROUND started {"event":"started","id":"973986","pid":15320,"command":"sleep 45; echo done > a-fgp2hx.txt","description":"Background sleep 45 then write a","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  5.6s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1495}}
+[  5.6s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1591}}
+[  7.5s] event RUN_FINISHED op-chat-mxqmwgtb-1
+[  7.5s] event harness.input.settled {"inputId":"in-mxqmwgtb-gh60ql0","operationId":"op-chat-mxqmwgtb-1","outcome":"completed"}
+[  7.5s] event harness.operation.finished {"operationId":"op-chat-mxqmwgtb-1","status":"completed"}
+[  7.5s] FACT turn.ended {"turnId":"op-chat-mxqmwgtb-1","outcome":"completed"} -> idle (changed)
+[  7.5s] TURN ENDED 1 {"text":"I will start the two background commands now.973986 973985"}
+[  7.5s] LIST after the turn {"activeRun":null,"shells":[{"id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","isAlive":true},{"id":"973986","pid":15320,"command":"sleep 45; echo done > a-fgp2hx.txt","description":"Background sleep 45 then write a","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","isAlive":true}]}
+[  7.5s] ASSERT ok     two shells run after the turn :: {"activeRun":null,"shells":[{"id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","isAlive":true},{"id":"973986","pid":15320,"command":"sleep 45; echo done > a-fgp2hx.txt"...(627 chars)
+[  7.5s] STOP ONE adapter.stopBackground {"found":true,"id":"973986","pid":15320}
+[  7.5s] FACT background.ended {"id":"973986","outcome":"stopped"} -> idle
+[  7.5s] BACKGROUND ended {"event":"ended","id":"973986","pid":15320,"command":"sleep 45; echo done > a-fgp2hx.txt","description":"Background sleep 45 then write a","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","stopped":true,"signal":"SIGTERM","ms":1935,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[  8.0s] LIST after the stop of one {"activeRun":null,"shells":[{"id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","isAlive":true}]}
+[  8.0s] ASSERT ok     the stopped shell reports `stopped: true` :: {"event":"ended","id":"973986","pid":15320,"command":"sleep 45; echo done > a-fgp2hx.txt","description":"Background sleep 45 then write a","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","stopped":true,"signal":"SIGTERM","ms":1935,"activeRun":null,"hadTurn":false,"session":{"status":"idl...(441 chars)
+[  8.0s] ASSERT ok     the OS process of the stopped shell is gone :: 15320
+[  8.0s] ASSERT ok     the other shell continues :: {"activeRun":null,"shells":[{"id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","isAlive":true}]}
+[ 24.0s] FACT background.ended {"id":"973985","outcome":"completed"} -> idle
+[ 24.0s] BACKGROUND ended {"event":"ended","id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","stopped":false,"exitCode":0,"ms":18455,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 24.0s] ASSERT ok     the other shell completed by itself :: {"event":"ended","id":"973985","pid":15319,"command":"sleep 18; echo done > b-fgp2hx.txt","description":"Background sleep 18 then write b","toolCallId":"call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1","startedInRun":"run-14016372-22f9-41ee-a12e-2be7ac31e4bc","stopped":false,"exitCode":0,"ms":18455,"activeRun":null,"hadTurn":false,"session":{"status":"idle","...(437 chars)
+[ 24.0s] ASSERT ok     the stopped command did not complete
+[ 24.0s] ASSERT ok     activity is idle: the two shells ended :: {"activity":"idle","background":[]}
+[ 24.0s] REPORT {
+ "case": "11-stop-one",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "text": "I will start the two background commands now.973986 973985"
+ },
+ "list1": {
+  "activeRun": null,
+  "shells": [
+   {
+    "id": "973985",
+    "pid": 15319,
+    "command": "sleep 18; echo done > b-fgp2hx.txt",
+    "description": "Background sleep 18 then write b",
+    "toolCallId": "call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1",
+    "startedInRun": "run-14016372-22f9-41ee-a12e-2be7ac31e4bc",
+    "isAlive": true
+   },
+   {
+    "id": "973986",
+    "pid": 15320,
+    "command": "sleep 45; echo done > a-fgp2hx.txt",
+    "description": "Background sleep 45 then write a",
+    "toolCallId": "call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0",
+    "startedInRun": "run-14016372-22f9-41ee-a12e-2be7ac31e4bc",
+    "isAlive": true
+   }
+  ]
+ },
+ "stopped": {
+  "found": true,
+  "id": "973986",
+  "pid": 15320
+ },
+ "endedA": {
+  "event": "ended",
+  "id": "973986",
+  "pid": 15320,
+  "command": "sleep 45; echo done > a-fgp2hx.txt",
+  "description": "Background sleep 45 then write a",
+  "toolCallId": "call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-0\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_0",
+  "startedInRun": "run-14016372-22f9-41ee-a12e-2be7ac31e4bc",
+  "stopped": true,
+  "signal": "SIGTERM",
+  "ms": 1935,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "endedB": {
+  "event": "ended",
+  "id": "973985",
+  "pid": 15319,
+  "command": "sleep 18; echo done > b-fgp2hx.txt",
+  "description": "Background sleep 18 then write b",
+  "toolCallId": "call-9da10bcf-a93d-4a12-a2b0-ebf7fa3f948c-1\nfc_0adaf3b7-708d-905a-bd3c-39bda41ad1fe_1",
+  "startedInRun": "run-14016372-22f9-41ee-a12e-2be7ac31e4bc",
+  "stopped": false,
+  "exitCode": 0,
+  "ms": 18455,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "973985",
+   "pid": "15319",
+   "status": "succeeded",
+   "command": "\"sleep 18; echo done > b-fgp2hx.txt\"",
+   "exitCode": "0",
+   "endedAt": "2026-12-16T21:20:37.934Z"
+  },
+  {
+   "shellId": "973986",
+   "pid": "15320",
+   "status": "aborted",
+   "command": "\"sleep 45; echo done > a-fgp2hx.txt\"",
+   "exitCode": "unknown",
+   "endedAt": "2026-12-16T21:20:21.475Z"
+  }
+ ],
+ "children": [
+  {
+   "pid": 14715,
+   "sandboxPid": 14715,
+   "how": "create",
+   "openMs": 1013,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 6295
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmwgtb-1\"}",
+  "5.5s {\"type\":\"background.started\",\"id\":\"973985\",\"kind\":\"command\",\"label\":\"sleep 18; echo done > b-fgp2hx.txt\"}",
+  "5.5s {\"type\":\"background.started\",\"id\":\"973986\",\"kind\":\"command\",\"label\":\"sleep 45; echo done > a-fgp2hx.txt\"}",
+  "7.5s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmwgtb-1\",\"outcome\":\"completed\"}",
+  "7.5s {\"type\":\"background.ended\",\"id\":\"973986\",\"outcome\":\"stopped\"}",
+  "24.0s {\"type\":\"background.ended\",\"id\":\"973985\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[ 24.1s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 24.6s] CHILDREN AFTER CLOSE [{"pid":14715,"isAlive":false}]
+[ 25.5s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 25.5s] RESULT 11-stop-one: passed

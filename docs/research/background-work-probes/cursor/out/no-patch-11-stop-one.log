@@ -1,0 +1,208 @@
+[  0.1s] case 11-stop-one, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /tmp/cw1718/published, live turn ABSENT (the packages have no patch), wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-OZifNU, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-Y2L4tX
+[  0.1s] SEND 1: Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each one to the background immediately; do not wait): first `sleep 45; echo done > a-o3lay5.txt`, then `sleep 18; echo done > b-o3lay5.txt`. Then reply with one line: the ids of the two background shells. Then end your turn. Do NOT wait for the commands, and do not check on them.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn07wv-dgff7xo","op":"prompt","message":"Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each one to the background immediately; do not wait): first `sleep 45; echo done > a-o3lay5.txt`, then `sleep 18; echo done > b-o3lay5.txt`. Then reply with...(426 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn07wv-dgff7xo","operationId":"op-chat-mxqn07wv-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn07wv-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn07wv-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn07wv-1
+[  4.7s] event TOOL_CALL_START shell
+[  4.7s] event TOOL_CALL_START shell
+[  6.1s] FACT background.started {"id":"698724","kind":"command","label":"sleep 45; echo done > a-o3lay5.txt"} -> working
+[  6.1s] BACKGROUND started {"event":"started","id":"698724","pid":41071,"command":"sleep 45; echo done > a-o3lay5.txt","description":"Background sleep 45 write a","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  6.1s] FACT background.started {"id":"698725","kind":"command","label":"sleep 18; echo done > b-o3lay5.txt"} -> working
+[  6.1s] BACKGROUND started {"event":"started","id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  6.2s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1614}}
+[  6.2s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1609}}
+[  7.3s] event RUN_FINISHED op-chat-mxqn07wv-1
+[  7.3s] event harness.input.settled {"inputId":"in-mxqn07wv-dgff7xo","operationId":"op-chat-mxqn07wv-1","outcome":"completed"}
+[  7.3s] event harness.operation.finished {"operationId":"op-chat-mxqn07wv-1","status":"completed"}
+[  7.3s] FACT turn.ended {"turnId":"op-chat-mxqn07wv-1","outcome":"completed"} -> idle (changed)
+[  7.3s] TURN ENDED 1 {"text":"Starting both commands in the background now.698724 698725"}
+[  7.3s] LIST after the turn {"activeRun":null,"shells":[{"id":"698724","pid":41071,"command":"sleep 45; echo done > a-o3lay5.txt","description":"Background sleep 45 write a","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","isAlive":true},{"id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","isAlive":true}]}
+[  7.3s] ASSERT ok     two shells run after the turn :: {"activeRun":null,"shells":[{"id":"698724","pid":41071,"command":"sleep 45; echo done > a-o3lay5.txt","description":"Background sleep 45 write a","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","isAlive":true},{"id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","des...(617 chars)
+[  7.3s] STOP ONE adapter.stopBackground {"found":true,"id":"698724","pid":41071}
+[  7.3s] FACT background.ended {"id":"698724","outcome":"stopped"} -> idle
+[  7.3s] BACKGROUND ended {"event":"ended","id":"698724","pid":41071,"command":"sleep 45; echo done > a-o3lay5.txt","description":"Background sleep 45 write a","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","stopped":true,"signal":"SIGTERM","ms":1254,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[  7.8s] LIST after the stop of one {"activeRun":null,"shells":[{"id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","isAlive":true}]}
+[  7.8s] ASSERT ok     the stopped shell reports `stopped: true` :: {"event":"ended","id":"698724","pid":41071,"command":"sleep 45; echo done > a-o3lay5.txt","description":"Background sleep 45 write a","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","stopped":true,"signal":"SIGTERM","ms":1254,"activeRun":null,"hadTurn":false,"session":{"status":"idle","a...(436 chars)
+[  7.8s] ASSERT ok     the OS process of the stopped shell is gone :: 41071
+[  7.8s] ASSERT ok     the other shell continues :: {"activeRun":null,"shells":[{"id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","isAlive":true}]}
+[ 24.2s] FACT background.ended {"id":"698725","outcome":"completed"} -> idle
+[ 24.2s] BACKGROUND ended {"event":"ended","id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","stopped":false,"exitCode":0,"ms":18147,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 24.2s] ASSERT ok     the other shell completed by itself :: {"event":"ended","id":"698725","pid":41072,"command":"sleep 18; echo done > b-o3lay5.txt","description":"Background sleep 18 write b","toolCallId":"call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1","startedInRun":"run-329b17a1-98bd-47be-ae77-03db5aa32336","stopped":false,"exitCode":0,"ms":18147,"activeRun":null,"hadTurn":false,"session":{"status":"idle","activ...(432 chars)
+[ 24.2s] ASSERT ok     the stopped command did not complete
+[ 24.2s] ASSERT ok     activity is idle: the two shells ended :: {"activity":"idle","background":[]}
+[ 24.2s] REPORT {
+ "case": "11-stop-one",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "ABSENT (the packages have no patch): no steer, no request in a turn",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "text": "Starting both commands in the background now.698724 698725"
+ },
+ "list1": {
+  "activeRun": null,
+  "shells": [
+   {
+    "id": "698724",
+    "pid": 41071,
+    "command": "sleep 45; echo done > a-o3lay5.txt",
+    "description": "Background sleep 45 write a",
+    "toolCallId": "call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0",
+    "startedInRun": "run-329b17a1-98bd-47be-ae77-03db5aa32336",
+    "isAlive": true
+   },
+   {
+    "id": "698725",
+    "pid": 41072,
+    "command": "sleep 18; echo done > b-o3lay5.txt",
+    "description": "Background sleep 18 write b",
+    "toolCallId": "call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1",
+    "startedInRun": "run-329b17a1-98bd-47be-ae77-03db5aa32336",
+    "isAlive": true
+   }
+  ]
+ },
+ "stopped": {
+  "found": true,
+  "id": "698724",
+  "pid": 41071
+ },
+ "endedA": {
+  "event": "ended",
+  "id": "698724",
+  "pid": 41071,
+  "command": "sleep 45; echo done > a-o3lay5.txt",
+  "description": "Background sleep 45 write a",
+  "toolCallId": "call-adb56862-7427-4a2c-be31-a3b7518ebb89-0\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_0",
+  "startedInRun": "run-329b17a1-98bd-47be-ae77-03db5aa32336",
+  "stopped": true,
+  "signal": "SIGTERM",
+  "ms": 1254,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "endedB": {
+  "event": "ended",
+  "id": "698725",
+  "pid": 41072,
+  "command": "sleep 18; echo done > b-o3lay5.txt",
+  "description": "Background sleep 18 write b",
+  "toolCallId": "call-adb56862-7427-4a2c-be31-a3b7518ebb89-1\nfc_a314cbb4-231f-933e-9653-10d00fcf8edc_1",
+  "startedInRun": "run-329b17a1-98bd-47be-ae77-03db5aa32336",
+  "stopped": false,
+  "exitCode": 0,
+  "ms": 18147,
+  "activeRun": null,
+  "hadTurn": false,
+  "session": {
+   "status": "idle",
+   "activeOperations": 0,
+   "queuedTurns": 0
+  }
+ },
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "698724",
+   "pid": "41071",
+   "status": "aborted",
+   "command": "\"sleep 45; echo done > a-o3lay5.txt\"",
+   "exitCode": "unknown",
+   "endedAt": "2026-12-16T21:23:16.444Z"
+  },
+  {
+   "shellId": "698725",
+   "pid": "41072",
+   "status": "succeeded",
+   "command": "\"sleep 18; echo done > b-o3lay5.txt\"",
+   "exitCode": "0",
+   "endedAt": "2026-12-16T21:23:33.337Z"
+  }
+ ],
+ "children": [
+  {
+   "pid": 40269,
+   "sandboxPid": 40269,
+   "how": "create",
+   "openMs": 1039,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start TWO shell commands as BACKGROUND commands, each one in its own shell call (send each"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 6149
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn07wv-1\"}",
+  "6.1s {\"type\":\"background.started\",\"id\":\"698724\",\"kind\":\"command\",\"label\":\"sleep 45; echo done > a-o3lay5.txt\"}",
+  "6.1s {\"type\":\"background.started\",\"id\":\"698725\",\"kind\":\"command\",\"label\":\"sleep 18; echo done > b-o3lay5.txt\"}",
+  "7.3s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn07wv-1\",\"outcome\":\"completed\"}",
+  "7.3s {\"type\":\"background.ended\",\"id\":\"698724\",\"outcome\":\"stopped\"}",
+  "24.2s {\"type\":\"background.ended\",\"id\":\"698725\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[ 24.2s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 24.8s] CHILDREN AFTER CLOSE [{"pid":40269,"isAlive":false}]
+[ 24.8s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 24.8s] RESULT 11-stop-one: passed

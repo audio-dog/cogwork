@@ -1,0 +1,257 @@
+[  0.1s] case P-kill, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /tmp/cw1718/published, live turn ABSENT (the packages have no patch), wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-A9hvXv, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-xdXqPx
+[  0.1s] SEND 1: Start the shell command `sleep 35; echo done > bg-4v8xrx.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark `wait`. Then reply with one line: the id of the background shell. Then end your turn. Do NOT wait for the command, and do not check on it.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn0yid-dlq8c3a","op":"prompt","message":"Start the shell command `sleep 35; echo done > bg-4v8xrx.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then call the `mark` tool one time, with the id of that background shell and the mark...(441 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn0yid-dlq8c3a","operationId":"op-chat-mxqn0yid-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn0yid-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn0yid-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn0yid-1
+[  4.3s] event TOOL_CALL_START shell
+[  5.6s] FACT background.started {"id":"864947","kind":"command","label":"sleep 35; echo done > bg-4v8xrx.txt"} -> working
+[  5.6s] BACKGROUND started {"event":"started","id":"864947","pid":44282,"command":"sleep 35; echo done > bg-4v8xrx.txt","description":"Start background sleep and write","toolCallId":"call-f14f94c6-60c8-4886-b5de-455089f670f6-1\nfc_dbab79e6-5845-9ce4-bab4-5e9b09a149f1_1","startedInRun":"run-00eb350a-b421-4512-9fa6-df8992c2be53","kept":true,"hadTurn":true,"session":{"status":"running","activeOperations":1,"queuedTurns":0}}
+[  5.8s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1430}}
+[  6.5s] event TOOL_CALL_START mcp
+[  6.8s] FACT background.marked {"id":"864947","mark":"wait"} -> working
+[  6.8s] TOOL mark {"input":{"id":"864947","mark":"wait"},"result":{"matched":true,"id":"864947","by":"id"}}
+[  6.9s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"matched\":true,\"id\":\"864947\",\"by\":\"id\"}"}}],"isError":false}}
+[  8.1s] event RUN_FINISHED op-chat-mxqn0yid-1
+[  8.1s] event harness.input.settled {"inputId":"in-mxqn0yid-dlq8c3a","operationId":"op-chat-mxqn0yid-1","outcome":"completed"}
+[  8.1s] event harness.operation.finished {"operationId":"op-chat-mxqn0yid-1","status":"completed"}
+[  8.1s] FACT turn.ended {"turnId":"op-chat-mxqn0yid-1","outcome":"completed"} -> working
+[  8.1s] TURN ENDED 1 {"text":"864947"}
+[  8.1s] LIST after turn 1 {"activeRun":null,"shells":[{"id":"864947","pid":44282,"command":"sleep 35; echo done > bg-4v8xrx.txt","description":"Start background sleep and write","toolCallId":"call-f14f94c6-60c8-4886-b5de-455089f670f6-1\nfc_dbab79e6-5845-9ce4-bab4-5e9b09a149f1_1","startedInRun":"run-00eb350a-b421-4512-9fa6-df8992c2be53","isAlive":true}]}
+[  8.1s] ASSERT ok     the shell runs after turn 1 :: {"activeRun":null,"shells":[{"id":"864947","pid":44282,"command":"sleep 35; echo done > bg-4v8xrx.txt","description":"Start background sleep and write","toolCallId":"call-f14f94c6-60c8-4886-b5de-455089f670f6-1\nfc_dbab79e6-5845-9ce4-bab4-5e9b09a149f1_1","startedInRun":"run-00eb350a-b421-4512-9fa6-df8992c2be53","isAlive":true}]}
+[  8.1s] ASSERT ok     activity is working: the marked shell runs, no turn :: {"activity":"working","background":[{"id":"864947","kind":"command","mark":"wait","holds":true}]}
+[  8.2s] PROCESSES BELOW THE CHILD [{"pid":44282,"parentPid":43775,"group":44282,"command":"/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","isInTheGroupOfTheChild":false},{"pid":44868,"parentPid":43775,"group":43775,"command":"(git)","isInTheGroupOfTheChild":true},{"pid":44307,"parentPid":44282,"group":44282,"command":"sleep 35","isInTheGroupOfTheChild":false}]
+[  8.2s] END THE CHILD: SIGKILL of the child process
+[  8.2s] FACT process.ended {"reason":"the child process ended"} -> idle (changed)
+[  9.2s] WHAT THE ADAPTER GOT {"backgroundEvents":[],"facts":[{"type":"process.ended","reason":"the child process ended"}]}
+[  9.3s] OS PROCESSES 1 s AFTER {"childIsAlive":false,"shellIsAlive":true,"sleep":["44282 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","44307 sleep 35"],"below":["/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul","sleep 35"]}
+[  9.3s] STATE {"activity":"idle","lost":[{"id":"864947","kind":"command","label":"sleep 35; echo done > bg-4v8xrx.txt","mark":"wait","reports":0,"held":true}],"hasProcess":false}
+[  9.3s] ASSERT ok     the adapter saw the end of the process :: {"sawEndMs":51}
+[ 48.2s] 40 s AFTER THE END OF THE CHILD {"wroteFile":true,"sleep":[],"terminals":[{"shellId":"864947","pid":"44282","status":"running","command":"\"sleep 35; echo done > bg-4v8xrx.txt\""}],"eventsAfter":0}
+[ 48.2s] SEND 2 (a new child, `Agent.resume`): Without a tool call: what do you know about the background shell that you started? Is it running, did it finish, or do you not know? Reply with one line.
+[ 48.2s] event harness.input.accepted {"inputId":"in-mxqn1zmx-lba1r8n","op":"prompt","message":"Without a tool call: what do you know about the background shell that you started? Is it running, did it finish, or do you not know? Reply with one line."}
+[ 48.2s] event harness.input.applied {"inputId":"in-mxqn1zmx-lba1r8n","operationId":"op-chat-mxqn1zmx-2"}
+[ 48.2s] event harness.operation.started {"operationId":"op-chat-mxqn1zmx-2","kind":"chat"}
+[ 48.2s] FACT turn.started {"turnId":"op-chat-mxqn1zmx-2"} -> working (changed)
+[ 48.2s] event RUN_STARTED op-chat-mxqn1zmx-2
+[ 54.3s] event RUN_FINISHED op-chat-mxqn1zmx-2
+[ 54.3s] event harness.input.settled {"inputId":"in-mxqn1zmx-lba1r8n","operationId":"op-chat-mxqn1zmx-2","outcome":"completed"}
+[ 54.3s] event harness.operation.finished {"operationId":"op-chat-mxqn1zmx-2","status":"completed"}
+[ 54.3s] FACT turn.ended {"turnId":"op-chat-mxqn1zmx-2","outcome":"completed"} -> idle (changed)
+[ 54.3s] TURN ENDED 2 (a new child, `Agent.resume`) {"text":"I do not know if shell 864947 still runs or if it is complete."}
+[ 54.3s] LIST in the new child {"activeRun":null,"shells":[]}
+[ 54.3s] ASSERT ok     the next turn started a new child that resumed the SDK agent :: [{"how":"create","agentId":"agent-a9ef9311-050c-4198-84a6-ed74038c923a"},{"how":"resume","agentId":"agent-a9ef9311-050c-4198-84a6-ed74038c923a"}]
+[ 54.3s] ASSERT ok     the new child has no shell in its list :: {"activeRun":null,"shells":[]}
+[ 54.3s] REPORT {
+ "case": "P-kill",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  },
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "ABSENT (the packages have no patch): no steer, no request in a turn",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "ended": "SIGKILL of the child process",
+ "turn1": {
+  "text": "864947"
+ },
+ "markCalls": [
+  {
+   "input": {
+    "id": "864947",
+    "mark": "wait"
+   },
+   "result": {
+    "matched": true,
+    "id": "864947",
+    "by": "id"
+   }
+  }
+ ],
+ "processesBelowTheChild": [
+  {
+   "pid": 44282,
+   "parentPid": 43775,
+   "group": 44282,
+   "command": "/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "isInTheGroupOfTheChild": false
+  },
+  {
+   "pid": 44868,
+   "parentPid": 43775,
+   "group": 43775,
+   "command": "(git)",
+   "isInTheGroupOfTheChild": true
+  },
+  {
+   "pid": 44307,
+   "parentPid": 44282,
+   "group": 44282,
+   "command": "sleep 35",
+   "isInTheGroupOfTheChild": false
+  }
+ ],
+ "sawEndMs": 51,
+ "whatTheAdapterGot": {
+  "backgroundEvents": [],
+  "facts": [
+   {
+    "type": "process.ended",
+    "reason": "the child process ended"
+   }
+  ]
+ },
+ "oneSecondAfter": {
+  "childIsAlive": false,
+  "shellIsAlive": true,
+  "sleep": [
+   "44282 /bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "44307 sleep 35"
+  ],
+  "below": [
+   "/bin/zsh -c IFS= builtin read -r -d '' __cursor_command <&5 2>/dev/nul",
+   "sleep 35"
+  ]
+ },
+ "stateAfterTheEnd": {
+  "activity": "idle",
+  "lost": [
+   {
+    "id": "864947",
+    "kind": "command",
+    "label": "sleep 35; echo done > bg-4v8xrx.txt",
+    "mark": "wait",
+    "reports": 0,
+    "held": true
+   }
+  ],
+  "hasProcess": false
+ },
+ "commandCompletedAfterTheEnd": true,
+ "terminalFilesAtEnd": [
+  {
+   "shellId": "864947",
+   "pid": "44282",
+   "status": "running",
+   "command": "\"sleep 35; echo done > bg-4v8xrx.txt\""
+  }
+ ],
+ "turn2": {
+  "text": "I do not know if shell 864947 still runs or if it is complete."
+ },
+ "listInTheNewChild": {
+  "activeRun": null,
+  "shells": []
+ },
+ "children": [
+  {
+   "pid": 43775,
+   "sandboxPid": 43775,
+   "how": "create",
+   "openMs": 1027,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": false
+  },
+  {
+   "pid": 45875,
+   "sandboxPid": 45875,
+   "how": "resume",
+   "openMs": 961,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the shell command `sleep 35; echo done > bg-4v8xrx.txt` as a BACKGROUND command (sen"
+  },
+  {
+   "call": 2,
+   "prompt": "Without a tool call: what do you know about the background shell that you started? Is it r"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 6979
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 5114
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn0yid-1\"}",
+  "5.6s {\"type\":\"background.started\",\"id\":\"864947\",\"kind\":\"command\",\"label\":\"sleep 35; echo done > bg-4v8xrx.txt\"}",
+  "6.8s {\"type\":\"background.marked\",\"id\":\"864947\",\"mark\":\"wait\"}",
+  "8.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn0yid-1\",\"outcome\":\"completed\"}",
+  "8.2s {\"type\":\"process.ended\",\"reason\":\"the child process ended\"}",
+  "48.2s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn1zmx-2\"}",
+  "54.3s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn1zmx-2\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 2,
+ "unhandledRejections": []
+}
+[ 54.3s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 54.8s] CHILDREN AFTER CLOSE [{"pid":43775,"isAlive":false},{"pid":45875,"isAlive":false}]
+[ 54.9s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 54.9s] RESULT P-kill: passed

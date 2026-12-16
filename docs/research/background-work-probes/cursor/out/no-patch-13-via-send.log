@@ -1,0 +1,441 @@
+[  0.1s] case 13, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /tmp/cw1718/published, live turn ABSENT (the packages have no patch), wake via send, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-c3FM9w, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-q21Otk
+[  0.1s] SEND 1 (a person): Reply with exactly one word: OK. Do not run a command.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn5rv2-szhjatq","op":"prompt","message":"Reply with exactly one word: OK. Do not run a command."}
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn5rv2-szhjatq","operationId":"op-chat-mxqn5rv2-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn5rv2-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn5rv2-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn5rv2-1
+[  4.4s] event RUN_FINISHED op-chat-mxqn5rv2-1
+[  4.4s] event harness.input.settled {"inputId":"in-mxqn5rv2-szhjatq","operationId":"op-chat-mxqn5rv2-1","outcome":"completed"}
+[  4.4s] event harness.operation.finished {"operationId":"op-chat-mxqn5rv2-1","status":"completed"}
+[  4.4s] FACT turn.ended {"turnId":"op-chat-mxqn5rv2-1","outcome":"completed"} -> idle (changed)
+[  4.4s] TURN ENDED 1 (a person) {"text":"OK"}
+[  4.4s] SNAPSHOT before the wake {"status":"idle","activeOperations":[],"queuedTurns":0,"waitingInputs":[]}
+[  4.4s] WAKE session.send(text, { mode: "followUp", inputId: "wake-1" }): Background command completed (exit 0): sleep 1
+
+(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED.
+[  4.4s] event harness.input.accepted {"inputId":"wake-1","op":"followUp","message":"Background command completed (exit 0): sleep 1\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED."}
+[  4.4s] WAKE RECEIPT {"inputId":"wake-1","status":"accepted","operationId":"op-chat-mxqn5v7d-2"}
+[  4.4s] SNAPSHOT after the wake call returned {"status":"running","activeOperations":[{"id":"op-chat-mxqn5v7d-2","kind":"chat","startedCursor":"24"}],"queuedTurns":0,"waitingInputs":[]}
+[  4.4s] event harness.input.applied {"inputId":"wake-1","operationId":"op-chat-mxqn5v7d-2"}
+[  4.4s] event harness.operation.started {"operationId":"op-chat-mxqn5v7d-2","kind":"chat"}
+[  4.4s] FACT turn.started {"turnId":"op-chat-mxqn5v7d-2","wake":true} -> working (changed)
+[  4.4s] event RUN_STARTED op-chat-mxqn5v7d-2
+[  4.5s] ASSERT ok     activity is working: the wake turn runs :: {"activity":"working","turn":"op-chat-mxqn5v7d-2","background":[]}
+[  6.2s] event RUN_FINISHED op-chat-mxqn5v7d-2
+[  6.2s] event harness.input.settled {"inputId":"wake-1","operationId":"op-chat-mxqn5v7d-2","outcome":"completed"}
+[  6.2s] event harness.operation.finished {"operationId":"op-chat-mxqn5v7d-2","status":"completed"}
+[  6.2s] FACT turn.ended {"turnId":"op-chat-mxqn5v7d-2","outcome":"completed"} -> idle (changed)
+[  6.3s] ASSERT ok     activity is idle: the wake turn ended :: {"activity":"idle","background":[]}
+[  6.3s] event harness.input.accepted {"inputId":"in-mxqn5wm9-jchw5lg","op":"prompt","message":"Run the shell command `sleep 6`. Then reply with exactly one word: SLEPT."}
+[  6.3s] event harness.input.applied {"inputId":"in-mxqn5wm9-jchw5lg","operationId":"op-chat-mxqn5wm9-3"}
+[  6.3s] event harness.operation.started {"operationId":"op-chat-mxqn5wm9-3","kind":"chat"}
+[  6.3s] FACT turn.started {"turnId":"op-chat-mxqn5wm9-3"} -> working (changed)
+[  6.3s] event RUN_STARTED op-chat-mxqn5wm9-3
+[  8.4s] event TOOL_CALL_START shell
+[  8.4s] WAKE session.send(text, { mode: "followUp", inputId: "wake-2" }): Background command completed (exit 0): sleep 2
+
+(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2.
+[  8.4s] event harness.input.accepted {"inputId":"wake-2","op":"followUp","message":"Background command completed (exit 0): sleep 2\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2."}
+[  8.4s] event harness.input.queued {"inputId":"wake-2","delivery":"queue"}
+[  8.4s] WAKE RECEIPT {"inputId":"wake-2","status":"queued","operationId":"op-chat-mxqn5yau-4"}
+[  8.4s] SNAPSHOT wake during a turn {"status":"running","activeOperations":[{"id":"op-chat-mxqn5wm9-3","kind":"chat","startedCursor":"49"},{"id":"op-chat-mxqn5yau-4","kind":"chat","startedCursor":"66"}],"queuedTurns":1,"waitingInputs":[{"inputId":"wake-2","delivery":"queue","message":"Background command completed (exit 0): sleep 2\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2."}]}
+[  8.4s] ASSERT ok     a wake during a turn waits in the queue of the session (delivery `queue`) :: [{"inputId":"wake-2","delivery":"queue","message":"Background command completed (exit 0): sleep 2\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2."}]
+[ 16.1s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":7713}}
+[ 17.1s] event RUN_FINISHED op-chat-mxqn5wm9-3
+[ 17.1s] event harness.input.settled {"inputId":"in-mxqn5wm9-jchw5lg","operationId":"op-chat-mxqn5wm9-3","outcome":"completed"}
+[ 17.1s] event harness.operation.finished {"operationId":"op-chat-mxqn5wm9-3","status":"completed"}
+[ 17.1s] FACT turn.ended {"turnId":"op-chat-mxqn5wm9-3","outcome":"completed"} -> idle (changed)
+[ 17.1s] TURN ENDED 2 (a person) {"text":"I'll run `sleep 6`, then reply with one word.SLEPT"}
+[ 17.1s] event harness.input.applied {"inputId":"wake-2","operationId":"op-chat-mxqn5yau-4"}
+[ 17.1s] event harness.operation.started {"operationId":"op-chat-mxqn5yau-4","kind":"chat"}
+[ 17.1s] FACT turn.started {"turnId":"op-chat-mxqn5yau-4","wake":true} -> working (changed)
+[ 17.1s] event RUN_STARTED op-chat-mxqn5yau-4
+[ 19.0s] event RUN_FINISHED op-chat-mxqn5yau-4
+[ 19.0s] event harness.input.settled {"inputId":"wake-2","operationId":"op-chat-mxqn5yau-4","outcome":"completed"}
+[ 19.0s] event harness.operation.finished {"operationId":"op-chat-mxqn5yau-4","status":"completed"}
+[ 19.0s] FACT turn.ended {"turnId":"op-chat-mxqn5yau-4","outcome":"completed"} -> idle (changed)
+[ 19.0s] event harness.input.accepted {"inputId":"in-mxqn66ey-cwgxwwn","op":"prompt","message":"Run the shell command `sleep 30`. Then reply with exactly one word: SLEPT."}
+[ 19.0s] event harness.input.applied {"inputId":"in-mxqn66ey-cwgxwwn","operationId":"op-chat-mxqn66ey-5"}
+[ 19.0s] event harness.operation.started {"operationId":"op-chat-mxqn66ey-5","kind":"chat"}
+[ 19.0s] FACT turn.started {"turnId":"op-chat-mxqn66ey-5"} -> working (changed)
+[ 19.0s] event RUN_STARTED op-chat-mxqn66ey-5
+[ 21.0s] event TOOL_CALL_START shell
+[ 21.0s] WAKE session.send(text, { mode: "followUp", inputId: "wake-3" }): Background command completed (exit 0): sleep 3
+
+(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED3.
+[ 21.0s] event harness.input.accepted {"inputId":"wake-3","op":"followUp","message":"Background command completed (exit 0): sleep 3\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED3."}
+[ 21.0s] event harness.input.queued {"inputId":"wake-3","delivery":"queue"}
+[ 21.0s] WAKE RECEIPT {"inputId":"wake-3","status":"queued","operationId":"op-chat-mxqn680e-6"}
+[ 21.0s] STOP (a) adapter.abandonSteers() []
+[ 21.0s] STOP (b) session.cancelInput for each waiting steer []
+[ 21.0s] event harness.input.accepted {"inputId":"in-mxqn680f-kd5562a","op":"cancelInput"}
+[ 21.0s] event harness.input.settled {"inputId":"wake-3","outcome":"aborted","operationId":"op-chat-mxqn680e-6"}
+[ 21.0s] event harness.operation.finished {"operationId":"op-chat-mxqn680e-6","status":"cancelled"}
+[ 21.0s] STOP (b) session.cancelInput for each waiting wake [{"inputId":"wake-3","status":"accepted"}]
+[ 21.0s] event harness.input.accepted {"inputId":"in-mxqn680g-ohe2p19","op":"cancel"}
+[ 21.0s] STOP (c) session.cancel {"status":"accepted"}
+[ 21.1s] event RUN_FINISHED op-chat-mxqn66ey-5
+[ 21.1s] event harness.input.settled {"inputId":"in-mxqn66ey-cwgxwwn","operationId":"op-chat-mxqn66ey-5","outcome":"aborted"}
+[ 21.1s] event harness.operation.finished {"operationId":"op-chat-mxqn66ey-5","status":"cancelled"}
+[ 21.1s] FACT turn.ended {"turnId":"op-chat-mxqn66ey-5","outcome":"stopped"} -> idle (changed)
+[ 21.1s] TURN ENDED 3 (a person, stopped) {"rejected":"Error: Cancelled."}
+[ 27.1s] ASSERT ok     Stop cancelled the wake that waited (`cancelInput` with the input id of the wake) :: [{"inputId":"wake-3","status":"accepted"}]
+[ 27.1s] ASSERT ok     the wake that waited settled `aborted` :: {"inputId":"wake-3","operationId":"op-chat-mxqn680e-6","outcome":"aborted"}
+[ 27.1s] ASSERT ok     no turn started in the 6 s after the Stop: the wake did not run
+[ 27.1s] ASSERT ok     activity is idle: after the Stop :: {"activity":"idle","background":[]}
+[ 27.1s] ASSERT ok     send: the receipt of each wake has the input id of the layer above and the operation id (`accepted` with no turn, `queued` during a turn) :: [{"inputId":"wake-1","status":"accepted","operationId":"op-chat-mxqn5v7d-2"},{"inputId":"wake-2","status":"queued","operationId":"op-chat-mxqn5yau-4"}]
+[ 27.1s] ASSERT ok     send: each event of a wake input has the id that the layer above made
+[ 27.1s] ASSERT ok     send: the waiting input of a wake has that id :: ["wake-2"]
+[ 27.1s] ASSERT ok     send: the log has no input record with `wake: true`, and no note record
+[ 27.1s] ASSERT ok     send: no user message has `metadata.harness.wake`
+[ 27.1s] ASSERT ok     send: the text of a wake is in the transcript one time, as a user message :: ["user"]
+[ 27.1s] ASSERT ok     the input of a person has no `wake`
+[ 27.1s] ASSERT ok     the events of the session do not have the wake mark
+[ 27.1s] THE TEXT OF THE FIRST WAKE IN THE TRANSCRIPT [{"id":"user-wake-1","role":"user"}]
+[ 27.1s] REPORT {
+ "case": "13",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/tmp/cw1718/published"
+ ],
+ "liveTurn": "ABSENT (the packages have no patch): no steer, no request in a turn",
+ "wakeVia": "send",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "person": {
+  "text": "OK"
+ },
+ "wakeTurnId": "op-chat-mxqn5v7d-2",
+ "eventsOfTheTurnOfAPerson": [
+  "harness.input.accepted {\"inputId\":\"in-mxqn5rv2-szhjatq\",\"op\":\"prompt\",\"message\":\"Reply with exactly one word: OK. Do not run a command.\"}",
+  "harness.input.applied {\"inputId\":\"in-mxqn5rv2-szhjatq\",\"operationId\":\"op-chat-mxqn5rv2-1\"}",
+  "harness.operation.started {\"operationId\":\"op-chat-mxqn5rv2-1\",\"kind\":\"chat\"}",
+  "harness.usage {\"model\":\"cursor-sdk-child-probe/default\",\"usage\":{\"promptTokens\":10054,\"completionTokens\":84,\"totalTokens\":10138,\"cachedTokens\":0,\"cacheWriteTokens\":0},\"total\":{\"calls\":1,\"promptTokens\":10054,\"comple...(274 chars)",
+  "harness.input.settled {\"inputId\":\"in-mxqn5rv2-szhjatq\",\"operationId\":\"op-chat-mxqn5rv2-1\",\"outcome\":\"completed\"}",
+  "harness.operation.finished {\"operationId\":\"op-chat-mxqn5rv2-1\",\"status\":\"completed\"}"
+ ],
+ "eventsOfTheWakeTurn": [
+  "harness.input.accepted {\"inputId\":\"wake-1\",\"op\":\"followUp\",\"message\":\"Background command completed (exit 0): sleep 1\\n\\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED.\"}",
+  "harness.input.applied {\"inputId\":\"wake-1\",\"operationId\":\"op-chat-mxqn5v7d-2\"}",
+  "harness.operation.started {\"operationId\":\"op-chat-mxqn5v7d-2\",\"kind\":\"chat\"}",
+  "harness.usage {\"model\":\"cursor-sdk-child-probe/default\",\"usage\":{\"promptTokens\":10220,\"completionTokens\":42,\"totalTokens\":10262,\"cachedTokens\":0,\"cacheWriteTokens\":0},\"total\":{\"calls\":2,\"promptTokens\":20274,\"comple...(275 chars)",
+  "harness.input.settled {\"inputId\":\"wake-1\",\"operationId\":\"op-chat-mxqn5v7d-2\",\"outcome\":\"completed\"}",
+  "harness.operation.finished {\"operationId\":\"op-chat-mxqn5v7d-2\",\"status\":\"completed\"}"
+ ],
+ "recordTypes": [
+  "harness.input x8",
+  "harness.event x93",
+  "harness.run.node x5",
+  "harness.input.applied x7",
+  "harness.run x5",
+  "harness.transcript x10",
+  "harness.usage x4",
+  "harness.run.update x5",
+  "harness.input.settled x6",
+  "harness.input.abort x2"
+ ],
+ "inputRecords": [
+  "{\"seq\":1,\"type\":\"harness.input\",\"inputId\":\"in-mxqn5rv2-szhjatq\",\"input\":{\"op\":\"prompt\",\"message\":\"Reply with exactly one word: OK. Do not run a command.\",\"busy\":\"queue\"},\"at\":1797456448334}",
+  "{\"seq\":26,\"type\":\"harness.input\",\"inputId\":\"wake-1\",\"input\":{\"op\":\"followUp\",\"message\":\"Background command completed (exit 0): sleep 1\\n\\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED.\"},\"at\":1797456452665}",
+  "{\"seq\":50,\"type\":\"harness.input\",\"inputId\":\"in-mxqn5wm9-jchw5lg\",\"input\":{\"op\":\"prompt\",\"message\":\"Run the shell command `sleep 6`. Then reply with exactly one word: SLEPT.\",\"busy\":\"queue\"},\"at\":1797456454497}",
+  "{\"seq\":68,\"type\":\"harness.input\",\"inputId\":\"wake-2\",\"input\":{\"op\":\"followUp\",\"message\":\"Background command completed (exit 0): sleep 2\\n\\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2.\"},\"at\":1797456456678}",
+  "{\"seq\":107,\"type\":\"harness.input\",\"inputId\":\"in-mxqn66ey-cwgxwwn\",\"input\":{\"op\":\"prompt\",\"message\":\"Run the shell command `sleep 30`. Then reply with exactly one word: SLEPT.\",\"busy\":\"queue\"},\"at\":1797456467194}",
+  "{\"seq\":124,\"type\":\"harness.input\",\"inputId\":\"wake-3\",\"input\":{\"op\":\"followUp\",\"message\":\"Background command completed (exit 0): sleep 3\\n\\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED3.\"},\"at\":1797456469262}",
+  "{\"seq\":127,\"type\":\"harness.input\",\"inputId\":\"in-mxqn680f-kd5562a\",\"input\":{\"op\":\"cancelInput\",\"inputId\":\"wake-3\"},\"at\":1797456469263}",
+  "{\"seq\":136,\"type\":\"harness.input\",\"inputId\":\"in-mxqn680g-ohe2p19\",\"input\":{\"op\":\"cancel\",\"operationId\":\"op-chat-mxqn66ey-5\"},\"at\":1797456469264}"
+ ],
+ "wakeReceipts": [
+  {
+   "inputId": "wake-1",
+   "status": "accepted",
+   "operationId": "op-chat-mxqn5v7d-2"
+  },
+  {
+   "inputId": "wake-2",
+   "status": "queued",
+   "operationId": "op-chat-mxqn5yau-4"
+  }
+ ],
+ "stopWithAWaitingWake": {
+  "wakes": [
+   {
+    "inputId": "wake-3",
+    "status": "accepted"
+   }
+  ],
+  "settled": {
+   "inputId": "wake-3",
+   "operationId": "op-chat-mxqn680e-6",
+   "outcome": "aborted"
+  }
+ },
+ "eventsOfTheWakeThatWaitedAtTheStop": [
+  "harness.input.accepted {\"inputId\":\"wake-3\",\"op\":\"followUp\",\"message\":\"Background command completed (exit 0): sleep 3\\n\\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED3.\"}",
+  "harness.input.queued {\"inputId\":\"wake-3\",\"delivery\":\"queue\"}",
+  "harness.input.settled {\"inputId\":\"wake-3\",\"outcome\":\"aborted\",\"operationId\":\"op-chat-mxqn680e-6\"}"
+ ],
+ "noteRecords": [],
+ "settledRecords": [
+  "{\"seq\":23,\"type\":\"harness.input.settled\",\"inputId\":\"in-mxqn5rv2-szhjatq\",\"operationId\":\"op-chat-mxqn5rv2-1\",\"outcome\":\"completed\"}",
+  "{\"seq\":47,\"type\":\"harness.input.settled\",\"inputId\":\"wake-1\",\"operationId\":\"op-chat-mxqn5v7d-2\",\"outcome\":\"completed\"}",
+  "{\"seq\":82,\"type\":\"harness.input.settled\",\"inputId\":\"in-mxqn5wm9-jchw5lg\",\"operationId\":\"op-chat-mxqn5wm9-3\",\"outcome\":\"completed\"}",
+  "{\"seq\":104,\"type\":\"harness.input.settled\",\"inputId\":\"wake-2\",\"operationId\":\"op-chat-mxqn5yau-4\",\"outcome\":\"completed\"}",
+  "{\"seq\":133,\"type\":\"harness.input.settled\",\"inputId\":\"wake-3\",\"outcome\":\"aborted\",\"operationId\":\"op-chat-mxqn680e-6\"}",
+  "{\"seq\":143,\"type\":\"harness.input.settled\",\"inputId\":\"in-mxqn66ey-cwgxwwn\",\"operationId\":\"op-chat-mxqn66ey-5\",\"outcome\":\"aborted\"}"
+ ],
+ "turnRecords": [],
+ "theTextOfTheFirstWakeIsInTheTranscript": "1 times: user",
+ "transcript": [
+  {
+   "id": "user-in-mxqn5rv2-szhjatq",
+   "role": "user",
+   "content": "Reply with exactly one word: OK. Do not run a command."
+  },
+  {
+   "id": "probe-message-1",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn5rv2-1"
+     }
+    }
+   },
+   "content": "OK"
+  },
+  {
+   "id": "user-wake-1",
+   "role": "user",
+   "content": "Background command completed (exit 0): sleep 1\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED."
+  },
+  {
+   "id": "probe-message-2",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn5v7d-2"
+     }
+    }
+   },
+   "content": "NOTED"
+  },
+  {
+   "id": "user-in-mxqn5wm9-jchw5lg",
+   "role": "user",
+   "content": "Run the shell command `sleep 6`. Then reply with exactly one word: SLEPT."
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn5wm9-3"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"exitCode\":0,\"signal\":\"\",\"stdout\":\"\",\"stderr\":\"\",\"executionTime\":7713}}"
+  },
+  {
+   "id": "probe-message-5",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn5wm9-3"
+     }
+    }
+   },
+   "content": "I'll run `sleep 6`, then reply with one word.SLEPT"
+  },
+  {
+   "id": "user-wake-2",
+   "role": "user",
+   "content": "Background command completed (exit 0): sleep 2\n\n(This message is a report from the system, not from the person.) Reply with exactly one word: NOTED2."
+  },
+  {
+   "id": "probe-message-6",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn5yau-4"
+     }
+    }
+   },
+   "content": "NOTED2"
+  },
+  {
+   "id": "user-in-mxqn66ey-cwgxwwn",
+   "role": "user",
+   "content": "Run the shell command `sleep 30`. Then reply with exactly one word: SLEPT."
+  },
+  {
+   "id": "msg-mxqn6818-tdfm0r8",
+   "role": "assistant",
+   "content": "I'll run `sleep 30`, then reply with one word."
+  }
+ ],
+ "modelMessagesOfTheSdkRuns": [
+  "1: Reply with exactly one word: OK. Do not run a command.",
+  "2: Background command completed (exit 0): sleep 1\n\n(This message is a report from t",
+  "3: Run the shell command `sleep 6`. Then reply with exactly one word: SLEPT.",
+  "4: Background command completed (exit 0): sleep 2\n\n(This message is a report from t",
+  "5: Run the shell command `sleep 30`. Then reply with exactly one word: SLEPT."
+ ],
+ "children": [
+  {
+   "pid": 52443,
+   "sandboxPid": 52443,
+   "how": "create",
+   "openMs": 1052,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Reply with exactly one word: OK. Do not run a command."
+  },
+  {
+   "call": 2,
+   "prompt": "Background command completed (exit 0): sleep 1\n\n(This message is a report from the system,"
+  },
+  {
+   "call": 3,
+   "prompt": "Run the shell command `sleep 6`. Then reply with exactly one word: SLEPT."
+  },
+  {
+   "call": 4,
+   "prompt": "Background command completed (exit 0): sleep 2\n\n(This message is a report from the system,"
+  },
+  {
+   "call": 5,
+   "prompt": "Run the shell command `sleep 30`. Then reply with exactly one word: SLEPT."
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 3218
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 1742
+  },
+  {
+   "call": 3,
+   "status": "finished",
+   "durationMs": 10816
+  },
+  {
+   "call": 4,
+   "status": "finished",
+   "durationMs": 1761
+  },
+  {
+   "call": 5,
+   "status": "cancelled",
+   "durationMs": 2043
+  }
+ ],
+ "steers": [
+  {
+   "event": "steer.abandoned",
+   "atSeconds": "21.0",
+   "abandoned": []
+  }
+ ],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn5rv2-1\"}",
+  "4.4s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn5rv2-1\",\"outcome\":\"completed\"}",
+  "4.4s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn5v7d-2\",\"wake\":true}",
+  "6.2s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn5v7d-2\",\"outcome\":\"completed\"}",
+  "6.3s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn5wm9-3\"}",
+  "17.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn5wm9-3\",\"outcome\":\"completed\"}",
+  "17.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn5yau-4\",\"wake\":true}",
+  "19.0s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn5yau-4\",\"outcome\":\"completed\"}",
+  "19.0s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn66ey-5\"}",
+  "21.1s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn66ey-5\",\"outcome\":\"stopped\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 4,
+ "unhandledRejections": []
+}
+[ 27.1s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 27.6s] CHILDREN AFTER CLOSE [{"pid":52443,"isAlive":false}]
+[ 27.6s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 27.6s] RESULT 13: passed

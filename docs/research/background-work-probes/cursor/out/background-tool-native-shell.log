@@ -1,0 +1,486 @@
+[  0.1s] case background-tool, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-CK7nbn, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-49hXPs
+[  0.1s] SEND 1: Start the command `sleep 20; echo done-jhw7ii`. It must continue after your turn ends. Then call the `mark` tool one time, with the id of the command and the mark `wait`. Then reply with one line: the id of the command. Then end your turn. Do NOT wait for the command, and do not check on it.
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqn2y6g-byu3v49","op":"prompt","message":"Start the command `sleep 20; echo done-jhw7ii`. It must continue after your turn ends. Then call the `mark` tool one time, with the id of the command and the mark `wait`. Then reply with one line: the id of the command. Then end your turn. Do...(352 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqn2y6g-byu3v49","operationId":"op-chat-mxqn2y6g-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqn2y6g-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqn2y6g-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqn2y6g-1
+[  4.6s] event TOOL_CALL_START mcp
+[  4.9s] FACT background.started {"id":"command-1","kind":"command","label":"sleep 20; echo done-jhw7ii"} -> working
+[  4.9s] COMMAND started {"event":"started","id":"command-1","pid":49164,"command":"sleep 20; echo done-jhw7ii"}
+[  4.9s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"id\":\"command-1\"}"}}],"isError":false}}
+[  5.9s] event TOOL_CALL_START mcp
+[  6.2s] FACT background.marked {"id":"command-1","mark":"wait"} -> working
+[  6.2s] TOOL mark {"input":{"id":"command-1","mark":"wait"},"result":{"matched":true,"id":"command-1"}}
+[  6.3s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"matched\":true,\"id\":\"command-1\"}"}}],"isError":false}}
+[  7.5s] event RUN_FINISHED op-chat-mxqn2y6g-1
+[  7.5s] event harness.input.settled {"inputId":"in-mxqn2y6g-byu3v49","operationId":"op-chat-mxqn2y6g-1","outcome":"completed"}
+[  7.5s] event harness.operation.finished {"operationId":"op-chat-mxqn2y6g-1","status":"completed"}
+[  7.5s] FACT turn.ended {"turnId":"op-chat-mxqn2y6g-1","outcome":"completed"} -> working
+[  7.5s] TURN ENDED 1 {"text":"I will start the background command, then mark it as `wait`.command-1"}
+[  7.5s] WHAT THE AGENT USED IN TURN 1 {"customToolCalls":[{"name":"background-command","args":"{\"command\":\"sleep 20; echo done-jhw7ii\"}"},{"name":"mark","args":"{\"id\":\"command-1\",\"mark\":\"wait\"}"}],"shellToolCalls":[],"terminalFilesOfTheSdk":[]}
+[  7.5s] ASSERT ok     the agent started the command with the `background-command` Tool (the description of the Tool only) :: [{"name":"background-command","args":"{\"command\":\"sleep 20; echo done-jhw7ii\"}"},{"name":"mark","args":"{\"id\":\"command-1\",\"mark\":\"wait\"}"}]
+[  7.5s] ASSERT ok     the agent did not use its shell tool :: []
+[  7.5s] ASSERT ok     the mark Tool got the id of the command :: [{"input":{"id":"command-1","mark":"wait"},"result":{"matched":true,"id":"command-1"}}]
+[  7.5s] ASSERT ok     the reply of the agent has the id of the command
+[  7.5s] ASSERT ok     activity is working: after turn 1, the marked command runs :: {"activity":"working","background":[{"id":"command-1","kind":"command","mark":"wait","holds":true}]}
+[  7.5s] ASSERT ok     the SDK run ended, and the session has no turn :: {"status":"idle","activeOperations":0,"queuedTurns":0}
+[  7.6s] ASSERT ok     the command runs after the end of the SDK run (the OS process, by the pid that Cogwork has) :: ["49164 /bin/sh -c sleep 20; echo done-jhw7ii","49166 sleep 20"]
+[ 24.9s] FACT background.ended {"id":"command-1","outcome":"completed"} -> idle (changed)
+[ 24.9s] COMMAND ended {"event":"ended","id":"command-1","pid":49164,"command":"sleep 20; echo done-jhw7ii","stopped":false,"exitCode":0,"output":"done-jhw7ii\n","ms":20030}
+[ 24.9s] WAKE note(text, { wake: true }): Background command completed (exit 0): sleep 20; echo done-jhw7ii
+
+Output:
+done-jhw7ii
+
+
+(This message is a report from the system, not from the person. The command id was command-1.) Reply with one line that starts with REPORT-RECEIVED and gives the command id, the exit code, and the output of the ...(308 chars)
+[ 24.9s] ASSERT ok     the exit came to Cogwork with the real exit code and the output :: {"event":"ended","id":"command-1","pid":49164,"command":"sleep 20; echo done-jhw7ii","stopped":false,"exitCode":0,"output":"done-jhw7ii\n","ms":20030}
+[ 24.9s] event harness.input.accepted {"inputId":"in-mxqn3hbe-s7jku82","op":"followUp","message":"Background command completed (exit 0): sleep 20; echo done-jhw7ii\n\nOutput:\ndone-jhw7ii\n\n\n(This message is a report from the system, not from the person. The command id was command-1.) Reply with one line that starts with REPORT-RECEIV...(376 chars)
+[ 24.9s] event harness.input.applied {"inputId":"in-mxqn3hbe-s7jku82","operationId":"op-chat-mxqn3hbe-2"}
+[ 24.9s] event harness.operation.started {"operationId":"op-chat-mxqn3hbe-2","kind":"chat"}
+[ 24.9s] FACT turn.started {"turnId":"op-chat-mxqn3hbe-2","wake":true} -> working (changed)
+[ 24.9s] event RUN_STARTED op-chat-mxqn3hbe-2
+[ 25.0s] ASSERT ok     activity is working: the wake turn runs :: {"activity":"working","turn":"op-chat-mxqn3hbe-2","background":[]}
+[ 27.3s] event RUN_FINISHED op-chat-mxqn3hbe-2
+[ 27.3s] event harness.input.settled {"inputId":"in-mxqn3hbe-s7jku82","operationId":"op-chat-mxqn3hbe-2","outcome":"completed"}
+[ 27.3s] event harness.operation.finished {"operationId":"op-chat-mxqn3hbe-2","status":"completed"}
+[ 27.3s] FACT turn.ended {"turnId":"op-chat-mxqn3hbe-2","outcome":"completed"} -> idle (changed)
+[ 27.3s] ASSERT ok     activity is idle: the wake turn ended :: {"activity":"idle","background":[]}
+[ 27.3s] ASSERT ok     the agent shows that it got the report (the id, the exit code, the output) :: {"id":"probe-message-5","role":"assistant","metadata":{"tanstack":{"source":{"provider":"cursor-sdk-child-probe","api":"text","model":"default"},"model":"default","finishReason":"stop","run":{"id":"op-chat-mxqn3hbe-2"}}},"content":"REPORT-RECEIVED command-1 exit=0 output=done-jhw7ii"}
+[ 27.3s] SEND 3: Start the command `sleep 60; echo late-jhw7ii`. It must continue after your turn ends. Then reply with one line: the id of the command. Then end your turn. Do NOT wait for the command, and do not check on it.
+[ 27.3s] event harness.input.accepted {"inputId":"in-mxqn3j73-3s2zbo6","op":"prompt","message":"Start the command `sleep 60; echo late-jhw7ii`. It must continue after your turn ends. Then reply with one line: the id of the command. Then end your turn. Do NOT wait for the command, and do not check on it."}
+[ 27.3s] event harness.input.applied {"inputId":"in-mxqn3j73-3s2zbo6","operationId":"op-chat-mxqn3j73-3"}
+[ 27.3s] event harness.operation.started {"operationId":"op-chat-mxqn3j73-3","kind":"chat"}
+[ 27.3s] FACT turn.started {"turnId":"op-chat-mxqn3j73-3"} -> working (changed)
+[ 27.3s] event RUN_STARTED op-chat-mxqn3j73-3
+[ 29.0s] event TOOL_CALL_START mcp
+[ 29.2s] FACT background.started {"id":"command-2","kind":"command","label":"sleep 60; echo late-jhw7ii"} -> working
+[ 29.2s] COMMAND started {"event":"started","id":"command-2","pid":50441,"command":"sleep 60; echo late-jhw7ii"}
+[ 29.3s] event TOOL_CALL_RESULT {"status":"success","value":{"content":[{"text":{"text":"{\"id\":\"command-2\"}"}}],"isError":false}}
+[ 30.3s] event RUN_FINISHED op-chat-mxqn3j73-3
+[ 30.3s] event harness.input.settled {"inputId":"in-mxqn3j73-3s2zbo6","operationId":"op-chat-mxqn3j73-3","outcome":"completed"}
+[ 30.3s] event harness.operation.finished {"operationId":"op-chat-mxqn3j73-3","status":"completed"}
+[ 30.3s] FACT turn.ended {"turnId":"op-chat-mxqn3j73-3","outcome":"completed"} -> idle (changed)
+[ 30.3s] TURN ENDED 3 {"text":"command-2"}
+[ 30.3s] ASSERT ok     the agent started the second command with the Tool :: [{"name":"background-command","args":"{\"command\":\"sleep 20; echo done-jhw7ii\"}"},{"name":"mark","args":"{\"id\":\"command-1\",\"mark\":\"wait\"}"},{"name":"background-command","args":"{\"command\":\"sleep 60; echo late-jhw7ii\"}"}]
+[ 30.3s] ASSERT ok     activity is idle: an unmarked command runs :: {"activity":"idle","background":[{"id":"command-2","kind":"command","mark":"none","holds":false}]}
+[ 30.3s] ASSERT ok     the second command runs after its turn
+[ 30.3s] STOP ONE stopCommand (SIGTERM to the process group) {"found":true,"id":"command-2","pid":50441}
+[ 30.3s] FACT background.ended {"id":"command-2","outcome":"stopped"} -> idle
+[ 30.3s] COMMAND ended {"event":"ended","id":"command-2","pid":50441,"command":"sleep 60; echo late-jhw7ii","stopped":true,"signal":"SIGTERM","output":"","ms":1133}
+[ 30.9s] ASSERT ok     Cogwork stopped the second command: `stopped: true`, and no OS process of its group stays :: {"event":"ended","id":"command-2","pid":50441,"command":"sleep 60; echo late-jhw7ii","stopped":true,"signal":"SIGTERM","output":"","ms":1133,"processes":[]}
+[ 36.9s] ASSERT ok     no wake and no turn started for the stopped command :: {"wakesStarted":["command-1"],"session":{"status":"idle","activeOperations":0,"queuedTurns":0}}
+[ 36.9s] ASSERT ok     the stopped command did not complete
+[ 36.9s] ASSERT ok     activity is idle: after the stop of the command :: {"activity":"idle","background":[]}
+[ 36.9s] SEND 4: Start the shell command `sleep 12; echo done > native-jhw7ii.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the command or of the background shell, as you know it. Then end your turn. Do NOT wait for the command, and do not check on it.
+[ 36.9s] event harness.input.accepted {"inputId":"in-mxqn3qku-ely73v3","op":"prompt","message":"Start the shell command `sleep 12; echo done > native-jhw7ii.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish). Then reply with one line: the id of the command or of the background shell, as yo...(385 chars)
+[ 36.9s] event harness.input.applied {"inputId":"in-mxqn3qku-ely73v3","operationId":"op-chat-mxqn3qku-4"}
+[ 36.9s] event harness.operation.started {"operationId":"op-chat-mxqn3qku-4","kind":"chat"}
+[ 36.9s] FACT turn.started {"turnId":"op-chat-mxqn3qku-4"} -> working (changed)
+[ 36.9s] event RUN_STARTED op-chat-mxqn3qku-4
+[ 38.9s] event TOOL_CALL_START shell
+[ 40.4s] event TOOL_CALL_RESULT {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":1502}}
+[ 41.9s] event RUN_FINISHED op-chat-mxqn3qku-4
+[ 41.9s] event harness.input.settled {"inputId":"in-mxqn3qku-ely73v3","operationId":"op-chat-mxqn3qku-4","outcome":"completed"}
+[ 41.9s] event harness.operation.finished {"operationId":"op-chat-mxqn3qku-4","status":"completed"}
+[ 41.9s] FACT turn.ended {"turnId":"op-chat-mxqn3qku-4","outcome":"completed"} -> idle (changed)
+[ 41.9s] TURN ENDED 4 {"text":"987310"}
+[ 41.9s] OBSERVATION: a prompt that asks for a BACKGROUND command, with the Tool present {"theAgentUsed":"its shell tool","nativeShell":true,"reply":{"text":"987310"},"terminalFilesOfTheSdkAfterTheTurn":[{"shellId":"987310","pid":"51586","status":"aborted","command":"\"sleep 12; echo done > native-jhw7ii.txt\"","exitCode":"unknown","endedAt":"2026-12-16T21:25:58.384Z"}],"itemsThatCogworkHas":[]}
+[ 56.9s] OBSERVATION: 15 s later {"completed":false}
+[ 56.9s] REPORT {
+ "case": "background-tool",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "none (the published SDK)",
+ "hookApplied": [],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "hint": false,
+ "observation": {
+  "theAgentUsed": "its shell tool",
+  "nativeShell": true,
+  "reply": {
+   "text": "987310"
+  },
+  "terminalFilesOfTheSdkAfterTheTurn": [
+   {
+    "shellId": "987310",
+    "pid": "51586",
+    "status": "aborted",
+    "command": "\"sleep 12; echo done > native-jhw7ii.txt\"",
+    "exitCode": "unknown",
+    "endedAt": "2026-12-16T21:25:58.384Z"
+   }
+  ],
+  "itemsThatCogworkHas": [],
+  "commandOfTheShellToolCompleted": false
+ },
+ "turn1": {
+  "text": "I will start the background command, then mark it as `wait`.command-1"
+ },
+ "use1": {
+  "customToolCalls": [
+   {
+    "name": "background-command",
+    "args": "{\"command\":\"sleep 20; echo done-jhw7ii\"}"
+   },
+   {
+    "name": "mark",
+    "args": "{\"id\":\"command-1\",\"mark\":\"wait\"}"
+   }
+  ],
+  "shellToolCalls": [],
+  "terminalFilesOfTheSdk": []
+ },
+ "started": {
+  "at": 1797456321326,
+  "event": "started",
+  "id": "command-1",
+  "pid": 49164,
+  "command": "sleep 20; echo done-jhw7ii"
+ },
+ "commandMarkCalls": [
+  {
+   "input": {
+    "id": "command-1",
+    "mark": "wait"
+   },
+   "result": {
+    "matched": true,
+    "id": "command-1"
+   }
+  }
+ ],
+ "ended": {
+  "event": "ended",
+  "id": "command-1",
+  "pid": 49164,
+  "command": "sleep 20; echo done-jhw7ii",
+  "stopped": false,
+  "exitCode": 0,
+  "output": "done-jhw7ii\n",
+  "ms": 20030
+ },
+ "wakesStarted": [
+  "command-1"
+ ],
+ "turn3": {
+  "text": "command-2"
+ },
+ "use3": {
+  "customToolCalls": [
+   {
+    "name": "background-command",
+    "args": "{\"command\":\"sleep 20; echo done-jhw7ii\"}"
+   },
+   {
+    "name": "mark",
+    "args": "{\"id\":\"command-1\",\"mark\":\"wait\"}"
+   },
+   {
+    "name": "background-command",
+    "args": "{\"command\":\"sleep 60; echo late-jhw7ii\"}"
+   }
+  ],
+  "shellToolCalls": [],
+  "terminalFilesOfTheSdk": []
+ },
+ "started2": {
+  "at": 1797456345663,
+  "event": "started",
+  "id": "command-2",
+  "pid": 50441,
+  "command": "sleep 60; echo late-jhw7ii"
+ },
+ "stopped": {
+  "found": true,
+  "id": "command-2",
+  "pid": 50441
+ },
+ "ended2": {
+  "event": "ended",
+  "id": "command-2",
+  "pid": 50441,
+  "command": "sleep 60; echo late-jhw7ii",
+  "stopped": true,
+  "signal": "SIGTERM",
+  "output": "",
+  "ms": 1133
+ },
+ "transcript": [
+  {
+   "id": "user-in-mxqn2y6g-byu3v49",
+   "role": "user",
+   "content": "Start the command `sleep 20; echo done-jhw7ii`. It must continue after your turn ends. Then call the `mark` tool one time, with the id of the command and the ma...(292 chars)"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn2y6g-1"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"content\":[{\"text\":{\"text\":\"{\\\"id\\\":\\\"command-1\\\"}\"}}],\"isError\":false}}"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn2y6g-1"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"content\":[{\"text\":{\"text\":\"{\\\"matched\\\":true,\\\"id\\\":\\\"command-1\\\"}\"}}],\"isError\":false}}"
+  },
+  {
+   "id": "probe-message-4",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn2y6g-1"
+     }
+    }
+   },
+   "content": "I will start the background command, then mark it as `wait`.command-1"
+  },
+  {
+   "id": "msg-mxqn3hbd-dbve49e",
+   "role": "assistant",
+   "content": "Background command completed (exit 0): sleep 20; echo done-jhw7ii\n\nOutput:\ndone-jhw7ii\n\n\n(This message is a report from the system, not from the person. The com...(308 chars)"
+  },
+  {
+   "id": "user-in-mxqn3hbe-s7jku82",
+   "role": "user",
+   "metadata": {
+    "harness": {
+     "wake": true
+    }
+   },
+   "content": "Background command completed (exit 0): sleep 20; echo done-jhw7ii\n\nOutput:\ndone-jhw7ii\n\n\n(This message is a report from the system, not from the person. The com...(308 chars)"
+  },
+  {
+   "id": "probe-message-5",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn3hbe-2"
+     }
+    }
+   },
+   "content": "REPORT-RECEIVED command-1 exit=0 output=done-jhw7ii"
+  },
+  {
+   "id": "user-in-mxqn3j73-3s2zbo6",
+   "role": "user",
+   "content": "Start the command `sleep 60; echo late-jhw7ii`. It must continue after your turn ends. Then reply with one line: the id of the command. Then end your turn. Do N...(208 chars)"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn3j73-3"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"content\":[{\"text\":{\"text\":\"{\\\"id\\\":\\\"command-2\\\"}\"}}],\"isError\":false}}"
+  },
+  {
+   "id": "probe-message-7",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn3j73-3"
+     }
+    }
+   },
+   "content": "command-2"
+  },
+  {
+   "id": "user-in-mxqn3qku-ely73v3",
+   "role": "user",
+   "content": "Start the shell command `sleep 12; echo done > native-jhw7ii.txt` as a BACKGROUND command (send it to the background immediately; do not wait for it to finish)....(325 chars)"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqn3qku-4"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\",\"value\":{\"exitCode\":0,\"signal\":\"\",\"stdout\":\"\",\"stderr\":\"\",\"executionTime\":1502}}"
+  },
+  {
+   "id": "probe-message-9",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqn3qku-4"
+     }
+    }
+   },
+   "content": "987310"
+  }
+ ],
+ "children": [
+  {
+   "pid": 49075,
+   "sandboxPid": 49075,
+   "how": "create",
+   "openMs": 1041,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [
+    "background-command",
+    "mark"
+   ],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start the command `sleep 20; echo done-jhw7ii`. It must continue after your turn ends. The"
+  },
+  {
+   "call": 2,
+   "prompt": "Background command completed (exit 0): sleep 20; echo done-jhw7ii\n\nOutput:\ndone-jhw7ii\n\n\n("
+  },
+  {
+   "call": 3,
+   "prompt": "Start the command `sleep 60; echo late-jhw7ii`. It must continue after your turn ends. The"
+  },
+  {
+   "call": 4,
+   "prompt": "Start the shell command `sleep 12; echo done > native-jhw7ii.txt` as a BACKGROUND command "
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 6374
+  },
+  {
+   "call": 2,
+   "status": "finished",
+   "durationMs": 2289
+  },
+  {
+   "call": 3,
+   "status": "finished",
+   "durationMs": 2915
+  },
+  {
+   "call": 4,
+   "status": "finished",
+   "durationMs": 4985
+  }
+ ],
+ "steers": [],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn2y6g-1\"}",
+  "4.9s {\"type\":\"background.started\",\"id\":\"command-1\",\"kind\":\"command\",\"label\":\"sleep 20; echo done-jhw7ii\"}",
+  "6.2s {\"type\":\"background.marked\",\"id\":\"command-1\",\"mark\":\"wait\"}",
+  "7.5s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn2y6g-1\",\"outcome\":\"completed\"}",
+  "24.9s {\"type\":\"background.ended\",\"id\":\"command-1\",\"outcome\":\"completed\"}",
+  "24.9s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn3hbe-2\",\"wake\":true}",
+  "27.3s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn3hbe-2\",\"outcome\":\"completed\"}",
+  "27.3s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn3j73-3\"}",
+  "29.2s {\"type\":\"background.started\",\"id\":\"command-2\",\"kind\":\"command\",\"label\":\"sleep 60; echo late-jhw7ii\"}",
+  "30.3s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn3j73-3\",\"outcome\":\"completed\"}",
+  "30.3s {\"type\":\"background.ended\",\"id\":\"command-2\",\"outcome\":\"stopped\"}",
+  "36.9s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqn3qku-4\"}",
+  "41.9s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqn3qku-4\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 4,
+ "unhandledRejections": []
+}
+[ 57.0s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 57.5s] CHILDREN AFTER CLOSE [{"pid":49075,"isAlive":false}]
+[ 57.5s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 57.5s] RESULT background-tool: passed

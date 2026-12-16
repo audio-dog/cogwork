@@ -1,0 +1,231 @@
+[  0.1s] case 11b, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-iJrQyq, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-eLxQ7c
+[  0.1s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.1s] event harness.input.accepted {"inputId":"in-mxqmwi8c-8kky05y","op":"prompt","message":"Start ONE subagent with the Task tool, in the BACKGROUND if you can (do not wait for it). Its prompt: \"Run the shell command `sleep 25; echo done > sub-j6i5jl.txt`, wait for it to finish, then reply with the one word SUBDONE.\" After you sta...(418 chars)
+[  0.1s] event harness.input.applied {"inputId":"in-mxqmwi8c-8kky05y","operationId":"op-chat-mxqmwi8c-1"}
+[  0.1s] event harness.operation.started {"operationId":"op-chat-mxqmwi8c-1","kind":"chat"}
+[  0.1s] FACT turn.started {"turnId":"op-chat-mxqmwi8c-1"} -> working (changed)
+[  0.1s] event RUN_STARTED op-chat-mxqmwi8c-1
+[  5.9s] FACT background.started {"id":"64f0a316-5793-4642-85ee-4057daa03557","kind":"subagent","label":"Sleep then write file"} -> working
+[  5.9s] event TOOL_CALL_START task
+[  7.1s] ASSERT ok     activity is working: the turn runs, the Subagent runs :: {"activity":"working","turn":"op-chat-mxqmwi8c-1","background":[{"id":"64f0a316-5793-4642-85ee-4057daa03557","kind":"subagent","mark":"none","holds":true}]}
+[  7.1s] ASSERT ok     the Subagent is an item that holds the thread with no mark :: {"id":"64f0a316-5793-4642-85ee-4057daa03557","kind":"subagent","label":"Sleep then write file","mark":"none","reports":0,"holds":true}
+[ 10.1s] SEND steer
+[ 10.1s] event harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: do NOT wait for the subagent. Leave it in the background. Reply now with exactly one word, PARENTDONE, and end your turn."}
+[ 10.1s] event harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+[ 10.1s] STEER RECEIPT {"inputId":"in-steer","status":"accepted","operationId":"op-chat-mxqmwi8c-1"}
+[ 40.5s] FACT background.ended {"id":"64f0a316-5793-4642-85ee-4057daa03557","outcome":"completed"} -> working
+[ 40.5s] event TOOL_CALL_RESULT {"status":"success"}
+[ 40.5s] event harness.input.applied {"inputId":"in-steer","operationId":"op-chat-mxqmwi8c-1"}
+[ 41.6s] event RUN_FINISHED op-chat-mxqmwi8c-1
+[ 41.6s] event harness.input.settled {"inputId":"in-mxqmwi8c-8kky05y","operationId":"op-chat-mxqmwi8c-1","outcome":"completed"}
+[ 41.6s] event harness.input.settled {"inputId":"in-steer","operationId":"op-chat-mxqmwi8c-1","outcome":"completed"}
+[ 41.6s] event harness.operation.finished {"operationId":"op-chat-mxqmwi8c-1","status":"completed"}
+[ 41.6s] FACT turn.ended {"turnId":"op-chat-mxqmwi8c-1","outcome":"completed"} -> idle (changed)
+[ 41.6s] TURN ENDED {"text":"I'll start one background Task subagent with your prompt, then reply with only its id.PARENTDONE"}
+[ 41.8s] AT THE END OF THE TURN {"subagentShell":[],"wroteFile":true,"state":[]}
+[ 71.8s] 30 s AFTER THE TURN {"subagentShell":[],"wroteFile":true,"state":{"activity":"idle","requests":[],"background":[],"wakes":[],"lost":[],"hasProcess":true}}
+[ 71.8s] REPORT {
+ "case": "11b",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "text": "I'll start one background Task subagent with your prompt, then reply with only its id.PARENTDONE"
+ },
+ "taskToolCallCompleted": [
+  {
+   "atSeconds": "39.3",
+   "event": "subagent.tool-call-completed",
+   "call": 1,
+   "taskCallId": "call-38f16f22-fc7e-438f-b1a9-598b90bb9813-1\nfc_873e145d-84c2-92c0-8f15-a88551d05d2d_0",
+   "name": "shell",
+   "args": "{\"command\":\"sleep 25; echo done > sub-j6i5jl.txt\",\"timeout\":35000}"
+  },
+  {
+   "atSeconds": "40.5",
+   "event": "subagent.tool-call-completed",
+   "id": "64f0a316-5793-4642-85ee-4057daa03557",
+   "status": "success",
+   "isBackground": false,
+   "backgroundReason": "unspecified",
+   "durationMs": 34542
+  }
+ ],
+ "atTurnEnd": {
+  "subagentShell": [],
+  "wroteFile": true,
+  "state": []
+ },
+ "after": {
+  "subagentShell": [],
+  "wroteFile": true,
+  "state": {
+   "activity": "idle",
+   "requests": [],
+   "background": [],
+   "wakes": [],
+   "lost": [],
+   "hasProcess": true
+  }
+ },
+ "subagentEvents": [
+  {
+   "atSeconds": "7.1",
+   "event": "subagent.tool-call-started",
+   "name": "shell",
+   "args": "{\"command\":\"sleep 25; echo done > sub-j6i5jl.txt\",\"timeout\":35000}"
+  },
+  {
+   "atSeconds": "39.3",
+   "event": "subagent.tool-call-completed",
+   "name": "shell",
+   "args": "{\"command\":\"sleep 25; echo done > sub-j6i5jl.txt\",\"timeout\":35000}"
+  },
+  {
+   "atSeconds": "40.5",
+   "event": "subagent.tool-call-completed"
+  },
+  {
+   "atSeconds": "40.5",
+   "event": "user-message-appended",
+   "text": "New instruction: do NOT wait for the subagent. Leave it in the background. Reply now with exactly one word, PARENTDONE, and end your turn."
+  }
+ ],
+ "transcript": [
+  {
+   "id": "user-in-mxqmwi8c-8kky05y",
+   "role": "user",
+   "content": "Start ONE subagent with the Task tool, in the BACKGROUND if you can (do not wait for it). Its prompt: \"Run the shell command `sleep 25; echo done > sub-j6i5jl.t...(356 chars)"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqmwi8c-1"
+     }
+    }
+   },
+   "content": ""
+  },
+  {
+   "role": "tool",
+   "content": "{\"status\":\"success\"}"
+  },
+  {
+   "id": "probe-message-3",
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "cursor-sdk-child-probe",
+      "api": "text",
+      "model": "default"
+     },
+     "model": "default",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqmwi8c-1"
+     }
+    }
+   },
+   "content": "I'll start one background Task subagent with your prompt, then reply with only its id.PARENTDONE"
+  },
+  {
+   "id": "user-in-steer",
+   "role": "user",
+   "content": "New instruction: do NOT wait for the subagent. Leave it in the background. Reply now with exactly one word, PARENTDONE, and end your turn."
+  }
+ ],
+ "children": [
+  {
+   "pid": 14823,
+   "sandboxPid": 14823,
+   "how": "create",
+   "openMs": 1134,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Start ONE subagent with the Task tool, in the BACKGROUND if you can (do not wait for it). "
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "finished",
+   "durationMs": 40278
+  }
+ ],
+ "steers": [
+  {
+   "event": "steer.sent",
+   "atSeconds": "10.1"
+  },
+  {
+   "event": "steer.outcome",
+   "atSeconds": "40.5",
+   "outcome": "complete_delivered",
+   "ms": 30367,
+   "afterAbandon": false
+  }
+ ],
+ "facts": [
+  "0.1s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmwi8c-1\"}",
+  "5.9s {\"type\":\"background.started\",\"id\":\"64f0a316-5793-4642-85ee-4057daa03557\",\"kind\":\"subagent\",\"label\":\"Sleep then write file\"}",
+  "40.5s {\"type\":\"background.ended\",\"id\":\"64f0a316-5793-4642-85ee-4057daa03557\",\"outcome\":\"completed\"}",
+  "41.6s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmwi8c-1\",\"outcome\":\"completed\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 1,
+ "unhandledRejections": []
+}
+[ 71.8s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 72.3s] CHILDREN AFTER CLOSE [{"pid":14823,"isAlive":false}]
+[ 72.3s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 72.3s] RESULT 11b: passed

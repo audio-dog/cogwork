@@ -1,0 +1,10 @@
+{
+  "name": "cogwork-background-work-probe-cursor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PROTOTYPE, not for a pull request. The Cursor probe of background work, the wake turn and the mark Tool.",
+  "type": "module",
+  "dependencies": {
+    "@cursor/sdk": "1.6.0"
+  }
+}

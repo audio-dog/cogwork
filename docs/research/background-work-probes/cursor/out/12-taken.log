@@ -1,0 +1,210 @@
+[  0.2s] case 12-taken, @cursor/sdk 1.6.0, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code:/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp, live turn present, wake via note, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-3uyYKx, state folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-cursor-state-VrZMjc
+[  0.2s] event harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.2s] event harness.input.accepted {"inputId":"in-mxqmwyuq-hry35uc","op":"prompt","message":"Run the shell command `sleep 40; echo slept > slept.txt`. After it finishes, reply with exactly one word: ALPHA."}
+[  0.2s] event harness.input.applied {"inputId":"in-mxqmwyuq-hry35uc","operationId":"op-chat-mxqmwyuq-1"}
+[  0.2s] event harness.operation.started {"operationId":"op-chat-mxqmwyuq-1","kind":"chat"}
+[  0.2s] FACT turn.started {"turnId":"op-chat-mxqmwyuq-1"} -> working (changed)
+[  0.2s] event RUN_STARTED op-chat-mxqmwyuq-1
+[  7.7s] event TOOL_CALL_START shell
+[ 10.2s] SEND steer
+[ 10.2s] event harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}
+[ 10.2s] event harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+[ 10.2s] STEER RECEIPT {"inputId":"in-steer","status":"accepted","operationId":"op-chat-mxqmwyuq-1"}
+[ 10.2s] THE ADAPTER GAVE THE STEER TO THE SDK (`run.steer()` is in progress)
+[ 10.2s] SNAPSHOT during delivery {"status":"running","queuedTurns":1,"waitingInputs":[{"inputId":"in-steer","delivery":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}]}
+[ 10.2s] STOP (a) adapter.abandonSteers() [{"text":"New instruction: reply with exactly one word, BRAVO, not ALP","sentToSdk":true}]
+[ 10.2s] event harness.plugin.warning {"plugin":"harness:live-turn","message":"Stop: the adapter gave up the steer."}
+[ 10.2s] event harness.input.accepted {"inputId":"in-mxqmx6iw-eurwgbx","op":"cancelInput"}
+[ 10.2s] event harness.input.settled {"inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqmx6iu-2"}
+[ 10.2s] event harness.operation.finished {"operationId":"op-chat-mxqmx6iu-2","status":"cancelled"}
+[ 10.2s] STOP (b) session.cancelInput for each waiting steer [{"inputId":"in-steer","status":"accepted"}]
+[ 10.2s] event harness.input.accepted {"inputId":"in-mxqmx6iy-9olfsbh","op":"cancel"}
+[ 10.2s] STOP (c) session.cancel {"status":"accepted"}
+[ 10.2s] event RUN_FINISHED op-chat-mxqmwyuq-1
+[ 10.2s] event harness.input.settled {"inputId":"in-mxqmwyuq-hry35uc","operationId":"op-chat-mxqmwyuq-1","outcome":"aborted"}
+[ 10.2s] event harness.operation.finished {"operationId":"op-chat-mxqmwyuq-1","status":"cancelled"}
+[ 10.2s] FACT turn.ended {"turnId":"op-chat-mxqmwyuq-1","outcome":"stopped"} -> idle (changed)
+[ 10.2s] TURN ENDED {"rejected":"Error: Cancelled."} +39ms after the stop
+[ 10.2s] session.settled({ inputId: 'in-steer' }) {"inputId":"in-steer","operationId":"op-chat-mxqmx6iu-2","outcome":"aborted"}
+[ 16.2s] ASSERT ok     the steer did not run after the Stop (no new turn) :: {"turnsAfter":0}
+[ 16.2s] ASSERT ok     `session.settled` of the steer gives `aborted` :: {"inputId":"in-steer","operationId":"op-chat-mxqmx6iu-2","outcome":"aborted"}
+[ 16.2s] ASSERT ok     the transcript of the session does not have the steer
+[ 16.2s] ASSERT ok     step (b): `cancelInput` was accepted :: [{"inputId":"in-steer","status":"accepted"}]
+[ 16.2s] ASSERT ok     step (c): `cancel` was accepted :: {"inputId":"in-mxqmx6iy-9olfsbh","status":"accepted","operationId":"op-chat-mxqmwyuq-1"}
+[ 16.2s] ASSERT ok     activity is idle: after the Stop :: {"activity":"idle","background":[]}
+[ 16.2s] REPORT {
+ "case": "12-taken",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0",
+ "backgroundHook": "in memory (the edits of the t3code patch)",
+ "hookApplied": [
+  {
+   "chunk": "187.js",
+   "applied": {
+    "spawn": 1,
+    "adopt": 1,
+    "dispose": 1
+   }
+  }
+ ],
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packagesFrom": [
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/claude-code",
+  "/Users/taylorsteele/.cursor/worktrees/cogwork/xpnq/packages/cursor-acp"
+ ],
+ "liveTurn": "present",
+ "wakeVia": "note",
+ "sandboxOfTheSdk": false,
+ "model": "default",
+ "credentialMethod": "browser",
+ "turn": {
+  "rejected": "Error: Cancelled."
+ },
+ "steerReceipt": {
+  "inputId": "in-steer",
+  "status": "accepted",
+  "operationId": "op-chat-mxqmwyuq-1"
+ },
+ "stop": {
+  "abandoned": [
+   {
+    "text": "New instruction: reply with exactly one word, BRAVO, not ALP",
+    "sentToSdk": true
+   }
+  ],
+  "receipts": [
+   {
+    "inputId": "in-steer",
+    "status": "accepted"
+   }
+  ],
+  "wakes": [],
+  "cancel": {
+   "inputId": "in-mxqmx6iy-9olfsbh",
+   "status": "accepted",
+   "operationId": "op-chat-mxqmwyuq-1"
+  },
+  "ms": 3
+ },
+ "settled": {
+  "inputId": "in-steer",
+  "operationId": "op-chat-mxqmx6iu-2",
+  "outcome": "aborted"
+ },
+ "turnsStartedAfterTheStop": 0,
+ "steerInTranscript": false,
+ "sdkGotSteer": true,
+ "sdkAppendedTheSteer": false,
+ "steerOutcomeOfTheSdk": [
+  {
+   "outcome": "revert_to_followup",
+   "ms": 17,
+   "afterAbandon": true
+  }
+ ],
+ "shellWroteFile": false,
+ "inputRecords": [
+  "{\"seq\":1,\"type\":\"harness.input\",\"inputId\":\"in-mxqmwyuq-hry35uc\",\"input\":{\"op\":\"prompt\",\"message\":\"Run the shell command `sleep 40; echo slept > slept.txt`. After it finishes, reply with exactly one word: ALPHA.\",\"busy\":\"queue\"},\"at\":1797456037491}",
+  "{\"seq\":5,\"type\":\"harness.input.applied\",\"inputId\":\"in-mxqmwyuq-hry35uc\",\"operationId\":\"op-chat-mxqmwyuq-1\",\"attempt\":1}",
+  "{\"seq\":21,\"type\":\"harness.input\",\"inputId\":\"in-steer\",\"input\":{\"op\":\"steer\",\"message\":\"New instruction: reply with exactly one word, BRAVO, not ALPHA.\"},\"at\":1797456047430}",
+  "{\"seq\":24,\"type\":\"harness.input\",\"inputId\":\"in-mxqmx6iw-eurwgbx\",\"input\":{\"op\":\"cancelInput\",\"inputId\":\"in-steer\"},\"at\":1797456047433}",
+  "{\"seq\":27,\"type\":\"harness.input.abort\",\"inputId\":\"in-steer\"}",
+  "{\"seq\":28,\"type\":\"harness.input.applied\",\"inputId\":\"in-mxqmx6iw-eurwgbx\",\"operationId\":\"session\",\"attempt\":1}",
+  "{\"seq\":29,\"type\":\"harness.input.settled\",\"inputId\":\"in-steer\",\"outcome\":\"aborted\",\"operationId\":\"op-chat-mxqmx6iu-2\"}",
+  "{\"seq\":32,\"type\":\"harness.input\",\"inputId\":\"in-mxqmx6iy-9olfsbh\",\"input\":{\"op\":\"cancel\",\"operationId\":\"op-chat-mxqmwyuq-1\"},\"at\":1797456047434}",
+  "{\"seq\":34,\"type\":\"harness.input.abort\",\"inputId\":\"in-mxqmwyuq-hry35uc\"}",
+  "{\"seq\":35,\"type\":\"harness.input.applied\",\"inputId\":\"in-mxqmx6iy-9olfsbh\",\"operationId\":\"op-chat-mxqmwyuq-1\",\"attempt\":1}",
+  "{\"seq\":39,\"type\":\"harness.input.settled\",\"inputId\":\"in-mxqmwyuq-hry35uc\",\"operationId\":\"op-chat-mxqmwyuq-1\",\"outcome\":\"aborted\"}"
+ ],
+ "transcript": [
+  {
+   "id": "user-in-mxqmwyuq-hry35uc",
+   "role": "user",
+   "content": "Run the shell command `sleep 40; echo slept > slept.txt`. After it finishes, reply with exactly one word: ALPHA."
+  },
+  {
+   "id": "msg-mxqmx6jy-bqmphmx",
+   "role": "assistant",
+   "content": "I'll run the sleep command, then reply with exactly one word when it finishes."
+  }
+ ],
+ "children": [
+  {
+   "pid": 18605,
+   "sandboxPid": 18605,
+   "how": "create",
+   "openMs": 2855,
+   "sdkVersion": "1.6.0",
+   "node": "v26.13.0",
+   "customTools": [],
+   "bridgeTools": [],
+   "isAliveNow": true
+  }
+ ],
+ "chatStreamCalls": [
+  {
+   "call": 1,
+   "prompt": "Run the shell command `sleep 40; echo slept > slept.txt`. After it finishes, reply with ex"
+  }
+ ],
+ "sdkRuns": [
+  {
+   "call": 1,
+   "status": "cancelled",
+   "durationMs": 6945
+  }
+ ],
+ "steers": [
+  {
+   "event": "steer.sent",
+   "atSeconds": "10.2"
+  },
+  {
+   "event": "steer.abandoned",
+   "atSeconds": "10.2",
+   "abandoned": [
+    {
+     "text": "New instruction: reply with exactly one word, BRAVO, not ALP",
+     "sentToSdk": true
+    }
+   ]
+  },
+  {
+   "event": "steer.outcome",
+   "atSeconds": "10.2",
+   "outcome": "revert_to_followup",
+   "ms": 17,
+   "afterAbandon": true
+  }
+ ],
+ "facts": [
+  "0.2s {\"type\":\"turn.started\",\"turnId\":\"op-chat-mxqmwyuq-1\"}",
+  "10.2s {\"type\":\"turn.ended\",\"turnId\":\"op-chat-mxqmwyuq-1\",\"outcome\":\"stopped\"}"
+ ],
+ "finalState": {
+  "activity": "idle",
+  "requests": [],
+  "background": [],
+  "wakes": [],
+  "lost": [],
+  "hasProcess": true
+ },
+ "session": {
+  "status": "idle",
+  "activeOperations": 0,
+  "waitingInputs": 0
+ },
+ "modelCalls": 0,
+ "unhandledRejections": []
+}
+[ 16.2s] FACT process.ended {"reason":"closed by the adapter"} -> idle
+[ 16.7s] CHILDREN AFTER CLOSE [{"pid":18605,"isAlive":false}]
+[ 16.7s] OS PROCESSES OF THE PROBE COMMANDS AFTER CLOSE []
+[ 16.7s] RESULT 12-taken: passed
