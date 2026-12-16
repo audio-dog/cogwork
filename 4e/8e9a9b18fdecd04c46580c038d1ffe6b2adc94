@@ -1,0 +1,23 @@
+docs/spec/rework-deletion-list-contracts-1.md
+  s_75b1a6818d14a9::t_cc6d87fbbd8d54 1-42
+docs/spec/rework-deletion-list-contracts-2.md
+  s_75b1a6818d14a9::t_52c899d2596a37 1-20
+docs/spec/rework-deletion-list-contracts-rpc.md
+  s_75b1a6818d14a9::t_6cb0bfec4afc2d 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4e8e9a9b18fdecd04c46580c038d1ffe6b2adc94",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
