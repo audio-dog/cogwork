@@ -30,6 +30,7 @@ _Avoid_: Threshold (a health signal's alarm line, which sits above healthy), SLO
 **Replay runner**:
 A measurement-only harness runner that decodes an exported Run fixture and streams its recorded AG-UI events at recorded speed or a selected multiplier. It enters through the normal harness seam, so downstream recorder, ledger, bus, transport, and clients are measured without starting an agent subprocess or doing worktree I/O. Count stability is the correctness gate; timing comparison needs at least 10 warm-ups, 10 paired samples, and a confidence interval that excludes no-change.
 _Avoid_: Fake runner (a test double asserting behavior; this one generates load), simulator, benchmark (the measurement around it, not the runner)
+_Note (2026-12-16)_: The Replay runner goes in the target ([#1532](https://github.com/audio-dog/cogwork/issues/1532), DL-14). It measures the Run recorder and the Run ledger, which go with ADR [0056](../../docs/adr/0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md). [#1729](https://github.com/audio-dog/cogwork/issues/1729) measures the Thread store. This entry describes the code on `main` and changes with the build.
 
 **Health signal**:
 One health number the performance regression sensor watches: a named reading from the telemetry store (the daemon's event-loop delay p99, heap headroom) paired with a fixed threshold and window. The set is enumerated and deliberately small; the filing cap bounds the tickets, never how many signals may be watched (ADR 0021).
