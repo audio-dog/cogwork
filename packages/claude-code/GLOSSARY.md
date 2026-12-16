@@ -11,6 +11,7 @@ _Avoid_: Anthropic provider runner, Claude API runner
 **Host login**:
 Authentication owned by the Claude Code installation on the Runtime Host. Cogwork never injects an API key or auth token. The local Sandbox provider removes inherited `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` values before every child process starts.
 _Avoid_: Anthropic BYOK, inferred authentication
+_Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md) keeps Host login as the default: it is the first **Harness account** of Claude Code. Each other account has a folder that Cogwork makes, with its own sign-in. This entry describes the code on `main` and changes with the build.
 
 **Anthropic BYOK**:
 Authentication owned by the principal through the Credential store. The runner resolves a fresh Anthropic provider key for each Run and projects it as an `ANTHROPIC_API_KEY` `SecretRef` into only the live Sandbox. The Claude adapter stays in host mode so it cannot copy ambient daemon credentials; the Sandbox receives only the explicit Run secret and removes inherited `ANTHROPIC_AUTH_TOKEN` values. A missing key fails before launch with the operator command that stores one. It never falls back to Host login.

@@ -22,6 +22,10 @@
   in t3code. That ADR also decides the points that this ADR left open: the layout of the worktree
   folder, the branch of each Repository, the Branch lease for more than one Repository, and the
   delete of a Scratch folder.
+- **Amended by:** ADR
+  [0069](./0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md)
+  (2026-12-16). The ignore of a Repository is one switch for each Repository, not a list. The
+  Project file and the app use the same key, and the value of the app has priority.
 - **Changes:** the glossary terms **Workspace**, **Issue tracker**, **Source control provider**,
   **Workspace input**, **Private workspace overlay**, **Authoring tree**, **Data folder**,
   **Workspace selection**, **Workspace registry**, **Workspaces** and the CLI command `workspace`.
