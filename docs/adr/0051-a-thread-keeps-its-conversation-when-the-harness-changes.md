@@ -15,6 +15,11 @@
   that is lost, and a rewind on a Harness with no call for it. The person sees a row above the
   composer before the change, and one line in the timeline. A thread that goes back to an earlier
   Harness resumes the Session of that Harness.
+- **Amended by:** ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)
+  (2026-12-16). It decides the settings of the fallback model: one fallback model for the machine,
+  "Continue on (model)" in a chat thread that stops at a limit, and one switch for a Run, which is
+  off by default.
 - **Changes:** the glossary term **Harness switch** (`packages/engine/GLOSSARY-runs.md`). The entry
   has a dated note. The mechanism stays on `main` until the build ticket that replaces it closes.
 

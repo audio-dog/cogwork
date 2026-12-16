@@ -15,6 +15,10 @@
   [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md),
   [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md) and
   [0063](./0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md).
+- **Amended by:** ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)
+  (2026-12-16). The causes of **Failed** get one more value, "usage limit". A wait for the reset of
+  a usage limit is not a continuation, and it is not part of the time limit.
 - **Changes:** the glossary terms **Park**, **Park reason**, **Park notice**, **Handback record**,
   **Attempt record**, **Exhausted / stuck** and **Interrupted / crashed**. Each entry has a dated
   note.

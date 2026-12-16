@@ -14,6 +14,11 @@
   [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md),
   [0060](./0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) and
   [0063](./0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md).
+- **Amended by:** ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)
+  (2026-12-16). In a Workflow document, the field `account` replaces the field `harness`, and its
+  value is the id of a **Harness account**. The field `fallback: on | off` is new. The examples
+  below have the earlier field.
 - **Changes:** the glossary terms **Workflow document**, **Working copy**, **Workflow edit**,
   **Published revision**, **Diagnostic**, **Trigger and action catalog**, **Operating
   instructions**, **Work context** and **Run plan**. Each entry has a dated note.
