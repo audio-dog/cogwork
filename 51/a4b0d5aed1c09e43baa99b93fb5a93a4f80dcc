@@ -1,0 +1,29 @@
+docs/spec/rework-deletion-list-desktop-components-1.md
+  s_75b1a6818d14a9::t_4140d368e54dea 1-67
+docs/spec/rework-deletion-list-desktop-components-2.md
+  s_75b1a6818d14a9::t_63ee7fb6b45adc 1-42
+docs/spec/rework-deletion-list-desktop-features-1.md
+  s_75b1a6818d14a9::t_02e901115905b7 1-63
+docs/spec/rework-deletion-list-desktop-features-2.md
+  s_75b1a6818d14a9::t_dde6ef6af0a83c 1-75
+docs/spec/rework-deletion-list-desktop-main-1.md
+  s_75b1a6818d14a9::t_668ec5c773f31e 1-61
+docs/spec/rework-deletion-list-desktop-main-2.md
+  s_75b1a6818d14a9::t_b5dc51121b0312 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51a4b0d5aed1c09e43baa99b93fb5a93a4f80dcc",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
