@@ -1,0 +1,21 @@
+docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md
+  s_dfee137ec13a2b::t_ec18720f4e7be1 11-17
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_dfee137ec13a2b::t_b8106c340f9086 34-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "edddbdb83e589cdd16193f8e0107164303776338",
+  "prompts": {},
+  "sessions": {
+    "s_dfee137ec13a2b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5900ff35-a9d9-4fb2-9dfa-137082468547",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
