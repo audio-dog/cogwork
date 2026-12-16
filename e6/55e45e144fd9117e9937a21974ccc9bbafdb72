@@ -1,0 +1,135 @@
+docs/research/background-work-probes/claude/out/no-patch-process-ends-term.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 10,17-63,85-86,89-90,101,120-123
+  s_23a87525244c19::t_ec957b7ef29ded 16
+  s_cdf9234d8aa876::t_7859b81b928ee0 1,4-9,12-15
+docs/research/background-work-probes/claude/out/no-patch-stop-all-interrupt-only.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 12-15,17-64,83,88,95-96,111,134-139
+  s_cdf9234d8aa876::t_286b39f5605271 1,4-10
+docs/research/background-work-probes/claude/out/process-ends-close.log
+  s_051f5e8f8657e0::t_dbc7fd51744fd1 53-60,78-79,82-83,94,113-116
+  s_23a87525244c19::t_47c0b933cdb75d 16-19
+  s_cdf9234d8aa876::t_036186cfd1b4f5 1,4-10,12-15,20-52
+docs/research/background-work-probes/claude/out/no-patch-process-ends-kill.log
+  s_23a87525244c19::t_adcfe90a8d519a 24-34
+  s_cdf9234d8aa876::t_5063f4268da146 1,4-10,12-23,35-60,82-83,86-87,92-93,96-97,104,123-126
+docs/research/background-work-probes/claude/out/no-patch-wake-queue.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 27-60,77,89,97,111,119,128,142,164,174,180,191,201,215-217
+  s_cdf9234d8aa876::t_551f42d356800c 1,4-10,12-26
+docs/research/background-work-probes/claude/out/message.log
+  s_051f5e8f8657e0::t_dbc7fd51744fd1 46-62
+  s_cdf9234d8aa876::t_92a763fc8f6f86 1,4-10,12-45,63-64,78,95,103,117,139,147,156,170,182,196-198
+docs/research/background-work-probes/claude/out/no-patch-bash-wake-via-send.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 1,4-10,12-13,16-54,81,89,103,111,125,135,141,151,165-167
+docs/research/background-work-probes/claude/claude-cases-background.mjs
+  s_cdf9234d8aa876::t_498272cc0eb0b9 3,277-287
+docs/research/background-work-probes/claude/out/no-patch-notice-in-turn.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 36-52,70,89-91
+  s_23a87525244c19::t_adcfe90a8d519a 20-35
+  s_cdf9234d8aa876::t_e7475fd01c5ceb 1,4-10,12-19
+docs/research/background-work-probes/claude/out/no-patch-list-stop.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 63-68,86,106-110
+  s_23a87525244c19::t_ec957b7ef29ded 50-62
+  s_cdf9234d8aa876::t_33c6f65ccd926a 1,4-10,12-49
+docs/research/background-work-probes/claude/out/no-patch-subagent.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 30-51,78,100,108,117,131,143,145,157-159
+  s_cdf9234d8aa876::t_1493d569b9d6fc 1,4-10,12-29
+docs/research/background-work-probes/claude/out/notice-in-turn.log
+  s_051f5e8f8657e0::t_dbc7fd51744fd1 49-52,70,89-91
+  s_cdf9234d8aa876::t_917e937cdb7683 1,4-10,12-48
+docs/research/background-work-probes/claude/out/subagent.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 44-51,78,100,108,117,131,143,157-159
+  s_23a87525244c19::t_47c0b933cdb75d 31-43
+  s_cdf9234d8aa876::t_bb93a37495b17b 1,4-10,12-30
+docs/research/background-work-probes/claude/claude-probe-thread.mjs
+  s_cdf9234d8aa876::t_498272cc0eb0b9 51-52,85-97,171-176,230,264
+docs/research/background-work-probes/claude/out/bash.log
+  s_23a87525244c19::t_47c0b933cdb75d 43-54,81,89,103,111,120,134,144,150,165,179-181
+  s_cdf9234d8aa876::t_d2d2032d87bc78 1,4-10,12-42
+docs/research/background-work-probes/claude/out/no-patch-stop-all.log
+  s_23a87525244c19::t_adcfe90a8d519a 24-39
+  s_cdf9234d8aa876::t_6001ef5ed43608 1,4-10,12-23,40-65,84,89-90,92,126-128
+docs/research/background-work-probes/claude/out/no-patch-process-ends-close.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 1,4-10,12-13,15-60,78-79,82-83,94,113-116
+docs/research/background-work-probes/claude/out/no-patch-message.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 46-64,78,95,103,117,139,147,156,170,182,196-198
+  s_cdf9234d8aa876::t_84d01842bd2163 1,4-10,12-45
+docs/research/background-work-probes/claude/out/no-patch-bash.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 30-54,81,89,103,111,120,134,144,150,165,179-181
+  s_cdf9234d8aa876::t_07f5606ee9cd9f 1,4-10,12-29
+docs/research/background-work-probes/claude/out/no-patch-mark.log
+  s_23a87525244c19::t_adcfe90a8d519a 23-26
+  s_cdf9234d8aa876::t_8b424dc3e39a36 27-82,104,109,124,135,147,154,176,184,193,207,222,230,237,259,269,271,280,291,294-300
+  s_cdf9234d8aa876::t_951309ccbb432d 1,4-10,12-22
+docs/research/background-work-probes/claude/out/no-patch-monitor.log
+  s_cdf9234d8aa876::t_8b424dc3e39a36 40-77,105,120,128,142,150,159,173,181,190,204,212,221,235,247-249,263-265
+  s_23a87525244c19::t_adcfe90a8d519a 19-22
+  s_cdf9234d8aa876::t_2e28b212e3680e 1,4-10,12-18,23-39
+docs/research/background-work-probes/claude/FINDINGS-session.md
+  s_cdf9234d8aa876::t_051ef3876ea41f 39-47
+docs/research/background-work-probes/claude/out/bash-wake-via-send.log
+  s_cdf9234d8aa876::t_177f837edfe96d 1,4-10,12-54,81,89,103,111,125,135,141,151,165-167
+docs/research/background-work-probes/claude/out/list-stop.log
+  s_cdf9234d8aa876::t_6423dac60e9195 1,4-10,12-68,86,106-110
+docs/research/background-work-probes/claude/out/mark.log
+  s_cdf9234d8aa876::t_85975d788adf28 1,4-10,12-83,105,110,125,131-134,140,155,177,185,194,208,223,231,238,260,270,272,281,292,295-301
+docs/research/background-work-probes/claude/out/monitor.log
+  s_cdf9234d8aa876::t_19155f6e783fa4 1,4-10,12-77,105,120,128,142,150,159,173,181,190,204,212,221,235,247-249,263-265
+docs/research/background-work-probes/claude/out/no-patch-wake-message-via-send.log
+  s_cdf9234d8aa876::t_742ff11239601b 1,4-10,12-39,70,92,102,108,132-134
+docs/research/background-work-probes/claude/out/no-patch-wake-message.log
+  s_cdf9234d8aa876::t_84e98e88abb75c 1,4-10,12-39,70,101,105,111,117,146-148
+docs/research/background-work-probes/claude/out/process-ends-kill.log
+  s_cdf9234d8aa876::t_f92e41647b71a4 1,4-10,12-15,17-60,82-83,86-87,92-93,96-97,104,123-126
+docs/research/background-work-probes/claude/out/process-ends-term.log
+  s_cdf9234d8aa876::t_199193d19b2a3c 1,4-10,12-15,17-63,85-86,89-90,101,120-123
+docs/research/background-work-probes/claude/out/set-mode.log
+  s_cdf9234d8aa876::t_b22666d2caa734 1,4-10,12-114,144,169-172
+docs/research/background-work-probes/claude/out/stop-after-steer.log
+  s_cdf9234d8aa876::t_39c45757112f75 1,4-47,66,70,75,82,112-114
+docs/research/background-work-probes/claude/out/stop-all-interrupt-only.log
+  s_cdf9234d8aa876::t_9a077636741603 1,4-10,12-38,40-64,83,88,95-96,111,113,134-139
+docs/research/background-work-probes/claude/out/stop-all.log
+  s_cdf9234d8aa876::t_fb52da7cc6b531 1,4-10,12-65,84,89-90,92,126-128
+docs/research/background-work-probes/claude/out/stop-with-steer.log
+  s_cdf9234d8aa876::t_b64be450d826c3 1,4-64,81,93,98,101,110,143,167-170
+docs/research/background-work-probes/claude/out/subagent-request.log
+  s_cdf9234d8aa876::t_f180d0271ccf43 1,4-10,12-51,76,89,111,119,128,142,154,156,168-170
+docs/research/background-work-probes/claude/out/wake-message-via-send.log
+  s_cdf9234d8aa876::t_ba104d08ef1042 1,4-10,12-39,70,92,96,102,108,132-134
+docs/research/background-work-probes/claude/out/wake-message.log
+  s_cdf9234d8aa876::t_64178c93193548 1,4-10,12-39,70,101,105,111,117,146-148
+docs/research/background-work-probes/claude/out/wake-queue.log
+  s_cdf9234d8aa876::t_4f93e344cd1a7d 1,4-10,12-60,77,89,97,111,119,128,142,164,174,180,191,201,215-217
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e655e45e144fd9117e9937a21974ccc9bbafdb72",
+  "prompts": {},
+  "sessions": {
+    "s_051f5e8f8657e0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "79ec94d1-a1ed-45fd-967e-5cf91578f572",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_23a87525244c19": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "36c0cffc-c53d-43e9-9c72-9aff68bde0c7",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
