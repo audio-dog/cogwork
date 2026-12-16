@@ -1,0 +1,41 @@
+packages/scenarios/src/instance.mjs
+  s_0fe44f0c21248b::t_2e779b096b0b21 1-82
+packages/scenarios/src/open.mjs
+  s_0fe44f0c21248b::t_d83ba1de78693a 4,18-28,32-78,81-86
+  s_0fe44f0c21248b::t_c2705807370de3 1-3,5-17,29-31,79-80
+packages/scenarios/src/cogwork.mjs
+  s_0fe44f0c21248b::t_aba58c16ee559d 5,20,27,35
+packages/scenarios/AGENTS.md
+  s_0fe44f0c21248b::t_0e4d0d0e500e8b 4-5
+  s_0fe44f0c21248b::t_3c282f4b897e00 10,15-19
+  s_0fe44f0c21248b::t_026b3cf2c40437 32-52
+apps/desktop/AGENTS.md
+  s_0fe44f0c21248b::t_2f130bd5165d2d 127-128
+  s_0fe44f0c21248b::t_6a263d8c656bba 74-85
+  s_0fe44f0c21248b::t_2cab82abbdae51 96-97
+packages/scenarios/package.json
+  s_0fe44f0c21248b::t_9fe7d582739ca0 8
+package.json
+  s_0fe44f0c21248b::t_7fc1888108efce 17
+AGENTS.md
+  s_0fe44f0c21248b::t_2d9a366076a04d 112-113
+  s_0fe44f0c21248b::t_04997261c819c5 100-101
+.mcp.json
+  s_0fe44f0c21248b::t_3363ddec9e4038 13-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d7e52c0ca91606fd504ca855cc79eac5c05866b3",
+  "prompts": {},
+  "sessions": {
+    "s_0fe44f0c21248b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f211966b-2222-4bb1-8da4-0824260fd749",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
