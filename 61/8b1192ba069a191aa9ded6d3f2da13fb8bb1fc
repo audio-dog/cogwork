@@ -1,0 +1,31 @@
+docs/spec/rework-deletion-list-engine-afk-1.md
+  s_75b1a6818d14a9::t_d5bbfd39d24c9f 1-103
+docs/spec/rework-deletion-list-engine-afk-2.md
+  s_75b1a6818d14a9::t_2be34d3060791b 1-45
+docs/spec/rework-deletion-list-engine-base-1.md
+  s_75b1a6818d14a9::t_50fd86d5bd6f62 1-104
+docs/spec/rework-deletion-list-engine-base-2.md
+  s_75b1a6818d14a9::t_59e69a72ddfcde 1-33
+docs/spec/rework-deletion-list-engine-harness.md
+  s_75b1a6818d14a9::t_31dec2ef1b7046 1-95
+docs/spec/rework-deletion-list-engine-top-1.md
+  s_75b1a6818d14a9::t_116e902a67fc67 1-92
+docs/spec/rework-deletion-list-engine-top-2.md
+  s_75b1a6818d14a9::t_43de33a5a9b5ef 1-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "618b1192ba069a191aa9ded6d3f2da13fb8bb1fc",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
