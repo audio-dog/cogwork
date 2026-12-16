@@ -1,0 +1,39 @@
+docs/research/background-work-and-wake-turn-process.md
+  s_cdf9234d8aa876::t_136ecc61340d7b 10
+  s_cdf9234d8aa876::t_4af59cb4156b73 1-8,11-90
+  s_cdf9234d8aa876::t_215b07a1fb7fe2 9
+docs/research/background-work-and-wake-turn-test-set.md
+  s_cdf9234d8aa876::t_7637e431e49067 1-39,41-42,44-87
+  s_cdf9234d8aa876::t_136ecc61340d7b 40,43
+docs/research/background-work-and-wake-turn-tools.md
+  s_cdf9234d8aa876::t_ec2778ff2ffa61 30
+  s_cdf9234d8aa876::t_29dd9081382368 1-29,31-93
+docs/research/background-work-and-wake-turn-session.md
+  s_cdf9234d8aa876::t_add4702ffba48f 1-25,27-51,53-109
+  s_cdf9234d8aa876::t_136ecc61340d7b 26,52
+docs/research/background-work-and-wake-turn-activity.md
+  s_cdf9234d8aa876::t_136ecc61340d7b 64
+  s_cdf9234d8aa876::t_3c33495c5d4b7e 1-63,65-90
+docs/research/background-work-and-wake-turn.md
+  s_cdf9234d8aa876::t_2af4ab96fe84fb 1-60,62-77,84-112,115
+  s_cdf9234d8aa876::t_136ecc61340d7b 61,78-83,113-114
+docs/research/background-work-and-wake-turn-decisions.md
+  s_cdf9234d8aa876::t_4d812dc91cdb36 1-50,55-68
+  s_cdf9234d8aa876::t_136ecc61340d7b 51-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d64ec0a6b1b0eedbdbb4fcb04d5930ab34ea57ff",
+  "prompts": {},
+  "sessions": {
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
