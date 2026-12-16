@@ -9,6 +9,19 @@ _Avoid_: Model, provider, target (that word belongs to sync)
 **Harness-owned authentication**:
 The credentials an external CLI harness owns and resolves from its host installation, such as a Codex CLI `codex login`. Cogwork selects and launches the harness but does not copy, store, refresh, or fall back from those credentials.
 _Avoid_: Provider key, Cogwork login, harness fallback
+_Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md) changes the target: a Harness has one or more **Harness accounts**. Cogwork still does not copy, store or refresh a credential of Claude Code or Codex. A Cursor account is an API key in the Credential store. A change to the **Fallback model** is a choice of the person, not a fallback of the authentication. This entry describes the code on `main` and changes with the build.
+
+**Harness account**:
+One sign-in of one Harness on this machine, with its label and its settings. A Harness has one or more, and the first one uses the sign-in of the installed CLI. A Model selection names the account, the model and the model options, so the account gives the Harness. The usage limits and the **Usage state** belong to an account. See ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md). The code on `main` has one sign-in for each Harness, and it changes with the build.
+_Avoid_: Harness instance, provider, provider instance, profile (a Settings profile is a Scope), Connection (that is a system that a Cogwork Tool reaches)
+
+**Usage state**:
+For one **Harness account** and one model: has usage, no usage left until a time, or not known. "Not known" counts as "has usage". A usage limit is a problem of a shared thing, and its reset time is its end: a Run that needs the account waits, and it is not a Park. See ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md).
+_Avoid_: Budget (a Request budget and the daily budget are different things), quota, rate limit (a short limit that the Harness retries)
+
+**Fallback model**:
+The Model selection that a new chat thread uses, and that a thread or a Run can change to, when its own Model selection has no usage left. There is one, as a setting for the machine. A Run changes to it only when the switch "Runs use the fallback model" is on, and that switch is off by default. See ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md).
+_Avoid_: Harness fallback, authentication fallback (Cogwork has neither: see **Harness readiness**), the `fallbackModel` setting of Claude Code (that is for a model that the API rejects)
 
 **Harness option catalog**:
 The controlled model and option choices one Harness offers: checked-in managed data shipped by that Harness's package, never a runtime observation (ADR 0024). Generated catalogs record the CLI version they were generated against; manually managed catalogs need no invented generator version. Provenance has one value, `managed`. An unsupported option is absent, and a saved choice missing from the current catalog is stale rather than free-form input.
@@ -44,6 +57,7 @@ _Avoid_: Status, health, readiness (that is the observation this folds)
 **Harness sign-in**:
 The one command that establishes a Harness's own login — `codex login`, `claude auth login` — declared by the adapter that owns that Harness. Cogwork never runs it and never stores what it produces: the credential is **harness-owned**, so this is something a person is shown, not something the product does. Absent for a Harness that verifies its login during the native launch instead.
 _Avoid_: Login flow, credential prompt, authenticate action
+_Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md) changes the target: Cogwork starts the sign-in of the CLI itself, with the folder of the **Harness account**. It still stores nothing that the sign-in makes. This entry describes the code on `main` and changes with the build.
 
 **Operation result**:
 The tagged, Effect-Schema-defined value an operation returns through the harness stream. For a Workflow Operation the engine derives the schema from the published Operation, with no unions and no optional fields: a summary, the `stuck` flag, and one element — or, for a **fan-out**, a list of elements — each holding its answers, its agent inputs, and, when an action takes its Workspace from the agent (see **Question**), a Workspace. One engine module accepts the result from the final `structured-output.complete` Harness event, or gives a **Refused result**. For a Harness whose structured output is prompt-and-parse, the module reads the agent's text (`raw`) and accepts exactly one JSON object, with a markdown fence or prose around it; it never decodes the object that the adapter repaired. For a native Harness, it decodes the event's `object`. After a refusal that the result is not JSON or does not match the schema, the next attempt resumes the refused attempt's **Session**, and its work request is the refusal's agent text: send the result again and do no other work unless an issue needs it. That resumed Run is a usual attempt, so the attempt limit still applies. A refusal of another kind does not resume the Session.

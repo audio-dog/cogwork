@@ -22,7 +22,7 @@ Each file below holds one group of terms. Find a term in this list, then read it
 - [Human touchpoints](./GLOSSARY-human-touchpoints.md): **Human touchpoint**, **Park**, **Park reason**, **Start over**, **Approval**, **Choose an answer**, **Notification**
 - [Coordination](./GLOSSARY-coordination.md): **Claim**, **Attempt record**, **Handback record**, **Lineage**, **Hop**
 - [Runs](./GLOSSARY-runs.md): **Run plan**, **Run**, **Run ledger**, **Run event**, **Run activity**, **History end**, **Session**, **Exhausted / stuck**, **Interrupted / crashed**
-- [Harness contract](./GLOSSARY-harness-contract.md): **Harness**, **Harness-owned authentication**, **Harness option catalog**, **Option descriptor**, **Canonical option id**, **Model options**, **Model level**, **Harness readiness**, **Harness state**, **Harness sign-in**, **Operation result**, **Operating-instructions package**, **Harness event**, **Correlation ids**
+- [Harness contract](./GLOSSARY-harness-contract.md): **Harness**, **Harness-owned authentication**, **Harness account**, **Usage state**, **Fallback model**, **Harness option catalog**, **Option descriptor**, **Canonical option id**, **Model options**, **Model level**, **Harness readiness**, **Harness state**, **Harness sign-in**, **Operation result**, **Operating-instructions package**, **Harness event**, **Correlation ids**
 - [Daemon status (read models)](./GLOSSARY-daemon-status.md): **Daemon status**, **Actionable / claimed / blocked / needs-human / ready-to-merge item**, **Inline triage proposal**, **PR summary**
 - [Client RPC](./GLOSSARY-client-rpc.md): **Query RPC / command RPC**, **Principal**, **Daemon event**, **Board**
 

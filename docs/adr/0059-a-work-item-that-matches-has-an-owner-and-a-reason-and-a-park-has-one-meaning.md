@@ -23,6 +23,12 @@
   two actions: "Try again" and "Dismiss". The work is done when the item no longer matches the
   Trigger that started the Run. The name of the state is **Work item state**. The **Park notice**
   goes.
+- **Amended by:** ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)
+  (2026-12-16). A Harness account that has no usage left is a problem of a shared thing, and the
+  reset time is its end. This is a fifth case in which Cogwork holds a Run back. For an account
+  that is not installed or is signed out, Cogwork sends one notification and makes one entry in
+  "Needs you".
 - **Changes:** the glossary terms **Park**, **Park reason**, **Handback record**, **Claim**,
   **Condition / occurrence** and **Source revision**. Each entry has a dated note. Each mechanism stays on `main` until the
   build ticket that replaces it closes.

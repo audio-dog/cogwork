@@ -14,6 +14,11 @@
   [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md).
 - **Amends:** ADR 0051 (the cases that use a handoff, and the line that the person sees) and ADR
   0055 (a thread can go back to an earlier Session). Each one has a dated note.
+- **Amended by:** ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)
+  (2026-12-16). The term is **Harness account**, not "Harness instance". An account of Claude Code
+  or Codex that Cogwork makes shares the native conversations of the first account, so a change to
+  it uses no handoff.
 - **Changes:** the glossary terms **Session** and **Harness switch**. Each entry has a dated note.
   The mechanism stays on `main` until the build ticket that replaces it closes.
 - **Not verified:** no part of this decision ran. Each call of a Harness was read in its types or in
