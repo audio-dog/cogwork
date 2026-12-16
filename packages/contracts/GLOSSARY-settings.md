@@ -25,7 +25,7 @@ A named shell command of a Project. A person starts it from the app, or Cogwork 
 _Avoid_: script (the word of t3code), task, command without a qualifier, **App command** (an action of the app window)
 
 **Custom worktree command**:
-One of two shell commands of the **Project file**, `create` and `remove`, that make and remove a worktree folder in place of the layout of Cogwork. Each one is an **Offer**. It is on only for the exact text that a person saw, and the "on" state is a row in the Control store, which only the app window writes. While a command is off, Cogwork makes no worktree folder for that Project, and a Work item that needs one waits for the person. See ADR [0069](../../docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md).
+One of two shell commands of the **Project file**, `create` and `remove`, that make and remove a worktree folder in place of the layout of Cogwork. Each one is an **Offer**. It is on only for the exact text that a person saw, and the "on" state is a row in the Control store, which only the app window writes. While `create` is off, Cogwork makes no worktree folder for that Project, and a Work item that needs one waits for the person. While `remove` is off, Cogwork removes the worktrees itself. See ADR [0069](../../docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md).
 _Avoid_: worktree layout (the word of t3code), setup command (that is a **Project action**), hook
 
 **App command**:
