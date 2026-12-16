@@ -1,0 +1,111 @@
+docs/research/harness-events-for-timeline-codex.md
+  s_31503521922782::t_0198fc48753f7e 1-128
+  s_e7d42cc6aa33b5::t_f6bd8b5eeea9a0 129-137
+docs/research/harness-events-for-timeline-probes/processor-probe.mjs
+  s_e7d42cc6aa33b5::t_b7629f212c75c4 1-113
+docs/research/harness-events-for-timeline-shared.md
+  s_e7d42cc6aa33b5::t_351ecb6461fdf7 1-88,90-128,130
+  s_e7d42cc6aa33b5::t_f942a3cbfbb274 89
+  s_e7d42cc6aa33b5::t_becf05620455e2 129
+docs/research/harness-events-for-timeline.md
+  s_e7d42cc6aa33b5::t_a308cc983e385a 44-54
+  s_e7d42cc6aa33b5::t_e0fa1af9f12d63 1-43,55-64,66-68
+  s_becbb65cef3701::t_c8cb28e011d6ac 65
+docs/research/harness-events-for-timeline-cursor.md
+  s_d26eb1d51a8a7f::t_276af6d5bf55ac 1-104
+  s_e7d42cc6aa33b5::t_0a36670f192268 105-113
+docs/research/harness-events-for-timeline-claude.md
+  s_f077f0c58057d4::t_23d6d786d2a960 1-33,43-85
+  s_f077f0c58057d4::t_97c0eecf7576e6 34-42
+  s_e7d42cc6aa33b5::t_c1b32368375cf7 86-93
+docs/research/harness-events-for-timeline-claude-detail-sa-01-to-aq-06.md
+  s_e7d42cc6aa33b5::t_a6405a8f499bc3 1-166
+docs/research/harness-events-for-timeline-claude-detail-tl-1-to-tl-8.md
+  s_e7d42cc6aa33b5::t_1739ebbaf3146f 1-173
+docs/research/harness-events-for-timeline-claude-detail-tl-9-to-pl-04.md
+  s_e7d42cc6aa33b5::t_fe280092075262 1-215
+docs/research/harness-events-for-timeline-claude-table.md
+  s_e7d42cc6aa33b5::t_d599ef0ae65fa1 1-33
+docs/research/harness-events-for-timeline-claude-translator.md
+  s_e7d42cc6aa33b5::t_e1897f76db431e 1-70
+docs/research/harness-events-for-timeline-codex-detail-sa-01-to-aq-06.md
+  s_e7d42cc6aa33b5::t_4e56b7023c6fa1 1-182
+docs/research/harness-events-for-timeline-codex-detail-tl-1-to-tl-8.md
+  s_e7d42cc6aa33b5::t_dcb1a35571de40 1-131
+docs/research/harness-events-for-timeline-codex-detail-tl-9-to-pl-04.md
+  s_e7d42cc6aa33b5::t_48039d41a8f445 1-170
+docs/research/harness-events-for-timeline-codex-notifications.md
+  s_e7d42cc6aa33b5::t_cd925c08a32c38 1-67
+docs/research/harness-events-for-timeline-codex-table.md
+  s_e7d42cc6aa33b5::t_eb419f8d5b564d 1-30
+docs/research/harness-events-for-timeline-codex-translator.md
+  s_e7d42cc6aa33b5::t_131a734aad6fdd 1-59
+docs/research/harness-events-for-timeline-cursor-detail-sa-01-to-aq-06.md
+  s_e7d42cc6aa33b5::t_e12c42b2c5ebfe 1-120
+docs/research/harness-events-for-timeline-cursor-detail-tl-1-to-tl-8.md
+  s_e7d42cc6aa33b5::t_ce9077810ec16d 1-116
+docs/research/harness-events-for-timeline-cursor-detail-tl-9-to-pl-04.md
+  s_e7d42cc6aa33b5::t_7e359f86727315 1-161
+docs/research/harness-events-for-timeline-cursor-sdk-output.md
+  s_e7d42cc6aa33b5::t_d9cac0289d2a70 1-99
+docs/research/harness-events-for-timeline-cursor-table.md
+  s_e7d42cc6aa33b5::t_f1d722007d8c8d 1-34
+docs/research/harness-events-for-timeline-cursor-translator.md
+  s_e7d42cc6aa33b5::t_7a6c27e001e47f 1-67
+docs/research/harness-events-for-timeline-events-to-add.md
+  s_e7d42cc6aa33b5::t_6a8e56824ea86c 1-54
+docs/research/harness-events-for-timeline-findings.md
+  s_e7d42cc6aa33b5::t_6174a4d58d9bdf 1-30
+docs/research/harness-events-for-timeline-follow-up.md
+  s_e7d42cc6aa33b5::t_5959ae3fbbb071 1-71
+docs/research/harness-events-for-timeline-table.md
+  s_e7d42cc6aa33b5::t_fba312cc38e021 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e9ba832bb3e408c5ff98eb50ede20d8e9f90592b",
+  "prompts": {},
+  "sessions": {
+    "s_31503521922782": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7e1ca397-9c7a-4e98-9f23-ffc0d5a6bdf7",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_becbb65cef3701": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e5005b9-5afa-4494-8df7-989c50011418",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_d26eb1d51a8a7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "dbcac3ff-762b-4fdc-b511-554a3422f0bb",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e7d42cc6aa33b5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "55fe8add-b5a4-4e1a-893a-5316bc34bca7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_f077f0c58057d4": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ac0a7acb-23d3-4579-85dd-b3e507de9203",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
