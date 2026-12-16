@@ -103,6 +103,32 @@ test("a wake turn is a turn: the thread is working", () => {
   assert.equal(activityOf([...facts, turnEnd("t2")]), "idle");
 });
 
+test("a wake that waits holds the thread between the end of the item and the wake turn", () => {
+  const facts = [
+    turn("t1"),
+    start("c", "command"),
+    mark("c", "wait"),
+    turnEnd("t1"),
+    { type: "wake.queued", wakeId: "c" },
+    end("c"),
+  ];
+  // No moment is idle: a Run does not end here.
+  assert.equal(activityOf(facts), "working");
+  const started = [...facts, turn("t2", { wake: true }), { type: "wake.ended", wakeId: "c" }];
+  assert.equal(activityOf(started), "working");
+  assert.equal(activityOf([...started, turnEnd("t2")]), "idle");
+});
+
+test("a wake that a Stop cancels does not hold the thread", () => {
+  const facts = [
+    turn("t1"),
+    turnEnd("t1"),
+    { type: "wake.queued", wakeId: "w" },
+    { type: "wake.ended", wakeId: "w" },
+  ];
+  assert.equal(activityOf(facts), "idle");
+});
+
 test("a Stop ends the turn and each item: the thread is idle", () => {
   const facts = [
     turn("t1"),

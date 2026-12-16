@@ -19,6 +19,13 @@
 //   background.reported { id }                   an item reports and continues (a Monitor)
 //   background.ended    { id, outcome }          `completed`, `failed`, `stopped`
 //   process.ended       { reason }               the Harness process of the thread is gone
+//   wake.queued         { wakeId }               a report waits for the agent: a wake turn will start
+//   wake.ended          { wakeId }               the wake turn started, or a Stop cancelled the wake
+//
+// A wake that waits holds the thread as `working`. Without it, the thread
+// is `idle` for a moment between the end of an item that held it and the
+// start of the wake turn, and a Run could end in that moment. The module
+// records `wake.queued` BEFORE the `background.ended` of the item.
 //
 // A `thread` item is a thread that this thread waits for: a child thread
 // (always), or a thread that the agent marked (TO-A5). It is not work of the
@@ -48,6 +55,7 @@ function holdOf(item) {
  * - `turn`: the id of the turn that runs, or `undefined`.
  * - `requests`: the open requests.
  * - `background`: each item that runs, with `holds`.
+ * - `wakes`: each report that waits for its wake turn.
  * - `lost`: each item that the last `process.ended` ended, with `held`
  *   (it held the thread at that time). A later `turn.started` clears the
  *   list: the note about the loss went with that turn (PO-41).
@@ -58,6 +66,7 @@ export function threadState(facts) {
   let turn;
   const requests = new Map();
   const background = new Map();
+  const wakes = new Set();
   let lost = [];
   let hasProcess = false;
 
@@ -100,6 +109,12 @@ export function threadState(facts) {
       case "background.ended":
         background.delete(fact.id);
         break;
+      case "wake.queued":
+        wakes.add(fact.wakeId);
+        break;
+      case "wake.ended":
+        wakes.delete(fact.wakeId);
+        break;
       case "process.ended": {
         hasProcess = false;
         // A turn and a request of the process end with it (PO-41).
@@ -123,7 +138,8 @@ export function threadState(facts) {
     holds: holdOf(item) !== undefined,
   }));
   const needsPerson = requests.size > 0 || items.some((item) => holdOf(item) === "waiting-for-person");
-  const works = turn !== undefined || items.some((item) => holdOf(item) === "working");
+  const works =
+    turn !== undefined || wakes.size > 0 || items.some((item) => holdOf(item) === "working");
 
   return {
     // A person must act: this is first, also while a turn runs.
@@ -131,6 +147,7 @@ export function threadState(facts) {
     turn,
     requests: [...requests.values()],
     background: items,
+    wakes: [...wakes],
     lost,
     hasProcess,
   };
