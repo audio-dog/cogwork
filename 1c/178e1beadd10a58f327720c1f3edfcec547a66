@@ -1,0 +1,19 @@
+packages/claude-code/GLOSSARY.md
+  s_e86721f46e3a21::t_a86e5faaa9dfb2 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c178e1beadd10a58f327720c1f3edfcec547a66",
+  "prompts": {},
+  "sessions": {
+    "s_e86721f46e3a21": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "09c6261f-ad2d-4301-b5c3-c4920a3122b7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
