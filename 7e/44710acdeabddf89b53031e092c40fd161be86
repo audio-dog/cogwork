@@ -1,0 +1,25 @@
+docs/spec/rework-deletion-list-cli-1.md
+  s_75b1a6818d14a9::t_d1204403dca62c 1-59
+docs/spec/rework-deletion-list-cli-2.md
+  s_75b1a6818d14a9::t_07a2d25529f809 1-53
+docs/spec/rework-deletion-list-harness-packages-1.md
+  s_75b1a6818d14a9::t_fb4e16b7c1706c 1-113
+docs/spec/rework-deletion-list-harness-packages-2.md
+  s_75b1a6818d14a9::t_326e0c7d467bc4 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e44710acdeabddf89b53031e092c40fd161be86",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
