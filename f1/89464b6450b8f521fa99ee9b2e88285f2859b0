@@ -1,0 +1,22 @@
+docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md
+  s_75b1a6818d14a9::t_ff851a01947870 73-74
+  s_75b1a6818d14a9::t_7a1d3fb015c0dc 1-72,75-158,162-176,182-195
+  s_75b1a6818d14a9::t_dcb9f0ef97d1c8 177-181
+  s_75b1a6818d14a9::t_f5efed10e880f2 159-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f189464b6450b8f521fa99ee9b2e88285f2859b0",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
