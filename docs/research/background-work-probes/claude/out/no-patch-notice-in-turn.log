@@ -1,53 +1,55 @@
-[  0.0s] case notice-in-turn, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-5W3D5H, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-uESbvW/wire.log
+[  0.0s] case notice-in-turn, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-tcsTcf, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-1UZ5OS/wire.log
 [  0.0s] SEND prompt: Run the shell command `sleep 9; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with exa…
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzxnn-5faexw9","op":"prompt","message":"Run the shell command `sleep 9; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTED…
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlzxnn-5faexw9","operationId":"op-chat-mxqlzxno-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzxno-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlzxno-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=20044
-[  0.1s] ADAPTER TURN {"threadId":"thread-notice-in-turn","runId":"op-chat-mxqlzxno-1","isWake":false,"tookSelfStartedTurn":false}
-(node:19748) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmiml6-johx84s","op":"prompt","message":"Run the shell command `sleep 9; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTED…
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmiml6-johx84s","operationId":"op-chat-mxqmiml6-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmiml6-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmiml6-1"} -> working (changed)
+[  0.0s] SPAWN the CLI pid=26975
+[  0.0s] ADAPTER TURN {"threadId":"thread-notice-in-turn","runId":"op-chat-mxqmiml6-1","isWake":false,"tookSelfStartedTurn":false}
+(node:26708) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[  2.0s] LIFECYCLE queued bc23dedd
-[  2.0s] LIFECYCLE started bc23dedd
-[  2.0s] STATUS {}
-[  2.5s] event TOOL_CALL_START Bash
-[  7.5s] LEVEL background_tasks_changed ["bpg64756x:local_bash"]
-[  7.5s] FACT background.started {"id":"bpg64756x","kind":"command","label":"Sleep 9 seconds then echo marker"} -> working
-[  7.5s] event TOOL_CALL_RESULT Command running in background with ID: bpg64756x. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
-[  7.5s] STATUS {}
-[  8.9s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41374,"completionTokens":125,"totalTokens":41499,"cachedTokens":34847,"cacheWriteTokens":6523,"cost":0.0013494195},"total":{"calls":1,"…
-[  8.9s] SESSION harness.input.settled {"inputId":"in-mxqlzxnn-5faexw9","operationId":"op-chat-mxqlzxno-1","outcome":"completed"}
-[  8.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzxno-1","status":"completed"}
-[  8.9s] FACT turn.ended {"turnId":"op-chat-mxqlzxno-1","outcome":"completed"} -> idle (changed)
-[  8.9s] TURN ENDED {"text":"STARTED"}
-[  8.9s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
-[  8.9s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(19); print(1)'`. Do NOT set run_in…
-[  8.9s] SESSION harness.input.accepted {"inputId":"in-mxqm04j9-gkgxrqk","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(19); print(1)'`. Do NOT set run_in_background. After it …
-[  8.9s] SESSION harness.input.applied {"inputId":"in-mxqm04j9-gkgxrqk","operationId":"op-chat-mxqm04j9-2"}
-[  8.9s] SESSION harness.operation.started {"operationId":"op-chat-mxqm04j9-2","kind":"chat"}
-[  8.9s] FACT turn.started {"turnId":"op-chat-mxqm04j9-2"} -> working (changed)
-[  8.9s] LIFECYCLE completed bc23dedd
-[  9.0s] ADAPTER TURN {"threadId":"thread-notice-in-turn","runId":"op-chat-mxqm04j9-2","isWake":false,"tookSelfStartedTurn":false}
-[  9.0s] LIFECYCLE queued cf1184f8
-[  9.0s] LIFECYCLE started cf1184f8
-[  9.0s] STATUS {}
-[  9.5s] event TOOL_CALL_START Bash
-[ 16.5s] FACT background.ended {"id":"bpg64756x","outcome":"completed"} -> working
-[ 16.5s] LEVEL background_tasks_changed []
-[ 29.2s] event TOOL_CALL_RESULT 1
-[ 29.2s] STATUS {}
-[ 31.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42415,"completionTokens":396,"totalTokens":42811,"cachedTokens":41780,"cacheWriteTokens":631,"cost":0.0021140020000000002},"total":{"ca…
-[ 31.5s] SESSION harness.input.settled {"inputId":"in-mxqm04j9-gkgxrqk","operationId":"op-chat-mxqm04j9-2","outcome":"completed"}
-[ 31.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm04j9-2","status":"completed"}
-[ 31.5s] FACT turn.ended {"turnId":"op-chat-mxqm04j9-2","outcome":"completed"} -> idle (changed)
-[ 31.5s] TURN ENDED {"text":"Yes, the first background command ended (exit 0). The foreground Python command also printed `1`."}
-[ 31.5s] LIFECYCLE completed cf1184f8
-[ 39.5s] CHECK pass: the command ended during turn 2
-[ 39.5s] CHECK pass: the CLI started no turn by itself (0)
-[ 39.5s] CHECK pass: the session ran two turns, and no wake turn (2)
-[ 39.5s] REPORT {
+[  1.0s] LIFECYCLE queued 21be3813
+[  1.0s] LIFECYCLE started 21be3813
+[  1.0s] STATUS {}
+[  1.8s] event TOOL_CALL_START Bash
+[  4.0s] LEVEL background_tasks_changed ["bu6i99haq:local_bash"]
+[  4.0s] FACT background.started {"id":"bu6i99haq","kind":"command","label":"Sleep 9 seconds then echo BGDONE"} -> working
+[  4.0s] event TOOL_CALL_RESULT Command running in background with ID: bu6i99haq. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[  4.0s] STATUS {}
+[  4.8s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41378,"completionTokens":128,"totalTokens":41506,"cachedTokens":34847,"cacheWriteTokens":6527,"cost":0.0013516195},"total":{"calls":1,"…
+[  4.8s] SESSION harness.input.settled {"inputId":"in-mxqmiml6-johx84s","operationId":"op-chat-mxqmiml6-1","outcome":"completed"}
+[  4.8s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmiml6-1","status":"completed"}
+[  4.8s] FACT turn.ended {"turnId":"op-chat-mxqmiml6-1","outcome":"completed"} -> idle (changed)
+[  4.8s] TURN ENDED {"text":"STARTED"}
+[  4.8s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  4.8s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(19); print(1)'`. Do NOT set run_in…
+[  4.8s] SESSION harness.input.accepted {"inputId":"in-mxqmiqau-hvfcghf","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(19); print(1)'`. Do NOT set run_in_background. After it …
+[  4.8s] SESSION harness.input.applied {"inputId":"in-mxqmiqau-hvfcghf","operationId":"op-chat-mxqmiqau-2"}
+[  4.8s] SESSION harness.operation.started {"operationId":"op-chat-mxqmiqau-2","kind":"chat"}
+[  4.8s] FACT turn.started {"turnId":"op-chat-mxqmiqau-2"} -> working (changed)
+[  4.8s] LIFECYCLE completed 21be3813
+[  4.8s] ADAPTER TURN {"threadId":"thread-notice-in-turn","runId":"op-chat-mxqmiqau-2","isWake":false,"tookSelfStartedTurn":false}
+[  4.8s] LIFECYCLE queued f6c888d9
+[  4.8s] LIFECYCLE started f6c888d9
+[  4.8s] STATUS {}
+[  5.5s] event TOOL_CALL_START Bash
+[ 13.0s] NOTICE task_notification {"task_id":"bu6i99haq","status":"completed","summary":"Background command \"Sleep 9 seconds then echo BGDONE\" completed (exit code 0)"}
+[ 13.0s] FACT background.ended {"id":"bu6i99haq","outcome":"completed"} -> working
+[ 13.0s] LEVEL background_tasks_changed []
+[ 25.0s] NOTICE task_notification {"task_id":"b1ummp9e0","status":"completed","summary":"Sleep 19 seconds then print 1"}
+[ 25.0s] event TOOL_CALL_RESULT 1
+[ 25.0s] STATUS {}
+[ 26.9s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42426,"completionTokens":348,"totalTokens":42774,"cachedTokens":41788,"cacheWriteTokens":634,"cost":0.0020903025},"total":{"calls":2,"p…
+[ 26.9s] SESSION harness.input.settled {"inputId":"in-mxqmiqau-hvfcghf","operationId":"op-chat-mxqmiqau-2","outcome":"completed"}
+[ 26.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmiqau-2","status":"completed"}
+[ 26.9s] FACT turn.ended {"turnId":"op-chat-mxqmiqau-2","outcome":"completed"} -> idle (changed)
+[ 26.9s] TURN ENDED {"text":"ENDED: the first background command (`sleep 9; echo BGDONE`) completed with exit code 0."}
+[ 26.9s] LIFECYCLE completed f6c888d9
+[ 34.9s] CHECK pass: the command ended during turn 2
+[ 34.9s] CHECK pass: the CLI started no turn by itself (0)
+[ 34.9s] CHECK pass: the session ran two turns, and no wake turn (2)
+[ 34.9s] REPORT {
  "case": "notice-in-turn",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -65,7 +67,7 @@
   "text": "STARTED"
  },
  "turn2": {
-  "text": "Yes, the first background command ended (exit 0). The foreground Python command also printed `1`."
+  "text": "ENDED: the first background command (`sleep 9; echo BGDONE`) completed with exit code 0."
  },
  "activity": "idle",
  "background": [],
@@ -84,6 +86,6 @@
  "checks": "4 of 4 passed",
  "failed": []
 }
-[ 39.5s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[ 39.5s] PROCESS ENDED {"threadId":"thread-notice-in-turn","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[ 39.5s] RESULT PASSED: 4 of 4 checks
+[ 34.9s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 34.9s] PROCESS ENDED {"threadId":"thread-notice-in-turn","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 34.9s] RESULT PASSED: 4 of 4 checks

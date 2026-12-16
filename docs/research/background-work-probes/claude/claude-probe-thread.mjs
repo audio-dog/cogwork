@@ -48,6 +48,8 @@ async function openThread({
     /** The turns that the session ran: operation id -> what the adapter saw. */
     turns: new Map(),
     wakeTexts: [],
+    /** The reports that wait for their wake turn. */
+    queuedWakes: new Set(),
     /** The inputs and the operations that no person started. */
     wakeInputs: new Set(),
     wakeOperations: new Set(),
@@ -80,8 +82,19 @@ async function openThread({
       thread.levels.push(tasks.map((task) => task.task_id));
       log("LEVEL background_tasks_changed", short(tasks.map((task) => `${task.task_id}:${task.task_type}`)));
     },
-    onTaskNotification: ({ task_id, status, reason, summary }) =>
-      log("NOTICE task_notification", short({ task_id, status, reason, summary })),
+    onTaskNotification: ({ task_id, status, reason, summary, owned_by_subagent }) => {
+      log("NOTICE task_notification", short({ task_id, status, reason, summary }));
+      // The CLI starts a turn for a task that ended by itself when no turn
+      // runs. The report waits from now: the fact comes BEFORE the end of
+      // the item, so the thread is not idle for a moment (a Run could end).
+      // No turn starts for a task of a Subagent, for a task that was
+      // stopped, and for a task that a new process found with no end.
+      const startsNoTurn =
+        owned_by_subagent === true || status === "stopped" || reason !== undefined || thread.stopped;
+      if (startsNoTurn || facts.state().turn !== undefined) return;
+      thread.queuedWakes.add(task_id);
+      facts.record({ type: "wake.queued", wakeId: task_id });
+    },
     onStatus: (status) => {
       thread.statuses.push(status);
       log("STATUS", short({ permissionMode: status.permissionMode }));
@@ -155,6 +168,12 @@ async function openThread({
   );
   thread.session = session;
 
+  /** A turn runs now, or a Stop came: no report waits. */
+  thread.endQueuedWakes = () => {
+    for (const wakeId of thread.queuedWakes) facts.record({ type: "wake.ended", wakeId });
+    thread.queuedWakes.clear();
+  };
+
   /** Start a wake turn in the session: a turn that no person started. */
   thread.wake = (text) => {
     thread.wakeTexts.push(text);
@@ -208,6 +227,7 @@ async function openThread({
         turnId: operationId,
         ...(thread.wakeOperations.has(operationId) ? { wake: true } : {}),
       });
+      thread.endQueuedWakes();
     }
     if (event.name === "harness.operation.finished") {
       facts.record({
@@ -241,6 +261,7 @@ async function openThread({
    */
   thread.stop = async () => {
     thread.stopped = true;
+    thread.endQueuedWakes();
     const connection = thread.connection();
     const stoppedAt = Date.now();
     // (a) The adapter gives up each steer that the CLI did not take.

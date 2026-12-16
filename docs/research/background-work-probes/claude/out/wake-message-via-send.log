@@ -1,42 +1,42 @@
-[  0.0s] case wake-message, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-LSDul1, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-OPz9ik/wire.log
+[  0.0s] case wake-message, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-838GMf, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-jB4mOX/wire.log
 [  0.0s] SEND prompt: Remember the word PELICAN. Reply with exactly one word: OK.
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlz0vs-s5g1heo","op":"prompt","message":"Remember the word PELICAN. Reply with exactly one word: OK."}
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlz0vs-s5g1heo","operationId":"op-chat-mxqlz0vs-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlz0vs-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlz0vs-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=9585
-[  0.1s] ADAPTER TURN {"threadId":"thread-wake-message","runId":"op-chat-mxqlz0vs-1","isWake":false,"tookSelfStartedTurn":false}
-(node:8770) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmhtnp-istk50n","op":"prompt","message":"Remember the word PELICAN. Reply with exactly one word: OK."}
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmhtnp-istk50n","operationId":"op-chat-mxqmhtnp-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmhtnp-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmhtnp-1"} -> working (changed)
+[  0.0s] SPAWN the CLI pid=18857
+[  0.1s] ADAPTER TURN {"threadId":"thread-wake-message","runId":"op-chat-mxqmhtnp-1","isWake":false,"tookSelfStartedTurn":false}
+(node:18425) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[  0.8s] LIFECYCLE queued 81aa6cd3
-[  0.8s] LIFECYCLE started 81aa6cd3
-[  0.8s] STATUS {}
-[  1.8s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20473,"completionTokens":4,"totalTokens":20477,"cachedTokens":14249,"cacheWriteTokens":6222,"cost":0.001014684},"total":{"calls":1,"pro…
-[  1.8s] SESSION harness.input.settled {"inputId":"in-mxqlz0vs-s5g1heo","operationId":"op-chat-mxqlz0vs-1","outcome":"completed"}
-[  1.8s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlz0vs-1","status":"completed"}
-[  1.8s] FACT turn.ended {"turnId":"op-chat-mxqlz0vs-1","outcome":"completed"} -> idle (changed)
-[  1.8s] TURN ENDED {"text":"OK"}
-[  1.8s] CHECK pass: turn 1 replies OK ({"text":"OK"})
-[  1.8s] SESSION harness.input.accepted {"inputId":"wake-1","op":"followUp","message":"[Thread child-1 is idle] Its result: \"The tests pass.\" Reply with exactly: WOKE, then the word that you remember."}
-[  1.8s] WAKE send receipt {"inputId":"wake-1","status":"accepted","operationId":"op-chat-mxqlz28y-2"}
-[  1.8s] SESSION harness.input.applied {"inputId":"wake-1","operationId":"op-chat-mxqlz28y-2"}
-[  1.8s] SESSION harness.operation.started {"operationId":"op-chat-mxqlz28y-2","kind":"chat"}
-[  1.8s] FACT turn.started {"turnId":"op-chat-mxqlz28y-2","wake":true} -> working (changed)
-[  1.8s] LIFECYCLE completed 81aa6cd3
-[  1.8s] ADAPTER TURN {"threadId":"thread-wake-message","runId":"op-chat-mxqlz28y-2","isWake":true,"tookSelfStartedTurn":false}
-[  1.8s] LIFECYCLE queued 246027fb
-[  1.8s] LIFECYCLE started 246027fb
-[  1.8s] STATUS {}
-[  2.7s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20547,"completionTokens":11,"totalTokens":20558,"cachedTokens":14249,"cacheWriteTokens":6296,"cost":0.002043393},"total":{"calls":2,"pr…
-[  2.7s] SESSION harness.input.settled {"inputId":"wake-1","operationId":"op-chat-mxqlz28y-2","outcome":"completed"}
-[  2.7s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlz28y-2","status":"completed"}
-[  2.7s] FACT turn.ended {"turnId":"op-chat-mxqlz28y-2","outcome":"completed"} -> idle (changed)
-[  2.7s] LIFECYCLE completed 246027fb
-[  3.3s] CHECK pass: the adapter got the wake mark, and no turn of the CLI was there to take ({"threadId":"thread-wake-message","runId":"op-chat-mxqlz28y-2","isWake":true,"tookSelfStartedTurn":false})
-[  3.3s] CHECK pass: the agent got the report as a message ({"role":"assistant","metadata":{"tanstack":{"source":{"provider":"claude-background-probe","api":"text","model":"haiku"},"model":"haiku","finishReason":"stop","run":{"id":"op-chat-mxqlz28y-2"}}},"content":"WOKE PELICAN"})
-[  3.3s] CHECK pass: the CLI started no turn by itself
-[  3.3s] REPORT {
+[  0.6s] LIFECYCLE queued 1409a2e9
+[  0.6s] LIFECYCLE started 1409a2e9
+[  0.6s] STATUS {}
+[  1.6s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20472,"completionTokens":4,"totalTokens":20476,"cachedTokens":14249,"cacheWriteTokens":6221,"cost":0.0010145465},"total":{"calls":1,"pr…
+[  1.6s] SESSION harness.input.settled {"inputId":"in-mxqmhtnp-istk50n","operationId":"op-chat-mxqmhtnp-1","outcome":"completed"}
+[  1.6s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmhtnp-1","status":"completed"}
+[  1.6s] FACT turn.ended {"turnId":"op-chat-mxqmhtnp-1","outcome":"completed"} -> idle (changed)
+[  1.6s] TURN ENDED {"text":"OK"}
+[  1.6s] CHECK pass: turn 1 replies OK ({"text":"OK"})
+[  1.6s] SESSION harness.input.accepted {"inputId":"wake-1","op":"followUp","message":"[Thread child-1 is idle] Its result: \"The tests pass.\" Reply with exactly: WOKE, then the word that you remember."}
+[  1.6s] WAKE send receipt {"inputId":"wake-1","status":"accepted","operationId":"op-chat-mxqmhuv8-2"}
+[  1.6s] SESSION harness.input.applied {"inputId":"wake-1","operationId":"op-chat-mxqmhuv8-2"}
+[  1.6s] SESSION harness.operation.started {"operationId":"op-chat-mxqmhuv8-2","kind":"chat"}
+[  1.6s] FACT turn.started {"turnId":"op-chat-mxqmhuv8-2","wake":true} -> working (changed)
+[  1.6s] LIFECYCLE completed 1409a2e9
+[  1.6s] ADAPTER TURN {"threadId":"thread-wake-message","runId":"op-chat-mxqmhuv8-2","isWake":true,"tookSelfStartedTurn":false}
+[  1.6s] LIFECYCLE queued a6ba1765
+[  1.6s] LIFECYCLE started a6ba1765
+[  1.6s] STATUS {}
+[  2.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20546,"completionTokens":12,"totalTokens":20558,"cachedTokens":14249,"cacheWriteTokens":6295,"cost":0.0020436680000000002},"total":{"ca…
+[  2.5s] SESSION harness.input.settled {"inputId":"wake-1","operationId":"op-chat-mxqmhuv8-2","outcome":"completed"}
+[  2.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmhuv8-2","status":"completed"}
+[  2.5s] FACT turn.ended {"turnId":"op-chat-mxqmhuv8-2","outcome":"completed"} -> idle (changed)
+[  2.5s] LIFECYCLE completed a6ba1765
+[  3.1s] CHECK pass: the adapter got the wake mark, and no turn of the CLI was there to take ({"threadId":"thread-wake-message","runId":"op-chat-mxqmhuv8-2","isWake":true,"tookSelfStartedTurn":false})
+[  3.1s] CHECK pass: the agent got the report as a message ({"role":"assistant","metadata":{"tanstack":{"source":{"provider":"claude-background-probe","api":"text","model":"haiku"},"model":"haiku","finishReason":"stop","run":{"id":"op-chat-mxqmhuv8-2"}}},"content":"WOKE, PELICAN"})
+[  3.1s] CHECK pass: the CLI started no turn by itself
+[  3.1s] REPORT {
  "case": "wake-message",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -67,7 +67,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlz0vs-1"
+      "id": "op-chat-mxqmhtnp-1"
      }
     }
    },
@@ -89,23 +89,23 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlz28y-2"
+      "id": "op-chat-mxqmhuv8-2"
      }
     }
    },
-   "content": "WOKE PELICAN"
+   "content": "WOKE, PELICAN"
   }
  ],
  "turns": [
   {
    "threadId": "thread-wake-message",
-   "runId": "op-chat-mxqlz0vs-1",
+   "runId": "op-chat-mxqmhtnp-1",
    "isWake": false,
    "tookSelfStartedTurn": false
   },
   {
    "threadId": "thread-wake-message",
-   "runId": "op-chat-mxqlz28y-2",
+   "runId": "op-chat-mxqmhuv8-2",
    "isWake": true,
    "tookSelfStartedTurn": false
   }
@@ -129,6 +129,6 @@
  "checks": "4 of 4 passed",
  "failed": []
 }
-[  3.3s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[  3.3s] PROCESS ENDED {"threadId":"thread-wake-message","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[  3.3s] RESULT PASSED: 4 of 4 checks
+[  3.1s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[  3.1s] PROCESS ENDED {"threadId":"thread-wake-message","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[  3.1s] RESULT PASSED: 4 of 4 checks

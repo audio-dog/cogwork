@@ -1,67 +1,67 @@
-[  0.0s] case stop-with-steer, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-L1Ea3X, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-t9FJl7/wire.log
+[  0.0s] case stop-with-steer, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-Iqd86C, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-pdXmc0/wire.log
 [  0.0s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(53); print(1)'`. After it finishes…
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlywj1-oxoy5to","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(53); print(1)'`. After it finishes, reply with exactly o…
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlywj1-oxoy5to","operationId":"op-chat-mxqlywj1-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlywj1-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlywj1-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=6673
-[  0.1s] ADAPTER TURN {"threadId":"thread-stop-with-steer","runId":"op-chat-mxqlywj1-1","isWake":false,"tookSelfStartedTurn":false}
-[  2.1s] LIFECYCLE queued 51fcefb9
-[  2.1s] LIFECYCLE started 51fcefb9
-[  2.1s] STATUS {}
-[  2.8s] event TOOL_CALL_START Bash
-[  5.8s] SEND steer: New instruction: reply with exactly one word, BRAVO, not ALPHA.
-[  5.8s] SESSION harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}
-[  5.8s] SESSION harness.input.queued {"inputId":"in-steer","delivery":"steer"}
-[  5.8s] steer receipt {"inputId":"in-steer","status":"accepted","operationId":"op-chat-mxqlywj1-1"}
-[  5.9s] LIFECYCLE queued 7f342af9
-[  6.9s] SESSION harness.input.accepted {"inputId":"in-mxqlz1t6-y0z8j9e","op":"cancelInput"}
-[  6.9s] SESSION harness.input.rejected {"inputId":"in-mxqlz1t6-y0z8j9e","reason":"not_waiting"}
-[  6.9s] CHECK pass: cancelInput during delivery answers rejected: not_waiting ({"inputId":"in-mxqlz1t6-y0z8j9e","status":"rejected","reason":"not_waiting"})
-[  6.9s] LIFECYCLE cancelled 7f342af9
-[  6.9s] SESSION harness.plugin.warning {"plugin":"harness:live-turn","message":"The CLI removed the steer (cancelled)."}
-[  6.9s] STOP (a) the steers that the adapter gave up: [{"uuid":"7f342af9-4cd6-4b4a-9ddf-65fd097f2b91","removed":true}]
-[  6.9s] SESSION harness.input.accepted {"inputId":"in-mxqlz1tf-vdm96ap","op":"cancelInput"}
-[  6.9s] SESSION harness.input.settled {"inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqlz11b-2"}
-[  6.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlz11b-2","status":"cancelled"}
-[  6.9s] FACT turn.ended {"turnId":"op-chat-mxqlz11b-2","outcome":"cancelled"} -> working
-[  6.9s] TURN ENDED {"rejected":"Error: Cancelled before it started."}
-[  6.9s] STOP (b) cancelInput: [{"inputId":"in-steer","status":"accepted"}]
-[  6.9s] SESSION harness.input.accepted {"inputId":"in-mxqlz1th-52wq5k0","op":"cancel"}
-[  6.9s] STOP (c) cancel: [{"operationId":"op-chat-mxqlywj1-1","status":"accepted"}]
-[  6.9s] STOP (d) stopTask: []
-[  6.9s] INTERRUPT receipt {"still_queued":[],"cancelled":[]}
-[  9.9s] SESSION harness.input.settled {"inputId":"in-mxqlywj1-oxoy5to","operationId":"op-chat-mxqlywj1-1","outcome":"aborted"}
-[  9.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlywj1-1","status":"cancelled"}
-[  9.9s] FACT turn.ended {"turnId":"op-chat-mxqlywj1-1","outcome":"cancelled"} -> idle (changed)
-[  9.9s] TURN ENDED {"rejected":"Error: Cancelled."}
-[  9.9s] steer settled {"inputId":"in-steer","operationId":"op-chat-mxqlz11b-2","outcome":"aborted"}
-[  9.9s] LIFECYCLE cancelled 51fcefb9
-[ 17.9s] CHECK pass: the CLI removed the steer from its queue ([{"uuid":"7f342af9-4cd6-4b4a-9ddf-65fd097f2b91","removed":true}])
-[ 17.9s] CHECK pass: cancelInput after the adapter gave up the steer is accepted ([{"inputId":"in-steer","status":"accepted"}])
-[ 17.9s] CHECK pass: the turn ended as cancelled ({"rejected":"Error: Cancelled."})
-[ 17.9s] CHECK pass: the steer settled as aborted: not delivered ({"inputId":"in-steer","operationId":"op-chat-mxqlz11b-2","outcome":"aborted"})
-[ 17.9s] CHECK pass: the steer did not run: the transcript has no BRAVO reply and no steer message ([{"role":"user","content":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(53); print(1)'`. After i…"}])
-[ 17.9s] CHECK pass: one model call: no new turn ran for the steer (0)
-[ 18.0s] CHECK pass: the command of the turn is gone
-[ 18.0s] CHECK pass: the process of the CLI stays
-[ 18.0s] SEND prompt: Reply with exactly one word: PONG.
-[ 18.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzae6-8m9g38h","op":"prompt","message":"Reply with exactly one word: PONG."}
-[ 18.0s] SESSION harness.input.applied {"inputId":"in-mxqlzae6-8m9g38h","operationId":"op-chat-mxqlzae6-3"}
-[ 18.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzae6-3","kind":"chat"}
-[ 18.0s] FACT turn.started {"turnId":"op-chat-mxqlzae6-3"} -> working (changed)
-[ 18.0s] ADAPTER TURN {"threadId":"thread-stop-with-steer","runId":"op-chat-mxqlzae6-3","isWake":false,"tookSelfStartedTurn":false}
-[ 18.0s] LIFECYCLE queued 86de44ee
-[ 18.0s] LIFECYCLE started 86de44ee
-[ 18.0s] STATUS {}
-[ 19.4s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20924,"completionTokens":99,"totalTokens":21023,"cachedTokens":20512,"cacheWriteTokens":410,"cost":0.0015607185000000002},"total":{"cal…
-[ 19.4s] SESSION harness.input.settled {"inputId":"in-mxqlzae6-8m9g38h","operationId":"op-chat-mxqlzae6-3","outcome":"completed"}
-[ 19.4s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzae6-3","status":"completed"}
-[ 19.4s] FACT turn.ended {"turnId":"op-chat-mxqlzae6-3","outcome":"completed"} -> idle (changed)
-[ 19.4s] TURN ENDED {"text":"PONG"}
-[ 19.4s] CHECK pass: the next message runs in the same process, and the steer is not in it ({"text":"PONG"})
-[ 19.4s] REPORT {
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmhqbj-2evcqzz","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(53); print(1)'`. After it finishes, reply with exactly o…
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmhqbj-2evcqzz","operationId":"op-chat-mxqmhqbj-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmhqbj-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmhqbj-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=15528
+[  0.1s] ADAPTER TURN {"threadId":"thread-stop-with-steer","runId":"op-chat-mxqmhqbj-1","isWake":false,"tookSelfStartedTurn":false}
+[  1.7s] LIFECYCLE queued 1fbb2c0c
+[  1.7s] LIFECYCLE started 1fbb2c0c
+[  1.7s] STATUS {}
+[  2.3s] event TOOL_CALL_START Bash
+[  5.3s] SEND steer: New instruction: reply with exactly one word, BRAVO, not ALPHA.
+[  5.3s] SESSION harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: reply with exactly one word, BRAVO, not ALPHA."}
+[  5.3s] SESSION harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+[  5.3s] steer receipt {"inputId":"in-steer","status":"accepted","operationId":"op-chat-mxqmhqbj-1"}
+[  5.4s] LIFECYCLE queued 27a7ea0a
+[  6.3s] SESSION harness.input.accepted {"inputId":"in-mxqmhv7q-gxm4l65","op":"cancelInput"}
+[  6.3s] SESSION harness.input.rejected {"inputId":"in-mxqmhv7q-gxm4l65","reason":"not_waiting"}
+[  6.3s] CHECK pass: cancelInput during delivery answers rejected: not_waiting ({"inputId":"in-mxqmhv7q-gxm4l65","status":"rejected","reason":"not_waiting"})
+[  6.3s] LIFECYCLE cancelled 27a7ea0a
+[  6.3s] SESSION harness.plugin.warning {"plugin":"harness:live-turn","message":"The CLI removed the steer (cancelled)."}
+[  6.3s] STOP (a) the steers that the adapter gave up: [{"uuid":"27a7ea0a-84ac-4a06-9726-8609885cc528","removed":true}]
+[  6.3s] SESSION harness.input.accepted {"inputId":"in-mxqmhv7s-b7tqurn","op":"cancelInput"}
+[  6.3s] SESSION harness.input.settled {"inputId":"in-steer","outcome":"aborted","operationId":"op-chat-mxqmhufw-2"}
+[  6.3s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmhufw-2","status":"cancelled"}
+[  6.3s] FACT turn.ended {"turnId":"op-chat-mxqmhufw-2","outcome":"cancelled"} -> working
+[  6.4s] TURN ENDED {"rejected":"Error: Cancelled before it started."}
+[  6.4s] STOP (b) cancelInput: [{"inputId":"in-steer","status":"accepted"}]
+[  6.4s] SESSION harness.input.accepted {"inputId":"in-mxqmhv7t-svz1dx9","op":"cancel"}
+[  6.4s] STOP (c) cancel: [{"operationId":"op-chat-mxqmhqbj-1","status":"accepted"}]
+[  6.4s] STOP (d) stopTask: []
+[  6.4s] INTERRUPT receipt {"still_queued":[],"cancelled":[]}
+[  6.4s] SESSION harness.input.settled {"inputId":"in-mxqmhqbj-2evcqzz","operationId":"op-chat-mxqmhqbj-1","outcome":"aborted"}
+[  6.4s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmhqbj-1","status":"cancelled"}
+[  6.4s] FACT turn.ended {"turnId":"op-chat-mxqmhqbj-1","outcome":"cancelled"} -> idle (changed)
+[  6.4s] TURN ENDED {"rejected":"Error: Cancelled."}
+[  6.4s] steer settled {"inputId":"in-steer","operationId":"op-chat-mxqmhufw-2","outcome":"aborted"}
+[  6.4s] LIFECYCLE cancelled 1fbb2c0c
+[ 14.4s] CHECK pass: the CLI removed the steer from its queue ([{"uuid":"27a7ea0a-84ac-4a06-9726-8609885cc528","removed":true}])
+[ 14.4s] CHECK pass: cancelInput after the adapter gave up the steer is accepted ([{"inputId":"in-steer","status":"accepted"}])
+[ 14.4s] CHECK pass: the turn ended as cancelled ({"rejected":"Error: Cancelled."})
+[ 14.4s] CHECK pass: the steer settled as aborted: not delivered ({"inputId":"in-steer","operationId":"op-chat-mxqmhufw-2","outcome":"aborted"})
+[ 14.4s] CHECK pass: the steer did not run: the transcript has no BRAVO reply and no steer message ([{"role":"user","content":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(53); print(1)'`. After i…"}])
+[ 14.4s] CHECK pass: one model call: no new turn ran for the steer (0)
+[ 14.4s] CHECK pass: the command of the turn is gone
+[ 14.4s] CHECK pass: the process of the CLI stays
+[ 14.4s] SEND prompt: Reply with exactly one word: PONG.
+[ 14.4s] SESSION harness.input.accepted {"inputId":"in-mxqmi1ew-k2pd8t1","op":"prompt","message":"Reply with exactly one word: PONG."}
+[ 14.4s] SESSION harness.input.applied {"inputId":"in-mxqmi1ew-k2pd8t1","operationId":"op-chat-mxqmi1ew-3"}
+[ 14.4s] SESSION harness.operation.started {"operationId":"op-chat-mxqmi1ew-3","kind":"chat"}
+[ 14.4s] FACT turn.started {"turnId":"op-chat-mxqmi1ew-3"} -> working (changed)
+[ 14.4s] ADAPTER TURN {"threadId":"thread-stop-with-steer","runId":"op-chat-mxqmi1ew-3","isWake":false,"tookSelfStartedTurn":false}
+[ 14.4s] LIFECYCLE queued ad5f817c
+[ 14.4s] LIFECYCLE started ad5f817c
+[ 14.4s] STATUS {}
+[ 15.4s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":20923,"completionTokens":75,"totalTokens":20998,"cachedTokens":20511,"cacheWriteTokens":410,"cost":0.0015473700000000002},"total":{"cal…
+[ 15.4s] SESSION harness.input.settled {"inputId":"in-mxqmi1ew-k2pd8t1","operationId":"op-chat-mxqmi1ew-3","outcome":"completed"}
+[ 15.4s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmi1ew-3","status":"completed"}
+[ 15.4s] FACT turn.ended {"turnId":"op-chat-mxqmi1ew-3","outcome":"completed"} -> idle (changed)
+[ 15.4s] TURN ENDED {"text":"PONG"}
+[ 15.4s] CHECK pass: the next message runs in the same process, and the steer is not in it ({"text":"PONG"})
+[ 15.4s] REPORT {
  "case": "stop-with-steer",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -78,7 +78,7 @@
  "stop": {
   "given": [
    {
-    "uuid": "7f342af9-4cd6-4b4a-9ddf-65fd097f2b91",
+    "uuid": "27a7ea0a-84ac-4a06-9726-8609885cc528",
     "removed": true
    }
   ],
@@ -90,15 +90,15 @@
   ],
   "receipts": [
    {
-    "operationId": "op-chat-mxqlywj1-1",
+    "operationId": "op-chat-mxqmhqbj-1",
     "status": "accepted"
    }
   ],
   "items": [],
-  "ms": 15
+  "ms": 3
  },
  "takeBack": {
-  "inputId": "in-mxqlz1t6-y0z8j9e",
+  "inputId": "in-mxqmhv7q-gxm4l65",
   "status": "rejected",
   "reason": "not_waiting"
  },
@@ -107,7 +107,7 @@
  },
  "steerSettled": {
   "inputId": "in-steer",
-  "operationId": "op-chat-mxqlz11b-2",
+  "operationId": "op-chat-mxqmhufw-2",
   "outcome": "aborted"
  },
  "interrupt": [
@@ -140,7 +140,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlzae6-3"
+      "id": "op-chat-mxqmi1ew-3"
      }
     }
    },
@@ -164,7 +164,7 @@
  "checks": "10 of 10 passed",
  "failed": []
 }
-[ 19.4s] LIFECYCLE completed 86de44ee
-[ 19.4s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[ 19.4s] PROCESS ENDED {"threadId":"thread-stop-with-steer","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[ 19.4s] RESULT PASSED: 10 of 10 checks
+[ 15.4s] LIFECYCLE completed ad5f817c
+[ 15.5s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 15.5s] PROCESS ENDED {"threadId":"thread-stop-with-steer","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 15.5s] RESULT PASSED: 10 of 10 checks

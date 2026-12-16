@@ -1,61 +1,63 @@
-[  0.0s] case process-ends, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-mla05n, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-782Qzy/wire.log
+[  0.0s] case process-ends, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-vR35Xx, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-Vdo5YM/wire.log
 [  0.0s] SEND prompt: Do two things. First: run the shell command `sleep 77; echo BGDONE` with the Bash tool, with run_in_background set to tr…
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzj03-1an66e6","op":"prompt","message":"Do two things. First: run the shell command `sleep 77; echo BGDONE` with the Bash tool, with run_in_background set to true. Second: start one …
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlzj03-1an66e6","operationId":"op-chat-mxqlzj03-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzj03-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlzj03-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=17421
-[  0.1s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqlzj03-1","isWake":false,"tookSelfStartedTurn":false}
-(node:17394) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmi5c9-s2ayg3z","op":"prompt","message":"Do two things. First: run the shell command `sleep 77; echo BGDONE` with the Bash tool, with run_in_background set to true. Second: start one …
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmi5c9-s2ayg3z","operationId":"op-chat-mxqmi5c9-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmi5c9-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmi5c9-1"} -> working (changed)
+[  0.0s] SPAWN the CLI pid=23459
+[  0.0s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqmi5c9-1","isWake":false,"tookSelfStartedTurn":false}
+(node:23432) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[  0.7s] LIFECYCLE queued 64da88eb
-[  0.7s] LIFECYCLE started 64da88eb
-[  0.7s] STATUS {}
-[  1.6s] event TOOL_CALL_START Bash
-[  2.0s] event TOOL_CALL_START Agent
-[  2.5s] LEVEL background_tasks_changed ["ab9f72dcbb8dccce1:local_agent"]
-[  2.5s] FACT background.started {"id":"ab9f72dcbb8dccce1","kind":"subagent","label":"Run 78s python sleep"} -> working
-[  2.5s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
-[  3.8s] LEVEL background_tasks_changed ["ab9f72dcbb8dccce1:local_agent","bevvzlfg8:local_bash"]
-[  3.8s] FACT background.started {"id":"bevvzlfg8","kind":"command","label":"Sleep 77s then echo BGDONE"} -> working
-[  3.8s] event TOOL_CALL_RESULT Command running in background with ID: bevvzlfg8. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
-[  3.8s] STATUS {}
-[  4.8s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42245,"completionTokens":368,"totalTokens":42613,"cachedTokens":35011,"cacheWriteTokens":7230,"cost":0.002374735},"total":{"calls":1,"p…
-[  4.8s] SESSION harness.input.settled {"inputId":"in-mxqlzj03-1an66e6","operationId":"op-chat-mxqlzj03-1","outcome":"completed"}
-[  4.8s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzj03-1","status":"completed"}
-[  4.8s] FACT turn.ended {"turnId":"op-chat-mxqlzj03-1","outcome":"completed"} -> working
-[  4.8s] TURN ENDED {"text":"STARTED"}
-[  4.8s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
-[  4.8s] CHECK pass: the list has the command and the Subagent ([{"id":"ab9f72dcbb8dccce1","kind":"subagent","label":"Run 78s python sleep","mark":"none","reports":0,"holds":true},{"id":"bevvzlfg8","kind":"command","label":"Sleep 77s then echo BGDONE","mark":"none","reports":0,"holds":false}])
-[  4.9s] END the CLI process pid=17421, how=close
-[  4.9s] LIFECYCLE completed 64da88eb
-[ 11.9s] FACT process.ended {"reason":"the CLI ended"} -> idle (changed)
-[ 11.9s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"the CLI ended","items":[{"id":"ab9f72dcbb8dccce1","kind":"subagent","label":"Run 78s python sleep","toolUseId":"toolu_01CQLpBLXU8cB69GfgzFoTi9","taskType":"local_agent"},{"id":"bevvzlfg8","kind":"command","label":"Sleep 77s then echo BGDONE","toolUseId":"t…
-[ 15.0s] CHECK pass: the adapter recorded one process.ended fact
-[ 15.0s] CHECK pass: the Subagent is lost, and it held the thread ([{"id":"ab9f72dcbb8dccce1","kind":"subagent","label":"Run 78s python sleep","mark":"none","reports":0,"held":true},{"id":"bevvzlfg8","kind":"command","label":"Sleep 77s then echo BGDONE","mark":"none","reports":0,"held":false}])
-[ 15.0s] CHECK pass: the command is lost, and it did not hold the thread ([{"id":"ab9f72dcbb8dccce1","kind":"subagent","label":"Run 78s python sleep","mark":"none","reports":0,"held":true},{"id":"bevvzlfg8","kind":"command","label":"Sleep 77s then echo BGDONE","mark":"none","reports":0,"held":false}])
-[ 15.0s] CHECK pass: the activity is idle after the loss
-[ 15.0s] OS processes before and after the end of the CLI: {"processesBefore":{"command":["18808 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","18827 sleep 77"],"subagent":["18892 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","18896 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"]},"processesAfter":{"command":[],"subagent":[]}}
-[ 15.0s] SEND prompt: What is the state of the background command and of the subagent that you started? Reply in one short sentence.
-[ 15.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzul3-jvl6nhn","op":"prompt","message":"What is the state of the background command and of the subagent that you started? Reply in one short sentence."}
-[ 15.0s] SESSION harness.input.applied {"inputId":"in-mxqlzul3-jvl6nhn","operationId":"op-chat-mxqlzul4-2"}
-[ 15.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzul4-2","kind":"chat"}
-[ 15.0s] FACT turn.started {"turnId":"op-chat-mxqlzul4-2"} -> working (changed)
-[ 15.1s] SPAWN the CLI pid=19554 resume=23e0aaf8-7df4-4697-8cd1-d96cd0734059
-[ 15.1s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqlzul4-2","isWake":false,"tookSelfStartedTurn":false}
-(node:17394) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
-[ 15.8s] LIFECYCLE queued 8ee01c1b
-[ 15.8s] LIFECYCLE started 8ee01c1b
-[ 15.8s] STATUS {}
-[ 17.7s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":22543,"completionTokens":171,"totalTokens":22714,"cachedTokens":21625,"cacheWriteTokens":916,"cost":0.00283283},"total":{"calls":2,"pro…
-[ 17.7s] SESSION harness.input.settled {"inputId":"in-mxqlzul3-jvl6nhn","operationId":"op-chat-mxqlzul4-2","outcome":"completed"}
-[ 17.7s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzul4-2","status":"completed"}
-[ 17.7s] FACT turn.ended {"turnId":"op-chat-mxqlzul4-2","outcome":"completed"} -> idle (changed)
-[ 17.7s] TURN ENDED {"text":"Both show as stopped without finishing: the `sleep 77` shell job and the 78s python subagent, neither reported output, so I can't confirm either completed."}
-[ 17.7s] CHECK pass: the next turn ran in a new process
-[ 17.7s] CHECK pass: the new process resumed the session of the first one ({"threadId":"thread-process-ends","pid":19554,"resume":"23e0aaf8-7df4-4697-8cd1-d96cd0734059"})
-[ 17.7s] REPORT {
+[  0.6s] LIFECYCLE queued a90055f4
+[  0.6s] LIFECYCLE started a90055f4
+[  0.6s] STATUS {}
+[  1.3s] event TOOL_CALL_START Bash
+[  1.6s] event TOOL_CALL_START Agent
+[  2.2s] LEVEL background_tasks_changed ["acc166355fbc26ee7:local_agent"]
+[  2.2s] FACT background.started {"id":"acc166355fbc26ee7","kind":"subagent","label":"Run python sleep command"} -> working
+[  2.2s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
+[  2.7s] LEVEL background_tasks_changed ["acc166355fbc26ee7:local_agent","bejhvq0im:local_bash"]
+[  2.7s] FACT background.started {"id":"bejhvq0im","kind":"command","label":"Sleep 77 seconds then echo BGDONE"} -> working
+[  2.7s] event TOOL_CALL_RESULT Command running in background with ID: bejhvq0im. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[  2.7s] STATUS {}
+[  3.6s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42186,"completionTokens":316,"totalTokens":42502,"cachedTokens":35013,"cacheWriteTokens":7169,"cost":0.0023380445000000002},"total":{"c…
+[  3.6s] SESSION harness.input.settled {"inputId":"in-mxqmi5c9-s2ayg3z","operationId":"op-chat-mxqmi5c9-1","outcome":"completed"}
+[  3.6s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmi5c9-1","status":"completed"}
+[  3.6s] FACT turn.ended {"turnId":"op-chat-mxqmi5c9-1","outcome":"completed"} -> working
+[  3.6s] TURN ENDED {"text":"STARTED"}
+[  3.6s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  3.7s] CHECK pass: the list has the command and the Subagent ([{"id":"acc166355fbc26ee7","kind":"subagent","label":"Run python sleep command","mark":"none","reports":0,"holds":true},{"id":"bejhvq0im","kind":"command","label":"Sleep 77 seconds then echo BGDONE","mark":"none","reports":0,"holds":false}])
+[  3.7s] END the CLI process pid=23459, how=close
+[  3.7s] LIFECYCLE completed a90055f4
+[ 10.7s] FACT process.ended {"reason":"the CLI ended"} -> idle (changed)
+[ 10.7s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"the CLI ended","items":[{"id":"acc166355fbc26ee7","kind":"subagent","label":"Run python sleep command","toolUseId":"toolu_01R9JE5N5JXtyUhjZAe6Q6Jn","taskType":"local_agent"},{"id":"bejhvq0im","kind":"command","label":"Sleep 77 seconds then echo BGDONE","to…
+[ 13.8s] CHECK pass: the adapter recorded one process.ended fact
+[ 13.8s] CHECK pass: the Subagent is lost, and it held the thread ([{"id":"acc166355fbc26ee7","kind":"subagent","label":"Run python sleep command","mark":"none","reports":0,"held":true},{"id":"bejhvq0im","kind":"command","label":"Sleep 77 seconds then echo BGDONE","mark":"none","reports":0,"held":false}])
+[ 13.8s] CHECK pass: the command is lost, and it did not hold the thread ([{"id":"acc166355fbc26ee7","kind":"subagent","label":"Run python sleep command","mark":"none","reports":0,"held":true},{"id":"bejhvq0im","kind":"command","label":"Sleep 77 seconds then echo BGDONE","mark":"none","reports":0,"held":false}])
+[ 13.8s] CHECK pass: the activity is idle after the loss
+[ 13.8s] OS processes before and after the end of the CLI: {"processesBefore":{"command":["24187 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","24190 sleep 77"],"subagent":["24200 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","24202 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"]},"processesAfter":{"command":[],"subagent":[]}}
+[ 13.8s] SEND prompt: What is the state of the background command and of the subagent that you started? Reply in one short sentence.
+[ 13.8s] SESSION harness.input.accepted {"inputId":"in-mxqmig0u-ps50yns","op":"prompt","message":"What is the state of the background command and of the subagent that you started? Reply in one short sentence."}
+[ 13.8s] SESSION harness.input.applied {"inputId":"in-mxqmig0u-ps50yns","operationId":"op-chat-mxqmig0u-2"}
+[ 13.8s] SESSION harness.operation.started {"operationId":"op-chat-mxqmig0u-2","kind":"chat"}
+[ 13.8s] FACT turn.started {"turnId":"op-chat-mxqmig0u-2"} -> working (changed)
+[ 13.9s] SPAWN the CLI pid=25092 resume=01840f6e-4194-4735-8c24-8054f35cfd6b
+[ 13.9s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqmig0u-2","isWake":false,"tookSelfStartedTurn":false}
+(node:23432) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[ 14.1s] NOTICE task_notification {"task_id":"acc166355fbc26ee7","status":"stopped","reason":"unfinished_at_resume","summary":"Background agent \"Run python sleep command\" didn't finish before the previous session ended"}
+[ 14.1s] NOTICE task_notification {"task_id":"bejhvq0im","status":"stopped","reason":"unfinished_at_resume","summary":"Background shell command didn't finish before the previous session ended"}
+[ 14.4s] LIFECYCLE queued e97a497f
+[ 14.4s] LIFECYCLE started e97a497f
+[ 14.4s] STATUS {}
+[ 16.4s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":22474,"completionTokens":190,"totalTokens":22664,"cachedTokens":21564,"cacheWriteTokens":908,"cost":0.0028048185000000003},"total":{"ca…
+[ 16.4s] SESSION harness.input.settled {"inputId":"in-mxqmig0u-ps50yns","operationId":"op-chat-mxqmig0u-2","outcome":"completed"}
+[ 16.4s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmig0u-2","status":"completed"}
+[ 16.4s] FACT turn.ended {"turnId":"op-chat-mxqmig0u-2","outcome":"completed"} -> idle (changed)
+[ 16.4s] TURN ENDED {"text":"Both show `stopped` with no completion record, so neither is confirmed finished; the shell command's output file is unchecked."}
+[ 16.4s] CHECK pass: the next turn ran in a new process
+[ 16.4s] CHECK pass: the new process resumed the session of the first one ({"threadId":"thread-process-ends","pid":25092,"resume":"01840f6e-4194-4735-8c24-8054f35cfd6b"})
+[ 16.4s] REPORT {
  "case": "process-ends",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -73,12 +75,12 @@
  "reason": "the CLI ended",
  "processesBefore": {
   "command": [
-   "18808 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
-   "18827 sleep 77"
+   "24187 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
+   "24190 sleep 77"
   ],
   "subagent": [
-   "18892 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
-   "18896 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"
+   "24200 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
+   "24202 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"
   ]
  },
  "processesAfter": {
@@ -89,7 +91,7 @@
   "text": "STARTED"
  },
  "turn2": {
-  "text": "Both show as stopped without finishing: the `sleep 77` shell job and the 78s python subagent, neither reported output, so I can't confirm either completed."
+  "text": "Both show `stopped` with no completion record, so neither is confirmed finished; the shell command's output file is unchecked."
  },
  "activity": "idle",
  "background": [],
@@ -108,7 +110,7 @@
  "checks": "8 of 8 passed",
  "failed": []
 }
-[ 17.7s] LIFECYCLE completed 8ee01c1b
-[ 17.7s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[ 17.7s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[ 17.7s] RESULT PASSED: 8 of 8 checks
+[ 16.4s] LIFECYCLE completed e97a497f
+[ 16.4s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 16.4s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 16.4s] RESULT PASSED: 8 of 8 checks

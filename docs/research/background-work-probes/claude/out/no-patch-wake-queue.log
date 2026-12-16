@@ -1,60 +1,63 @@
-[  0.0s] case wake-queue, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-4mzdlV, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-4Q34ns/wire.log
+[  0.0s] case wake-queue, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-eksIYG, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-1gWJFH/wire.log
 [  0.0s] SEND prompt: Run the shell command `sleep 12; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with ex…
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzxnn-01w9oag","op":"prompt","message":"Run the shell command `sleep 12; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTE…
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlzxnn-01w9oag","operationId":"op-chat-mxqlzxnn-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzxnn-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlzxnn-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=20040
-[  0.1s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqlzxnn-1","isWake":false,"tookSelfStartedTurn":false}
-(node:19750) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmimks-1ha3q0e","op":"prompt","message":"Run the shell command `sleep 12; echo BGDONE` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTE…
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmimks-1ha3q0e","operationId":"op-chat-mxqmimks-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmimks-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmimks-1"} -> working (changed)
+[  0.0s] SPAWN the CLI pid=26964
+[  0.0s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqmimks-1","isWake":false,"tookSelfStartedTurn":false}
+(node:26710) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[  2.0s] LIFECYCLE queued 2a4c7a2c
-[  2.0s] LIFECYCLE started 2a4c7a2c
-[  2.1s] STATUS {}
-[  2.6s] event TOOL_CALL_START Bash
-[  6.5s] LEVEL background_tasks_changed ["bm55axk22:local_bash"]
-[  6.5s] FACT background.started {"id":"bm55axk22","kind":"command","label":"Sleep 12 seconds then echo marker"} -> working
-[  6.5s] event TOOL_CALL_RESULT Command running in background with ID: bm55axk22. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
-[  6.5s] STATUS {}
-[  7.9s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41371,"completionTokens":125,"totalTokens":41496,"cachedTokens":34847,"cacheWriteTokens":6520,"cost":0.0013490070000000002},"total":{"c…
-[  8.0s] SESSION harness.input.settled {"inputId":"in-mxqlzxnn-01w9oag","operationId":"op-chat-mxqlzxnn-1","outcome":"completed"}
-[  8.0s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzxnn-1","status":"completed"}
-[  8.0s] FACT turn.ended {"turnId":"op-chat-mxqlzxnn-1","outcome":"completed"} -> idle (changed)
-[  8.0s] TURN ENDED {"text":"STARTED"}
-[  8.0s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
-[  8.0s] LIFECYCLE completed 2a4c7a2c
-[ 18.5s] FACT background.ended {"id":"bm55axk22","outcome":"completed"} -> idle
-[ 18.5s] LEVEL background_tasks_changed []
-[ 18.5s] SELF-STARTED TURN of the CLI: [Background work bm55axk22 completed] Background command "Sleep 12 seconds then echo marker" completed (exit code 0)
-[ 18.5s] SESSION harness.input.accepted {"inputId":"in-mxqm0byb-jqqvjbh","op":"followUp","message":"[Background work bm55axk22 completed] Background command \"Sleep 12 seconds then echo marker\" completed (exit code 0)"}
-[ 18.5s] WAKE the note is written and the wake turn is queued
-[ 18.5s] SESSION harness.input.applied {"inputId":"in-mxqm0byb-jqqvjbh","operationId":"op-chat-mxqm0byb-2"}
-[ 18.5s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0byb-2","kind":"chat"}
-[ 18.5s] FACT turn.started {"turnId":"op-chat-mxqm0byb-2"} -> working (changed)
-[ 18.5s] STATUS {}
-[ 18.6s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqm0byb-2","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
-[ 18.6s] SESSION harness.input.accepted {"inputId":"in-queued","op":"followUp","message":"Reply with exactly one word: QUEUED."}
-[ 18.6s] SESSION harness.input.queued {"inputId":"in-queued","delivery":"queue"}
-[ 18.6s] follow-up receipt {"inputId":"in-queued","status":"queued","operationId":"op-chat-mxqm0bzt-3"}
-[ 19.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21245,"completionTokens":6,"totalTokens":21251,"cachedTokens":20832,"cacheWriteTokens":409,"cost":0.0016381365000000003},"total":{"call…
-[ 19.5s] SESSION harness.input.settled {"inputId":"in-mxqm0byb-jqqvjbh","operationId":"op-chat-mxqm0byb-2","outcome":"completed"}
-[ 19.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0byb-2","status":"completed"}
-[ 19.5s] FACT turn.ended {"turnId":"op-chat-mxqm0byb-2","outcome":"completed"} -> idle (changed)
-[ 19.5s] SESSION harness.input.applied {"inputId":"in-queued","operationId":"op-chat-mxqm0bzt-3"}
-[ 19.5s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0bzt-3","kind":"chat"}
-[ 19.5s] FACT turn.started {"turnId":"op-chat-mxqm0bzt-3"} -> working (changed)
-[ 19.5s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqm0bzt-3","isWake":false,"tookSelfStartedTurn":false}
-[ 19.5s] LIFECYCLE queued a462ba6c
-[ 19.5s] LIFECYCLE started a462ba6c
-[ 19.5s] STATUS {}
-[ 20.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21292,"completionTokens":7,"totalTokens":21299,"cachedTokens":21241,"cacheWriteTokens":49,"cost":0.0018825950000000004},"total":{"calls…
-[ 20.5s] SESSION harness.input.settled {"inputId":"in-queued","operationId":"op-chat-mxqm0bzt-3","outcome":"completed"}
-[ 20.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0bzt-3","status":"completed"}
-[ 20.5s] FACT turn.ended {"turnId":"op-chat-mxqm0bzt-3","outcome":"completed"} -> idle (changed)
-[ 20.5s] LIFECYCLE completed a462ba6c
-[ 21.5s] CHECK pass: the session ran the queued message after the wake turn, with no hold ({"role":"assistant","metadata":{"tanstack":{"source":{"provider":"claude-background-probe","api":"text","model":"haiku"},"model":"haiku","finishReason":"stop","run":{"id":"op-chat-mxqm0bzt-3"}}},"content":"QUEUED"})
-[ 21.5s] REPORT {
+[  0.9s] LIFECYCLE queued 452f651d
+[  0.9s] LIFECYCLE started 452f651d
+[  0.9s] STATUS {}
+[  1.7s] event TOOL_CALL_START Bash
+[  3.6s] LEVEL background_tasks_changed ["bavjq1iww:local_bash"]
+[  3.6s] FACT background.started {"id":"bavjq1iww","kind":"command","label":"Sleep 12 seconds then echo BGDONE"} -> working
+[  3.7s] event TOOL_CALL_RESULT Command running in background with ID: bavjq1iww. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[  3.7s] STATUS {}
+[  4.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41377,"completionTokens":128,"totalTokens":41505,"cachedTokens":34846,"cacheWriteTokens":6527,"cost":0.0013516085000000002},"total":{"c…
+[  4.5s] SESSION harness.input.settled {"inputId":"in-mxqmimks-1ha3q0e","operationId":"op-chat-mxqmimks-1","outcome":"completed"}
+[  4.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmimks-1","status":"completed"}
+[  4.5s] FACT turn.ended {"turnId":"op-chat-mxqmimks-1","outcome":"completed"} -> idle (changed)
+[  4.5s] TURN ENDED {"text":"STARTED"}
+[  4.5s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  4.5s] LIFECYCLE completed 452f651d
+[ 15.7s] NOTICE task_notification {"task_id":"bavjq1iww","status":"completed","summary":"Background command \"Sleep 12 seconds then echo BGDONE\" completed (exit code 0)"}
+[ 15.7s] FACT wake.queued {"wakeId":"bavjq1iww"} -> working (changed)
+[ 15.7s] FACT background.ended {"id":"bavjq1iww","outcome":"completed"} -> working
+[ 15.7s] LEVEL background_tasks_changed []
+[ 15.7s] SELF-STARTED TURN of the CLI: [Background work bavjq1iww completed] Background command "Sleep 12 seconds then echo BGDONE" completed (exit code 0)
+[ 15.7s] SESSION harness.input.accepted {"inputId":"in-mxqmiyo2-o7uic5a","op":"followUp","message":"[Background work bavjq1iww completed] Background command \"Sleep 12 seconds then echo BGDONE\" completed (exit code 0)"}
+[ 15.7s] WAKE the note is written and the wake turn is queued
+[ 15.7s] SESSION harness.input.applied {"inputId":"in-mxqmiyo2-o7uic5a","operationId":"op-chat-mxqmiyo2-2"}
+[ 15.7s] SESSION harness.operation.started {"operationId":"op-chat-mxqmiyo2-2","kind":"chat"}
+[ 15.7s] FACT turn.started {"turnId":"op-chat-mxqmiyo2-2"} -> working
+[ 15.7s] FACT wake.ended {"wakeId":"bavjq1iww"} -> working
+[ 15.7s] STATUS {}
+[ 15.7s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqmiyo2-2","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
+[ 15.7s] SESSION harness.input.accepted {"inputId":"in-queued","op":"followUp","message":"Reply with exactly one word: QUEUED."}
+[ 15.7s] SESSION harness.input.queued {"inputId":"in-queued","delivery":"queue"}
+[ 15.7s] follow-up receipt {"inputId":"in-queued","status":"queued","operationId":"op-chat-mxqmiyow-3"}
+[ 16.6s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21258,"completionTokens":6,"totalTokens":21264,"cachedTokens":20839,"cacheWriteTokens":415,"cost":0.0016416400000000002},"total":{"call…
+[ 16.6s] SESSION harness.input.settled {"inputId":"in-mxqmiyo2-o7uic5a","operationId":"op-chat-mxqmiyo2-2","outcome":"completed"}
+[ 16.6s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmiyo2-2","status":"completed"}
+[ 16.6s] FACT turn.ended {"turnId":"op-chat-mxqmiyo2-2","outcome":"completed"} -> idle (changed)
+[ 16.6s] SESSION harness.input.applied {"inputId":"in-queued","operationId":"op-chat-mxqmiyow-3"}
+[ 16.6s] SESSION harness.operation.started {"operationId":"op-chat-mxqmiyow-3","kind":"chat"}
+[ 16.6s] FACT turn.started {"turnId":"op-chat-mxqmiyow-3"} -> working (changed)
+[ 16.7s] ADAPTER TURN {"threadId":"thread-wake-queue","runId":"op-chat-mxqmiyow-3","isWake":false,"tookSelfStartedTurn":false}
+[ 16.7s] LIFECYCLE queued 76e24b35
+[ 16.7s] LIFECYCLE started 76e24b35
+[ 16.7s] STATUS {}
+[ 17.6s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21305,"completionTokens":7,"totalTokens":21312,"cachedTokens":21254,"cacheWriteTokens":49,"cost":0.0018862415000000003},"total":{"calls…
+[ 17.6s] SESSION harness.input.settled {"inputId":"in-queued","operationId":"op-chat-mxqmiyow-3","outcome":"completed"}
+[ 17.6s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmiyow-3","status":"completed"}
+[ 17.6s] FACT turn.ended {"turnId":"op-chat-mxqmiyow-3","outcome":"completed"} -> idle (changed)
+[ 17.6s] LIFECYCLE completed 76e24b35
+[ 18.6s] CHECK pass: the session ran the queued message after the wake turn, with no hold ({"role":"assistant","metadata":{"tanstack":{"source":{"provider":"claude-background-probe","api":"text","model":"haiku"},"model":"haiku","finishReason":"stop","run":{"id":"op-chat-mxqmiyow-3"}}},"content":"QUEUED"})
+[ 18.6s] REPORT {
  "case": "wake-queue",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -71,7 +74,7 @@
  "queuedReceipt": {
   "inputId": "in-queued",
   "status": "queued",
-  "operationId": "op-chat-mxqm0bzt-3"
+  "operationId": "op-chat-mxqmiyow-3"
  },
  "transcript": [
   {
@@ -83,7 +86,7 @@
    "metadata": {
     "tanstack": {
      "run": {
-      "id": "op-chat-mxqlzxnn-1"
+      "id": "op-chat-mxqmimks-1"
      }
     }
    },
@@ -91,7 +94,7 @@
   },
   {
    "role": "tool",
-   "content": "Command running in background with ID: bm55axk22. Output is being written to: /private/tmp/claude-502/-private…"
+   "content": "Command running in background with ID: bavjq1iww. Output is being written to: /private/tmp/claude-502/-private…"
   },
   {
    "role": "assistant",
@@ -105,7 +108,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlzxnn-1"
+      "id": "op-chat-mxqmimks-1"
      }
     }
    },
@@ -113,7 +116,7 @@
   },
   {
    "role": "assistant",
-   "content": "[Background work bm55axk22 completed] Background command \"Sleep 12 seconds then echo marker\" completed (exit c…"
+   "content": "[Background work bavjq1iww completed] Background command \"Sleep 12 seconds then echo BGDONE\" completed (exit c…"
   },
   {
    "role": "user",
@@ -122,7 +125,7 @@
      "wake": true
     }
    },
-   "content": "[Background work bm55axk22 completed] Background command \"Sleep 12 seconds then echo marker\" completed (exit c…"
+   "content": "[Background work bavjq1iww completed] Background command \"Sleep 12 seconds then echo BGDONE\" completed (exit c…"
   },
   {
    "role": "assistant",
@@ -136,7 +139,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqm0byb-2"
+      "id": "op-chat-mxqmiyo2-2"
      }
     }
    },
@@ -158,7 +161,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqm0bzt-3"
+      "id": "op-chat-mxqmiyow-3"
      }
     }
    },
@@ -168,13 +171,13 @@
  "turns": [
   {
    "threadId": "thread-wake-queue",
-   "runId": "op-chat-mxqlzxnn-1",
+   "runId": "op-chat-mxqmimks-1",
    "isWake": false,
    "tookSelfStartedTurn": false
   },
   {
    "threadId": "thread-wake-queue",
-   "runId": "op-chat-mxqm0byb-2",
+   "runId": "op-chat-mxqmiyo2-2",
    "isWake": true,
    "tookSelfStartedTurn": true,
    "lastMessageMetadata": {
@@ -185,7 +188,7 @@
   },
   {
    "threadId": "thread-wake-queue",
-   "runId": "op-chat-mxqm0bzt-3",
+   "runId": "op-chat-mxqmiyow-3",
    "isWake": false,
    "tookSelfStartedTurn": false
   }
@@ -195,7 +198,7 @@
  "lost": [],
  "selfStartedTurns": 1,
  "wakeTexts": [
-  "[Background work bm55axk22 completed] Background command \"Sleep 12 seconds then echo marker\" completed (exit code 0)"
+  "[Background work bavjq1iww completed] Background command \"Sleep 12 seconds then echo BGDONE\" completed (exit code 0)"
  ],
  "framesWithNoTurn": 0,
  "cliStarts": 1,
@@ -209,6 +212,6 @@
  "checks": "2 of 2 passed",
  "failed": []
 }
-[ 21.5s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[ 21.5s] PROCESS ENDED {"threadId":"thread-wake-queue","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[ 21.5s] RESULT PASSED: 2 of 2 checks
+[ 18.7s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 18.7s] PROCESS ENDED {"threadId":"thread-wake-queue","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 18.7s] RESULT PASSED: 2 of 2 checks

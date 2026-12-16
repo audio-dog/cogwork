@@ -1,5 +1,6 @@
 // PROTOTYPE, not for a pull request. Cases of `real-claude.mjs`:
 // the list of background work: a command, a Subagent, a Monitor, the stop of one item, and the mark Tool.
+import { threadState } from "../shared/background-work.mjs";
 import {
   work,
   log,
@@ -273,6 +274,17 @@ export const backgroundCases = {
     );
     await sleep(500);
     check("the activity is idle", thread.activity() === "idle");
+    // The facts to the end of the marked command: the report waits, so the
+    // thread is working there, and a Run does not end.
+    const recorded = thread.facts.facts;
+    const endOfCommand = recorded.findIndex(
+      (fact) => fact.type === "background.ended" && fact.id === calls[0]?.id,
+    );
+    check(
+      "no moment is idle between the end of the marked command and the wake turn",
+      endOfCommand >= 0 && threadState(recorded.slice(0, endOfCommand + 1)).activity === "working",
+      recorded.slice(endOfCommand - 1, endOfCommand + 3).map((fact) => fact.type),
+    );
     // The bridge of the first `chat()` call must serve the later turns.
     const turn3 = thread.send(
       'Run the shell command `sleep 60; echo AGAIN` with the Bash tool, with run_in_background set to true. Then call the mark tool for that command with mark "needs-person". Then reply with exactly one word: STARTED.',

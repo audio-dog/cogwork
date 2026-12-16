@@ -36,6 +36,15 @@ policy `queue` (`src/session/requests.ts` 199–204) [S]. When a command ended d
 gave the notice to that turn, and it started no turn by itself: the agent said in that turn that
 the command ended [R, `notice-in-turn.log`].
 
+**The moment between the end of an item and its wake turn.** `task_notification` comes before the
+`system/init` of the turn that the CLI starts, and the turn of the session starts after that. With
+no more facts, the thread is _idle_ in that moment, and a Run could end there. The driver records
+the fact `wake.queued` at the notification, before the end of the item, and `wake.ended` when a
+turn starts. Then no moment is _idle_ [R, `mark.log`: the facts `wake.queued`, `background.ended`,
+`turn.started`, `wake.ended`]. The CLI starts no turn for a task that was stopped, for a task of a
+Subagent, and for a task that a new process found with no end [R, `list-stop.log`,
+`subagent.log`, `process-ends-kill.log`].
+
 ## Stop with a steer in delivery
 
 The mechanism needs no change to the live-turn contract. The Stop is one function of the layer that

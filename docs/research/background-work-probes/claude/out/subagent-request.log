@@ -1,50 +1,54 @@
-[  0.0s] case subagent-request, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-zCqPIf, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-hfg0v7/wire.log
+[  0.0s] case subagent-request, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-JeMWvZ, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-JT4mXM/wire.log
 [  0.0s] SEND prompt: Start one subagent with the Agent tool (subagent_type "general-purpose", run_in_background true). Its prompt: "Run the s…
 [  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
-[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlywj1-dna9odq","op":"prompt","message":"Start one subagent with the Agent tool (subagent_type \"general-purpose\", run_in_background true). Its prompt: \"Run the shell command `sleep…
-[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlywj1-dna9odq","operationId":"op-chat-mxqlywj1-1"}
-[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlywj1-1","kind":"chat"}
-[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlywj1-1"} -> working (changed)
-[  0.1s] SPAWN the CLI pid=6675
-[  0.1s] ADAPTER TURN {"threadId":"thread-subagent-request","runId":"op-chat-mxqlywj1-1","isWake":false,"tookSelfStartedTurn":false}
-(node:6294) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked for: Agent, Task. Bare allowedTools entries auto-approve the whole tool before the callback is consulted. To gate every tool call, use a PreToolUse hook; or remove the bare names from allowedTools so they fall through to canUseTool. Allow rules from settings files can also shadow the callback but are not visible here.
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqmhqbk-o4ahxge","op":"prompt","message":"Start one subagent with the Agent tool (subagent_type \"general-purpose\", run_in_background true). Its prompt: \"Run the shell command `sleep…
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqmhqbk-o4ahxge","operationId":"op-chat-mxqmhqbk-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqmhqbk-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqmhqbk-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=15529
+[  0.1s] ADAPTER TURN {"threadId":"thread-subagent-request","runId":"op-chat-mxqmhqbk-1","isWake":false,"tookSelfStartedTurn":false}
+(node:15177) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked for: Agent, Task. Bare allowedTools entries auto-approve the whole tool before the callback is consulted. To gate every tool call, use a PreToolUse hook; or remove the bare names from allowedTools so they fall through to canUseTool. Allow rules from settings files can also shadow the callback but are not visible here.
 (Use `node --trace-warnings ...` to show where the warning was created)
-[  2.3s] LIFECYCLE queued 48e42842
-[  2.3s] LIFECYCLE started 48e42842
-[  2.3s] STATUS {}
-[  3.5s] event TOOL_CALL_START Agent
-[  4.4s] LEVEL background_tasks_changed ["af6efded1d1f541c4:local_agent"]
-[  4.4s] FACT background.started {"id":"af6efded1d1f541c4","kind":"subagent","label":"Run sleep then write file"} -> working
-[  4.4s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
-[  4.4s] STATUS {}
-[  5.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41852,"completionTokens":273,"totalTokens":42125,"cachedTokens":33642,"cacheWriteTokens":8206,"cost":0.0035165845000000003},"total":{"c…
-[  5.5s] SESSION harness.input.settled {"inputId":"in-mxqlywj1-dna9odq","operationId":"op-chat-mxqlywj1-1","outcome":"completed"}
-[  5.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlywj1-1","status":"completed"}
-[  5.5s] FACT turn.ended {"turnId":"op-chat-mxqlywj1-1","outcome":"completed"} -> working
-[  5.5s] TURN ENDED {"text":"STARTED"}
-[  5.5s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
-[  5.5s] LIFECYCLE completed 48e42842
-[ 18.2s] REQUEST WITH NO TURN {"threadId":"thread-subagent-request","toolName":"Bash","toolInput":{"command":"echo hi > made.txt","description":"Write hi into made.txt"},"agentId":"af6efded1d1f541c4"}
-[ 18.2s] FACT request.opened {"requestId":"no-turn-1","kind":"approval"} -> waiting-for-person (changed)
-[ 18.2s] CHECK pass: while the request waits the activity is waiting-for-person (waiting-for-person)
-[ 22.2s] FACT request.closed {"requestId":"no-turn-1"} -> working (changed)
-[ 22.7s] FACT background.ended {"id":"af6efded1d1f541c4","outcome":"completed"} -> idle (changed)
-[ 22.7s] LEVEL background_tasks_changed []
-[ 22.7s] SELF-STARTED TURN of the CLI: [Background work af6efded1d1f541c4 completed] DONE
-[ 22.7s] SESSION harness.input.accepted {"inputId":"in-mxqlze2h-hkogl9r","op":"followUp","message":"[Background work af6efded1d1f541c4 completed] DONE"}
-[ 22.7s] WAKE the note is written and the wake turn is queued
-[ 22.7s] SESSION harness.input.applied {"inputId":"in-mxqlze2h-hkogl9r","operationId":"op-chat-mxqlze2h-2"}
-[ 22.7s] SESSION harness.operation.started {"operationId":"op-chat-mxqlze2h-2","kind":"chat"}
-[ 22.7s] FACT turn.started {"turnId":"op-chat-mxqlze2h-2"} -> working (changed)
-[ 22.7s] STATUS {}
-[ 22.8s] ADAPTER TURN {"threadId":"thread-subagent-request","runId":"op-chat-mxqlze2h-2","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
-[ 23.9s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21848,"completionTokens":6,"totalTokens":21854,"cachedTokens":21275,"cacheWriteTokens":569,"cost":0.0042165200000000005},"total":{"call…
-[ 23.9s] SESSION harness.input.settled {"inputId":"in-mxqlze2h-hkogl9r","operationId":"op-chat-mxqlze2h-2","outcome":"completed"}
-[ 23.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlze2h-2","status":"completed"}
-[ 23.9s] FACT turn.ended {"turnId":"op-chat-mxqlze2h-2","outcome":"completed"} -> idle (changed)
-[ 24.9s] CHECK pass: a request came when no turn ran (["Bash"])
-[ 24.9s] CHECK pass: the answer of the host reached the Subagent: the file is there
-[ 24.9s] REPORT {
+[  1.7s] LIFECYCLE queued acd830df
+[  1.7s] LIFECYCLE started acd830df
+[  1.8s] STATUS {}
+[  3.0s] event TOOL_CALL_START Agent
+[  3.5s] LEVEL background_tasks_changed ["ad278e49eee93f2ce:local_agent"]
+[  3.5s] FACT background.started {"id":"ad278e49eee93f2ce","kind":"subagent","label":"Run sleep then write file"} -> working
+[  3.5s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
+[  3.5s] STATUS {}
+[  4.5s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41881,"completionTokens":300,"totalTokens":42181,"cachedTokens":33643,"cacheWriteTokens":8234,"cost":0.001667688},"total":{"calls":1,"p…
+[  4.5s] SESSION harness.input.settled {"inputId":"in-mxqmhqbk-o4ahxge","operationId":"op-chat-mxqmhqbk-1","outcome":"completed"}
+[  4.5s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmhqbk-1","status":"completed"}
+[  4.5s] FACT turn.ended {"turnId":"op-chat-mxqmhqbk-1","outcome":"completed"} -> working
+[  4.5s] TURN ENDED {"text":"STARTED"}
+[  4.5s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  4.5s] LIFECYCLE completed acd830df
+[ 14.0s] NOTICE task_notification {"task_id":"bcbfjx4po","status":"completed","summary":"Sleep for 8 seconds"}
+[ 14.0s] REQUEST WITH NO TURN {"threadId":"thread-subagent-request","toolName":"Bash","toolInput":{"command":"echo hi > made.txt","description":"Write hi into made.txt"},"agentId":"ad278e49eee93f2ce"}
+[ 14.0s] FACT request.opened {"requestId":"no-turn-1","kind":"approval"} -> waiting-for-person (changed)
+[ 14.0s] CHECK pass: while the request waits the activity is waiting-for-person (waiting-for-person)
+[ 18.0s] FACT request.closed {"requestId":"no-turn-1"} -> working (changed)
+[ 18.7s] NOTICE task_notification {"task_id":"ad278e49eee93f2ce","status":"completed","summary":"DONE"}
+[ 18.7s] FACT wake.queued {"wakeId":"ad278e49eee93f2ce"} -> working
+[ 18.7s] FACT background.ended {"id":"ad278e49eee93f2ce","outcome":"completed"} -> working
+[ 18.7s] LEVEL background_tasks_changed []
+[ 18.7s] SELF-STARTED TURN of the CLI: [Background work ad278e49eee93f2ce completed] DONE
+[ 18.7s] SESSION harness.input.accepted {"inputId":"in-mxqmi4r8-2ttllnp","op":"followUp","message":"[Background work ad278e49eee93f2ce completed] DONE"}
+[ 18.7s] WAKE the note is written and the wake turn is queued
+[ 18.7s] SESSION harness.input.applied {"inputId":"in-mxqmi4r8-2ttllnp","operationId":"op-chat-mxqmi4r8-2"}
+[ 18.7s] SESSION harness.operation.started {"operationId":"op-chat-mxqmi4r8-2","kind":"chat"}
+[ 18.7s] FACT turn.started {"turnId":"op-chat-mxqmi4r8-2"} -> working
+[ 18.7s] FACT wake.ended {"wakeId":"ad278e49eee93f2ce"} -> working
+[ 18.7s] STATUS {}
+[ 18.7s] ADAPTER TURN {"threadId":"thread-subagent-request","runId":"op-chat-mxqmi4r8-2","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
+[ 19.8s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":21877,"completionTokens":6,"totalTokens":21883,"cachedTokens":21303,"cacheWriteTokens":570,"cost":0.0033451935},"total":{"calls":2,"pro…
+[ 19.8s] SESSION harness.input.settled {"inputId":"in-mxqmi4r8-2ttllnp","operationId":"op-chat-mxqmi4r8-2","outcome":"completed"}
+[ 19.8s] SESSION harness.operation.finished {"operationId":"op-chat-mxqmi4r8-2","status":"completed"}
+[ 19.8s] FACT turn.ended {"turnId":"op-chat-mxqmi4r8-2","outcome":"completed"} -> idle (changed)
+[ 20.8s] CHECK pass: a request came when no turn ran (["Bash"])
+[ 20.8s] CHECK pass: the answer of the host reached the Subagent: the file is there
+[ 20.8s] REPORT {
  "case": "subagent-request",
  "versions": {
   "cli": "2.1.347 (Claude Code)",
@@ -69,7 +73,7 @@
     "command": "echo hi > made.txt",
     "description": "Write hi into made.txt"
    },
-   "agentId": "af6efded1d1f541c4"
+   "agentId": "ad278e49eee93f2ce"
   }
  ],
  "transcript": [
@@ -82,7 +86,7 @@
    "metadata": {
     "tanstack": {
      "run": {
-      "id": "op-chat-mxqlywj1-1"
+      "id": "op-chat-mxqmhqbk-1"
      }
     }
    },
@@ -104,7 +108,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlywj1-1"
+      "id": "op-chat-mxqmhqbk-1"
      }
     }
    },
@@ -112,7 +116,7 @@
   },
   {
    "role": "assistant",
-   "content": "[Background work af6efded1d1f541c4 completed] DONE"
+   "content": "[Background work ad278e49eee93f2ce completed] DONE"
   },
   {
    "role": "user",
@@ -121,7 +125,7 @@
      "wake": true
     }
    },
-   "content": "[Background work af6efded1d1f541c4 completed] DONE"
+   "content": "[Background work ad278e49eee93f2ce completed] DONE"
   },
   {
    "role": "assistant",
@@ -135,7 +139,7 @@
      "model": "haiku",
      "finishReason": "stop",
      "run": {
-      "id": "op-chat-mxqlze2h-2"
+      "id": "op-chat-mxqmi4r8-2"
      }
     }
    },
@@ -147,9 +151,9 @@
  "lost": [],
  "selfStartedTurns": 1,
  "wakeTexts": [
-  "[Background work af6efded1d1f541c4 completed] DONE"
+  "[Background work ad278e49eee93f2ce completed] DONE"
  ],
- "framesWithNoTurn": 3,
+ "framesWithNoTurn": 4,
  "cliStarts": 1,
  "session": {
   "status": "idle",
@@ -161,6 +165,6 @@
  "checks": "4 of 4 passed",
  "failed": []
 }
-[ 24.9s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
-[ 24.9s] PROCESS ENDED {"threadId":"thread-subagent-request","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
-[ 24.9s] RESULT PASSED: 4 of 4 checks
+[ 20.8s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 20.8s] PROCESS ENDED {"threadId":"thread-subagent-request","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 20.8s] RESULT PASSED: 4 of 4 checks
