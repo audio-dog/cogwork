@@ -1,0 +1,137 @@
+[  0.0s] case stop-all, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-g4sjDF, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-9yLqxw/wire.log
+[  0.0s] SEND prompt: Do two things. First: run the shell command `sleep 66; echo BGDONE` with the Bash tool, with run_in_background set to tr…
+[  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqm0axn-rfq7a5f","op":"prompt","message":"Do two things. First: run the shell command `sleep 66; echo BGDONE` with the Bash tool, with run_in_background set to true. Second: start one …
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqm0axn-rfq7a5f","operationId":"op-chat-mxqm0axn-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0axn-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqm0axn-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=25732
+[  0.1s] ADAPTER TURN {"threadId":"thread-stop-all","runId":"op-chat-mxqm0axn-1","isWake":false,"tookSelfStartedTurn":false}
+(node:25653) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[  0.8s] LIFECYCLE queued ed54302b
+[  0.8s] LIFECYCLE started ed54302b
+[  0.8s] STATUS {}
+[  1.8s] event TOOL_CALL_START Bash
+[  2.1s] event TOOL_CALL_START Agent
+[  2.7s] LEVEL background_tasks_changed ["aba6ae163ddaac7bb:local_agent"]
+[  2.7s] FACT background.started {"id":"aba6ae163ddaac7bb","kind":"subagent","label":"Run python sleep command"} -> working
+[  2.7s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
+[  4.1s] LEVEL background_tasks_changed ["aba6ae163ddaac7bb:local_agent","b9o2tg5l4:local_bash"]
+[  4.1s] FACT background.started {"id":"b9o2tg5l4","kind":"command","label":"Sleep 66 seconds then echo marker"} -> working
+[  4.1s] event TOOL_CALL_RESULT Command running in background with ID: b9o2tg5l4. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[  4.1s] STATUS {}
+[  5.2s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42241,"completionTokens":364,"totalTokens":42605,"cachedTokens":35013,"cacheWriteTokens":7224,"cost":0.0023720070000000006},"total":{"c…
+[  5.2s] SESSION harness.input.settled {"inputId":"in-mxqm0axn-rfq7a5f","operationId":"op-chat-mxqm0axn-1","outcome":"completed"}
+[  5.2s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0axn-1","status":"completed"}
+[  5.2s] FACT turn.ended {"turnId":"op-chat-mxqm0axn-1","outcome":"completed"} -> working
+[  5.2s] TURN ENDED {"text":"STARTED"}
+[  5.2s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  5.2s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(68); print(1)'`. Do NOT set run_in…
+[  5.2s] SESSION harness.input.accepted {"inputId":"in-mxqm0eyc-43zl789","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(68); print(1)'`. Do NOT set run_in_background. After it …
+[  5.2s] SESSION harness.input.applied {"inputId":"in-mxqm0eyc-43zl789","operationId":"op-chat-mxqm0eyc-2"}
+[  5.2s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0eyc-2","kind":"chat"}
+[  5.2s] FACT turn.started {"turnId":"op-chat-mxqm0eyc-2"} -> working
+[  5.2s] LIFECYCLE completed ed54302b
+[  5.3s] ADAPTER TURN {"threadId":"thread-stop-all","runId":"op-chat-mxqm0eyc-2","isWake":false,"tookSelfStartedTurn":false}
+[  5.3s] LIFECYCLE queued 96cd51ee
+[  5.3s] LIFECYCLE started 96cd51ee
+[  5.3s] STATUS {}
+[  5.9s] event TOOL_CALL_START Bash
+[  6.3s] CHECK pass: before the Stop: a turn, a command and a Subagent ([{"id":"aba6ae163ddaac7bb","kind":"subagent","label":"Run python sleep command","mark":"none","reports":0,"holds":true},{"id":"b9o2tg5l4","kind":"command","label":"Sleep 66 seconds then echo marker","mark":"none","reports":0,"holds":false}])
+[  6.3s] STOP (a) the steers that the adapter gave up: []
+[  6.3s] STOP (b) cancelInput: []
+[  6.3s] SESSION harness.input.accepted {"inputId":"in-mxqm0ftr-866op80","op":"cancel"}
+[  6.3s] STOP (c) cancel: [{"operationId":"op-chat-mxqm0eyc-2","status":"accepted"}]
+[  6.3s] STOP (d) stopTask: []
+[  6.4s] FACT background.ended {"id":"aba6ae163ddaac7bb","outcome":"stopped"} -> working
+[  6.4s] LEVEL background_tasks_changed ["b9o2tg5l4:local_bash"]
+[  6.4s] INTERRUPT receipt {"still_queued":[],"cancelled":[]}
+[  6.4s] SESSION harness.input.settled {"inputId":"in-mxqm0eyc-43zl789","operationId":"op-chat-mxqm0eyc-2","outcome":"aborted"}
+[  6.4s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0eyc-2","status":"cancelled"}
+[  6.4s] FACT turn.ended {"turnId":"op-chat-mxqm0eyc-2","outcome":"cancelled"} -> idle (changed)
+[  6.4s] TURN ENDED {"rejected":"Error: Cancelled."}
+[  6.4s] LIFECYCLE cancelled 96cd51ee
+[ 21.4s] TIMEOUT after 15 s: the end of each item
+[ 27.5s] CHECK pass: the turn ended as cancelled ({"rejected":"Error: Cancelled."})
+[ 27.5s] CHECK pass: the interrupt stopped the Subagent and its command ({"background":[{"id":"b9o2tg5l4","kind":"command","label":"Sleep 66 seconds then echo marker","mark":"none","reports":0,"holds":false}],"left":{"command":["26690 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","26708 sleep 66"],"subagent":[],"foreground":[]}})
+[ 27.5s] CHECK pass: the interrupt did not stop the background command ({"background":[{"id":"b9o2tg5l4","kind":"command","label":"Sleep 66 seconds then echo marker","mark":"none","reports":0,"holds":false}],"left":{"command":["26690 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","26708 sleep 66"],"subagent":[],"foreground":[]}})
+[ 27.5s] CHECK pass: the foreground command of the turn is gone ({"command":["26690 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","26708 sleep 66"],"subagent":[],"foreground":[]})
+[ 27.5s] CHECK pass: the activity is idle after the Stop
+[ 27.5s] CHECK pass: no wake turn started after the Stop ({"selfStarted":0,"wakeTexts":[]})
+[ 27.5s] CHECK pass: the process of the CLI stays
+[ 27.5s] REPORT {
+ "case": "stop-all",
+ "versions": {
+  "cli": "2.1.347 (Claude Code)",
+  "sdk": "0.3.347",
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-claude-code": "1.2.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packages": "the published packages, with no patch",
+ "liveTurn": "absent",
+ "stop": {
+  "given": [],
+  "cancelled": [],
+  "receipts": [
+   {
+    "operationId": "op-chat-mxqm0eyc-2",
+    "status": "accepted"
+   }
+  ],
+  "items": [],
+  "ms": 2
+ },
+ "turn": {
+  "rejected": "Error: Cancelled."
+ },
+ "left": {
+  "command": [
+   "26690 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
+   "26708 sleep 66"
+  ],
+  "subagent": [],
+  "foreground": []
+ },
+ "interrupt": [
+  {
+   "still_queued": [],
+   "cancelled": []
+  }
+ ],
+ "selfStartedAfterStop": 0,
+ "activity": "idle",
+ "background": [
+  {
+   "id": "b9o2tg5l4",
+   "kind": "command",
+   "label": "Sleep 66 seconds then echo marker",
+   "mark": "none",
+   "reports": 0,
+   "holds": false
+  }
+ ],
+ "lost": [],
+ "selfStartedTurns": 0,
+ "wakeTexts": [],
+ "framesWithNoTurn": 0,
+ "cliStarts": 1,
+ "session": {
+  "status": "idle",
+  "queuedTurns": 0,
+  "waitingInputs": 0,
+  "pendingWaits": 0,
+  "modelCalls": 1
+ },
+ "checks": "9 of 9 passed",
+ "failed": []
+}
+[ 27.5s] FACT background.ended {"id":"b9o2tg5l4","outcome":"stopped"} -> idle
+[ 27.5s] LEVEL background_tasks_changed []
+[ 27.5s] FACT process.ended {"reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null}} -> idle
+[ 27.5s] PROCESS ENDED {"threadId":"thread-stop-all","reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null},"items":[]}
+[ 27.5s] RESULT PASSED: 9 of 9 checks

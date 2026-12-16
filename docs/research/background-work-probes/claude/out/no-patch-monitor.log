@@ -1,0 +1,262 @@
+[  0.0s] case monitor, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-s8uLoF, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-14PJZW/wire.log
+[  0.0s] SEND prompt: Use the Monitor tool to watch this shell command: `for i in 1 2 3; do sleep 7; echo TICK $i; done`. Then reply with exac…
+[  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlzxnm-3ttg4tr","op":"prompt","message":"Use the Monitor tool to watch this shell command: `for i in 1 2 3; do sleep 7; echo TICK $i; done`. Then reply with exactly one word: STARTED.…
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlzxnm-3ttg4tr","operationId":"op-chat-mxqlzxnm-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlzxnm-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlzxnm-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=20039
+[  0.1s] ADAPTER TURN {"threadId":"thread-monitor","runId":"op-chat-mxqlzxnm-1","isWake":false,"tookSelfStartedTurn":false}
+(node:19744) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[  2.0s] LIFECYCLE queued 589e170c
+[  2.0s] LIFECYCLE started 589e170c
+[  2.0s] STATUS {}
+[  3.3s] event TOOL_CALL_START ToolSearch
+[  3.5s] event TOOL_CALL_RESULT 
+[  3.5s] STATUS {}
+[  4.3s] event TOOL_CALL_START Monitor
+[  9.9s] LEVEL background_tasks_changed ["blnomwygw:local_bash"]
+[  9.9s] FACT background.started {"id":"blnomwygw","kind":"monitor","label":"ticks from 3-step timer loop"} -> working
+[ 10.0s] event TOOL_CALL_RESULT Monitor started (task blnomwygw, expires in 1m unless the source ends first; you get one notice at expiry — re-arm if you still need the watch). You will be not…
+[ 10.0s] STATUS {}
+[ 11.2s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":68140,"completionTokens":301,"totalTokens":68441,"cachedTokens":58519,"cacheWriteTokens":9615,"cost":0.0021319815000000004},"total":{"c…
+[ 11.2s] SESSION harness.input.settled {"inputId":"in-mxqlzxnm-3ttg4tr","operationId":"op-chat-mxqlzxnm-1","outcome":"completed"}
+[ 11.2s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlzxnm-1","status":"completed"}
+[ 11.2s] FACT turn.ended {"turnId":"op-chat-mxqlzxnm-1","outcome":"completed"} -> idle (changed)
+[ 11.2s] TURN ENDED {"text":"STARTED"}
+[ 11.2s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[ 11.2s] CHECK pass: after turn 1 the Monitor is in the list, with the kind monitor ([{"id":"blnomwygw","kind":"monitor","label":"ticks from 3-step timer loop","mark":"none","reports":0,"holds":false}])
+[ 11.2s] LIFECYCLE completed 589e170c
+[ 17.2s] FACT background.reported {"id":"blnomwygw"} -> idle
+[ 17.2s] SELF-STARTED TURN of the CLI: [Background work blnomwygw reported]
+[ 17.2s] SESSION harness.input.accepted {"inputId":"in-mxqm0axi-39s4qcf","op":"followUp","message":"[Background work blnomwygw reported]"}
+[ 17.2s] WAKE the note is written and the wake turn is queued
+[ 17.2s] SESSION harness.input.applied {"inputId":"in-mxqm0axi-39s4qcf","operationId":"op-chat-mxqm0axi-2"}
+[ 17.2s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0axi-2","kind":"chat"}
+[ 17.2s] FACT turn.started {"turnId":"op-chat-mxqm0axi-2"} -> working (changed)
+[ 17.2s] STATUS {}
+[ 17.2s] ADAPTER TURN {"threadId":"thread-monitor","runId":"op-chat-mxqm0axi-2","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
+[ 18.3s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":24180,"completionTokens":10,"totalTokens":24190,"cachedTokens":23928,"cacheWriteTokens":248,"cost":0.0024352295000000003},"total":{"cal…
+[ 18.3s] SESSION harness.input.settled {"inputId":"in-mxqm0axi-39s4qcf","operationId":"op-chat-mxqm0axi-2","outcome":"completed"}
+[ 18.3s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0axi-2","status":"completed"}
+[ 18.3s] FACT turn.ended {"turnId":"op-chat-mxqm0axi-2","outcome":"completed"} -> idle (changed)
+[ 24.3s] FACT background.reported {"id":"blnomwygw"} -> idle
+[ 24.3s] SELF-STARTED TURN of the CLI: [Background work blnomwygw reported]
+[ 24.3s] SESSION harness.input.accepted {"inputId":"in-mxqm0gdb-9nsv69m","op":"followUp","message":"[Background work blnomwygw reported]"}
+[ 24.3s] WAKE the note is written and the wake turn is queued
+[ 24.3s] SESSION harness.input.applied {"inputId":"in-mxqm0gdb-9nsv69m","operationId":"op-chat-mxqm0gdb-3"}
+[ 24.3s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0gdb-3","kind":"chat"}
+[ 24.3s] FACT turn.started {"turnId":"op-chat-mxqm0gdb-3"} -> working (changed)
+[ 24.3s] STATUS {}
+[ 24.3s] ADAPTER TURN {"threadId":"thread-monitor","runId":"op-chat-mxqm0gdb-3","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
+[ 25.2s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":24434,"completionTokens":10,"totalTokens":24444,"cachedTokens":24176,"cacheWriteTokens":254,"cost":0.0027420305000000005},"total":{"cal…
+[ 25.2s] SESSION harness.input.settled {"inputId":"in-mxqm0gdb-9nsv69m","operationId":"op-chat-mxqm0gdb-3","outcome":"completed"}
+[ 25.2s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0gdb-3","status":"completed"}
+[ 25.2s] FACT turn.ended {"turnId":"op-chat-mxqm0gdb-3","outcome":"completed"} -> idle (changed)
+[ 31.0s] FACT background.ended {"id":"blnomwygw","outcome":"completed"} -> idle
+[ 31.0s] LEVEL background_tasks_changed []
+[ 31.0s] SELF-STARTED TURN of the CLI: [Background work blnomwygw completed] Monitor "ticks from 3-step timer loop" stream ended
+[ 31.0s] SESSION harness.input.accepted {"inputId":"in-mxqm0lki-7k55e2j","op":"followUp","message":"[Background work blnomwygw completed] Monitor \"ticks from 3-step timer loop\" stream ended"}
+[ 31.0s] WAKE the note is written and the wake turn is queued
+[ 31.0s] SESSION harness.input.applied {"inputId":"in-mxqm0lki-7k55e2j","operationId":"op-chat-mxqm0lki-4"}
+[ 31.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0lki-4","kind":"chat"}
+[ 31.0s] FACT turn.started {"turnId":"op-chat-mxqm0lki-4"} -> working (changed)
+[ 31.0s] STATUS {}
+[ 31.0s] ADAPTER TURN {"threadId":"thread-monitor","runId":"op-chat-mxqm0lki-4","isWake":true,"tookSelfStartedTurn":true,"lastMessageMetadata":{"harness":{"wake":true}}}
+[ 31.8s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":24854,"completionTokens":10,"totalTokens":24864,"cachedTokens":24430,"cacheWriteTokens":420,"cost":0.0030744505000000004},"total":{"cal…
+[ 31.8s] SESSION harness.input.settled {"inputId":"in-mxqm0lki-7k55e2j","operationId":"op-chat-mxqm0lki-4","outcome":"completed"}
+[ 31.8s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0lki-4","status":"completed"}
+[ 31.8s] FACT turn.ended {"turnId":"op-chat-mxqm0lki-4","outcome":"completed"} -> idle (changed)
+[ 32.5s] CHECK pass: the Monitor reported 2 times or more while it ran (2)
+[ 32.5s] CHECK pass: each report started a wake turn (3)
+[ 32.5s] CHECK pass: the agent replied to each report (3)
+[ 32.5s] REPORT {
+ "case": "monitor",
+ "versions": {
+  "cli": "2.1.347 (Claude Code)",
+  "sdk": "0.3.347",
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-claude-code": "1.2.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packages": "the published packages, with no patch",
+ "liveTurn": "absent",
+ "turn1": {
+  "text": "STARTED"
+ },
+ "reportsWhileItRuns": 2,
+ "transcript": [
+  {
+   "role": "user",
+   "content": "Use the Monitor tool to watch this shell command: `for i in 1 2 3; do sleep 7; echo TICK $i; done`. Then reply…"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqlzxnm-1"
+     }
+    }
+   },
+   "content": "null"
+  },
+  {
+   "role": "tool",
+   "content": ""
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "run": {
+      "id": "op-chat-mxqlzxnm-1"
+     }
+    }
+   },
+   "content": "null"
+  },
+  {
+   "role": "tool",
+   "content": "Monitor started (task blnomwygw, expires in 1m unless the source ends first; you get one notice at expiry — re…"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "claude-background-probe",
+      "api": "text",
+      "model": "haiku"
+     },
+     "model": "haiku",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqlzxnm-1"
+     }
+    }
+   },
+   "content": "STARTED"
+  },
+  {
+   "role": "assistant",
+   "content": "[Background work blnomwygw reported]"
+  },
+  {
+   "role": "user",
+   "metadata": {
+    "harness": {
+     "wake": true
+    }
+   },
+   "content": "[Background work blnomwygw reported]"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "claude-background-probe",
+      "api": "text",
+      "model": "haiku"
+     },
+     "model": "haiku",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqm0axi-2"
+     }
+    }
+   },
+   "content": "SAW TICK 1"
+  },
+  {
+   "role": "assistant",
+   "content": "[Background work blnomwygw reported]"
+  },
+  {
+   "role": "user",
+   "metadata": {
+    "harness": {
+     "wake": true
+    }
+   },
+   "content": "[Background work blnomwygw reported]"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "claude-background-probe",
+      "api": "text",
+      "model": "haiku"
+     },
+     "model": "haiku",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqm0gdb-3"
+     }
+    }
+   },
+   "content": "SAW TICK 2"
+  },
+  {
+   "role": "assistant",
+   "content": "[Background work blnomwygw completed] Monitor \"ticks from 3-step timer loop\" stream ended"
+  },
+  {
+   "role": "user",
+   "metadata": {
+    "harness": {
+     "wake": true
+    }
+   },
+   "content": "[Background work blnomwygw completed] Monitor \"ticks from 3-step timer loop\" stream ended"
+  },
+  {
+   "role": "assistant",
+   "metadata": {
+    "tanstack": {
+     "source": {
+      "provider": "claude-background-probe",
+      "api": "text",
+      "model": "haiku"
+     },
+     "model": "haiku",
+     "finishReason": "stop",
+     "run": {
+      "id": "op-chat-mxqm0lki-4"
+     }
+    }
+   },
+   "content": "SAW TICK 3"
+  }
+ ],
+ "activity": "idle",
+ "background": [],
+ "lost": [],
+ "selfStartedTurns": 3,
+ "wakeTexts": [
+  "[Background work blnomwygw reported]",
+  "[Background work blnomwygw reported]",
+  "[Background work blnomwygw completed] Monitor \"ticks from 3-step timer loop\" stream ended"
+ ],
+ "framesWithNoTurn": 0,
+ "cliStarts": 1,
+ "session": {
+  "status": "idle",
+  "queuedTurns": 0,
+  "waitingInputs": 0,
+  "pendingWaits": 0,
+  "modelCalls": 4
+ },
+ "checks": "5 of 5 passed",
+ "failed": []
+}
+[ 32.5s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 32.5s] PROCESS ENDED {"threadId":"thread-monitor","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 32.5s] RESULT PASSED: 5 of 5 checks

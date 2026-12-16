@@ -1,0 +1,120 @@
+[  0.0s] case process-ends, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-sB6Etv, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-N99SiD/wire.log
+[  0.0s] SEND prompt: Do two things. First: run the shell command `sleep 77; echo BGDONE` with the Bash tool, with run_in_background set to tr…
+[  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqm0au6-88mrly5","op":"prompt","message":"Do two things. First: run the shell command `sleep 77; echo BGDONE` with the Bash tool, with run_in_background set to true. Second: start one …
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqm0au6-88mrly5","operationId":"op-chat-mxqm0au6-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0au6-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqm0au6-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=25687
+[  0.1s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqm0au6-1","isWake":false,"tookSelfStartedTurn":false}
+(node:25613) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[  0.7s] LIFECYCLE queued 27bc5ce6
+[  0.7s] LIFECYCLE started 27bc5ce6
+[  0.8s] STATUS {}
+[  2.2s] event TOOL_CALL_START Bash
+[  2.5s] event TOOL_CALL_START Agent
+[  3.1s] LEVEL background_tasks_changed ["a4fdc31470812d327:local_agent"]
+[  3.1s] FACT background.started {"id":"a4fdc31470812d327","kind":"subagent","label":"Run python sleep and report output"} -> working
+[  3.2s] event TOOL_CALL_RESULT Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing…
+[  4.4s] LEVEL background_tasks_changed ["a4fdc31470812d327:local_agent","b9wugt3tk:local_bash"]
+[  4.4s] FACT background.started {"id":"b9wugt3tk","kind":"command","label":"Sleep 77 seconds then echo marker"} -> working
+[  4.4s] event TOOL_CALL_RESULT Command running in background with ID: b9wugt3tk. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[  4.4s] STATUS {}
+[  5.7s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":42237,"completionTokens":374,"totalTokens":42611,"cachedTokens":35013,"cacheWriteTokens":7220,"cost":0.0024033570000000005},"total":{"c…
+[  5.7s] SESSION harness.input.settled {"inputId":"in-mxqm0au6-88mrly5","operationId":"op-chat-mxqm0au6-1","outcome":"completed"}
+[  5.7s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0au6-1","status":"completed"}
+[  5.7s] FACT turn.ended {"turnId":"op-chat-mxqm0au6-1","outcome":"completed"} -> working
+[  5.7s] TURN ENDED {"text":"STARTED"}
+[  5.7s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[  5.8s] CHECK pass: the list has the command and the Subagent ([{"id":"a4fdc31470812d327","kind":"subagent","label":"Run python sleep and report output","mark":"none","reports":0,"holds":true},{"id":"b9wugt3tk","kind":"command","label":"Sleep 77 seconds then echo marker","mark":"none","reports":0,"holds":false}])
+[  5.8s] END the CLI process pid=25687, how=term
+[  5.8s] LIFECYCLE completed 27bc5ce6
+[  5.8s] FACT background.ended {"id":"b9wugt3tk","outcome":"stopped"} -> working
+[  5.8s] LEVEL background_tasks_changed ["a4fdc31470812d327:local_agent"]
+[  5.9s] FACT process.ended {"reason":"Claude Code process exited with code 143","exit":{"code":143,"signal":null}} -> idle (changed)
+[  5.9s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"Claude Code process exited with code 143","exit":{"code":143,"signal":null},"items":[{"id":"a4fdc31470812d327","kind":"subagent","label":"Run python sleep and report output","toolUseId":"toolu_01DCr3qS6d3A6GpvGNg7HLrq","taskType":"local_agent"}]}
+[  9.0s] CHECK pass: the adapter recorded one process.ended fact
+[  9.0s] CHECK pass: the Subagent is lost, and it held the thread ([{"id":"a4fdc31470812d327","kind":"subagent","label":"Run python sleep and report output","mark":"none","reports":0,"held":true}])
+[  9.0s] CHECK pass: at SIGTERM the command ended with a notification before the process ended ([{"id":"a4fdc31470812d327","kind":"subagent","label":"Run python sleep and report output","mark":"none","reports":0,"held":true}])
+[  9.0s] CHECK pass: the activity is idle after the loss
+[  9.0s] OS processes before and after the end of the CLI: {"processesBefore":{"command":["26756 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","26764 sleep 77"],"subagent":["26755 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","26763 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"]},"processesAfter":{"command":[],"subagent":[]}}
+[  9.0s] SEND prompt: What is the state of the background command and of the subagent that you started? Reply in one short sentence.
+[  9.0s] SESSION harness.input.accepted {"inputId":"in-mxqm0hqm-gn5js1i","op":"prompt","message":"What is the state of the background command and of the subagent that you started? Reply in one short sentence."}
+[  9.0s] SESSION harness.input.applied {"inputId":"in-mxqm0hqm-gn5js1i","operationId":"op-chat-mxqm0hqm-2"}
+[  9.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqm0hqm-2","kind":"chat"}
+[  9.0s] FACT turn.started {"turnId":"op-chat-mxqm0hqm-2"} -> working (changed)
+[  9.0s] SPAWN the CLI pid=27128 resume=291759e3-e76a-472b-a185-65309009e3cb
+[  9.0s] ADAPTER TURN {"threadId":"thread-process-ends","runId":"op-chat-mxqm0hqm-2","isWake":false,"tookSelfStartedTurn":false}
+(node:25613) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+[  9.6s] LIFECYCLE queued 4f8972ce
+[  9.6s] LIFECYCLE started 4f8972ce
+[  9.6s] STATUS {}
+[ 11.9s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":22520,"completionTokens":266,"totalTokens":22786,"cachedTokens":21615,"cacheWriteTokens":903,"cost":0.0029118045000000006},"total":{"ca…
+[ 11.9s] SESSION harness.input.settled {"inputId":"in-mxqm0hqm-gn5js1i","operationId":"op-chat-mxqm0hqm-2","outcome":"completed"}
+[ 11.9s] SESSION harness.operation.finished {"operationId":"op-chat-mxqm0hqm-2","status":"completed"}
+[ 11.9s] FACT turn.ended {"turnId":"op-chat-mxqm0hqm-2","outcome":"completed"} -> idle (changed)
+[ 11.9s] TURN ENDED {"text":"Both show `stopped` with no completion record, so they may have died when the previous session ended; I haven't checked the bash output file, and the subagent's transcript is too large to read."}
+[ 11.9s] CHECK pass: the next turn ran in a new process
+[ 11.9s] CHECK pass: the new process resumed the session of the first one ({"threadId":"thread-process-ends","pid":27128,"resume":"291759e3-e76a-472b-a185-65309009e3cb"})
+[ 11.9s] REPORT {
+ "case": "process-ends",
+ "versions": {
+  "cli": "2.1.347 (Claude Code)",
+  "sdk": "0.3.347",
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-claude-code": "1.2.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packages": "the published packages, with no patch",
+ "liveTurn": "absent",
+ "how": "term",
+ "exit": {
+  "code": 143,
+  "signal": null
+ },
+ "reason": "Claude Code process exited with code 143",
+ "processesBefore": {
+  "command": [
+   "26756 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
+   "26764 sleep 77"
+  ],
+  "subagent": [
+   "26755 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s",
+   "26763 /Users/taylorsteele/.pyenv/versions/3.11.9/bin/python3"
+  ]
+ },
+ "processesAfter": {
+  "command": [],
+  "subagent": []
+ },
+ "turn1": {
+  "text": "STARTED"
+ },
+ "turn2": {
+  "text": "Both show `stopped` with no completion record, so they may have died when the previous session ended; I haven't checked the bash output file, and the subagent's transcript is too large to read."
+ },
+ "activity": "idle",
+ "background": [],
+ "lost": [],
+ "selfStartedTurns": 0,
+ "wakeTexts": [],
+ "framesWithNoTurn": 1,
+ "cliStarts": 2,
+ "session": {
+  "status": "idle",
+  "queuedTurns": 0,
+  "waitingInputs": 0,
+  "pendingWaits": 0,
+  "modelCalls": 2
+ },
+ "checks": "8 of 8 passed",
+ "failed": []
+}
+[ 11.9s] LIFECYCLE completed 4f8972ce
+[ 11.9s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 11.9s] PROCESS ENDED {"threadId":"thread-process-ends","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 11.9s] RESULT PASSED: 8 of 8 checks

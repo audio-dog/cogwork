@@ -1,0 +1,107 @@
+[  0.0s] case list-stop, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-M4mlaf, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-PfX65l/wire.log
+[  0.0s] SEND prompt: Run these two shell commands with the Bash tool, each one in its own call with run_in_background set to true: `sleep 93;…
+[  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlywj6-z1377pd","op":"prompt","message":"Run these two shell commands with the Bash tool, each one in its own call with run_in_background set to true: `sleep 93; echo ONE` and `sleep …
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlywj6-z1377pd","operationId":"op-chat-mxqlywj6-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlywj6-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlywj6-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=6678
+[  0.1s] ADAPTER TURN {"threadId":"thread-list-stop","runId":"op-chat-mxqlywj6-1","isWake":false,"tookSelfStartedTurn":false}
+(node:6283) [CLAUDE_SDK_CAN_USE_TOOL_SHADOWED] Warning: canUseTool will not be invoked: permissionMode 'bypassPermissions' auto-approves every tool call (except explicit deny rules) before the callback is consulted. To gate every tool call, use a PreToolUse hook instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[  2.1s] LIFECYCLE queued 479af049
+[  2.1s] LIFECYCLE started 479af049
+[  2.2s] STATUS {}
+[  3.3s] event TOOL_CALL_START Bash
+[  3.5s] event TOOL_CALL_START Bash
+[ 10.2s] LEVEL background_tasks_changed ["b859brjhr:local_bash"]
+[ 10.2s] FACT background.started {"id":"b859brjhr","kind":"command","label":"Sleep 93s then echo ONE"} -> working
+[ 10.2s] LEVEL background_tasks_changed ["b859brjhr:local_bash","b94m1aekv:local_bash"]
+[ 10.2s] FACT background.started {"id":"b94m1aekv","kind":"command","label":"Sleep 94s then echo TWO"} -> working
+[ 10.3s] event TOOL_CALL_RESULT Command running in background with ID: b859brjhr. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[ 10.3s] STATUS {}
+[ 10.3s] event TOOL_CALL_RESULT Command running in background with ID: b94m1aekv. Output is being written to: /private/tmp/claude-502/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-b…
+[ 11.1s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":41749,"completionTokens":309,"totalTokens":42058,"cachedTokens":33601,"cacheWriteTokens":8144,"cost":0.0016598010000000002},"total":{"c…
+[ 11.1s] SESSION harness.input.settled {"inputId":"in-mxqlywj6-z1377pd","operationId":"op-chat-mxqlywj6-1","outcome":"completed"}
+[ 11.1s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlywj6-1","status":"completed"}
+[ 11.1s] FACT turn.ended {"turnId":"op-chat-mxqlywj6-1","outcome":"completed"} -> idle (changed)
+[ 11.1s] TURN ENDED {"text":"STARTED"}
+[ 11.1s] CHECK pass: turn 1 replies STARTED ({"text":"STARTED"})
+[ 11.1s] CHECK pass: the list has two commands ([{"id":"b859brjhr","kind":"command","label":"Sleep 93s then echo ONE","mark":"none","reports":0,"holds":false},{"id":"b94m1aekv","kind":"command","label":"Sleep 94s then echo TWO","mark":"none","reports":0,"holds":false}])
+[ 11.1s] CHECK pass: the last level of the SDK has the same two ids (["b859brjhr","b94m1aekv"])
+[ 11.1s] CALL stopItem(b859brjhr)
+[ 11.1s] LIFECYCLE completed 479af049
+[ 11.1s] FACT background.ended {"id":"b859brjhr","outcome":"stopped"} -> idle
+[ 11.1s] LEVEL background_tasks_changed ["b94m1aekv:local_bash"]
+[ 14.1s] CHECK pass: the stopped item left the list, and the other one stays ([{"id":"b94m1aekv","kind":"command","label":"Sleep 94s then echo TWO","mark":"none","reports":0,"holds":false}])
+[ 14.2s] CHECK pass: the OS process of one command is gone, and the other one runs ({"one":[],"two":["13794 /bin/zsh -c source /Users/taylorsteele/.claude/shell-s","13797 sleep 94"]})
+[ 14.2s] CHECK pass: the stop of one item starts no wake turn (0)
+[ 14.2s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(41); print(1)'`. Do NOT set run_in…
+[ 14.2s] SESSION harness.input.accepted {"inputId":"in-mxqlz7ha-j5qkh3i","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(41); print(1)'`. Do NOT set run_in_background. After it …
+[ 14.2s] SESSION harness.input.applied {"inputId":"in-mxqlz7ha-j5qkh3i","operationId":"op-chat-mxqlz7ha-2"}
+[ 14.2s] SESSION harness.operation.started {"operationId":"op-chat-mxqlz7ha-2","kind":"chat"}
+[ 14.2s] FACT turn.started {"turnId":"op-chat-mxqlz7ha-2"} -> working (changed)
+[ 14.3s] ADAPTER TURN {"threadId":"thread-list-stop","runId":"op-chat-mxqlz7ha-2","isWake":false,"tookSelfStartedTurn":false}
+[ 14.3s] LIFECYCLE queued 421b3d32
+[ 14.3s] LIFECYCLE started 421b3d32
+[ 14.3s] STATUS {}
+[ 15.1s] event TOOL_CALL_START Bash
+[ 18.5s] CALL backgroundTasks()
+[ 18.5s] LEVEL background_tasks_changed ["b94m1aekv:local_bash","bqwzaqqho:local_bash"]
+[ 18.5s] FACT background.started {"id":"bqwzaqqho","kind":"command","label":"Sleep 41s via python then print 1"} -> working
+[ 18.5s] backgroundTasks -> true
+[ 18.5s] CHECK pass: `backgroundTasks()` moved the foreground command to the list ([{"id":"b94m1aekv","kind":"command","label":"Sleep 94s then echo TWO","mark":"none","reports":0,"holds":false},{"id":"bqwzaqqho","kind":"command","label":"Sleep 41s via python then print 1","mark":"none","reports":0,"holds":false}])
+[ 18.5s] FACT background.ended {"id":"b94m1aekv","outcome":"stopped"} -> working
+[ 18.5s] LEVEL background_tasks_changed ["bqwzaqqho:local_bash"]
+[ 18.5s] FACT background.ended {"id":"bqwzaqqho","outcome":"stopped"} -> working
+[ 18.5s] LEVEL background_tasks_changed []
+[ 18.5s] event TOOL_CALL_RESULT Exit code 137
+[ 18.5s] STATUS {}
+[ 20.6s] SESSION harness.usage {"model":"claude-background-probe/haiku","usage":{"promptTokens":44431,"completionTokens":367,"totalTokens":44798,"cachedTokens":42922,"cacheWriteTokens":1505,"cost":0.0025411705000000003},"total":{"c…
+[ 20.6s] SESSION harness.input.settled {"inputId":"in-mxqlz7ha-j5qkh3i","operationId":"op-chat-mxqlz7ha-2","outcome":"completed"}
+[ 20.6s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlz7ha-2","status":"completed"}
+[ 20.6s] FACT turn.ended {"turnId":"op-chat-mxqlz7ha-2","outcome":"completed"} -> idle (changed)
+[ 20.6s] TURN ENDED {"text":"Not DONE. Command exited 137 (killed) before printing 1. Background tasks from before were also killed. Retry?"}
+[ 20.6s] REPORT {
+ "case": "list-stop",
+ "versions": {
+  "cli": "2.1.347 (Claude Code)",
+  "sdk": "0.3.347",
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-claude-code": "1.2.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packages": "the patched packages that Cogwork installs",
+ "liveTurn": "present",
+ "turn1": {
+  "text": "STARTED"
+ },
+ "turn2": {
+  "text": "Not DONE. Command exited 137 (killed) before printing 1. Background tasks from before were also killed. Retry?"
+ },
+ "moved": true,
+ "activity": "idle",
+ "background": [],
+ "lost": [],
+ "selfStartedTurns": 0,
+ "wakeTexts": [],
+ "framesWithNoTurn": 0,
+ "cliStarts": 1,
+ "session": {
+  "status": "idle",
+  "queuedTurns": 0,
+  "waitingInputs": 0,
+  "pendingWaits": 0,
+  "modelCalls": 2
+ },
+ "checks": "7 of 7 passed",
+ "failed": []
+}
+[ 20.6s] LIFECYCLE completed 421b3d32
+[ 22.2s] CHECK pass: after the stop of each item, no command of the probe runs (["b94m1aekv","bqwzaqqho"])
+[ 22.2s] FACT process.ended {"reason":"the CLI ended","exit":{"code":0,"signal":null}} -> idle
+[ 22.2s] PROCESS ENDED {"threadId":"thread-list-stop","reason":"the CLI ended","exit":{"code":0,"signal":null},"items":[]}
+[ 22.2s] RESULT PASSED: 8 of 8 checks

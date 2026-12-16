@@ -1,0 +1,29 @@
+[  0.5s] system/hook_started {"subtype":"hook_started","hook_id":"cd3cdb2b-9f62-4e88-ba04-f93b5c1344f7","hook_name":"SessionStart:startup","hook_event":"SessionStart","written_at":"2026-12-16T20:55:55.352Z"}
+[  2.3s] system/hook_response {"subtype":"hook_response","hook_id":"cd3cdb2b-9f62-4e88-ba04-f93b5c1344f7","hook_name":"SessionStart:startup","hook_event":"SessionStart","output":"","stdout":"","stderr":"","exit_code":0,"outcome":"success","written_at":"2026-12-16T20:55:57.093Z"}
+[  4.5s] system/init session=0a010db5-835d-4d94-a84b-9f8c180b3710 model=claude-haiku-5-5 permissionMode=bypassPermissions capabilities=["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","prompts_screened_v1","mcp_call_result_not_for_model_v1","mcp_call_soft_error_result_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","withdrawn_tools_v1","file_attachments_keep_existing_v1","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","get_usage_detached_v1","rewind_replaces_restart_v1","draft_activity_no_model_request_v1","lifecycle_idle_v1","comment_images_v1"] tools=["Task","Bash","CronCreate","CronDelete","CronList","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","Skill","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write","mcp__magic-patterns__ask_magicos","mcp__ma…
+[  6.0s] assistant parent=null [{"text":"READY"}]
+[  6.9s] result/success is_error=false turns=1 origin=undefined uuids=undefined result=READY
+[  6.9s] --- the first turn ended; tasks: [] ---
+[  6.9s] CALL setPermissionMode(plan)
+[  6.9s] setPermissionMode -> {"mode":"plan"}
+[  6.9s] system/status {"subtype":"status","status":null,"permissionMode":"plan","written_at":"2026-12-16T20:56:01.731Z"}
+[  8.4s] CALL setPermissionMode(default)
+[  8.4s] setPermissionMode -> {"mode":"default"}
+[  8.4s] system/status {"subtype":"status","status":null,"permissionMode":"default","written_at":"2026-12-16T20:56:03.234Z"}
+[ 10.0s] CALL setPermissionMode(acceptEdits)
+[ 10.1s] setPermissionMode -> {"mode":"acceptEdits"}
+[ 10.1s] system/status {"subtype":"status","status":null,"permissionMode":"acceptEdits","written_at":"2026-12-16T20:56:04.900Z"}
+[ 11.6s] CALL setPermissionMode(bypassPermissions)
+[ 11.6s] setPermissionMode -> {"mode":"bypassPermissions"}
+[ 11.6s] system/status {"subtype":"status","status":null,"permissionMode":"bypassPermissions","written_at":"2026-12-16T20:56:06.404Z"}
+[ 13.1s] SEND a second message in the same process
+[ 13.1s] system/init session=0a010db5-835d-4d94-a84b-9f8c180b3710 model=claude-haiku-5-5 permissionMode=bypassPermissions capabilities=["interrupt_receipt_v1","interrupt_cancel_queued_v1","interrupt_send_now_v1","interrupt_requeue_taken_v1","msg_lifecycle_v1","request_marker_lists_v1","ask_user_question_unanswered_v1","lifecycle_wakeup_source_v1","sdk_mcp_tools_list_changed","sdk_mcp_manifests","mcp_read_resource_v1","mcp_tool_ui_meta_v1","ui_surface_v1","prompts_screened_v1","mcp_call_result_not_for_model_v1","mcp_call_soft_error_result_v1","mcp_call_check_permissions_v1","voice_call_talk_line_v1","withdrawn_files_note_v2","withdrawn_tools_v1","file_attachments_keep_existing_v1","ui_pane_widget_v1","reload_plugins_refuse_if_busy_v1","get_usage_detached_v1","rewind_replaces_restart_v1","draft_activity_no_model_request_v1","lifecycle_idle_v1","comment_images_v1"] tools=["Task","Bash","CronCreate","CronDelete","CronList","Edit","EnterWorktree","ExitWorktree","ListAgents","Monitor","NotebookEdit","Read","ReportFindings","ScheduleWakeup","SendMessage","Skill","TaskStop","ToolSearch","WebFetch","WebSearch","Workflow","Write","mcp__magic-patterns__ask_magicos","mcp__ma…
+[ 14.2s] assistant parent=null [{"thinking":"…"}]
+[ 14.5s] assistant parent=null [{"tool_use":"Bash","id":"toolu_01PiWsy8cQu8v9vaYMteq8Wa","input":{"command":"echo hi > made.txt","description":"Write \"hi\" to made.txt in current directory"}}]
+[ 18.4s] user parent=null isSynthetic=undefined origin=undefined [{"tool_use_id":"toolu_01PiWsy8cQu8v9vaYMteq8Wa","type":"tool_result","content":"(Bash completed with no output)","is_error":false}]
+[ 19.2s] assistant parent=null [{"text":"DONE"}]
+[ 19.6s] result/success is_error=false turns=2 origin=undefined uuids=undefined result=DONE
+[ 53.1s] --- end: 2 result frames ---
+[ 53.2s] THE CLI PROCESS ENDED code=0 signal=null
+[ 53.2s] THE STREAM OF THE SDK ENDED
+[ 53.2s] pid of the CLI: 30662

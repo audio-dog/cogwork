@@ -1,0 +1,113 @@
+[  0.0s] case stop-after-steer, CLI 2.1.347 (Claude Code), SDK 0.3.347, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-lfSlo2, wire log /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/bg-claude-logs-M7y4ut/wire.log
+[  0.0s] SEND prompt: Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(8); print(1)'`. After it finishes,…
+[  0.0s] SESSION harness.ownership.changed {"epoch":1,"reason":"acquired"}
+[  0.0s] SESSION harness.input.accepted {"inputId":"in-mxqlywj3-jkomvak","op":"prompt","message":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(8); print(1)'`. After it finishes, run this exact shell …
+[  0.0s] SESSION harness.input.applied {"inputId":"in-mxqlywj3-jkomvak","operationId":"op-chat-mxqlywj3-1"}
+[  0.0s] SESSION harness.operation.started {"operationId":"op-chat-mxqlywj3-1","kind":"chat"}
+[  0.0s] FACT turn.started {"turnId":"op-chat-mxqlywj3-1"} -> working (changed)
+[  0.1s] SPAWN the CLI pid=6685
+[  0.1s] ADAPTER TURN {"threadId":"thread-stop-after-steer","runId":"op-chat-mxqlywj3-1","isWake":false,"tookSelfStartedTurn":false}
+[  2.1s] LIFECYCLE queued 98957da0
+[  2.1s] LIFECYCLE started 98957da0
+[  2.1s] STATUS {}
+[  2.8s] event TOOL_CALL_START Bash
+[  4.8s] SEND steer: New instruction: your last reply must be exactly one word, BRAVO.
+[  4.8s] SESSION harness.input.accepted {"inputId":"in-steer","op":"steer","message":"New instruction: your last reply must be exactly one word, BRAVO."}
+[  4.8s] SESSION harness.input.queued {"inputId":"in-steer","delivery":"steer"}
+[  4.8s] LIFECYCLE queued a7a4150c
+[ 17.2s] event TOOL_CALL_RESULT 1
+[ 17.2s] LIFECYCLE started a7a4150c
+[ 17.2s] the CLI took the steer
+[ 17.2s] SESSION harness.input.applied {"inputId":"in-steer","operationId":"op-chat-mxqlywj3-1"}
+[ 17.2s] STATUS {}
+[ 18.0s] event TOOL_CALL_START Bash
+[ 18.7s] STOP (a) the steers that the adapter gave up: []
+[ 18.7s] STOP (b) cancelInput: []
+[ 18.7s] SESSION harness.input.accepted {"inputId":"in-mxqlzayr-3uphsdb","op":"cancel"}
+[ 18.7s] SESSION harness.input.accepted {"inputId":"in-mxqlzayt-z9kgb68","op":"cancel"}
+[ 18.7s] SESSION harness.input.rejected {"inputId":"in-mxqlzayt-z9kgb68","reason":"not_running"}
+[ 18.7s] STOP (c) cancel: [{"operationId":"op-chat-mxqlywj3-1","status":"accepted"},{"operationId":"op-chat-mxqlz07t-2","status":"rejected"}]
+[ 18.7s] STOP (d) stopTask: []
+[ 18.7s] INTERRUPT receipt {"still_queued":[],"cancelled":[]}
+[ 18.7s] SESSION harness.input.settled {"inputId":"in-mxqlywj3-jkomvak","operationId":"op-chat-mxqlywj3-1","outcome":"aborted"}
+[ 18.7s] SESSION harness.input.settled {"inputId":"in-steer","operationId":"op-chat-mxqlywj3-1","outcome":"aborted"}
+[ 18.7s] SESSION harness.operation.finished {"operationId":"op-chat-mxqlywj3-1","status":"cancelled"}
+[ 18.7s] FACT turn.ended {"turnId":"op-chat-mxqlywj3-1","outcome":"cancelled"} -> idle (changed)
+[ 18.7s] TURN ENDED {"rejected":"Error: Cancelled."}
+[ 18.7s] TURN ENDED {"rejected":"Error: Cancelled."}
+[ 18.7s] steer settled {"inputId":"in-steer","operationId":"op-chat-mxqlywj3-1","outcome":"aborted"}
+[ 18.7s] LIFECYCLE cancelled a7a4150c
+[ 18.7s] LIFECYCLE cancelled 98957da0
+[ 24.7s] CHECK pass: the adapter had no steer to give up ([])
+[ 24.7s] CHECK pass: no input waited in the session ([])
+[ 24.7s] CHECK pass: the turn ended as cancelled ({"rejected":"Error: Cancelled."})
+[ 24.7s] CHECK pass: the steer is in the transcript: it was delivered ([{"role":"user","content":"Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(8); print(1)'`. After it…"},{"role":"user","content":"New instruction: your last reply must be exactly one word, BRAVO."}])
+[ 24.7s] CHECK pass: the steer did not run as a new turn after the Stop ({"role":"user","content":"New instruction: your last reply must be exactly one word, BRAVO."})
+[ 24.7s] REPORT {
+ "case": "stop-after-steer",
+ "versions": {
+  "cli": "2.1.347 (Claude Code)",
+  "sdk": "0.3.347",
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-claude-code": "1.2.0",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "packages": "the patched packages that Cogwork installs",
+ "liveTurn": "present",
+ "stop": {
+  "given": [],
+  "cancelled": [],
+  "receipts": [
+   {
+    "operationId": "op-chat-mxqlywj3-1",
+    "status": "accepted"
+   },
+   {
+    "operationId": "op-chat-mxqlz07t-2",
+    "status": "rejected"
+   }
+  ],
+  "items": [],
+  "ms": 3
+ },
+ "turn": {
+  "rejected": "Error: Cancelled."
+ },
+ "steerSettled": {
+  "inputId": "in-steer",
+  "operationId": "op-chat-mxqlywj3-1",
+  "outcome": "aborted"
+ },
+ "transcript": [
+  {
+   "role": "user",
+   "content": "Run this exact shell command with the Bash tool: `python3 -c 'import time; time.sleep(8); print(1)'`. After it…"
+  },
+  {
+   "role": "user",
+   "content": "New instruction: your last reply must be exactly one word, BRAVO."
+  }
+ ],
+ "activity": "idle",
+ "background": [],
+ "lost": [],
+ "selfStartedTurns": 0,
+ "wakeTexts": [],
+ "framesWithNoTurn": 0,
+ "cliStarts": 1,
+ "session": {
+  "status": "idle",
+  "queuedTurns": 0,
+  "waitingInputs": 0,
+  "pendingWaits": 0,
+  "modelCalls": 0
+ },
+ "checks": "5 of 5 passed",
+ "failed": []
+}
+[ 24.8s] FACT process.ended {"reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null}} -> idle
+[ 24.8s] PROCESS ENDED {"threadId":"thread-stop-after-steer","reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null},"items":[]}
+[ 24.8s] RESULT PASSED: 5 of 5 checks
