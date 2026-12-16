@@ -1,0 +1,27 @@
+docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md
+  s_75b1a6818d14a9::t_03c3733f526acf 75-78
+  s_75b1a6818d14a9::t_f05a34c9739886 126-128
+  s_75b1a6818d14a9::t_393b375be91210 13-14,19,102-108
+docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md
+  s_75b1a6818d14a9::t_755fc6c5b4da55 98-101
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_75b1a6818d14a9::t_d4d1d2f939ea80 27-32
+docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md
+  s_75b1a6818d14a9::t_e4771b23a91def 24-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aec7416a8785105b8d37920799573cdcc73770f6",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
