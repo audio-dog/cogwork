@@ -1,0 +1,28 @@
+packages/engine/vitest.oracle.config.ts
+  s_f1e2a0f78a6a49::t_a8206413c02a82 1-5
+packages/engine/src/trigger-to-run-owner.oracle.test.ts
+  s_f1e2a0f78a6a49::t_99bcba364d4d48 1-53,62-76
+  s_f1e2a0f78a6a49::t_ea5c31834d59f0 54-61
+packages/engine/src/trigger-to-run.oracle.test.ts
+  s_f1e2a0f78a6a49::t_b6d73942029f15 1-123
+packages/engine/src/trigger-to-run-oracle-parts.ts
+  s_f1e2a0f78a6a49::t_faf061e348f27a 1,92-93,96-98,100,173,182-191
+  s_f1e2a0f78a6a49::t_dcae3c19556a39 178-181
+  s_f1e2a0f78a6a49::t_ee6075e616c781 2-91,94-95,99,101-172,174-177,192-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "142313fbb73b409cd46540d63af0388a2bcf7748",
+  "prompts": {},
+  "sessions": {
+    "s_f1e2a0f78a6a49": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "81015639-124b-4f82-8333-4eb30ad1250a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
