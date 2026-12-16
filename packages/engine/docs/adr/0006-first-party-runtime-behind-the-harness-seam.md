@@ -1,5 +1,14 @@
 # The first-party agent runtime lives behind the harness seam
 
+> **Amendment (2026-12-16).** ADR
+> [0071](../../../../docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+> deletes the provider runner and the Owned tool set now: no shipped Workflow uses them, and the
+> rework changes the contract that a Harness adapter implements. The first-party runner stays a later
+> capability. It comes back as one more adapter of the `harness` package (ADR
+> [0070](../../../../docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)),
+> and that contract does not require a child process. During the rework nothing calls a provider API:
+> a Harness writes the title of a thread and the text of a commit.
+
 > **Amendment (2026-12-09).** ADR [0048](../../../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
 > changes the order. The chat runs on the external Harnesses first, and it does not wait for the
 > first-party runner. A Harness session is no longer second-class: t3code, which this ADR rejected as
