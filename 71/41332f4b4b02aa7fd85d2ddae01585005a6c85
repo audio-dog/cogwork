@@ -1,0 +1,20 @@
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_dfee137ec13a2b::t_c964159df94123 1-210,213-264
+  s_dfee137ec13a2b::t_5ad177dd2a6253 211-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7141332f4b4b02aa7fd85d2ddae01585005a6c85",
+  "prompts": {},
+  "sessions": {
+    "s_dfee137ec13a2b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5900ff35-a9d9-4fb2-9dfa-137082468547",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
