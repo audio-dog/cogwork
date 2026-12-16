@@ -8,6 +8,13 @@
   Harness switch).
 - **Builds on:** ADR
   [0048](./0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md).
+- **Amended by:** ADR
+  [0068](./0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md)
+  (2026-12-16). It decides the points that this ADR left to a design ticket: the selection, the
+  budget, the Tool and the delivery. It adds two cases that use the handoff: a native conversation
+  that is lost, and a rewind on a Harness with no call for it. The person sees a row above the
+  composer before the change, and one line in the timeline. A thread that goes back to an earlier
+  Harness resumes the Session of that Harness.
 - **Changes:** the glossary term **Harness switch** (`packages/engine/GLOSSARY-runs.md`). The entry
   has a dated note. The mechanism stays on `main` until the build ticket that replaces it closes.
 

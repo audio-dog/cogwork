@@ -31,6 +31,12 @@
   thread of a Run and a chat thread can point at one worktree folder, and Cogwork does not keep a
   Run and a chat turn apart. Worktree cleanup never deletes a branch, so a person can continue the
   thread of a Run after cleanup removed its folder.
+- **Amended by:** ADR
+  [0068](./0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md)
+  (2026-12-16). A thread still has one Session at a time, but it does not always get a new one when
+  the Harness changes: it can go back to an earlier Session of that Harness. A Session record has
+  two more values for why the Session started: a recovery of a lost native conversation, and a
+  rewind.
 - **Changes:** the glossary terms **Run**, **Run ledger**, **Session**, **Interrupted / crashed**,
   **Lineage** and **Replacement Run**. Each entry has a dated note. The mechanism stays on `main`
   until the build ticket that replaces it closes.
