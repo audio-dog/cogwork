@@ -10,13 +10,13 @@
   [0053](./0053-the-end-of-a-turn-is-not-the-end-of-the-work.md),
   [0055](./0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md),
   [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md),
-  [0058](./0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md) and
-  [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md).
+  [0058](./0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md),
+  [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md), 0068 and 0069.
 - **Amends:** ADR [0038](./0038-oxlint-and-oxfmt-replace-biome-and-official-rules-win.md) (the
   `import` plugin comes on for one rule), ADR 0061 (the place of the Harness interaction module and
   of its process record), ADR 0056 (the place of the Thread store), and ADR
   [0015](./0015-one-control-store-with-engine-owned-migrations.md) (the Data folder gets the process
-  record). Each one has a dated note.
+  record). ADRs 0068 and 0069 get the place of their new parts. Each one has a dated note.
 - **Not verified:** each check ran only on a small probe folder.
   [#1751](https://github.com/audio-dog/cogwork/issues/1751) builds the checks on the real
   configuration. The rule "the adapter contract does not require a child process" is an inference.
@@ -72,6 +72,10 @@ apps/
   activity, and the record of the processes that the module started. Of the workspace packages, it
   imports only `contracts`. So it cannot import the code of a Run, of a Claim, of a result or of the
   queue, which is all in the engine.
+- **The selection of a portable handoff is a pure function in `harness`,** and its delivery is one
+  call of the adapter contract (ADR
+  [0068](./0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md)).
+  The rule that selects a Session when the Harness of a thread changes is there too.
 - **An adapter package imports only `harness` and `contracts`.** What an adapter takes from the
   engine today comes to it as data through the contract. Each adapter package is made new, and the
   old package goes when its Harness moves.
@@ -95,13 +99,13 @@ A file name says its kind, and a test is next to its source.
 
 The modules are in five layers, and an import goes down only.
 
-| Layer   | Modules                                                                                                                                                                             |
-| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| top     | `cogwork-tools`, `performance`, `daemon`                                                                                                                                            |
-| vendors | `github`, `linear`, `slack`, `granola`                                                                                                                                              |
-| AFK     | `triggers`, `work-item-state`, `coordination`, `scheduler`, `runs`, `workflows`, `stacks`, `start-over`                                                                             |
-| chat    | `chat-queue`                                                                                                                                                                        |
-| base    | `sqlite`, `control-store`, `thread-store`, `threads`, `events`, `settings`, `projects`, `git`, `connections`, `plugins`, `mcp`, `issue-tracker`, `source-control`, `request-budget` |
+| Layer   | Modules                                                                                                                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| top     | `cogwork-tools`, `performance`, `daemon`                                                                                                                                                                |
+| vendors | `github`, `linear`, `slack`, `granola`                                                                                                                                                                  |
+| AFK     | `triggers`, `work-item-state`, `coordination`, `scheduler`, `runs`, `workflows`, `stacks`, `start-over`                                                                                                 |
+| chat    | `chat-queue`                                                                                                                                                                                            |
+| base    | `sqlite`, `control-store`, `thread-store`, `threads`, `events`, `settings`, `projects`, `harness-accounts`, `git`, `connections`, `plugins`, `mcp`, `issue-tracker`, `source-control`, `request-budget` |
 
 One table of modules is the authority for this list. It gives, for each module, the modules that it
 can import. A build ticket that adds or divides a module changes the table in the same pull request.
@@ -119,6 +123,9 @@ can import. A build ticket that adds or divides a module changes the table in th
 - **`thread-store` has its own `SqlClient` and `threads.db`.** `sqlite` holds one schema convergence
   for the Control store, the Thread store and the telemetry store. `harness` gets the Thread store
   as a service.
+- **`harness-accounts` holds the record of each Harness account and the checks of an account** (ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)).
+  The check itself is a call of the adapter contract.
 - **The process record is one file at the root of the Data folder.** The next boot needs it, so it
   is a record and not cache.
 - **The Skills that Cogwork ships are files in the engine package,** in place of the

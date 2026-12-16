@@ -95,6 +95,10 @@ The working folder and the environment are in ADR 0061.
 - **The provider runner goes now,** with the Owned tool set, Path confinement, the Worktree sandbox,
   the three provider packages, and the sign-in for a provider API key. It comes back with the owned
   runtime, as one more adapter of the `harness` package (ADR 0070).
+- **The second Claude Code runner, for Ramp Router, goes.** A Harness account with environment
+  variables replaces it (ADR
+  [0069](./0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md)),
+  so Claude Code through Ramp Router stays possible.
 - **Each use of the Permission profile as a key goes.** The time limit of a Run and the selection
   of the checkout have their own decisions (ADRs 0065 and 0060), and the loop budget goes with the
   provider runner.

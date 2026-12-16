@@ -24,6 +24,12 @@
 - **Not verified:** no part of this decision ran. Each call of a Harness was read in its types or in
   its schema. [#1744](https://github.com/audio-dog/cogwork/issues/1744) runs them before the build
   depends on them.
+- **Amended by:** ADR
+  [0070](./0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)
+  (2026-12-16). The selection of a handoff is a pure function in the package `harness`, and the
+  delivery is one call of the contract that a Harness adapter implements. `session-choice.ts` and
+  `resume-policy.ts` of `main` go: only tests call them, and the rule that selects a Session is new
+  code in `harness`.
 
 ## Context
 
