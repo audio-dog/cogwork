@@ -1,0 +1,21 @@
+docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md
+  s_e86721f46e3a21::t_6bbf8eee8c2541 194-196
+  s_e86721f46e3a21::t_100cec11fb1e30 1-20,23-193,197-204
+  s_e86721f46e3a21::t_595f51c6d919a4 21-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "97a9f56e1d2c159974594a04c384c8dcf642b21c",
+  "prompts": {},
+  "sessions": {
+    "s_e86721f46e3a21": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "09c6261f-ad2d-4301-b5c3-c4920a3122b7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
