@@ -1,0 +1,22 @@
+docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md
+  s_becbb65cef3701::t_674c45294e0006 190
+  s_becbb65cef3701::t_c2c6bf92bbd10d 51-53
+  s_becbb65cef3701::t_d9138fa9bfde72 162-163,165
+  s_becbb65cef3701::t_706cee28030d04 142-144
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5de57caf0dbdab52a545acb28a0cee74633086a",
+  "prompts": {},
+  "sessions": {
+    "s_becbb65cef3701": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3e5005b9-5afa-4494-8df7-989c50011418",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
