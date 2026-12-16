@@ -1,0 +1,25 @@
+packages/engine/src/trigger-to-run-owner.prop.test.ts
+  s_f1e2a0f78a6a49::t_dcae3c19556a39 6
+  s_f1e2a0f78a6a49::t_45e77f73fc5f8f 1-5,7-23
+packages/engine/src/trigger-to-run-history-schema.ts
+  s_f1e2a0f78a6a49::t_b9b95b244fdaa6 1-22
+packages/engine/src/trigger-to-run.prop.test.ts
+  s_f1e2a0f78a6a49::t_25c154d0cb01c5 1-5,7-44
+  s_f1e2a0f78a6a49::t_dcae3c19556a39 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "34f522a74be484355a1c69b4c80bcef5b4867d84",
+  "prompts": {},
+  "sessions": {
+    "s_f1e2a0f78a6a49": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "81015639-124b-4f82-8333-4eb30ad1250a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
