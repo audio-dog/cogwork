@@ -1,0 +1,23 @@
+docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md
+  s_75b1a6818d14a9::t_2943f21a49cabf 111
+  s_75b1a6818d14a9::t_072576c7b411ee 43-44
+  s_75b1a6818d14a9::t_0d8ff3038dca26 78-79
+  s_75b1a6818d14a9::t_8bd5cc8a932fc6 1-42,45-77,80-97,101-110,112-144
+  s_75b1a6818d14a9::t_3af34f5b1f1e36 98-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e2073f9cad63ff965ed10961e4073cab93dd2c7",
+  "prompts": {},
+  "sessions": {
+    "s_75b1a6818d14a9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "370eb68c-4aa2-48b9-869f-a3ffa60407dc",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
