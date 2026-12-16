@@ -10,6 +10,17 @@
         "--no-page-id-routing"
       ],
       "env": {}
+    },
+    "cogwork-instance": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.16.0",
+        "--browser-url",
+        "http://127.0.0.1:9334",
+        "--no-page-id-routing"
+      ],
+      "env": {}
     }
   }
 }
