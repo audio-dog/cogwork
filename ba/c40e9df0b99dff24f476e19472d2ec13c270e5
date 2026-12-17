@@ -1,0 +1,29 @@
+docs/research/cogwork-tool-endpoint-probes/cursor/real-cursor.mjs
+  s_61a1d5cf93681a::t_9e8f54ed936bd5 11,19,30
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-time.mjs
+  s_61a1d5cf93681a::t_9e8f54ed936bd5 67-71
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-route-t.mjs
+  s_61a1d5cf93681a::t_74beddeb69caca 1-262
+docs/research/cogwork-tool-endpoint-probes/cursor/harness-process.mjs
+  s_61a1d5cf93681a::t_9e8f54ed936bd5 54-55,63-65,97-110,113,116,147-151,253
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-permission.mjs
+  s_61a1d5cf93681a::t_74beddeb69caca 36-37,42,44,47-51,54-64,79-80
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-daemon.mjs
+  s_61a1d5cf93681a::t_9e8f54ed936bd5 13,30,152-153,156,158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bac40e9df0b99dff24f476e19472d2ec13c270e5",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
