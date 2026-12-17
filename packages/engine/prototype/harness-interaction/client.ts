@@ -4,10 +4,12 @@ import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { appendFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const here = import.meta.dirname;
 const repo = join(here, "..", "..", "..", "..");
-const tsx = join(repo, "node_modules", ".bin", "tsx");
+// Not `.bin/tsx`: it forks, and a SIGKILL of a case would reach the wrapper and miss the daemon.
+const tsxLoader = pathToFileURL(join(repo, "node_modules", "tsx", "dist", "esm", "index.mjs")).href;
 
 export const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -48,7 +50,7 @@ export class Daemon {
   }
 
   static start(dataDir: string, log: CaseLog, env: Record<string, string> = {}) {
-    const child = spawn(tsx, [join(here, "daemon.ts"), dataDir], {
+    const child = spawn(process.execPath, ["--import", tsxLoader, join(here, "daemon.ts"), dataDir], {
       cwd: here,
       env: { ...process.env, ...env },
       stdio: ["pipe", "pipe", "pipe"],

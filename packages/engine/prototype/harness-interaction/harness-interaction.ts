@@ -144,7 +144,7 @@ export const make = Effect.gen(function* () {
       stopped.push({ threadId, pid: record.pid, wasAlive });
     }
     records.clear();
-    const page: any = yield* Effect.promise(() => host.sessions.list({ includeArchived: true } as never));
+    const page: any = yield* Effect.promise(() => host.sessions.list({ withArchived: true }));
     const threads: Array<unknown> = [];
     for (const entry of (page.entries ?? page.items ?? []) as Array<any>) {
       if (entry.metadata?.hasProcess !== true) continue;
