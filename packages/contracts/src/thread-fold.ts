@@ -384,7 +384,10 @@ export function makeThreadFold() {
       reduce((reduced) => ({ ...reduced, cursor: event.cursor }));
     },
     timeline: (): ThreadTimeline => ({
-      messages: cell.processor.getMessages().map(withChildTimes),
+      messages: cell.processor
+        .getMessages()
+        .filter(({ parts }) => parts.length > 0)
+        .map(withChildTimes),
       pendingInputs: [...cell.reduced.accepted.values()],
       failedInputs: cell.reduced.failedInputs,
       steerMessageIds: cell.reduced.steerMessageIds,

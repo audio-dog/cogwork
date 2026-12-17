@@ -60,8 +60,7 @@ import { httpClientLayer as slackClientLayer } from "./slack-client";
 import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
-import * as ThreadIndexStore from "./thread-index-store";
-import * as ThreadLogStore from "./thread-log-store";
+import * as ThreadStore from "./thread-store";
 import * as ThreadStream from "./thread-stream";
 import { layer as toolGateLayer } from "./tool-gate";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
@@ -143,11 +142,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   });
   const workflowArtifacts = workflowArtifactStoreLayer.pipe(Layer.provide(controlStore));
   const threadStream = ThreadStream.layer.pipe(
-    Layer.provide(
-      Layer.mergeAll(ThreadLogStore.layer, ThreadIndexStore.layer).pipe(
-        Layer.provide(ThreadLogStore.listenersLayer),
-      ),
-    ),
+    Layer.provide(ThreadStore.layer),
     Layer.provide(adapters.threadHarness),
     Layer.provide(controlStore),
   );

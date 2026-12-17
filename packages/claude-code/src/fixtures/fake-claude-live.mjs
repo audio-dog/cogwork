@@ -11,6 +11,10 @@ const valueAfter = (flag) => {
   const index = process.argv.indexOf(flag);
   return index === -1 ? null : (process.argv.at(index + 1) ?? null);
 };
+// The real CLI gives each message and each tool call an id that no other one has. A thread has one
+// CLI process for each turn, so the ids of this fake have the process id.
+const idOf = (kind, turnNumber) => `${kind}-${process.pid}-${turnNumber}`;
+
 const write = (event) => process.stdout.write(`${JSON.stringify(event)}\n`);
 
 const stdinLines = createInterface({ input: process.stdin })[Symbol.asyncIterator]();
@@ -53,11 +57,11 @@ const permissionToolResult = async (toolName, input) => {
 };
 
 const toolCallUntilSteer = async (turnNumber) => {
-  const toolUseId = `tool-${turnNumber}`;
+  const toolUseId = idOf("tool", turnNumber);
   write({
     type: "assistant",
     message: {
-      id: `assistant-tool-${turnNumber}`,
+      id: idOf("assistant-tool", turnNumber),
       content: [{ type: "tool_use", id: toolUseId, name: "Bash", input: { command: "sleep 12" } }],
     },
     parent_tool_use_id: null,
@@ -93,7 +97,7 @@ const streamEvent = (event) => write({ type: "stream_event", event, parent_tool_
 // lines, and then the complete `assistant` message with the same message id.
 const slowReply = async (turnNumber) => {
   const body = slowWords.join(" ");
-  streamEvent({ type: "message_start", message: { id: `assistant-${turnNumber}` } });
+  streamEvent({ type: "message_start", message: { id: idOf("assistant", turnNumber) } });
   streamEvent({ type: "content_block_start", index: 0, content_block: { type: "text", text: "" } });
   for (const part of [`turn ${turnNumber}:`, ...slowWords.map((word) => ` ${word}`)]) {
     streamEvent({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: part } });
@@ -101,6 +105,28 @@ const slowReply = async (turnNumber) => {
   }
   streamEvent({ type: "content_block_stop", index: 0 });
   return body;
+};
+
+const thought = "The person wants a short reply.";
+
+// A reply with a thinking block before its text, as the real CLI streams it.
+const thinkFirst = (turnNumber) => {
+  streamEvent({ type: "message_start", message: { id: idOf("assistant", turnNumber) } });
+  streamEvent({ type: "content_block_start", index: 0, content_block: { type: "thinking", thinking: "" } });
+  streamEvent({
+    type: "content_block_delta",
+    index: 0,
+    delta: { type: "thinking_delta", thinking: thought },
+  });
+  streamEvent({ type: "content_block_stop", index: 0 });
+  streamEvent({ type: "content_block_start", index: 1, content_block: { type: "text", text: "" } });
+  streamEvent({
+    type: "content_block_delta",
+    index: 1,
+    delta: { type: "text_delta", text: `turn ${turnNumber}: thought` },
+  });
+  streamEvent({ type: "content_block_stop", index: 1 });
+  return "thought";
 };
 
 const noMessageAfterReply = () => null;
@@ -111,7 +137,20 @@ const turnsByPromptWord = [
   { word: "QUESTION", reply: question, messageAfterReply: noMessageAfterReply },
   { word: "REPLY-UNTIL-STEER", reply: () => "replied", messageAfterReply: readMessage },
   { word: "SLOW-REPLY", reply: slowReply, messageAfterReply: noMessageAfterReply },
+  { word: "THINK-FIRST", reply: thinkFirst, messageAfterReply: noMessageAfterReply },
 ];
+
+const runErrorWord = "RUN-ERROR";
+
+// The adapter gives a later turn of a thread the full conversation as one prompt. The word of the
+// last message is the one nearest to the end.
+const turnOf = (prompt) => {
+  const [last] = [...turnsByPromptWord, { word: runErrorWord }]
+    .map((turn) => ({ turn, at: prompt.lastIndexOf(turn.word) }))
+    .filter(({ at }) => at !== -1)
+    .toSorted((left, right) => right.at - left.at);
+  return last?.turn ?? turnThatRepeats(prompt);
+};
 
 const turnThatRepeats = (prompt) => ({
   reply: () => `heard=${prompt}`,
@@ -128,12 +167,16 @@ const runTurns = async (turnNumber, prompt) => {
     tools: ["Bash", "AskUserQuestion"],
   });
   putIntoTurn(prompt);
-  const { reply, messageAfterReply } =
-    turnsByPromptWord.find(({ word }) => prompt.includes(word)) ?? turnThatRepeats(prompt);
+  const { word, reply, messageAfterReply } = turnOf(prompt);
+  if (word === runErrorWord) {
+    write({ type: "result", subtype: "error_during_execution", errors: ["The fake run failed."] });
+    await runTurns(turnNumber + 1, await readMessage());
+    return;
+  }
   const text = `turn ${turnNumber}: ${await reply(turnNumber)}`;
   write({
     type: "assistant",
-    message: { id: `assistant-${turnNumber}`, content: [{ type: "text", text }] },
+    message: { id: idOf("assistant", turnNumber), content: [{ type: "text", text }] },
     parent_tool_use_id: null,
   });
   const lateMessage = await messageAfterReply();

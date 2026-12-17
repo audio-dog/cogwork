@@ -18,8 +18,7 @@ import * as Stream from "effect/Stream";
 
 import { bootControlStoreLayer } from "./control-store";
 import { streamAdapter } from "./testing/scripted-adapter";
-import * as ThreadIndexStore from "./thread-index-store";
-import * as ThreadLogStore from "./thread-log-store";
+import * as ThreadStore from "./thread-store";
 import * as ThreadStream from "./thread-stream";
 
 export const thread = ThreadId.make("thread-1");
@@ -134,14 +133,10 @@ export const harnessLayer = (model: ScriptedModel) =>
       defineHarness({ name: "cogwork/scripted", adapter: model.adapter, plugins: () => [plugin] }),
   });
 
-const storesLayer = Layer.mergeAll(ThreadLogStore.layer, ThreadIndexStore.layer).pipe(
-  Layer.provide(ThreadLogStore.listenersLayer),
-);
-
 export const threadStreamLayer = (storePath: string, model: ScriptedModel) =>
   ThreadStream.layer.pipe(
     Layer.provide(harnessLayer(model)),
-    Layer.provide(storesLayer),
+    Layer.provide(ThreadStore.layer),
     Layer.provideMerge(bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` })),
     Layer.provide(NodeServices.layer),
   );
