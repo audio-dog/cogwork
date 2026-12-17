@@ -17,8 +17,10 @@ const check = (passed, fact, detail) => {
 };
 
 const names = (listed) => listed.message.result.tools.map((tool) => tool.name).toSorted();
+const valueOf = (answer) => JSON.parse(answer.message.result.content[0].text);
 const base = [
   "thread-read",
+  "thread-attachment",
   "thread-mark",
   "thread-start",
   "wait-seconds",
@@ -67,7 +69,11 @@ check(
   { claude: names(claudeList), codex: names(codexList) },
 );
 const read = claudeList.message.result.tools.find((tool) => tool.name === "thread-read");
-check(read.annotations.readOnlyHint === true, "a Tool sends its annotations and its two schemas", read);
+check(
+  read.annotations.readOnlyHint === true && read.outputSchema === undefined,
+  "a Tool sends its annotations and its input schema, and no output schema",
+  read,
+);
 const empty = claudeList.message.result.tools.find((tool) => tool.name === "fail-with-retry");
 check(empty.inputSchema.type === "object", "a Tool with no input is in the list", empty.inputSchema);
 
@@ -75,8 +81,8 @@ check(empty.inputSchema.type === "object", "a Tool with no input is in the list"
 const readByClaude = await claude.call("thread-read", { thread: "thread-9" });
 const readByCodex = await codex.call("thread-read", { thread: "thread-9" });
 check(
-  readByClaude.message.result.structuredContent.calledBy === "thread-claude (claude)" &&
-    readByCodex.message.result.structuredContent.calledBy === "thread-codex (codex)",
+  valueOf(readByClaude).calledBy === "thread-claude (claude)" &&
+    valueOf(readByCodex).calledBy === "thread-codex (codex)",
   "the handler gets the thread of the caller as a service",
   [readByClaude.message.result, readByCodex.message.result],
 );
@@ -92,11 +98,12 @@ for (const protocolVersion of ["2025-11-25", "2025-06-18", "2025-03-26", "2024-1
   const session = mcpSession({ url, token: claudeToken, protocolVersion });
   const negotiated = (await session.open()).message.result.protocolVersion;
   const wrong = await session.call("thread-mark", { mark: "later", extra: 1 });
-  // Protocols before 2025-06-18 have no structured content: the agent gets the text only.
   const text = wrong.message.result?.content?.[0]?.text ?? "{}";
   check(
-    wrong.message.result?.isError === true && JSON.parse(text).reason === "wrong-input",
-    `wrong input gives a result with isError on protocol ${negotiated} (structured content: ${wrong.message.result?.structuredContent === undefined ? "no" : "yes"})`,
+    wrong.message.result?.isError === true &&
+      wrong.message.result.structuredContent === undefined &&
+      JSON.parse(text).reason === "wrong-input",
+    `wrong input gives a result with isError and text only on protocol ${negotiated}`,
     wrong.message.result ?? wrong.message.error,
   );
 }
@@ -105,10 +112,20 @@ for (const protocolVersion of ["2025-11-25", "2025-06-18", "2025-03-26", "2024-1
 const failure = await claude.call("fail-with-retry", {});
 check(
   failure.message.result.isError === true &&
-    failure.message.result.structuredContent.retryAfterSeconds === 120 &&
-    failure.message.result.content[0].text === JSON.stringify(failure.message.result.structuredContent),
-  "a Tool failure has the same content as text and as structured content",
+    failure.message.result.structuredContent === undefined &&
+    valueOf(failure).reason === "rate-limited" &&
+    valueOf(failure).retryAfterSeconds === 120,
+  "a Tool failure is text only, with the reason and the retry time",
   failure.message.result,
+);
+
+// --- PH-24: an image as a result ---
+const attachment = await claude.call("thread-attachment", { attachment: "a-1" });
+check(
+  attachment.message.result.structuredContent === undefined &&
+    attachment.message.result.content.map((part) => part.type).join() === "text,image",
+  "a result with an image has one text part and one image part, and no structured content",
+  attachment.message.result.content.map(({ type, mimeType, text }) => ({ type, mimeType, text })),
 );
 
 // --- Case 8: a second call with the same call id ---
@@ -122,11 +139,11 @@ const third = await claude.call(
 );
 const { started } = await daemon.state();
 check(
-  first.message.result.structuredContent.started === second.message.result.structuredContent.started &&
-    third.message.result.structuredContent.started !== first.message.result.structuredContent.started &&
+  valueOf(first).started === valueOf(second).started &&
+    valueOf(third).started !== valueOf(first).started &&
     started.length === 2,
   "a second call with the same call id gets the first result, and the Tool runs one time",
-  { first: first.message.result.structuredContent, second: second.message.result.structuredContent, started },
+  { first: valueOf(first), second: valueOf(second), started },
 );
 const secondSession = mcpSession({ url, token: codexToken });
 await secondSession.open();
@@ -136,8 +153,7 @@ const [inFirstSession, inSecondSession] = await Promise.all([
   secondSession.call("thread-start", { prompt: "two" }, sameId),
 ]);
 check(
-  inFirstSession.message.result.structuredContent.started ===
-    inSecondSession.message.result.structuredContent.started,
+  valueOf(inFirstSession).started === valueOf(inSecondSession).started,
   "two calls with the same call id at the same time, in two sessions of one thread, run the Tool one time",
 );
 

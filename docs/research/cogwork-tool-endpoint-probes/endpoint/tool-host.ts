@@ -31,7 +31,6 @@ export interface ToolDescriptor {
   readonly name: string;
   readonly description: string;
   readonly inputSchema: Record<string, unknown>;
-  readonly outputSchema: Record<string, unknown>;
   readonly annotations: ToolAnnotations;
 }
 
@@ -98,24 +97,12 @@ const describe = (tool: CogworkTool<unknown>): ToolDescriptor => ({
   name: tool.name,
   description: tool.description,
   inputSchema: jsonSchemaOf(tool.input),
-  outputSchema: jsonSchemaOf(tool.result),
   annotations: tool.annotations,
 });
 
-// An absent field must be absent in the structured content: `effect/ai` answers "Internal error"
-// for a result that has a key with the value `undefined`.
 const failed = ({ reason, cause, reached, retryAfterSeconds, issues }: ToolFailure, handling: Handling) =>
   Effect.succeed({
-    outcome: {
-      ok: false,
-      failure: {
-        reason,
-        cause,
-        reached,
-        ...(retryAfterSeconds === undefined ? {} : { retryAfterSeconds }),
-        ...(issues === undefined ? {} : { issues }),
-      },
-    } as ToolOutcome,
+    outcome: { ok: false, failure: { reason, cause, reached, retryAfterSeconds, issues } } as ToolOutcome,
     handling,
   });
 

@@ -65,7 +65,6 @@ const toMcpTool = (tool: ToolDescriptor) =>
     name: tool.name,
     description: tool.description,
     inputSchema: { type: "object", ...tool.inputSchema },
-    outputSchema: tool.outputSchema,
     annotations: {
       readOnlyHint: tool.annotations.readOnly,
       destructiveHint: tool.annotations.destructive,
@@ -74,19 +73,17 @@ const toMcpTool = (tool: ToolDescriptor) =>
     },
   });
 
-// A Harness can show the agent the text only or the structured content only, so the two are equal.
-const toCallToolResult = (outcome: ToolOutcome) => {
-  const structuredContent = outcome.ok ? outcome.value : outcome.failure;
-  const images = outcome.ok ? outcome.images : [];
-  return new McpSchema.CallToolResult({
+// The result has no `structuredContent`, and the Tool list has no `outputSchema`. With them,
+// `@cursor/sdk` replaces a Tool failure with its own schema error, and Codex gives the model the
+// structured content only, so an image does not reach the agent.
+const toCallToolResult = (outcome: ToolOutcome) =>
+  new McpSchema.CallToolResult({
     isError: !outcome.ok,
-    structuredContent,
     content: [
-      { type: "text", text: JSON.stringify(structuredContent) },
-      ...images.map((image) => ({ type: "image" as const, ...image })),
+      { type: "text", text: JSON.stringify(outcome.ok ? outcome.value : outcome.failure) },
+      ...(outcome.ok ? outcome.images : []).map((image) => ({ type: "image" as const, ...image })),
     ],
   });
-};
 
 const tools = Layer.unwrap(
   Effect.gen(function* () {
