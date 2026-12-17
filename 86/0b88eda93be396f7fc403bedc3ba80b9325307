@@ -1,0 +1,51 @@
+docs/research/cogwork-tool-endpoint-probes/cursor/cursor-sdk-child.mjs
+  s_61a1d5cf93681a::t_ec1a902dc57f40 1-280
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-daemon.mjs
+  s_61a1d5cf93681a::t_da45d25874bc43 1-189
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-calls.mjs
+  s_61a1d5cf93681a::t_ec1a902dc57f40 1-252
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-time.mjs
+  s_61a1d5cf93681a::t_db63ea0f6611ab 1-138
+docs/research/cogwork-tool-endpoint-probes/cursor/real-cursor.mjs
+  s_61a1d5cf93681a::t_da45d25874bc43 1-38
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-permission.mjs
+  s_61a1d5cf93681a::t_c9121e111180f1 20
+  s_61a1d5cf93681a::t_db63ea0f6611ab 1-19,21-108
+docs/research/cogwork-tool-endpoint-probes/cursor/harness-process.mjs
+  s_61a1d5cf93681a::t_1aadc85fc64b27 1-28,30-39,41-43,45-52,55-56,58-84,87-250
+  s_61a1d5cf93681a::t_ec1a902dc57f40 29,40,44,53-54,57,85-86
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-entry.mjs
+  s_61a1d5cf93681a::t_38857281cd3d09 59,81,143,145-158
+  s_61a1d5cf93681a::t_fb74f98a9ec00b 1-58,60-80,82-142,144,159-165
+docs/research/cogwork-tool-endpoint-probes/cursor/wire-proxy.mjs
+  s_61a1d5cf93681a::t_ec1a902dc57f40 9-11,34,37,122
+  s_61a1d5cf93681a::t_1aadc85fc64b27 1-8,12-33,35-36,38-121,123-175
+docs/research/cogwork-tool-endpoint-probes/cursor/case-parts.mjs
+  s_61a1d5cf93681a::t_35b47b888811dc 1-69
+docs/research/cogwork-tool-endpoint-probes/cursor/cases-token.mjs
+  s_61a1d5cf93681a::t_843d382bdbf28f 1-154
+docs/research/cogwork-tool-endpoint-probes/cursor/cursor-child-connection.mjs
+  s_61a1d5cf93681a::t_8ad5e1fbd852d8 1-170
+docs/research/cogwork-tool-endpoint-probes/cursor/cursor-credential.mjs
+  s_61a1d5cf93681a::t_8fccfbecdb9f55 1-204
+docs/research/cogwork-tool-endpoint-probes/cursor/package.json
+  s_61a1d5cf93681a::t_fe873a4c274f6c 1-11
+docs/research/cogwork-tool-endpoint-probes/cursor/probe-kit.mjs
+  s_61a1d5cf93681a::t_61574e3fea95fa 1-197
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "860b88eda93be396f7fc403bedc3ba80b9325307",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
