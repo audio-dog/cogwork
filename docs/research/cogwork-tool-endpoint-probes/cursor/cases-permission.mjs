@@ -33,18 +33,35 @@ const permission = (name, { route, autoReview, approve = false, outsideWrite = f
     );
     const turn = await harnessProcess.turn(
       `Call ${toolWords(route, "thread-read")} with thread \`t-9\`. Then call ${toolWords(route, "thread-mark")} with mark \`wait\`. ` +
-        "Reply with two lines: `TITLE: <the title>` and `MARK: <the mark>`. If a call fails, write the exact text of the error in its line.",
+        `Then call ${toolWords(route, "outside-write")} with text \`probe\`. Call each tool one time only. ` +
+        "Reply with three lines: `TITLE: <the title>`, `MARK: <the mark>` and `WRITTEN: <the written value>`. If a call fails, write the exact text of the error in its line.",
       { label: "1", timeoutMs: 150_000 },
     );
     const read = callsTo(turn, "thread-read")[0];
     const mark = callsTo(turn, "thread-mark")[0];
+    const write = callsTo(turn, "outside-write")[0];
     const records = await logRecords(context, thread);
+    const ran = (tool) => records.some((record) => record.tool === tool && record.handling === "ran");
     log("EACH REQUEST THAT `onToolApproval` GOT:", harnessProcess.approvals);
     check(
-      read?.result?.status === "success" && mark?.result?.status === "success" && records.length === 2,
-      "the two calls passed, and the Tool host ran them",
+      read?.result?.status === "success" &&
+        mark?.result?.status === "success" &&
+        ran("thread-read") &&
+        ran("thread-mark"),
+      "the read-only call and the call that sets a state passed, and the Tool host ran them",
       [resultTextOf(read), resultTextOf(mark)],
     );
+    // `outside-write` is destructive and open-world. On route M with Auto-review, the reviewer of Cursor decides.
+    const writeFact = `the destructive, open-world Tool \`outside-write\` ${ran("outside-write") ? "ran" : "did not run"}`;
+    log(`FACT ${writeFact}:`, resultTextOf(write));
+    check(
+      (write?.result?.status === "success") === ran("outside-write"),
+      "the result of `outside-write` in the SDK update agrees with the Tool host",
+      resultTextOf(write),
+    );
+    if (route === "T" || approve) {
+      check(ran("outside-write"), "`outside-write` ran: a custom tool, or a call that the handler approves");
+    }
     // With Auto-review on, the reviewer of Cursor approves these two calls, and the SDK does not ask the handler.
     if (approve && !autoReview) {
       check(
@@ -59,7 +76,8 @@ const permission = (name, { route, autoReview, approve = false, outsideWrite = f
       sandbox: true,
       autoReview,
       onToolApproval: approve,
-      results: [resultTextOf(read), resultTextOf(mark)],
+      results: [resultTextOf(read), resultTextOf(mark), resultTextOf(write)],
+      outsideWriteRan: ran("outside-write"),
       approvals: harnessProcess.approvals.map(
         (request) =>
           `${request.kind} ${request.serverName ?? ""}/${request.toolName ?? ""} -> ${request.approved ? "approved" : "rejected"}`,

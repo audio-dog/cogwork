@@ -51,7 +51,8 @@ function customToolResultOf({ content, isError }, failureAs) {
  *   the settings of the SDK (the default follows the route). `approveMcpServers`: case C7.
  *   `agentId`: resume this SDK agent. `entry: false`: route M with no `mcpServers` entry.
  *   `wire`: put the recording proxy between the SDK and the endpoint. `progressEverySeconds`: the
- *   stand-in of the proxy for a change to the endpoint.
+ *   stand-in of the proxy for a change to the endpoint. `giveTools: false`: route T with no
+ *   custom tool.
  */
 export async function openProcess(context, options) {
   const { route, thread, tools, agentId, approveMcpServers, wire, progressEverySeconds } = options;
@@ -59,7 +60,9 @@ export async function openProcess(context, options) {
   const autoReview = options.autoReview ?? false;
   const processId = `cursor-child-${++processCount}`;
   // One token for one Harness process.
-  const token = secret(await context.control.issue({ thread, harness: "cursor", process: processId, tools }));
+  const issueToken = async () =>
+    secret(await context.control.issue({ thread, harness: "cursor", process: processId, tools }));
+  const token = await issueToken();
   log(`PROCESS ${processId}: route ${route}, thread ${thread}, the grant has ${json(tools)}`);
   const self = {
     route,
@@ -91,13 +94,26 @@ export async function openProcess(context, options) {
     entry = cogworkEntry(self.proxy?.origin ?? context.origin, token);
     log("ENTRY mcpServers =", cogworkEntry(self.proxy?.origin ?? context.origin, "(token)"));
   }
+  const openAdapterSession = async () => {
+    self.adapterSession = mcpSession({
+      url: `${context.origin}/mcp`,
+      token: self.token,
+      name: "cogwork-cursor-adapter",
+    });
+    return self.adapterSession.open();
+  };
+  /** Route T, after the daemon started again: a new token for the adapter. The child does not change. */
+  self.renewToken = async () => {
+    self.token = await issueToken();
+    await openAdapterSession();
+    log(`ADAPTER ${processId}: a new token and a new MCP session. The child is the same.`);
+  };
   if (route === "T") {
     // The adapter reads the Tool list of the thread with the token of the thread.
-    self.adapterSession = mcpSession({ url: `${context.origin}/mcp`, token, name: "cogwork-cursor-adapter" });
-    const opened = await self.adapterSession.open();
+    const opened = await openAdapterSession();
     const listed = await self.adapterSession.list();
     self.listedTools = listed.message.result.tools;
-    customTools = self.listedTools.map(customToolOf);
+    customTools = options.giveTools === false ? [] : self.listedTools.map(customToolOf);
     log(
       `ADAPTER tools/list (protocol ${opened.message.result.protocolVersion}): ` +
         json(self.listedTools.map((tool) => tool.name)),
@@ -128,7 +144,11 @@ export async function openProcess(context, options) {
     // The Tool host reads the call id of a Cursor thread from this key.
     const meta = { "cogwork/callId": toolCallId };
     const startedAt = Date.now();
-    const answer = await self.adapterSession.call(name, args, meta);
+    const answer = await self.adapterSession.call(name, args, meta).catch((error) => {
+      const cause = error?.cause?.code ?? error?.cause?.message ?? error?.message;
+      log(`ADAPTER tools/call ${name} -> no answer after ${Date.now() - startedAt} ms: ${cause}`);
+      throw new Error(`Cogwork could not run ${name}: the daemon does not answer (${cause}).`);
+    });
     log(
       `ADAPTER tools/call ${name} -> HTTP ${answer.status} after ${Date.now() - startedAt} ms, result =`,
       answer.message?.result ?? answer.message,
@@ -230,7 +250,7 @@ export async function openProcess(context, options) {
     if (isClosed) return;
     isClosed = true;
     await connection.close();
-    await context.control.revoke(token).catch(() => undefined);
+    await context.control.revoke(self.token).catch(() => undefined);
     await self.proxy?.close();
     log(`PROCESS ${processId}: ended, and its token is revoked`);
   };

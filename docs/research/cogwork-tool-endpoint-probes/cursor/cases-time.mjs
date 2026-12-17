@@ -64,6 +64,11 @@ const wait = (name, route, seconds, { wire = false, progressEverySeconds, expect
     } else {
       check(passed, `the call of ${seconds} s passed, and the agent got the result`, facts.firstCall);
       check(turn.text.includes(`WAITED: ${seconds}`), "the agent reads the result");
+      check(
+        records[0]?.input?.seconds === seconds,
+        "the Tool host got `seconds` as a JSON number",
+        records[0]?.input,
+      );
     }
     return facts;
   });

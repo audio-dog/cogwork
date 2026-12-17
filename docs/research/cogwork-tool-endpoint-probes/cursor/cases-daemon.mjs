@@ -10,7 +10,7 @@ const readPrompt = (thread) =>
   "Reply with one line: `TITLE: <the title>`, or `FAILED: <the exact text of the error>`.";
 
 /** What one turn shows about the calls to a Tool. */
-const seen = (turn, tool) => {
+export const seen = (turn, tool) => {
   const calls = callsTo(turn, tool);
   return {
     callsToTheTool: calls.length,
@@ -27,7 +27,7 @@ const seen = (turn, tool) => {
 };
 
 /** Start the daemon again on the same port. Its tokens are in memory, so each old token is gone. */
-async function startAgain(context) {
+export async function startAgain(context) {
   context.daemon = await startDaemon(context.port);
   context.control = control(context.daemon.origin);
   log(
@@ -149,11 +149,13 @@ const stopsBetweenTurns = () =>
     { needsOwnDaemon: true },
   );
 
+const concurrentRoute = process.env.CURSOR_ROUTE === "T" ? "T" : "M";
+
 /** `concurrent`: one turn with three calls, on route M or on the route of `CURSOR_ROUTE`. The parent driver reads the last line. */
 const concurrent = () =>
-  runCase("concurrent", async (context, open) => {
+  runCase(concurrentRoute === "T" ? "concurrent-t" : "concurrent", async (context, open) => {
     const thread = context.thread();
-    const route = process.env.CURSOR_ROUTE === "T" ? "T" : "M";
+    const route = concurrentRoute;
     const harnessProcess = await open({ route, thread, tools: CURSOR_TOOLS });
     const turn = await harnessProcess.turn(
       `Call ${toolWords(route, "thread-read")} with thread \`shared-1\`. Then call ${toolWords(route, "wait-seconds")} with seconds 10. ` +
