@@ -1,0 +1,33 @@
+docs/research/harness-limit-reads-prototype-codex.md
+  s_b6b886dac5107d::t_0e39b2e8ff9035 1-164
+docs/research/harness-limit-reads-prototype.md
+  s_b6b886dac5107d::t_7fd54a61870cde 1-84,86-123
+  s_b6b886dac5107d::t_f342896fe2123b 85
+docs/research/harness-limit-reads-prototype-usage-state.md
+  s_b6b886dac5107d::t_f342896fe2123b 7-9,85,89,91
+  s_b6b886dac5107d::t_dd655c8688ff4d 1-6,10-84,86-88,90,92-148
+docs/research/harness-limit-reads-prototype-decisions.md
+  s_b6b886dac5107d::t_6df059e9a6a6e8 1-175
+docs/research/harness-limit-reads-prototype-cursor.md
+  s_b6b886dac5107d::t_b12491824d37cf 1-116
+docs/research/harness-limit-reads-prototype-claude-code.md
+  s_b6b886dac5107d::t_d89cf6b0e4906a 46,71,105
+  s_b6b886dac5107d::t_77deaa684c06d8 1-41,44-45,47-70,72-104,106-158,160
+  s_b6b886dac5107d::t_59ab21f936a985 42-43,159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88855ac84bd5e858ae6adb888e3a38406c6f83aa",
+  "prompts": {},
+  "sessions": {
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
