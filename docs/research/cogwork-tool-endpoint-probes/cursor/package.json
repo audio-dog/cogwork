@@ -1,0 +1,11 @@
+{
+  "name": "cogwork-tool-endpoint-probe-cursor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PROTOTYPE, not for a pull request. The Cursor probe of the Cogwork Tool endpoint.",
+  "type": "module",
+  "dependencies": {
+    "@cursor/sdk": "1.6.0",
+    "undici": "8.12.2"
+  }
+}
