@@ -35,6 +35,13 @@
   on each Harness, and a move of a thread in the middle of a turn.
   [#1741](https://github.com/audio-dog/cogwork/issues/1741) runs them before the build depends on
   them.
+- **Amended by:** engine ADR
+  [0018](../../packages/engine/docs/adr/0018-start-over-deletes-what-cogwork-knows-about-a-work-item.md),
+  in its amendment of 2026-12-16. **Start over** stays, and it is the one command that deletes a
+  branch: for one Work item it closes the pull request and deletes the local and the remote branch
+  in each Repository, after a preview that names each one. A delete of a thread and the cleanup
+  still delete no branch. The push of the Engine after a Run goes, but `pushBranchIfAhead` and
+  `pullRequestReadiness` stay, because the `publish-pull-request` Tool uses them.
 
 ## Context
 

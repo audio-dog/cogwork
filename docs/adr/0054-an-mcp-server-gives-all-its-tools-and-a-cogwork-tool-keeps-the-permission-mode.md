@@ -23,6 +23,11 @@
   Tool stand for the Tools that stay.
 - **Changes:** the glossary terms **Tool gate** and **Subagent runner**. Their entries have a dated
   note. Each mechanism stays on `main` until the build ticket that deletes it closes.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). No Engine-owned endpoint stays for the vendor token. The Tool gate goes, with its
+  list of six MCP methods, and a Harness calls the MCP server of a vendor directly. A child thread
+  has no time limit of its own: the 10-minute limit goes with the Subagent runner.
 
 ## Context
 

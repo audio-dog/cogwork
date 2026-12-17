@@ -8,6 +8,12 @@
   (2026-12-10). "The Workspace input has no settings file" is no longer the target: a Project can
   have a settings file in its folder, and a command in it is an offer. The record columns stay on
   `main` until the build ticket that replaces them closes.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). Cogwork scans no Authoring tree. Each Harness loads the skills, the rules and the
+  subagents of the person itself. An MCP server comes from Settings or from a Plugin, and the switch
+  for each contribution goes with the Customize page. The mechanism stays on `main` until the build
+  ticket that deletes it closes.
 
 ## Context
 

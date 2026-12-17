@@ -6,6 +6,10 @@
 - **Amended:** 2026-08-25 — the Plugin-supplied settings-blob schema governs an empty set, see [Amendment](#amendment-2026-08-25--the-plugin-supplied-settings-blob-schema-governs-an-empty-set)
 - **Amended:** 2026-08-26 — `local` splits into three, see [Amendment](#amendment-2026-08-26--local-splits-into-three-one-per-authoring-tree)
 - **Amended:** 2026-11-05 — Command is no longer a contribution kind, see [Amendment](#amendment-2026-11-05--commands-are-retired)
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). The kinds Rules and Subagent go: each Harness loads those of the person. MCP server
+  and Skill stay.
 
 ## Context
 

@@ -4,6 +4,10 @@
 - **Date:** 2026-11-05
 - **Amends:** ADR [0011](./0011-contribution-kinds-are-flat-and-have-no-umbrella-noun.md),
   ADR [0018](./0018-contribution-files-live-in-three-authoring-trees.md)
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). Cogwork reads no Subagent file. A Harness loads the subagents of the person, and an
+  agent starts a second thread with the `thread-start` Tool (ADR 0057).
 
 ## Context
 

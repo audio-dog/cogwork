@@ -50,8 +50,10 @@ is this rule implemented.)
 **Utility calls skip the harness.** Direct model calls the app makes for itself — triage routing,
 ranking, drafting, summaries — go through the owned provider layer and must not depend on an external
 agent CLI being installed. This rule does not cover Operations; each Operation uses the Harness its
-author chose.
-(engine ADR [0006](../../packages/engine/docs/adr/0006-first-party-runtime-behind-the-harness-seam.md))
+author chose. During the rework Cogwork has no owned provider layer: a Harness writes the title of
+a thread and the text of a commit, and this rule applies again when the owned runtime comes back.
+(engine ADR [0006](../../packages/engine/docs/adr/0006-first-party-runtime-behind-the-harness-seam.md);
+ADR [0071](../adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md))
 
 ## What runs where
 

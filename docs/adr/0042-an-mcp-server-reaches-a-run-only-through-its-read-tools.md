@@ -22,6 +22,12 @@
   filters none. The part "the vendor token stays inside the engine" is not decided there;
   [#1532](https://github.com/audio-dog/cogwork/issues/1532) decides it. The Tool gate stays on `main`
   until the build ticket that deletes the lists closes.
+- **Replaced in part by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). The Tool gate goes. A Harness calls the MCP server of a vendor directly, and the
+  Engine gives the adapter the address and a current token when the Harness process starts. So the
+  part "the vendor token stays inside the engine" is replaced: the Credential store is a file that
+  an agent in a thread can read, and the gate protected no token from it.
 
 ## Context
 

@@ -21,6 +21,12 @@
   its source or in its documentation. [#1747](https://github.com/audio-dog/cogwork/issues/1747) and
   [#1748](https://github.com/audio-dog/cogwork/issues/1748) run them before the build depends on
   them.
+- **Amended by:** ADRs
+  [0070](./0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md)
+  and [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). The record of a Harness account and the checks of an account are in the engine
+  module `harness-accounts`, and the check itself is a call of the adapter contract. The Harness
+  runner `claude-ramp-router` goes: a Harness account with environment variables replaces it.
 
 ## Context
 

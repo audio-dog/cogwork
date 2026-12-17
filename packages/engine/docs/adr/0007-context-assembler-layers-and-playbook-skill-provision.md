@@ -1,5 +1,11 @@
 # Context assembler owns layered instructions; playbook skills are provisioned on the host
 
+> **Amendment (2026-12-16).** Replaced by ADR
+> [0071](../../../../docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md).
+> The Context assembler goes. Cogwork reads no agent file of the person: each Harness loads those
+> files itself. What a Run requires comes from the Engine as the text of its Workflow and the Skills
+> that Cogwork ships.
+
 > **Vocabulary note (2026-08-24).** This ADR predates the current domain language and uses retired terms. `MCP skill` is now **MCP server**; `playbook` is now **Operation Definition** plus **Operation Settings**; `playbook skill` is now **Operating Instructions**; `stage` is now **Operation**; `Run Manifest` is now **Run Plan**; and `capability` as an umbrella noun is retired outright — there is no collective term, so name the kind (MCP server, Skill, Subagent, Rules, Command, Hook). The decisions below stand; only the words changed. See `packages/contracts/GLOSSARY.md`.
 
 The first-party harness runner needs engine-owned context. External CLI harnesses keep discovering skills themselves. We introduce a **context assembler** that returns structured **instruction layers** (global → repo → playbook). The runner turns those layers into `systemPrompts`; the filled playbook prompt template stays the user message. The assembler runs only on the first-party path (ADR 0006's unequal paths).

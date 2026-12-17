@@ -1,5 +1,10 @@
 # MCP skills are assembled by the engine and rendered by the harness runner
 
+> **Amendment (2026-12-16).** ADR
+> [0071](../../../../docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+> removes the Tool gate. The split stands: the Engine gives an adapter each MCP server that is on,
+> with its address and a current token, and the adapter writes it in the native form of its Harness.
+
 > **Amendment (2026-12-09).** ADR [0048](../../../../docs/adr/0048-the-chat-is-the-main-interface-and-the-engine-gives-the-agent-tools.md)
 > reverses the "standing boundary" that this ADR relies on: that writes to a shared system stay with
 > the engine. A write becomes a Tool that the agent calls during the Run. The split stands: the

@@ -16,6 +16,11 @@
   the process starts and revokes it when the process ends.
 - **Not verified:** the endpoint did not run against a real Harness.
   [#1730](https://github.com/audio-dog/cogwork/issues/1730) runs it before the build depends on it.
+- **Amended by:** ADR
+  [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
+  (2026-12-16). The Tool gate goes, so the `cogwork` entry is the only Engine-owned MCP endpoint
+  that a Harness gets. The provider runner goes now, and the converter from a Cogwork Tool to a
+  TanStack tool comes with the owned runtime.
 
 ## Context
 

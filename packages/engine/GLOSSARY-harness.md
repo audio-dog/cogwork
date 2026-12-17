@@ -51,6 +51,7 @@ _Avoid_: MCP skill assembler, credential store (it delegates to that, it is not 
 **Context assembler**:
 Builds the required layered operating instructions for one harness turn — broad personal, then workspace, then operation-specific — and provisions their resource directory outside the worktree. Every runner renders this output into its native instruction channel; ambient CLI discovery may add optional context but never replaces required operating instructions.
 _Avoid_: Prompt builder, system prompt (those are outputs of rendering), MCP server assembler
+_Note (2026-12-16)_: ADR [0071](../../docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md) removes the Context assembler and the **Instruction layer** in the target. Cogwork reads no agent file of the person: each Harness loads those files itself. A Run gets the text of its Workflow and the Skills that Cogwork ships. This entry describes the code on `main` and changes with the build.
 
 **Instruction layer**:
 One provenance-bearing slice of the context assembler's output, such as broad personal, workspace, or operation-specific operating instructions. Distinct from the work context supplied for one run.
