@@ -1,0 +1,21 @@
+docs/research/background-work-and-wake-turn-decisions.md
+  s_cdf9234d8aa876::t_6a74169ddf0d6a 29,40,42-54
+docs/research/background-work-and-wake-turn.md
+  s_cdf9234d8aa876::t_e8c1ead89d76a5 27-28,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "797dbfc0de32cfb86493028c95c51595d870726d",
+  "prompts": {},
+  "sessions": {
+    "s_cdf9234d8aa876": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5905aba8-dc54-44e6-84bc-b93bd05ddb64",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
