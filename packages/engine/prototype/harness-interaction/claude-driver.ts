@@ -256,7 +256,7 @@ export const claudeDriver: HarnessDriver = {
             for (const chunk of chunks.text(String(message.message?.id ?? randomUUID()), text))
               active.out.push(chunk);
         }
-        if (message.type === "result" && message.parent_tool_use_id == null) finishTurn(message);
+        if (message.type === "result" && message.parent_tool_use_id == null && message.num_turns > 0) finishTurn(message);
       };
 
       const onProcessEnded = (reason: string) => {
