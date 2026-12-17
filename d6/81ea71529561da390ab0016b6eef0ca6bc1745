@@ -1,0 +1,69 @@
+packages/engine/prototype-usage-limits/claude-usage-read.mjs
+  s_b6b886dac5107d::t_9f768ea5d6db82 71,74,92-99
+  s_b6b886dac5107d::t_bc07926f703bf7 1-11,13-67,76-91,100-166,168-180
+  s_02779822ef1d7c::t_543406cb30f18b 12,68-70,72-73,75,167
+packages/engine/prototype-usage-limits/evidence/claude-turn-keychain-sign-in.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_59ab21f936a985 32-33,49,54,84-85,101,106,217
+  s_b6b886dac5107d::t_52fa4a48343629 1-2,4-31,34-48,50-53,55-83,86-100,102-105,107-216,218-222
+packages/engine/prototype-usage-limits/.gitignore
+  s_b6b886dac5107d::t_f342896fe2123b 1
+packages/engine/prototype-usage-limits/evidence/claude-usage-read-host-login.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_59ab21f936a985 18-22
+  s_b6b886dac5107d::t_e52271f25f44cd 1-2,4-17,23-193
+packages/engine/prototype-usage-limits/claude-turn.mjs
+  s_02779822ef1d7c::t_5423cc62a07dbe 1-14,19,21,28,32-33,36-37,40-42,45,48-49,51-54,56,58-60,70,73-79,81,95,97-117,119,123-126,128,130-133,135-138,140,142,146,160,162-163,165,170,172,174,194,196
+  s_b6b886dac5107d::t_9b663fa14ab7d9 15-18,20,22-27,29-31,34-35,38-39,43-44,46-47,50,55,57,61-69,71-72,80,82-94,96,118,120-122,127,129,139,141,143-144,161,164,166-169,171,173,175,182-186,188-193,197,201,203-204,206-208,210-218
+  s_b6b886dac5107d::t_f51287642d3cb1 134,145,147-159,176-181,187,205,209
+  s_b6b886dac5107d::t_52fa4a48343629 195,198-200,202
+packages/engine/prototype-usage-limits/evidence/claude-usage-read-no-settings.json
+  s_b6b886dac5107d::t_59ab21f936a985 104-105,131-134,155,160,171,183,223-224,250-253,274,279,290,302
+  s_02779822ef1d7c::t_543406cb30f18b 8-9,67-68,72-73,80-81,87,100-103,106-117,199-200,206,318-319,323-324,331-332,335,342-343,352
+  s_b6b886dac5107d::t_10b3588f8048e1 1-2,4-7,10-66,69-71,74-79,82-86,88-99,118-130,135-154,156-159,161-170,172-182,184-198,201-205,207-222,225-249,254-273,275-278,280-289,291-301,303-317,320-322,325-330,333-334,336-341,344-351,353
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+packages/engine/prototype-usage-limits/evidence/claude-turn-gateway-token.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_19d361672623d0 1-2,4-164
+packages/engine/prototype-usage-limits/evidence/claude-usage-read-no-settings-lean.json
+  s_b6b886dac5107d::t_cb63c1ef252d5f 8-88,200-207,319-353
+  s_b6b886dac5107d::t_59ab21f936a985 105-184,224-303
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_435f6562bb5e5a 1-2,4-7,89-104,185-199,208-223,304-318,354
+packages/engine/prototype-usage-limits/evidence/claude-usage-read-api-key-not-valid.json
+  s_b6b886dac5107d::t_7362be7aaadac5 1-2,4-16,24-146
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_59ab21f936a985 17-23
+packages/engine/prototype-usage-limits/package.json
+  s_b6b886dac5107d::t_8cdd142dc5371e 5-6,9
+  s_b6b886dac5107d::t_f342896fe2123b 7-8
+  s_b6b886dac5107d::t_080e852b7ba001 1-4,10
+packages/engine/prototype-usage-limits/evidence/claude-usage-read-user-settings-lean.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 3
+  s_b6b886dac5107d::t_59ab21f936a985 18-22
+  s_b6b886dac5107d::t_84913d38273934 1-2,4-17,23-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d681ea71529561da390ab0016b6eef0ca6bc1745",
+  "prompts": {},
+  "sessions": {
+    "s_02779822ef1d7c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "63262c4b-2e01-4a1b-a901-20dd5a4e6749",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
