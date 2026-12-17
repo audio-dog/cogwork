@@ -1,0 +1,19 @@
+packages/engine/prototype/harness-interaction/claude-driver.ts
+  s_92328214ed2ab2::t_69c793f9178ccd 259
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "968b94566971b7464f0ac053c757f37f58ce7244",
+  "prompts": {},
+  "sessions": {
+    "s_92328214ed2ab2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3895a7d1-9635-4586-90a9-49614ee74d98",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
