@@ -194,6 +194,7 @@ export const harnesses: ReadonlyArray<HarnessEntry> = [
     models: [
       { key: "opus-5", label: "Opus 5" },
       { key: "sonnet-5.5", label: "Sonnet 5.5" },
+      { key: "haiku-5", label: "Haiku 5" },
     ],
     planMode: true,
   },

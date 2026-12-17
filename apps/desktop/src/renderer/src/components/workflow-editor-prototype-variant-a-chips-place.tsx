@@ -4,27 +4,28 @@
 // with the other workflow-editor-prototype files.
 
 import { Button } from "@cogwork/ui/components/button";
+import { ComboboxTrigger } from "@cogwork/ui/components/combobox";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
 import { cn } from "@cogwork/ui/lib/utils";
-import {
-  RiChatNewLine,
-  RiFolderLine,
-  RiGitBranchLine,
-  RiQuestionAnswerLine,
-  RiStackLine,
-} from "@remixicon/react";
+import { RiChatNewLine, RiFolderLine, RiGitBranchLine, RiQuestionAnswerLine } from "@remixicon/react";
+import type { ReactNode } from "react";
 
+import { usePrototype } from "./layout-prototype-context";
+import { ProjectScopeMenu, ScopeTriggerMark } from "./layout-prototype-project-scope";
+import {
+  ProjectScopeContext,
+  type ProjectScopeValue,
+  useProjectScope,
+} from "./layout-prototype-project-scope-context";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 import {
   chipClassName,
@@ -89,58 +90,54 @@ const projectsLabel = (projects: ReadonlyArray<string>) =>
   projects.length > 2 ? `${projects.length} Projects` : projects.join(", ");
 
 /** PM-27: each Project, or a list. A list with no Project is each Project again. */
-function ProjectsChip() {
+function WorkflowProjectScope({ children }: { children: ReactNode }) {
   const { meta } = useWorkflowEditor();
+  const prototype = usePrototype();
   const writes = useSettingWrites();
-  const path = ["projects"];
-  const mark = useMarkTarget(path);
   const projects = meta.view?.projects ?? "each";
-  const chosen = projects === "each" ? [] : projects;
-  function toggle(name: string, on: boolean) {
-    const next = on ? [...chosen, name] : chosen.filter((candidate) => candidate !== name);
-    writes.set(path, next.length === 0 ? "each" : next);
-  }
+  const scope = projects === "each" ? [] : projects;
+  const setScope = (next: ReadonlyArray<string>) =>
+    writes.set(["projects"], next.length === 0 ? "each" : [...next]);
+  const value: ProjectScopeValue = {
+    state: { scope, pinned: prototype.state.pinnedProjects },
+    actions: {
+      setScope,
+      toggleScope: (project) =>
+        setScope(scope.includes(project) ? scope.filter((name) => name !== project) : [...scope, project]),
+      togglePin: prototype.actions.toggleProjectPin,
+    },
+    meta: { allLabel: "Each Project" },
+  };
+  return <ProjectScopeContext value={value}>{children}</ProjectScopeContext>;
+}
+
+function ProjectsLabel() {
+  const { state, meta } = useProjectScope();
+  return state.scope.length === 0 ? meta.allLabel : projectsLabel(state.scope);
+}
+
+/** The Projects menu is that of the thread list. The arrow of `ComboboxTrigger` is not shown. */
+function ProjectsChip() {
+  const mark = useMarkTarget(["projects"]);
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            {...mark}
-            size="sm"
-            variant="ghost"
-            aria-label="Projects"
-            className={cn(chipClassName, markedClassName)}
-          />
-        }
-      >
-        <RiStackLine data-icon="inline-start" />
-        {chosen.length === 0 ? "Each Project" : projectsLabel(chosen)}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="top" align="start" className="w-auto min-w-52">
-        <DropdownMenuGroup>
-          <DropdownMenuCheckboxItem
-            checked={chosen.length === 0}
-            disabled={chosen.length === 0}
-            onCheckedChange={() => writes.set(path, "each")}
-          >
-            Each Project
-          </DropdownMenuCheckboxItem>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Only</DropdownMenuLabel>
-          {[...new Set([...meta.catalogs.projects, ...chosen])].map((name) => (
-            <DropdownMenuCheckboxItem
-              key={name}
-              checked={chosen.includes(name)}
-              onCheckedChange={(on) => toggle(name, on)}
-            >
-              {name}
-            </DropdownMenuCheckboxItem>
-          ))}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <WorkflowProjectScope>
+      <ProjectScopeMenu>
+        <ComboboxTrigger
+          render={
+            <Button
+              {...mark}
+              size="sm"
+              variant="ghost"
+              aria-label="Projects"
+              className={cn(chipClassName, markedClassName, "[&>svg:last-child]:hidden")}
+            />
+          }
+        >
+          <ScopeTriggerMark />
+          <ProjectsLabel />
+        </ComboboxTrigger>
+      </ProjectScopeMenu>
+    </WorkflowProjectScope>
   );
 }
 
