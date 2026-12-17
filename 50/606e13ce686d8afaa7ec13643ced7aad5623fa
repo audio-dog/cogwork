@@ -1,0 +1,16 @@
+docs/research/cogwork-skill-to-each-harness-claude.md
+  h_46518a29d4dd91 108-110
+docs/research/cogwork-skill-to-each-harness.md
+  h_46518a29d4dd91 46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50606e13ce686d8afaa7ec13643ced7aad5623fa",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
