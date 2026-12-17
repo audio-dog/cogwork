@@ -1,0 +1,41 @@
+docs/research/checkpoint-and-rewind.md
+  s_0f7b9be8820f77::t_a7045a6c4ae238 25-26,28,34-36,39-40,72,106
+  s_0f7b9be8820f77::t_821abe051d0cb2 49-53
+  s_0f7b9be8820f77::t_81293d41ed0fc1 124,127
+  s_0f7b9be8820f77::t_1b38683637f5e8 61-69,81-85
+  s_0f7b9be8820f77::t_cb9aa67ea5889d 91-105,107-111
+  s_0f7b9be8820f77::t_bff0ef8eff80a0 1-24,27,29-33,37-38,41-48,54-60,70-71,73-80,86-90,112-123,125-126,128
+docs/research/checkpoint-and-rewind-decisions-log.md
+  s_0f7b9be8820f77::t_81293d41ed0fc1 1-56
+docs/research/checkpoint-and-rewind-for-other-tickets.md
+  s_0f7b9be8820f77::t_1b38683637f5e8 147-148,150-152,154-155
+  s_0f7b9be8820f77::t_ade8d5a932bd10 10-12,17-21,24-25,28,33-37,39-44,48-52,54,56-57,61-67,71-79,85,87-89,91,93-98,101-115,134-137,142,149,153,166-167,170-172
+  s_0f7b9be8820f77::t_cb9aa67ea5889d 22-23,120-133
+  s_0f7b9be8820f77::t_05f83f9fdd1f0a 1-9,13-16,26-27,29-32,38,45-47,53,55,58-60,68-70,80-84,86,90,92,99-100,116-119,138-141,143-146,156-165,168-169,173-174
+docs/research/checkpoint-and-rewind-decisions.md
+  s_0f7b9be8820f77::t_cb9aa67ea5889d 14-15,17-20
+  s_0f7b9be8820f77::t_feecb126c61326 9-13,16,27-32,35-36,46-53,75-76
+  s_0f7b9be8820f77::t_61133a8f816fe9 1-8,21-23,26,33-34,37-39,43-45,54-74,77-87
+  s_0f7b9be8820f77::t_a7045a6c4ae238 24-25
+  s_0f7b9be8820f77::t_81293d41ed0fc1 40-42
+docs/research/checkpoint-and-rewind-not-verified.md
+  s_0f7b9be8820f77::t_1b38683637f5e8 16,71
+  s_0f7b9be8820f77::t_bbbfbd8459a89c 12,15
+  s_0f7b9be8820f77::t_ee45e6b1322f1b 1-11,13-14,17-70,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ce9eed335badbb371132f71ca4a5c7380403f8b",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
