@@ -74,6 +74,12 @@ check(
   "a Tool sends its annotations and its input schema, and no output schema",
   read,
 );
+const wait = claudeList.message.result.tools.find((tool) => tool.name === "wait-seconds");
+check(
+  wait.inputSchema.properties.seconds.type === "number",
+  "a number input is in the list as `type: number`, with no string form",
+  wait.inputSchema.properties.seconds,
+);
 const empty = claudeList.message.result.tools.find((tool) => tool.name === "fail-with-retry");
 check(empty.inputSchema.type === "object", "a Tool with no input is in the list", empty.inputSchema);
 

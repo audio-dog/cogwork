@@ -105,7 +105,7 @@ const threadStart = defineTool({
   name: "thread-start",
   description: "Start a new thread of Cogwork with one prompt. Each call starts one more thread.",
   input: Schema.Struct({ prompt: Schema.String }),
-  result: Schema.Struct({ started: Schema.String, startedBy: Schema.String, threadsStarted: Schema.Number }),
+  result: Schema.Struct({ started: Schema.String, startedBy: Schema.String, threadsStarted: Schema.Finite }),
   annotations: startsThing,
   repeat: "once",
   handler: Effect.fn("thread-start")(function* () {
@@ -151,8 +151,8 @@ const askPerson = defineTool({
 const waitSeconds = defineTool({
   name: "wait-seconds",
   description: "Wait for a number of seconds, then return. It changes nothing.",
-  input: Schema.Struct({ seconds: Schema.Number.check(Schema.isBetween({ minimum: 0, maximum: 900 })) }),
-  result: Schema.Struct({ waited: Schema.Number }),
+  input: Schema.Struct({ seconds: Schema.Finite.check(Schema.isBetween({ minimum: 0, maximum: 900 })) }),
+  result: Schema.Struct({ waited: Schema.Finite }),
   annotations: reads,
   repeat: "safe",
   handler: ({ seconds }) => Effect.as(Effect.sleep(`${seconds} seconds`), { waited: seconds }),

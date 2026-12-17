@@ -8,6 +8,8 @@ PASS one thread lists `ask-person`, and one does not
      {"claude":["fail-with-retry","outside-write","result","thread-attachment","thread-mark","thread-read","thread-start","wait-seconds"],"codex":["ask-person","fail-with-retry","outside-write","thread-attachment","thread-mark","thread-read","thread-start","wait-seconds"]}
 PASS a Tool sends its annotations and its input schema, and no output schema
      {"name":"thread-read","description":"Read one thread of Cogwork. The result also names the thread that made this call.","inputSchema":{"type":"object","properties":{"thread":{"type":"string","description":"The id of the thread to read."}},"required":["thread"],"additionalProperties":false},"annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}}
+PASS a number input is in the list as `type: number`, with no string form
+     {"type":"number","minimum":0,"maximum":900}
 PASS a Tool with no input is in the list
      {"type":"object","additionalProperties":false}
 PASS the handler gets the thread of the caller as a service
