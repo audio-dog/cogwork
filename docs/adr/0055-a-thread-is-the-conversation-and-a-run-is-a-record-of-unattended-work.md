@@ -37,6 +37,11 @@
   the Harness changes: it can go back to an earlier Session of that Harness. A Session record has
   two more values for why the Session started: a recovery of a lost native conversation, and a
   rewind.
+- **Amended by:** ADR
+  [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md#amendment-2026-12-17--a-fork-reads-the-log-of-its-parent)
+  (2026-12-17). A fork holds no copy of the conversation: it reads the log of its parent. The
+  Thread lineage of a fork thus also holds the fork point, which is one position in the log of the
+  parent.
 - **Changes:** the glossary terms **Run**, **Run ledger**, **Session**, **Interrupted / crashed**,
   **Lineage** and **Replacement Run**. Each entry has a dated note. The mechanism stays on `main`
   until the build ticket that replaces it closes.
