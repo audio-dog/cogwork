@@ -1,0 +1,27 @@
+packages/engine/prototype/harness-interaction/claude-driver.ts
+  s_d2ef3b01c3266c::t_409bac896d25a1 120-122
+packages/engine/prototype/harness-interaction/cases-crash.ts
+  s_d2ef3b01c3266c::t_357f20812dbc8c 45-48
+packages/engine/prototype/harness-interaction/driver.ts
+  s_d2ef3b01c3266c::t_02244b38710f2d 40-42
+packages/engine/prototype/harness-interaction/harness-interaction-requests.ts
+  s_d2ef3b01c3266c::t_cefb30bc2c5fc2 93-99
+packages/engine/prototype/harness-interaction/codex-driver.ts
+  s_d2ef3b01c3266c::t_eee2dd13d5a053 131-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a556d71b6dabc0fb0bf5e02eae9e9a74d19c571",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
