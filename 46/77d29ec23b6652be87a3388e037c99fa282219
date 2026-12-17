@@ -1,0 +1,21 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-more.tsx
+  s_4961d99ef2f2f0::t_8a45e0ddb5db96 2-3,8,10,22,97-134,137-138,141-142,151-156,164,167
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips.tsx
+  s_4961d99ef2f2f0::t_8a45e0ddb5db96 3-4,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4677d29ec23b6652be87a3388e037c99fa282219",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
