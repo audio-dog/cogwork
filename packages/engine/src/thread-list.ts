@@ -1,16 +1,15 @@
 // PROTOTYPE of wayfinder ticket #1728: the list of threads (SS-51). A snapshot of the thread index
 // of `@tanstack/ai-harness`, then each row that changes.
 
-import { ThreadFailure, ThreadId, type ThreadListItem, ThreadState, ThreadSummary } from "@cogwork/contracts";
+import { ThreadId, ThreadListItem, ThreadState, ThreadSummary } from "@cogwork/contracts";
 import type { createHarnessHost } from "@tanstack/ai-harness";
 import type { SessionIndexStore } from "@tanstack/ai-persistence";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { bounded, failed, noThread, untilAborted } from "./thread-host-boundary";
+import { bounded, failed, isThreadFailure, noThread, untilAborted } from "./thread-host-boundary";
 
 type Host = ReturnType<typeof createHarnessHost>;
 
@@ -71,7 +70,10 @@ const listChange = Effect.fn("ThreadList.listChange")(function* (
         }
         const thread = yield* summaryOf(decoded.value, list.statuses.get(threadId) ?? "idle");
         const entries = new Map(list.entries).set(threadId, decoded.value);
-        return [{ ...list, entries }, [{ _tag: "Changed", thread } satisfies ThreadListItem]] as const;
+        return [
+          { ...list, entries },
+          Array.of<ThreadListItem>(ThreadListItem.cases.Changed.make({ thread })),
+        ] as const;
       }),
     status: ({ threadId, status }) =>
       Effect.gen(function* () {
@@ -79,14 +81,18 @@ const listChange = Effect.fn("ThreadList.listChange")(function* (
         const known = list.entries.get(threadId);
         if (known === undefined) return [{ ...list, statuses }, Array.of<ThreadListItem>()] as const;
         const thread = yield* summaryOf(known, status);
-        return [{ ...list, statuses }, [{ _tag: "Changed", thread } satisfies ThreadListItem]] as const;
+        return [
+          { ...list, statuses },
+          Array.of<ThreadListItem>(ThreadListItem.cases.Changed.make({ thread })),
+        ] as const;
       }),
     "session-deleted": ({ threadId }) =>
-      Effect.succeed([list, [{ _tag: "Removed", threadId } satisfies ThreadListItem]] as const),
+      Effect.succeed([
+        list,
+        Array.of<ThreadListItem>(ThreadListItem.cases.Removed.make({ threadId })),
+      ] as const),
   });
 });
-
-const isThreadFailure = Predicate.isTagged("ThreadFailure");
 
 const threadList = Effect.fn("ThreadList.watch")(function* (host: Host, index: SessionIndexStore) {
   const { entries } = yield* bounded("store", noThread, "list the threads", () => index.list({}));
@@ -100,13 +106,10 @@ const threadList = Effect.fn("ThreadList.watch")(function* (host: Host, index: S
     entries: new Map(roots.map((entry) => [entry.threadId, entry])),
     statuses: new Map(),
   };
-  return Stream.make<ReadonlyArray<ThreadListItem>>({ _tag: "Snapshot", threads }).pipe(
-    Stream.concat(
-      untilAborted((signal) => host.events({ signal }), noThread).pipe(
-        Stream.flatMap((event) => Stream.fromIterable(Option.toArray(decodeHostEvent(event)))),
-        Stream.mapAccumEffect(() => known, listChange),
-      ),
-    ),
+  return untilAborted((signal) => host.events({ signal }), noThread).pipe(
+    Stream.flatMap((event) => Stream.fromIterable(Option.toArray(decodeHostEvent(event)))),
+    Stream.mapAccumEffect(() => known, listChange),
+    Stream.prepend([ThreadListItem.cases.Snapshot.make({ threads })]),
   );
 });
 

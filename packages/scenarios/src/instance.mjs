@@ -13,6 +13,10 @@ const fakeClis = {
   agent: "packages/cursor-acp/src/fixtures/fake-cursor-agent.mjs",
 };
 
+// PROTOTYPE of wayfinder ticket #1728: the thread stream of the daemon runs this fake CLI. It gives
+// a turn by a word in the message, and the word SLOW-REPLY gives a reply of 40 words in 6 seconds.
+const fakeThreadCli = "packages/claude-code/src/fixtures/fake-claude-live.mjs";
+
 const displayVariables = ["DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"];
 
 const writeExecutable = async (file, contents) => {
@@ -51,6 +55,8 @@ export const prepareInstance = async () => {
       ),
     ),
   );
+  // The Claude Code adapter of TanStack AI starts the CLI from a script that it runs with `node`.
+  await writeExecutable(path.join(bin, "node"), `#!/bin/sh\nexec '${process.execPath}' "$@"\n`);
   const display = Object.fromEntries(
     displayVariables.flatMap((name) => {
       const value = process.env[name];
@@ -71,6 +77,7 @@ export const prepareInstance = async () => {
         // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
         // real Harness CLI in that PATH comes before the fake one.
         COGWORK_SKIP_LOGIN_SHELL: "1",
+        COGWORK_PROTOTYPE_THREAD_CLAUDE: `${process.execPath} ${path.join(repository, fakeThreadCli)}`,
         // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
         // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
         HOME: home,

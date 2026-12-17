@@ -28,6 +28,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import type { Surface } from "../store/layout-prototype";
+import { useIsDaemonThread } from "../store/layout-prototype-thread-stream";
 import { HistoryNav } from "./history-nav";
 import { ChatPrototypeBar, PrototypeBar } from "./layout-prototype-bar";
 import { ChatSessionProvider } from "./layout-prototype-chat-provider";
@@ -45,6 +46,7 @@ import {
 } from "./layout-prototype-parts";
 import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
+import { ThreadStreamSessionProvider } from "./layout-prototype-thread-stream-provider";
 import { SidebarResizeHandle, useSidebarWidth } from "./sidebar-resize";
 
 const runAttentionThreads = attentionThreads.filter((thread) => thread.run);
@@ -292,6 +294,10 @@ function WorkflowsPage() {
 /** One `useChat` session for each thread: a different thread starts its own session. */
 function OpenThreadSession({ children }: { children: ReactNode }) {
   const { meta } = usePrototype();
+  const followsDaemon = useIsDaemonThread(meta.thread.id);
+  if (followsDaemon) {
+    return <ThreadStreamSessionProvider key={meta.thread.id}>{children}</ThreadStreamSessionProvider>;
+  }
   return <ChatSessionProvider key={meta.thread.id}>{children}</ChatSessionProvider>;
 }
 

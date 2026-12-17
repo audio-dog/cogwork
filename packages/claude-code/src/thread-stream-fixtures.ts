@@ -6,16 +6,20 @@ import {
   type ThreadEvent,
   type ThreadEvents,
   ThreadFollowItem,
-  type ThreadFollowStart,
+  ThreadFollowStart,
   ThreadId,
   type ThreadRequestAnswer,
+  type ThreadTimeline,
 } from "@cogwork/contracts";
 import { bootControlStoreLayer, ThreadStore, ThreadStream } from "@cogwork/engine";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import { flow } from "effect/Function";
 import * as Layer from "effect/Layer";
+import * as Match from "effect/Match";
 import * as Option from "effect/Option";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
@@ -84,7 +88,7 @@ export const isTextWith = (text: string) => (item: ThreadFollowItem) =>
   ThreadFollowItem.guards.Event(item) &&
   Option.exists(decodeTextDelta(item.event.chunk), ({ delta }) => delta.includes(text));
 
-export const fromStart: ThreadFollowStart = { _tag: "LastTurns", turns: 1000 };
+export const fromStart: ThreadFollowStart = ThreadFollowStart.cases.LastTurns.make({ turns: 1000 });
 
 export const followUntil = (reached: (item: ThreadFollowItem) => boolean) =>
   Effect.flatMap(ThreadStream.ThreadStream, (stream) =>
@@ -93,11 +97,11 @@ export const followUntil = (reached: (item: ThreadFollowItem) => boolean) =>
 
 export function heldEvents(items: ReadonlyArray<ThreadFollowItem>): ThreadEvents {
   const [start] = items.filter(ThreadFollowItem.guards.Start);
-  const events: ReadonlyArray<ThreadEvent> = items
-    .filter(ThreadFollowItem.guards.Event)
-    .map(({ event }) => event);
+  const events: ReadonlyArray<ThreadEvent> = items.flatMap((item) =>
+    ThreadFollowItem.guards.Event(item) ? [item.event] : [],
+  );
   return {
-    carried: items.filter(ThreadFollowItem.guards.Carried).map(({ event }) => event),
+    carried: items.flatMap((item) => (ThreadFollowItem.guards.Carried(item) ? [item.event] : [])),
     events,
     after: start?.after ?? null,
     hasEarlier: start?.hasEarlier ?? false,
@@ -143,17 +147,25 @@ export const answeredTurn = Effect.fn("test.answeredTurn")(function* (
   return { asked, answered };
 });
 
+type TimelineMessage = ThreadTimeline["messages"][number];
+
+const jsonOf = flow(
+  Schema.encodeOption(Schema.fromJsonString(Schema.Unknown)),
+  Option.getOrElse(() => "undefined"),
+);
+
+const partOf = (part: TimelineMessage["parts"][number]) =>
+  Match.value(part).pipe(
+    Match.discriminators("type")({
+      text: ({ content }) => `text: ${content}`,
+      thinking: ({ content }) => `thinking: ${content}`,
+      "tool-call": ({ name, state, input, output }) => `${name} ${state}: ${jsonOf(output ?? input)}`,
+      "tool-result": ({ state, content }) =>
+        `result ${state}: ${Predicate.isString(content) ? content : jsonOf(content)}`,
+    }),
+    Match.orElse(({ type }) => type),
+  );
+
 /** Each message of a timeline as its role and its parts, without ids and times. */
-export const shapeOf = (messages: ReturnType<typeof foldThreadEvents>["messages"]) =>
-  messages
-    .filter(({ role }) => role !== "activity")
-    .map(({ role, parts }) => [
-      role,
-      ...parts.map((part) => {
-        if (part.type === "text" || part.type === "thinking") return `${part.type}: ${part.content}`;
-        if (part.type === "tool-call")
-          return `${part.name} ${part.state}: ${JSON.stringify(part.output ?? part.input)}`;
-        if (part.type === "tool-result") return `result ${part.state}: ${part.content}`;
-        return part.type;
-      }),
-    ]);
+export const rolesAndPartsOf = (messages: ReadonlyArray<TimelineMessage>) =>
+  messages.flatMap(({ role, parts }) => (role === "activity" ? [] : [[role, ...parts.map(partOf)]]));

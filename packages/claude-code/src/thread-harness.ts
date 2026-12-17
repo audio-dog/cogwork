@@ -24,6 +24,8 @@ export const claudeCodeThreadHarness =
         cwd: ".",
         permissionMode: "default",
         emitDiff: false,
+        // The CLI reads the login of some machines from the user settings. Without them it says "Not logged in".
+        settingSources: ["user", "project"],
       }),
       middleware: [
         withSandbox(

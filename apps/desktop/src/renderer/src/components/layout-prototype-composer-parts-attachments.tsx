@@ -12,8 +12,8 @@ import { useChatSession } from "./layout-prototype-chat-context";
 /** F8: an image becomes a preview; another file keeps its name. The blob URL is unique, so it is the id. */
 function attachmentOf(file: File): ComposerAttachment {
   const url = URL.createObjectURL(file);
-  if (file.type.startsWith("image/")) return { id: url, name: file.name, kind: "image", url };
-  return { id: url, name: file.name, kind: "file" };
+  if (file.type.startsWith("image/")) return { id: url, name: file.name, kind: "image", url, file };
+  return { id: url, name: file.name, kind: "file", file };
 }
 
 export const attachmentsOf = (files: ReadonlyArray<File>) => files.map(attachmentOf);

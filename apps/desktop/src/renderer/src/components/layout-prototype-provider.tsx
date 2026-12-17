@@ -6,6 +6,7 @@ import { useAtom } from "@effect/atom-react";
 import type { ReactNode } from "react";
 
 import { layoutPrototypeAtoms } from "../store/layout-prototype";
+import { useDaemonThreads } from "../store/layout-prototype-thread-stream";
 import { PrototypeContext, type PrototypeContextValue } from "./layout-prototype-context";
 import { conversationOf, threadById, workflows } from "./layout-prototype-data";
 import { withListMotion } from "./layout-prototype-motion";
@@ -15,6 +16,7 @@ import {
   type ThreadAction,
   undoSummary,
 } from "./layout-prototype-thread-actions";
+import { withDaemonThreads } from "./layout-prototype-thread-list";
 
 const toggled = (list: ReadonlyArray<string>, item: string) =>
   list.includes(item) ? list.filter((candidate) => candidate !== item) : [...list, item];
@@ -34,7 +36,8 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const [groupBy, setGroupBy] = useAtom(layoutPrototypeAtoms.groupBy);
   const [twoLineRows, setTwoLineRows] = useAtom(layoutPrototypeAtoms.twoLineRows);
   const [undo, setUndo] = useAtom(layoutPrototypeAtoms.undo);
-  const thread = threads.find((candidate) => candidate.id === threadId) ?? threadById(threadId);
+  const allThreads = withDaemonThreads(threads, useDaemonThreads());
+  const thread = allThreads.find((candidate) => candidate.id === threadId) ?? threadById(threadId);
   const undoId = undo?.id ?? 0;
 
   const actOnThread = (id: string, action: ThreadAction) => {
@@ -98,7 +101,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       toggleTwoLineRows: () => setTwoLineRows(!twoLineRows),
     },
     meta: {
-      threads,
+      threads: allThreads,
       thread,
       conversation: conversationOf(thread),
       workflow: workflows.find((workflow) => workflow.name === workflowName) ?? workflows[0],

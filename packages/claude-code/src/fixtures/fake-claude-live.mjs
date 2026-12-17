@@ -142,15 +142,14 @@ const turnsByPromptWord = [
 
 const runErrorWord = "RUN-ERROR";
 
-// The adapter gives a later turn of a thread the full conversation as one prompt. The word of the
-// last message is the one nearest to the end.
-const turnOf = (prompt) => {
-  const [last] = [...turnsByPromptWord, { word: runErrorWord }]
-    .map((turn) => ({ turn, at: prompt.lastIndexOf(turn.word) }))
-    .filter(({ at }) => at !== -1)
-    .toSorted((left, right) => right.at - left.at);
-  return last?.turn ?? turnThatRepeats(prompt);
-};
+// The adapter gives a later turn of a thread one prompt: "Previous conversation:", the earlier
+// messages, an empty line, and the new message.
+const newMessageOf = (prompt) =>
+  prompt.startsWith("Previous conversation:") ? prompt.slice(prompt.lastIndexOf("\n\n") + 2) : prompt;
+
+const turnOf = (prompt) =>
+  [...turnsByPromptWord, { word: runErrorWord }].find(({ word }) => newMessageOf(prompt).includes(word)) ??
+  turnThatRepeats(newMessageOf(prompt));
 
 const turnThatRepeats = (prompt) => ({
   reply: () => `heard=${prompt}`,

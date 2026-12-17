@@ -3,7 +3,7 @@
 //
 //   node docs/research/thread-stream-probes/claude-probe.mjs <case> [--real]
 //
-// Cases: approval, question, steer, text, slow.
+// Cases: approval, question, steer, text, slow, think, fail.
 const packages = new URL("../../../packages/claude-code/node_modules/@tanstack/", import.meta.url);
 const load = (file) => import(new URL(file, packages).href);
 const H = await load("ai-harness/dist/esm/index.js");
@@ -95,6 +95,9 @@ const cases = {
   question: () => answered("QUESTION", { "Which colour?": "blue" }),
   text: () => session.send(real ? "Reply with the two words: thread stream" : "hello"),
   slow: () => session.send("SLOW-REPLY"),
+  think: () => session.send("THINK-FIRST"),
+  fail: () =>
+    Promise.resolve(session.send("RUN-ERROR")).catch((error) => ({ text: `rejected: ${error.message}` })),
   async steer() {
     const turn = session.send("TOOL-CALL-UNTIL-STEER");
     await new Promise((resolve) => {

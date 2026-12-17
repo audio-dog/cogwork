@@ -11,8 +11,8 @@ import {
   isChunk,
   isSettled,
   onNewDaemon,
+  rolesAndPartsOf,
   send,
-  shapeOf,
   temporaryFolder,
   thread,
   timelineUntil,
@@ -25,9 +25,9 @@ import {
 
 const realClaude = "claude";
 
-const turnRows = Effect.flatMap(ThreadStream.ThreadStream, (stream) => stream.turnsOf(thread));
+const turnRows = () => Effect.flatMap(ThreadStream.ThreadStream, (stream) => stream.turnsOf(thread));
 
-const textAndApprovedCommand = Effect.gen(function* () {
+const textAndApprovedCommand = Effect.fn("test.textAndApprovedCommand")(function* () {
   const text = yield* turn("in-1", "Reply with exactly the two words: thread stream");
   const command = yield* answeredTurn(
     "in-2",
@@ -40,11 +40,6 @@ const textAndApprovedCommand = Effect.gen(function* () {
   return { text, command };
 });
 
-const afterTheStop = Effect.all({
-  end: timelineUntil(isSettled("in-3")),
-  rows: turnRows,
-});
-
 const encodeResult = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 describe("the thread stream on the real Claude Code CLI", { timeout: 600_000 }, () => {
@@ -55,17 +50,21 @@ describe("the thread stream on the real Claude Code CLI", { timeout: 600_000 }, 
       const resultPath = yield* Config.String("COGWORK_THREAD_PROBE_RESULT");
       const fs = yield* FileSystem.FileSystem;
       const folder = yield* temporaryFolder;
-      const { text, command } = yield* onNewDaemon(folder, realClaude, textAndApprovedCommand);
-      const { end, rows } = yield* onNewDaemon(folder, realClaude, afterTheStop);
+      const { text, command } = yield* onNewDaemon(folder, realClaude, textAndApprovedCommand());
+      const { end, rows } = yield* onNewDaemon(
+        folder,
+        realClaude,
+        Effect.all({ end: timelineUntil(isSettled("in-3")), rows: turnRows() }, { concurrency: 1 }),
+      );
       const result = {
-        afterTextTurn: shapeOf(text.timeline.messages),
+        afterTextTurn: rolesAndPartsOf(text.timeline.messages),
         requestWhileItWaited: {
           requests: command.asked.timeline.requests,
           state: command.asked.state,
-          messages: shapeOf(command.asked.timeline.messages),
+          messages: rolesAndPartsOf(command.asked.timeline.messages),
         },
-        afterApprovedCommand: shapeOf(command.answered.timeline.messages),
-        afterHostStop: shapeOf(end.timeline.messages),
+        afterApprovedCommand: rolesAndPartsOf(command.answered.timeline.messages),
+        afterHostStop: rolesAndPartsOf(end.timeline.messages),
         facts: end.timeline.facts.map(({ source, name }) => `${source}:${name}`),
         turnRows: rows,
       };

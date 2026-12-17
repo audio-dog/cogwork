@@ -2,6 +2,7 @@
 
 import { ThreadFailure, ThreadId } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
+import * as Predicate from "effect/Predicate";
 import * as Stream from "effect/Stream";
 
 import { messageOf } from "./control-store-rows";
@@ -12,6 +13,8 @@ export const failed = (reason: ThreadFailure["reason"], threadId: ThreadId) => (
   new ThreadFailure({ reason, threadId, message: messageOf(cause) });
 
 export const noThread = ThreadId.make("-");
+
+export const isThreadFailure = Predicate.isTagged("ThreadFailure");
 
 export const bounded = <A>(
   reason: ThreadFailure["reason"],
@@ -29,10 +32,10 @@ export const bounded = <A>(
     }),
   );
 
-const abortOnRelease = Effect.acquireRelease(
-  Effect.sync(() => new AbortController()),
-  (controller) => Effect.sync(() => controller.abort()),
-);
+const abortOnDispose = () => {
+  const controller = new AbortController();
+  return { controller, [Symbol.dispose]: () => controller.abort() };
+};
 
 /** The feed of the host as a Stream. The feed gets an abort signal when the consumer of the Stream stops. */
 export const untilAborted = <Entry>(
@@ -40,7 +43,10 @@ export const untilAborted = <Entry>(
   threadId: ThreadId,
 ) =>
   Stream.unwrap(
-    abortOnRelease.pipe(
-      Effect.map((controller) => Stream.fromAsyncIterable(feed(controller.signal), failed("host", threadId))),
+    Effect.sync(abortOnDispose).pipe(
+      Effect.acquireDisposable,
+      Effect.map(({ controller }) =>
+        Stream.fromAsyncIterable(feed(controller.signal), failed("host", threadId)),
+      ),
     ),
   );

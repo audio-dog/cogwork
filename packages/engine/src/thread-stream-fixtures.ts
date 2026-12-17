@@ -2,7 +2,7 @@ import {
   type ThreadEvent,
   type ThreadEvents,
   ThreadFollowItem,
-  type ThreadFollowStart,
+  ThreadFollowStart,
   type ThreadFailure,
   ThreadId,
   withEarlierTurns,
@@ -12,6 +12,7 @@ import { EventType, type StreamChunk, type TextOptions } from "@tanstack/ai";
 import { defineHarness } from "@tanstack/ai-harness";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
@@ -28,8 +29,11 @@ const firstTimestamp = 1_800_000_000_000;
 /** The text of the last user message of a model call. */
 const promptOf = (options: TextOptions) => {
   const content = options.messages.findLast(({ role }) => role === "user")?.content;
-  return typeof content === "string" ? content : "";
+  return Predicate.isString(content) ? content : "";
 };
+
+const whenPromptHas = (prompt: string, word: string, chunks: ReadonlyArray<StreamChunk>) =>
+  prompt.includes(word) ? chunks : [];
 
 /**
  * A model that answers from the words of the prompt. Each chunk has a timestamp and each message
@@ -94,33 +98,48 @@ export function scriptedModel() {
     { type: EventType.SUBAGENT_FINISHED, subagentRunId: `sub-${call}` },
   ];
 
-  async function* reply(options: TextOptions): AsyncGenerator<StreamChunk> {
+  const untilOpen = (prompt: string) =>
+    prompt.includes("slow")
+      ? Stream.fromEffectDrain(Effect.promise(() => gateOf(prompt).promise))
+      : Stream.empty;
+
+  const reply = (options: TextOptions) => {
     counter.calls += 1;
     const call = counter.calls;
     const prompt = promptOf(options);
-    yield stamp({ type: EventType.RUN_STARTED, runId: `run-${call}`, threadId: "scripted" });
+    const started: StreamChunk = { type: EventType.RUN_STARTED, runId: `run-${call}`, threadId: "scripted" };
     if (prompt.includes("fail")) {
-      yield stamp({ type: EventType.RUN_ERROR, message: "The model call failed.", code: "scripted" });
-      return;
+      return Stream.fromIterable<StreamChunk>([
+        started,
+        { type: EventType.RUN_ERROR, message: "The model call failed.", code: "scripted" },
+      ]);
     }
-    if (prompt.includes("tool")) yield* toolWork(call).map(stamp);
-    if (prompt.includes("fact")) yield* cogworkFacts(call).map(stamp);
-    if (prompt.includes("slow")) {
-      yield* text(`partial-${call}`, `partial reply to ${prompt}. `).map(stamp);
-      await gateOf(prompt).promise;
-    }
-    yield* text(`reply-${call}`, `reply to ${prompt}`).map(stamp);
-    yield stamp({
-      type: EventType.RUN_FINISHED,
-      runId: `run-${call}`,
-      threadId: "scripted",
-      finishReason: "stop",
-      usage: { promptTokens: 3, completionTokens: 5, totalTokens: 8 },
-    });
-  }
+    return Stream.fromIterable<StreamChunk>([
+      started,
+      ...whenPromptHas(prompt, "tool", toolWork(call)),
+      ...whenPromptHas(prompt, "fact", cogworkFacts(call)),
+      ...whenPromptHas(prompt, "slow", text(`partial-${call}`, `partial reply to ${prompt}. `)),
+    ]).pipe(
+      Stream.concat(untilOpen(prompt)),
+      Stream.concat(
+        Stream.fromIterable<StreamChunk>([
+          ...text(`reply-${call}`, `reply to ${prompt}`),
+          {
+            type: EventType.RUN_FINISHED,
+            runId: `run-${call}`,
+            threadId: "scripted",
+            finishReason: "stop",
+            usage: { promptTokens: 3, completionTokens: 5, totalTokens: 8 },
+          },
+        ]),
+      ),
+    );
+  };
 
   return {
-    adapter: streamAdapter("scripted-model", reply),
+    adapter: streamAdapter("scripted-model", (options) =>
+      Stream.suspend(() => reply(options)).pipe(Stream.map(stamp), Stream.toAsyncIterable),
+    ),
     open: (prompt: string) => gateOf(prompt).resolve(),
   };
 }
@@ -168,15 +187,15 @@ export const followUntil = (start: ThreadFollowStart, reached: (item: ThreadFoll
     stream.follow(thread, start).pipe(Stream.takeUntil(reached), Stream.runCollect),
   );
 
-export const fromStart: ThreadFollowStart = { _tag: "LastTurns", turns: 1000 };
+export const fromStart: ThreadFollowStart = ThreadFollowStart.cases.LastTurns.make({ turns: 1000 });
 
 /** What a client holds after the items of one `follow` call. */
 export function heldEvents(items: ReadonlyArray<ThreadFollowItem>): ThreadEvents {
   const starts = items.filter(ThreadFollowItem.guards.Start);
-  const carried = items.filter(ThreadFollowItem.guards.Carried).map(({ event }) => event);
-  const events: ReadonlyArray<ThreadEvent> = items
-    .filter(ThreadFollowItem.guards.Event)
-    .map(({ event }) => event);
+  const carried = items.flatMap((item) => (ThreadFollowItem.guards.Carried(item) ? [item.event] : []));
+  const events: ReadonlyArray<ThreadEvent> = items.flatMap((item) =>
+    ThreadFollowItem.guards.Event(item) ? [item.event] : [],
+  );
   return {
     carried,
     events,
@@ -194,12 +213,12 @@ export const turn = (inputId: string, text: string) =>
   send(inputId, text).pipe(Effect.andThen(followUntil(fromStart, isSettled(inputId))));
 
 /** The events of a client after it read each earlier turn, two turns for each read. */
-export const withEachEarlierTurn = (
+export const withEachEarlierTurn = Effect.fn("test.withEachEarlierTurn")(function* (
   held: ThreadEvents,
-): Effect.Effect<ThreadEvents, ThreadFailure, ThreadStream.ThreadStream> => {
+): Effect.fn.Return<ThreadEvents, ThreadFailure, ThreadStream.ThreadStream> {
   const { after } = held;
-  if (!held.hasEarlier || after === null) return Effect.succeed(held);
-  return Effect.flatMap(ThreadStream.ThreadStream, (stream) => stream.readEarlier(thread, after, 2)).pipe(
-    Effect.flatMap((earlier) => withEachEarlierTurn(withEarlierTurns(held, earlier))),
-  );
-};
+  if (!held.hasEarlier || after === null) return held;
+  const stream = yield* ThreadStream.ThreadStream;
+  const earlier = yield* stream.readEarlier(thread, after, 2);
+  return yield* withEachEarlierTurn(withEarlierTurns(held, earlier));
+});

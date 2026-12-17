@@ -9,7 +9,6 @@ import {
   ThreadCursor,
   type ThreadEarlierTurns,
   ThreadEvent,
-  ThreadFailure,
   ThreadFollowItem,
   ThreadFollowStart,
   ThreadId,
@@ -45,11 +44,11 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
-import { bounded, failed, noThread, untilAborted } from "./thread-host-boundary";
+import { bounded, failed, isThreadFailure, noThread, untilAborted } from "./thread-host-boundary";
 import { ThreadIndexStore } from "./thread-index-store";
 import { watchThreadList } from "./thread-list";
 import { ThreadLogStore } from "./thread-log-store";
-import { turnProjection } from "./thread-turn-projector";
+import { turnProjection, type TurnWindow } from "./thread-turn-projector";
 
 type Host = ReturnType<typeof createHarnessHost>;
 type Session = Awaited<ReturnType<Host["open"]>>;
@@ -102,6 +101,14 @@ const SessionState = Schema.Struct({
 });
 const decodeSessionState = Schema.decodeUnknownEffect(SessionState);
 
+/** SS-40: the Thread lineage of a fork, in the `metadata` of its index entry. */
+const ForkEntry = Schema.Struct({
+  metadata: Schema.Struct({
+    cogwork: Schema.Struct({ forkOf: Schema.Struct({ threadId: ThreadId, at: ThreadCursor }) }),
+  }),
+});
+const decodeFork = Schema.decodeUnknownOption(ForkEntry);
+
 const GapChunk = Schema.Struct({
   type: Schema.tag("CUSTOM"),
   name: Schema.tag("harness.gap"),
@@ -126,16 +133,18 @@ const changesState = Schema.is(StateChange);
  * The build keeps the bytes of an attachment in a file (SS-21). This prototype keeps them in the
  * memory of the daemon, so an attachment does not stay after a daemon stop.
  */
-const attachmentStores = () => {
+const threadStores = (log: LogStore, sessions: SessionIndexStore) => {
   const { artifacts, blobs } = memoryPersistence().stores;
-  return { artifacts, blobs };
+  return { artifacts, blobs, log, sessions };
 };
+
+const sendOptionsByDelivery = { prompt: {}, steer: { mode: "steer" } } as const;
 
 const openHost = (log: LogStore, sessions: SessionIndexStore) =>
   Effect.try({
     try: () =>
       createHarnessHost({
-        persistence: defineAIPersistence({ stores: { ...attachmentStores(), log, sessions } }),
+        persistence: defineAIPersistence({ stores: threadStores(log, sessions) }),
         ownership,
       }),
     catch: failed("host", noThread),
@@ -174,16 +183,23 @@ export const make = Effect.gen(function* () {
     return open;
   };
 
+  const forgetSession = (threadId: ThreadId) =>
+    Effect.sync(() => {
+      sessions.delete(threadId);
+    });
+
   const sessionOf = (threadId: ThreadId) =>
     bounded("host", threadId, "open the session", () => openSession(threadId)).pipe(
-      Effect.tapError(() => Effect.sync(() => sessions.delete(threadId))),
+      Effect.tapError(() => forgetSession(threadId)),
     );
 
   const observe = (threadId: ThreadId) =>
     bounded("host", threadId, "observe the thread", () => host.observe(harness, { threadId }));
 
   const emitFact = <Value>(threadId: ThreadId, name: string, value: Value) =>
-    Effect.sync(() => emitters.get(threadId)?.(createPluginEvent<Value>(name), value));
+    Effect.sync(() => {
+      emitters.get(threadId)?.(createPluginEvent<Value>(name), value);
+    });
 
   const stateOf = Effect.fn("ThreadStream.stateOf")(function* (threadId: ThreadId, view: ObservedThread) {
     const snapshot = yield* bounded("host", threadId, "read the state", () => view.snapshot());
@@ -214,6 +230,28 @@ export const make = Effect.gen(function* () {
     return Array.of<ThreadFollowItem>(ThreadFollowItem.cases.Event.make({ event }), ...state, ...end);
   });
 
+  const forkOf = (threadId: ThreadId) =>
+    bounded("store", threadId, "read the thread record", () => index.get({ threadId })).pipe(
+      Effect.map((entry) => Option.map(decodeFork(entry), ({ metadata }) => metadata.cogwork.forkOf)),
+    );
+
+  /**
+   * Where a read of earlier turns continues. When the log of `threadId` has no earlier turn and the
+   * thread is a fork, it continues in the log of the parent, at the fork point (SS-51).
+   */
+  const earlierOf = Effect.fn("ThreadStream.earlierOf")(function* (
+    threadId: ThreadId,
+    window: TurnWindow,
+    inParent: ThreadId | null,
+  ) {
+    const fork = window.hasEarlier ? Option.none() : yield* forkOf(threadId);
+    if (Option.isNone(fork)) {
+      return { after: turns.cursorAt(window.after, inParent), hasEarlier: window.hasEarlier };
+    }
+    const forkPoint = yield* turns.seqOfCursor(fork.value.at);
+    return { after: turns.cursorAt(forkPoint, fork.value.threadId), hasEarlier: true };
+  });
+
   const windowStart = Effect.fn("ThreadStream.windowStart")(function* (
     threadId: ThreadId,
     lastTurns: number,
@@ -224,10 +262,7 @@ export const make = Effect.gen(function* () {
     return {
       after: window.after,
       head: [
-        ThreadFollowItem.cases.Start.make({
-          after: turns.cursorAt(window.after),
-          hasEarlier: window.hasEarlier,
-        }),
+        ThreadFollowItem.cases.Start.make(yield* earlierOf(threadId, window, null)),
         ...carried.map((event) => ThreadFollowItem.cases.Carried.make({ event })),
       ],
     };
@@ -246,31 +281,32 @@ export const make = Effect.gen(function* () {
     const view = yield* observe(threadId);
     const state = yield* stateOf(threadId, view);
     const end = historyEnd === opening.after ? [ThreadFollowItem.cases.HistoryEnd.make({})] : [];
-    const live = untilAborted((signal) => view.events({ from: `${opening.after}`, signal }), threadId).pipe(
+    return untilAborted((signal) => view.events({ from: `${opening.after}`, signal }), threadId).pipe(
       Stream.mapEffect((entry) => itemsOf(threadId, view, historyEnd, entry)),
       Stream.flatMap((items) => Stream.fromIterable(items)),
       Stream.takeUntil(ThreadFollowItem.guards.Gap),
+      Stream.prepend([...opening.head, state, ...end]),
     );
-    return Stream.fromIterable([...opening.head, state, ...end]).pipe(Stream.concat(live));
   });
 
   /** SS-51: the events of one thread, from a cursor or for the last turns, then each new event. */
   const follow = (threadId: ThreadId, start: ThreadFollowStart) =>
     Stream.unwrap(followItems(threadId, start)).pipe(
-      Stream.mapError((error) => (error._tag === "ThreadFailure" ? error : failed("store", threadId)(error))),
+      Stream.mapError((error) => (isThreadFailure(error) ? error : failed("store", threadId)(error))),
     );
 
   /** SS-51, TL-2: the closed range of the `turns` turns before `before`. */
   const readEarlier = Effect.fn("ThreadStream.readEarlier")(
     function* (threadId: ThreadId, before: ThreadCursor, earlierTurns: number) {
-      const logId = logIdOf({ logId: threadId });
-      const through = yield* turns.seqOfCursor(before);
+      const { seq: through, parent } = yield* turns.positionOf(before);
+      const source = Option.getOrElse(parent, () => threadId);
+      const inParent = Option.getOrNull(parent);
+      const logId = logIdOf({ logId: source });
       const window = yield* turns.windowOf(logId, earlierTurns, through);
       return {
-        carried: yield* turns.carried(logId, threadId, window.after, through),
-        events: yield* turns.range(logId, threadId, window.after, through),
-        after: turns.cursorAt(window.after),
-        hasEarlier: window.hasEarlier,
+        carried: yield* turns.carried(logId, source, window.after, through, inParent),
+        events: yield* turns.range(logId, source, window.after, through, inParent),
+        ...(yield* earlierOf(source, window, inParent)),
       } satisfies ThreadEarlierTurns;
     },
     (effect, threadId) => Effect.mapError(effect, failed("store", threadId)),
@@ -301,15 +337,17 @@ export const make = Effect.gen(function* () {
 
   const send = Effect.fn("ThreadStream.send")(function* (threadId: ThreadId, message: ThreadMessage) {
     const session = yield* sessionOf(threadId);
-    const media = yield* Effect.forEach(message.media, ({ id }) =>
-      bounded("host", threadId, "read the attachment", () => session.getMedia({ id })),
+    const media = yield* Effect.forEach(
+      message.media,
+      ({ id }) => bounded("host", threadId, "read the attachment", () => session.getMedia({ id })),
+      { concurrency: 1 },
     );
     const parts = media.flatMap((record) => (record === null ? [] : [mediaPart(record)]));
     const content =
       parts.length === 0 ? message.text : [{ type: "text" as const, content: message.text }, ...parts];
     const turn = session.send(content, {
       inputId: message.inputId,
-      ...(message.delivery === "steer" ? { mode: "steer" as const } : {}),
+      ...sendOptionsByDelivery[message.delivery],
     });
     yield* FiberSet.run(runningTurns, settle(threadId, turn));
     const receipt = yield* bounded("host", threadId, "send the message", () => turn.receipt);
@@ -358,19 +396,21 @@ export const make = Effect.gen(function* () {
   const turnsOf = (threadId: ThreadId) =>
     Effect.mapError(turns.turnsOf(logIdOf({ logId: threadId })), failed("store", threadId));
 
-  const resumeStoppedTurns = bounded("host", noThread, "resume the stopped turns", () =>
+  yield* bounded("host", noThread, "resume the stopped turns", () =>
     host.resumePending({ harnesses: [harness] }),
   ).pipe(
-    Effect.tap((threads) =>
-      threads.length === 0
-        ? Effect.void
-        : Effect.logInfo("thread stream resumed the turns that a daemon stop cut", {
-            threads: threads.map(({ threadId }) => threadId),
-          }),
-    ),
-    Effect.catch((error) => Effect.logWarning("thread stream did not resume the stopped turns", { error })),
+    Effect.matchEffect({
+      onFailure: (error) => Effect.logWarning("thread stream did not resume the stopped turns", { error }),
+      onSuccess: (threads) =>
+        threads.length === 0
+          ? Effect.void
+          : Effect.logInfo("thread stream resumed the turns that a daemon stop cut", {
+              threads: threads.map(({ threadId }) => threadId),
+            }),
+    }),
+    Effect.repeat(Schedule.spaced(resumeStoppedTurnsEach)),
+    Effect.forkScoped,
   );
-  yield* Effect.forkScoped(Effect.repeat(resumeStoppedTurns, Schedule.spaced(resumeStoppedTurnsEach)));
 
   return {
     follow,

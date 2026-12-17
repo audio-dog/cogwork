@@ -29,6 +29,7 @@ export interface ComposerAttachment {
   readonly name: string;
   readonly kind: "image" | "file" | "folder";
   readonly url?: string;
+  readonly file?: File;
 }
 
 /** CO-13: a quote of selected text of a reply, with an optional comment. */

@@ -11,6 +11,8 @@ import { prepareInstance } from "./instance.mjs";
  * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
  *   gets a picture with the label `end` when it stops.
  * @property {string} dataFolder The Data folder of the instance.
+ * @property {import("@playwright/test").ElectronApplication} app The desktop app. A Scenario uses
+ *   it only for what a person cannot do in the window: a second window, or a look at the processes.
  */
 
 export const test = base.extend({
@@ -25,7 +27,7 @@ export const test = base.extend({
       await testInfo.attach(label, { path: file, contentType: "image/png" });
     };
     const { dataFolder } = instance;
-    await provide({ window, capture, dataFolder });
+    await provide({ window, capture, dataFolder, app });
     // `prove` puts the pictures of the base and of the change with the same label in one row.
     await capture("end");
     if (testInfo.status !== testInfo.expectedStatus) {

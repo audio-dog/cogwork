@@ -11,8 +11,8 @@ import {
   isSettled,
   isTextWith,
   onNewDaemon,
+  rolesAndPartsOf,
   send,
-  shapeOf,
   temporaryFolder,
   thread,
   timelineUntil,
@@ -22,7 +22,7 @@ import {
 const slowWords = Array.from({ length: 40 }, (_, index) => `w${String(index + 1).padStart(2, "0")}`);
 const slowReply = `turn 1: ${slowWords.join(" ")}`;
 
-const eachKindOfTurn = Effect.gen(function* () {
+const eachKindOfTurn = Effect.fn("test.eachKindOfTurn")(function* () {
   yield* turn("in-1", "hello");
   yield* send("in-2", "TOOL-CALL-UNTIL-STEER");
   yield* timelineUntil(isChunk("TOOL_CALL_START"));
@@ -36,7 +36,7 @@ const eachKindOfTurn = Effect.gen(function* () {
   return { steerPending, steerDelivered, approval, question, timeline };
 });
 
-const turnRows = Effect.flatMap(ThreadStream.ThreadStream, (stream) => stream.turnsOf(thread));
+const turnRows = () => Effect.flatMap(ThreadStream.ThreadStream, (stream) => stream.turnsOf(thread));
 
 describe("the thread stream on the Claude Code adapter", { timeout: 120_000 }, () => {
   it.live("folds each kind of turn of the CLI into the timeline", () =>
@@ -45,7 +45,7 @@ describe("the thread stream on the Claude Code adapter", { timeout: 120_000 }, (
       const { steerPending, steerDelivered, approval, question, timeline } = yield* onNewDaemon(
         folder,
         fakeClaude,
-        eachKindOfTurn,
+        eachKindOfTurn(),
       );
 
       assert.deepStrictEqual(
@@ -69,7 +69,7 @@ describe("the thread stream on the Claude Code adapter", { timeout: 120_000 }, (
           [["question", "open"], "running", 1],
         ],
       );
-      assert.deepStrictEqual(shapeOf(timeline.messages), [
+      assert.deepStrictEqual(rolesAndPartsOf(timeline.messages), [
         ["user", "text: hello"],
         ["assistant", "text: turn 1: heard=hello"],
         ["user", "text: TOOL-CALL-UNTIL-STEER"],
@@ -100,13 +100,16 @@ describe("the thread stream on the Claude Code adapter", { timeout: 120_000 }, (
       const { timeline, rows } = yield* onNewDaemon(
         folder,
         fakeClaude,
-        Effect.all({
-          timeline: Effect.map(timelineUntil(isSettled("in-1")), (end) => end.timeline),
-          rows: turnRows,
-        }),
+        Effect.all(
+          {
+            timeline: Effect.map(timelineUntil(isSettled("in-1")), (end) => end.timeline),
+            rows: turnRows(),
+          },
+          { concurrency: 1 },
+        ),
       );
 
-      assert.deepStrictEqual(shapeOf(timeline.messages), [
+      assert.deepStrictEqual(rolesAndPartsOf(timeline.messages), [
         ["user", "text: SLOW-REPLY"],
         ["assistant", `text: ${slowReply}`],
       ]);

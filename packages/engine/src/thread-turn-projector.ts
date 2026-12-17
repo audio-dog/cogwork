@@ -65,9 +65,22 @@ const EventRow = Schema.Struct({
 });
 const decodeEventRows = Schema.decodeUnknownEffect(Schema.Array(EventRow));
 
-const cursorAt = (seq: number) => ThreadCursor.make(`${seq}`);
+/**
+ * The cursor of a position in the log of a thread. A fork shows the log of its parent (SS-51), and
+ * two logs can have the same position, so the cursor of a position in the log of a parent names it.
+ */
+const cursorAt = (seq: number, parent: ThreadId | null = null) =>
+  ThreadCursor.make(parent === null ? `${seq}` : `${seq}@${parent}`);
 
 const seqOfCursor = Schema.decodeUnknownEffect(Schema.FiniteFromString);
+
+const positionOf = (cursor: ThreadCursor) => {
+  const [seq, parent] = cursor.split("@", 2);
+  return Effect.map(seqOfCursor(seq), (position) => ({
+    seq: position,
+    parent: Option.map(Option.fromUndefinedOr(parent), (threadId) => ThreadId.make(threadId)),
+  }));
+};
 
 export interface TurnWindow {
   /** The position before the first event of the window. */
@@ -200,13 +213,14 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
     return { after: hasEarlier ? oldest.first_seq - 1 : 0, hasEarlier } satisfies TurnWindow;
   });
 
-  const eventsOf = (threadId: ThreadId) => (rows: ReadonlyArray<typeof EventRow.Type>) =>
-    rows.map(({ seq, record }): ThreadEvent => ({
-      cursor: cursorAt(seq),
-      threadId,
-      operationId: record.operationId,
-      chunk: record.event,
-    }));
+  const eventsOf =
+    (threadId: ThreadId, parent: ThreadId | null) => (rows: ReadonlyArray<typeof EventRow.Type>) =>
+      rows.map(({ seq, record }): ThreadEvent => ({
+        cursor: cursorAt(seq, parent),
+        threadId,
+        operationId: record.operationId,
+        chunk: record.event,
+      }));
 
   /** The events of the closed range after `after`, through `through`. */
   const range = Effect.fn("TurnProjection.range")(function* (
@@ -214,6 +228,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
     threadId: ThreadId,
     after: number,
     through: number,
+    parent: ThreadId | null = null,
   ) {
     const rows = yield* sql`
       SELECT seq, record FROM thread_log_records
@@ -221,7 +236,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
         AND json_extract(record, '$.type') = 'harness.event'
       ORDER BY seq
     `;
-    return eventsOf(threadId)(yield* decodeEventRows(rows));
+    return eventsOf(threadId, parent)(yield* decodeEventRows(rows));
   });
 
   /**
@@ -233,6 +248,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
     threadId: ThreadId,
     after: number,
     through: number | null,
+    parent: ThreadId | null = null,
   ) {
     const rows = yield* sql`
       SELECT records.seq, records.record
@@ -246,7 +262,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
         )
       ORDER BY records.seq
     `;
-    return eventsOf(threadId)(yield* decodeEventRows(rows));
+    return eventsOf(threadId, parent)(yield* decodeEventRows(rows));
   });
 
   /** The position of the last event that the log has after `after`, or `after` when it has none. */
@@ -265,7 +281,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
       FROM thread_turns WHERE log_id = ${logId} ORDER BY first_seq
     `;
 
-  return { project, windowOf, range, carried, lastEventSeq, turnsOf, cursorAt, seqOfCursor };
+  return { project, windowOf, range, carried, lastEventSeq, turnsOf, cursorAt, seqOfCursor, positionOf };
 };
 
 export interface TurnRow {

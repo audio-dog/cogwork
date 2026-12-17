@@ -364,7 +364,11 @@ const cases = {
     const projected = await host.sessions.update({
       harness,
       threadId: "t",
-      update: { title: "A title of Cogwork", pinned: true, metadata: { project: "p-1", lineage: { parent: "t-0" } } },
+      update: {
+        title: "A title of Cogwork",
+        pinned: true,
+        metadata: { project: "p-1", lineage: { parent: "t-0" } },
+      },
     });
     console.log("entry after sessions.update:", short(projected, 500));
     await session.send("Two");
@@ -375,12 +379,24 @@ const cases = {
     const reopened = await second.open(harness, { threadId: "t" });
     await reopened.send("Three");
     await reopened.whenIdle();
-    console.log("entry after turn 3 on a new host:", short(await second.sessions.get({ harness, threadId: "t" }), 500));
+    console.log(
+      "entry after turn 3 on a new host:",
+      short(await second.sessions.get({ harness, threadId: "t" }), 500),
+    );
     console.log("list:", short(await second.sessions.list({ harness }), 600));
     await second.close();
     await sleep(100);
-    console.log("host events:", hostEvents.map((event) => `${event.type}${event.status ? `:${event.status}` : ""}`).join(" "));
-    console.log("one session event:", short(hostEvents.findLast((event) => event.type === "session"), 500));
+    console.log(
+      "host events:",
+      hostEvents.map((event) => `${event.type}${event.status ? `:${event.status}` : ""}`).join(" "),
+    );
+    console.log(
+      "one session event:",
+      short(
+        hostEvents.findLast((event) => event.type === "session"),
+        500,
+      ),
+    );
     controller.abort();
   },
 };

@@ -12,15 +12,22 @@ import {
 import { InputGroup, InputGroupAddon, InputGroupTextarea } from "@cogwork/ui/components/input-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiArrowUpLine, RiAttachment2, RiFolderLine, RiGitBranchLine, RiShieldLine } from "@remixicon/react";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import { noProject } from "../store/layout-prototype";
+import { useNewThread } from "../store/layout-prototype-thread-commands";
 import { usePrototype } from "./layout-prototype-context";
 import { type Harness, projects } from "./layout-prototype-data";
 import { harnessGlyph } from "./layout-prototype-sidebar";
 import { ProviderGlyphIcon } from "./provider-glyph";
 
 function ComposerCard({ placeholder, children }: { placeholder: string; children: ReactNode }) {
+  const newThread = useNewThread();
+  function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    newThread.send();
+  }
   return (
     <InputGroup className="rounded-2xl bg-card shadow-xs">
       <InputGroupTextarea
@@ -28,6 +35,9 @@ function ComposerCard({ placeholder, children }: { placeholder: string; children
         placeholder={placeholder}
         rows={2}
         className="min-h-16 px-4 pt-4 pb-2 text-sm"
+        value={newThread.draft}
+        onChange={(event) => newThread.setDraft(event.currentTarget.value)}
+        onKeyDown={onKeyDown}
       />
       <InputGroupAddon align="block-end" className="gap-2 px-2 pt-0 pb-2">
         <Button size="icon-sm" variant="ghost" aria-label="Attach files">
@@ -50,13 +60,15 @@ function ModelControl({ harness, model }: { harness: Harness; model: string }) {
 }
 
 function SendButton() {
+  const newThread = useNewThread();
   return (
     <Button
       size="icon"
       variant="secondary"
       className="rounded-full"
       aria-label="Submit message"
-      aria-disabled
+      aria-disabled={!newThread.sendable}
+      onClick={newThread.send}
     >
       <RiArrowUpLine />
     </Button>
@@ -111,6 +123,7 @@ function ContextStrip({ place, branch, harness }: { place: string; branch: strin
 const placeholder = "Ask anything. @ files, $ skills, / commands";
 
 export function HomeComposer() {
+  const { failure } = useNewThread();
   return (
     <div>
       <ComposerCard placeholder={placeholder}>
@@ -118,6 +131,11 @@ export function HomeComposer() {
         <SendButton />
       </ComposerCard>
       <ContextStrip place="Current checkout" branch="main" harness="claude" />
+      {failure !== undefined && (
+        <p role="alert" className="px-2 pt-2 text-xs wrap-anywhere text-destructive">
+          The thread did not start. {failure}
+        </p>
+      )}
     </div>
   );
 }
