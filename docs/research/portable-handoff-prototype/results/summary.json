@@ -1,0 +1,178 @@
+[
+  {
+    "script": "claude-native",
+    "id": "10-claude-lost",
+    "pass": true,
+    "blockedByTheSpendLimit": true,
+    "seconds": 10.6,
+    "note": "resume of the removed file: Claude Code returned an error result: No conversation found with session ID: 981d9541-cde1-4534-867f-0208d34991a1; the new Session knows the fact: BLOCKED by the spend limit"
+  },
+  {
+    "script": "claude-native",
+    "id": "12-claude-fork",
+    "pass": true,
+    "blockedByTheSpendLimit": true,
+    "seconds": 22.6,
+    "note": "the fork holds {\"one\":true,\"two\":true,\"three\":false} in 4 of 6 messages; the agent of the fork knows: BLOCKED by the spend limit"
+  },
+  {
+    "script": "claude-native",
+    "id": "5-claude-slash-command",
+    "pass": true,
+    "blockedByTheSpendLimit": true,
+    "seconds": 9,
+    "note": "the command alone ran as a command: true; after a handoff it went to the model: true; the next turn knows the fact: BLOCKED by the spend limit"
+  },
+  {
+    "script": "codex-native",
+    "id": "10-codex-lost",
+    "pass": true,
+    "seconds": 11,
+    "note": "resume of the removed file: thread/resume: no rollout found for thread id 01a28555-781f-7b11-bc84-f5dfabc23be2; the new Session knows the fact: true"
+  },
+  {
+    "script": "codex-native",
+    "id": "12-codex-fork",
+    "pass": true,
+    "seconds": 34.8,
+    "note": "fork at turn 2 knows {\"one\":true,\"two\":true,\"three\":false}; fork of the complete thread knows {\"one\":true,\"two\":true,\"three\":true}"
+  },
+  {
+    "script": "codex-native",
+    "id": "6-inject-experimental",
+    "pass": true,
+    "seconds": 21.9,
+    "note": "inject ok in 0 ms; knows the fact true; inject after a turn true; knows the later fact true"
+  },
+  {
+    "script": "codex-native",
+    "id": "6-inject-fails",
+    "pass": true,
+    "seconds": 5.9,
+    "note": "a call that fails leaves its valid item: false; a call with an unknown item type passes, and its valid item is in the conversation: true"
+  },
+  {
+    "script": "codex-native",
+    "id": "6-inject-resume",
+    "pass": true,
+    "seconds": 21.5,
+    "note": "after a resume in a new process, the agent knows the fact of the injected items: true; a resume of a native conversation with injected items and no turn: \"no error\""
+  },
+  {
+    "script": "codex-native",
+    "id": "6-inject-stable",
+    "pass": true,
+    "seconds": 21,
+    "note": "inject ok in 0 ms; knows the fact true; inject after a turn true; knows the later fact true"
+  },
+  {
+    "script": "cursor-native",
+    "id": "10-cursor-lost",
+    "pass": true,
+    "seconds": 11.9,
+    "note": "resume after the store is removed: {\"name\":\"AgentNotFoundError\",\"message\":\"Agent agent-150c452c-fdc4-4bc7-a40a-3efca860beb1 not found\",\"code\":\"agent_not_found\",\"class\":\"J\",\"isAgentNotFound\":true}; the new Session knows the fact: true"
+  },
+  {
+    "script": "delivery",
+    "id": "13-cursor",
+    "pass": true,
+    "seconds": 13.5,
+    "note": "knows fact one true, fact two true, the later fact false"
+  },
+  {
+    "script": "delivery",
+    "id": "15-codex-native",
+    "pass": true,
+    "seconds": 25.6,
+    "note": "answersTheQuestion true, knowsLaterActivity true, namesNextStep true, didNotContinueTheTask true, changedNothing true"
+  },
+  {
+    "script": "delivery",
+    "id": "15-cursor-handoff",
+    "pass": true,
+    "seconds": 16.4,
+    "note": "answersTheQuestion true, knowsLaterActivity true, namesNextStep true, didNotContinueTheTask true, changedNothing true"
+  },
+  {
+    "script": "delivery",
+    "id": "4-codex-to-cursor",
+    "pass": true,
+    "seconds": 33.5,
+    "note": "case 4 pass, case 9 pass, case 4b pass"
+  },
+  {
+    "script": "delivery",
+    "id": "4-cursor-to-codex",
+    "pass": true,
+    "seconds": 31.9,
+    "note": "case 4 pass, case 9 pass, case 4b pass"
+  },
+  {
+    "script": "host-fork",
+    "id": "host-fork.14",
+    "pass": true
+  },
+  {
+    "script": "slash",
+    "id": "5-codex",
+    "pass": true,
+    "seconds": 8.9,
+    "note": "the prompt \"/compact\" went to the model as text: No prior task to compact. Workspace instructions retained."
+  },
+  {
+    "script": "slash",
+    "id": "5-cursor",
+    "pass": true,
+    "seconds": 27.7,
+    "note": "the prompt \"/compact\" went to the model as text: I'll check the workspace and any prior context so I can compact it.There is nothing to compact.\n\nThis chat has only the `/compact` request. The workspace is a t…"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-codex-approve",
+    "pass": true,
+    "seconds": 62.3,
+    "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-codex-readonly",
+    "pass": true,
+    "seconds": 53.8,
+    "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-codex",
+    "pass": false,
+    "seconds": 47.7,
+    "note": "oneItem FAIL, longItemInParts FAIL, range FAIL, search FAIL, image FAIL"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-cursor-custom",
+    "pass": true,
+    "seconds": 36.9,
+    "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-cursor-mcp",
+    "pass": true,
+    "seconds": 37.7,
+    "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "tokens",
+    "id": "8-codex",
+    "pass": true,
+    "seconds": 12,
+    "note": "handoff 63933 bytes (49 items went, 191 stayed); the first turn used 15745 tokens alone and 31999 with the handoff: 16254 tokens for the handoff, 3.93 bytes for each token"
+  },
+  {
+    "script": "tokens",
+    "id": "8-cursor",
+    "pass": true,
+    "seconds": 10.9,
+    "note": "handoff 63933 bytes (49 items went, 191 stayed); the first turn used 10173 tokens alone and 27039 with the handoff: 16866 tokens for the handoff, 3.79 bytes for each token"
+  }
+]
