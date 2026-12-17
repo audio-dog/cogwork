@@ -1,0 +1,143 @@
+[  0.2s] case 6, @cursor/sdk 1.6.0 (published, no patch), model composer-2.5, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from packages/claude-code:packages/cursor-acp of the repository, node v26.13.0
+[  1.2s] case 6: repository /private/tmp/wf1741/cursor/case-6-gGwEJB/repo, state folder /private/tmp/wf1741/cursor/case-6-gGwEJB/state, model composer-2.5
+[  1.4s] CHECKPOINT 0 {"repository":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo","ref":"refs/cogwork/checkpoints/thread-6/0","commit":"db3efbde97f7f5e4a9bff4be2ea4350c54a1604d","tree":"57e2361e7b5a693a0ac1f5b7f0f7182bf6aca01c","head":"512f2788590184632c2a1f35621333d35463a6a0"}
+[  1.4s] SEND session-1 turn 1 (280 chars): Do two steps. Step 1: with your file edit tool (not the shell), change the line `status: draft` in README.md to `status: final`. Step 2: with your shell tool, run exactly this command: printf 'x\ny\n' >> notes.txt
+Do not change a different file. Then reply with the one word DONE.
+[ 10.9s]   child.open session-1: Agent.create, agent agent-3c1c7f08-cc9b-48c3-888a-0cfc4f224bab, pid 86357, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 10.9s]   TOOL grep args {"pattern":"status: draft","path":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo/README.md","outputMode":"content","offset":0} -> result {"status":"success","value":{"workspaceResults":{"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo":{"type":"content","output":{"matches":[{"file":"README.md","lineNumber":3,"line":"status: draft"}],"totalMatches":1}}}}}
+[ 10.9s]   TOOL edit args {"path":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo/README.md"} -> result {"status":"success","value":{"linesAdded":1,"linesRemoved":1,"diffString":"--- a//private/tmp/wf1741/cursor/case-6-gGwEJB/repo/README.md\n+++ b//private/tmp/wf1741/cursor/case-6-gGwEJB/repo/README.md\n@@ -1,3 +1,3 @@\n # Probe\n \n-status: draft\n+status: final"}}
+[ 10.9s]   TOOL shell args {"command":"printf 'x\\ny\\n' >> notes.txt","workingDirectory":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo","timeout":30000} -> result {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":2256}}
+[ 10.9s]   STREAM tool calls: ["grep","edit","shell"]
+[ 10.9s]   other SDK update types (count): {"step-started":3,"thinking-delta":17,"token-delta":22,"thinking-completed":3,"tool-requests-listed":2,"model-call-completed":3,"step-completed":3,"partial-tool-call":1}
+[ 10.9s]   TURN ENDED session-1 turn 1: status finished, 9578 ms, usage {"inputTokens":28987,"outputTokens":271,"cacheReadTokens":23296,"cacheWriteTokens":0,"totalTokens":29258,"reasoningTokens":123}, input tokens of each model call [9472,9651,9864]
+[ 10.9s]   REPLY: DONE
+[ 10.9s] ASSERT ok     turn 1 finished :: {"status":"finished"}
+[ 11.1s] CHECKPOINT 1 {"repository":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo","ref":"refs/cogwork/checkpoints/thread-6/1","commit":"4a90d8bcd31bcab18b567697c5498a78ecfed9b2","tree":"9373a0e7e883085f3a5fb5bf08621af91ec2fded","head":"512f2788590184632c2a1f35621333d35463a6a0"}
+[ 11.1s] ASSERT ok     README.md on the disk has `status: final` :: # Probe
+
+status: final
+
+[ 11.1s] ASSERT ok     notes.txt on the disk ends with the lines x and y :: first note
+second note
+x
+y
+
+[ 11.2s] TURN DIFF 0 -> 1 {"files":[{"path":"notes.txt","additions":2,"deletions":0},{"path":"README.md","additions":1,"deletions":1}],"imported":[]}
+[ 11.3s] DIFF TEXT 0 -> 1
+diff --git a/README.md b/README.md
+index cd1a986..125ce9d 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,3 @@
+ # Probe
+ 
+-status: draft
++status: final
+diff --git a/notes.txt b/notes.txt
+index da57d34..77c4918 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1,2 +1,4 @@
+ first note
+ second note
++x
++y
+
+[ 11.3s] ASSERT ok     the turn diff has exactly the two files :: ["notes.txt","README.md"]
+[ 11.3s] ASSERT ok     README.md (the edit tool): 1 addition, 1 deletion :: {"path":"README.md","additions":1,"deletions":1}
+[ 11.3s] ASSERT ok     notes.txt (the shell command): 2 additions, 0 deletions :: {"path":"notes.txt","additions":2,"deletions":0}
+[ 11.3s] ASSERT ok     the line counts of `diff` are equal to the counts of the patch text of `diffText` :: {"README.md":{"additions":1,"deletions":1},"notes.txt":{"additions":2,"deletions":0}}
+[ 11.3s] ASSERT ok     `imported` is empty (no pull, merge or rebase in the turn) :: []
+[ 11.3s] OBSERVED      tool calls of turn 1 in the stream of the session (TOOL_CALL_START) :: ["grep","edit","shell"]
+[ 11.3s] OBSERVED      tool calls of turn 1 that name README.md :: ["grep","edit"]
+[ 11.3s] OBSERVED      tool calls of turn 1 that name notes.txt :: ["shell"]
+[ 11.3s] ASSERT ok     the stream showed a tool call for the edit, and it is not the shell tool :: ["grep","edit"]
+[ 11.3s] ASSERT ok     the stream showed a shell tool call for notes.txt :: ["shell"]
+[ 11.3s] ASSERT ok     HEAD did not move
+[ 11.3s] ASSERT ok     the index has no staged change
+[ 11.4s] OBSERVED      git status --porcelain after turn 1 :: M README.md
+ M notes.txt
+[ 11.4s] SEND session-1 turn 2 (75 chars): Reply with the one word READY. Do not use a tool, and do not change a file.
+[ 13.3s]   STREAM tool calls: []
+[ 13.3s]   other SDK update types (count): {"step-started":1,"thinking-delta":3,"token-delta":3,"thinking-completed":1,"model-call-completed":1,"step-completed":1}
+[ 13.3s]   TURN ENDED session-1 turn 2: status finished, 1967 ms, usage {"inputTokens":9938,"outputTokens":21,"cacheReadTokens":4096,"cacheWriteTokens":0,"totalTokens":9959,"reasoningTokens":17}, input tokens of each model call [9938]
+[ 13.3s]   REPLY: READY
+[ 13.3s] ASSERT ok     turn 2 finished :: {"status":"finished"}
+[ 13.5s] CHECKPOINT 2 {"repository":"/private/tmp/wf1741/cursor/case-6-gGwEJB/repo","ref":"refs/cogwork/checkpoints/thread-6/2","commit":"cb3db4956771961461f556f73f78037d0a9bdce3","tree":"9373a0e7e883085f3a5fb5bf08621af91ec2fded","head":"512f2788590184632c2a1f35621333d35463a6a0"}
+[ 13.7s] TURN DIFF 1 -> 2 {"files":[],"imported":[]}
+[ 13.7s] ASSERT ok     the turn diff of the turn that changed nothing has no file :: []
+[ 13.7s] ASSERT ok     its diff text is empty :: 
+[ 13.7s] ASSERT ok     checkpoint 2 has the tree of checkpoint 1 :: {"c1":"9373a0e7e883085f3a5fb5bf08621af91ec2fded","c2":"9373a0e7e883085f3a5fb5bf08621af91ec2fded"}
+[ 13.7s] OBSERVED      checkpoint 2 is a new commit (a different id) on the same tree :: true
+[ 13.7s] OBSERVED      tool calls of turn 2 in the stream :: []
+[ 13.7s] OBSERVED      the refs of the thread :: ["refs/cogwork/checkpoints/thread-6/0 db3efbd","refs/cogwork/checkpoints/thread-6/1 4a90d8b","refs/cogwork/checkpoints/thread-6/2 cb3db49"]
+[ 13.7s] CLOSED session-1: the child of agent agent-3c1c7f08-cc9b-48c3-888a-0cfc4f224bab ended
+[ 13.7s] REPORT {
+ "case": "6",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0 (published, no patch)",
+ "model": "composer-2.5",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "credentialMethod": "browser",
+ "sessions": [
+  {
+   "label": "session-1",
+   "threadId": "thread-6",
+   "agentId": "agent-3c1c7f08-cc9b-48c3-888a-0cfc4f224bab",
+   "turns": 2
+  }
+ ],
+ "unhandledRejections": [],
+ "repository": "/private/tmp/wf1741/cursor/case-6-gGwEJB/repo",
+ "turnDiff1": {
+  "files": [
+   {
+    "path": "notes.txt",
+    "additions": 2,
+    "deletions": 0
+   },
+   {
+    "path": "README.md",
+    "additions": 1,
+    "deletions": 1
+   }
+  ],
+  "imported": []
+ },
+ "turnDiff2": {
+  "files": [],
+  "imported": []
+ },
+ "toolCallsTurn1": [
+  "grep",
+  "edit",
+  "shell"
+ ],
+ "toolCallsTurn2": [],
+ "usage": {
+  "turn1": {
+   "inputTokens": 28987,
+   "outputTokens": 271,
+   "cacheReadTokens": 23296,
+   "cacheWriteTokens": 0,
+   "totalTokens": 29258,
+   "reasoningTokens": 123
+  },
+  "turn2": {
+   "inputTokens": 9938,
+   "outputTokens": 21,
+   "cacheReadTokens": 4096,
+   "cacheWriteTokens": 0,
+   "totalTokens": 9959,
+   "reasoningTokens": 17
+  }
+ }
+}
+[ 13.7s] RESULT 6: passed

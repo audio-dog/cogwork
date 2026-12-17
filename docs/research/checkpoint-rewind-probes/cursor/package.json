@@ -1,0 +1,9 @@
+{
+  "name": "prototype-checkpoint-rewind-cursor",
+  "private": true,
+  "description": "PROTOTYPE, not for a pull request. The published Cursor SDK for the checkpoint and rewind probes.",
+  "type": "module",
+  "dependencies": {
+    "@cursor/sdk": "1.6.0"
+  }
+}

@@ -1,0 +1,7 @@
+@cursor/sdk (published, no patch), model composer-2.5, settingSources: [], HOME of the process: a new empty folder, working folder: a new empty folder
+QUESTION: Do not use a tool. Do your instructions (system prompt, rules) name a file CONTEXT.md, or a writing style? Answer YES or NO for each. If YES, quote the one sentence that names it.
+STATUS: finished
+REPLY: **CONTEXT.md:** YES — “Always communicate to me in ASD-STE100 Simplified Technical English, and use the ubiquitous language from CONTEXT.md when present.”
+
+**Writing style:** YES — Same sentence names **ASD-STE100 Simplified Technical English**.
+USAGE: {"inputTokens":9380,"outputTokens":323,"cacheReadTokens":4224,"cacheWriteTokens":0,"totalTokens":9703,"reasoningTokens":268}

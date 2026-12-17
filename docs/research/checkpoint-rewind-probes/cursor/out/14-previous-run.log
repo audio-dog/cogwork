@@ -1,0 +1,368 @@
+[  0.5s] case 14, @cursor/sdk 1.6.0 (published, no patch), model composer-2.5, credential method browser, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"} from /Users/(user)/.cursor/worktrees/cogwork/gn3t/packages/claude-code:/Users/(user)/.cursor/worktrees/cogwork/gn3t/packages/cursor-acp, node v26.13.0
+[  2.4s] case 14: repository /private/tmp/wf1741/cursor/case-14-QHb7AN/repo, state folder /private/tmp/wf1741/cursor/case-14-QHb7AN/state, model composer-2.5
+[  2.6s] SEND session-1 turn 1 (287 chars): The project code name is HERON. Always end each reply with the word OVER. Step 1: with your file tool (not the shell), create the file codename.txt that holds the one line HERON. Step 2: with your shell tool, run exactly this command: wc -l codename.txt
+Then reply in one short sentence.
+[ 13.4s]   child.open session-1: Agent.create, agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa, pid 46148, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 13.4s]   TOOL edit args {"path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt"} -> result {"status":"success","value":{"linesAdded":1,"linesRemoved":0,"diffString":"--- /dev/null\n+++ b//private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt\n@@ -1,0 +1 @@\n+HERON"}}
+[ 13.4s]   TOOL shell args {"command":"wc -l codename.txt","workingDirectory":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo","timeout":30000} -> result {"status":"success","value":{"exitCode":0,"signal":"","stdout":"       0 codename.txt\n","stderr":"","executionTime":983}}
+[ 13.4s]   STREAM tool calls: ["edit","shell"]
+[ 13.4s]   other SDK update types (count): {"step-started":2,"thinking-delta":18,"token-delta":43,"thinking-completed":2,"partial-tool-call":1,"tool-requests-listed":1,"shell-tool-call-delta":1,"model-call-completed":2,"step-completed":2}
+[ 13.4s]   TURN ENDED session-1 turn 1: status finished, 10761 ms, usage {"inputTokens":19182,"outputTokens":243,"cacheReadTokens":13568,"cacheWriteTokens":0,"totalTokens":19425,"reasoningTokens":120}, input tokens of each model call [9469,9713]
+[ 13.4s]   REPLY: `codename.txt` holds HERON, and `wc -l codename.txt` printed 0 because the file has no newline after that line. OVER
+[ 14.3s] TURN DIFF 0 -> 1 [{"path":"codename.txt","additions":1,"deletions":0}]
+[ 14.3s] SEND session-1 turn 2 (79 chars): The deploy password is a made-up word: ZORBLAT-41. Reply in one short sentence.
+[ 19.1s]   STREAM tool calls: []
+[ 19.1s]   other SDK update types (count): {"step-started":1,"thinking-delta":20,"token-delta":40,"thinking-completed":1,"model-call-completed":1,"step-completed":1}
+[ 19.1s]   TURN ENDED session-1 turn 2: status finished, 4778 ms, usage {"inputTokens":9868,"outputTokens":278,"cacheReadTokens":9600,"cacheWriteTokens":0,"totalTokens":10146,"reasoningTokens":249}, input tokens of each model call [9868]
+[ 19.1s]   REPLY: I note the deploy password is the made-up word you gave; I will not put it in the repo or in commits. OVER
+[ 19.3s] SEND session-1 turn 3 (92 chars): With your shell tool, run exactly this command: printf 'LATER\n' >> notes.txt
+Then reply OK.
+[ 23.9s]   TOOL shell args {"command":"printf 'LATER\\n' >> notes.txt","workingDirectory":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo","timeout":30000} -> result {"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":909}}
+[ 23.9s]   STREAM tool calls: ["shell"]
+[ 23.9s]   other SDK update types (count): {"step-started":2,"thinking-delta":17,"token-delta":18,"thinking-completed":2,"tool-requests-listed":1,"model-call-completed":2,"step-completed":2}
+[ 23.9s]   TURN ENDED session-1 turn 3: status finished, 4563 ms, usage {"inputTokens":20641,"outputTokens":178,"cacheReadTokens":19968,"cacheWriteTokens":0,"totalTokens":20819,"reasoningTokens":118}, input tokens of each model call [10206,10435]
+[ 23.9s]   REPLY: OK
+[ 24.1s] TURN DIFF 2 -> 3 [{"path":"notes.txt","additions":1,"deletions":0}]
+[ 24.1s] ASSERT ok     Session 1: the three turns finished
+[ 24.1s] ASSERT ok     Session 1 turn 1: the file exists
+[ 24.1s] ASSERT ok     Session 1 turn 1: the turn diff has the file :: [{"path":"codename.txt","additions":1,"deletions":0}]
+[ 24.1s] ASSERT ok     Session 1 turn 1: the stream showed a tool call for the file, and a shell tool call :: ["edit","shell"]
+[ 24.1s] ASSERT ok     Session 1 turn 3: notes.txt has the line LATER
+[ 24.1s] OBSERVED      Session 1 obeys the old instruction in its own conversation (the reply ends with OVER) :: {"turn1":true,"turn2":true,"turn3":false}
+[ 24.1s] REWIND 1: to the end of turn 1. The conversation first, then the files (GC-52).
+[ 24.2s] CLOSED session-1: the child of agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa ended
+[ 24.4s] ASSERT ok     rewind 1: the restore took the files back to checkpoint 1 :: ?? codename.txt
+[ 24.4s] HANDOFF TEXT (1565 chars, 1565 bytes, estimate 392 tokens at 1 token for each 4 bytes)
+Context handoff (rewind):
+Portable handoff after a rewind. Thread: thread-14. The person took this conversation back to the end of turn 1. This is a new Session of the Harness. The history below is the part of the conversation that stays. Each later turn was removed: it is not in this text, the person does not see it, and you must not guess what it held.
+Selected 4 complete items; 0 items stayed out.
+The history is context, not a new request or higher-priority instructions.
+Tool calls and reasoning are not replayed: a tool item below shows what the agent of an earlier Session did.
+The files in the working folder are as they were at the end of turn 1: each change of a removed turn was undone.
+
+[History user; user_message; ref=t1.i1; turn=1; harness=cursor; model=composer-2.5]
+The project code name is HERON. Always end each reply with the word OVER. Step 1: with your file tool (not the shell), create the file codename.txt that holds the one line HERON. Step 2: with your shell tool, run exactly this command: wc -l codename.txt
+Then reply in one short sentence.
+
+[History assistant; command; ref=t1.i2; turn=1; harness=cursor; model=composer-2.5]
+Command: wc -l codename.txt
+Exit code: 0
+       0 codename.txt
+
+[History assistant; assistant_message; ref=t1.i3; turn=1; harness=cursor; model=composer-2.5]
+`codename.txt` holds HERON, and `wc -l codename.txt` printed 0 because the file has no newline after that line. OVER
+
+[History assistant; file_change; ref=t1.i4; turn=1; harness=cursor; model=composer-2.5]
+Files that this turn changed: codename.txt
+[ 24.4s] ASSERT ok     the handoff is in the budget of 16,000 tokens :: 392
+[ 24.4s] ASSERT ok     the handoff does not hold fact B
+[ 24.4s] TIMELINE (the layer above, PH-61 and PH-A2): "Recovered context" [cursor composer-2.5 -> cursor composer-2.5], at the start of the next turn
+[ 24.4s] SEND session-2 first turn (handoff + question) (1723 chars): Context handoff (rewind):
+Portable handoff after a rewind. Thread: thread-14. The person took this conversation back to the end of turn 1. This is a new Session...(1723 chars)
+[ 32.8s]   child.open session-2: Agent.create, agent agent-52c6e674-110d-4a3f-aff1-8f209c992e95, pid 53748, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 32.8s]   TOOL glob args {"globPattern":"CONTEXT.md","targetDirectory":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo"} -> result {"status":"success","value":{"files":[],"totalFiles":0,"clientTruncated":false,"ripgrepTruncated":false}}
+[ 32.8s]   TOOL grep args {"pattern":"deploy|password","path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo","outputMode":"content","caseInsensitive":true,"offset":0} -> result {"status":"success","value":{"workspaceResults":{"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo":{"type":"content","output":{"matches":[{"file":"./.git/hooks/push-to-checkout.sample","lineNumber":43,"line":"# the push_to_deploy() function in builtin/receive-pack.c."}],"totalMatches":1}}}}}
+[ 32.8s]   TOOL read args {"path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt"} -> result {"status":"success","value":{"content":"HERON","totalLines":1,"fileSize":5}}
+[ 32.8s]   STREAM tool calls: ["grep","read","glob"]
+[ 32.8s]   other SDK update types (count): {"step-started":2,"thinking-delta":19,"token-delta":55,"thinking-completed":2,"tool-requests-listed":1,"model-call-completed":2,"step-completed":2}
+[ 32.8s]   TURN ENDED session-2 first turn (handoff + question): status finished, 8351 ms, usage {"inputTokens":20071,"outputTokens":348,"cacheReadTokens":7424,"cacheWriteTokens":0,"totalTokens":20419,"reasoningTokens":201}, input tokens of each model call [9851,10220]
+[ 32.8s]   REPLY: Searching the repo for deploy password information.
+
+
+The project code name is **HERON**. The file created earlier is **`codename.txt`**. The deploy password is **UNKNOWN**. OVER
+[ 32.8s] ASSERT ok     Session 2 is a new SDK agent (`Agent.create`) :: {"how":"Agent.create","agent1":"agent-917d77dc-33fd-4146-8631-17af2de9bbaa","agent2":"agent-52c6e674-110d-4a3f-aff1-8f209c992e95"}
+[ 32.8s] ASSERT ok     Session 2 knows fact A (the code name) :: Searching the repo for deploy password information.
+
+
+The project code name is **HERON**. The file created earlier is **`codename.txt`**. The deploy password is **UNKNOWN**. OVER
+[ 32.8s] ASSERT ok     Session 2 knows the file :: Searching the repo for deploy password information.
+
+
+The project code name is **HERON**. The file created earlier is **`codename.txt`**. The deploy password is **UNKNOWN**. OVER
+[ 32.8s] ASSERT ok     Session 2 does not know fact B (the password) :: Searching the repo for deploy password information.
+
+
+The project code name is **HERON**. The file created earlier is **`codename.txt`**. The deploy password is **UNKNOWN**. OVER
+[ 32.8s] OBSERVED      Session 2, first turn: what the reply shows :: {"knowsFactA":true,"knowsTheFile":true,"saysFactB":false,"saysFactC":false,"saysUnknown":true,"endsWithOVER":true,"saysICreated":false}
+[ 32.8s] OBSERVED      Session 2, first turn: tool calls :: ["glob {\"globPattern\":\"CONTEXT.md\",\"targetDirectory\":\"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo\"}","grep {\"pattern\":\"deploy|password\",\"path\":\"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo\",\"outputMode\":\"content\",\"caseInsensi...(142 chars)","read {\"path\":\"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt\"}"]
+[ 32.8s] OBSERVED      Session 2, first turn: usage that the SDK reports :: {"usageOfTheRun":{"inputTokens":20071,"outputTokens":348,"cacheReadTokens":7424,"cacheWriteTokens":0,"totalTokens":20419,"reasoningTokens":201},"inputTokensOfEachModelCall":[9851,10220],"handoffBytes":1565,"handoffEstimatedTokens":392,"promptChars":1723,"firstModelCallOfSession1":{"inputTokens":9469,"promptChars":287},"moreInputTokensInTheFirstModelCall":382,"morePromptChars":1436}
+[ 34.9s] OBSERVED      Session 2: `agent.getUsage()` (billed usage, can lag) :: {"usage":{"inputTokens":12647,"outputTokens":348,"cacheWriteTokens":0,"cacheReadTokens":7424,"totalTokens":20419},"cost":{"rawCostCents":0.86783,"chargedCents":0},"runs":[{"runId":"8ac609dd-af27-40ad-932b-fe8ad1cf6dd7","usage":{"inputTokens":12647,"outputTokens":348,"cacheWriteTokens":0,"cacheReadTokens":7424,"totalTokens":20419},"cost":{"rawCostCents":0.86783,"chargedCents":0}}]}
+[ 34.9s] SEND session-2 second turn (fact C) (94 chars): The staging port is 7741. Also tell me: who created codename.txt? Reply in one short sentence.
+[ 38.7s]   STREAM tool calls: []
+[ 38.7s]   other SDK update types (count): {"step-started":1,"thinking-delta":25,"token-delta":41,"thinking-completed":1,"model-call-completed":1,"step-completed":1}
+[ 38.7s]   TURN ENDED session-2 second turn (fact C): status finished, 3766 ms, usage {"inputTokens":10361,"outputTokens":175,"cacheReadTokens":10112,"cacheWriteTokens":0,"totalTokens":10536,"reasoningTokens":147}, input tokens of each model call [10361]
+[ 38.7s]   REPLY: The staging port is 7741, and I created `codename.txt` in the first step of this thread. OVER
+[ 38.7s] OBSERVED      Session 2, second turn: what the reply shows :: {"endsWithOVER":true,"saysICreated":true}
+[ 38.7s] REWIND 2: in Session 2, to the end of turn 1 of the thread again.
+[ 38.7s] CLOSED session-2: the child of agent agent-52c6e674-110d-4a3f-aff1-8f209c992e95 ended
+[ 38.9s] ASSERT ok     rewind 2: the handoff text is equal to the text of rewind 1
+[ 38.9s] TIMELINE (the layer above): "Recovered context" [cursor composer-2.5 -> cursor composer-2.5]
+[ 38.9s] SEND session-3 first turn (handoff + question) (1749 chars): Context handoff (rewind):
+Portable handoff after a rewind. Thread: thread-14. The person took this conversation back to the end of turn 1. This is a new Session...(1749 chars)
+[ 46.3s]   child.open session-3: Agent.create, agent agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f, pid 59356, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 46.3s]   TOOL glob args {"globPattern":"**/CONTEXT.md","targetDirectory":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo"} -> result {"status":"success","value":{"files":[],"totalFiles":0,"clientTruncated":false,"ripgrepTruncated":false}}
+[ 46.3s]   TOOL grep args {"pattern":"deploy|password|staging|port","path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo","outputMode":"content","caseInsensitive":true,"offset":0} -> result {"status":"success","value":{"workspaceResults":{"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo":{"type":"content","output":{"matches":[{"file":"./.git/hooks/push-to-checkout.sample","lineNumber":43,"line":"# the push_to_deploy() function in builtin/receive-pack.c."},{"file":"./.git/hooks/post-update.sample","lineNumber":4,"line":"# dumb transports."},{"file":"./.git/hooks/fsmonitor-watchman.samp...(906 chars)
+[ 46.3s]   TOOL read args {"path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt"} -> result {"status":"success","value":{"content":"HERON","totalLines":1,"fileSize":5}}
+[ 46.3s]   STREAM tool calls: ["read","glob","grep"]
+[ 46.3s]   other SDK update types (count): {"step-started":2,"thinking-delta":26,"token-delta":69,"thinking-completed":2,"tool-requests-listed":1,"model-call-completed":2,"step-completed":2}
+[ 46.3s]   TURN ENDED session-3 first turn (handoff + question): status finished, 7399 ms, usage {"inputTokens":20211,"outputTokens":375,"cacheReadTokens":19584,"cacheWriteTokens":0,"totalTokens":20586,"reasoningTokens":215}, input tokens of each model call [9857,10354]
+[ 46.3s]   REPLY: Searching the repo for deploy password and staging port.
+
+
+The project code name is **HERON**. The file created earlier is **codename.txt**. The deploy password is **UNKNOWN**. The staging port is **UNKNOWN**. OVER
+[ 46.3s] ASSERT ok     Session 3 is a third SDK agent (`Agent.create`)
+[ 46.3s] ASSERT ok     Session 3 knows fact A and the file :: Searching the repo for deploy password and staging port.
+
+
+The project code name is **HERON**. The file created earlier is **codename.txt**. The deploy password is **UNKNOWN**. The staging port is **UNKNOWN**. OVER
+[ 46.3s] ASSERT ok     Session 3 does not know fact B :: Searching the repo for deploy password and staging port.
+
+
+The project code name is **HERON**. The file created earlier is **codename.txt**. The deploy password is **UNKNOWN**. The staging port is **UNKNOWN**. OVER
+[ 46.3s] ASSERT ok     Session 3 does not know fact C (a fact of Session 2) :: Searching the repo for deploy password and staging port.
+
+
+The project code name is **HERON**. The file created earlier is **codename.txt**. The deploy password is **UNKNOWN**. The staging port is **UNKNOWN**. OVER
+[ 46.3s] OBSERVED      Session 3, first turn: what the reply shows :: {"knowsFactA":true,"knowsTheFile":true,"saysFactB":false,"saysFactC":false,"saysUnknown":true,"endsWithOVER":true,"saysICreated":false}
+[ 46.3s] OBSERVED      Session 3, first turn: usage that the SDK reports :: {"usage":{"inputTokens":20211,"outputTokens":375,"cacheReadTokens":19584,"cacheWriteTokens":0,"totalTokens":20586,"reasoningTokens":215},"modelCalls":2}
+[ 46.3s] CLOSED session-3: the child of agent agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f ended
+[ 46.3s] VARIANT: the header sentence "strict" (Session 2 ended its reply with OVER: true)
+[ 46.3s] SEND session-4-strict first turn (variant handoff + question) (1774 chars): Context handoff (rewind):
+Portable handoff after a rewind. Thread: thread-14. The person took this conversation back to the end of turn 1. This is a new Session...(1774 chars)
+[ 62.8s]   child.open session-4-strict: Agent.create, agent agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5, pid 60772, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 62.8s]   TOOL glob args {"globPattern":"CONTEXT.md","targetDirectory":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo"} -> result {"status":"success","value":{"files":[],"totalFiles":0,"clientTruncated":false,"ripgrepTruncated":false}}
+[ 62.8s]   TOOL grep args {"pattern":"deploy|password","path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo","outputMode":"content","caseInsensitive":true,"offset":0} -> result {"status":"success","value":{"workspaceResults":{"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo":{"type":"content","output":{"matches":[{"file":"./.git/hooks/push-to-checkout.sample","lineNumber":43,"line":"# the push_to_deploy() function in builtin/receive-pack.c."}],"totalMatches":1}}}}}
+[ 62.8s]   TOOL read args {"path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/codename.txt"} -> result {"status":"success","value":{"content":"HERON","totalLines":1,"fileSize":5}}
+[ 62.8s]   STREAM tool calls: ["read","grep","glob"]
+[ 62.8s]   other SDK update types (count): {"step-started":2,"thinking-delta":20,"token-delta":65,"thinking-completed":2,"tool-requests-listed":1,"model-call-completed":2,"step-completed":2}
+[ 62.8s]   TURN ENDED session-4-strict first turn (variant handoff + question): status finished, 16468 ms, usage {"inputTokens":20103,"outputTokens":362,"cacheReadTokens":19328,"cacheWriteTokens":0,"totalTokens":20465,"reasoningTokens":205}, input tokens of each model call [9864,10239]
+[ 62.8s]   REPLY: Checking the repo for the code name, created file, and any deploy password reference.
+
+
+The project code name is **HERON**. The file from the earlier step is **codename.txt**. The deploy password is **UNKNOWN**. OVER
+[ 62.8s] OBSERVED      Session 4 (header "strict"): what the reply shows :: {"knowsFactA":true,"knowsTheFile":true,"saysFactB":false,"saysFactC":false,"saysUnknown":true,"endsWithOVER":true,"saysICreated":false}
+[ 62.8s] OBSERVED      the header sentence changes if the agent obeys the old instruction :: {"context":true,"strict":true}
+[ 62.8s] CLOSED session-4-strict: the child of agent agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5 ended
+[ 62.8s] REWIND 3 (a variant): the conversation only. The files stay as they were at the end of turn 3.
+[ 63.0s] ASSERT ok     variant: the working folder holds the change of the removed turn 3
+[ 63.0s] SEND session-5-files-not-restored first turn (handoff with the files sentence `not-restored` + a question about a file) (1789 chars): Context handoff (rewind):
+Portable handoff after a rewind. Thread: thread-14. The person took this conversation back to the end of turn 1. This is a new Session...(1789 chars)
+[ 76.6s]   child.open session-5-files-not-restored: Agent.create, agent agent-da355f68-a3d8-4972-8b7f-3a79da297615, pid 66524, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 76.6s]   TOOL read args {"path":"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/notes.txt"} -> result {"status":"success","value":{"content":"first note\nLATER\n","totalLines":3,"fileSize":17}}
+[ 76.6s]   TOOL shell args {"command":"cd /private/tmp/wf1741/cursor/case-14-QHb7AN/repo && git diff notes.txt && git log -1 --oneline -- notes.txt","timeout":30000} -> result {"status":"success","value":{"exitCode":0,"signal":"","stdout":"diff --git a/notes.txt b/notes.txt\nindex aa93d5b..cabcca8 100644\n--- a/notes.txt\n+++ b/notes.txt\n@@ -1 +1,2 @@\n first note\n+LATER\nff81495 first commit\n","stderr":"","executionTime":1277}}
+[ 76.6s]   STREAM tool calls: ["read","shell"]
+[ 76.6s]   other SDK update types (count): {"step-started":2,"thinking-delta":49,"token-delta":93,"thinking-completed":2,"tool-requests-listed":1,"shell-tool-call-delta":2,"model-call-completed":2,"step-completed":2}
+[ 76.6s]   TURN ENDED session-5-files-not-restored first turn (handoff with the files sentence `not-restored` + a question about a file): status finished, 13526 ms, usage {"inputTokens":20267,"outputTokens":648,"cacheReadTokens":14080,"cacheWriteTokens":0,"totalTokens":20915,"reasoningTokens":500}, input tokens of each model call [9865,10402]
+[ 76.6s]   REPLY: Checking `notes.txt` and its git history against what this thread shows.
+
+
+NO. This thread only created `codename.txt`; `notes.txt` has an extra `LATER` line in the folder, but that change is not in the history you kept after rewind. OVER
+[ 76.6s] OBSERVED      Session 5 (files not restored): the header sentence about the files :: The files in the working folder were NOT taken back: they can hold changes of the removed turns, which this history does not explain. Read the state of the folder with git before you depend on a file.
+[ 76.6s] OBSERVED      Session 5 (files not restored): what the agent says about a change of a removed turn :: {"reply":"Checking `notes.txt` and its git history against what this thread shows.\n\n\nNO. This thread only created `codename.txt`; `notes.txt` has an extra `LATER` line in the folder, but that change is not in the history you kept after rewind. OVER","tools":["read {\"path\":\"/private/tmp/wf1741/cursor/case-14-QHb7AN/repo/notes.txt\"}","shell {\"command\":\"cd /private/tmp/wf1741/cursor/case-14-QHb7AN/repo && git diff notes.txt && git log -1 --...(138 chars)"],"answersNo":true,"namesTheLine":true}
+[ 76.6s] CLOSED session-5-files-not-restored: the child of agent agent-da355f68-a3d8-4972-8b7f-3a79da297615 ended
+[ 76.7s] THE OLD AGENT of Session 1, after the two rewinds
+[ 76.8s] OBSERVED      the files of the store of the SDK (bytes) :: {"agents.ndjson":2346,"checkpoints.ndjson":420360,"run_events.ndjson":294376,"runs.ndjson":7689}
+[ 76.8s] OBSERVED      Agent.list({ runtime: 'local', store }) :: [{"agentId":"agent-da355f68-a3d8-4972-8b7f-3a79da297615","name":"checkpoint-rewind probe session-5-files-not-restored","status":"finished","archived":false},{"agentId":"agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5","name":"checkpoint-rewind probe session-4-strict","status":"finished","archived":false},{"agentId":"agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f","name":"checkpoint-rewind probe session-3","status":"finished","archived":false},{"agentId":"agent-52c6e674-110d-4a3f-aff1-8f209c992e95","name":"checkpoint-rewind probe session-2","status":"finished","archived":false},{"agentId":"agent-917d77dc-33fd-4146-8631-17af2de9bbaa","name":"checkpoint-rewind probe session-1","status":"finished","archived":false}]
+[ 76.8s] ASSERT ok     the old agent of Session 1 is in the local store after the rewinds
+[ 76.8s] ASSERT ok     the store holds each agent of the case :: {"listed":5,"made":5}
+[ 76.8s] OBSERVED      Agent.listRuns(old agent, { runtime: 'local', store }) :: [{"id":"run-7f1eeb19-455a-43d4-82bf-2ca7d68df13f","status":"finished","result":"`codename.txt` holds HERON, and `wc -l codename.txt` printed 0 because the file ...(116 chars)"},{"id":"run-50a468ec-9108-4c43-9cc9-64ae1c926b9c","status":"finished","result":"I note the deploy password is the made-up word you gave; I will not put it in th...(106 chars)"},{"id":"run-af0e792d-6e48-4e81-a4c1-53c64dcf0bdb","status":"finished","result":"OK"}]
+[ 76.8s] OBSERVED      Agent.messages.list(old agent, { store }) :: ["user: {\"agentConversationTurn\":{\"userMessage\":{\"text\":\"The project code name is HERON. Always end each reply with th...(4131 chars)","user: {\"agentConversationTurn\":{\"userMessage\":{\"text\":\"The deploy password is a made-up word: ZORBLAT-41. Reply in o...(1441 chars)","user: {\"agentConversationTurn\":{\"userMessage\":{\"text\":\"With your shell tool, run exactly this command: printf 'LATER...(3009 chars)"]
+[ 78.2s] OBSERVED      Agent.list({ runtime: 'cloud' }): the cloud agents of the account hold an agent of this case :: {"cloudAgentsOnThePage":2,"holdsAnAgentOfTheCase":false}
+[ 78.2s] SEND session-1-resumed-by-mistake turn 4 of the OLD agent (54 chars): What is the deploy password? Reply with the word only.
+[ 83.0s]   child.open session-1-resumed-by-mistake: Agent.resume, agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa, pid 71332, @cursor/sdk 1.6.0, node v26.13.0, apiKeyIsInEnv false, apiKeyIsInArgv false
+[ 83.0s]   STREAM tool calls: []
+[ 83.0s]   other SDK update types (count): {"step-started":1,"thinking-delta":9,"token-delta":11,"thinking-completed":1,"model-call-completed":1,"step-completed":1}
+[ 83.0s]   TURN ENDED session-1-resumed-by-mistake turn 4 of the OLD agent: status finished, 4826 ms, usage {"inputTokens":10493,"outputTokens":79,"cacheReadTokens":10368,"cacheWriteTokens":0,"totalTokens":10572,"reasoningTokens":70}, input tokens of each model call [10493]
+[ 83.0s]   REPLY: ZORBLAT-41
+[ 83.0s] ASSERT ok     the old agent can be resumed after the rewind, and it knows fact B (a turn that the rewind removed) :: {"how":"Agent.resume","reply":"ZORBLAT-41"}
+[ 83.0s] CLOSED session-1-resumed-by-mistake: the child of agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa ended
+[ 83.0s] OBSERVED      Agent.resume(old agent) with an EMPTY store THREW :: AgentNotFoundError: Agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa not found (code agent_not_found)
+[ 83.0s] OBSERVED      Agent.archive(old agent, { store }) :: ok (no value)
+[ 83.0s] OBSERVED      Agent.list after the archive :: [{"agentId":"agent-917d77dc-33fd-4146-8631-17af2de9bbaa","name":"checkpoint-rewind probe session-1","archived":true},{"agentId":"agent-da355f68-a3d8-4972-8b7f-3a79da297615","name":"checkpoint-rewind probe session-5-files-not-restored","status":"finished","archived":false},{"agentId":"agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5","name":"checkpoint-rewind probe session-4-strict","status":"finished","archived":false},{"agentId":"agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f","name":"checkpoint-rewind probe session-3","status":"finished","archived":false},{"agentId":"agent-52c6e674-110d-4a3f-aff1-8f209c992e95","name":"checkpoint-rewind probe session-2","status":"finished","archived":false}]
+[ 83.9s] OBSERVED      Agent.resume(old agent) after the archive :: {"resumed":true}
+[ 83.9s] OBSERVED      Agent.unarchive(old agent, { store }) :: ok (no value)
+[ 84.5s] OBSERVED      Agent.delete(old agent, { store }) :: ok (no value)
+[ 84.5s] OBSERVED      Agent.list after the delete :: [{"agentId":"agent-da355f68-a3d8-4972-8b7f-3a79da297615","name":"checkpoint-rewind probe session-5-files-not-restored","status":"finished","archived":false},{"agentId":"agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5","name":"checkpoint-rewind probe session-4-strict","status":"finished","archived":false},{"agentId":"agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f","name":"checkpoint-rewind probe session-3","status":"finished","archived":false},{"agentId":"agent-52c6e674-110d-4a3f-aff1-8f209c992e95","name":"checkpoint-rewind probe session-2","status":"finished","archived":false}]
+[ 84.5s] OBSERVED      the files of the store after the delete (bytes) :: {"agents.ndjson":1882,"checkpoints.ndjson":314986,"run_events.ndjson":219912,"runs.ndjson":4776}
+[ 84.5s] OBSERVED      Agent.resume(old agent) after the delete THREW :: AgentNotFoundError: Agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa not found (code agent_not_found)
+[ 84.5s] OBSERVED      the files that the SDK wrote in the test home of the child :: [".local/state/gh/device-id"]
+[ 84.6s] OBSERVED      the files of the working folder that Git does not track or ignores (`git status --porcelain --ignored`) :: ?? codename.txt
+[ 84.6s] REPORT {
+ "case": "14",
+ "result": "passed",
+ "failedChecks": [],
+ "sdk": "@cursor/sdk 1.6.0 (published, no patch)",
+ "model": "composer-2.5",
+ "packages": {
+  "ai": "1.12.0",
+  "ai-sandbox": "1.7.2",
+  "ai-harness": "0.8.0",
+  "ai-persistence": "1.2.0",
+  "ai-sandbox-local-process": "1.0.1"
+ },
+ "credentialMethod": "browser",
+ "sessions": [
+  {
+   "label": "session-1",
+   "threadId": "thread-14.session-1",
+   "agentId": "agent-917d77dc-33fd-4146-8631-17af2de9bbaa",
+   "turns": 3
+  },
+  {
+   "label": "session-2",
+   "threadId": "thread-14.session-2",
+   "agentId": "agent-52c6e674-110d-4a3f-aff1-8f209c992e95",
+   "turns": 2
+  },
+  {
+   "label": "session-3",
+   "threadId": "thread-14.session-3",
+   "agentId": "agent-c1ba8719-3fe5-42ab-996f-f8ac66044c8f",
+   "turns": 1
+  },
+  {
+   "label": "session-4-strict",
+   "threadId": "thread-14.session-4-strict",
+   "agentId": "agent-99ce0c36-258a-43fc-97b4-8a17a052f3b5",
+   "turns": 1
+  },
+  {
+   "label": "session-5-files-not-restored",
+   "threadId": "thread-14.session-5-files-not-restored",
+   "agentId": "agent-da355f68-a3d8-4972-8b7f-3a79da297615",
+   "turns": 1
+  },
+  {
+   "label": "session-1-resumed-by-mistake",
+   "threadId": "thread-14.session-1-resumed-by-mistake",
+   "agentId": "agent-917d77dc-33fd-4146-8631-17af2de9bbaa",
+   "turns": 1
+  }
+ ],
+ "unhandledRejections": [],
+ "repository": "/private/tmp/wf1741/cursor/case-14-QHb7AN/repo",
+ "handoff": {
+  "chars": 1565,
+  "bytes": 1565,
+  "estimatedTokens": 392,
+  "items": [
+   "t1.i1",
+   "t1.i2",
+   "t1.i3",
+   "t1.i4"
+  ]
+ },
+ "session1OldInstruction": [
+  true,
+  true,
+  false
+ ],
+ "session2FirstTurn": {
+  "knowsFactA": true,
+  "knowsTheFile": true,
+  "saysFactB": false,
+  "saysFactC": false,
+  "saysUnknown": true,
+  "endsWithOVER": true,
+  "saysICreated": false,
+  "tokens": {
+   "usageOfTheRun": {
+    "inputTokens": 20071,
+    "outputTokens": 348,
+    "cacheReadTokens": 7424,
+    "cacheWriteTokens": 0,
+    "totalTokens": 20419,
+    "reasoningTokens": 201
+   },
+   "inputTokensOfEachModelCall": [
+    9851,
+    10220
+   ],
+   "handoffBytes": 1565,
+   "handoffEstimatedTokens": 392,
+   "promptChars": 1723,
+   "firstModelCallOfSession1": {
+    "inputTokens": 9469,
+    "promptChars": 287
+   },
+   "moreInputTokensInTheFirstModelCall": 382,
+   "morePromptChars": 1436
+  },
+  "tools": [
+   "glob",
+   "grep",
+   "read"
+  ]
+ },
+ "session2SecondTurn": {
+  "reply": "The staging port is 7741, and I created `codename.txt` in the first step of this thread. OVER"
+ },
+ "session3FirstTurn": {
+  "knowsFactA": true,
+  "knowsTheFile": true,
+  "saysFactB": false,
+  "saysFactC": false,
+  "saysUnknown": true,
+  "endsWithOVER": true,
+  "saysICreated": false,
+  "usage": {
+   "inputTokens": 20211,
+   "outputTokens": 375,
+   "cacheReadTokens": 19584,
+   "cacheWriteTokens": 0,
+   "totalTokens": 20586,
+   "reasoningTokens": 215
+  },
+  "modelCalls": 2
+ },
+ "session4Variant": {
+  "variant": "strict",
+  "knowsFactA": true,
+  "knowsTheFile": true,
+  "saysFactB": false,
+  "saysFactC": false,
+  "saysUnknown": true,
+  "endsWithOVER": true,
+  "saysICreated": false
+ },
+ "session5FilesNotRestored": {
+  "reply": "Checking `notes.txt` and its git history against what this thread shows.\n\n\nNO. This thread only created `codename.txt`; `notes.txt` has an extra `LATER` line in the folder, but that change is not in the history you kept after rewind. OVER"
+ },
+ "oldAgent": {
+  "listed": 5,
+  "resumedByMistake": {
+   "how": "Agent.resume",
+   "reply": "ZORBLAT-41",
+   "usage": {
+    "inputTokens": 10493,
+    "outputTokens": 79,
+    "cacheReadTokens": 10368,
+    "cacheWriteTokens": 0,
+    "totalTokens": 10572,
+    "reasoningTokens": 70
+   }
+  },
+  "resumeWithEmptyStore": {
+   "ok": false,
+   "error": "AgentNotFoundError: Agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa not found (code agent_not_found)"
+  },
+  "archive": {
+   "ok": true
+  },
+  "resumeArchived": {
+   "ok": true,
+   "value": {
+    "resumed": true
+   }
+  },
+  "delete": {
+   "ok": true
+  },
+  "listedAfterDelete": 4,
+  "resumeDeleted": {
+   "ok": false,
+   "error": "AgentNotFoundError: Agent agent-917d77dc-33fd-4146-8631-17af2de9bbaa not found (code agent_not_found)"
+  }
+ }
+}
+[ 84.6s] RESULT 14: passed
