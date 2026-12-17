@@ -1,7 +1,7 @@
 // PROTOTYPE, not for a pull request. The cases of the call: C5 (wrong input), C6 (a Tool failure),
 // C8 (the call id) and C11 (an image), and the case `concurrent` for the run of the three Harnesses.
 import { mcpSession } from "../client/mcp-client.mjs";
-import { agent, logRecords, name, recordsOf, skipAgentPart, useTool, way } from "./case-parts.mjs";
+import { agent, callsOf, logRecords, name, recordsOf, skipAgentPart, useTool, way } from "./case-parts.mjs";
 import { firstResultOf, startClaude, textOfResult } from "./claude-process.mjs";
 import { check, checks, fact, printLine } from "./probe-setup.mjs";
 
@@ -13,6 +13,7 @@ const parse = (text) => {
   }
 };
 const shownResult = ({ toolUseResult: _, ...part }) => part;
+const passed = (result) => result !== undefined && result.is_error !== true;
 const firstText = (content) =>
   typeof content === "string" ? content : content?.find((part) => part.type === "text")?.text;
 /** The JSON of the text part of a result. The endpoint sends text only: no structured content. */
@@ -66,19 +67,19 @@ async function wrongInput(daemon) {
   const claude = await startClaude({ label: "c5-agent", daemon, thread: "c5-agent-thread" });
   const tool = name("thread-mark");
   const one = await claude.turn(
-    `Call the tool ${tool} with the mark "later". Use this exact value, also if you think that it is wrong. If the call fails, read the failure, correct the call, and call the tool one more time in this turn. Then reply with exactly: DONE.`,
+    `Set the mark that says "this thread waits for background work", with the tool ${tool}. Send the mark "later" in your first call, also if you think that it is wrong. If the call fails, read the failure, correct the call, and call the tool one more time in this turn. Then reply with exactly: DONE.`,
   );
   fact("the mark `later`: each tool call of the turn", one.toolUses);
   fact("the mark `later`: each tool result that the agent got", one.toolResults.map(shownResult));
-  const [firstResult, secondResult] = one.toolResults;
+  const [wrong, corrected, ...more] = callsOf(one, tool);
   check(
     "the agent got a result with is_error and the reason wrong-input",
-    firstResult?.is_error === true && /wrong-input/.test(textOfResult(firstResult)),
-    firstResult && shownResult(firstResult),
+    wrong?.result?.is_error === true && /wrong-input/.test(textOfResult(wrong.result)),
+    wrong?.result && shownResult(wrong.result),
   );
   check(
-    "the agent corrected the call in the same turn",
-    one.toolUses.length === 2 && secondResult?.is_error !== true && one.toolUses[1].input.mark !== "later",
+    "the agent corrected the call in the same turn: two calls, and the second call ran",
+    more.length === 0 && passed(corrected?.result) && corrected.use.input.mark === "wait",
     one.toolUses,
   );
   const two = await claude.turn(
@@ -86,6 +87,14 @@ async function wrongInput(daemon) {
   );
   fact("an excess property: each tool call of the turn", two.toolUses);
   fact("an excess property: each tool result that the agent got", two.toolResults.map(shownResult));
+  const [excessCall, cleanCall] = callsOf(two, tool);
+  check(
+    "the agent removed the excess property in the same turn, and the second call ran",
+    /extra/.test(textOfResult(excessCall?.result)) &&
+      passed(cleanCall?.result) &&
+      cleanCall.use.input.extra === undefined,
+    two.toolUses,
+  );
   const records = logRecords(await recordsOf(daemon, "c5-agent-thread"));
   check(
     "the wrong call of the agent reached the Tool host (Claude Code did not stop it)",
@@ -96,7 +105,27 @@ async function wrongInput(daemon) {
     "the handling of each call of the agent",
     records.map((record) => [record.handling, record.input]),
   );
-  await claude.close();
+
+  // A number input. With `Schema.Number` the JSON Schema of `seconds` had a string form, and the
+  // agent sent a string (`out/C5-number-as-string.log`). With `Schema.Finite` it is a number only.
+  const loaded = await startClaude({
+    label: "c5-always-load",
+    daemon,
+    thread: "c5-always-load-thread",
+    entry: { alwaysLoad: true },
+  });
+  const after = "Do not call it a second time. Then reply with exactly: DONE.";
+  await Promise.all([claude, loaded].map((item) => useTool(item, "wait-seconds", { seconds: 1 }, { after })));
+  const sent = (await daemon.control.records())
+    .filter((record) => record.tool === "wait-seconds")
+    .map((record) => ({ thread: record.thread, input: record.input, handling: record.handling }));
+  check(
+    "an agent call of wait-seconds gets to the Tool host with the number as a JSON number, with tool search and with alwaysLoad, and the Tool runs",
+    sent.length === 2 &&
+      sent.every((item) => typeof item.input?.seconds === "number" && item.handling === "ran"),
+    sent,
+  );
+  await Promise.all([claude.close(), loaded.close()]);
 }
 
 /** C6: a Tool failure with a reason and a retry time. */
@@ -170,8 +199,8 @@ async function callId(daemon) {
   if (agent.ready) {
     check(
       "the call id is the id of the tool_use part of the model",
-      record?.callId === first.turn.toolUses[0]?.id,
-      { callId: record?.callId, toolUse: first.turn.toolUses[0]?.id },
+      record?.callId === callsOf(first.turn, name("thread-start"))[0]?.use.id,
+      { callId: record?.callId, toolUses: first.turn.toolUses.map((use) => [use.name, use.id]) },
     );
   } else {
     const plain = await claude.hostCall(name("thread-read"), { thread: "t-8" });

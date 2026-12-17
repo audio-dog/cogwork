@@ -11,7 +11,7 @@
 import { spawnSync } from "node:child_process";
 
 import { firstResultOf, textOfResult } from "./claude-process.mjs";
-import { claudeExecutable, log, model, recordLine, work } from "./probe-setup.mjs";
+import { claudeExecutable, log, model, modelAccessEnv, recordLine, work } from "./probe-setup.mjs";
 
 export const agent = { ready: false, blockedBy: undefined };
 
@@ -23,7 +23,7 @@ export function preflight() {
     const ran = spawnSync(
       claudeExecutable,
       ["-p", "Reply with exactly: PONG", "--model", model, "--setting-sources", ""],
-      { cwd: work, encoding: "utf8", timeout: 90_000 },
+      { cwd: work, encoding: "utf8", timeout: 90_000, env: { ...process.env, ...modelAccessEnv } },
     );
     const said = `${ran.stdout ?? ""}${ran.stderr ?? ""}`.trim();
     agent.ready = ran.status === 0 && /PONG/.test(said);
@@ -107,6 +107,14 @@ export async function useTool(
     response: call.response,
   };
 }
+
+/** Each call of one Tool in a turn, with its result. A turn can have a `ToolSearch` call also. */
+export const callsOf = (turn, toolName) =>
+  turn.toolUses
+    .filter((use) => use.name === toolName)
+    .map((use) => ({ use, result: turn.toolResults.find((item) => item.tool_use_id === use.id) }));
+
+export const usedToolSearch = (turn) => turn.toolUses.some((use) => use.name === "ToolSearch");
 
 /** The label of a result: which way gave it. */
 export const way = () => (agent.ready ? "the agent" : "Claude Code (host call, no model turn)");

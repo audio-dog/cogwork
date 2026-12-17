@@ -1,7 +1,16 @@
 // PROTOTYPE, not for a pull request. The cases of reach and identity: C1 (the entry), C2 (the
 // token), C3 (the Tool list of a thread) and C4 (the address).
 import { mcpSession } from "../client/mcp-client.mjs";
-import { agent, logRecords, name, recordsOf, skipAgentPart, useTool, way } from "./case-parts.mjs";
+import {
+  agent,
+  logRecords,
+  name,
+  recordsOf,
+  skipAgentPart,
+  usedToolSearch,
+  useTool,
+  way,
+} from "./case-parts.mjs";
 import { baseTools, startClaude } from "./claude-process.mjs";
 import { check, countHttp, fact, log, sleep } from "./probe-setup.mjs";
 import { startWireTap } from "./wire-tap.mjs";
@@ -242,6 +251,35 @@ async function list(daemon) {
     !records.some((record) => record.tool === "result" && record.handling === "ran"),
   );
   await Promise.all([owes.close(), plain.close()]);
+  if (!agent.ready) return;
+
+  // Tool search: does the agent call `ToolSearch` before a Cogwork Tool, and does the key
+  // `alwaysLoad: true` of the entry remove that step?
+  const [deferred, loaded] = await Promise.all([
+    startClaude({ label: "c3-deferred", daemon, thread: "c3-thread-deferred" }),
+    startClaude({
+      label: "c3-always-load",
+      daemon,
+      thread: "c3-thread-always-load",
+      entry: { alwaysLoad: true },
+    }),
+  ]);
+  const [searched, direct] = await Promise.all([
+    useTool(deferred, "thread-read", { thread: "t-3" }),
+    useTool(loaded, "thread-read", { thread: "t-3" }),
+  ]);
+  const namesOf = (turn) => turn.toolUses.map((use) => use.name);
+  check(
+    "with no alwaysLoad key, the agent calls ToolSearch first, then the Tool",
+    searched.ok && usedToolSearch(searched.turn),
+    namesOf(searched.turn),
+  );
+  check(
+    "with alwaysLoad: true in the entry, the agent calls the Tool with no ToolSearch call",
+    direct.ok && !usedToolSearch(direct.turn),
+    namesOf(direct.turn),
+  );
+  await Promise.all([deferred.close(), loaded.close()]);
 }
 
 /** C4: the address stays for two turns, and for a new process that resumes the session. */

@@ -11,10 +11,10 @@ const seconds = (ms) => Math.round(ms / 100) / 10;
 async function limitByAgent(daemon, claude) {
   const tool = name("wait-seconds");
   const turn = await claude.turn(
-    `Call the tool ${tool} one time with seconds 330, and wait for its result. If that call fails or stops, do not call it with 330 again: call ${tool} one time with seconds 1. Then tell me exactly what you got from each call, with each error text.`,
+    `Call the tool ${tool} one time with this input: {"seconds":330}, and wait for its result. If that call fails or stops, do not call it with 330 again: call ${tool} one time with this input: {"seconds":1}. Then tell me exactly what you got from each call, with each error text.`,
     { timeoutMs: 480_000 },
   );
-  const [firstUse, secondUse] = turn.toolUses;
+  const [firstUse, secondUse] = turn.toolUses.filter((use) => use.name === tool);
   const firstResult = firstUse && turn.toolResults.find((item) => item.tool_use_id === firstUse.id);
   const waited = firstUse && firstResult ? seconds(firstResult.at - firstUse.at) : undefined;
   fact("no timeout key: the tool calls of the agent", turn.toolUses);
@@ -29,7 +29,11 @@ async function limitByAgent(daemon, claude) {
     firstResult?.is_error === true,
     textOfResult(firstResult),
   );
-  check("the call stopped near 300 seconds", waited >= 295 && waited <= 310, waited);
+  check(
+    "the agent call stopped near 60 seconds: the limit of Claude Code for the start of a response",
+    waited >= 55 && waited <= 65,
+    waited,
+  );
   check(
     "the next call of the agent has a new call id",
     secondUse !== undefined && secondUse.id !== firstUse.id,
@@ -95,7 +99,14 @@ async function time(daemon) {
     long.ok && long.value?.waited === 330 && longRecord?.millis >= 329_000,
     { text: long.text, seconds: longSeconds },
   );
-  if (agent.ready) fact("with the timeout key: what the agent said", long.said);
+  if (agent.ready) {
+    fact("with the timeout key: the tool calls of the agent", long.turn.toolUses);
+    fact(
+      "with the timeout key: the tool results that the agent got",
+      long.turn.toolResults.map(({ toolUseResult: _, ...part }) => part),
+    );
+    fact("with the timeout key: what the agent said", long.said);
+  }
 
   // Did the Tool run to its end after Claude Code stopped the call? Wait until 340 s are gone.
   await sleep(Math.max(0, 340_000 - (Date.now() - startedAt)));
@@ -111,7 +122,7 @@ async function time(daemon) {
     );
     fact(
       `${thread}: the call id and the _meta of each call`,
-      records.map((record) => ({ seconds: record.input?.seconds, callId: record.callId, meta: record.meta })),
+      records.map((record) => ({ input: record.input, callId: record.callId, meta: record.meta })),
     );
     const ids = records.map((record) => record.callId).filter(Boolean);
     if (ids.length > 1)

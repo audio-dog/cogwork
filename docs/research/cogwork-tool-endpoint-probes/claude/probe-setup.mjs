@@ -36,8 +36,52 @@ export const keepSecret = (token) => {
   secrets.add(token);
   return token;
 };
+
+// --- The access to the model ---
+const settingsEnvOfThePerson = () => {
+  try {
+    return JSON.parse(readFileSync(join(homedir(), ".claude/settings.json"), "utf8")).env ?? {};
+  } catch {
+    return {};
+  }
+};
+/**
+ * The keys of the `env` block of `~/.claude/settings.json` that tell Claude Code how to reach the
+ * model. The driver gives them to each Claude Code process in its environment, in memory only. It
+ * loads no other setting of the person: `settingSources` stays empty.
+ */
+export const modelAccessEnv = Object.fromEntries(
+  Object.entries(settingsEnvOfThePerson()).filter(([key]) => /^(ANTHROPIC|CLAUDE_CODE)_/.test(key)),
+);
+export const modelAccess =
+  "ANTHROPIC_BASE_URL" in modelAccessEnv
+    ? "a gateway from the settings file of the person"
+    : "the sign-in of this machine";
+const urlPartsOf = (value) => {
+  try {
+    const { host, hostname, origin } = new URL(value);
+    return [host, hostname, origin];
+  } catch {
+    return [];
+  }
+};
+const headerPartsOf = (value) =>
+  value.split(/\r?\n/).flatMap((line) => [line, line.slice(line.indexOf(":") + 1).trim()]);
+/** A part of a header that is the public name of Claude Code stays in the log: it is evidence. */
+const publicNames = new Set(["claude-code", "claude_code", "Claude Code"]);
+/** Each value that names the gateway or opens it, and each part of one. The longest is first. */
+const gatewayValues = Object.entries(modelAccessEnv)
+  .values()
+  .filter(([key]) => /TOKEN|KEY|HEADERS|URL/.test(key))
+  .flatMap(([, value]) => [String(value), ...urlPartsOf(String(value)), ...headerPartsOf(String(value))])
+  .flatMap((part) => [part, JSON.stringify(part).slice(1, -1)])
+  .filter((part) => part.length >= 6 && !publicNames.has(part))
+  .toArray()
+  .toSorted((a, b) => b.length - a.length);
+
 export const redact = (text) => {
   let safe = text.replaceAll(homedir(), "<home>");
+  for (const value of gatewayValues) safe = safe.replaceAll(value, "<gateway>");
   for (const secret of secrets) safe = safe.replaceAll(secret, "<token>");
   return safe;
 };

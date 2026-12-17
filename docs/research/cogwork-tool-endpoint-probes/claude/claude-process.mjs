@@ -9,7 +9,15 @@ import { spawn } from "node:child_process";
 
 import { query } from "@anthropic-ai/claude-agent-sdk";
 
-import { claudeExecutable, keepSecret, log, model as defaultModel, sleep, work } from "./probe-setup.mjs";
+import {
+  claudeExecutable,
+  keepSecret,
+  log,
+  model as defaultModel,
+  modelAccessEnv,
+  sleep,
+  work,
+} from "./probe-setup.mjs";
 
 /** The Tools of a Claude thread in the probe. `result` and `ask-person` are not here. */
 export const baseTools = [
@@ -211,12 +219,15 @@ export async function startClaude({
                   hooks: [
                     async (hookInput) => {
                       self.hookCalls.push(hookInput.tool_name);
-                      log(`${label} HOOK PreToolUse ${hookInput.tool_name} permission_mode=${hookInput.permission_mode} -> allow`);
+                      log(
+                        `${label} HOOK PreToolUse ${hookInput.tool_name} permission_mode=${hookInput.permission_mode} -> allow`,
+                      );
                       return {
                         hookSpecificOutput: {
                           hookEventName: "PreToolUse",
                           permissionDecision: "allow",
-                          permissionDecisionReason: "A Cogwork Tool has an allow rule in each mode (ADR 0054).",
+                          permissionDecisionReason:
+                            "A Cogwork Tool has an allow rule in each mode (ADR 0054).",
                         },
                       };
                     },
@@ -226,7 +237,7 @@ export async function startClaude({
             },
           }
         : {}),
-      env: { ...process.env, DISABLE_AUTOUPDATER: "1" },
+      env: { ...process.env, ...modelAccessEnv, DISABLE_AUTOUPDATER: "1" },
       canUseTool: async (toolName, toolInput, options) => {
         self.approvals.push({ toolName, toolInput, toolUseID: options.toolUseID });
         log(

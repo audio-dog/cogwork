@@ -95,7 +95,7 @@ async function permission(daemon) {
     ["Full access", "bypassPermissions"],
   ];
   const always = each.map(([tool]) => ({ name: tool, permission_policy: "always_allow" }));
-  const [[planRule, ...withRule], controls, plans] = await Promise.all([
+  const [[planRule, ...withRule], controls, plans, noRule] = await Promise.all([
     Promise.all(
       [["plan mode", "plan"], ...modes].map(([, permissionMode]) =>
         runMode(daemon, { label: `${permissionMode}-rule`, permissionMode, allowedTools: [cogworkRule] }),
@@ -160,6 +160,17 @@ async function permission(daemon) {
         allowHook: true,
       }),
     ]),
+    // The other three Permission modes with no allow rule. The driver answers "allow".
+    Promise.all(
+      modes.slice(1).map(([, permissionMode]) =>
+        runMode(daemon, {
+          label: `${permissionMode}-no-rule`,
+          permissionMode,
+          allowedTools: [],
+          answer: "allow",
+        }),
+      ),
+    ),
   ]);
 
   for (const [index, [modeName, permissionMode]] of modes.entries()) {
@@ -175,8 +186,8 @@ async function permission(daemon) {
     );
   }
   check(
-    `plan mode (plan) with the rule ${cogworkRule}: no approval request, and the Tool that only reads ran`,
-    planRule.approvalRequests.length === 0 && planRule.ran.includes("thread-read"),
+    `plan mode (plan) with the rule ${cogworkRule}: the Tool that only reads ran with no approval request`,
+    planRule.ran.includes("thread-read") && !planRule.approvalRequests.includes(name("thread-read")),
     { approvalRequests: planRule.approvalRequests, ran: planRule.ran },
   );
   check("plan mode: the process is in the mode plan", planRule.modeInTheInitFrame === "plan");
@@ -208,6 +219,26 @@ async function permission(daemon) {
     { approvalRequests: oneTool.approvalRequests, ran: oneTool.ran },
   );
 
+  for (const row of noRule) {
+    fact(`${row.permissionMode} with no allow rule`, {
+      approvalRequests: row.approvalRequests,
+      ran: row.ran,
+      outcomes: row.outcomes,
+    });
+  }
+
+  const [editsNoRule, , fullNoRule] = noRule;
+  check(
+    "Auto-accept edits with no allow rule: an approval request came for each Tool, as in Supervised",
+    toolNames.every((tool) => editsNoRule.approvalRequests.includes(name(tool))),
+    editsNoRule.approvalRequests,
+  );
+  check(
+    "Full access with no allow rule: no approval request, and the three Tools ran",
+    fullNoRule.approvalRequests.length === 0 && toolNames.every((tool) => fullNoRule.ran.includes(tool)),
+    { approvalRequests: fullNoRule.approvalRequests, ran: fullNoRule.ran },
+  );
+
   const [planEach, planEachRule, planPolicy, planHook, planHookNoRule] = plans;
   fact("plan mode with the rule mcp__cogwork: the Tools that ran", planEach.ran);
   fact("plan mode with the rule mcp__cogwork: the approval requests", planEach.approvalRequests);
@@ -220,13 +251,30 @@ async function permission(daemon) {
     ran: notReadOnly.filter((tool) => planEach.ran.includes(tool)),
     outcomes: Object.fromEntries(notReadOnly.map((tool) => [tool, planEach.outcomes[tool]])),
   });
-  // A host call that must ask is refused in plan mode (`check_permissions` in `sdk.d.ts`). A call of
-  // the model can have another result, so this check is for the host way only.
+  // In plan mode a Tool that does not only read must ask. A host call cannot ask, so Claude Code
+  // refuses it (`check_permissions` in `sdk.d.ts`). An agent call gives an approval request.
+  const planRows = [planRule, ...plans];
   if (!agent.ready) {
     check(
       "plan mode (host call): Claude Code refused each Tool that does not only read; a rule for each Tool, the entry key and the hook did not change that",
-      [planRule, ...plans].every((row) => notReadOnly.every((tool) => !row.ran.includes(tool))),
-      Object.fromEntries([planRule, ...plans].map((row) => [row.label, row.ran])),
+      planRows.every((row) => notReadOnly.every((tool) => !row.ran.includes(tool))),
+      Object.fromEntries(planRows.map((row) => [row.label, row.ran])),
+    );
+  } else {
+    const asked = (row) =>
+      notReadOnly
+        .filter((tool) => tool in row.outcomes)
+        .every((tool) => row.approvalRequests.includes(name(tool)));
+    check(
+      "plan mode (agent call): an approval request came for each Tool that does not only read; a rule for each Tool, the entry key and the hook did not stop it",
+      planRows.every(asked),
+      Object.fromEntries(planRows.map((row) => [row.label, row.approvalRequests])),
+    );
+    check(
+      "plan mode (agent call): with the answer allow each such Tool ran, and with the answer deny no such Tool ran",
+      notReadOnly.every((tool) => planEach.ran.includes(tool)) &&
+        notReadOnly.every((tool) => !planRule.ran.includes(tool)),
+      { allow: planEach.ran, deny: planRule.ran, denyOutcomes: planRule.outcomes },
     );
   }
   fact("plan mode with one rule for each Tool: the Tools that ran", planEachRule.ran);

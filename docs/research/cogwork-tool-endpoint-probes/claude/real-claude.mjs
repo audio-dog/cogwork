@@ -2,9 +2,10 @@
 // endpoint on each Harness" against the REAL `claude` CLI, through the Claude Agent SDK. No
 // `@tanstack/ai-harness` session is here: each result has the label "ran, with no session".
 //
-// It uses the Claude Code sign-in of this machine and a small amount of usage. If the account
-// cannot run a model turn, each case uses host calls (`mcp_call`) and reports the agent part as
-// BLOCKED (see `case-parts.mjs`).
+// It reaches the model as the `env` block of `~/.claude/settings.json` says (a gateway, or with no
+// such keys the Claude Code sign-in of this machine), and it uses a small amount of usage. See
+// `modelAccessEnv` in `probe-setup.mjs`. If no model turn can run, each case uses host calls
+// (`mcp_call`) and reports the agent part as BLOCKED (see `case-parts.mjs`).
 //
 //   npm install --ignore-scripts --omit=optional
 //   node real-claude.mjs <case>        the full output goes to out/<case>.log also
@@ -28,6 +29,8 @@ import {
   closeLog,
   log,
   model,
+  modelAccess,
+  modelAccessEnv,
   openDaemon,
   sdkVersion,
   sleep,
@@ -43,6 +46,9 @@ if (!cases[which]) {
 }
 log(
   `case ${which}, Claude Code ${cliVersion}, Claude Agent SDK ${sdkVersion}, model ${model}, ran with no session, work folder ${work}`,
+);
+log(
+  `MODEL ACCESS ${modelAccess}. The driver gives each Claude Code process these keys of the \`env\` block of ~/.claude/settings.json, and no other setting: ${JSON.stringify(Object.keys(modelAccessEnv))}`,
 );
 try {
   preflight();
