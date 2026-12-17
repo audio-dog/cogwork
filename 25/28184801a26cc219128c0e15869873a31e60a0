@@ -1,0 +1,25 @@
+docs/research/portable-handoff-prototype/tokens.mjs
+  s_ac1029ebc95d3b::t_3a74bdcd857ed2 1-111
+docs/research/portable-handoff-prototype/slash.mjs
+  s_ac1029ebc95d3b::t_f31c132ec2995b 1-29
+docs/research/portable-handoff-prototype/delivery.mjs
+  s_ac1029ebc95d3b::t_43f08fb80e3122 1-13,15-111,113-275,277-315
+  s_ac1029ebc95d3b::t_88e62191db9520 14,112
+  s_ac1029ebc95d3b::t_8d90c000c4cf38 276
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2528184801a26cc219128c0e15869873a31e60a0",
+  "prompts": {},
+  "sessions": {
+    "s_ac1029ebc95d3b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "20ea7c81-bfe4-4d7e-8b58-0cb9b0c3aadb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
