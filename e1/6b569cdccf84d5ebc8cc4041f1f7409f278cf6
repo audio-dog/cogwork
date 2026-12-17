@@ -1,0 +1,20 @@
+docs/research/thread-stream-probes/package-probe.mjs
+  s_e67e3b2584c0bb::t_8fbeed07c04e9e 1-381
+  s_e67e3b2584c0bb::t_4fb577959738fa 382-390
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e16b569cdccf84d5ebc8cc4041f1f7409f278cf6",
+  "prompts": {},
+  "sessions": {
+    "s_e67e3b2584c0bb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5f8eaeb3-814c-460f-a25e-663926261869",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
