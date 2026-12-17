@@ -1,0 +1,120 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx
+  s_34356ce80b64a6::t_f57e78dd9bd38a 181-186
+  s_34356ce80b64a6::t_27634f76b3a7e7 1-180,187-266
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result-fields.ts
+  s_34356ce80b64a6::t_dcf75e7eb04f6d 1-128
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a.tsx
+  s_34356ce80b64a6::t_4c7cc2a24c6653 2-4,6-7,9-42,44-58
+  s_8a464edc79cc88::t_1a74e3243ce04f 1,5,8,43,59
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-ui.ts
+  s_34356ce80b64a6::t_2d3287013450b6 1-146
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts
+  s_34356ce80b64a6::t_f0133181460b2b 11
+  s_34356ce80b64a6::t_4e3da6a041733c 218-219,222-224
+  s_34356ce80b64a6::t_d365d26589d69d 1-10,12-191,199-217,220-221
+  s_34356ce80b64a6::t_570743ad92b892 192-198
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-mention-menu.tsx
+  s_34356ce80b64a6::t_0e0e77aa759352 85-86
+  s_34356ce80b64a6::t_e70f3fadc9e93c 10
+  s_34356ce80b64a6::t_b3621ae9c41200 75-78
+  s_34356ce80b64a6::t_029ec663047845 1-9,11-15,17-74,79-84,87-125
+  s_34356ce80b64a6::t_a1446cd06493ce 16
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result.tsx
+  s_34356ce80b64a6::t_e48f6b1bdd2fed 1-183
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-context.ts
+  s_34356ce80b64a6::t_49310fce9ea867 1-94,97,99-103,108-186
+  s_34356ce80b64a6::t_9dc739dac07f35 104
+  s_34356ce80b64a6::t_0e38df1177f2a9 95-96,98,105-107
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-context.ts
+  s_34356ce80b64a6::t_efcb618be4e332 1-36
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-notices.tsx
+  s_34356ce80b64a6::t_86e36e7ef05a85 1-9,11-36,39-41,43-46,48-64,68-81
+  s_34356ce80b64a6::t_10b66abfc707f5 65-67
+  s_34356ce80b64a6::t_64a05523fbc490 37-38
+  s_34356ce80b64a6::t_8f4aa79ec82882 42,47
+  s_34356ce80b64a6::t_110c4a2d7fb80d 10
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-duration.tsx
+  s_34356ce80b64a6::t_39ed026d4ebce9 1-73
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-a.ts
+  s_34356ce80b64a6::t_2debaa67bbd99a 1-8,10-11,18-61
+  s_34356ce80b64a6::t_abdf3cc4efbf23 9,12-17
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-more.tsx
+  s_34356ce80b64a6::t_d6ebd91f3d77cc 1-38,48-128
+  s_34356ce80b64a6::t_54389789cf553d 39-47
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-match.tsx
+  s_34356ce80b64a6::t_8200cd9b764781 1-237
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-mentions.ts
+  s_34356ce80b64a6::t_21b1eb9009ec6f 134-136,138-140
+  s_34356ce80b64a6::t_7d2a8ad9c68d97 76
+  s_34356ce80b64a6::t_16b410423f0d87 40-46,48-50
+  s_34356ce80b64a6::t_44ea1ad96a8996 53-61,63-65
+  s_34356ce80b64a6::t_a7eb1a171e017b 1-39,47,51-52,62,66-75,77-133,137,141-159,162,171
+  s_34356ce80b64a6::t_958252d48afacf 160-161,163-170
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips.tsx
+  s_34356ce80b64a6::t_b11621968c3e13 32-37
+  s_34356ce80b64a6::t_24b405ac293b45 1-31,38-167,182-189,192-234,238-291
+  s_34356ce80b64a6::t_905e1f60484c0a 168-181,190-191
+  s_34356ce80b64a6::t_4e4378effeeb5f 235-237
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips-place.tsx
+  s_34356ce80b64a6::t_dcbe6e39f19ba1 1-224
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-triggers.tsx
+  s_34356ce80b64a6::t_f10a32dd53191c 38
+  s_34356ce80b64a6::t_a72eba8ff4485a 110-121
+  s_34356ce80b64a6::t_6e9e196dfba7a8 168-170
+  s_34356ce80b64a6::t_7eea7caae8d695 1-37,39-109,122-167,171-201
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer.tsx
+  s_34356ce80b64a6::t_cd257008b69aee 1-118
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-text.tsx
+  s_34356ce80b64a6::t_04d089b8d03f8b 1-33,36-97
+  s_34356ce80b64a6::t_d79519be120ff6 34-35
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx
+  s_34356ce80b64a6::t_ab604d6aa8fea2 44
+  s_34356ce80b64a6::t_7f4d640aae638a 1-43,45-210
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx
+  s_34356ce80b64a6::t_7571229b472539 85,87
+  s_34356ce80b64a6::t_cfa373759fcf5c 114-117,119
+  s_34356ce80b64a6::t_59e958e4da9c4a 62,69
+  s_34356ce80b64a6::t_5d627c64779cbb 121,128-138
+  s_34356ce80b64a6::t_ab8a8abb22b8e4 20
+  s_34356ce80b64a6::t_6cc4047496d805 141-182
+  s_34356ce80b64a6::t_6ae2b7c9180190 17-19
+  s_34356ce80b64a6::t_3e57d4f8a29a09 5-16,21-47,50-61,63-68,70-84,86,88-113,118,120,122-127,139-140,183-184
+  s_e52e3a453ff234::t_c7b22bb46d6bc0 48-49
+  s_34356ce80b64a6::t_b814565cde737e 1-4
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx
+  s_34356ce80b64a6::t_f3947d12235c9f 1-200
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-diagnostic.tsx
+  s_34356ce80b64a6::t_b39ce29fe00835 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a5f5a675e3c399f8c2c9f39db56646accd054f17",
+  "prompts": {},
+  "sessions": {
+    "s_34356ce80b64a6": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b7400f06-4af2-4aa5-9ff6-5197cdbe1c40",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8a464edc79cc88": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94a9cdc1-cc76-454e-814f-fbf0c9dbda3a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e52e3a453ff234": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "28b2efb3-35c0-4bbd-8640-04dbe651ee38",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
