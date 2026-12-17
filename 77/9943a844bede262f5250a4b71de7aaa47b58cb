@@ -1,0 +1,167 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-text.tsx
+  s_071d9d914b546f::t_120f58c8c12847 1-167
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-lines.ts
+  s_071d9d914b546f::t_e9c06deed3e2e4 1-202
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-problems.ts
+  s_071d9d914b546f::t_b3b96af127917d 58-74
+  s_071d9d914b546f::t_573a1bb12671cd 45-57,76,82-86,88-89,95,100-101
+  s_071d9d914b546f::t_ec2e5f062f6e61 29-32
+  s_071d9d914b546f::t_24e0b3bc447a22 10
+  s_071d9d914b546f::t_b2a6c3ba11b0da 118
+  s_071d9d914b546f::t_c607ffd39a97cf 1-9,11-28,33-44,93-94,96-99,102-117,119-127
+  s_071d9d914b546f::t_23500bb2cff413 75,77-81,90-92
+  s_071d9d914b546f::t_a12bdb14dce35c 87
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-edits.ts
+  s_071d9d914b546f::t_0762e68629663b 1-96
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-syntax.ts
+  s_071d9d914b546f::t_99728e5c47b7c5 1-118
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-setting.ts
+  s_071d9d914b546f::t_a3a1f5ea2ed7ed 6
+  s_071d9d914b546f::t_5f363a56caac94 1-5,7-14,20-44
+  s_071d9d914b546f::t_e92b2ee4bf8c86 15-19
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-agent.tsx
+  s_071d9d914b546f::t_2efd627c62fdb0 19,53,71,88,123,164,192,214
+  s_071d9d914b546f::t_c33d4098057ce3 204-213,215
+  s_071d9d914b546f::t_a371ae3a78f861 184-191,193
+  s_071d9d914b546f::t_64549b1af5f77e 101-103
+  s_071d9d914b546f::t_793b124c96149d 1-18,20-52,54-70,72-87,89-100,104-122,124-163,165-183,194-203,216-236
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-compare.tsx
+  s_071d9d914b546f::t_9269b419265a32 1-109
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-rows.tsx
+  s_071d9d914b546f::t_b181aca70bb12b 22
+  s_071d9d914b546f::t_280b31d354454a 88
+  s_071d9d914b546f::t_fed3ad265c7027 1-10,12-13,15-19,21,23-33,35-59,66,72-74,77-87,90-99,102,106,108-111
+  s_071d9d914b546f::t_452f05df1c2abd 11,14,20,60-65,67-71,75-76,89,100-101,103-105,107
+  s_071d9d914b546f::t_77e65f2ffadc3a 34
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-top-bar.tsx
+  s_071d9d914b546f::t_8ed59dc91a7773 53-56
+  s_071d9d914b546f::t_f95dce5181617e 173
+  s_071d9d914b546f::t_8d988f41de207c 197
+  s_071d9d914b546f::t_d56c7974e141e6 1-16,18-29,31-52,57-137,144-145,147-150,152,154-156,158-172,174-196,198-210
+  s_071d9d914b546f::t_efe2d7e86c1edf 138-143,146,151,153,157
+  s_071d9d914b546f::t_705b27ced845bd 30
+  s_071d9d914b546f::t_3e878536275fd8 17
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-triggers.tsx
+  s_071d9d914b546f::t_bed7ad6db94f6b 127
+  s_071d9d914b546f::t_8ad28fdac031e3 251-257
+  s_071d9d914b546f::t_4e15e9b40c418e 335-338
+  s_071d9d914b546f::t_532cacbfdbd1b2 249-250,258
+  s_071d9d914b546f::t_1603d5c0c815b5 118
+  s_071d9d914b546f::t_9d52454668269e 198
+  s_071d9d914b546f::t_9e534e44122240 296-300,303-309
+  s_071d9d914b546f::t_5ef8f9e58af8d6 199
+  s_071d9d914b546f::t_9a454fb42aa989 168
+  s_071d9d914b546f::t_7823cf93cd622a 263-265
+  s_071d9d914b546f::t_b72fd336ed9a69 173-175,180-181
+  s_071d9d914b546f::t_32bce37353bbca 204-210
+  s_071d9d914b546f::t_014e80ef3bfcf7 1-117,119-126,128-167,169-172,176-179,182-197,200-203,211-248,259-262,266-295,301-302,310-334,339-373
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-text.css
+  s_071d9d914b546f::t_f73b473fde705a 389
+  s_071d9d914b546f::t_8313419d4db2f0 17-18
+  s_071d9d914b546f::t_d648cffc1c8744 129
+  s_071d9d914b546f::t_2ef3f71093ea16 30
+  s_071d9d914b546f::t_fa448522e7ef2f 26
+  s_071d9d914b546f::t_fcd7877a0ee86f 54-55
+  s_071d9d914b546f::t_7eb5e6f2978bd5 133,137
+  s_071d9d914b546f::t_8912b7be9912ad 1-6,10-16,19-25,35,42-53,56-128,130-132,138-141,143-177,185-187,190-191,194-196,199-200,203-205,208-210,214-215,219-345,357-388,390-391
+  s_071d9d914b546f::t_48d90e818d3da8 7-9,27-29,31-34,134-136,142,178-184,188-189,192-193,197-198,201-202,206-207,211-213,216-218,346-356
+  s_071d9d914b546f::t_9ef8cc212e85f2 36-41
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-menu.tsx
+  s_071d9d914b546f::t_ddabac8b665f00 1-65
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-parts.tsx
+  s_071d9d914b546f::t_56667343cfb7e0 1-5,7,9-18,21-24,26-65,67-77,84-110,116-166,218-226,228-236
+  s_071d9d914b546f::t_820644f69658d2 25
+  s_071d9d914b546f::t_de71a9c33b39f7 78-83
+  s_071d9d914b546f::t_c31f989e713adf 192
+  s_071d9d914b546f::t_0869238696f6c9 172,178
+  s_071d9d914b546f::t_5416c04bf4f53c 237-242
+  s_071d9d914b546f::t_5287c0219480ac 6,8
+  s_071d9d914b546f::t_02858f7dfbb7a6 167-171,173-177,179-191,193-217
+  s_071d9d914b546f::t_98cd038b53ddb8 19-20
+  s_071d9d914b546f::t_8bdf95da4cde4c 111-115
+  s_071d9d914b546f::t_eb66ed3989d093 66
+  s_071d9d914b546f::t_d8c0211d94561e 227
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-result.tsx
+  s_071d9d914b546f::t_c9701cd0ea692a 53-59
+  s_071d9d914b546f::t_cbf86949733fd3 137
+  s_071d9d914b546f::t_d8692958fef44c 1-52,60-136,138-214
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector.tsx
+  s_071d9d914b546f::t_d95bdb1f17a389 1-162,164-169
+  s_071d9d914b546f::t_8a844c3d08b0e0 163
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-requires.tsx
+  s_071d9d914b546f::t_67552b196cb8f2 1-197
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-result.ts
+  s_071d9d914b546f::t_d37677fd29b0ac 1-97,100,105,116-118,120-180
+  s_071d9d914b546f::t_8f83f5e8fa39cd 98-99,101-104,106-115,119
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-context.ts
+  s_071d9d914b546f::t_c2cbba9e04298e 55
+  s_071d9d914b546f::t_bd0c35a333a937 27
+  s_071d9d914b546f::t_5cd04a49297cc4 1-26,28-54,56-71
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-completion.ts
+  s_071d9d914b546f::t_08fa2efda3c272 1-186,189,196,202-203,208-220
+  s_071d9d914b546f::t_64264623284084 255-257
+  s_071d9d914b546f::t_54f287bbe85ad8 262-263
+  s_071d9d914b546f::t_ca5230895f8fa6 266
+  s_071d9d914b546f::t_b2ac6797bf9502 187-188,190-195,197-201,204-207
+  s_071d9d914b546f::t_5619b1ed2f3da8 249-253,270-276,280-282
+  s_071d9d914b546f::t_baa717483fe4a8 236-237,239-247
+  s_071d9d914b546f::t_bada3a69db4d1e 221-235,238,248,254,258-261,264-265,267-269,277-279,283
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-provider.tsx
+  s_071d9d914b546f::t_68b81e4b44231b 59,63-67
+  s_071d9d914b546f::t_f8b5f42750a007 103
+  s_071d9d914b546f::t_3fafcae2cc5e02 123
+  s_071d9d914b546f::t_c675b35231dd45 140,143
+  s_071d9d914b546f::t_546dbe00015d72 226
+  s_071d9d914b546f::t_13cd5c87062c19 55
+  s_071d9d914b546f::t_e55f3b20064ff8 11
+  s_071d9d914b546f::t_0d16debab404a2 134-137
+  s_071d9d914b546f::t_aa9af3729fb17f 9
+  s_071d9d914b546f::t_09d52efd0344e9 201
+  s_071d9d914b546f::t_f0a029428bc7aa 214-216
+  s_071d9d914b546f::t_d1ee1aeef47006 172,179
+  s_071d9d914b546f::t_b750c6f1cc5989 152-156
+  s_071d9d914b546f::t_f58e6fff7c0dd9 194
+  s_071d9d914b546f::t_22d8f25347761c 1-8,10,12-19,21-54,56-58,60-62,80-102,104-122,124-133,138-139,141-142,144-151,157-171,173-178,180-193,195-200,202-213,217-225,227-235
+  s_071d9d914b546f::t_bf9dee244bd43e 68-79
+  s_071d9d914b546f::t_b33c186986a09c 20
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-match.tsx
+  s_071d9d914b546f::t_762e4ea9cd0cfd 1-39,42-211,213-215,217-218,223-267
+  s_071d9d914b546f::t_ea9e04fb743f94 40-41
+  s_071d9d914b546f::t_7cf71ab08f6345 212
+  s_071d9d914b546f::t_5b670e50ca827c 216,219-222
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-paint.ts
+  s_071d9d914b546f::t_72ea7360a7a4e7 1-77
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-b.ts
+  s_071d9d914b546f::t_10531966c440d9 46-47
+  s_071d9d914b546f::t_fb14092259ec1c 1-45,48-53
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b.tsx
+  s_071d9d914b546f::t_6e8744401f85a6 6
+  s_071d9d914b546f::t_8062a5cf7bf040 1-4,8-13,17-18,28,31,33-35,37-39,41-45
+  s_071d9d914b546f::t_df5ff109ee24da 14-16,19-27,30
+  s_8a464edc79cc88::t_b1fbec4ae7c458 5,7,40,46
+  s_071d9d914b546f::t_dd860d7d521425 29,32,36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "779943a844bede262f5250a4b71de7aaa47b58cb",
+  "prompts": {},
+  "sessions": {
+    "s_071d9d914b546f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "78419c78-037a-4a04-8239-e680fcc0d84f",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8a464edc79cc88": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94a9cdc1-cc76-454e-814f-fbf0c9dbda3a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
