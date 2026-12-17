@@ -14,6 +14,9 @@
   [0020](./0020-telemetry-is-local-first-in-its-own-store.md) (the telemetry store is no longer the
   only second file), and ADR 0055 in one rule (a turn can have more than one operation of the
   package). Each one has a dated note.
+- **Amended:** 2026-12-17 — a fork holds no copy of the conversation, and a removed thread keeps
+  its log while a fork shows it, see
+  [Amendment](#amendment-2026-12-17--a-fork-reads-the-log-of-its-parent).
 - **Changes:** the glossary terms **Control store**, **Run ledger**, **Run activity** and **Run
   recorder**. Each entry has a dated note. The mechanism stays on `main` until the build ticket that
   replaces it closes.
@@ -172,3 +175,48 @@ then the only record of the time, the model and the tokens.
 - **The proof of the build:** the fold of a stream that a client cut and continued must equal the
   fold of the same thread read from the start; and a Scenario that stops the daemon during a turn
   must show the full reply with no lost and no repeated text.
+
+## Amendment (2026-12-17) — a fork reads the log of its parent
+
+Decided in [#1744](https://github.com/audio-dog/cogwork/issues/1744), with the maintainer. The dated comments have the changes by ID:
+[SS-02, SS-03, SS-34, SS-40 and SS-51](https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7820482445),
+[PH-A3](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040) and [PH-81](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371). This
+amendment also changes the Thread lineage of ADR 0055, which has a dated note.
+
+A **fork** is a new thread that starts from a point of an earlier thread, its parent. A **side
+chat** is a fork beside the main thread, for a question. The first plan was a copy: `host.fork` of
+`@tanstack/ai-harness` makes the new thread. The prototype of #1744 ran that call with a scripted
+adapter. It copies the messages as one record, and the feed of the new thread has no event of the
+earlier part. The fold reads the feed, so such a fork shows no earlier turn, and a portable handoff
+(ADR 0068) has no item of the timeline to select. The call also cannot make a fork on a different
+Harness. The maintainer decided to copy t3code (read in source at `61ee644f`), which copies
+nothing.
+
+- **A fork holds no copy of the conversation.** Cogwork does not call `host.fork`. The new thread
+  starts as each other thread.
+- **The Thread lineage of a fork holds the fork point:** one position in the log of the parent.
+  The log only grows, so this position fixes the part that the fork shows (inference).
+- **A fork reads the log of its parent up to the fork point, and then its own log.** This applies
+  to the timeline, the search, the selection of a portable handoff, and the Tool `thread-read`. A
+  chain of forks reads each ancestor, and the read stops at a `/clear` of an ancestor. The call
+  that reads earlier turns continues in the log of the parent. The fold does not change
+  (inference).
+- **Chat: the timeline of a side chat shows no row of its parent.** For a side chat, the read up
+  to the fork point serves only the selection and `thread-read`.
+- **A removed thread keeps its log while a fork shows it.** A removed thread is a thread that a
+  person deleted, or the thread of a Run after its number of days. This changes "Delete a thread"
+  and the rule for the thread of a Run in "How long". When a thread that is not deleted shows the
+  conversation of a removed thread through a chain of forks, Cogwork keeps the log and the
+  attachments of the removed thread, and a deleted thread stays hidden. Cogwork removes them when
+  the last such fork is deleted.
+
+**Not verified:** no decision of this amendment ran.
+
+- [#1728](https://github.com/audio-dog/cogwork/issues/1728) can run the read of earlier turns for a fork. A cursor of a fork then needs
+  the thread that it belongs to, because a position of the parent and a position of the fork can
+  be the same number (inference).
+- The prototype of [#1741](https://github.com/audio-dog/cogwork/issues/1741) ran a rewind: each record of a removed turn stays in the log
+  at its position, and the rewind is records that the log gets after the turn. So a read up to a
+  fork point before the rewind shows the turn (inference).
+- The chat spec decides what a side chat does when a person deletes its parent. t3code deletes the
+  side chat also.

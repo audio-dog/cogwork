@@ -19,6 +19,9 @@
   (2026-12-16). The term is **Harness account**, not "Harness instance". An account of Claude Code
   or Codex that Cogwork makes shares the native conversations of the first account, so a change to
   it uses no handoff.
+- **Amended:** 2026-12-17 — the prototype ran on Codex and on Cursor, and the rules for a fork, a
+  side chat and a slash command changed, see
+  [Amendment](#amendment-2026-12-17--the-prototype-ran-on-codex-and-on-cursor).
 - **Changes:** the glossary terms **Session** and **Harness switch**. Each entry has a dated note.
   The mechanism stays on `main` until the build ticket that replaces it closes.
 - **Not verified:** no part of this decision ran. Each call of a Harness was read in its types or in
@@ -267,3 +270,41 @@ conversation stay, because the thread can go back to it.
 - **The glossary term Harness switch changes for a thread:** a return to an earlier Harness
   resumes its Session.
 - **The header text and the side chat text join the bundled instructions** that the spec lists.
+
+## Amendment (2026-12-17) — the prototype ran on Codex and on Cursor
+
+Decided in [#1744](https://github.com/audio-dog/cogwork/issues/1744). The dated comments on #1712 have the changes by ID:
+[PH-A3](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040),
+[PH-42, PH-43, PH-32 and PH-02](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624), and
+[PH-81](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371). The result note is on the branch
+`prototype/1744-portable-handoff`.
+
+**What ran.** On Codex and on Cursor, each case passed: the selection, the handoff as text, the
+return to an earlier Session, the recovery of a lost native conversation, the fork, the side chat,
+and `thread-read` with an image. Each real case ran one time. On Claude Code, the cases that need a
+model call did not run, because the account was at its spend limit. [#1758](https://github.com/audio-dog/cogwork/issues/1758) runs them.
+The read of the log of a parent, which is the first change below, did not run.
+
+**What changed.**
+
+- **A fork holds no copy of the conversation.** The selection for a fork or a side chat reads the
+  log of the parent up to the fork point. See the amendment of the same date in ADR
+  [0056](./0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md).
+- **Chat: a side chat has a third addition.** Its timeline shows no row of its parent. The agent
+  still gets the conversation of the parent up to the start of the side chat.
+- **An adapter declares a fifth capability: the Harness runs a native slash command that starts a
+  prompt.** Only Claude Code has it. On Codex and Cursor, that text goes to the model, so the turn
+  gets the handoff. The Harness test set gets a case for it.
+- **`thread/inject_items` passed its test,** and it needs no experimental flag. The adapter makes
+  each item itself, because Codex takes an unknown item type with no error. A call that fails
+  with a validation error leaves nothing, so the text path can follow in the same turn. The
+  capability still starts off: the chat spec decides if it goes on.
+- **The budget setting is not an upper limit of the tokens.** Cogwork estimates 1 token for each 4
+  bytes. For English text and TypeScript, the Harness counted 2 % to 5 % more: a setting of 16,000
+  cost 16,254 tokens on Codex and 16,866 on Cursor. The estimate against the free room, 1 token
+  for each byte, is safe.
+
+**Facts that the prototype adds.** In the stable schema of Codex, the fork from an earlier point is
+`thread/fork` with `lastTurnId`; `beforeTurnId` is only in the experimental schema. On Claude Code,
+`forkSession` with `upToMessageId` is a function of the SDK that copies a file, and not an option
+of a turn. Cursor reports no context window, so the Harness catalog is its only source.
