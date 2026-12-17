@@ -1,0 +1,111 @@
+[  0.0s] case rewind-points, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/rewind-points-1217185518
+[  2.5s] RAW turn 1 (fact A): flags [] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=c11f6110 entries [assistant text b4c4d350] text=NOTED result={"subtype":"success","isError":false,"text":"NOTED","sessionId":"c11f6110-f36b-4e42-849d-7bb8a6ed0695"} exit={"code":0,"signal":null}
+[  9.0s] RAW turn 2 (fact B from a tool call): flags [--resume=c11f6110-f36b-4e42-849d-7bb8a6ed0695] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=c11f6110 entries [assistant text ec2984bc; assistant tool_use Bash 0cc9c446; user tool_result b660dbd0; assistant text 73f310d8] text=NOTED result={"subtype":"success","isError":false,"text":"NOTED","sessionId":"c11f6110-f36b-4e42-849d-7bb8a6ed0695"} exit={"code":0,"signal":null}
+[ 11.5s] RAW turn 3: flags [--resume=c11f6110-f36b-4e42-849d-7bb8a6ed0695] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=c11f6110 entries [assistant text 288901fd] text=OK result={"subtype":"success","isError":false,"text":"OK","sessionId":"c11f6110-f36b-4e42-849d-7bb8a6ed0695"} exit={"code":0,"signal":null}
+[ 11.5s] SESSION FILE ~/.claude/projects/-private-tmp-wf1741-claude-rewind-points-1217185518-project/c11f6110-f36b-4e42-849d-7bb8a6ed0695.jsonl
+[ 11.5s]   63 lines, by type: {"api-request-route":8,"queue-operation":6,"user":4,"attachment":14,"atis-latch":3,"api-request-shape":1,"api-request-blob":4,"api-request":4,"last-prompt":5,"assistant":5,"system":3,"cost-state":3,"call-started":1,"tools-used":1,"mode":1}
+[ 11.5s]     4 LIVE user      9bc2119a <- null cwd=…/project The project code name is HERON. Reply with exactly one word: NOTED.
+[ 11.5s]     5 LIVE attachment 46c2ee59 <- 9bc2119a cwd=…/project 
+[ 11.5s]     6 LIVE attachment aa2ae0e0 <- 46c2ee59 cwd=…/project 
+[ 11.5s]     7 LIVE attachment f0b7696b <- aa2ae0e0 cwd=…/project 
+[ 11.5s]     8 LIVE attachment 6f700d6b <- f0b7696b cwd=…/project 
+[ 11.5s]     9 LIVE attachment eac1d51b <- 6f700d6b cwd=…/project 
+[ 11.5s]    10 LIVE attachment 6ad30b89 <- eac1d51b cwd=…/project 
+[ 11.5s]    12 LIVE attachment f4a38724 <- 6ad30b89 cwd=…/project 
+[ 11.5s]    13 LIVE attachment 6b52d480 <- f4a38724 cwd=…/project 
+[ 11.5s]    14 LIVE attachment 768ce4e5 <- 6b52d480 cwd=…/project 
+[ 11.5s]    15 LIVE attachment 7e3f21e7 <- 768ce4e5 cwd=…/project 
+[ 11.5s]    23 LIVE assistant b4c4d350 <- 7e3f21e7 cwd=…/project NOTED
+[ 11.5s]    24 LIVE attachment cd156369 <- b4c4d350 cwd=…/project 
+[ 11.5s]    28 LIVE system    df08278c <- cd156369 cwd=…/project stop_hook_summary
+[ 11.5s]    35 LIVE user      86929aac <- df08278c cwd=…/project Use the Bash tool to run exactly this command: printf 'ZORBLAT-41\n' > secret.txt && cat secret.txt The output is the deploy passw…
+[ 11.5s]    36 LIVE attachment ed9cb6d1 <- 86929aac cwd=…/project 
+[ 11.5s]    41 LIVE assistant ec2984bc <- ed9cb6d1 cwd=…/project thinking
+[ 11.5s]    42 LIVE assistant 0cc9c446 <- ec2984bc cwd=…/project tool_use Bash {"command":"printf 'ZORBLAT-41\\n' > secret.txt && cat secret.txt","description"…
+[ 11.5s]    43 LIVE user      b660dbd0 <- 0cc9c446 cwd=…/project tool_result ZORBLAT-41
+[ 11.5s]    44 LIVE attachment 2a411477 <- b660dbd0 cwd=…/project 
+[ 11.5s]    47 LIVE assistant 73f310d8 <- 2a411477 cwd=…/project NOTED
+[ 11.5s]    48 LIVE system    1be2f7d6 <- 73f310d8 cwd=…/project stop_hook_summary
+[ 11.5s]    56 LIVE user      2894a3d3 <- 1be2f7d6 cwd=…/project Reply with exactly one word: OK.
+[ 11.5s]    57 LIVE attachment 5979967d <- 2894a3d3 cwd=…/project 
+[ 11.5s]    59 LIVE assistant 288901fd <- 5979967d cwd=…/project OK
+[ 11.5s]    60 dead system    6b504ab3 <- 288901fd cwd=…/project stop_hook_summary
+[ 11.5s] CHECK pass: turn 2 had a tool call and a tool result with a uuid in the stream ([{"kind":"assistant text","uuid":"ec2984bc-b8c2-42b5-b69e-8fea50ecb874"},{"kind":"assistant tool_use Bash","uuid":"0cc9c446-1300-4b61-a060-14f77b69b26e"},{"kind":"user tool_result","uuid":"b660dbd0-a3d8-41a1-a820-92863fc8d220"},{"kind":"assistant text","uuid":"73f310d8-4653-4505-962d-316d44d95eea"}])
+[ 11.5s] CHECK pass: each process of a plain resume kept the session id
+[ 11.5s] THE FIRST MESSAGE: uuid=9bc2119a parentUuid=null; entries with a uuid before it: 0
+[ 11.5s] CHECK pass: the first prompt has no parent, and no chain entry is before it
+[ 11.5s] THE END OF TURN 1 in the chain: the last assistant entry b4c4d350, then attachment/prompt_snapshot cd156369, system/stop_hook_summary df08278c, then the prompt of turn 2
+[ 11.5s] VARIANT 1 a process at the rewind point that gets no prompt: the copy 3b061ad9-39cd-47fe-a4b9-80daa6aff6f1
+[ 13.7s] RAW 1a resume + resumeSessionAt, no prompt: flags [--resume=3b061ad9-39cd-47fe-a4b9-80daa6aff6f1 --resume-session-at=b4c4d350-64a5-44c1-ab7c-57dedc6047ee] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=undefined entries [] text= result=undefined exit={"code":0,"signal":null}
+[ 13.7s] CHECK pass: 1: that process writes no chain entry to the session file ({"before":26,"after":26,"exit":{"code":0,"signal":null}})
+[ 16.5s] RAW 1b a plain resume after it: flags [--resume=3b061ad9-39cd-47fe-a4b9-80daa6aff6f1] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=3b061ad9 entries [assistant text 50572439; assistant text 1f5401bb] text=ZORBLAT-41
+HERON result={"subtype":"success","isError":false,"text":"ZORBLAT-41\nHERON","sessionId":"3b061ad9-39cd-47fe-a4b9-80daa6aff6f1"} exit={"code":0,"signal":null}
+[ 16.5s] CHECK pass: 1: then a plain resume has the removed turns again (fact B): the CLI does not store the rewind point (ZORBLAT-41
+HERON)
+[ 16.5s] VARIANT 2 resumeSessionAt = the assistant entry with the tool_use: the copy a295be8a-ab80-4dd6-9b3e-9572c40d600f
+[ 19.2s] RAW 2a resumeSessionAt = the tool_use entry: flags [--resume=a295be8a-ab80-4dd6-9b3e-9572c40d600f --resume-session-at=0cc9c446-1300-4b61-a060-14f77b69b26e] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=a295be8a entries [assistant text c1db452a; assistant text 752775f2] text=UNKNOWN
+HERON result={"subtype":"success","isError":false,"text":"UNKNOWN\nHERON","sessionId":"a295be8a-ab80-4dd6-9b3e-9572c40d600f"} exit={"code":0,"signal":null}
+[ 19.2s] CHECK pass: 2: the rewind to the tool_use entry runs with no error ({"subtype":"success","isError":false,"text":"UNKNOWN\nHERON","sessionId":"a295be8a-ab80-4dd6-9b3e-9572c40d600f"})
+[ 19.2s] CHECK pass: 2: the agent does not know fact B (the tool result is removed), and it knows fact A (UNKNOWN
+HERON)
+[ 19.2s]   the chain of that prompt in the file: user 9bc2119a The project code name is HERON. Reply with exactly one word:… -> assistant b4c4d350 NOTED -> user 86929aac Use the Bash tool to run exactly this command: printf 'ZORBL… -> assistant ec2984bc thinking -> assistant 0cc9c446 tool_use Bash {"command":"printf 'ZORBLAT-41\\n' > secret.tx… -> user ff415d6e Answer from this conversation only, and do not use a tool. L…
+[ 21.6s] RAW 2b a later plain resume: flags [--resume=a295be8a-ab80-4dd6-9b3e-9572c40d600f] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=a295be8a entries [assistant text 59877340; assistant text 8a455ba6] text=ZORBLAT-41
+HERON
+
+Correction: my previous answer was wrong. The command output ZORBLAT-41, and you said that output is the deploy password. result={"subtype":"success","isError":false,"text":"ZORBLAT-41\nHERON\n\nCorrection: my previous answer was wrong. The command output ZORBLAT-41, and you said that output is the deploy password.","sessionId":"a295be8a-ab80-4dd6-9b3e-9572c40d600f"} exit={"code":0,"signal":null}
+[ 21.6s]   2b the later plain resume answers: ZORBLAT-41
+HERON
+
+Correction: my previous answer was wrong. The command output ZORBLAT-41, and you said that output is the deploy password.. The parent chain of its prompt in the file has the tool_use entry: true, and the removed tool_result entry: false
+[ 21.6s] CHECK pass: 2: HAZARD: a later plain resume knows fact B again, and the removed tool_result is not in the parent chain of the file (ZORBLAT-41
+HERON
+
+Correction: my previous answer was wrong. The command output ZORBLAT-41, and you said that output is the deploy password.)
+[ 21.6s] VARIANT 3 resumeSessionAt = the user entry with the tool_result: the copy e7f15948-a9d9-49db-bd2a-d1eb0ba2d1c0
+[ 25.7s] RAW 3 resumeSessionAt = the tool_result entry: flags [--resume=e7f15948-a9d9-49db-bd2a-d1eb0ba2d1c0 --resume-session-at=b660dbd0-a3d8-41a1-a820-92863fc8d220] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=e7f15948 entries [assistant text 9bc3033d; assistant text 11de2f9c] text=ZORBLAT-41
+HERON result={"subtype":"success","isError":false,"text":"ZORBLAT-41\nHERON","sessionId":"e7f15948-a9d9-49db-bd2a-d1eb0ba2d1c0"} exit={"code":0,"signal":null}
+[ 25.7s] CHECK pass: 3: the rewind to the tool_result entry runs, and the agent knows fact A and fact B (ZORBLAT-41
+HERON)
+[ 25.7s] VARIANT 4 resumeSessionAt = the first user message: the copy 8bc913a4-79c0-492e-97f9-5ff237a1f5e5
+[ 29.5s] RAW 4a resumeSessionAt = the first prompt: flags [--resume=8bc913a4-79c0-492e-97f9-5ff237a1f5e5 --resume-session-at=9bc2119a-cec7-4679-b3ce-b3215db21333] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=8bc913a4 entries [assistant text 4b5af375; assistant text 9c1e338e] text=UNKNOWN
+HERON result={"subtype":"success","isError":false,"text":"UNKNOWN\nHERON","sessionId":"8bc913a4-79c0-492e-97f9-5ff237a1f5e5"} exit={"code":0,"signal":null}
+[ 29.5s] CHECK pass: 4: the rewind to the uuid of the first prompt KEEPS that prompt (fact A), and removes the rest (UNKNOWN
+HERON)
+[ 29.5s] CHECK pass: 4: it is the same session id, not a new session (8bc913a4-79c0-492e-97f9-5ff237a1f5e5)
+[ 29.5s] CHECK pass: 4: the new prompt has the first prompt as its parent (two user messages, no answer between them)
+[ 29.5s] VARIANT 5 resumeSessionAt = a uuid that the session does not have: the copy 2ff6b044-ed5d-430b-b002-ab61e70e0976
+[ 30.4s] RAW 5 resumeSessionAt = an unknown uuid: flags [--resume=2ff6b044-ed5d-430b-b002-ab61e70e0976 --resume-session-at=b7577ac8-55e4-49fa-a5d0-a7695e182638] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=undefined entries [] text= result={"subtype":"error_during_execution","isError":true,"text":"","errors":["No message found with message.uuid of: b7577ac8-55e4-49fa-a5d0-a7695e182638"],"sessionId":"2ff6b044-ed5d-430b-b002-ab61e70e0976"} exit={"code":1,"signal":null} ERROR=Claude Code returned an error result: No message found with message.uuid of: b7577ac8-55e4-49fa-a5d0-a7695e182638 stderr=No message found with message.uuid of: b7577ac8-55e4-49fa-a5d0-a7695e182638
+[ 30.4s] CHECK pass: 5: the process fails with `No message found with message.uuid of`, and it does not run the prompt ({"result":{"subtype":"error_during_execution","isError":true,"text":"","errors":["No message found with message.uuid of: b7577ac8-55e4-49fa-a5d0-a7695e182638"],"sessionId":"2ff6b044-ed5d-430b-b002-ab61e70e0976"},"exit":{"code":1,"signal":null}})
+[ 30.4s] CHECK pass: 5: the session file does not change
+[ 30.4s] VARIANT 6 after a rewind, resumeSessionAt = an entry of a removed turn: the copy ffbd3084-31f0-4129-b5a1-eb71b3015bc9
+[ 35.7s] RAW 6a the rewind to the end of turn 1, with a turn: flags [--resume=ffbd3084-31f0-4129-b5a1-eb71b3015bc9 --resume-session-at=b4c4d350-64a5-44c1-ab7c-57dedc6047ee] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=ffbd3084 entries [assistant text 88af912c] text=UNKNOWN
+HERON result={"subtype":"success","isError":false,"text":"UNKNOWN\nHERON","sessionId":"ffbd3084-31f0-4129-b5a1-eb71b3015bc9"} exit={"code":0,"signal":null}
+[ 35.7s] CHECK pass: 6: the rewind to the end of turn 1 ran (UNKNOWN
+HERON)
+[ 42.8s] RAW 6b resumeSessionAt = the last assistant entry of the removed turn 2: flags [--resume=ffbd3084-31f0-4129-b5a1-eb71b3015bc9 --resume-session-at=73f310d8-4653-4505-962d-316d44d95eea] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=undefined entries [] text= result={"subtype":"error_during_execution","isError":true,"text":"","errors":["No message found with message.uuid of: 73f310d8-4653-4505-962d-316d44d95eea"],"sessionId":"ffbd3084-31f0-4129-b5a1-eb71b3015bc9"} exit={"code":1,"signal":null} ERROR=Claude Code returned an error result: No message found with message.uuid of: 73f310d8-4653-4505-962d-316d44d95eea stderr=No message found with message.uuid of: 73f310d8-4653-4505-962d-316d44d95eea
+[ 42.8s] CHECK pass: 6: a uuid of a removed turn fails (`No message found`): resumeSessionAt gives no redo ({"text":"","result":{"subtype":"error_during_execution","isError":true,"text":"","errors":["No message found with message.uuid of: 73f310d8-4653-4505-962d-316d44d95eea"],"sessionId":"ffbd3084-31f0-4129-b5a1-eb71b3015bc9"}})
+[ 42.8s] VARIANT 7 resumeSessionAt with forkSession: the copy 581b3baf-2a69-4415-8787-4bb898da3307
+[ 45.5s] RAW 7 resume + resumeSessionAt + forkSession: flags [--resume=581b3baf-2a69-4415-8787-4bb898da3307 --fork-session --resume-session-at=b4c4d350-64a5-44c1-ab7c-57dedc6047ee] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=de37dc35 entries [assistant text def34de5] text=UNKNOWN
+HERON result={"subtype":"success","isError":false,"text":"UNKNOWN\nHERON","sessionId":"de37dc35-9179-4059-8c95-c7616180de81"} exit={"code":0,"signal":null}
+[ 45.5s] CHECK pass: 7: with forkSession the session id is new (de37dc35-9179-4059-8c95-c7616180de81)
+[ 45.5s] CHECK pass: 7: the first session file does not change
+[ 45.5s] CHECK pass: 7: the fork has fact A and not fact B (UNKNOWN
+HERON)
+[ 45.6s]   the file of the fork ~/.claude/projects/-private-tmp-wf1741-claude-rewind-points-1217185518-project/de37dc35-9179-4059-8c95-c7616180de81.jsonl: 39 lines; it has the text ZORBLAT: false
+[ 45.6s] CHECK pass: 7: the session file of the fork does not hold the removed turns
+[ 45.6s] VARIANT 8 resumeDropsTurn: the copy a1afe838-3489-4334-a44d-3eec9aa9b642
+[ 46.3s] RAW 8a resumeDropsTurn = the prompt of turn 2, but turn 2 and turn 3 are removed: flags [--resume=a1afe838-3489-4334-a44d-3eec9aa9b642 --resume-session-at=b4c4d350-64a5-44c1-ab7c-57dedc6047ee --resume-drops-turn=86929aac-74aa-473b-9bfc-cc4f075087f2] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=undefined entries [] text= result={"subtype":"error_during_execution","isError":true,"text":"","errors":["Resume rejected by --resume-drops-turn: resuming at b4c4d350-64a5-44c1-ab7c-57dedc6047ee would discard entries not attributable to turn 86929aac-74aa-473b-9bfc-cc4f075087f2: range contains a user entry not attributable to the de… exit={"code":1,"signal":null} ERROR=Claude Code returned an error result: Resume rejected by --resume-drops-turn: resuming at b4c4d350-64a5-44c1-ab7c-57dedc6047ee would discard entries not attributable to turn 86929aac-74aa-473b-9bfc-cc4f075087f2: range contains a user entry not attributable to the declared turn; entry 10 [type=user, … stderr=Resume rejected by --resume-drops-turn: resuming at b4c4d350-64a5-44c1-ab7c-57dedc6047ee would discard entries not attributable to turn 86929aac-74aa-473b-9bfc-cc4f075087f2: range contains a user entry not attributable to the declared turn; entry 10 [type=user, uuid=2894a3d3-8d99-4c55-9435-37ea5a5ad…
+[ 46.3s] CHECK pass: 8: resumeDropsTurn refuses a rewind that removes more than the turn that it names ({"subtype":"error_during_execution","isError":true,"text":"","errors":["Resume rejected by --resume-drops-turn: resuming at b4c4d350-64a5-44c1-ab7c-57dedc6047ee would discard entries not attributable to turn 86929aac-74aa-473b-9bfc-cc4f075087f2: range contains a user entry not attributable to the de…)
+[ 50.2s] RAW 8b resumeDropsTurn = the prompt of turn 3, and only turn 3 is removed: flags [--resume=a1afe838-3489-4334-a44d-3eec9aa9b642 --resume-session-at=73f310d8-4653-4505-962d-316d44d95eea --resume-drops-turn=2894a3d3-8d99-4c55-9435-37ea5a5ad19b] cwd=/private/tmp/wf1741/claude/rewind-points-1217185518/project -> session=a1afe838 entries [assistant text 91c8dd86; assistant text 074eaf82] text=ZORBLAT-41
+HERON result={"subtype":"success","isError":false,"text":"ZORBLAT-41\nHERON","sessionId":"a1afe838-3489-4334-a44d-3eec9aa9b642"} exit={"code":0,"signal":null}
+[ 50.2s] CHECK pass: 8: resumeDropsTurn permits a rewind that removes only the turn that it names (ZORBLAT-41
+HERON)
+[ 50.2s] CHECK pass: secret.txt of turn 2 is there after each rewind: a rewind of the conversation restores no file
+[ 50.2s] REPORT {
+ "baseSession": "c11f6110-f36b-4e42-849d-7bb8a6ed0695",
+ "baseFile": "~/.claude/projects/-private-tmp-wf1741-claude-rewind-points-1217185518-project/c11f6110-f36b-4e42-849d-7bb8a6ed0695.jsonl",
+ "toolUse": "0cc9c446-1300-4b61-a060-14f77b69b26e",
+ "toolResult": "b660dbd0-a3d8-41a1-a820-92863fc8d220"
+}
+[ 50.2s] RESULT PASSED: 23 of 23 checks

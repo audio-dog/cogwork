@@ -1,0 +1,9 @@
+{
+  "name": "prototype-checkpoint-rewind-claude",
+  "private": true,
+  "description": "PROTOTYPE, not for a pull request. The Claude Agent SDK for the checkpoint and rewind probes.",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.347"
+  }
+}

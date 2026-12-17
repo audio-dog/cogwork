@@ -1,0 +1,104 @@
+[  0.0s] case thread-move, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519
+[  0.3s] SEND Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[  0.5s] SPAWN the CLI pid=32752 cwd=/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/project 
+[  0.5s] ADAPTER TURN pid=32752 prompt uuid=d5d0c09e the session gave the roles [user]
+[  3.4s] event CUSTOM claude-code.session-id 7203602b-747b-4051-8502-3cbdcb78cfc4
+[  4.8s] event TOOL_CALL_START thread_move
+[  5.0s] event TOOL_CALL_END thread_move {}
+[  5.1s] TOOL thread_move {"branch":"cogwork/moved"}: the handler starts (call 1)
+[  5.7s] TOOL thread_move: git worktree add -b cogwork/moved /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree HEAD -> done
+[  6.4s] PROCESS ENDED {"threadId":"thread-thread-move","pid":32752,"reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null},"released":true}
+[  6.4s] SPAWN the CLI pid=33533 cwd=/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree --resume=7203602b-747b-4051-8502-3cbdcb78cfc4
+[  6.4s] TOOL thread_move: the move seam returned {"processEnded":{"how":"interrupt","ms":689,"endedByItself":true,"exit":{"code":1,"signal":null},"reason":"Claude Code process exited with code 1"},"hadTurn":true}
+[  6.4s] event TOOL_CALL_RESULT thread_move {"status":"moved","tool":"mcp__tanstack__thread_move","cwd":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree"}
+[  9.0s] event CUSTOM claude-code.session-id 7203602b-747b-4051-8502-3cbdcb78cfc4
+[ 10.1s] event TOOL_CALL_START Write
+[ 10.4s] event TOOL_CALL_END Write {"file_path":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree/MOVED.txt","content":"ok"}
+[ 10.6s] event TOOL_CALL_RESULT Write File created successfully at: /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree/MOVED.txt (file state is current in your context — no need …
+[ 12.3s] event CUSTOM claude-probe.turn-cursor session=7203602b prompt=d5d0c09e lastAssistant=a5c1cd22 lastEntry=a5c1cd22
+[ 12.3s] TURN ENDED {"text":"DONE"}
+[ 12.3s] CHECK pass: the agent called thread_move in the middle of the turn (["thread_move","Write"])
+[ 12.3s] CHECK pass: the handler made the worktree folder (/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree)
+[ 12.3s] CHECK pass: the move ended the Harness process (interrupt) ({"threadId":"thread-thread-move","pid":32752,"reason":"Claude Code process exited with code 1","exit":{"code":1,"signal":null},"released":true})
+[ 12.3s] CHECK pass: the next process started in the worktree folder with resume of the same session ({"cwd":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree","resume":"7203602b-747b-4051-8502-3cbdcb78cfc4"})
+[ 12.3s] CHECK pass: no tool call before thread_move made MOVED.txt ([])
+[ 12.3s] CHECK pass: the agent continued: the turn of the session ended with DONE (DONE)
+[ 12.3s] CHECK pass: the session ran ONE turn across the two processes ([32752,33533])
+[ 12.3s] CHECK pass: MOVED.txt is in the new worktree folder
+[ 12.3s] CHECK pass: MOVED.txt is NOT in the project folder
+[ 12.3s] MOVED.txt in the worktree folder has the text: "ok"
+[ 12.3s] TOOL CALLS of the turn in the stream of the session:
+[ 12.3s]   thread_move {} -> {"status":"moved","tool":"mcp__tanstack__thread_move","cwd":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree"}
+[ 12.3s]   Write {"file_path":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree/MOVED.txt","content":"ok"} -> File created successfully at: /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree/MOVED.txt (file state is current in your context — no need to Read it back)
+[ 12.3s] CHECK pass: thread_move ran one time (1)
+[ 12.3s] CHECK pass: the session id did not change (["7203602b-747b-4051-8502-3cbdcb78cfc4","7203602b-747b-4051-8502-3cbdcb78cfc4"])
+[ 12.3s] FRAMES of the old process after the move started (the adapter dropped them): 4
+[ 12.3s] CHECK pass: there is one session file, in the folder of the project (["~/.claude/projects/-private-tmp-wf1741-claude-v-interrupt-thread-move-1217190519-project/7203602b-747b-4051-8502-3cbdcb78cfc4.jsonl"])
+[ 12.3s] SESSION FILE ~/.claude/projects/-private-tmp-wf1741-claude-v-interrupt-thread-move-1217190519-project/7203602b-747b-4051-8502-3cbdcb78cfc4.jsonl
+[ 12.3s]   52 lines, by type: {"api-request-route":5,"queue-operation":4,"user":5,"attachment":13,"atis-latch":3,"api-request-shape":1,"api-request-blob":4,"api-request":3,"last-prompt":2,"tools-used":3,"assistant":5,"call-started":2,"cost-state":1,"system":1}
+[ 12.3s]     4 LIVE user      d5d0c09e <- null cwd=…/project Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[ 12.3s]    23 LIVE assistant 96af77e3 <- 10c44940 cwd=…/project tool_use mcp__tanstack__thread_move {}
+[ 12.3s]    25 LIVE user      55bb146b <- 96af77e3 cwd=…/project tool_result is_error The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, th…
+[ 12.3s]    27 LIVE user      6c958de3 <- 0a2d66e8 cwd=…/project [Request interrupted by user for tool use]
+[ 12.3s]    37 LIVE assistant 866ddafa <- 6c958de3 cwd=…/worktree No response requested.
+[ 12.3s]    38 LIVE user      616f6b53 <- 866ddafa cwd=…/worktree [Cogwork] thread_move is complete. The thread moved to the new worktree folder /private/tmp/wf1741/claude/v-interrupt/thread-move-…
+[ 12.3s]    45 LIVE assistant 6e7c25bb <- 7b0ac582 cwd=…/worktree thinking
+[ 12.3s]    46 LIVE assistant 21802ea5 <- 6e7c25bb cwd=…/worktree tool_use Write {"file_path":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/work…
+[ 12.3s]    47 LIVE user      b0f38a2c <- 21802ea5 cwd=…/worktree tool_result File created successfully at: /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree/MOVED.txt…
+[ 12.3s]    51 LIVE assistant a5c1cd22 <- e53c8415 cwd=…/worktree DONE
+[ 12.3s] THE TOOL CALL thread_move in the session file: the tool_use entry 96af77e3 (line 23); tool_result entries for it: 1 [line 25: tool_result is_error The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, th…]
+[ 12.3s]   the chain entries after it: line 25 user parent=96af77e3 cwd=…/project tool_result is_error The user doesn't want to proceed with this tool use. The tool use was… ; line 26 attachment parent=55bb146b cwd=…/project  ; line 27 user parent=0a2d66e8 cwd=…/project [Request interrupted by user for tool use] ; line 37 assistant parent=6c958de3 cwd=…/worktree No response requested.
+[ 12.3s] THE FIRST API REQUEST of the new process (2026-12-17T19:05:28.816Z): the messages that the model got:
+[ 12.3s]   user: [the instructions of the person] | Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[ 12.3s]   system: [environment: Primary working directory: /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/project]
+[ 12.3s]   (no blob): [a1b14b: the file holds this message only as a chain entry]
+[ 12.3s]   (no blob): [525953: the file holds this message only as a chain entry]
+[ 12.3s]   (no blob): [c5d33e: the file holds this message only as a chain entry]
+[ 12.3s]   (no blob): [1da1b5: the file holds this message only as a chain entry]
+[ 12.3s]   system: [environment update: Primary working directory: /private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree]
+[ 12.3s] SEND Answer in two lines, and do not use a tool. Line 1: the absolute path of your current working folder. Line 2: the exact text of the result that you got for your thread_move tool call, or NONE if you got no result.
+[ 12.5s] ADAPTER TURN pid=33533 prompt uuid=a77ba0f6 the session gave the roles [user,assistant,user]
+[ 12.5s] event CUSTOM claude-code.session-id 7203602b-747b-4051-8502-3cbdcb78cfc4
+[ 16.5s] event CUSTOM claude-probe.turn-cursor session=7203602b prompt=a77ba0f6 lastAssistant=85a83234 lastEntry=85a83234
+[ 16.5s] TURN ENDED {"text":"/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree\nThe user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Correction to the text above: this call was stopped while running, not refused before it ran.…
+[ 16.5s] CHECK pass: the agent names the worktree folder as its working folder (/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree
+The user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Cor…)
+[ 16.5s] git status --porcelain in the worktree folder:
+?? MOVED.txt
+[ 16.6s] git status --porcelain in the project folder:
+ M app.txt
+?? untracked.txt
+[ 16.6s] CHECK pass: the changes that are not committed are not in the worktree folder
+[ 16.6s] CHECK pass: the changes that are not committed stay in the project folder
+[ 16.7s] CHECK pass: the worktree folder is on the new branch (cogwork/moved)
+[ 16.7s] REPORT {
+ "end": "interrupt",
+ "continueWith": "message",
+ "sessionId": "7203602b-747b-4051-8502-3cbdcb78cfc4",
+ "sessionFile": "~/.claude/projects/-private-tmp-wf1741-claude-v-interrupt-thread-move-1217190519-project/7203602b-747b-4051-8502-3cbdcb78cfc4.jsonl",
+ "project": "/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/project",
+ "worktree": "/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree",
+ "processEnd": {
+  "how": "interrupt",
+  "ms": 689,
+  "endedByItself": true,
+  "exit": {
+   "code": 1,
+   "signal": null
+  },
+  "reason": "Claude Code process exited with code 1"
+ },
+ "pids": [
+  32752,
+  33533
+ ],
+ "toolCalls": [
+  "thread_move",
+  "Write"
+ ],
+ "turn1": "DONE",
+ "turn2": "/private/tmp/wf1741/claude/v-interrupt/thread-move-1217190519/worktree\nThe user doesn't want to proceed with this tool use. The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). STOP what you are doing and wait for the user to tell you how to proceed. Correction to the text above: this call was stopped while running, not refused before it ran. It may have run in part or in full, and its changes may have been written. No permission prompt was involved. Work it started elsewhere (a remote command, a background process) may still be running, so check before starting the same work again. The instruction to stop and wait still stands."
+}
+[ 16.9s] PROCESS ENDED {"threadId":"thread-thread-move","pid":33533,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 16.9s] RESULT PASSED: 16 of 16 checks

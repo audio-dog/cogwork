@@ -1,0 +1,28 @@
+[  0.0s] case resume-folder, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/resume-folder-1217190151
+[  3.1s] RAW turn 1 in the project folder: flags [] cwd=/private/tmp/wf1741/claude/resume-folder-1217190151/project -> session=81ed55ca entries [assistant text ce8f85ba] text=NOTED result={"subtype":"success","isError":false,"text":"NOTED","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"} exit={"code":0,"signal":null}
+[  3.2s] THE SESSION FILE: ~/.claude/projects/-private-tmp-wf1741-claude-resume-folder-1217190151-project/81ed55ca-7181-4033-8e96-b4ab16f6b809.jsonl
+[  3.2s] CHECK pass: Claude Code names the folder of the session file from the working folder (~/.claude/projects/-private-tmp-wf1741-claude-resume-folder-1217190151-project/81ed55ca-7181-4033-8e96-b4ab16f6b809.jsonl)
+[  7.2s] RAW (a) resume in a worktree folder of the same Repository: flags [--resume=81ed55ca-7181-4033-8e96-b4ab16f6b809] cwd=/private/tmp/wf1741/claude/resume-folder-1217190151/worktree -> session=81ed55ca entries [assistant text 350afdde; assistant text 63623a98] text=HERON result={"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"} exit={"code":0,"signal":null}
+[  9.6s] RAW (b) resume in a folder that is not in a Repository: flags [--resume=81ed55ca-7181-4033-8e96-b4ab16f6b809] cwd=/private/tmp/wf1741/claude/resume-folder-1217190151/other -> session=81ed55ca entries [assistant text 42b9061c] text=HERON result={"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"} exit={"code":0,"signal":null}
+[ 12.2s] RAW (c) resume in a different Repository: flags [--resume=81ed55ca-7181-4033-8e96-b4ab16f6b809] cwd=/private/tmp/wf1741/claude/resume-folder-1217190151/second -> session=81ed55ca entries [assistant text fd1c7efd] text=HERON result={"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"} exit={"code":0,"signal":null}
+[ 12.2s] THE SESSION FILES with this id after the three resumes: ["~/.claude/projects/-private-tmp-wf1741-claude-resume-folder-1217190151-project/81ed55ca-7181-4033-8e96-b4ab16f6b809.jsonl"]
+[ 12.2s]   the cwd of each prompt entry in that file: project, worktree, other, second
+[ 12.2s]   the cwd of system/init in each process: project, worktree, other, second
+[ 12.2s] CHECK pass: (a) resume works in a worktree folder of the same Repository ({"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"})
+[ 12.2s] CHECK pass: (b) resume works in a folder that is not in a Repository ({"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"})
+[ 12.2s] CHECK pass: (c) resume works in a different Repository ({"subtype":"success","isError":false,"text":"HERON","sessionId":"81ed55ca-7181-4033-8e96-b4ab16f6b809"})
+[ 12.2s] CHECK pass: the session id is the same in each folder
+[ 12.2s] CHECK pass: there is one session file, in the folder that Claude Code made for the FIRST working folder (["~/.claude/projects/-private-tmp-wf1741-claude-resume-folder-1217190151-project/81ed55ca-7181-4033-8e96-b4ab16f6b809.jsonl"])
+[ 12.2s] CHECK pass: each new entry has the working folder of its process in `cwd`
+[ 12.2s] REPORT {
+ "sessionId": "81ed55ca-7181-4033-8e96-b4ab16f6b809",
+ "file": "~/.claude/projects/-private-tmp-wf1741-claude-resume-folder-1217190151-project/81ed55ca-7181-4033-8e96-b4ab16f6b809.jsonl",
+ "folders": {
+  "project": "/private/tmp/wf1741/claude/resume-folder-1217190151/project",
+  "worktree": "/private/tmp/wf1741/claude/resume-folder-1217190151/worktree",
+  "other": "/private/tmp/wf1741/claude/resume-folder-1217190151/other",
+  "second": "/private/tmp/wf1741/claude/resume-folder-1217190151/second"
+ }
+}
+[ 12.2s] RESULT PASSED: 7 of 7 checks

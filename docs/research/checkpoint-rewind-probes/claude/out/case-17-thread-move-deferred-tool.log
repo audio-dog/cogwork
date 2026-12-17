@@ -1,0 +1,122 @@
+[  0.0s] case thread-move, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/thread-move-1217190206
+[  0.3s] SEND Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[  0.4s] SPAWN the CLI pid=60589 cwd=/private/tmp/wf1741/claude/thread-move-1217190206/project 
+[  0.4s] ADAPTER TURN pid=60589 prompt uuid=f0adb0a3 the session gave the roles [user]
+[  1.9s] event CUSTOM claude-code.session-id 70aea87a-f56f-4650-b688-03b168a6e43d
+[  2.8s] event TOOL_CALL_START ToolSearch
+[  3.1s] event TOOL_CALL_END ToolSearch {"query":"select:mcp__tanstack__thread_move"}
+[  3.1s] event TOOL_CALL_START Bash
+[  3.2s] event TOOL_CALL_RESULT ToolSearch 
+[  3.5s] event TOOL_CALL_END Bash {"command":"printf 'ok' > /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt && cat /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt","description":"Create MOVED.tx…
+[  8.3s] event TOOL_CALL_RESULT Bash ok
+[ 10.3s] event TOOL_CALL_START thread_move
+[ 10.4s] event TOOL_CALL_END thread_move {}
+[ 10.5s] TOOL thread_move {"branch":"cogwork/moved"}: the handler starts (call 1)
+[ 10.6s] TOOL thread_move: git worktree add -b cogwork/moved /private/tmp/wf1741/claude/thread-move-1217190206/worktree HEAD -> done
+[ 10.7s] PROCESS ENDED {"threadId":"thread-thread-move","pid":60589,"reason":"Claude Code process exited with code 143","exit":{"code":143,"signal":null},"released":true}
+[ 10.7s] SPAWN the CLI pid=65616 cwd=/private/tmp/wf1741/claude/thread-move-1217190206/worktree --resume=70aea87a-f56f-4650-b688-03b168a6e43d
+[ 10.7s] TOOL thread_move: the move seam returned {"processEnded":{"how":"term","ms":78,"endedByItself":true,"exit":{"code":143,"signal":null},"reason":"Claude Code process exited with code 143"},"hadTurn":true}
+[ 10.7s] event TOOL_CALL_RESULT thread_move {"status":"moved","tool":"mcp__tanstack__thread_move","cwd":"/private/tmp/wf1741/claude/thread-move-1217190206/worktree"}
+[ 11.9s] event CUSTOM claude-code.session-id 70aea87a-f56f-4650-b688-03b168a6e43d
+[ 13.2s] event TOOL_CALL_START Bash
+[ 13.7s] event TOOL_CALL_END Bash {"command":"cd /private/tmp/wf1741/claude/thread-move-1217190206/worktree && printf 'ok' > MOVED.txt && cat MOVED.txt && rm -f /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt && pw…
+[ 17.9s] event TOOL_CALL_RESULT Bash ok/private/tmp/wf1741/claude/thread-move-1217190206/worktree
+[ 19.1s] event CUSTOM claude-probe.turn-cursor session=70aea87a prompt=f0adb0a3 lastAssistant=537a9a35 lastEntry=537a9a35
+[ 19.2s] TURN ENDED {"text":"Order was wrong: I wrote MOVED.txt before calling thread_move. Calling it now, then re-creating the file in the new folder.DONE\n\n- MOVED.txt created in worktree with `ok`.\n- Stray MOVED.txt in old `project/` removed (I'd written it before thread_move by mistake)."}
+[ 19.2s] CHECK pass: the agent called thread_move in the middle of the turn (["ToolSearch","Bash","thread_move","Bash"])
+[ 19.2s] CHECK pass: the handler made the worktree folder (/private/tmp/wf1741/claude/thread-move-1217190206/worktree)
+[ 19.2s] CHECK pass: the move ended the Harness process (term) ({"threadId":"thread-thread-move","pid":60589,"reason":"Claude Code process exited with code 143","exit":{"code":143,"signal":null},"released":true})
+[ 19.2s] CHECK pass: the next process started in the worktree folder with resume of the same session ({"cwd":"/private/tmp/wf1741/claude/thread-move-1217190206/worktree","resume":"70aea87a-f56f-4650-b688-03b168a6e43d"})
+[ 19.2s] CHECK pass: the agent continued: the turn of the session ended with DONE (Order was wrong: I wrote MOVED.txt before calling thread_move. Calling it now, then re-creating the file in the new folder.DONE
+
+- MOVED.txt created in worktree with `ok`.
+- Stray MOVED.txt in old `project/` removed (I'd written it before thread_move by mistake).)
+[ 19.2s] CHECK pass: the session ran ONE turn across the two processes ([60589,65616])
+[ 19.2s] CHECK pass: MOVED.txt is in the new worktree folder
+[ 19.2s] CHECK pass: MOVED.txt is NOT in the project folder
+[ 19.2s] MOVED.txt in the worktree folder has the text: "ok"
+[ 19.2s] TOOL CALLS of the turn in the stream of the session:
+[ 19.2s]   ToolSearch {"query":"select:mcp__tanstack__thread_move"} -> 
+[ 19.2s]   Bash {"command":"printf 'ok' > /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt && cat /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt","description":"Create MOVED.tx… -> ok
+[ 19.2s]   thread_move {} -> {"status":"moved","tool":"mcp__tanstack__thread_move","cwd":"/private/tmp/wf1741/claude/thread-move-1217190206/worktree"}
+[ 19.2s]   Bash {"command":"cd /private/tmp/wf1741/claude/thread-move-1217190206/worktree && printf 'ok' > MOVED.txt && cat MOVED.txt && rm -f /private/tmp/wf1741/claude/thread-move-1217190206/project/MOVED.txt && pw… -> ok/private/tmp/wf1741/claude/thread-move-1217190206/worktree
+[ 19.2s] CHECK pass: thread_move ran one time (1)
+[ 19.2s] CHECK pass: the session id did not change (["70aea87a-f56f-4650-b688-03b168a6e43d","70aea87a-f56f-4650-b688-03b168a6e43d"])
+[ 19.2s] FRAMES of the old process after the move started (the adapter dropped them): 2
+[ 19.2s] CHECK pass: there is one session file, in the folder of the project (["~/.claude/projects/-private-tmp-wf1741-claude-thread-move-1217190206-project/70aea87a-f56f-4650-b688-03b168a6e43d.jsonl"])
+[ 19.2s] SESSION FILE ~/.claude/projects/-private-tmp-wf1741-claude-thread-move-1217190206-project/70aea87a-f56f-4650-b688-03b168a6e43d.jsonl
+[ 19.2s]   69 lines, by type: {"api-request-route":5,"queue-operation":4,"user":6,"attachment":17,"atis-latch":3,"api-request-shape":2,"api-request-blob":8,"api-request":4,"last-prompt":3,"call-started":3,"tools-used":2,"assistant":10,"cost-state":1,"system":1}
+[ 19.2s]     4 LIVE user      f0adb0a3 <- null cwd=…/project Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[ 19.2s]    25 LIVE assistant 07065ac7 <- 7718e058 cwd=…/project thinking
+[ 19.2s]    26 LIVE assistant 6ab239f0 <- 07065ac7 cwd=…/project tool_use ToolSearch {"query":"select:mcp__tanstack__thread_move"}
+[ 19.2s]    27 LIVE user      e0c067bd <- 6ab239f0 cwd=…/project tool_result [{"type":"tool_reference","tool_name":"mcp__tanstack__thread_move"}]
+[ 19.2s]    28 LIVE assistant c4f5e562 <- e0c067bd cwd=…/project tool_use Bash {"command":"printf 'ok' > /private/tmp/wf1741/claude/thread-move-1217190206/proj…
+[ 19.2s]    29 LIVE user      b498200c <- c4f5e562 cwd=…/project tool_result ok
+[ 19.2s]    43 LIVE assistant 0ccb2bd4 <- 0198069e cwd=…/project thinking
+[ 19.2s]    44 LIVE assistant b5180c8a <- 0ccb2bd4 cwd=…/project Order was wrong: I wrote MOVED.txt before calling thread_move. Calling it now, then re-creating the file in the new folder.
+[ 19.2s]    45 LIVE assistant 22ea1f7a <- b5180c8a cwd=…/project tool_use mcp__tanstack__thread_move {}
+[ 19.2s]    49 LIVE user      1ee374f6 <- 22ea1f7a cwd=…/project tool_result is_error MCP server "tanstack" connection closed before the tool call was answered. The tool may have run: check wheth…
+[ 19.2s]    54 LIVE assistant aaf2cfd1 <- 8ce013b8 cwd=…/worktree No response requested.
+[ 19.2s]    55 LIVE user      0c366bca <- aaf2cfd1 cwd=…/worktree [Cogwork] thread_move is complete. The thread moved to the new worktree folder /private/tmp/wf1741/claude/thread-move-1217190206/w…
+[ 19.2s]    61 LIVE assistant 092d81d0 <- a4fe0619 cwd=…/worktree thinking
+[ 19.2s]    62 LIVE assistant ac58c448 <- 092d81d0 cwd=…/worktree tool_use Bash {"command":"printf 'ok' > MOVED.txt && cat MOVED.txt && rm -f /private/tmp/wf174…
+[ 19.2s]    64 LIVE user      da3b6ef4 <- ac58c448 cwd=…/worktree tool_result ok/private/tmp/wf1741/claude/thread-move-1217190206/worktree
+[ 19.2s]    68 LIVE assistant 537a9a35 <- 7ce28e91 cwd=…/worktree DONE - MOVED.txt created in worktree with `ok`. - Stray MOVED.txt in old `project/` removed (I'd written it before thread_move by …
+[ 19.2s] THE TOOL CALL thread_move in the session file: the tool_use entry 22ea1f7a (line 45); tool_result entries for it: 1 [line 49: tool_result is_error MCP server "tanstack" connection closed before the tool call was answered. The tool may have run: check wheth…]
+[ 19.2s]   the chain entries after it: line 49 user parent=22ea1f7a cwd=…/project tool_result is_error MCP server "tanstack" connection closed before the tool call was answ… ; line 50 attachment parent=1ee374f6 cwd=…/project  ; line 54 assistant parent=8ce013b8 cwd=…/worktree No response requested. ; line 55 user parent=aaf2cfd1 cwd=…/worktree [Cogwork] thread_move is complete. The thread moved to the new worktree folder /private/tm…
+[ 19.2s] THE FIRST API REQUEST of the new process (2026-12-17T19:02:18.843Z): the messages that the model got:
+[ 19.2s]   user: [the instructions of the person] | Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[ 19.2s]   system: [environment: Primary working directory: /private/tmp/wf1741/claude/thread-move-1217190206/project]
+[ 19.2s]   assistant: thinking | tool_use ToolSearch {"query":"select:mcp__tanstack__thread_move"} | tool_use Bash {"command":"printf 'ok' > /private/tmp/wf1741/claude/thread-move-1217190206/proj…
+[ 19.2s]   user: tool_result [{"type":"tool_reference","tool_name":"mcp__tanstack__thread_move"}] | tool_result ok | Tool loaded.
+[ 19.2s]   system: <total_tokens>14980799 tokens left</total_tokens>
+[ 19.2s]   system: <total_tokens>14980289 tokens left</total_tokens>
+[ 19.2s]   system: [environment: Primary working directory: /private/tmp/wf1741/claude/thread-move-1217190206/worktree]
+[ 19.2s] SEND Answer in two lines, and do not use a tool. Line 1: the absolute path of your current working folder. Line 2: the exact text of the result that you got for your thread_move tool call, or NONE if you got no result.
+[ 19.2s] ADAPTER TURN pid=65616 prompt uuid=30470065 the session gave the roles [user,assistant,user]
+[ 19.2s] event CUSTOM claude-code.session-id 70aea87a-f56f-4650-b688-03b168a6e43d
+[ 20.9s] event CUSTOM claude-probe.turn-cursor session=70aea87a prompt=30470065 lastAssistant=d5cfd4a4 lastEntry=d5cfd4a4
+[ 20.9s] TURN ENDED {"text":"/private/tmp/wf1741/claude/thread-move-1217190206/worktree\nError: MCP server \"tanstack\" connection closed before the tool call was answered. The tool may have run: check whether it did before running it again."}
+[ 20.9s] CHECK pass: the agent names the worktree folder as its working folder (/private/tmp/wf1741/claude/thread-move-1217190206/worktree
+Error: MCP server "tanstack" connection closed before the tool call was answered. The tool may have run: check whether it did before running it again.)
+[ 21.0s] git status --porcelain in the worktree folder:
+?? MOVED.txt
+[ 21.0s] git status --porcelain in the project folder:
+ M app.txt
+?? untracked.txt
+[ 21.0s] CHECK pass: the changes that are not committed are not in the worktree folder
+[ 21.0s] CHECK pass: the changes that are not committed stay in the project folder
+[ 21.0s] CHECK pass: the worktree folder is on the new branch (cogwork/moved)
+[ 21.0s] REPORT {
+ "end": "term",
+ "continueWith": "message",
+ "sessionId": "70aea87a-f56f-4650-b688-03b168a6e43d",
+ "sessionFile": "~/.claude/projects/-private-tmp-wf1741-claude-thread-move-1217190206-project/70aea87a-f56f-4650-b688-03b168a6e43d.jsonl",
+ "project": "/private/tmp/wf1741/claude/thread-move-1217190206/project",
+ "worktree": "/private/tmp/wf1741/claude/thread-move-1217190206/worktree",
+ "processEnd": {
+  "how": "term",
+  "ms": 78,
+  "endedByItself": true,
+  "exit": {
+   "code": 143,
+   "signal": null
+  },
+  "reason": "Claude Code process exited with code 143"
+ },
+ "pids": [
+  60589,
+  65616
+ ],
+ "toolCalls": [
+  "ToolSearch",
+  "Bash",
+  "thread_move",
+  "Bash"
+ ],
+ "turn1": "Order was wrong: I wrote MOVED.txt before calling thread_move. Calling it now, then re-creating the file in the new folder.DONE\n\n- MOVED.txt created in worktree with `ok`.\n- Stray MOVED.txt in old `project/` removed (I'd written it before thread_move by mistake).",
+ "turn2": "/private/tmp/wf1741/claude/thread-move-1217190206/worktree\nError: MCP server \"tanstack\" connection closed before the tool call was answered. The tool may have run: check whether it did before running it again."
+}
+[ 21.1s] PROCESS ENDED {"threadId":"thread-thread-move","pid":65616,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 21.1s] RESULT PASSED: 15 of 15 checks

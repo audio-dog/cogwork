@@ -1,0 +1,102 @@
+[  0.0s] case turn-diff, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/turn-diff-1217184723
+[  0.8s] CHECKPOINT 0 refs/cogwork/checkpoints/thread-turn-diff/0 commit=da756df037 tree=71c8fb08ac (483 ms)
+[  0.8s] SEND Do these three steps in this sequence. Step 1: use the Edit tool to change the line `beta` in the file app.txt to `BETA-EDITED`. Step 2: use the Bash tool to run exactly this command: printf 'x\ny\n' >> notes.txt   Step 3: use the Bash tool to run exactly this…
+[  0.9s] SPAWN the CLI pid=93789 cwd=/private/tmp/wf1741/claude/turn-diff-1217184723/project 
+[  0.9s] ADAPTER TURN pid=93789 prompt uuid=05b77e84 the session gave the roles [user]
+[  5.7s] event CUSTOM claude-code.session-id d6b3e7a6-df16-44e6-a60f-1e90d47560bf
+[  6.5s] event TOOL_CALL_START Edit
+[  6.9s] event TOOL_CALL_END Edit {"file_path":"/private/tmp/wf1741/claude/turn-diff-1217184723/project/app.txt","old_string":"beta","new_string":"BETA-EDITED"}
+[  7.5s] event TOOL_CALL_RESULT Edit The file /private/tmp/wf1741/claude/turn-diff-1217184723/project/app.txt has been updated successfully.
+[  8.1s] event TOOL_CALL_START Bash
+[  8.3s] event TOOL_CALL_END Bash {"command":"printf 'x\\ny\\n' >> notes.txt","description":"Append two lines to notes.txt"}
+[ 12.4s] event TOOL_CALL_RESULT Bash (Bash completed with no output)
+[ 13.0s] event TOOL_CALL_START Bash
+[ 13.3s] event TOOL_CALL_END Bash {"command":"printf 'made by shell\\n' > created.txt","description":"Create created.txt with one line"}
+[ 13.4s] event TOOL_CALL_RESULT Bash (Bash completed with no output)
+[ 14.5s] event CUSTOM claude-probe.turn-cursor session=d6b3e7a6 prompt=05b77e84 lastAssistant=393196de lastEntry=393196de
+[ 14.5s] TURN ENDED {"text":"DONE"}
+[ 14.8s] CHECKPOINT 1 refs/cogwork/checkpoints/thread-turn-diff/1 commit=67170bbce4 tree=da2ec0d18c (240 ms)
+[ 14.8s] TOOL CALLS of turn 1 in the stream of the session:
+[ 14.8s]   Edit {"file_path":"/private/tmp/wf1741/claude/turn-diff-1217184723/project/app.txt","old_string":"beta","new_string":"BETA-EDITED"}
+[ 14.8s]   Bash {"command":"printf 'x\\ny\\n' >> notes.txt","description":"Append two lines to notes.txt"}
+[ 14.8s]   Bash {"command":"printf 'made by shell\\n' > created.txt","description":"Create created.txt with one line"}
+[ 14.8s] CHECK pass: turn 1 replies DONE (DONE)
+[ 14.8s] CHECK pass: the stream showed the Edit tool call (or Write) (["Edit","Bash","Bash"])
+[ 14.8s] CHECK pass: the stream showed the Bash tool calls (["Edit","Bash","Bash"])
+[ 14.8s] CHECK pass: app.txt has the edit
+[ 14.8s] CHECK pass: notes.txt has the two lines of the shell
+[ 14.8s] CHECK pass: created.txt is a new file of the shell
+[ 14.9s] TURN DIFF 0 -> 1 {"files":[{"path":"app.txt","additions":1,"deletions":1},{"path":"created.txt","additions":1,"deletions":0},{"path":"notes.txt","additions":2,"deletions":0}],"imported":[]}
+[ 14.9s] CHECK pass: the turn diff has 3 files ({"app.txt":"+1 -1","created.txt":"+1 -0","notes.txt":"+2 -0"})
+[ 14.9s] CHECK pass: app.txt (edit tool): +1 -1 (+1 -1)
+[ 14.9s] CHECK pass: notes.txt (shell command): +2 -0 (+2 -0)
+[ 14.9s] CHECK pass: created.txt (shell command, not tracked): +1 -0 (+1 -0)
+[ 14.9s] CHECK pass: no file is `imported` ([])
+[ 14.9s] DIFF TEXT 0 -> 1 (on demand):
+diff --git a/app.txt b/app.txt
+index 85c3040..3ab38e7 100644
+--- a/app.txt
++++ b/app.txt
+@@ -1,3 +1,3 @@
+ alpha
+-beta
++BETA-EDITED
+ gamma
+diff --git a/created.txt b/created.txt
+new file mode 100644
+index 0000000..3618f80
+--- /dev/null
++++ b/created.txt
+@@ -0,0 +1 @@
++made by shell
+diff --git a/notes.txt b/notes.txt
+index aa93d5b..34babff 100644
+--- a/notes.txt
++++ b/notes.txt
+@@ -1 +1,3 @@
+ first note
++x
++y
+
+[ 14.9s] CHECK pass: the diff text has the edit
+[ 14.9s] CHECK pass: the diff text has the lines of the shell
+[ 14.9s] CHECK pass: the diff text of one path has only that file
+[ 15.0s] CHECK pass: HEAD did not move
+[ 15.0s] git status --porcelain after the two captures:
+ M app.txt
+ M notes.txt
+?? created.txt
+[ 15.0s] CHECK pass: the index has no staged change, and created.txt is not tracked ( M app.txt
+ M notes.txt
+?? created.txt)
+[ 15.0s] SEND Reply with exactly one word: OK. Do not use a tool.
+[ 15.1s] ADAPTER TURN pid=93789 prompt uuid=a6890bd2 the session gave the roles [user,assistant,user]
+[ 15.1s] event CUSTOM claude-code.session-id d6b3e7a6-df16-44e6-a60f-1e90d47560bf
+[ 16.4s] event CUSTOM claude-probe.turn-cursor session=d6b3e7a6 prompt=a6890bd2 lastAssistant=18112b42 lastEntry=18112b42
+[ 16.4s] TURN ENDED {"text":"OK"}
+[ 16.7s] CHECKPOINT 2 refs/cogwork/checkpoints/thread-turn-diff/2 commit=9498ff7b72 tree=da2ec0d18c (314 ms)
+[ 16.8s] TURN DIFF 1 -> 2 {"files":[],"imported":[]}
+[ 16.8s] CHECK pass: turn 2 replies OK with no tool call ({"prompt":"Reply with exactly one word: OK. Do not use a tool.","toolCalls":[],"sessionIds":["d6b3e7a6-df16-44e6-a60f-1e90d47560bf"],"cursor":{"sessionId":"d6b3e7a6-df16-44e6-a60f-1e90d47560bf","promptUuid":"a6890bd2-fde3-4e92-b4fa-670a0ac0f513","lastAssistantUuid":"18112b42-5277-42e8-ba6e-39fe1b854…)
+[ 16.8s] CHECK pass: the turn diff of a turn that changes nothing is empty
+[ 16.8s] CHECK pass: checkpoint 1 and checkpoint 2 have the same tree
+[ 16.8s] CHECK pass: one process ran the two turns (1)
+[ 16.8s] REPORT {
+ "repository": "/private/tmp/wf1741/claude/turn-diff-1217184723/project",
+ "turn1Tools": [
+  "Edit",
+  "Bash",
+  "Bash"
+ ],
+ "turnDiff": {
+  "app.txt": "+1 -1",
+  "created.txt": "+1 -0",
+  "notes.txt": "+2 -0"
+ },
+ "emptyTurnDiff": {
+  "files": [],
+  "imported": []
+ }
+}
+[ 16.9s] PROCESS ENDED {"threadId":"thread-turn-diff","pid":93789,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 16.9s] RESULT PASSED: 20 of 20 checks

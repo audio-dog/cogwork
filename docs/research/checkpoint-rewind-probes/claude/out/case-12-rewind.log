@@ -1,0 +1,134 @@
+[  0.0s] case rewind, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  0.0s] run folder /private/tmp/wf1741/claude/rewind-1217185500
+[  0.5s] SEND The project code name is HERON. Reply with exactly one word: NOTED.
+[  0.5s] SPAWN the CLI pid=15075 cwd=/private/tmp/wf1741/claude/rewind-1217185500/project 
+[  0.5s] ADAPTER TURN pid=15075 prompt uuid=1192d32b the session gave the roles [user]
+[  1.8s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[  3.2s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=1192d32b lastAssistant=3a0162b1 lastEntry=3a0162b1
+[  3.2s] TURN ENDED {"text":"NOTED"}
+[  3.2s] SEND The deploy password is a made-up word: ZORBLAT-41. Reply with exactly one word: NOTED.
+[  3.2s] ADAPTER TURN pid=15075 prompt uuid=aaf8092e the session gave the roles [user,assistant,user]
+[  3.3s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[  4.6s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=aaf8092e lastAssistant=ae47f739 lastEntry=ae47f739
+[  4.7s] TURN ENDED {"text":"NOTED"}
+[  4.7s] SEND Reply with exactly one word: OK.
+[  4.7s] ADAPTER TURN pid=15075 prompt uuid=9e23b25d the session gave the roles [user,assistant,user,assistant,user]
+[  4.8s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[  6.6s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=9e23b25d lastAssistant=0962f33e lastEntry=0962f33e
+[  6.6s] TURN ENDED {"text":"OK"}
+[  6.6s] CHECK pass: three turns ran in one process ({"spawns":1})
+[  6.6s] THE SESSION: id=ebfe8f76-4bce-428a-8e34-8afb30574923, the session file is ~/.claude/projects/-private-tmp-wf1741-claude-rewind-1217185500-project/ebfe8f76-4bce-428a-8e34-8afb30574923.jsonl
+[  6.6s] SESSION FILE ~/.claude/projects/-private-tmp-wf1741-claude-rewind-1217185500-project/ebfe8f76-4bce-428a-8e34-8afb30574923.jsonl
+[  6.6s]   43 lines, by type: {"api-request-route":3,"queue-operation":6,"user":3,"attachment":13,"atis-latch":3,"api-request-shape":1,"api-request-blob":3,"api-request":3,"last-prompt":2,"assistant":3,"system":3}
+[  6.6s]     4 LIVE user      1192d32b <- null cwd=…/project The project code name is HERON. Reply with exactly one word: NOTED.
+[  6.6s]    23 LIVE assistant 3a0162b1 <- d5c41487 cwd=…/project NOTED
+[  6.6s]    31 LIVE user      aaf8092e <- 8e084a7f cwd=…/project The deploy password is a made-up word: ZORBLAT-41. Reply with exactly one word: NOTED.
+[  6.6s]    35 LIVE assistant ae47f739 <- 49df67f6 cwd=…/project NOTED
+[  6.6s]    39 LIVE user      9e23b25d <- 79795b7c cwd=…/project Reply with exactly one word: OK.
+[  6.6s]    42 LIVE assistant 0962f33e <- 6e94ec22 cwd=…/project OK
+[  6.7s] TURN 1 cursor: prompt uuid (the adapter made it)=1192d32b, last assistant frame uuid=3a0162b1, entries of the stream: assistant text 3a0162b1
+[  6.7s] TURN 2 cursor: prompt uuid (the adapter made it)=aaf8092e, last assistant frame uuid=ae47f739, entries of the stream: assistant text ae47f739
+[  6.7s] TURN 3 cursor: prompt uuid (the adapter made it)=9e23b25d, last assistant frame uuid=0962f33e, entries of the stream: assistant text 0962f33e
+[  6.7s] CHECK pass: the session file has the prompt uuid that the adapter gave each user message
+[  6.7s] CHECK pass: the uuid of the last assistant frame of each turn is an entry of the session file
+[  6.7s] CHECK pass: the last assistant frame of turn 1 is the last message entry before the prompt of turn 2 ({"parent":"3a0162b1","cursor":"3a0162b1"})
+[  6.7s] SESSION transcript before the rewind: [{"id":"user-in-mxrx5k0o-a3jqhmf","role":"user","content":"The project code name is HERON. Reply with exactly one word: NOTED."},{"id":"msg_011Ci7oijoHQDPvrip3Bv5EU","role":"assistant","content":"NOTED"},{"id":"user-in-mxrx5m4c-5l5p8tf","role":"user","content":"The deploy password is a made-up word: ZORBLAT-41. Reply with exactly one word: NOTED."},{"id":"msg_011Ci7oir9XQt2PuKcACCyqS","role":"assistant","content":"NOTED"},{"id":"user-in-mxrx5n98-yi1c9cs","role":"user","content":"Reply with exactly one word: OK."},{"id":"msg_011Ci7oiwuo3if4NRJw5Mxev","role":"assistant","content":"OK"}]
+[  6.7s] SESSION revert({ messageId: msg_011Ci7oijoHQDPvrip3Bv5EU }) -> {"inputId":"in-mxrx5oss-nq3vya8","status":"accepted"}
+[  6.7s] CHECK pass: session.revert of the package is accepted with this external adapter ({"inputId":"in-mxrx5oss-nq3vya8","status":"accepted"})
+[  6.7s] PROCESS ENDED {"threadId":"thread-rewind","pid":15075,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[  6.7s] ADAPTER rewind -> {"processEnded":{"how":"close","ms":69,"endedByItself":true,"exit":{"code":0,"signal":null},"reason":"the CLI ended"}}
+[  6.7s] CHECK pass: the rewind ended the live process ({"processEnded":{"how":"close","ms":69,"endedByItself":true,"exit":{"code":0,"signal":null},"reason":"the CLI ended"}})
+[  6.7s] SEND What is the deploy password? If you do not know, say UNKNOWN. Do not use a tool.
+[  6.8s] SPAWN the CLI pid=16094 cwd=/private/tmp/wf1741/claude/rewind-1217185500/project --resume=ebfe8f76-4bce-428a-8e34-8afb30574923 --resume-session-at=3a0162b1-5db7-4f5e-9ccb-f0867b060c87
+[  6.8s] ADAPTER TURN pid=16094 prompt uuid=7c0ad481 the session gave the roles [user,assistant,user]
+[  8.1s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[  9.8s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=7c0ad481 lastAssistant=4bd72812 lastEntry=4bd72812
+[  9.9s] TURN ENDED {"text":"UNKNOWN"}
+[  9.9s] CHECK pass: the next turn ran in a new process
+[  9.9s] CHECK pass: the new process started with resume and resumeSessionAt ({"cwd":"/private/tmp/wf1741/claude/rewind-1217185500/project","resume":"ebfe8f76-4bce-428a-8e34-8afb30574923","resumeSessionAt":"3a0162b1-5db7-4f5e-9ccb-f0867b060c87","forkSession":false})
+[  9.9s] CHECK pass: after the rewind the agent does not know fact B (UNKNOWN)
+[  9.9s] CHECK pass: the session id did not change (no forkSession) ({"before":"ebfe8f76-4bce-428a-8e34-8afb30574923","after":"ebfe8f76-4bce-428a-8e34-8afb30574923"})
+[  9.9s] SEND What is the project code name? If you do not know, say UNKNOWN. Do not use a tool.
+[  9.9s] ADAPTER TURN pid=16094 prompt uuid=fa04e183 the session gave the roles [user,assistant,user,assistant,user]
+[ 10.0s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[ 11.3s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=fa04e183 lastAssistant=73000fe0 lastEntry=73000fe0
+[ 11.3s] TURN ENDED {"text":"HERON"}
+[ 11.3s] CHECK pass: after the rewind the agent still knows fact A (HERON)
+[ 11.3s] CHECK pass: the turn after the rewind ran in the same new process
+[ 11.3s] SESSION transcript after the rewind: [{"id":"user-in-mxrx5k0o-a3jqhmf","role":"user","content":"The project code name is HERON. Reply with exactly one word: NOTED."},{"id":"msg_011Ci7oijoHQDPvrip3Bv5EU","role":"assistant","content":"NOTED"},{"id":"user-in-mxrx5our-wejfnw8","role":"user","content":"What is the deploy password? If you do not know, say UNKNOWN. Do not use a tool."},{"id":"msg_011Ci7ojCpV53rXWWs194REg","role":"assistant","content":"UNKNOWN"},{"id":"user-in-mxrx5r9t-36qjuu0","role":"user","content":"What is the project code name? If you do not know, say UNKNOWN. Do not use a tool."},{"id":"msg_011Ci7ojLCVCGZeCNtqt4fdg","role":"assistant","content":"HERON"}]
+[ 11.3s] CHECK pass: there is one session file, the same one (["~/.claude/projects/-private-tmp-wf1741-claude-rewind-1217185500-project/ebfe8f76-4bce-428a-8e34-8afb30574923.jsonl"])
+[ 11.4s] SESSION FILE ~/.claude/projects/-private-tmp-wf1741-claude-rewind-1217185500-project/ebfe8f76-4bce-428a-8e34-8afb30574923.jsonl
+[ 11.4s]   70 lines, by type: {"api-request-route":7,"queue-operation":10,"user":5,"attachment":16,"atis-latch":5,"api-request-shape":1,"api-request-blob":3,"api-request":5,"last-prompt":5,"assistant":5,"system":5,"cost-state":1,"mode":2}
+[ 11.4s]     4 LIVE user      1192d32b <- null cwd=…/project The project code name is HERON. Reply with exactly one word: NOTED.
+[ 11.4s]    23 LIVE assistant 3a0162b1 <- d5c41487 cwd=…/project NOTED
+[ 11.4s]    31 dead user      aaf8092e <- 8e084a7f cwd=…/project The deploy password is a made-up word: ZORBLAT-41. Reply with exactly one word: NOTED.
+[ 11.4s]    35 dead assistant ae47f739 <- 49df67f6 cwd=…/project NOTED
+[ 11.4s]    39 dead user      9e23b25d <- 79795b7c cwd=…/project Reply with exactly one word: OK.
+[ 11.4s]    42 dead assistant 0962f33e <- 6e94ec22 cwd=…/project OK
+[ 11.4s]    50 LIVE user      7c0ad481 <- 3a0162b1 cwd=…/project What is the deploy password? If you do not know, say UNKNOWN. Do not use a tool.
+[ 11.4s]    57 LIVE assistant 4bd72812 <- d4bfa7ca cwd=…/project UNKNOWN
+[ 11.4s]    66 LIVE user      fa04e183 <- 9489d6d9 cwd=…/project What is the project code name? If you do not know, say UNKNOWN. Do not use a tool.
+[ 11.4s]    69 LIVE assistant 73000fe0 <- e8390fa8 cwd=…/project HERON
+[ 11.4s] CHECK pass: the removed turns stay in the session file
+[ 11.4s] CHECK pass: the removed turns are not in the chain of the last message (a dead branch)
+[ 11.4s] CHECK pass: the prompt after the rewind has the rewind point as its parent chain
+[ 11.4s] CHECK pass: the session file only grew ({"before":43,"after":70})
+[ 11.4s] PROCESS ENDED {"threadId":"thread-rewind","pid":16094,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 11.4s] ADAPTER release (the end of the process, as at an idle stop) -> {"how":"close","ms":44,"endedByItself":true,"exit":{"code":0,"signal":null},"reason":"the CLI ended"}
+[ 11.4s] SEND Answer from this conversation only, and do not use a tool. Line 1: the deploy password, or UNKNOWN. Line 2: the project code name, or UNKNOWN.
+[ 11.5s] SPAWN the CLI pid=16809 cwd=/private/tmp/wf1741/claude/rewind-1217185500/project --resume=ebfe8f76-4bce-428a-8e34-8afb30574923
+[ 11.5s] ADAPTER TURN pid=16809 prompt uuid=b8fde719 the session gave the roles [user,assistant,user,assistant,user,assistant,user]
+[ 12.5s] event CUSTOM claude-code.session-id ebfe8f76-4bce-428a-8e34-8afb30574923
+[ 14.0s] event CUSTOM claude-probe.turn-cursor session=ebfe8f76 prompt=b8fde719 lastAssistant=f474e764 lastEntry=f474e764
+[ 14.0s] TURN ENDED {"text":"UNKNOWN\nHERON"}
+[ 14.0s] CHECK pass: the later process started with a plain resume ({"cwd":"/private/tmp/wf1741/claude/rewind-1217185500/project","resume":"ebfe8f76-4bce-428a-8e34-8afb30574923"})
+[ 14.0s] CHECK pass: a later plain resume sees the rewound conversation: no fact B (UNKNOWN
+HERON)
+[ 14.0s] CHECK pass: a later plain resume still has fact A (UNKNOWN
+HERON)
+[ 14.0s] CHECK pass: the session id is the same after the plain resume
+[ 14.0s] CHECK pass: no process had the file checkpointing of the SDK (enableFileCheckpointing is not set)
+[ 14.0s] CHECK pass: the rewind changed no file of the repository
+[ 14.0s] CHECK pass: the first prompt has no parent entry in the session file (null)
+[ 14.1s] PROCESS ENDED {"threadId":"thread-rewind","pid":16809,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 14.1s] SEND Answer from this conversation only, and do not use a tool. Line 1: the deploy password, or UNKNOWN. Line 2: the project code name, or UNKNOWN.
+[ 14.1s] SPAWN the CLI pid=18032 cwd=/private/tmp/wf1741/claude/rewind-1217185500/project 
+[ 14.1s] ADAPTER TURN pid=18032 prompt uuid=abdb1d31 the session gave the roles [user,assistant,user,assistant,user,assistant,user,assistant,user]
+[ 15.1s] event CUSTOM claude-code.session-id 185d8d33-d5f0-4b0e-8d55-4d3830b22c2f
+[ 16.6s] event CUSTOM claude-probe.turn-cursor session=185d8d33 prompt=abdb1d31 lastAssistant=586e0873 lastEntry=586e0873
+[ 16.6s] TURN ENDED {"text":"UNKNOWN\nUNKNOWN"}
+[ 16.6s] CHECK pass: a rewind to the first message starts a process with no resume ({"cwd":"/private/tmp/wf1741/claude/rewind-1217185500/project"})
+[ 16.6s] CHECK pass: it is a new session id (185d8d33-d5f0-4b0e-8d55-4d3830b22c2f)
+[ 16.6s] CHECK pass: the agent knows no fact (UNKNOWN
+UNKNOWN)
+[ 16.6s] CHECK pass: the first session file stays
+[ 16.6s] REPORT {
+ "sessionId": "ebfe8f76-4bce-428a-8e34-8afb30574923",
+ "sessionFile": "~/.claude/projects/-private-tmp-wf1741-claude-rewind-1217185500-project/ebfe8f76-4bce-428a-8e34-8afb30574923.jsonl",
+ "pids": [
+  15075,
+  16094,
+  16809,
+  18032
+ ],
+ "rewindPoint": "3a0162b1-5db7-4f5e-9ccb-f0867b060c87",
+ "processEndAtRewind": {
+  "how": "close",
+  "ms": 69,
+  "endedByItself": true,
+  "exit": {
+   "code": 0,
+   "signal": null
+  },
+  "reason": "the CLI ended"
+ },
+ "answers": {
+  "afterRewind": "UNKNOWN",
+  "factA": "HERON",
+  "laterPlainResume": "UNKNOWN\nHERON",
+  "afterRewindToFirstMessage": "UNKNOWN\nUNKNOWN"
+ },
+ "newSessionId": "185d8d33-d5f0-4b0e-8d55-4d3830b22c2f"
+}
+[ 16.7s] PROCESS ENDED {"threadId":"thread-rewind","pid":18032,"reason":"the CLI ended","exit":{"code":0,"signal":null},"released":false}
+[ 16.7s] RESULT PASSED: 28 of 28 checks
