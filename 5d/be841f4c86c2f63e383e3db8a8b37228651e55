@@ -1,0 +1,200 @@
+docs/research/settings-pages-prototype-survey-core.md
+  s_173b0ec30d9c7c::t_c445390e3cb5e9 1-16
+docs/research/settings-pages-prototype-catalog-core.md
+  s_173b0ec30d9c7c::t_1997905a9a3e1b 1-148
+  s_173b0ec30d9c7c::t_1e37393fc6cf4a 149-150
+docs/research/settings-pages-prototype-catalog-harnesses.md
+  s_173b0ec30d9c7c::t_f13fe7f12cfcf3 1-134
+docs/research/settings-pages-prototype-catalog-harnesses-notes.md
+  s_173b0ec30d9c7c::t_0ee69b12d6ce90 1-84
+docs/research/settings-pages-prototype-survey-projects.md
+  s_173b0ec30d9c7c::t_cc2c1a51f4334e 1-16
+docs/research/settings-pages-prototype-catalog-source-control.md
+  s_173b0ec30d9c7c::t_c83f9a4e3d4a2d 1-164
+docs/research/settings-pages-prototype-catalog-frame.md
+  s_173b0ec30d9c7c::t_975dc5e3101a4b 1-143
+docs/research/settings-pages-prototype-catalog-threads.md
+  s_173b0ec30d9c7c::t_fabf3c5360d9e0 1-126
+docs/research/settings-pages-prototype-catalog-projects.md
+  s_173b0ec30d9c7c::t_837190bb4960f6 1-103
+docs/research/settings-pages-prototype-catalog-projects-archive.md
+  s_173b0ec30d9c7c::t_bc1e0d9e95f587 1-92
+docs/research/settings-pages-prototype-catalog-frame-decisions.md
+  s_173b0ec30d9c7c::t_738595862477be 1-71
+docs/research/settings-pages-prototype-catalog-tools.md
+  s_173b0ec30d9c7c::t_e3589a1280156f 1-104
+docs/research/settings-pages-prototype-catalog-core-appearance.md
+  s_173b0ec30d9c7c::t_2aa701b026c5c2 1-69
+docs/research/settings-pages-prototype-catalog-keybindings-commands.md
+  s_173b0ec30d9c7c::t_9d95ba8a1a2088 1-109
+docs/research/settings-pages-prototype-catalog-keybindings.md
+  s_173b0ec30d9c7c::t_8336c594e8a9c9 1-164
+docs/research/settings-pages-prototype-catalog.md
+  s_173b0ec30d9c7c::t_067c2699517b16 1-39
+docs/research/settings-pages-prototype-survey-core-could-not-confirm.md
+  s_173b0ec30d9c7c::t_9ea5b1c3915712 1-20
+docs/research/settings-pages-prototype-survey-core-facts-for-all-four-pages.md
+  s_173b0ec30d9c7c::t_e1b6c68b944bc9 1-14
+docs/research/settings-pages-prototype-survey-core-page-1-general.md
+  s_173b0ec30d9c7c::t_b7ba6f4f3420c5 1-63
+docs/research/settings-pages-prototype-survey-core-page-2-appearance.md
+  s_173b0ec30d9c7c::t_d62f06a070b7b2 1-125
+docs/research/settings-pages-prototype-survey-core-page-3-chat.md
+  s_173b0ec30d9c7c::t_e8a4492e813e12 1-65
+docs/research/settings-pages-prototype-survey-core-page-4-diffs-pull-requests.md
+  s_173b0ec30d9c7c::t_483ad02b221b38 1-31
+docs/research/settings-pages-prototype-survey-core-row-counts.md
+  s_173b0ec30d9c7c::t_088c78f3b29556 1-13
+docs/research/settings-pages-prototype-survey-core-sources-and-labels.md
+  s_173b0ec30d9c7c::t_8715b472d07b19 1-14
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-could-not-confirm.md
+  s_173b0ec30d9c7c::t_e50e0592cdd162 1-45
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-add-keybinding.md
+  s_173b0ec30d9c7c::t_25ce2065ff876c 1-14
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-cogwork-changes-that-apply-to-the-full-page.md
+  s_173b0ec30d9c7c::t_117f7e00ded38c 1-11
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-counts-keybindings.md
+  s_173b0ec30d9c7c::t_aa0095be6ff84d 1-9
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-conflict-shows-and-resolves.md
+  s_173b0ec30d9c7c::t_647eb20019d7d0 1-11
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-person-records-a-key.md
+  s_173b0ec30d9c7c::t_667b354e2eaae4 1-35
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-when-condition-shows-and-changes.md
+  s_173b0ec30d9c7c::t_7a86eae04c90c9 1-18
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-one-row.md
+  s_173b0ec30d9c7c::t_2f950289c28291 1-28
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-page-frame.md
+  s_173b0ec30d9c7c::t_033a1e5e3da4d8 1-25
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-pattern-commands.md
+  s_173b0ec30d9c7c::t_e9c11ce20d66c1 1-8
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-search.md
+  s_173b0ec30d9c7c::t_58f794bc6c13bb 1-10
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-commands.md
+  s_173b0ec30d9c7c::t_297296cb889a97 1-139
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-groups-and-their-order.md
+  s_173b0ec30d9c7c::t_6613c9a53465bb 1-19
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-send-shortcut-changes-three-bindings.md
+  s_173b0ec30d9c7c::t_89f6ed8fb293ee 1-4
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-unassign-reset-to-default-and-remove.md
+  s_173b0ec30d9c7c::t_0cd1a4075f30e8 1-11
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings.md
+  s_173b0ec30d9c7c::t_8a411056b4cf76 1-33
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-cogwork-changes-that-apply-to-the-full-page.md
+  s_173b0ec30d9c7c::t_abf2c36a16be5e 1-13
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-counts-settings-rows-1-to-38.md
+  s_173b0ec30d9c7c::t_32ed25040b016d 1-10
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-important-facts-about-the-vendored-copy.md
+  s_173b0ec30d9c7c::t_c97469328fe32a 1-8
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-page-frame.md
+  s_173b0ec30d9c7c::t_bf7e10784b12e4 1-22
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-rows-of-this-area-that-are-on-other-t3code-pages.md
+  s_173b0ec30d9c7c::t_1fd6b290fdfb45 1-22
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-advanced.md
+  s_173b0ec30d9c7c::t_6b280cfead2cdd 1-19
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-dialog-add-provider.md
+  s_173b0ec30d9c7c::t_4a3736c670efb7 1-65
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-install-row-runtime-in-the-section-setup.md
+  s_173b0ec30d9c7c::t_1427d82c864054 1-20
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-models-section-models.md
+  s_173b0ec30d9c7c::t_8b0e41a45f5f91 1-28
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-settings-rows-the-list-and-the-editor-of-one-insta.md
+  s_173b0ec30d9c7c::t_7f0d268b82eb32 1-78
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-sign-in-row-account.md
+  s_173b0ec30d9c7c::t_07dd58bcb7f9b4 1-63
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-the-list-of-instances-left-column.md
+  s_173b0ec30d9c7c::t_544be8e5d749b8 1-53
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers.md
+  s_173b0ec30d9c7c::t_e1da8b97d8d090 1-43
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-text-generators.md
+  s_173b0ec30d9c7c::t_8f03f94ad9631a 1-19
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-usage-providers.md
+  s_173b0ec30d9c7c::t_3574e0d5293409 1-18
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers.md
+  s_173b0ec30d9c7c::t_5140da987fb558 1-37
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-most-uncertain-proposals-tools.md
+  s_173b0ec30d9c7c::t_fce002dae25843 1-10
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-related-settings-that-are-not-on-the-tools-page.md
+  s_173b0ec30d9c7c::t_f61e56b332cf71 1-21
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-a-server-row-s.md
+  s_173b0ec30d9c7c::t_a68f952f9ebdeb 1-42
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-add-edit-and-import-dialog-s.md
+  s_173b0ec30d9c7c::t_63536dbe30cce7 1-49
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-conditional-rows-and-their-condition-s.md
+  s_173b0ec30d9c7c::t_58c7a3a9b0cfe9 1-13
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-empty-loading-and-error-states-s.md
+  s_173b0ec30d9c7c::t_c7b7e4db4f6000 1-7
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-remove-confirmation-s.md
+  s_173b0ec30d9c7c::t_d4e2def679e471 1-8
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-settings-rows.md
+  s_173b0ec30d9c7c::t_e8639bdf33422e 1-23
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-sign-in-dialog-the-sign-in-that-t3-code-holds-s.md
+  s_173b0ec30d9c7c::t_28c69956618b1c 1-17
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers.md
+  s_173b0ec30d9c7c::t_424f9e8d689149 1-18
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-2-found-in-your-agents.md
+  s_173b0ec30d9c7c::t_6264e8674e145a 1-43
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-the-page.md
+  s_173b0ec30d9c7c::t_8ccc927af461b9 1-16
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools.md
+  s_173b0ec30d9c7c::t_8a8be04a4d5014 1-13
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings.md
+  s_173b0ec30d9c7c::t_c5d29fcb939070 1-26
+docs/research/settings-pages-prototype-survey-projects-could-not-confirm.md
+  s_173b0ec30d9c7c::t_0f6515f8188b18 1-15
+docs/research/settings-pages-prototype-survey-projects-how-to-read-this-file.md
+  s_173b0ec30d9c7c::t_e249cebc07323c 1-16
+docs/research/settings-pages-prototype-survey-projects-maintenance-and-environments-this-app-rows-that-se.md
+  s_173b0ec30d9c7c::t_9395124f9b916b 1-24
+docs/research/settings-pages-prototype-survey-projects-page-1-threads-settings-threads.md
+  s_173b0ec30d9c7c::t_44e3303a4e7362 1-86
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-actions.md
+  s_173b0ec30d9c7c::t_885c9d6a37d6d0 1-41
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-checkouts.md
+  s_173b0ec30d9c7c::t_02fbb3c5924b50 1-9
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-danger.md
+  s_173b0ec30d9c7c::t_308312cc04c44d 1-11
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-new-threads-for-the-project.md
+  s_173b0ec30d9c7c::t_e96e03d56c6b75 1-12
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-project-the-title-is-hidden.md
+  s_173b0ec30d9c7c::t_ffa167f06a0534 1-16
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-repositories.md
+  s_173b0ec30d9c7c::t_725a4060cc6a04 1-19
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-worktree-layout-the-two-custom-worktree-co.md
+  s_173b0ec30d9c7c::t_4af1cddde9400d 1-26
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-state-a-project-is-selected.md
+  s_173b0ec30d9c7c::t_423257420ff381 1-4
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-state-no-project-is-selected.md
+  s_173b0ec30d9c7c::t_6e9fad06c1f9f3 1-6
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-the-approval-prompt.md
+  s_173b0ec30d9c7c::t_b5dd0b2322caf6 1-17
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-top-strip-above-the-page.md
+  s_173b0ec30d9c7c::t_4223645fe577b0 1-8
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects.md
+  s_173b0ec30d9c7c::t_df505093e1c7dd 1-17
+docs/research/settings-pages-prototype-survey-projects-page-3-source-control-issues-settings-source-contr.md
+  s_173b0ec30d9c7c::t_b71fe0f548f37b 1-86
+docs/research/settings-pages-prototype-survey-projects-page-4-worktrees-settings-worktrees.md
+  s_173b0ec30d9c7c::t_c191b434d1ee02 1-59
+docs/research/settings-pages-prototype-survey-projects-page-5-secrets-settings-secrets.md
+  s_173b0ec30d9c7c::t_11cd673af07591 1-20
+docs/research/settings-pages-prototype-survey-projects-page-6-about-settings-about.md
+  s_173b0ec30d9c7c::t_8600c7106fae0a 1-30
+docs/research/settings-pages-prototype-survey-projects-page-7-archive-settings-archived.md
+  s_173b0ec30d9c7c::t_bd99758e00aec1 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5dbe841f4c86c2f63e383e3db8a8b37228651e55",
+  "prompts": {},
+  "sessions": {
+    "s_173b0ec30d9c7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05021602-0a95-4096-b783-e3eb7975648a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
