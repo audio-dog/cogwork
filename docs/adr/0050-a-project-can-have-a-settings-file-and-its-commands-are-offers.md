@@ -13,6 +13,12 @@
   [0054](./0054-an-mcp-server-gives-all-its-tools-and-a-cogwork-tool-keeps-the-permission-mode.md)
   (2026-12-10). It answers the point "An agent and an offer" below: an agent cannot turn an offer
   on. An agent in Full access can save its own Project action.
+- **Amended by:** ADR
+  [0069](./0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md)
+  (2026-12-16). It gives the name of the file, `.cogwork/settings.json`, and it says how a person
+  takes each kind of offer, as in t3code. A person imports an action, and the import is a copy: a
+  changed text in the file does not turn that action off. Only a custom worktree command is off
+  again when its text changes.
 
 ## Context
 

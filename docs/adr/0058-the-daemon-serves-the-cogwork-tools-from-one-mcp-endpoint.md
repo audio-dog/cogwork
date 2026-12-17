@@ -11,6 +11,9 @@
   and [0057](./0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md).
 - **Amends:** ADR [0038](./0038-a-subagent-runs-as-a-tanstack-agent-that-an-engine-tool-starts.md):
   the MCP tool bridge of TanStack AI carries no Cogwork Tool.
+- **Amended by:** ADR [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md)
+  (2026-12-15). The Harness interaction module owns the Harness process: it makes the token when
+  the process starts and revokes it when the process ends.
 - **Not verified:** the endpoint did not run against a real Harness.
   [#1730](https://github.com/audio-dog/cogwork/issues/1730) runs it before the build depends on it.
 

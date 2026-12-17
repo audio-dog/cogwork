@@ -14,6 +14,7 @@ Each file below holds one group of terms. Find a term in this list, then read it
 
 - [Work](./GLOSSARY-work.md): **Issue tracker**, **Source control provider**, **Work item**, **Remaining-work ticket**, **Workspace**, **Assignee allowlist**, **Linear teams**, **Bot allowlist**, **Follow-up trigger**
 - [Configuration](./GLOSSARY-configuration.md): **Control store**, **Data folder**, **Settings profile**, **Runtime host**, **Workspace input**, **Private workspace overlay**, **Authoring tree**, **Authority**, **Scope**, **Skill, Rules and Subagent have no setting**, **Resolution**, **Plugin**, **Install record**, **Plugin catalog**
+- [Settings](./GLOSSARY-settings.md): **Setting definition**, **Settings file**, **Project file**, **Offer**, **Project action**, **Custom worktree command**, **App command**, **Keybinding rule**
 - [Contributions](./GLOSSARY-contributions.md): **Contribution kind**, **Connection**, **Connection readiness**, **Tool**, **Skill**, **MCP server**, **MCP server readiness**, **Tool gate**, **Rules**, **Middleware**, **Hook**, **Subagent**, **Sandbox policy**
 - [Workflows](./GLOSSARY-workflows.md): **Workflow**, **Workflow document**, **Working copy**, **Workflow edit**, **Published revision**, **Diagnostic**, **Workspace selection**, **Workflow template**, **Trigger and action catalog**
 - [Triggers](./GLOSSARY-triggers.md): **Trigger**, **Trigger filter**, **Condition / occurrence**, **Parameter**, **Trigger source**, **Source revision**
@@ -21,7 +22,7 @@ Each file below holds one group of terms. Find a term in this list, then read it
 - [Human touchpoints](./GLOSSARY-human-touchpoints.md): **Human touchpoint**, **Park**, **Park reason**, **Start over**, **Approval**, **Choose an answer**, **Notification**
 - [Coordination](./GLOSSARY-coordination.md): **Claim**, **Attempt record**, **Handback record**, **Lineage**, **Hop**
 - [Runs](./GLOSSARY-runs.md): **Run plan**, **Run**, **Run ledger**, **Run event**, **Run activity**, **History end**, **Session**, **Exhausted / stuck**, **Interrupted / crashed**
-- [Harness contract](./GLOSSARY-harness-contract.md): **Harness**, **Harness-owned authentication**, **Harness option catalog**, **Option descriptor**, **Canonical option id**, **Model options**, **Model level**, **Harness readiness**, **Harness state**, **Harness sign-in**, **Operation result**, **Operating-instructions package**, **Harness event**, **Correlation ids**
+- [Harness contract](./GLOSSARY-harness-contract.md): **Harness**, **Harness-owned authentication**, **Harness account**, **Usage state**, **Fallback model**, **Harness option catalog**, **Option descriptor**, **Canonical option id**, **Model options**, **Model level**, **Harness readiness**, **Harness state**, **Harness sign-in**, **Operation result**, **Operating-instructions package**, **Harness event**, **Correlation ids**
 - [Daemon status (read models)](./GLOSSARY-daemon-status.md): **Daemon status**, **Actionable / claimed / blocked / needs-human / ready-to-merge item**, **Inline triage proposal**, **PR summary**
 - [Client RPC](./GLOSSARY-client-rpc.md): **Query RPC / command RPC**, **Principal**, **Daemon event**, **Board**
 

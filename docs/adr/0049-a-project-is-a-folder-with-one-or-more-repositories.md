@@ -9,6 +9,12 @@
 - **Changes:** the glossary term **Workspace** (`packages/contracts/GLOSSARY-work.md`). The entry has
   a dated note. The code and the glossary on `main` keep "Workspace" until the build ticket that
   replaces it closes.
+- **Amended by:** ADR
+  [0060](./0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md)
+  (2026-12-15). It is the design ticket that this ADR names. It confirms the inference below: the
+  issue tracker and the Workflow and Operation settings stay on the Project, and pull requests come
+  from the remote of each Repository. Where this ADR says "code host", read **Source control
+  provider**: the glossary says to avoid "code host".
 
 ## Context
 

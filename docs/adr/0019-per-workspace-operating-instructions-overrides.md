@@ -2,6 +2,11 @@
 
 - **Status:** accepted
 - **Date:** 2026-09-01
+- **Amended by:** ADR
+  [0064](./0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md)
+  (2026-12-15). The Operating-instructions package goes, and the replacement of a package goes with
+  it. The instructions are the body of the Workflow document, which the person owns and changes.
+  The mechanism stays on `main` until the build ticket that replaces it closes.
 
 ## Context
 

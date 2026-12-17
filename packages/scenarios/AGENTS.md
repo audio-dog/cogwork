@@ -1,19 +1,22 @@
 # Scenarios — agent guide
 
 A Scenario is a Playwright test (`src/*.scenario.mjs`) that starts the built desktop app on a new
-Data folder and drives its window. Use a Scenario to prove a change in the real app, and to look at
-the app when no person started it.
+Data folder and drives its window. Use a Scenario to prove a change in the real app. Use
+`pnpm scenarios:open` to look at the app when no person started it.
 
 ```sh
 pnpm scenarios                                                    # build the app, run all Scenarios
 pnpm scenarios:prove packages/scenarios/src/<name>.scenario.mjs --base main   # prove one change
+pnpm scenarios:open                                               # build the app, open one instance
 ```
 
 ## What an instance is
 
-The `cogwork` fixture in `src/cogwork.mjs` starts one instance for each Scenario and removes it
-after. The instance has its own Data folder (`COGWORK_HOME`), so it has its own single-instance
-lock, daemon, socket, and Control store. It cannot reach the app or the data of the person.
+`prepareInstance` in `src/instance.mjs` makes one instance. The `cogwork` fixture in
+`src/cogwork.mjs` uses it to start one instance for each Scenario and to remove it after.
+`pnpm scenarios:open` uses the same function. The instance has its own Data folder
+(`COGWORK_HOME`), so it has its own single-instance lock, daemon, socket, and Control store. It
+cannot reach the app or the data of the person.
 
 - **Home.** `HOME` is an empty folder: no `~/.agents`, no `gh` login, no Harness login.
 - **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
@@ -32,6 +35,27 @@ lock, daemon, socket, and Control store. It cannot reach the app or the data of 
   `pnpm --filter @cogwork/desktop build`.
 
 A window opens on the screen for each Scenario. Scenarios run one at a time.
+
+## Look at an instance
+
+Before you write a Scenario, find the role and the name of each control in the real window.
+`pnpm scenarios:open` builds the app, starts one instance with the debug port 9334, and keeps it open.
+
+1. Run the command in the background. When the port is open, it writes "The instance is open",
+   the Data folder, and the path of the desktop log.
+2. Use the `cogwork-instance` MCP server. It is `chrome-devtools-mcp` on port 9334, with the same
+   tools and rules as the `cogwork-app` server (`apps/desktop/AGENTS.md`). The server connects at
+   the first tool call, and again after the instance restarts, so the instance can start after
+   your session starts.
+3. Stop the command with Ctrl+C or SIGTERM. A SIGTERM to `pnpm` reaches the app. The command stops
+   the app and its daemon, then removes the instance folder. If the app does not stop, send the
+   signal again: the app can ignore a signal that comes while it starts.
+
+- Only one instance can be open, because the port is fixed. When the port is in use, the command
+  stops with an error and starts nothing.
+- The app is the build in `apps/desktop/out`. When the build is current,
+  `pnpm --filter @cogwork/scenarios open` opens an instance without a new build.
+- The window takes the focus of the person, as the window of a Scenario does.
 
 ## Write a Scenario
 

@@ -18,6 +18,25 @@
   (2026-12-14). A turn can have more than one operation of the package, and the id of the turn is
   the id of the first one. Cogwork reads the facts of a turn from the events that the package
   documents as its wire protocol.
+- **Amended by:** ADR
+  [0065](./0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md)
+  (2026-12-15). A Run has four ends: done, not done, failed with a cause, and cancelled. A Run ends
+  as failed after 3 continuations in a row, which is the count of ADR 0061, and a daemon restart is
+  one cause of a continuation. ADR
+  [0063](./0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md) removes the
+  **Lineage** and the **Hop** of coordination.
+- **Amended by:** ADR
+  [0067](./0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md)
+  (2026-12-15). It answers the open point of this ADR: a chat thread takes no Branch lease. The
+  thread of a Run and a chat thread can point at one worktree folder, and Cogwork does not keep a
+  Run and a chat turn apart. Worktree cleanup never deletes a branch, so a person can continue the
+  thread of a Run after cleanup removed its folder.
+- **Amended by:** ADR
+  [0068](./0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md)
+  (2026-12-16). A thread still has one Session at a time, but it does not always get a new one when
+  the Harness changes: it can go back to an earlier Session of that Harness. A Session record has
+  two more values for why the Session started: a recovery of a lost native conversation, and a
+  rewind.
 - **Changes:** the glossary terms **Run**, **Run ledger**, **Session**, **Interrupted / crashed**,
   **Lineage** and **Replacement Run**. Each entry has a dated note. The mechanism stays on `main`
   until the build ticket that replaces it closes.
