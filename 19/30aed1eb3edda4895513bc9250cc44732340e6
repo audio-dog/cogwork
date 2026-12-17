@@ -1,0 +1,24 @@
+packages/engine/prototype-usage-limits/fixtures/cursor-usage-limit-stop.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 1-18
+packages/engine/prototype-usage-limits/fixtures/claude-usage-limit-stop.ndjson
+  s_b6b886dac5107d::t_4beefeb404d8bd 1-3
+  s_b6b886dac5107d::t_59ab21f936a985 4
+packages/engine/prototype-usage-limits/fixtures/codex-usage-limit-stop.ndjson
+  s_b6b886dac5107d::t_8c4c3e200269d7 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1930aed1eb3edda4895513bc9250cc44732340e6",
+  "prompts": {},
+  "sessions": {
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
