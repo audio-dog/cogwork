@@ -1,0 +1,24 @@
+packages/engine/prototype/harness-interaction/harness-interaction.ts
+  s_92328214ed2ab2::t_731dc7a826e504 147
+packages/engine/prototype/harness-interaction/client.ts
+  s_92328214ed2ab2::t_f4a97f602383bd 53
+  s_92328214ed2ab2::t_f4247322f17ea5 12
+  s_92328214ed2ab2::t_6fb42df650a053 7
+  s_92328214ed2ab2::t_57ec66a6f48641 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8f4a9ccffbb9b351feff1a8b21d7ebdd34258b75",
+  "prompts": {},
+  "sessions": {
+    "s_92328214ed2ab2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3895a7d1-9635-4586-90a9-49614ee74d98",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
