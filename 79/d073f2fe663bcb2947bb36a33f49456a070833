@@ -1,0 +1,28 @@
+docs/research/cogwork-tool-endpoint.md
+  s_61a1d5cf93681a::t_e59070eed0089f 4-6,26,30-32,36-39,41,45-48,50,60-62,72-73,75-76,81,83-84,95,109-113,115-117,120-122
+  s_61a1d5cf93681a::t_20ee9b521e1abf 52-58,66-71,74,77-80,82,85-88
+docs/research/cogwork-tool-endpoint-decisions.md
+  s_61a1d5cf93681a::t_c835feec9b8c46 6-9,21-25,51-64,75-89,92-93,95-97,103-111,116-123
+  s_61a1d5cf93681a::t_736ec8600f20c0 90-91
+docs/research/cogwork-tool-endpoint-test-set.md
+  s_61a1d5cf93681a::t_736ec8600f20c0 7,9-10,20-21,23-25,27-30,33,40-43,46-47,49-50,56-57,60-64,72-73,75,81-85,88-89,93-100
+docs/research/cogwork-tool-endpoint-adapters.md
+  s_61a1d5cf93681a::t_736ec8600f20c0 143-144
+  s_61a1d5cf93681a::t_20ee9b521e1abf 10,58-59,70,88-98,132-134,136-137,140-142,145,152-153,158-173,183-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79d073f2fe663bcb2947bb36a33f49456a070833",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
