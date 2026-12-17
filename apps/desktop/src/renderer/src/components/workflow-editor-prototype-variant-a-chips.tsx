@@ -1,11 +1,8 @@
 // PROTOTYPE — throwaway. The chips of the agent in the footer of the composer of variant A of the
 // Workflow editor (wayfinder ticket #1536): the model picker and the Permission chip of the chat
-// composer, on the settings of the Workflow document, and plan mode. Delete this file with the
-// other workflow-editor-prototype files.
+// composer, on the settings of the Workflow document. Delete this file with the other
+// workflow-editor-prototype files.
 
-import { Button } from "@cogwork/ui/components/button";
-import { cn } from "@cogwork/ui/lib/utils";
-import { RiListCheck3 } from "@remixicon/react";
 import type { ReactNode } from "react";
 
 import type { Effort } from "../store/layout-prototype-chat";
@@ -14,8 +11,7 @@ import { type ModelSettings, ModelSettingsContext } from "./layout-prototype-com
 import { harnesses, harnessOf } from "./workflow-editor-prototype-catalog";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 import type { WorkflowView } from "./workflow-editor-prototype-document-read";
-import { DiagnosticMark, markedClassName } from "./workflow-editor-prototype-variant-a-diagnostic";
-import { useDiagnosticsAt, useMarkTarget, useSettingWrites } from "./workflow-editor-prototype-variant-a-ui";
+import { useSettingWrites } from "./workflow-editor-prototype-variant-a-ui";
 
 /**
  * The defaults that apply when the document has no value. The real ones are settings (WM-28). The
@@ -81,46 +77,12 @@ function WorkflowModelSettings({ children }: { children: ReactNode }) {
   return <ModelSettingsContext value={settings}>{children}</ModelSettingsContext>;
 }
 
-/** Plan mode is off with no key, so the chip removes the key when a person turns it off. */
-function PlanChip() {
-  const { meta } = useWorkflowEditor();
-  const writes = useSettingWrites();
-  const path = ["plan-mode"];
-  const mark = useMarkTarget(path);
-  const stops = useDiagnosticsAt(path).some((diagnostic) => diagnostic.class === "stops");
-  const on = meta.view?.planMode ?? false;
-  function toggle() {
-    if (on) return writes.remove(path);
-    writes.set(path, true);
-  }
-  return (
-    <Button
-      {...mark}
-      size="sm"
-      variant="ghost"
-      aria-pressed={on}
-      className={cn(
-        chipClassName,
-        markedClassName,
-        on ? "bg-muted" : quietChipClassName,
-        stops && "bg-destructive/10 text-destructive hover:bg-destructive/15 hover:text-destructive",
-      )}
-      onClick={toggle}
-    >
-      <RiListCheck3 data-icon="inline-start" />
-      Plan
-      <DiagnosticMark path={path} />
-    </Button>
-  );
-}
-
 /** The settings of the agent of a Workflow that starts a Run. */
 export function AgentChips() {
   return (
     <WorkflowModelSettings>
       <ModelPicker />
       <PermissionChip />
-      <PlanChip />
     </WorkflowModelSettings>
   );
 }
