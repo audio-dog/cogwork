@@ -1,0 +1,18 @@
+{
+  "note": "The value that `run.wait()` of the Cursor SDK resolves with, and the last message of `run.stream()`. The shape is read in the types of @cursor/sdk 1.5.5. The message text is a placeholder: no real text is known. `code` is the name of the enum value 10 of `ErrorDetails.Error`.",
+  "wait": {
+    "id": "<RUN_ID>",
+    "status": "error",
+    "error": {
+      "message": "Usage limit reached You have used all the usage of your plan.",
+      "code": "PRO_USER_USAGE_LIMIT"
+    }
+  },
+  "lastStreamMessage": {
+    "type": "status",
+    "agent_id": "<AGENT_ID>",
+    "run_id": "<RUN_ID>",
+    "status": "ERROR",
+    "message": "Usage limit reached You have used all the usage of your plan."
+  }
+}
