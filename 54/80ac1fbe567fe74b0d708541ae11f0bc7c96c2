@@ -1,0 +1,26 @@
+docs/research/settings-files-prototype.md
+  s_c9fa09e51bdb67::t_04713181570da2 1-58
+  s_c9fa09e51bdb67::t_2064acb62823af 59-69
+docs/research/settings-files-prototype-for-the-build.md
+  s_c9fa09e51bdb67::t_101238f85cf604 1-31
+docs/research/settings-files-prototype-schema-and-comments.md
+  s_c9fa09e51bdb67::t_e61744ffe2cc7f 1-46
+docs/research/settings-files-prototype-watch-edit-and-copy.md
+  s_c9fa09e51bdb67::t_5632a226f8a11b 1-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5480ac1fbe567fe74b0d708541ae11f0bc7c96c2",
+  "prompts": {},
+  "sessions": {
+    "s_c9fa09e51bdb67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10a722df-1d3a-4846-90a1-ae8cb8658afe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
