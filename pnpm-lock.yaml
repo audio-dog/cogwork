@@ -480,6 +480,9 @@ importers:
       pele:
         specifier: 1.13.0
         version: 1.13.0
+      yaml:
+        specifier: 2.9.0
+        version: 2.9.0
     devDependencies:
       '@babel/core':
         specifier: ^8.0.1
