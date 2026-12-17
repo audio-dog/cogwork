@@ -1,0 +1,17 @@
+Case 7: A `git pull` in the turn brings files. They are not in the turn diff (GC-43)
+PASS fast-forward pull: the turn diff holds only the file of the agent
+       {"files":["a.txt"],"imported":["pulled.txt","src/b.txt"],"counts":[{"path":"a.txt","additions":1,"deletions":0}]}
+PASS fast-forward pull: the pulled files are named as brought by Git
+       ["pulled.txt","src/b.txt"]
+PASS pull with a merge commit: the turn diff holds only the file that the agent committed
+       {"files":["agent.txt"],"imported":["pulled.txt","src/b.txt"],"counts":[{"path":"agent.txt","additions":1,"deletions":0}]}
+PASS pull with a rebase: the turn diff holds only the file that the agent committed
+       {"files":["agent.txt"],"imported":["pulled.txt","src/b.txt"],"counts":[{"path":"agent.txt","additions":1,"deletions":0}]}
+PASS a turn with a pull only has an empty turn diff
+       {"files":[],"imported":["pulled.txt","src/b.txt"],"counts":[]}
+PASS a commit of the agent and a later change are in the turn diff
+       {"files":["a.txt","agent.txt"],"imported":[],"counts":[{"path":"a.txt","additions":1,"deletions":0},{"path":"agent.txt","additions":1,"deletions":0}]}
+PASS a merge of a local branch with old commits: its file is not in the turn diff
+       {"files":["a.txt"],"imported":["feature.txt"]}
+     FACT a branch switch in the turn (the module does not replay the switch as t3code does)
+       {"files":["a.txt"],"imported":["side.txt"]}

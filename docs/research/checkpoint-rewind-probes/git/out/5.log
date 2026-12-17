@@ -1,0 +1,24 @@
+Case 5: A capture that fails, or that passes its time limit, does not block the turn (GC-42)
+PASS a capture that is too slow gives data, not a failure of the turn
+       {"_tag":"CheckpointError","operation":"capture","reason":"timeout","repository":"/private/tmp/wf1741/git/case-5-slow","command":"capture","message":"the capture did not end in 30 millis"}
+PASS the turn waits no longer than the limit (30 ms) plus the start of the processes
+       32 ms
+PASS the Git process of the capture is stopped
+       []
+PASS the temporary index is removed after the time limit
+       []
+PASS a capture that passed its time limit makes no ref
+PASS the next capture in that Repository is correct
+       null
+PASS the turn has no diff when its first checkpoint is missing
+       fatal: ambiguous argument 'refs/cogwork/checkpoints/thread-5/0^{commit}': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+PASS a file that Git cannot read makes the capture fail as data
+       error: open("secret.txt"): Permission denied
+error: unable to index file 'secret.txt'
+fatal: adding files failed
+PASS a folder that is not a Repository gives a failure as data
+       fatal: not a git repository (or any of the parent directories): .git
+PASS a capture is correct while `index.lock` of the person exists
+       null

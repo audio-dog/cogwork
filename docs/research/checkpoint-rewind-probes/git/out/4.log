@@ -1,0 +1,40 @@
+Case 4: A capture while the person has a staged change, and while a merge is in progress
+PASS staged change: the capture does not change: index
+PASS staged change: the capture does not change: head
+PASS staged change: the capture does not change: branch
+PASS staged change: the capture does not change: stash
+PASS staged change: the capture does not change: staged
+PASS staged change: the capture does not change: unmerged
+PASS staged change: the capture does not change: status
+PASS staged change: the checkpoint holds the text of the folder, with the line that is not staged
+       alpha
+beta
+staged
+not staged
+PASS staged change: the commit of the person holds only the staged text
+       alpha
+beta
+staged
+PASS the merge stops with a conflict
+       Auto-merging a.txt
+CONFLICT (content): Merge conflict in a.txt
+Automatic merge failed; fix conflicts and then commit the result.
+PASS merge: the capture does not change: index
+PASS merge: the capture does not change: head
+PASS merge: the capture does not change: branch
+PASS merge: the capture does not change: stash
+PASS merge: the capture does not change: staged
+PASS merge: the capture does not change: unmerged
+PASS merge: the capture does not change: status
+PASS merge: MERGE_HEAD stays
+PASS merge: the checkpoint holds the file with the conflict marks
+       one
+<<<<<<< HEAD
+two from main
+=======
+two from other
+>>>>>>> other
+three
+PASS merge: the checkpoint has one parent, HEAD
+       921f820da5970d590d0c883d8c6c2029e467c3fa
+PASS merge: the person completes the merge after the capture

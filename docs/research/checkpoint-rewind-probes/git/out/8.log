@@ -1,0 +1,10 @@
+Case 8: Two threads have turns at the same time in one worktree folder (GC-43)
+PASS the turn diff of thread A holds the file of thread B that was written in its turn
+       [{"path":"from-a.txt","additions":1,"deletions":0},{"path":"from-b.txt","additions":1,"deletions":0}]
+PASS the turn diff of thread B holds its files, and the line that it added to the file of thread A
+       [{"path":"from-a.txt","additions":1,"deletions":0},{"path":"from-b-later.txt","additions":1,"deletions":0},{"path":"from-b.txt","additions":1,"deletions":0}]
+PASS the turn diff of thread B does not hold the lines that thread A wrote before the turn of B
+       [{"path":"from-a.txt","additions":1,"deletions":0},{"path":"from-b-later.txt","additions":1,"deletions":0},{"path":"from-b.txt","additions":1,"deletions":0}]
+PASS 20 captures of two threads at the same time in one Repository are correct
+     FACT a checkpoint cannot tell which thread changed a file
+       the turn diff is the difference of the folder between two moments

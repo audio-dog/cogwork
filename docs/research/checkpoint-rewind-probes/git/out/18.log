@@ -1,0 +1,22 @@
+Case 18: Remove a worktree folder, then start a turn: the folder comes back from its local branch, and the checkpoints are still there (GC-16)
+PASS Git refuses to remove a worktree that has a file that is not committed, without --force
+       fatal: '/private/tmp/wf1741/git/case-18-worktrees/feature' contains modified or untracked files, use --force to delete it
+PASS the folder is removed from the disk
+PASS the checkpoints stay after the removal, `worktree prune` and `gc --prune=now`
+       refs/cogwork/checkpoints/thread-18/0
+refs/cogwork/checkpoints/thread-18/1
+PASS the folder comes back from its local branch with the committed work
+       the committed work of turn 1
+
+PASS a file that was not committed does not come back with the branch
+PASS the list of files that Cogwork stored at the end of the turn has the two files
+       [{"path":"draft.txt","additions":1,"deletions":0},{"path":"work.txt","additions":1,"deletions":0}]
+PASS the diff text of the stored files is still available on demand
+       313 characters
+     FACT the list of files, calculated again after the folder came back (the reflog of HEAD of the worktree went with the folder)
+       {"files":["draft.txt"],"imported":["work.txt"]}
+PASS a restore of the last checkpoint brings the file that was not committed
+       a file of turn 1 that is not committed
+
+PASS when the branch is gone, Git cannot make the folder again
+       fatal: invalid reference: cogwork/feature

@@ -1,0 +1,24 @@
+Case 3: A capture in a worktree folder with two Repositories, and in a Repository with a submodule (GC-41)
+PASS each Repository of the folder gets one checkpoint
+       [{"repository":"/private/tmp/wf1741/git/case-3-worktree-folder/api","checkpoint":{"repository":"/private/tmp/wf1741/git/case-3-worktree-folder/api","ref":"refs/cogwork/checkpoints/thread-3/0","commit":"da272267b222ee0dadddaa2efeceb26e998747a6","tree":"45cc218741c4fc14b529de131d5865e672075b7f","head":"a1472d9467674c13aa794395176170f52df01340"},"error":null},{"repository":"/private/tmp/wf1741/git/case-3-worktree-folder/web","checkpoint":{"repository":"/private/tmp/wf1741/git/case-3-worktree-folder/web","ref":"refs/cogwork/checkpoints/thread-3/0","commit":"000566beeeeef7e53e309b771a9e565cd5409bb7","tree":"290c5eac60adc2efacaf5adebb942f64f16e839a","head":"a1472d9467674c13aa794395176170f52df01340"},"error":null}]
+PASS the ref of a worktree is in the ref store of its Repository
+       refs/cogwork/checkpoints/thread-3/0
+PASS the parent of the checkpoint is the HEAD of the worktree
+PASS the checkpoint of the second Repository holds its new file
+       [".gitignore","a.txt","new-page.txt","src/b.txt"]
+     FACT the temporary index of a worktree is in its own Git folder
+       /private/tmp/wf1741/git/case-3-source-api/.git/worktrees/api
+PASS the checkpoint of the parent holds the submodule as one commit entry
+       160000 commit d208135bf741a62bf0398c120330a428653b7ec5	lib
+PASS the checkpoint of the parent does not hold a file of the submodule
+PASS the capture of the parent makes no checkpoint in the submodule
+PASS a capture in the submodule folder holds the change of the submodule
+       change inside the submodule
+     FACT the ref of the submodule is in the Git folder of the submodule
+       /private/tmp/wf1741/git/case-3-with-submodule/.git/modules/lib
+PASS a restore of the parent does not change a file of the submodule
+       later change inside the submodule
+
+PASS a restore in the submodule folder restores its file
+       change inside the submodule
+

@@ -1,0 +1,23 @@
+Case 11: The rule of GC-50 ("Revert files too"), calculated
+PASS a thread alone on its worktree folder: available
+       {"allowed":true}
+PASS a second thread on the folder: not available
+       {"allowed":false,"reason":"folder-is-shared","blockedBy":"second"}
+PASS an idle side chat that changed no file: available
+       {"allowed":true}
+PASS a side chat that changed a file: not available
+       {"allowed":false,"reason":"folder-is-shared","blockedBy":"side"}
+PASS a side chat with a turn that runs: not available
+       {"allowed":false,"reason":"folder-is-shared","blockedBy":"side"}
+PASS a Subagent thread that ended: available
+       {"allowed":true}
+PASS a Subagent thread that works: not available
+       {"allowed":false,"reason":"folder-is-shared","blockedBy":"sub"}
+PASS a deleted thread on the folder: available
+       {"allowed":true}
+PASS Local mode: never available
+       {"allowed":false,"reason":"not-a-worktree-folder"}
+PASS a Scratch folder: never available
+       {"allowed":false,"reason":"not-a-worktree-folder"}
+PASS a thread in a folder inside the worktree folder: not available
+       {"allowed":false,"reason":"folder-is-shared","blockedBy":"nested"}

@@ -1,0 +1,27 @@
+Case 10: A restore in two Repositories, where the second one fails: Cogwork puts the first one back (GC-54)
+PASS the restore of the folder fails when one Repository fails
+       CheckpointError: error: unable to unlink old 'locked/file.txt': Permission denied
+PASS the first Repository has its files of before the rewind again
+       the work after the checkpoint, in the first Repository
+
+PASS a later file of the first Repository is back
+       a later file in the first Repository
+
+PASS the checkpoint of before the rewind is removed in the Repository that Cogwork put back
+     FACT the second Repository, which failed: the checkpoint of before the rewind stays (exit 0 = stays)
+       0
+     FACT the second Repository, which failed: the text of `a.txt`
+       the work after the checkpoint, in the second Repository
+
+PASS with the cause removed, the same restore is correct
+       {"restored":["/private/tmp/wf1741/git/case-10-first","/private/tmp/wf1741/git/case-10-second"],"skipped":["/private/tmp/wf1741/git/case-10-no-checkpoint"]}
+PASS the restore names the Repository that has no checkpoint
+       ["/private/tmp/wf1741/git/case-10-no-checkpoint"]
+PASS after the correct restore, the first Repository is at the checkpoint
+       one
+two
+three
+
+PASS after the correct restore, the second Repository is at the checkpoint
+       the text at the checkpoint
+

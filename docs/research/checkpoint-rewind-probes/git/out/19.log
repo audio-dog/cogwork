@@ -1,0 +1,17 @@
+Case 19: Delete the refs of one thread. When does Git remove the objects? (GC-34)
+PASS the delete removes the two refs of thread A
+       ["refs/cogwork/checkpoints/thread-A/0","refs/cogwork/checkpoints/thread-A/1"]
+PASS after the delete, the objects are still in the Repository
+       {"commit":true,"blob":true}
+PASS `git fsck --unreachable` names the commit of the deleted checkpoint
+       6
+PASS `git gc` with the default settings keeps the objects (they are newer than 2 weeks)
+       {"commit":true,"blob":true}
+PASS `git gc --prune=now` removes the objects
+       {"commitA0":false,"commitA1":false,"blob":false}
+PASS the objects of thread B, and the objects that HEAD also has, stay
+       {"commit":true,"blob":true,"shared":true}
+     FACT loose objects before `git gc`
+       19
+     FACT gc.pruneExpire in this Repository (empty = the default, 2 weeks ago)
+     FACT gc.auto in this Repository (empty = the default, 6700 loose objects)

@@ -1,0 +1,27 @@
+Case 2: The time of the first capture and of a later capture, in this repository and in a large Repository (GC-42)
+     FACT the Git version
+       git version 2.50.1 (Apple Git-155)
+     FACT the load of the machine at the start
+       13:45  up 44 days,  5:12, 2 users, load averages: 3.69 5.36 4.41
+     FACT the load of the machine at the end
+       13:46  up 44 days,  5:13, 2 users, load averages: 5.20 5.48 4.52
+     FACT this repository, a new worktree in a temporary folder (milliseconds)
+       {"tracked":1721,"firstFromHeadMillis":219,"firstFromPersonIndexMillis":219,"laterFromKeptIndexMillis":199,"diffMillis":66,"diffFiles":15,"restoreMillis":165,"captureAfterRestoreMillis":127}
+     FACT this repository, the worktree of this session with `node_modules` (milliseconds)
+       {"firstFromPersonIndexMillis":187,"laterFromKeptIndexMillis":95}
+     FACT a Repository with 100,000 files (milliseconds)
+       {"tracked":100000,"firstFromHeadMillis":6526,"firstFromPersonIndexMillis":366,"laterFromKeptIndexMillis":270,"diffMillis":39,"diffFiles":15,"restoreMillis":682,"captureAfterRestoreMillis":273}
+     FACT 100,000 files, after the time of each file changed: the capture starts from the index of the person
+       {"firstMillis":4943,"nextMillis":5209,"afterGitStatusOfThePersonMillis":291}
+     FACT 100,000 files, after the time of each file changed: the capture starts from the kept index
+       {"firstMillis":6128,"nextMillis":254}
+     FACT 100,000 files and a new folder of 20,000 files that are not tracked
+       {"fromPersonIndexFirstMillis":9244,"fromPersonIndexNextMillis":2791,"fromKeptIndexMillis":334}
+PASS this repository: the first capture is in the limit of 5 seconds
+       219 ms
+PASS 100,000 files: the first capture is in the limit of 5 seconds
+       366 ms
+PASS 100,000 files: a later capture is in the limit of 5 seconds
+       270 ms
+PASS with the kept index, the capture after a slow capture is in the limit again
+       {"afterTheTimeChange":254,"withTheNewFolder":334}

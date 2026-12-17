@@ -1,0 +1,28 @@
+Case 9: A restore to a checkpoint changes the files only: HEAD, the branch and a later commit stay (GC-53)
+PASS each file of the folder is equal to the checkpoint
+PASS a file mode is restored
+       755
+PASS HEAD does not move
+PASS the branch does not change
+PASS the commit that was made after the checkpoint stays
+       a commit after the checkpoint
+first commit
+PASS nothing is staged after the restore: the index is equal to HEAD
+PASS a file that was not tracked at the checkpoint is not tracked after the restore
+       M a.txt
+ D committed.txt
+?? tool.sh
+?? untracked.txt
+PASS an ignored file is not restored
+       ignored, written after the checkpoint
+
+     FACT `git status` after the restore (the later commit shows as a change that is not staged)
+       M a.txt
+ D committed.txt
+?? tool.sh
+?? untracked.txt
+     FACT `git status` when the index is also set to the checkpoint (the ticket text; not used)
+       M  a.txt
+D  committed.txt
+A  tool.sh
+A  untracked.txt

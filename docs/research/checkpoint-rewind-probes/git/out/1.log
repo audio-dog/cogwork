@@ -1,0 +1,40 @@
+Case 1: A capture makes a commit on a hidden ref and does not change the state of the person (GC-40)
+PASS the ref is a commit below refs/cogwork/checkpoints/
+       {"ref":"refs/cogwork/checkpoints/thread-1/0","commit":"6c15e623779663217035479ac20f6bd6c7a3be54"}
+PASS the first parent of the checkpoint is HEAD
+       ee9d3dd52bfedd136c8fdcc9639fa057b8c49e3a
+PASS the capture does not change: index
+PASS the capture does not change: head
+PASS the capture does not change: branch
+PASS the capture does not change: stash
+PASS the capture does not change: staged
+PASS the capture does not change: unmerged
+PASS the capture does not change: status
+PASS an untracked file is in the checkpoint
+       [".gitignore","a.txt","src/b.txt","untracked.txt"]
+PASS an ignored file is not in the checkpoint
+       [".gitignore","a.txt","src/b.txt","untracked.txt"]
+PASS the checkpoint holds the file as it is in the folder, not as it is staged
+       one
+two CHANGED
+three
+PASS the temporary index is removed
+PASS a hidden ref has no reflog
+PASS `git branch --all` does not show the ref
+       refs/heads/main
+PASS a clone does not get the ref
+       refs/heads/main
+refs/remotes/origin/HEAD
+refs/remotes/origin/main
+PASS a Repository with no commit gets a checkpoint with no parent
+       {"repository":"/private/tmp/wf1741/git/case-1-unborn","ref":"refs/cogwork/checkpoints/thread-1/0","commit":"6863175e6b85527bd75413a185c7648baa18550b","tree":"148dfb1ef8d66d03c3e9e17deedea5887ccab202","head":null}
+PASS `git push --all` does not send the ref
+       refs/heads/main
+     FACT `git push --mirror` sends the ref
+       true
+     FACT the author and the subject of the checkpoint commit
+       Cogwork <checkpoint@cogwork.invalid> | cogwork checkpoint refs/cogwork/checkpoints/thread-1/0
+     FACT a file that becomes ignored after a capture: is it in the next checkpoint?
+       {"withTheKeptIndex":true,"withTheIndexOfThePerson":false}
+     FACT `git log --all` shows the checkpoint commit
+       true
