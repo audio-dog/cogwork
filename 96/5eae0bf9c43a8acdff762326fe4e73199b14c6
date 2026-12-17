@@ -1,0 +1,146 @@
+packages/engine/src/thread-stream.test.ts
+  s_0b49a719ecc61b::t_9cad05999caeea 1,55,57-60,65,68-72,124
+  s_0b49a719ecc61b::t_d34b4a67b09952 73
+  s_0b49a719ecc61b::t_e6b7a6b2a546f1 78-84,86-94,97-107,109-118,128-131,139-144
+apps/desktop/src/renderer/src/components/layout-prototype-thread-list.ts
+  s_0b49a719ecc61b::t_0b5958beacdb8a 61-64,71-82,94
+  s_0b49a719ecc61b::t_8c63bb50901a90 1-49,51-60,65-70,83-93,95-101
+  s_0b49a719ecc61b::t_36ca1fec798037 50
+docs/research/thread-stream-probes/fold-bench.ts
+  s_0b49a719ecc61b::t_08899edc7b26c9 1-31,48-59,76-105,109,116
+  s_0b49a719ecc61b::t_1d70fb4606fc0e 32-47,60-75,106-108,110-115,117-137
+apps/desktop/src/renderer/src/components/layout-prototype-provider.tsx
+  s_0b49a719ecc61b::t_ba3f17b8f6dfeb 9,19,39-40,104
+apps/desktop/src/renderer/src/store/layout-prototype-thread-commands.ts
+  s_0b49a719ecc61b::t_492771b0a3b60f 1-2,8,11-12,14,16-17,23-31,48,50,52-54,64,66,68-70,72,74,76-80,82-84,86,90-94
+  s_0b49a719ecc61b::t_36215bca697b07 3-7,9-10,13,15,18,20-22,32-37,39-47,49,51,71,73,75,81,85,87-89,95-112
+  s_0b49a719ecc61b::t_9bfeef28bd80b6 55-63,65,67
+  s_0b49a719ecc61b::t_e98b4a77259513 19,38
+docs/research/thread-stream-prototype-interface.md
+  s_0b49a719ecc61b::t_0d9a49a8d6543e 1-156
+docs/research/thread-stream-prototype-for-other-tickets.md
+  s_0b49a719ecc61b::t_8704de6002d14e 1-27,48-66,77-84,86-131
+  s_0b49a719ecc61b::t_3c3f325472f55a 28-47,67-76,85
+packages/engine/src/thread-list.ts
+  s_0b49a719ecc61b::t_e6b7a6b2a546f1 73-76,84-87,90-93
+  s_0b49a719ecc61b::t_417076ddbccddc 4,12,109-111
+  s_0b49a719ecc61b::t_318a75f3636181 112
+packages/scenarios/src/thread-stream-earlier-turns.scenario.mjs
+  s_0b49a719ecc61b::t_1d70fb4606fc0e 6-8
+  s_0b49a719ecc61b::t_67f4e8449b6979 1-5,9-40
+packages/scenarios/src/thread-stream-attachment.scenario.mjs
+  s_0b49a719ecc61b::t_cb717e9f03482d 1-11,15-33
+  s_0b49a719ecc61b::t_1d70fb4606fc0e 12-14
+packages/engine/src/thread-stream-fork.test.ts
+  s_0b49a719ecc61b::t_9cad05999caeea 1-10,12-94
+  s_0b49a719ecc61b::t_e6b7a6b2a546f1 11
+apps/desktop/src/renderer/src/components/layout-prototype-thread-view.test.ts
+  s_0b49a719ecc61b::t_5312a244721f5e 6
+  s_0b49a719ecc61b::t_7fe84f26604158 1-5,7-72
+packages/claude-code/src/fixtures/fake-claude-live.mjs
+  s_0b49a719ecc61b::t_f5a2f10c7e7788 145-152
+apps/desktop/src/renderer/src/store/layout-prototype-thread-stream.ts
+  s_0b49a719ecc61b::t_ba3f17b8f6dfeb 48-49
+  s_0b49a719ecc61b::t_0b5958beacdb8a 26,97-103
+  s_0b49a719ecc61b::t_1650bffd03ab3e 21
+  s_0b49a719ecc61b::t_a705c9efc20ac3 1-20,22-25,27-47,50-96
+packages/claude-code/src/thread-stream-real-cli.test.ts
+  s_0b49a719ecc61b::t_f5a2f10c7e7788 14,28,30,53-58,60,64,66-67
+apps/desktop/src/renderer/src/components/layout-prototype-thread-stream-provider.tsx
+  s_0b49a719ecc61b::t_0b2148991e67b8 1-18,20-25,28,30-39,44-50,52-62,64-65,68-72,78-79,82,84-92,94-98,101-103,105-109,111-112,116-118,120-158
+  s_0b49a719ecc61b::t_26e71415ce8e80 19,26-27
+  s_0b49a719ecc61b::t_1650bffd03ab3e 66
+  s_0b49a719ecc61b::t_9bfeef28bd80b6 40-43,51,67,73-77,80-81,83,93,99,104,113-115,119
+  s_0b49a719ecc61b::t_7fe84f26604158 29,63,100,110
+apps/desktop/src/renderer/src/components/layout-prototype-thread-follow.ts
+  s_0b49a719ecc61b::t_0b5958beacdb8a 12,59,67-68,88-89
+  s_0b49a719ecc61b::t_4e234b9d823765 1-11,13-58,60-66,69-87,90-99
+packages/engine/src/thread-stream-facts.test.ts
+  s_0b49a719ecc61b::t_d34b4a67b09952 6,24,26,35-37,49,61-62,95-110,136,142,149-163,166-171
+  s_0b49a719ecc61b::t_18fb3d4e97cf79 172
+apps/desktop/src/renderer/src/components/layout-prototype-thread-stream-window.ts
+  s_0b49a719ecc61b::t_1650bffd03ab3e 131
+  s_0b49a719ecc61b::t_95ae8b2a96786f 1-130,132-149
+apps/desktop/src/renderer/src/components/layout-prototype-thread-view.ts
+  s_0b49a719ecc61b::t_1650bffd03ab3e 3-8
+  s_0b49a719ecc61b::t_0b5958beacdb8a 56-59,61,108
+  s_0b49a719ecc61b::t_6ce3f1695434de 1-2,10-13,15-55,60,62-70,89-107,109-116
+  s_0b49a719ecc61b::t_7fe84f26604158 71,75-87
+  s_0b49a719ecc61b::t_adcfc843ac5e94 72-74,88
+  s_0b49a719ecc61b::t_26e71415ce8e80 9,14,117-131
+packages/engine/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_e6b7a6b2a546f1 102-104
+  s_0b49a719ecc61b::t_247e815cff187c 5,15,32,35-37,101,105-106,110,112-115,117-137,140-142,190,195-198,216,218,220-224
+packages/engine/src/thread-host-boundary.ts
+  s_0b49a719ecc61b::t_417076ddbccddc 5,17-18,35-38,46-50
+packages/engine/src/thread-stream.ts
+  s_0b49a719ecc61b::t_2edbcd0c1d2e3f 141
+  s_0b49a719ecc61b::t_af2367fd99f83d 51,104-111,233-254,265,301-304,307-309
+  s_0b49a719ecc61b::t_e6b7a6b2a546f1 350
+  s_0b49a719ecc61b::t_318a75f3636181 47,136,138,142,147,186-190,193,200-202,284,288,295,340-343,399,402-412
+packages/scenarios/src/cogwork.mjs
+  s_0b49a719ecc61b::t_799a1537dc1b9c 14-15,30
+packages/claude-code/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_0689306bf8a38f 18,152-155,162,164
+  s_0b49a719ecc61b::t_8fc262d3285a2f 9,12,20,22,91,100-102,104,150-151,156-161,163,165-168,170-171
+apps/desktop/src/renderer/src/components/layout-prototype-shell.tsx
+  s_0b49a719ecc61b::t_ba3f17b8f6dfeb 31,49,297-300
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-attachments.tsx
+  s_0b49a719ecc61b::t_c206ecfc1b4dc5 15-16
+apps/desktop/src/renderer/src/store/layout-prototype-thread-stream.test.ts
+  s_0b49a719ecc61b::t_9450ba8bfa57fa 11,62,82-85,88-89,111,119-124
+  s_0b49a719ecc61b::t_2cd2733520dc92 42
+  s_0b49a719ecc61b::t_61dbb56dd77415 1-10,12-40,43,45,47-48,50-61,63-81,90-106,112-113,125,128-145,154-162,166-167,172-173
+  s_0b49a719ecc61b::t_68c2e69b4cd18e 41,44,46,49,86-87,107-110,114-118,126-127,146-153,163-165,168-171
+packages/claude-code/src/thread-stream.test.ts
+  s_0b49a719ecc61b::t_f5a2f10c7e7788 14,25,39,48,72,103-109,112
+apps/desktop/src/renderer/src/store/layout-prototype-chat.ts
+  s_0b49a719ecc61b::t_c206ecfc1b4dc5 32
+apps/desktop/src/renderer/src/components/layout-prototype-composer-home.tsx
+  s_0b49a719ecc61b::t_462fb6c1d5ea44 18,126,134-138
+  s_0b49a719ecc61b::t_a97bbd06b61742 15,25-30,38-40,63,70-71
+apps/desktop/src/renderer/src/components/layout-prototype-thread-follow.test.ts
+  s_0b49a719ecc61b::t_7aa8b100725920 3
+  s_0b49a719ecc61b::t_a9dd366725b14d 19,24,56-58,75,78
+  s_0b49a719ecc61b::t_a8620d5d43ae4e 1-2,4-5,18,20-23,25-55,59-74,76-77,79-90,94-114
+  s_0b49a719ecc61b::t_c8d81aa8a60f00 6-17,91-93
+packages/scenarios/src/instance.mjs
+  s_0b49a719ecc61b::t_799a1537dc1b9c 16-19,58-59,80
+docs/research/thread-stream-probes/package-probe.mjs
+  s_0b49a719ecc61b::t_1d70fb4606fc0e 367-371,382-385,389-399
+packages/engine/src/thread-turn-projector.ts
+  s_0b49a719ecc61b::t_af2367fd99f83d 68-73,77-84,216-223,231,239,251,265,284
+apps/desktop/src/renderer/src/components/layout-prototype-thread-fixtures.ts
+  s_0b49a719ecc61b::t_c8d81aa8a60f00 1-61
+docs/research/thread-stream-probes/claude-probe.mjs
+  s_0b49a719ecc61b::t_f73b69c0a23362 6,98
+  s_0b49a719ecc61b::t_72f9578ebedb3c 99-100
+packages/scenarios/src/thread-prototype.mjs
+  s_0b49a719ecc61b::t_1a360472987773 1-72
+packages/scenarios/src/thread-stream-daemon-stop.scenario.mjs
+  s_0b49a719ecc61b::t_7f8fe3f61fa12e 1-20
+packages/scenarios/src/thread-stream-requests.scenario.mjs
+  s_0b49a719ecc61b::t_ca9c232dc5a88d 1-23
+packages/scenarios/src/thread-stream-second-window.scenario.mjs
+  s_0b49a719ecc61b::t_32a73bdbc38739 1-24
+packages/scenarios/src/thread-stream-window-reload.scenario.mjs
+  s_0b49a719ecc61b::t_c9978aa6d3e783 1-22
+packages/claude-code/src/thread-harness.ts
+  s_0b49a719ecc61b::t_a41f62e09f2fb5 27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "965eae0bf9c43a8acdff762326fe4e73199b14c6",
+  "prompts": {},
+  "sessions": {
+    "s_0b49a719ecc61b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec25570d-2b4b-420b-9281-f82af3fb3212",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
