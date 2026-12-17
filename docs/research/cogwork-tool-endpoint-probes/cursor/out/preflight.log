@@ -1,0 +1,16 @@
+[   0.4s] case preflight, @cursor/sdk 1.6.0, model default, credential method browser, daemon http://127.0.0.1:47733 (started by this driver, pid 92722), Node.js v26.13.0, ran with no session of @tanstack/ai-harness
+[   0.4s] PROCESS cursor-child-1: route M, thread cursor-preflight-sm45p0, the grant has []
+[   0.4s] CHILD out {"id":1,"method":"open","params":{"model":"default","storeDir":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-cursor-state-X4F8xg/sdk-store","cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-cursor-PYY1hV","sandbox":false,"autoReview":false,"apiKey":"(not logged)"}}
+[   1.3s] CHILD in {"jsonrpc":"2.0","id":1,"result":{"agentId":"agent-22b61f51-3eaa-4ec7-8807-2dfd0ac642e1","how":"create","facts":{"pid":92730,"cwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-cursor-PYY1hV","agentCwd":"/private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-cursor-PYY1hV","secretIsInEnv":false,"secretIsInArgv":false,"sdkVersion":"1.6.0","node":"v26.13.0","sandboxOfTheSdk":false,"autoReview":false,"onToolApproval":false,"mcpServerNames":[],"customToolNames":[]}}}
+[   1.3s] TURN 1: SEND Reply with only the word OK. Do not call a tool.
+[   1.3s] CHILD out {"id":2,"method":"send","params":{"prompt":"Reply with only the word OK. Do not call a tool."}}
+[   2.7s] TURN 1: END {"status":"error","error":{"name":"Error","message":"You've reached your monthly usage limit This limit is managed by your organization's group policy. Ask an organization admin to increase the group's monthly usage limit to continue using Cursor.","code":"RATE_LIMITED"},"cancelled":false,"ms":1365,"toolCalls":[],"updateTypes":{}}
+[   2.7s] TURN 1: REPLY OF THE AGENT 
+[   2.7s] CHECK FAILED the account permits a model turn :: {"name":"Error","message":"You've reached your monthly usage limit This limit is managed by your organization's group policy. Ask an organization admin to increase the group's monthly usage limit to continue using Cursor.","code":"RATE_LIMITED"}
+[   2.7s] CHILD out {"id":3,"method":"close"}
+[   2.7s] CHILD in {"jsonrpc":"2.0","id":3,"result":null}
+[   2.7s] CHILD end {"pid":92730,"code":0,"signal":null}
+[   2.7s] PROCESS cursor-child-1: ended, and its token is revoked
+[   2.7s] CHECK ok     the log has no token and no API key (2 secret values checked)
+[   2.7s] SUMMARY {"case":"preflight","status":"error","error":{"name":"Error","message":"You've reached your monthly usage limit This limit is managed by your organization's group policy. Ask an organization admin to increase the group's monthly usage limit to continue using Cursor.","code":"RATE_LIMITED"}}
+[   2.7s] RESULT preflight: FAILED (2 checks, 1 failed: the account permits a model turn)
