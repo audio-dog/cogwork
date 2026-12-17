@@ -1,0 +1,40 @@
+{
+  "which": "not-valid",
+  "method": "not valid",
+  "keyExpiresAt": null,
+  "exchange": {
+    "tookMs": 322,
+    "status": 401,
+    "body": {
+      "code": "error",
+      "message": "Invalid User API Key"
+    }
+  },
+  "usageWithATokenThatIsNotValid": {
+    "tookMs": 261,
+    "status": 401,
+    "body": {
+      "code": "unauthenticated",
+      "message": "Error",
+      "details": [
+        {
+          "type": "aiserver.v1.ErrorDetails",
+          "debug": {
+            "error": "ERROR_NOT_LOGGED_IN",
+            "details": {
+              "title": "Authentication error",
+              "detail": "If you are logged in, try logging out and back in.",
+              "isRetryable": false,
+              "analyticsMetadata": {
+                "actionRequired": "login"
+              }
+            },
+            "isExpected": true
+          },
+          "value": "CAISVQoUQXV0aGVudGljYXRpb24gZXJyb3ISMklmIHlvdSBhcmUgbG9nZ2VkIGluLCB0cnkgbG9nZ2luZyBvdXQgYW5kIGJhY2sgaW4uIABSBwoFbG9naW4YAQ"
+        }
+      ]
+    }
+  },
+  "totalMs": 583
+}
