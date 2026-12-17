@@ -1,0 +1,43 @@
+packages/engine/prototype-usage-limits/codex-turn.mjs
+  s_b6b886dac5107d::t_892e091dd79bb4 1-119
+packages/engine/prototype-usage-limits/evidence/codex-rate-limits-read-no-sign-in.json
+  s_b6b886dac5107d::t_59ab21f936a985 12-17
+  s_b6b886dac5107d::t_4f2531ed22e2cc 1-11,18-88,90-97,100-104,106-108
+  s_b6b886dac5107d::t_8c4c3e200269d7 89,98-99,105
+packages/engine/prototype-usage-limits/evidence/codex-rate-limits-read-api-key-not-valid.json
+  s_b6b886dac5107d::t_4f2531ed22e2cc 1-11,18-90,92-99,102-106,108-110
+  s_b6b886dac5107d::t_59ab21f936a985 12-17
+  s_b6b886dac5107d::t_8c4c3e200269d7 91,100-101,107
+packages/engine/prototype-usage-limits/evidence/codex-turn-configured-provider.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 134,136,138,189-190,254,256,258,263
+  s_b6b886dac5107d::t_59ab21f936a985 36-38,73-75
+  s_b6b886dac5107d::t_4aff607033deb0 1-35,39-72,76-133,135,137,139-188,191-253,255,257,259-262,264-284
+packages/engine/prototype-usage-limits/codex-rate-limits-read.mjs
+  s_b6b886dac5107d::t_355adf5632a875 1-74
+packages/engine/prototype-usage-limits/evidence/codex-turn-chatgpt-sign-in.json
+  s_b6b886dac5107d::t_8c4c3e200269d7 134,136,138,189-190,266,268,270,275
+  s_b6b886dac5107d::t_f9c0dd5bf676f3 1-35,39-72,76-133,135,137,139-188,191-265,267,269,271-274,276-296
+  s_b6b886dac5107d::t_59ab21f936a985 36-38,73-75
+packages/engine/prototype-usage-limits/evidence/codex-rate-limits-read-host-login.json
+  s_b6b886dac5107d::t_3c901b0308390a 1-11,18-99,101-109,111-174,176-184,186-219,222-233
+  s_b6b886dac5107d::t_8c4c3e200269d7 100,110,175,185,220-221
+  s_b6b886dac5107d::t_59ab21f936a985 12-17
+packages/engine/prototype-usage-limits/codex-app-server.mjs
+  s_b6b886dac5107d::t_6582e7804050ae 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f47622e48bf06cf503ad05c04e2d7a084ccf5b27",
+  "prompts": {},
+  "sessions": {
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
