@@ -20,7 +20,7 @@ export const threadStoreLayer = (storePath: string) =>
     Layer.effect(TwinThreadLogStore, ThreadLogStore.make),
   ).pipe(
     Layer.provide(ThreadLogStore.listenersLayer),
-    Layer.provide(bootControlStoreLayer(storePath)),
+    Layer.provide(bootControlStoreLayer(storePath, { backupDirectory: `${storePath}.backups` })),
     Layer.provide(NodeServices.layer),
   );
 
