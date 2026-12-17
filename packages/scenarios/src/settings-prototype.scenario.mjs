@@ -35,6 +35,7 @@ test("Each page of the Settings pages prototype shows with no error", async ({ c
   });
   const show = async (label, place) => {
     await open(window, place);
+    await expect(window.getByText("Keybindings").first()).toBeVisible();
     await window.waitForTimeout(500);
     await capture(label);
   };

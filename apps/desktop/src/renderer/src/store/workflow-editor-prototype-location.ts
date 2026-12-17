@@ -6,9 +6,9 @@
 
 import type { RouterHistory } from "@tanstack/react-router";
 
-const prototypePath = "/layout-prototype";
+const prototypePaths = ["/layout-prototype", "/settings-prototype"];
 
-const isPrototypeEntry = (entry: string) => entry.startsWith(prototypePath);
+const isPrototypeEntry = (entry: string) => prototypePaths.some((path) => entry.startsWith(path));
 
 const entryInHash = () => window.location.hash.slice(1);
 
