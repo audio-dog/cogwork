@@ -1,0 +1,25 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts
+  s_4961d99ef2f2f0::t_965cf4c581ba3d 197
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips-place.tsx
+  s_4961d99ef2f2f0::t_965cf4c581ba3d 7,20,22-28,93,95,98-121,123-140
+  s_4961d99ef2f2f0::t_ed7db2d3818920 19
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips.tsx
+  s_4961d99ef2f2f0::t_965cf4c581ba3d 2,11-13,21-23,27,34,36-38,40-42,44-49,52-56,61-81,120-122,124
+  s_4961d99ef2f2f0::t_ed7db2d3818920 3-4,8-9,14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "779325096a187e27df6195d053a815b92431b4df",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
