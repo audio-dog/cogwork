@@ -1,0 +1,24 @@
+[   0.0s] case C11, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-E808j3
+[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.2s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.2s] c11 START thread=c11-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.2s] c11 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.3s] c11 SPAWN pid=16700 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.3s] [daemon] POST /mcp -> 400
+[   1.4s] [daemon] POST /mcp -> 200
+[   1.4s] [daemon] POST /mcp -> 200
+[   1.4s] [daemon] GET /mcp -> 405
+[   1.4s] [daemon] POST /mcp -> 200
+[   1.5s] c11 mcpServerStatus() after 247 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.5s] c11 > control_request mcp_call {"tool":"mcp__cogwork__thread-attachment","arguments":{"attachment":"a-1"}}
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c11 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"attachment\":\"a-1\",\"mimeType\":\"image/png\"}"},{"type":"image","source":{"type":"base64","media_type":"image/png","data":"<184 base64 characters>"}},{"type":"text","text":"[Image: source: <home>/.claude/projects/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-cogwork-endpoint-claude-E808j3/d5c302d1-d151-4cd4-abc5-1d14130dfb35/tool-results/mcp-cogwork-blob-1797541790234-tunex6.png]"}]}
+[   1.5s] CHECK pass: the result that Claude Code (host call, no model turn) got has an image part | ["text","image image/png","text"]
+[   1.5s] CHECK pass: the result has the JSON of the Tool as text | {"attachment":"a-1","mimeType":"image/png"}
+[Image: source: <home>/.claude/projects/-private-var-folders-kc-bs5plvy17vg95-j55gcvh7ww0000gp-T-cogwork-endpoint-claude-E808j3/d5c302d1-d151-4cd4-abc5-1d14130dfb35/tool-results/mcp-cogwork-blob-1797541790234-tunex6.png]
+[   1.5s] AGENT PART BLOCKED: the agent did not name the colours; the host call shows the image part that Claude Code makes for the model. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.5s] RECORD {"thread":"c11-thread","process":"c11","tool":"thread-attachment","input":{"attachment":"a-1"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.0s] c11 THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.0s] c11 CLOSED: the process ended and the driver revoked its token
+[   2.0s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 2 of 2 checks

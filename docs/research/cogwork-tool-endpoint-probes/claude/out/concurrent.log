@@ -1,0 +1,26 @@
+[   0.0s] case concurrent, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-Ts5YYl
+[   1.4s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.4s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.4s] [driver] ORIGIN is set: the driver uses the daemon at http://127.0.0.1:60876 and starts none
+[   1.4s] concurrent-claude START thread=concurrent-claude permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] concurrent-claude ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:60876/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] concurrent-claude SPAWN pid=26793 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.7s] concurrent-claude mcpServerStatus() after 246 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.7s] concurrent-claude > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"shared-1"}}
+[   1.7s] concurrent-claude < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"shared-1\",\"title\":\"The title of shared-1\",\"calledBy\":\"concurrent-claude (claude)\"}"}]}
+[   1.7s] concurrent-claude > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":10}}
+[  11.7s] concurrent-claude < control_response mcp_call after 10 s: {"content":[{"type":"text","text":"{\"waited\":10}"}]}
+[  11.7s] concurrent-claude > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
+[  11.7s] concurrent-claude < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"concurrent-claude\",\"mark\":\"wait\",\"changed\":true}"}]}
+[  11.7s] AGENT PART BLOCKED: the three calls are host calls, not one turn of the agent. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[  11.7s] RECORD {"thread":"concurrent-claude","process":"concurrent-claude","tool":"thread-read","input":{"thread":"shared-1"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[  11.7s] RECORD {"thread":"concurrent-claude","process":"concurrent-claude","tool":"wait-seconds","input":{"seconds":10},"handling":"ran","ok":true,"millis":10002,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[  11.7s] RECORD {"thread":"concurrent-claude","process":"concurrent-claude","tool":"thread-mark","input":{"mark":"wait"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":4},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[  11.7s] CHECK pass: thread-read names the thread of this token | {"thread":"shared-1","title":"The title of shared-1","calledBy":"concurrent-claude (claude)"}
+[  11.7s] CHECK pass: wait-seconds waited 10 seconds | {"waited":10}
+[  11.7s] CHECK pass: thread-mark set the mark of this thread | {"thread":"concurrent-claude","mark":"wait","changed":true}
+[  11.7s] CHECK pass: the Tool host recorded three calls of this thread that ran
+[  12.2s] concurrent-claude THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[  12.2s] concurrent-claude CLOSED: the process ended and the driver revoked its token
+CONCURRENT-RESULT {"harness":"claude","via":"host calls (mcp_call, no model turn)","agentBlockedBy":"`claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit","ok":true,"thread":"concurrent-claude","read":{"thread":"shared-1","title":"The title of shared-1","calledBy":"concurrent-claude (claude)"},"wait":{"waited":10},"mark":{"thread":"concurrent-claude","mark":"wait","changed":true},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351","calls":[{"tool":"thread-read","handling":"ran","ok":true,"millis":0},{"tool":"wait-seconds","handling":"ran","ok":true,"millis":10002},{"tool":"thread-mark","handling":"ran","ok":true,"millis":0}]}
+[  12.2s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 4 of 4 checks

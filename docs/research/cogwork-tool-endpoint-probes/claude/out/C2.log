@@ -1,0 +1,76 @@
+[   0.0s] case C2, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-qE48F5
+[   1.1s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.1s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.4s] c2-a START thread=c2-thread-a permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] c2-a ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] c2-a SPAWN pid=77479 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --debug --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize --debug-to-stderr
+[   1.4s] c2-b START thread=c2-thread-b permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] c2-b ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] c2-b SPAWN pid=77480 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.4s] c2-a > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-9"}}
+[   1.4s] c2-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-9"}}
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.044Z [DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.045Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.045Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.050Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.050Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.051Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.058Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 8ms
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.058Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[   1.5s] c2-a stderr 2026-12-17T21:01:57.058Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c2-b < control_response mcp_call after 0.2 s: {"content":[{"type":"text","text":"{\"thread\":\"t-9\",\"title\":\"The title of t-9\",\"calledBy\":\"c2-thread-b (claude)\"}"}]}
+[   1.6s] c2-a stderr 2026-12-17T21:01:57.106Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c2-a stderr 2026-12-17T21:01:57.108Z [DEBUG] MCP server "cogwork": Tool 'thread-read' completed successfully in 2ms
+[   1.6s] c2-a < control_response mcp_call after 0.2 s: {"content":[{"type":"text","text":"{\"thread\":\"t-9\",\"title\":\"The title of t-9\",\"calledBy\":\"c2-thread-a (claude)\"}"}]}
+[   1.6s] CHECK pass: the process of thread a got calledBy of thread a | {"thread":"t-9","title":"The title of t-9","calledBy":"c2-thread-a (claude)"}
+[   1.6s] CHECK pass: the process of thread b got calledBy of thread b | {"thread":"t-9","title":"The title of t-9","calledBy":"c2-thread-b (claude)"}
+[   2.1s] c2-b THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.1s] c2-b CLOSED: the process ended and the driver revoked its token
+[   2.1s] c2-a THE DRIVER REVOKED THE TOKEN
+[   2.1s] c2-a > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.632Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-mark
+[   2.1s] [daemon] POST /mcp -> 401
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.633Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 0s uptime
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.633Z [DEBUG] MCP server "cogwork": Connection error: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.633Z [DEBUG] MCP server "cogwork": Tool 'thread-mark' failed after 0s: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.633Z [DEBUG] MCP server "cogwork": Tool call returned 401 Unauthorized - token may have expired
+[   2.1s] c2-a < control_response mcp_call after 0 s: {"error":"MCP server cogwork requires authentication — send mcp_authenticate and retry mcp_call: MCP server \"cogwork\" rejected the Authorization header in its config (update it, then run /mcp to reconnect)"}
+[   2.1s] CHECK pass: after the revoke, the call did not give a result | MCP server cogwork requires authentication — send mcp_authenticate and retry mcp_call: MCP server "cogwork" rejected the Authorization header in its config (update it, then run /mcp to reconnect)
+[   2.1s] FACT after the revoke: what Claude Code (host call, no model turn) got | MCP server cogwork requires authentication — send mcp_authenticate and retry mcp_call: MCP server "cogwork" rejected the Authorization header in its config (update it, then run /mcp to reconnect)
+[   2.1s] AGENT PART BLOCKED: what the agent sees and says after the revoke did not run. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.1s] RECORD {"thread":"c2-thread-a","process":"c2-a","tool":"thread-read","input":{"thread":"t-9"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.1s] CHECK pass: after the revoke, the Tool did not run | {"before":1,"after":1}
+[   2.1s] CHECK pass: the mark of thread a did not change | {}
+[   2.1s] FACT after the revoke: the HTTP lines of the daemon | {"POST /mcp -> 401":1}
+[   2.1s] c2-a mcpServerStatus() cogwork={"status":"needs-auth"}
+[   2.1s] c2-a > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
+[   2.1s] c2-a < control_response mcp_call after 0 s: {"error":"MCP server not connected: cogwork"}
+[   2.1s] FACT a second call after the revoke: what Claude Code (host call, no model turn) got | MCP server not connected: cogwork
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.639Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.639Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.639Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   2.1s] [daemon] POST /mcp -> 401
+[   2.1s] [daemon] POST /mcp -> 401
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.640Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."} (code: CLIENT_HTTP_NOT_IMPLEMENTED, errno: none)
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.640Z [ERROR] MCP server "cogwork" SdkHttpError: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   2.1s] c2-a stderr 2026-12-17T21:01:57.641Z [ERROR] MCP server "cogwork" Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set.
+[   2.1s] c2-a reconnectMcpServer("cogwork") -> failed: Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set.
+[   2.1s] c2-a mcpServerStatus() cogwork={"status":"failed","error":"Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set."}
+[   2.1s] FACT after the second call and the reconnect: the HTTP lines of the daemon | {"POST /mcp -> 401":3}
+[   2.1s] CHECK pass: the Tool did not run after the second call
+[   2.6s] c2-a THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.6s] c2-a CLOSED: the process ended and the driver revoked its token
+[   2.6s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 6 of 6 checks

@@ -1,0 +1,220 @@
+[   0.0s] case C10, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-zOLY5D
+[   1.1s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.1s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.5s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.5s] c10-a START thread=c10-thread-a permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.5s] c10-a ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.5s] c10-a SPAWN pid=9985 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --debug --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize --debug-to-stderr
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.013Z [DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.013Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.013Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.017Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.017Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.018Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   1.6s] [daemon] POST /mcp -> 400
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.027Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 10ms
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.027Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[   1.6s] c10-a stderr 2026-12-17T21:08:12.027Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[   1.6s] [daemon] GET /mcp -> 405
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.8s] c10-a mcpServerStatus() after 248 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.8s] c10-a > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":60}}
+[   1.8s] c10-a stderr 2026-12-17T21:08:12.174Z [DEBUG] MCP server "cogwork": Calling MCP tool: wait-seconds
+[   6.8s] [driver] SIGKILL to the daemon (pid 9980)
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.181Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 5s uptime
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.181Z [DEBUG] MCP server "cogwork": Connection reset - server may have crashed or restarted
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.181Z [DEBUG] MCP server "cogwork": Terminal connection error 1/3
+[   6.8s] [daemon] THE PROCESS ENDED code=null signal=SIGKILL
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.181Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' failed after 5s: ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[   6.8s] c10-a < control_response mcp_call after 5 s: {"error":"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"}
+[   6.8s] FACT (a) the daemon stopped during the call: what Claude Code (host call, no model turn) got, 0 s after the SIGKILL | {"ok":false,"seconds":5,"text":"ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"}
+[   6.8s] CHECK pass: (a) the call that the daemon cut did not give a result | ECONNRESET: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()
+[   6.8s] c10-a mcpServerStatus() cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   6.8s] c10-a > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-down"}}
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.183Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.183Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 5s uptime
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.183Z [DEBUG] MCP server "cogwork": Connection refused - server may be down
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.183Z [DEBUG] MCP server "cogwork": Terminal connection error 2/3
+[   6.8s] c10-a stderr 2026-12-17T21:08:17.183Z [DEBUG] MCP server "cogwork": Tool 'thread-read' failed after 0s: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[   6.8s] c10-a < control_response mcp_call after 0 s: {"error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[   6.8s] FACT (a) the daemon is down: what Claude Code (host call, no model turn) got for one more call | {"ok":false,"seconds":0,"text":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[   6.8s] CHECK pass: (a) with the daemon down, the call did not give a result
+[   6.8s] c10-a mcpServerStatus() cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   7.1s] [daemon] LISTENING http://127.0.0.1:47731
+[   7.1s] c10-a > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-up"}}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.453Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.457Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 5s uptime
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.457Z [DEBUG] MCP server "cogwork": Connection error: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.457Z [DEBUG] MCP server "cogwork": Tool 'thread-read' failed after 0s: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   7.1s] [daemon] POST /mcp -> 401
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.458Z [DEBUG] MCP server "cogwork": Tool call returned 401 Unauthorized - token may have expired
+[   7.1s] c10-a < control_response mcp_call after 0 s: {"error":"MCP server cogwork requires authentication — send mcp_authenticate and retry mcp_call: MCP server \"cogwork\" rejected the Authorization header in its config (update it, then run /mcp to reconnect)"}
+[   7.1s] FACT (a) the daemon is up again, with the old token: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":0,"text":"MCP server cogwork requires authentication — send mcp_authenticate and retry mcp_call: MCP server \"cogwork\" rejected the Authorization header in its config (update it, then run /mcp to reconnect)"}
+[   7.1s] CHECK pass: (a) with the old token, the call did not give a result
+[   7.1s] CHECK pass: (a) with the old token, the Tool did not run in the new daemon
+[   7.1s] FACT (a) the HTTP lines of the new daemon | {"POST /mcp -> 401":1}
+[   7.1s] c10-a mcpServerStatus() cogwork={"status":"needs-auth"}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.463Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.463Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.463Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   7.1s] [daemon] POST /mcp -> 401
+[   7.1s] [daemon] POST /mcp -> 401
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.465Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 2ms: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."} (code: CLIENT_HTTP_NOT_IMPLEMENTED, errno: none)
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.465Z [ERROR] MCP server "cogwork" SdkHttpError: Error POSTing to endpoint: {"error":"invalid_cogwork_token","message":"This request has no token of a live Harness process."}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.465Z [ERROR] MCP server "cogwork" Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set.
+[   7.1s] c10-a reconnectMcpServer("cogwork") -> failed: Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set.
+[   7.1s] c10-a mcpServerStatus() cogwork={"status":"failed","error":"Server rejected the configured Authorization header (HTTP 401). Check that the token is valid for this MCP endpoint — OAuth fallback is disabled when headers.Authorization is set."}
+[   7.1s] FACT (a) after the reconnect request: the HTTP lines of the new daemon | {"POST /mcp -> 401":3}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.470Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.470Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.470Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   7.1s] [daemon] POST /mcp -> 400
+[   7.1s] [daemon] POST /mcp -> 200
+[   7.1s] [daemon] POST /mcp -> 200
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.477Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 8ms
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.477Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.477Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[   7.1s] [daemon] GET /mcp -> 405
+[   7.1s] [daemon] POST /mcp -> 200
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.480Z [DEBUG] [MCP] mcp_set_servers applied: 1 servers requested; added=[cogwork] removed=[] ignored (operator-owned)=[] refused=0
+[   7.1s] c10-a setMcpServers({"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}) -> {"added":["cogwork"],"removed":[],"errors":{}}
+[   7.1s] c10-a mcpServerStatus() after 0 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   7.1s] c10-a > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-renewed"}}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.481Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[   7.1s] [daemon] POST /mcp -> 200
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.483Z [DEBUG] MCP server "cogwork": Tool 'thread-read' completed successfully in 2ms
+[   7.1s] c10-a < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-10-renewed\",\"title\":\"The title of t-10-renewed\",\"calledBy\":\"c10-thread-a (claude)\"}"}]}
+[   7.1s] CHECK pass: (a) with a new token from setMcpServers, the live process calls the Tool again | {"ok":true,"seconds":0,"text":"{\"thread\":\"t-10-renewed\",\"title\":\"The title of t-10-renewed\",\"calledBy\":\"c10-thread-a (claude)\"}"}
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.484Z [DEBUG] MCP server "cogwork": HTTP connection closed after 0s (cleanly)
+[   7.1s] c10-a stderr 2026-12-17T21:08:17.484Z [DEBUG] MCP server "cogwork": Cleared connection cache for reconnection
+[   7.5s] c10-a THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   7.5s] c10-a CLOSED: the process ended and the driver revoked its token
+[   7.5s] c10-b START thread=c10-thread-b permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   7.5s] c10-b ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   7.5s] c10-b SPAWN pid=10534 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --debug --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize --debug-to-stderr
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.989Z [DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.990Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.990Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.994Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.994Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[   7.6s] c10-b stderr 2026-12-17T21:08:17.995Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[   7.6s] [daemon] POST /mcp -> 400
+[   7.6s] [daemon] POST /mcp -> 200
+[   7.6s] [daemon] POST /mcp -> 200
+[   7.6s] c10-b stderr 2026-12-17T21:08:18.005Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 11ms
+[   7.6s] c10-b stderr 2026-12-17T21:08:18.005Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[   7.6s] c10-b stderr 2026-12-17T21:08:18.005Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[   7.6s] [daemon] GET /mcp -> 405
+[   7.6s] [daemon] POST /mcp -> 200
+[   7.8s] c10-b mcpServerStatus() after 253 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   7.8s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-first"}}
+[   7.8s] c10-b stderr 2026-12-17T21:08:18.149Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[   7.8s] [daemon] POST /mcp -> 200
+[   7.8s] c10-b stderr 2026-12-17T21:08:18.151Z [DEBUG] MCP server "cogwork": Tool 'thread-read' completed successfully in 2ms
+[   7.8s] c10-b < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-10-first\",\"title\":\"The title of t-10-first\",\"calledBy\":\"c10-thread-b (claude)\"}"}]}
+[   7.8s] CHECK pass: (b) the first call ran | {"thread":"t-10-first","title":"The title of t-10-first","calledBy":"c10-thread-b (claude)"}
+[   7.8s] [driver] SIGKILL to the daemon (pid 10525)
+[   7.8s] [daemon] THE PROCESS ENDED code=null signal=SIGKILL
+[  10.8s] c10-b mcpServerStatus() cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  10.8s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-down"}}
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.159Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.160Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 3s uptime
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.160Z [DEBUG] MCP server "cogwork": Connection refused - server may be down
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.160Z [DEBUG] MCP server "cogwork": Terminal connection error 1/3
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.160Z [DEBUG] MCP server "cogwork": Tool 'thread-read' failed after 0s: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  10.8s] c10-b < control_response mcp_call after 0 s: {"error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  10.8s] FACT (b) the daemon is down: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":0,"text":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  10.8s] CHECK pass: (b) with the daemon down, the call did not give a result
+[  10.8s] c10-b mcpServerStatus() cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  10.8s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-down-2"}}
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.161Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.161Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 3s uptime
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.161Z [DEBUG] MCP server "cogwork": Connection refused - server may be down
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.161Z [DEBUG] MCP server "cogwork": Terminal connection error 2/3
+[  10.8s] c10-b stderr 2026-12-17T21:08:21.161Z [DEBUG] MCP server "cogwork": Tool 'thread-read' failed after 0s: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  10.8s] c10-b < control_response mcp_call after 0 s: {"error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  10.8s] FACT (b) the daemon is down, one more call: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":0,"text":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  10.8s] c10-b mcpServerStatus() cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  12.3s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-down-3"}}
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": Calling MCP tool: thread-read
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 4s uptime
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": Connection refused - server may be down
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": Terminal connection error 3/3
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": Closing transport (max consecutive terminal errors)
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": HTTP connection closed after 4s (with errors)
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.662Z [DEBUG] MCP server "cogwork": Cleared connection cache for reconnection
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": http transport closed — reconnecting (attempt 1/5)
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": Tool 'thread-read' failed after 0s: Connection closed
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": MCP session expired during tool call (connection closed), clearing connection cache for re-initialization
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.663Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [DEBUG] MCP server "cogwork": version negotiation probe failed on the http transport; reconnecting pinned legacy
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: ECONNREFUSED: Unable to connect. Is the computer able to access the url? (code: ECONNREFUSED, errno: none)
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [ERROR] MCP server "cogwork" TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [DEBUG] MCP server "cogwork": Connection failed after 1ms, 1ms of it awake (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [ERROR] MCP server "cogwork" Connection failed (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  12.3s] c10-b stderr 2026-12-17T21:08:22.664Z [DEBUG] MCP server "cogwork": Reconnect attempt 1 did not connect (failed)
+[  12.3s] c10-b < control_response mcp_call after 0 s: {"error":"MCP connection closed before the call ran on cogwork — send mcp_reconnect and retry mcp_call: MCP server \"cogwork\" connection closed before the tool call ran"}
+[  12.3s] FACT (b) the daemon is down, one more call: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":0,"text":"MCP connection closed before the call ran on cogwork — send mcp_reconnect and retry mcp_call: MCP server \"cogwork\" connection closed before the tool call ran"}
+[  12.3s] c10-b mcpServerStatus() cogwork={"status":"pending"}
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.808Z [DEBUG] MCP server "cogwork": Reconnect attempt 2/5
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.808Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.808Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.808Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.808Z [DEBUG] MCP server "cogwork": version negotiation probe failed on the http transport; reconnecting pinned legacy
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.809Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: ECONNREFUSED: Unable to connect. Is the computer able to access the url? (code: ECONNREFUSED, errno: none)
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.809Z [ERROR] MCP server "cogwork" TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.809Z [DEBUG] MCP server "cogwork": Connection failed after 1ms, 1ms of it awake (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.809Z [ERROR] MCP server "cogwork" Connection failed (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  13.4s] c10-b stderr 2026-12-17T21:08:23.809Z [DEBUG] MCP server "cogwork": Reconnect attempt 2 did not connect (failed)
+[  13.8s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-down-4"}}
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.366Z [DEBUG] MCP server "cogwork": Reconnect attempt 3/5
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.366Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.366Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.366Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.367Z [DEBUG] MCP server "cogwork": version negotiation probe failed on the http transport; reconnecting pinned legacy
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.367Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: ECONNREFUSED: Unable to connect. Is the computer able to access the url? (code: ECONNREFUSED, errno: none)
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.367Z [ERROR] MCP server "cogwork" TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.368Z [DEBUG] MCP server "cogwork": Connection failed after 2ms, 1ms of it awake (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.368Z [ERROR] MCP server "cogwork" Connection failed (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  15.0s] c10-b stderr 2026-12-17T21:08:25.368Z [DEBUG] MCP server "cogwork": Reconnect attempt 3 did not connect (failed)
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.260Z [DEBUG] MCP server "cogwork": Reconnect attempt 4/5
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.260Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.260Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.260Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [DEBUG] MCP server "cogwork": version negotiation probe failed on the http transport; reconnecting pinned legacy
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: ECONNREFUSED: Unable to connect. Is the computer able to access the url? (code: ECONNREFUSED, errno: none)
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [ERROR] MCP server "cogwork" TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [DEBUG] MCP server "cogwork": Connection failed after 1ms, 1ms of it awake (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [ERROR] MCP server "cogwork" Connection failed (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  18.9s] c10-b stderr 2026-12-17T21:08:29.261Z [DEBUG] MCP server "cogwork": Reconnect attempt 4 did not connect (failed)
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.990Z [DEBUG] MCP server "cogwork": Reconnect attempt 5/5
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.991Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.991Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.991Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.991Z [DEBUG] MCP server "cogwork": version negotiation probe failed on the http transport; reconnecting pinned legacy
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [DEBUG] MCP server "cogwork": HTTP Connection failed after 1ms: ECONNREFUSED: Unable to connect. Is the computer able to access the url? (code: ECONNREFUSED, errno: none)
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [ERROR] MCP server "cogwork" TypeError: ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [DEBUG] MCP server "cogwork": Connection failed after 1ms, 1ms of it awake (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [ERROR] MCP server "cogwork" Connection failed (ECONNREFUSED): ECONNREFUSED: Unable to connect. Is the computer able to access the url?
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [DEBUG] MCP server "cogwork": Still failing after 5 attempts
+[  26.6s] c10-b stderr 2026-12-17T21:08:36.992Z [DEBUG] MCP server "cogwork": Reconnect attempts spent; retrying in the background
+[  26.6s] c10-b < control_response mcp_call after 12.8 s: {"error":"MCP server not connected: cogwork"}
+[  26.6s] FACT (b) the daemon is down, one more call: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":12.8,"text":"MCP server not connected: cogwork"}
+[  26.6s] c10-b mcpServerStatus() cogwork={"status":"failed","error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  28.1s] c10-b mcpServerStatus() cogwork={"status":"failed","error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  28.4s] [daemon] LISTENING http://127.0.0.1:47731
+[  28.4s] c10-b > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-10-up"}}
+[  28.4s] c10-b < control_response mcp_call after 0 s: {"error":"MCP server not connected: cogwork"}
+[  28.4s] FACT (b) the daemon is up again, with the old token: what Claude Code (host call, no model turn) got | {"ok":false,"seconds":0,"text":"MCP server not connected: cogwork"}
+[  28.4s] CHECK pass: (b) with the old token, the call did not give a result
+[  28.4s] FACT (b) the HTTP lines of the new daemon | {}
+[  28.4s] c10-b mcpServerStatus() cogwork={"status":"failed","error":"ECONNREFUSED: Unable to connect. Is the computer able to access the url?"}
+[  28.4s] CHECK pass: (b) with the old token, the Tool did not run in the new daemon
+[  28.9s] c10-b THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[  28.9s] c10-b CLOSED: the process ended and the driver revoked its token
+[  28.9s] AGENT PART BLOCKED: what the agent sees and says when the daemon stops did not run; each result is what Claude Code answered to a host call. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[  28.9s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 9 of 9 checks

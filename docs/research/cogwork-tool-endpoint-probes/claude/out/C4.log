@@ -1,0 +1,58 @@
+[   0.0s] case C4, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-XfXQyK
+[   1.1s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.1s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.4s] c4-process-1 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] c4-process-1 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] c4-process-1 SPAWN pid=78167 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.4s] c4-process-1 > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] c4-process-1 < control_response mcp_call after 0.2 s: {"content":[{"type":"text","text":"{\"thread\":\"c4-thread\",\"mark\":\"wait\",\"changed\":true}"}]}
+[   1.5s] c4-process-1 > user "Reply with exactly: PONG"
+[   1.5s] c4-process-1 < system/init session=c80bd353-5ac9-4af4-8021-44f7c1c90379 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
+[   1.8s] c4-process-1 < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:03.278Z"}
+[   1.9s] c4-process-1 < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
+[   1.9s] c4-process-1 < result subtype=success is_error=true num_turns=1 duration_ms=376 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
+[   1.9s] c4-process-1 > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-4"}}
+[   1.9s] [daemon] POST /mcp -> 200
+[   1.9s] c4-process-1 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-4\",\"title\":\"The title of t-4\",\"calledBy\":\"c4-thread (claude)\"}"}]}
+[   1.9s] CHECK pass: the first call of process 1 ran (thread-mark) | {"thread":"c4-thread","mark":"wait","changed":true}
+[   1.9s] CHECK pass: the second call of process 1 ran, with the same entry (thread-read) | {"thread":"t-4","title":"The title of t-4","calledBy":"c4-thread (claude)"}
+[   1.9s] AGENT PART BLOCKED: the two calls are host calls with a refused turn between them, not two turns of the agent. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.4s] c4-process-1 THE CLAUDE CODE PROCESS ENDED code=1 signal=null
+[   2.4s] c4-process-1 THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.4s] c4-process-1 CLOSED: the process ended and the driver revoked its token
+[   2.4s] CHECK pass: the old token gets the HTTP status 401 after the process ended | {"status":401}
+[   2.4s] [daemon] POST /mcp -> 401
+[   2.4s] c4-process-2 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=c80bd353-5ac9-4af4-8021-44f7c1c90379 grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   2.4s] c4-process-2 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   2.4s] c4-process-2 SPAWN pid=78313 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --resume=c80bd353-5ac9-4af4-8021-44f7c1c90379 --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   2.4s] c4-process-2 > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-5"}}
+[   2.5s] [daemon] POST /mcp -> 400
+[   2.5s] [daemon] POST /mcp -> 200
+[   2.5s] [daemon] POST /mcp -> 200
+[   2.5s] [daemon] GET /mcp -> 405
+[   2.5s] [daemon] POST /mcp -> 200
+[   2.6s] [daemon] POST /mcp -> 200
+[   2.6s] c4-process-2 < control_response mcp_call after 0.1 s: {"content":[{"type":"text","text":"{\"thread\":\"t-5\",\"title\":\"The title of t-5\",\"calledBy\":\"c4-thread (claude)\"}"}]}
+[   2.6s] c4-process-2 > user "Reply with exactly: PONG"
+[   2.6s] c4-process-2 < system/init session=c80bd353-5ac9-4af4-8021-44f7c1c90379 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
+[   2.9s] c4-process-2 < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:04.338Z"}
+[   2.9s] c4-process-2 < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
+[   2.9s] c4-process-2 < result subtype=success is_error=true num_turns=1 duration_ms=285 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
+[   2.9s] CHECK pass: the new process with a new token and the same address called thread-read | {"thread":"t-5","title":"The title of t-5","calledBy":"c4-thread (claude)"}
+[   2.9s] CHECK pass: the new process resumed the same Claude session | {"first":"c80bd353-5ac9-4af4-8021-44f7c1c90379","second":"c80bd353-5ac9-4af4-8021-44f7c1c90379"}
+[   2.9s] AGENT PART BLOCKED: the agent of the resumed session did not show that it knows the first turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-mark","input":{"mark":"wait"},"handling":"ran","ok":true,"millis":1,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-read","input":{"thread":"t-4"},"handling":"ran","ok":true,"millis":1,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-2","tool":"thread-read","input":{"thread":"t-5"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.9s] CHECK pass: the Tool host recorded three calls of one thread from two processes
+[   3.3s] c4-process-2 THE CLAUDE CODE PROCESS ENDED code=1 signal=null
+[   3.3s] c4-process-2 THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   3.3s] c4-process-2 CLOSED: the process ended and the driver revoked its token
+[   3.3s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 6 of 6 checks

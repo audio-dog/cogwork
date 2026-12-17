@@ -1,0 +1,129 @@
+[   0.0s] case C9, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-7nIfhG
+[   0.9s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   0.9s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.2s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.2s] c9-a START thread=c9-thread-a permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.2s] c9-a ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.2s] c9-a SPAWN pid=81558 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.3s] [daemon] POST /mcp -> 400
+[   1.3s] [daemon] POST /mcp -> 200
+[   1.3s] [daemon] POST /mcp -> 200
+[   1.3s] [daemon] GET /mcp -> 405
+[   1.3s] [daemon] POST /mcp -> 200
+[   1.4s] c9-a mcpServerStatus() after 252 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.4s] c9-a > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":10}}
+[  11.4s] [daemon] POST /mcp -> 200
+[  11.4s] c9-a < control_response mcp_call after 10 s: {"content":[{"type":"text","text":"{\"waited\":10}"}]}
+[  11.4s] RECORD {"thread":"c9-thread-a","process":"c9-a","tool":"wait-seconds","input":{"seconds":10},"handling":"ran","ok":true,"millis":10008,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[  11.4s] CHECK pass: Claude Code (host call, no model turn) got the result of a call of 10 seconds | {"waited":10}
+[  11.9s] c9-a THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[  11.9s] c9-a CLOSED: the process ended and the driver revoked its token
+[  11.9s] c9-b START thread=c9-thread-b permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[  11.9s] c9-b ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[  11.9s] c9-b SPAWN pid=82483 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --debug --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize --debug-to-stderr
+[  11.9s] c9-b-checked START thread=c9-thread-b-checked permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[  11.9s] c9-b-checked ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[  11.9s] c9-b-checked SPAWN pid=82485 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[  11.9s] c9-c START thread=c9-thread-c permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[  11.9s] c9-c ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"},"timeout":600000}}
+[  11.9s] c9-c SPAWN pid=82486 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --debug --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize --debug-to-stderr
+[  12.1s] [daemon] POST /mcp -> 400
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.462Z [DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.462Z [DEBUG] [MCP] early start-up round for 1 configured server(s), before the first turn needs them
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.463Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.463Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.463Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.463Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] [daemon] GET /mcp -> 405
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.470Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.470Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":600000}
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.470Z [DEBUG] MCP server "cogwork": Initializing HTTP transport to http://127.0.0.1:47731/mcp
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.470Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.471Z [DEBUG] MCP server "cogwork": HTTP transport options: {"url":"http://127.0.0.1:47731/mcp","headers":{"User-Agent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","Accept-Encoding":"identity","Authorization":"[REDACTED]"},"hasAuthProvider":false,"timeoutMs":60000}
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.471Z [DEBUG] MCP server "cogwork": Starting connection with timeout of 30000ms
+[  12.1s] [daemon] POST /mcp -> 400
+[  12.1s] [daemon] POST /mcp -> 400
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.481Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 12ms
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.481Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[  12.1s] c9-c stderr 2026-12-17T21:02:29.481Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.482Z [DEBUG] MCP server "cogwork": Successfully connected (transport: http) in 12ms
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.482Z [DEBUG] MCP server "cogwork": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"hasResourceSubscribe":false,"serverVersion":{"name":"cogwork","version":"0.0.0"},"protocolEra":"legacy","negotiatedProtocolVersion":"2025-11-25"}
+[  12.1s] c9-b stderr 2026-12-17T21:02:29.482Z [DEBUG] [MCP] Server "cogwork" connected with subscribe=false
+[  12.1s] [daemon] GET /mcp -> 405
+[  12.1s] [daemon] GET /mcp -> 405
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.1s] [daemon] POST /mcp -> 200
+[  12.3s] c9-b-checked mcpServerStatus() after 347 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  12.3s] c9-c mcpServerStatus() after 365 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  12.3s] c9-b mcpServerStatus() after 365 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[  12.3s] c9-b > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":330}}
+[  12.3s] c9-b-checked > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":330},"check_permissions":true}
+[  12.3s] c9-c > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":330}}
+[  12.3s] c9-c stderr 2026-12-17T21:02:29.630Z [DEBUG] MCP server "cogwork": Calling MCP tool: wait-seconds
+[  12.3s] c9-b stderr 2026-12-17T21:02:29.630Z [DEBUG] MCP server "cogwork": Calling MCP tool: wait-seconds
+[  42.3s] c9-b stderr 2026-12-17T21:02:59.630Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (30s elapsed)
+[  42.3s] c9-c stderr 2026-12-17T21:02:59.631Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (30s elapsed)
+[  72.3s] c9-c stderr 2026-12-17T21:03:29.632Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (60s elapsed)
+[  72.3s] c9-b stderr 2026-12-17T21:03:29.632Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (60s elapsed)
+[  72.3s] c9-b stderr 2026-12-17T21:03:29.634Z [DEBUG] MCP server "cogwork": HTTP connection dropped after 60s uptime
+[  72.3s] c9-b stderr 2026-12-17T21:03:29.635Z [DEBUG] MCP server "cogwork": Connection error: The operation timed out.
+[  72.3s] c9-b stderr 2026-12-17T21:03:29.636Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' failed after 60s: The operation timed out.
+[  72.3s] [daemon] POST /mcp -> 499
+[  72.3s] c9-b < control_response mcp_call after 60 s: {"error":"The operation timed out."}
+[  72.3s] c9-b > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":1}}
+[  72.3s] [daemon] POST /mcp -> 499
+[  72.3s] c9-b-checked < control_response mcp_call after 60 s: {"error":"The operation timed out."}
+[  72.3s] c9-b-checked > control_request mcp_call {"tool":"mcp__cogwork__wait-seconds","arguments":{"seconds":1},"check_permissions":true}
+[  72.3s] c9-b stderr 2026-12-17T21:03:29.643Z [DEBUG] MCP server "cogwork": Calling MCP tool: wait-seconds
+[  73.3s] [daemon] POST /mcp -> 200
+[  73.3s] [daemon] POST /mcp -> 200
+[  73.3s] c9-b stderr 2026-12-17T21:03:30.648Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' completed successfully in 1s
+[  73.3s] c9-b < control_response mcp_call after 1 s: {"content":[{"type":"text","text":"{\"waited\":1}"}]}
+[  73.3s] FACT no timeout key (c9-b): what Claude Code answered after 60 s | The operation timed out.
+[  73.3s] CHECK pass: no timeout key (c9-b): the call of 330 seconds did not give a result | 60
+[  73.3s] CHECK pass: no timeout key (c9-b): the host call stopped near 60 seconds (`timeoutMs` in the debug line of the HTTP transport) | 60
+[  73.3s] CHECK pass: no timeout key (c9-b): the next call ran
+[  73.3s] c9-b-checked < control_response mcp_call after 1 s: {"content":[{"type":"text","text":"{\"waited\":1}"}]}
+[  73.3s] FACT no timeout key (c9-b-checked): what Claude Code answered after 60 s | The operation timed out.
+[  73.3s] CHECK pass: no timeout key (c9-b-checked): the call of 330 seconds did not give a result | 60
+[  73.3s] CHECK pass: no timeout key (c9-b-checked): the host call stopped near 60 seconds (`timeoutMs` in the debug line of the HTTP transport) | 60
+[  73.3s] CHECK pass: no timeout key (c9-b-checked): the next call ran
+[ 102.3s] c9-c stderr 2026-12-17T21:03:59.633Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (90s elapsed)
+[ 132.3s] c9-c stderr 2026-12-17T21:04:29.634Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (120s elapsed)
+[ 162.3s] c9-c stderr 2026-12-17T21:04:59.635Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (150s elapsed)
+[ 192.3s] c9-c stderr 2026-12-17T21:05:29.636Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (180s elapsed)
+[ 222.3s] c9-c stderr 2026-12-17T21:05:59.637Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (210s elapsed)
+[ 252.3s] c9-c stderr 2026-12-17T21:06:29.638Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (240s elapsed)
+[ 282.3s] c9-c stderr 2026-12-17T21:06:59.638Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (270s elapsed)
+[ 312.3s] c9-c stderr 2026-12-17T21:07:29.638Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (300s elapsed)
+[ 342.3s] c9-c stderr 2026-12-17T21:07:59.639Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' still running (330s elapsed)
+[ 342.3s] [daemon] POST /mcp -> 200
+[ 342.3s] c9-c stderr 2026-12-17T21:07:59.644Z [DEBUG] MCP server "cogwork": Tool 'wait-seconds' completed successfully in 5m 30s
+[ 342.3s] c9-c < control_response mcp_call after 330 s: {"content":[{"type":"text","text":"{\"waited\":330}"}]}
+[ 342.3s] RECORD {"thread":"c9-thread-c","process":"c9-c","tool":"wait-seconds","input":{"seconds":330},"handling":"ran","ok":true,"millis":330008,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[ 342.3s] CHECK pass: with the key timeout: 600000, Claude Code (host call, no model turn) got the result of a call of 330 seconds | {"text":"{\"waited\":330}","seconds":330}
+[ 352.3s] RECORD {"thread":"c9-thread-b","process":"c9-b","tool":"wait-seconds","input":{"seconds":1},"handling":"ran","ok":true,"millis":1000,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[ 352.3s] FACT c9-thread-b: the record of the call of 330 seconds, 340 s after its start | no record: the Tool did not run to its end
+[ 352.3s] FACT c9-thread-b: the call id and the _meta of each call | [{"seconds":1,"meta":{"progressToken":3}}]
+[ 352.3s] RECORD {"thread":"c9-thread-b-checked","process":"c9-b-checked","tool":"wait-seconds","input":{"seconds":1},"handling":"ran","ok":true,"millis":1000,"callId":"toolu_mcp_call_15d87ff8b11f4aec909f24cf210ba259","meta":{"progressToken":3,"claudecode/toolUseId":"toolu_mcp_call_15d87ff8b11f4aec909f24cf210ba259"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[ 352.3s] FACT c9-thread-b-checked: the record of the call of 330 seconds, 340 s after its start | no record: the Tool did not run to its end
+[ 352.3s] FACT c9-thread-b-checked: the call id and the _meta of each call | [{"seconds":1,"callId":"toolu_mcp_call_15d87ff8b11f4aec909f24cf210ba259","meta":{"progressToken":3,"claudecode/toolUseId":"toolu_mcp_call_15d87ff8b11f4aec909f24cf210ba259"}}]
+[ 352.3s] AGENT PART BLOCKED: what the agent receives and does after the limit, and the call id of its next call, did not run. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[ 352.3s] c9-c stderr 2026-12-17T21:08:09.637Z [DEBUG] MCP server "cogwork": HTTP connection closed after 340s (cleanly)
+[ 352.3s] c9-b stderr 2026-12-17T21:08:09.637Z [DEBUG] MCP server "cogwork": HTTP connection closed after 340s (with errors)
+[ 352.3s] c9-c stderr 2026-12-17T21:08:09.637Z [DEBUG] MCP server "cogwork": Cleared connection cache for reconnection
+[ 352.3s] c9-b stderr 2026-12-17T21:08:09.638Z [DEBUG] MCP server "cogwork": Cleared connection cache for reconnection
+[ 352.6s] c9-b THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[ 352.6s] c9-b CLOSED: the process ended and the driver revoked its token
+[ 352.6s] c9-b-checked THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[ 352.6s] c9-b-checked CLOSED: the process ended and the driver revoked its token
+[ 352.6s] c9-c THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[ 352.6s] c9-c CLOSED: the process ended and the driver revoked its token
+[ 352.6s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 8 of 8 checks

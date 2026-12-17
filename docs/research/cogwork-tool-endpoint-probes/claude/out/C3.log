@@ -1,0 +1,53 @@
+[   0.0s] case C3, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-wUmbgu
+[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.3s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.3s] c3-owes-result START thread=c3-thread-result permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write","result"]
+[   1.3s] c3-owes-result ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.3s] c3-owes-result SPAWN pid=77637 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.3s] c3-plain START thread=c3-thread-plain permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.3s] c3-plain ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.3s] c3-plain SPAWN pid=77639 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.6s] c3-owes-result mcpServerStatus() after 299 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write","result"]}
+[   1.6s] c3-plain mcpServerStatus() after 299 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.6s] CHECK pass: Claude Code lists result for the thread that owes a result | ["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write","result"]
+[   1.6s] CHECK pass: Claude Code lists no result for the second thread | ["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.6s] c3-owes-result > user "Call no tool. Write the exact name of each tool that you have whose name starts with mcp__cogwork__, one name on each line, and nothing else."
+[   1.6s] c3-plain > user "Call no tool. Write the exact name of each tool that you have whose name starts with mcp__cogwork__, one name on each line, and nothing else."
+[   1.6s] c3-owes-result < system/init session=1afe861a-2f3d-4781-b3e7-f166c99064ba model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__result","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
+[   1.6s] c3-plain < system/init session=d0471ead-c918-4568-98c9-c0528ecb31cf model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
+[   1.8s] c3-plain < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:00.385Z"}
+[   1.9s] c3-owes-result < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:00.399Z"}
+[   1.9s] c3-plain < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
+[   1.9s] c3-plain < result subtype=success is_error=true num_turns=1 duration_ms=321 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
+[   2.0s] c3-owes-result < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
+[   2.0s] c3-owes-result < result subtype=success is_error=true num_turns=1 duration_ms=346 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
+[   2.0s] FACT the thread that owes a result: the init frame | ["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__result","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"]
+[   2.0s] FACT the thread that owes no result: the init frame | ["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"]
+[   2.0s] CHECK pass: the init frame of the thread that owes a result has mcp__cogwork__result
+[   2.0s] CHECK pass: the init frame of the second thread has no mcp__cogwork__result
+[   2.0s] CHECK pass: no Claude thread lists ask-person
+[   2.0s] AGENT PART BLOCKED: the agents did not name their tools; the init frame of each refused turn has the names. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.0s] c3-plain > control_request mcp_call {"tool":"mcp__cogwork__result","arguments":{"value":"x"}}
+[   2.0s] [daemon] POST /mcp -> 200
+[   2.0s] c3-plain < control_response mcp_call after 0 s: {"error":"{\"reason\":\"not-found\",\"cause\":\"This thread has no Tool with the name result.\",\"reached\":\"The Tool did not run.\"}"}
+[   2.0s] FACT the second thread, asked to call result: what Claude Code (host call, no model turn) got | {"ok":false,"text":"{\"reason\":\"not-found\",\"cause\":\"This thread has no Tool with the name result.\",\"reached\":\"The Tool did not run.\"}"}
+[   2.0s] RECORD {"thread":"c3-thread-plain","process":"c3-plain","tool":"result","input":{"value":"x"},"handling":"not-listed","ok":false,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.0s] CHECK pass: result did not run for the second thread
+[   2.5s] c3-plain THE CLAUDE CODE PROCESS ENDED code=1 signal=null
+[   2.5s] c3-plain THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.5s] c3-plain CLOSED: the process ended and the driver revoked its token
+[   2.5s] c3-owes-result THE CLAUDE CODE PROCESS ENDED code=1 signal=null
+[   2.5s] c3-owes-result THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.5s] c3-owes-result CLOSED: the process ended and the driver revoked its token
+[   2.5s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 6 of 6 checks

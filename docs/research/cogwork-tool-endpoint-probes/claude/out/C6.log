@@ -1,0 +1,27 @@
+[   0.0s] case C6, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-8yBEUY
+[   1.1s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.1s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.4s] c6-host START thread=c6-host-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] c6-host ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] c6-host SPAWN pid=78870 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.6s] [daemon] POST /mcp -> 400
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] GET /mcp -> 405
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.7s] c6-host mcpServerStatus() after 270 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.7s] c6-host > control_request mcp_call {"tool":"mcp__cogwork__fail-with-retry","arguments":{},"soft_error_result":true}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c6-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"rate-limited\",\"cause\":\"GitHub refused the request: the rate limit of the installation is used up.\",\"reached\":\"Nothing changed. The pull request has no new comment.\",\"retryAfterSeconds\":120}"}],"isError":true}
+[   1.7s] c6-host > control_request mcp_call {"tool":"mcp__cogwork__fail-with-retry","arguments":{}}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c6-host < control_response mcp_call after 0 s: {"error":"{\"reason\":\"rate-limited\",\"cause\":\"GitHub refused the request: the rate limit of the installation is used up.\",\"reached\":\"Nothing changed. The pull request has no new comment.\",\"retryAfterSeconds\":120}"}
+[   1.7s] CHECK pass: the failure has isError, and it is text only: the JSON with the reason and the retry time | {"content":[{"type":"text","text":"{\"reason\":\"rate-limited\",\"cause\":\"GitHub refused the request: the rate limit of the installation is used up.\",\"reached\":\"Nothing changed. The pull request has no new comment.\",\"retryAfterSeconds\":120}"}],"isError":true}
+[   1.7s] CHECK pass: with no soft_error_result, the host call fails with the text of the failure | {"reason":"rate-limited","cause":"GitHub refused the request: the rate limit of the installation is used up.","reached":"Nothing changed. The pull request has no new comment.","retryAfterSeconds":120}
+[   1.7s] RECORD {"thread":"c6-host-thread","process":"c6-host","tool":"fail-with-retry","input":{},"handling":"ran","ok":false,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.7s] RECORD {"thread":"c6-host-thread","process":"c6-host","tool":"fail-with-retry","input":{},"handling":"ran","ok":false,"millis":1,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   2.1s] c6-host THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.1s] c6-host CLOSED: the process ended and the driver revoked its token
+[   2.1s] AGENT PART BLOCKED: what the agent receives for a Tool failure, and if it reads the reason and the retry time, did not run. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.1s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 2 of 2 checks

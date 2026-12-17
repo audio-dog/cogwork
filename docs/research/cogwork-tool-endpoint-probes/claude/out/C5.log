@@ -1,0 +1,39 @@
+[   0.0s] case C5, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-Sa7YP5
+[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.4s] c5-host START thread=c5-host-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.4s] c5-host ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.4s] c5-host SPAWN pid=78370 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.5s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.6s] c5-host mcpServerStatus() after 254 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"},"soft_error_result":true}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"}}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c5-host < control_response mcp_call after 0 s: {"error":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}
+[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait","extra":1},"soft_error_result":true}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"}]}"}],"isError":true}
+[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{},"soft_error_result":true}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Missing key\"}]}"}],"isError":true}
+[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":1,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"wait","extra":1},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":4},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":5},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] CHECK pass: Claude Code sent each wrong call: it does not check the input against the JSON Schema (host call) | ["wrong-input","wrong-input","wrong-input","wrong-input"]
+[   1.6s] CHECK pass: the result of the wrong call has isError, and it is text only: the JSON of the Tool failure | {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+[   1.6s] CHECK pass: with no soft_error_result, the host call fails with the text of the result | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]}
+[   1.6s] CHECK pass: an excess property gives an issue with the path of the property | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"}]}
+[   1.6s] FACT a call with no mark: the issues | [{"path":["mark"],"message":"Missing key"}]
+[   1.6s] CHECK pass: no wrong call set a mark | {}
+[   2.2s] c5-host THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.2s] c5-host CLOSED: the process ended and the driver revoked its token
+[   2.2s] AGENT PART BLOCKED: what the agent receives for wrong input, and the corrected call in the same turn, did not run. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   2.2s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 5 of 5 checks

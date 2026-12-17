@@ -1,0 +1,44 @@
+[   0.0s] case C8, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-VXoh5T
+[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   1.3s] [daemon] LISTENING http://127.0.0.1:47731
+[   1.3s] c8 START thread=c8-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.3s] c8 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.3s] c8 SPAWN pid=81104 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.4s] [daemon] POST /mcp -> 400
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.5s] [daemon] GET /mcp -> 405
+[   1.5s] [daemon] POST /mcp -> 200
+[   1.6s] c8 mcpServerStatus() after 254 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.6s] c8 > control_request mcp_call {"tool":"mcp__cogwork__thread-start","arguments":{"prompt":"one"},"check_permissions":true}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c8 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"started\":\"thread-1\",\"startedBy\":\"c8-thread\",\"threadsStarted\":1}"}]}
+[   1.6s] RECORD {"thread":"c8-thread","process":"c8","tool":"thread-start","input":{"prompt":"one"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] CHECK pass: Claude Code (host call, no model turn) called thread-start | {"started":"thread-1","startedBy":"c8-thread","threadsStarted":1}
+[   1.6s] FACT the `_meta` of the tools/call request | {"progressToken":2,"claudecode/toolUseId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e"}
+[   1.6s] FACT a key of _meta: progressToken | 2
+[   1.6s] FACT a key of _meta: claudecode/toolUseId | toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e
+[   1.6s] CHECK pass: the `_meta` has claudecode/toolUseId, and the Tool host reads it as the call id | toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e
+[   1.6s] c8 > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-8"}}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c8 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-8\",\"title\":\"The title of t-8\",\"calledBy\":\"c8-thread (claude)\"}"}]}
+[   1.6s] FACT a host call with no check_permissions: the `_meta` | {"progressToken":3}
+[   1.6s] CHECK pass: the plain host call ran
+[   1.6s] AGENT PART BLOCKED: the `_meta` of a call of the model was not captured; the id here is the id of a host call. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] RECORD {"thread":"c8-thread","process":"c8","tool":"thread-start","input":{"prompt":"one"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] RECORD {"thread":"c8-thread","process":"c8","tool":"thread-read","input":{"thread":"t-8"},"handling":"ran","ok":true,"millis":1,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.6s] RECORD {"thread":"c8-thread","process":"c8","tool":"thread-start","input":{"prompt":"one"},"handling":"repeated","ok":true,"millis":0,"callId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e"},"protocolVersion":"2025-11-25","client":"scripted-repeat 0.0.0"}
+[   1.6s] CHECK pass: the second call with the same `_meta` got the first result | {"content":[{"type":"text","text":"{\"started\":\"thread-1\",\"startedBy\":\"c8-thread\",\"threadsStarted\":1}"}],"isError":false}
+[   1.6s] CHECK pass: `state.started` did not grow | {"before":["thread-1"],"after":["thread-1"]}
+[   1.6s] CHECK pass: the Tool host recorded the second call with the handling `repeated` | [["thread-start","ran","claude-code 2.1.351"],["thread-read","ran","claude-code 2.1.351"],["thread-start","repeated","scripted-repeat 0.0.0"]]
+[   1.6s] c8 > control_request mcp_call {"tool":"mcp__cogwork__thread-start","arguments":{"prompt":"two"},"check_permissions":true}
+[   1.6s] [daemon] POST /mcp -> 200
+[   1.6s] c8 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"started\":\"thread-2\",\"startedBy\":\"c8-thread\",\"threadsStarted\":2}"}]}
+[   1.6s] CHECK pass: a new call has a new call id and starts one more thing | {"first":"toolu_mcp_call_9218d889476e4a7989f2a388fe320e9e","second":"toolu_mcp_call_d27765ca9a964085b37409b266ce9297","started":["thread-1","thread-2"]}
+[   2.1s] c8 THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   2.1s] c8 CLOSED: the process ended and the driver revoked its token
+[   2.1s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 7 of 7 checks
