@@ -7,9 +7,9 @@ import * as Atom from "effect/reactivity/Atom";
 import { type Thread, threads } from "../components/layout-prototype-data";
 import type { GroupBy } from "../components/layout-prototype-sidebar-views";
 
-export type Surface = "chat" | "attention" | "runs" | "workflows";
+export type Surface = "chat" | "workflows";
 
-const surfaces: ReadonlyArray<Surface> = ["chat", "attention", "runs", "workflows"];
+const surfaces: ReadonlyArray<Surface> = ["chat", "workflows"];
 
 /** The surface that the search param of the route names. A value that is not a surface is the chat. */
 export const surfaceOf = (value: string | undefined): Surface =>

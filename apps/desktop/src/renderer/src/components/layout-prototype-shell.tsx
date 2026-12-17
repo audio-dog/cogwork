@@ -1,6 +1,7 @@
 // PROTOTYPE — throwaway. The shell of the app with the chat as the home screen (wayfinder ticket
-// #1535): the chat shell of t3code, and one Workflows page for the AFK system. The maintainer chose
-// this layout from three.
+// #1535): the chat shell of t3code, and one Workflows page. The maintainer chose this layout from
+// three. After the Workflow editor prototype (ticket #1536) the page has only the Workflows: the
+// Runs go to the main view, where a person finds them with filters.
 // Delete this file with the other layout-prototype files.
 
 import "./layout-prototype.css";
@@ -13,7 +14,6 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "@cogwork/ui/components/sidebar";
-import { Tabs, TabsList, TabsTrigger } from "@cogwork/ui/components/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
 import { useTimeoutEffect } from "@react-hookz/web";
@@ -27,29 +27,18 @@ import {
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import type { Surface } from "../store/layout-prototype";
 import { HistoryNav } from "./history-nav";
-import { ChatPrototypeBar, PrototypeBar } from "./layout-prototype-bar";
+import { ChatPrototypeBar } from "./layout-prototype-bar";
 import { ChatSessionProvider } from "./layout-prototype-chat-provider";
 import { usePrototype } from "./layout-prototype-context";
-import { attentionThreads, runThreads } from "./layout-prototype-data";
-import {
-  AttentionList,
-  PanelControls,
-  RightPanel,
-  RunList,
-  ThreadBody,
-  ThreadBreadcrumb,
-} from "./layout-prototype-parts";
+import { PanelControls, RightPanel, ThreadBody, ThreadBreadcrumb } from "./layout-prototype-parts";
 import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { SidebarResizeHandle, useSidebarWidth } from "./sidebar-resize";
 import { WorkflowEditorPrototype } from "./workflow-editor-prototype";
+import { WorkflowEditorBar } from "./workflow-editor-prototype-bar";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 import { WorkflowList } from "./workflow-editor-prototype-list";
-
-const runAttentionThreads = attentionThreads.filter((thread) => thread.run);
-const firstRunId = runThreads[0].id;
 
 function SidebarToggle() {
   return (
@@ -196,10 +185,6 @@ function UndoNotice() {
 
 function ChatSidebar() {
   const { actions } = usePrototype();
-  const openWorkflowsPage = () => {
-    actions.openThread(runAttentionThreads[0]?.id ?? firstRunId);
-    actions.showSurface("attention");
-  };
   return (
     <Sidebar collapsible="offcanvas">
       <BrandHeader />
@@ -207,7 +192,7 @@ function ChatSidebar() {
       <ThreadList />
       <SidebarFooter className="flex-row items-center gap-1 pt-1">
         <SettingsIconLink />
-        <IconLink label="Workflows" count={runAttentionThreads.length} onClick={openWorkflowsPage}>
+        <IconLink label="Workflows" onClick={() => actions.showSurface("workflows")}>
           <RiNodeTree />
         </IconLink>
         <IconLink label="Usage">
@@ -219,27 +204,13 @@ function ChatSidebar() {
   );
 }
 
-const workflowsPageTabs: ReadonlyArray<{ readonly key: Surface; readonly label: string }> = [
-  { key: "attention", label: "Needs you" },
-  { key: "runs", label: "All runs" },
-  { key: "workflows", label: "Definitions" },
-];
-
-function WorkflowsPageList() {
-  const { state } = usePrototype();
-  if (state.surface === "workflows") return <WorkflowList />;
-  if (state.surface === "runs") return <RunList />;
-  return <AttentionList rows={runAttentionThreads} />;
-}
-
 /**
  * Variant D of the Workflow editor has three columns: the list, the editor, and the conversation.
  * Its list is thus only as wide as the names need.
  */
 function WorkflowsPageListColumn() {
-  const { state } = usePrototype();
-  const { state: editor } = useWorkflowEditor();
-  const narrow = state.surface === "workflows" && editor.variant === "D";
+  const { state } = useWorkflowEditor();
+  const narrow = state.variant === "D";
   return (
     <div
       className={cn(
@@ -248,29 +219,13 @@ function WorkflowsPageListColumn() {
         !narrow && "w-[42%] max-w-[620px] min-w-[340px]",
       )}
     >
-      <WorkflowsPageList />
+      <WorkflowList />
     </div>
   );
 }
 
-/** t3code opens the thread of a workflow step in a pane beside the list, with a link to the full thread. */
-function RunThreadPane() {
-  const { actions } = usePrototype();
-  return (
-    <OpenThreadSession>
-      <div className="flex h-10 shrink-0 items-center gap-2 border-b px-3">
-        <ThreadBreadcrumb />
-        <Button size="xs" variant="outline" className="ml-auto" onClick={() => actions.showSurface("chat")}>
-          Open thread
-        </Button>
-      </div>
-      <ThreadBody />
-    </OpenThreadSession>
-  );
-}
-
 function WorkflowsPage() {
-  const { state, actions } = usePrototype();
+  const { actions } = usePrototype();
   return (
     <SidebarInset className="h-svh overflow-hidden">
       <TopBar className="border-b pl-(--workspace-titlebar-content-left)">
@@ -284,27 +239,14 @@ function WorkflowsPage() {
           Back
         </Button>
         <span className="text-sm font-medium">Workflows</span>
-        <Tabs
-          value={state.surface}
-          onValueChange={actions.showSurface}
-          className="[-webkit-app-region:no-drag]"
-        >
-          <TabsList>
-            {workflowsPageTabs.map((tab) => (
-              <TabsTrigger key={tab.key} value={tab.key}>
-                {tab.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
       </TopBar>
       <div className="flex min-h-0 flex-1">
         <WorkflowsPageListColumn />
         <div className="flex min-w-0 flex-1 flex-col">
-          {state.surface === "workflows" ? <WorkflowEditorPrototype /> : <RunThreadPane />}
+          <WorkflowEditorPrototype />
         </div>
       </div>
-      <PrototypeBar />
+      <WorkflowEditorBar />
     </SidebarInset>
   );
 }

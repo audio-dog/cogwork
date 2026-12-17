@@ -23,9 +23,7 @@ import { WorkflowEditorProvider } from "../components/workflow-editor-prototype-
 // the default for a value that it does not know (`surfaceOf`, `editorVariantOf`).
 const PrototypeSearch = Schema.Struct({
   surface: Schema.optionalKey(
-    Schema.Literals(["chat", "attention", "runs", "workflows"]).pipe(
-      Schema.catchDecoding(() => Effect.succeedNone),
-    ),
+    Schema.Literals(["chat", "workflows"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
   ),
   editor: Schema.optionalKey(
     Schema.Literals(["A", "B", "C", "D"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),

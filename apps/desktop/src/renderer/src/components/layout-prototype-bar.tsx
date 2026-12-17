@@ -17,10 +17,8 @@ import { RiAlarmWarningLine, RiPlayLine } from "@remixicon/react";
 import { useChatSession } from "./layout-prototype-chat-context";
 import { useAddedNotices } from "./layout-prototype-chat-provider";
 import type { NoticeKind } from "./layout-prototype-chat-scripts";
-import { usePrototype } from "./layout-prototype-context";
 import { ToolCallVisibilityMenu } from "./layout-prototype-work-log";
 import { PrototypeNotes, PrototypeSwitcher } from "./prototype-switcher";
-import { WorkflowEditorBar } from "./workflow-editor-prototype-bar";
 
 function NoteRow({ label, children }: { label: string; children: string }) {
   return (
@@ -35,18 +33,10 @@ function LayoutNotes() {
   return (
     <PrototypeNotes title="Chat shell, Workflows page">
       <dl className="flex flex-col gap-2">
-        <NoteRow label="Feed">
-          The All runs tab of a Workflows page. The thread sidebar is not on that page, as in t3code.
+        <NoteRow label="Runs">
+          In the main view, where a person finds them with filters. This prototype does not show them yet.
         </NoteRow>
-        <NoteRow label="Attention">
-          The Needs you tab of the Workflows page, for Runs only. A chat thread that waits shows only on its
-          row.
-        </NoteRow>
-        <NoteRow label="Workflows">The Definitions tab of the Workflows page.</NoteRow>
-        <NoteRow label="Thread of a Run">
-          Opens in a pane beside the list of Runs. It goes into the sidebar only after a person sends a
-          message in it or pins it (CM-A3).
-        </NoteRow>
+        <NoteRow label="Workflows">A page with only the Workflows and their editor.</NoteRow>
         <NoteRow label="Side panel">
           Belongs to the thread. The controls are at the right of the header, and the tabs are at the top.
         </NoteRow>
@@ -124,17 +114,6 @@ export function ChatPrototypeBar() {
       <PlayNextTurn />
       <NoticesMenu />
       <ToolCallVisibilityMenu />
-      <LayoutNotes />
-    </PrototypeSwitcher>
-  );
-}
-
-/** The bar of the Workflows page. The Definitions tab has the bar of the Workflow editor. */
-export function PrototypeBar() {
-  const { state } = usePrototype();
-  if (state.surface === "workflows") return <WorkflowEditorBar />;
-  return (
-    <PrototypeSwitcher>
       <LayoutNotes />
     </PrototypeSwitcher>
   );
