@@ -1,0 +1,353 @@
+{
+  "label": "no-settings",
+  "cli": "/Users/<user>/.local/bin/claude",
+  "sdk": "0.3.349",
+  "steps": [
+    {
+      "name": "initialize",
+      "startedAtMs": 19,
+      "tookMs": 569,
+      "ok": true,
+      "value": {
+        "account": {
+          "email": "<redacted>",
+          "organization": "<redacted>",
+          "subscriptionType": "Claude Enterprise",
+          "apiProvider": "firstParty"
+        },
+        "models": [
+          "default",
+          "opus",
+          "claude-opus-5",
+          "sonnet",
+          "claude-sonnet-5",
+          "fable",
+          "claude-fable-5-1",
+          "haiku",
+          "claude-haiku-4-5-20251001",
+          "claude-fable-5",
+          "claude-opus-4-8",
+          "claude-opus-4-7",
+          "claude-opus-4-6",
+          "claude-sonnet-4-6"
+        ],
+        "keys": [
+          "commands",
+          "agents",
+          "output_style",
+          "available_output_styles",
+          "user_output_styles_dir",
+          "models",
+          "account",
+          "pid",
+          "claude_code_version",
+          "current_permission_mode",
+          "hook_on_failure_supported",
+          "hooks_when_unanswered_kept",
+          "other_hook_ask_outranks_host",
+          "feedback_mode",
+          "analytics_disabled",
+          "sandbox_enabled",
+          "remote_control_auto_enable",
+          "remote_control_auto_connect_default",
+          "remote_control_available",
+          "remote_control_auto_on_by_default",
+          "ide_rc_auto_enable_gate",
+          "fast_mode_state",
+          "fast_mode_disabled_reason",
+          "session_state",
+          "capabilities",
+          "stored_login_organization_uuid",
+          "work_in_flight"
+        ]
+      }
+    },
+    {
+      "name": "memory after initialize",
+      "startedAtMs": 588,
+      "tookMs": 62,
+      "ok": true,
+      "value": [
+        {
+          "pid": 51686,
+          "rssMb": 125,
+          "comm": "claude"
+        }
+      ]
+    },
+    {
+      "name": "get_usage, first",
+      "startedAtMs": 650,
+      "tookMs": 4,
+      "ok": true,
+      "value": {
+        "session": {
+          "total_cost_usd": 0,
+          "total_api_duration_ms": 0,
+          "total_duration_ms": 502,
+          "total_lines_added": 0,
+          "total_lines_removed": 0,
+          "model_usage": {}
+        },
+        "subscription_type": "enterprise",
+        "rate_limits_available": true,
+        "rate_limits": {
+          "five_hour": null,
+          "seven_day": null,
+          "seven_day_oauth_apps": null,
+          "seven_day_opus": null,
+          "seven_day_sonnet": null,
+          "cinder_cove": null,
+          "wattle_ember": null,
+          "extra_usage": {
+            "is_enabled": true,
+            "monthly_limit": "<removed>",
+            "used_credits": "<removed>",
+            "utilization": 100,
+            "currency": "USD",
+            "disabled_reason": null,
+            "decimal_places": 2,
+            "user_disabled": false,
+            "spend_limit_reached": false,
+            "credits_can_pay": "unknown",
+            "credits_ever_enabled": true,
+            "daily": null,
+            "weekly": null
+          },
+          "limits": [],
+          "seven_day_cowork": null,
+          "seven_day_omelette": null,
+          "tangelo": null,
+          "iguana_necktie": null,
+          "omelette_promotional": null,
+          "nimbus_quill": null,
+          "copper_kite": null,
+          "brass_thimble": null,
+          "harbor_lantern": null,
+          "maple_sundial": null,
+          "promo_credits": null,
+          "earned_allowance": {
+            "label": "High-usage allowance",
+            "free_dollars": "<removed>",
+            "free_percent": "<removed>",
+            "monthly_limit": "<removed>",
+            "free_past_limit_dollars": "<removed>"
+          },
+          "amber_ladder": null,
+          "granite_teacup": null,
+          "amber_cistern": null,
+          "amber_cistern_offer": null,
+          "juniper_tide": null,
+          "cedar_ember": null,
+          "starry_waterfall": null,
+          "amber_gauge": null,
+          "pace": null,
+          "indicator": null,
+          "message_limit": null,
+          "usage_scopes": null,
+          "meter": {
+            "show_from": 70,
+            "warning": 75,
+            "critical": 90
+          },
+          "spend": {
+            "used": {
+              "amount_minor": "<removed>",
+              "currency": "USD",
+              "exponent": 2
+            },
+            "limit": {
+              "amount_minor": "<removed>",
+              "currency": "USD",
+              "exponent": 2
+            },
+            "percent": 100,
+            "severity": "critical",
+            "enabled": true,
+            "disabled_reason": null,
+            "cap": {
+              "money": null,
+              "credits": {
+                "amount_minor": "<removed>",
+                "exponent": 2
+              }
+            },
+            "balance": null,
+            "auto_reload": null,
+            "disclaimer": "Usage credits cover you when you hit your plan limits. [Learn more](https://support.claude.com/articles/12429409)",
+            "can_purchase_credits": false,
+            "can_toggle": false,
+            "spent": {
+              "money": null,
+              "credits": {
+                "amount_minor": "<removed>",
+                "exponent": 2
+              }
+            },
+            "newest_in_app_pack": null
+          },
+          "member_dashboard_available": true,
+          "usage_credits_settings_path": null,
+          "seven_day_breakdown": null,
+          "weekly_scoped_shares": null
+        },
+        "behaviors": null
+      }
+    },
+    {
+      "name": "get_usage, second",
+      "startedAtMs": 654,
+      "tookMs": 0,
+      "ok": true,
+      "value": {
+        "session": {
+          "total_cost_usd": 0,
+          "total_api_duration_ms": 0,
+          "total_duration_ms": 504,
+          "total_lines_added": 0,
+          "total_lines_removed": 0,
+          "model_usage": {}
+        },
+        "subscription_type": "enterprise",
+        "rate_limits_available": true,
+        "rate_limits": {
+          "five_hour": null,
+          "seven_day": null,
+          "seven_day_oauth_apps": null,
+          "seven_day_opus": null,
+          "seven_day_sonnet": null,
+          "cinder_cove": null,
+          "wattle_ember": null,
+          "extra_usage": {
+            "is_enabled": true,
+            "monthly_limit": "<removed>",
+            "used_credits": "<removed>",
+            "utilization": 100,
+            "currency": "USD",
+            "disabled_reason": null,
+            "decimal_places": 2,
+            "user_disabled": false,
+            "spend_limit_reached": false,
+            "credits_can_pay": "unknown",
+            "credits_ever_enabled": true,
+            "daily": null,
+            "weekly": null
+          },
+          "limits": [],
+          "seven_day_cowork": null,
+          "seven_day_omelette": null,
+          "tangelo": null,
+          "iguana_necktie": null,
+          "omelette_promotional": null,
+          "nimbus_quill": null,
+          "copper_kite": null,
+          "brass_thimble": null,
+          "harbor_lantern": null,
+          "maple_sundial": null,
+          "promo_credits": null,
+          "earned_allowance": {
+            "label": "High-usage allowance",
+            "free_dollars": "<removed>",
+            "free_percent": "<removed>",
+            "monthly_limit": "<removed>",
+            "free_past_limit_dollars": "<removed>"
+          },
+          "amber_ladder": null,
+          "granite_teacup": null,
+          "amber_cistern": null,
+          "amber_cistern_offer": null,
+          "juniper_tide": null,
+          "cedar_ember": null,
+          "starry_waterfall": null,
+          "amber_gauge": null,
+          "pace": null,
+          "indicator": null,
+          "message_limit": null,
+          "usage_scopes": null,
+          "meter": {
+            "show_from": 70,
+            "warning": 75,
+            "critical": 90
+          },
+          "spend": {
+            "used": {
+              "amount_minor": "<removed>",
+              "currency": "USD",
+              "exponent": 2
+            },
+            "limit": {
+              "amount_minor": "<removed>",
+              "currency": "USD",
+              "exponent": 2
+            },
+            "percent": 100,
+            "severity": "critical",
+            "enabled": true,
+            "disabled_reason": null,
+            "cap": {
+              "money": null,
+              "credits": {
+                "amount_minor": "<removed>",
+                "exponent": 2
+              }
+            },
+            "balance": null,
+            "auto_reload": null,
+            "disclaimer": "Usage credits cover you when you hit your plan limits. [Learn more](https://support.claude.com/articles/12429409)",
+            "can_purchase_credits": false,
+            "can_toggle": false,
+            "spent": {
+              "money": null,
+              "credits": {
+                "amount_minor": "<removed>",
+                "exponent": 2
+              }
+            },
+            "newest_in_app_pack": null
+          },
+          "member_dashboard_available": true,
+          "usage_credits_settings_path": null,
+          "seven_day_breakdown": null,
+          "weekly_scoped_shares": null
+        },
+        "behaviors": null
+      }
+    },
+    {
+      "name": "memory after the reads",
+      "startedAtMs": 654,
+      "tookMs": 57,
+      "ok": true,
+      "value": [
+        {
+          "pid": 51686,
+          "rssMb": 130,
+          "comm": "claude"
+        }
+      ]
+    },
+    {
+      "name": "same usage before and after",
+      "startedAtMs": 711,
+      "tookMs": 16,
+      "ok": true,
+      "value": {
+        "sameRateLimits": true,
+        "sessionCostUsd": 0,
+        "sessionModels": []
+      }
+    },
+    {
+      "name": "close",
+      "startedAtMs": 727,
+      "tookMs": 601,
+      "ok": true,
+      "value": {
+        "messagesSeen": 0
+      }
+    }
+  ],
+  "messages": [],
+  "stderr": [],
+  "totalMs": 1328
+}

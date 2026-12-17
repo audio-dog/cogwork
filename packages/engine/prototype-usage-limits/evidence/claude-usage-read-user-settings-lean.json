@@ -1,0 +1,147 @@
+{
+  "label": "user-settings-lean",
+  "cli": "/Users/<user>/.local/bin/claude",
+  "sdk": "0.3.349",
+  "steps": [
+    {
+      "name": "initialize",
+      "startedAtMs": 12,
+      "tookMs": 159,
+      "ok": true,
+      "value": {
+        "account": {
+          "tokenSource": "ANTHROPIC_AUTH_TOKEN",
+          "apiProvider": "firstParty"
+        },
+        "models": [
+          "default",
+          "<gateway model>",
+          "<gateway model>",
+          "<gateway model>",
+          "<gateway model>",
+          "<gateway model>",
+          "claude-fable-5-2[1m]",
+          "claude-sonnet-5-5[1m]",
+          "claude-opus-5-5[1m]"
+        ],
+        "keys": [
+          "commands",
+          "agents",
+          "output_style",
+          "available_output_styles",
+          "user_output_styles_dir",
+          "models",
+          "account",
+          "pid",
+          "claude_code_version",
+          "current_permission_mode",
+          "hook_on_failure_supported",
+          "hooks_when_unanswered_kept",
+          "other_hook_ask_outranks_host",
+          "feedback_mode",
+          "analytics_disabled",
+          "sandbox_enabled",
+          "remote_control_auto_enable",
+          "remote_control_auto_connect_default",
+          "remote_control_available",
+          "remote_control_auto_on_by_default",
+          "ide_rc_auto_enable_gate",
+          "fast_mode_state",
+          "fast_mode_disabled_reason",
+          "session_state",
+          "capabilities",
+          "work_in_flight"
+        ]
+      }
+    },
+    {
+      "name": "memory after initialize",
+      "startedAtMs": 171,
+      "tookMs": 62,
+      "ok": true,
+      "value": [
+        {
+          "pid": 51872,
+          "rssMb": 126,
+          "comm": "claude"
+        }
+      ]
+    },
+    {
+      "name": "get_usage, first",
+      "startedAtMs": 233,
+      "tookMs": 1,
+      "ok": true,
+      "value": {
+        "session": {
+          "total_cost_usd": 0,
+          "total_api_duration_ms": 0,
+          "total_duration_ms": 201,
+          "total_lines_added": 0,
+          "total_lines_removed": 0,
+          "model_usage": {}
+        },
+        "subscription_type": null,
+        "rate_limits_available": false,
+        "rate_limits": null,
+        "behaviors": null
+      }
+    },
+    {
+      "name": "get_usage, second",
+      "startedAtMs": 234,
+      "tookMs": 1,
+      "ok": true,
+      "value": {
+        "session": {
+          "total_cost_usd": 0,
+          "total_api_duration_ms": 0,
+          "total_duration_ms": 202,
+          "total_lines_added": 0,
+          "total_lines_removed": 0,
+          "model_usage": {}
+        },
+        "subscription_type": null,
+        "rate_limits_available": false,
+        "rate_limits": null,
+        "behaviors": null
+      }
+    },
+    {
+      "name": "memory after the reads",
+      "startedAtMs": 235,
+      "tookMs": 52,
+      "ok": true,
+      "value": [
+        {
+          "pid": 51872,
+          "rssMb": 128,
+          "comm": "claude"
+        }
+      ]
+    },
+    {
+      "name": "same usage before and after",
+      "startedAtMs": 287,
+      "tookMs": 0,
+      "ok": true,
+      "value": {
+        "sameRateLimits": true,
+        "sessionCostUsd": 0,
+        "sessionModels": []
+      }
+    },
+    {
+      "name": "close",
+      "startedAtMs": 287,
+      "tookMs": 8,
+      "ok": true,
+      "value": {
+        "messagesSeen": 0
+      }
+    }
+  ],
+  "messages": [],
+  "stderr": [],
+  "totalMs": 295
+}
