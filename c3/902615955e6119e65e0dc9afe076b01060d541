@@ -1,0 +1,24 @@
+packages/engine/prototype-usage-limits/evidence/cursor-usage-read-not-valid.json
+  s_b6b886dac5107d::t_55fedc4812720c 1-40
+packages/engine/prototype-usage-limits/cursor-usage-read.mjs
+  s_b6b886dac5107d::t_15196b0db4079b 1-109
+packages/engine/prototype-usage-limits/evidence/cursor-usage-read-browser.json
+  s_b6b886dac5107d::t_59ab21f936a985 9-12
+  s_b6b886dac5107d::t_55fedc4812720c 1-8,13-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3902615955e6119e65e0dc9afe076b01060d541",
+  "prompts": {},
+  "sessions": {
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
