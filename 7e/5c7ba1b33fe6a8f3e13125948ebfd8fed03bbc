@@ -1,0 +1,55 @@
+docs/research/checkpoint-rewind-probes/git/out/4.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-40
+docs/research/checkpoint-rewind-probes/git/out/8.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-10
+docs/research/checkpoint-rewind-probes/git/out/1.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-40
+docs/research/checkpoint-rewind-probes/git/cases-timing.ts
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-216
+docs/research/checkpoint-rewind-probes/git/out/5.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-24
+docs/research/checkpoint-rewind-probes/git/out/11.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-23
+docs/research/checkpoint-rewind-probes/git/out/9.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-28
+docs/research/checkpoint-rewind-probes/git/out/19.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-17
+docs/research/checkpoint-rewind-probes/git/out/18.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-22
+docs/research/checkpoint-rewind-probes/git/out/2.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-27
+docs/research/checkpoint-rewind-probes/git/out/7.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-17
+docs/research/checkpoint-rewind-probes/git/out/3.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-24
+docs/research/checkpoint-rewind-probes/git/out/10.log
+  s_0f7b9be8820f77::t_74ff30935f3158 1-27
+docs/research/checkpoint-rewind-probes/git/case-kit.ts
+  s_0f7b9be8820f77::t_914497640c6110 1-172
+docs/research/checkpoint-rewind-probes/git/cases-capture.ts
+  s_0f7b9be8820f77::t_3ab902af2852a8 1-381
+docs/research/checkpoint-rewind-probes/git/cases-cleanup.ts
+  s_0f7b9be8820f77::t_b3deafff66bcd1 1-193
+docs/research/checkpoint-rewind-probes/git/cases-diff.ts
+  s_0f7b9be8820f77::t_9d627b49918811 1-245
+docs/research/checkpoint-rewind-probes/git/cases-restore.ts
+  s_0f7b9be8820f77::t_7cccf4a66a83bd 1-269
+docs/research/checkpoint-rewind-probes/git/run-all.ts
+  s_0f7b9be8820f77::t_251ae6f897e5c4 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e5c7ba1b33fe6a8f3e13125948ebfd8fed03bbc",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
