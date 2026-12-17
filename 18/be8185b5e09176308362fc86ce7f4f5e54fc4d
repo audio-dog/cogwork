@@ -1,0 +1,19 @@
+packages/engine/src/thread-store-fixtures.ts
+  s_e67e3b2584c0bb::t_4e4ae66c6c3964 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "18be8185b5e09176308362fc86ce7f4f5e54fc4d",
+  "prompts": {},
+  "sessions": {
+    "s_e67e3b2584c0bb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5f8eaeb3-814c-460f-a25e-663926261869",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
