@@ -1,0 +1,20 @@
+docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md
+  s_61a1d5cf93681a::t_921f073ef958cf 17-19,25-27
+  s_61a1d5cf93681a::t_ce8e14e3610f0e 140-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32c0ee60284860ff8cda8d2abfc67a8dd5ffeff5",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
