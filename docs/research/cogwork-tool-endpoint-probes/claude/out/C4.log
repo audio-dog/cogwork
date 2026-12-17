@@ -1,58 +1,64 @@
-[   0.0s] case C4, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-XfXQyK
-[   1.1s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   1.1s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
-[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
-[   1.4s] c4-process-1 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   1.4s] c4-process-1 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
-[   1.4s] c4-process-1 SPAWN pid=78167 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
-[   1.4s] c4-process-1 > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
-[   1.5s] [daemon] POST /mcp -> 400
-[   1.5s] [daemon] POST /mcp -> 200
-[   1.5s] [daemon] POST /mcp -> 200
-[   1.5s] [daemon] GET /mcp -> 405
-[   1.5s] [daemon] POST /mcp -> 200
-[   1.5s] [daemon] POST /mcp -> 200
-[   1.5s] c4-process-1 < control_response mcp_call after 0.2 s: {"content":[{"type":"text","text":"{\"thread\":\"c4-thread\",\"mark\":\"wait\",\"changed\":true}"}]}
-[   1.5s] c4-process-1 > user "Reply with exactly: PONG"
-[   1.5s] c4-process-1 < system/init session=c80bd353-5ac9-4af4-8021-44f7c1c90379 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
-[   1.8s] c4-process-1 < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:03.278Z"}
-[   1.9s] c4-process-1 < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
-[   1.9s] c4-process-1 < result subtype=success is_error=true num_turns=1 duration_ms=376 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
-[   1.9s] c4-process-1 > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-4"}}
-[   1.9s] [daemon] POST /mcp -> 200
-[   1.9s] c4-process-1 < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-4\",\"title\":\"The title of t-4\",\"calledBy\":\"c4-thread (claude)\"}"}]}
-[   1.9s] CHECK pass: the first call of process 1 ran (thread-mark) | {"thread":"c4-thread","mark":"wait","changed":true}
-[   1.9s] CHECK pass: the second call of process 1 ran, with the same entry (thread-read) | {"thread":"t-4","title":"The title of t-4","calledBy":"c4-thread (claude)"}
-[   1.9s] AGENT PART BLOCKED: the two calls are host calls with a refused turn between them, not two turns of the agent. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.4s] c4-process-1 THE CLAUDE CODE PROCESS ENDED code=1 signal=null
-[   2.4s] c4-process-1 THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.4s] c4-process-1 CLOSED: the process ended and the driver revoked its token
-[   2.4s] CHECK pass: the old token gets the HTTP status 401 after the process ended | {"status":401}
-[   2.4s] [daemon] POST /mcp -> 401
-[   2.4s] c4-process-2 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=c80bd353-5ac9-4af4-8021-44f7c1c90379 grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   2.4s] c4-process-2 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
-[   2.4s] c4-process-2 SPAWN pid=78313 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --resume=c80bd353-5ac9-4af4-8021-44f7c1c90379 --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
-[   2.4s] c4-process-2 > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-5"}}
-[   2.5s] [daemon] POST /mcp -> 400
-[   2.5s] [daemon] POST /mcp -> 200
-[   2.5s] [daemon] POST /mcp -> 200
-[   2.5s] [daemon] GET /mcp -> 405
-[   2.5s] [daemon] POST /mcp -> 200
-[   2.6s] [daemon] POST /mcp -> 200
-[   2.6s] c4-process-2 < control_response mcp_call after 0.1 s: {"content":[{"type":"text","text":"{\"thread\":\"t-5\",\"title\":\"The title of t-5\",\"calledBy\":\"c4-thread (claude)\"}"}]}
-[   2.6s] c4-process-2 > user "Reply with exactly: PONG"
-[   2.6s] c4-process-2 < system/init session=c80bd353-5ac9-4af4-8021-44f7c1c90379 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
-[   2.9s] c4-process-2 < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:02:04.338Z"}
-[   2.9s] c4-process-2 < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
-[   2.9s] c4-process-2 < result subtype=success is_error=true num_turns=1 duration_ms=285 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
-[   2.9s] CHECK pass: the new process with a new token and the same address called thread-read | {"thread":"t-5","title":"The title of t-5","calledBy":"c4-thread (claude)"}
-[   2.9s] CHECK pass: the new process resumed the same Claude session | {"first":"c80bd353-5ac9-4af4-8021-44f7c1c90379","second":"c80bd353-5ac9-4af4-8021-44f7c1c90379"}
-[   2.9s] AGENT PART BLOCKED: the agent of the resumed session did not show that it knows the first turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-mark","input":{"mark":"wait"},"handling":"ran","ok":true,"millis":1,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-read","input":{"thread":"t-4"},"handling":"ran","ok":true,"millis":1,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   2.9s] RECORD {"thread":"c4-thread","process":"c4-process-2","tool":"thread-read","input":{"thread":"t-5"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   2.9s] CHECK pass: the Tool host recorded three calls of one thread from two processes
-[   3.3s] c4-process-2 THE CLAUDE CODE PROCESS ENDED code=1 signal=null
-[   3.3s] c4-process-2 THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   3.3s] c4-process-2 CLOSED: the process ended and the driver revoked its token
-[   3.3s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 6 of 6 checks
+[   0.0s] case C4, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-ynTPdz
+[   0.0s] MODEL ACCESS a gateway from the settings file of the person. The driver gives each Claude Code process these keys of the `env` block of ~/.claude/settings.json, and no other setting: ["ANTHROPIC_BASE_URL","ANTHROPIC_AUTH_TOKEN","CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY","CLAUDE_CODE_GATEWAY_HINT_HEADERS","CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC","ANTHROPIC_CUSTOM_HEADERS","CLAUDE_CODE_AUTO_COMPACT_WINDOW","CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS"]
+[   0.7s] PREFLIGHT the account can run a model turn: each case uses the agent way
+[   0.9s] [daemon] LISTENING http://127.0.0.1:47731
+[   0.9s] c4-process-1 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   0.9s] c4-process-1 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   0.9s] c4-process-1 SPAWN pid=72139 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   0.9s] c4-process-1 > user "Call the tool mcp__cogwork__thread-mark one time with this input: {\"mark\":\"wait\"}. Then reply with exactly: ONE."
+[   1.0s] [daemon] POST /mcp -> 400
+[   1.0s] [daemon] POST /mcp -> 200
+[   1.0s] [daemon] POST /mcp -> 200
+[   1.0s] [daemon] GET /mcp -> 405
+[   1.0s] [daemon] POST /mcp -> 200
+[   1.0s] c4-process-1 < system/init session=b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   2.5s] c4-process-1 < assistant [{"type":"thinking"}]
+[   2.7s] c4-process-1 < assistant [{"id":"toolu_01BAYCimEy4mBye3NCXJhJTQ","input":{"query":"select:mcp__cogwork__thread-mark"},"name":"ToolSearch","type":"tool_use"}]
+[   2.7s] c4-process-1 < user [{"type":"tool_result","tool_use_id":"toolu_01BAYCimEy4mBye3NCXJhJTQ","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-mark"}]}] tool_use_result={"matches":["mcp__cogwork__thread-mark"],"query":"select:mcp__cogwork__thread-mark","total_deferred_tools":20}
+[   3.5s] c4-process-1 < assistant [{"id":"toolu_01TLofLUv7ET78XxakPj933B","input":{"mark":"wait"},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   3.5s] [daemon] POST /mcp -> 200
+[   3.5s] c4-process-1 < user [{"tool_use_id":"toolu_01TLofLUv7ET78XxakPj933B","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c4-thread\",\"mark\":\"wait\",\"changed\":true}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"c4-thread\",\"mark\":\"wait\",\"changed\":true}"}]
+[   4.2s] c4-process-1 < assistant [{"text":"ONE","type":"text"}]
+[   4.2s] c4-process-1 < result subtype=success is_error=false num_turns=3 duration_ms=3186 cost_usd=0.0011960685000000002 permission_denials=[] result="ONE"
+[   4.2s] c4-process-1 > user "Call the tool mcp__cogwork__thread-read one time with this input: {\"thread\":\"t-4\"}. Then reply with exactly: TWO."
+[   4.2s] c4-process-1 < system/init session=b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   5.0s] c4-process-1 < assistant [{"type":"thinking"}]
+[   5.1s] c4-process-1 < assistant [{"id":"toolu_01NwvGJUgeECBCA4PF5t68QK","input":{"query":"select:mcp__cogwork__thread-read"},"name":"ToolSearch","type":"tool_use"}]
+[   5.1s] c4-process-1 < user [{"type":"tool_result","tool_use_id":"toolu_01NwvGJUgeECBCA4PF5t68QK","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-read"}]}] tool_use_result={"matches":["mcp__cogwork__thread-read"],"query":"select:mcp__cogwork__thread-read","total_deferred_tools":20}
+[   6.0s] c4-process-1 < assistant [{"id":"toolu_0136Sc8UQPn1JCcGJgEtxJnS","input":{"thread":"t-4"},"name":"mcp__cogwork__thread-read","type":"tool_use"}]
+[   6.0s] [daemon] POST /mcp -> 200
+[   6.0s] c4-process-1 < user [{"tool_use_id":"toolu_0136Sc8UQPn1JCcGJgEtxJnS","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"t-4\",\"title\":\"The title of t-4\",\"calledBy\":\"c4-thread (claude)\"}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"t-4\",\"title\":\"The title of t-4\",\"calledBy\":\"c4-thread (claude)\"}"}]
+[   6.7s] c4-process-1 < assistant [{"text":"TWO","type":"text"}]
+[   6.7s] c4-process-1 < result subtype=success is_error=false num_turns=3 duration_ms=2507 cost_usd=0.0019219035000000001 permission_denials=[] result="TWO"
+[   6.7s] CHECK pass: the first call of process 1 ran (thread-mark) | {"thread":"c4-thread","mark":"wait","changed":true}
+[   6.7s] CHECK pass: the second call of process 1 ran, with the same entry (thread-read) | {"thread":"t-4","title":"The title of t-4","calledBy":"c4-thread (claude)"}
+[   6.7s] c4-process-1 THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   6.7s] c4-process-1 CLOSED: the process ended and the driver revoked its token
+[   6.7s] CHECK pass: the old token gets the HTTP status 401 after the process ended | {"status":401}
+[   6.7s] [daemon] POST /mcp -> 401
+[   6.7s] c4-process-2 START thread=c4-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   6.7s] c4-process-2 ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   6.7s] c4-process-2 SPAWN pid=72180 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --resume=b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   6.7s] c4-process-2 > user "Call the tool mcp__cogwork__thread-read one time with this input: {\"thread\":\"t-5\"}. Then reply with the mark that you set in your first turn, and the word THREE."
+[   6.8s] [daemon] POST /mcp -> 400
+[   6.8s] [daemon] POST /mcp -> 200
+[   6.8s] [daemon] POST /mcp -> 200
+[   6.8s] [daemon] GET /mcp -> 405
+[   6.8s] [daemon] POST /mcp -> 200
+[   6.8s] c4-process-2 < system/init session=b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   7.8s] c4-process-2 < assistant [{"type":"thinking"}]
+[   7.9s] c4-process-2 < assistant [{"id":"toolu_01YatWwoWBykfgmDMgYb4Aaw","input":{"thread":"t-5"},"name":"mcp__cogwork__thread-read","type":"tool_use"}]
+[   7.9s] [daemon] POST /mcp -> 200
+[   7.9s] c4-process-2 < user [{"tool_use_id":"toolu_01YatWwoWBykfgmDMgYb4Aaw","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"t-5\",\"title\":\"The title of t-5\",\"calledBy\":\"c4-thread (claude)\"}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"t-5\",\"title\":\"The title of t-5\",\"calledBy\":\"c4-thread (claude)\"}"}]
+[   8.6s] c4-process-2 < assistant [{"text":"wait THREE","type":"text"}]
+[   8.7s] c4-process-2 < result subtype=success is_error=false num_turns=2 duration_ms=1832 cost_usd=0.0024012285000000006 permission_denials=[] result="wait THREE"
+[   8.7s] CHECK pass: the new process with a new token and the same address called thread-read | {"thread":"t-5","title":"The title of t-5","calledBy":"c4-thread (claude)"}
+[   8.7s] CHECK pass: the new process resumed the same Claude session | {"first":"b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb","second":"b2e0b6b3-d7c0-4cf7-8678-29cbc5721bcb"}
+[   8.7s] CHECK pass: the agent of the new process knows the first turn | wait THREE
+[   8.7s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-mark","input":{"mark":"wait"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_01TLofLUv7ET78XxakPj933B","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_01TLofLUv7ET78XxakPj933B"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.7s] RECORD {"thread":"c4-thread","process":"c4-process-1","tool":"thread-read","input":{"thread":"t-4"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_0136Sc8UQPn1JCcGJgEtxJnS","meta":{"progressToken":3,"claudecode/toolUseId":"toolu_0136Sc8UQPn1JCcGJgEtxJnS"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.7s] RECORD {"thread":"c4-thread","process":"c4-process-2","tool":"thread-read","input":{"thread":"t-5"},"handling":"ran","ok":true,"millis":1,"callId":"toolu_01YatWwoWBykfgmDMgYb4Aaw","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_01YatWwoWBykfgmDMgYb4Aaw"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.7s] CHECK pass: the Tool host recorded three calls of one thread from two processes
+[   8.7s] c4-process-2 THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   8.7s] c4-process-2 CLOSED: the process ended and the driver revoked its token
+[   8.7s] RESULT PASSED (the agent way): 7 of 7 checks

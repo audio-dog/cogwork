@@ -1,66 +1,81 @@
-[   0.0s] case C1, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-stERsp
-[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
-[   1.4s] [daemon] LISTENING http://127.0.0.1:47731
-[   1.4s] c1-direct START thread=c1-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   1.4s] c1-direct ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
-[   1.4s] c1-direct SPAWN pid=77251 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
-[   1.6s] [daemon] POST /mcp -> 400
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] [daemon] GET /mcp -> 405
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.7s] c1-direct mcpServerStatus() after 256 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
-[   1.7s] CHECK pass: Claude Code connected to the endpoint with the three keys of the entry | {"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
-[   1.7s] CHECK pass: Claude Code lists each Tool of the grant | ["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   1.7s] c1-direct > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-1"}}
-[   1.7s] [daemon] POST /mcp -> 200
-[   1.7s] c1-direct < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-1\",\"title\":\"The title of t-1\",\"calledBy\":\"c1-thread (claude)\"}"}]}
-[   1.7s] CHECK pass: Claude Code (host call, no model turn) called thread-read through the one entry | {"thread":"t-1","title":"The title of t-1","calledBy":"c1-thread (claude)"}
-[   1.7s] c1-direct > user "Reply with exactly: PONG"
-[   1.7s] c1-direct < system/init session=a8f94399-11af-46ea-91b4-0b629fb0609e model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=29
-[   1.9s] c1-direct < rate_limit_event {"rate_limit_info":{"status":"rejected","resetsAt":1798761600,"rateLimitType":"overage","overageStatus":"rejected","overageResetsAt":1798761600,"overageDisabledReason":"org_level_disabled_until","memberSpendLimit":{},"isUsingOverage":false,"usageScopes":{"others":{}}},"written_at":"2026-12-17T21:01:53.240Z"}
-[   2.0s] c1-direct < assistant error="rate_limit" [{"type":"text","text":"You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"}]
-[   2.0s] c1-direct < result subtype=success is_error=true num_turns=1 duration_ms=319 cost_usd=0 permission_denials=[] result="You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit"
-[   2.0s] AGENT PART BLOCKED: the agent did not call the Tool. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.0s] RECORD {"thread":"c1-thread","process":"c1-direct","tool":"thread-read","input":{"thread":"t-1"},"handling":"ran","ok":true,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   2.0s] CHECK pass: the Tool host recorded one call that ran
-[   2.0s] FACT the protocol version that the Tool host recorded | 2025-11-25
-[   2.0s] FACT the client name that the Tool host recorded | claude-code 2.1.351
-[   2.0s] FACT the names of the Tools in the init frame of the turn | ["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"]
-[   2.0s] CHECK pass: the init frame names each Tool of the grant as mcp__cogwork__<name> | [{"name":"cogwork","status":"connected","source":"dynamic"}]
-[   2.0s] CHECK pass: no approval request came | []
-[   2.5s] c1-direct THE CLAUDE CODE PROCESS ENDED code=1 signal=null
-[   2.5s] c1-direct THE READER FAILED: Claude Code returned an error result: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.5s] c1-direct CLOSED: the process ended and the driver revoked its token
-[   2.5s] FACT the HTTP lines of the daemon for this process | {"POST /mcp -> 400":1,"POST /mcp -> 200":4,"GET /mcp -> 405":1}
-[   2.5s] c1-tap START thread=c1-tap-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   2.5s] c1-tap ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:57213/mcp","headers":{"Authorization":"Bearer <token>"}}}
-[   2.5s] c1-tap SPAWN pid=77284 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
-[   2.6s] [daemon] POST /mcp -> 400
-[   2.6s] [daemon] POST /mcp -> 200
-[   2.6s] [daemon] POST /mcp -> 200
-[   2.6s] [daemon] GET /mcp -> 405
-[   2.6s] [daemon] POST /mcp -> 200
-[   2.8s] c1-tap mcpServerStatus() after 257 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
-[   2.8s] c1-tap > control_request mcp_call {"tool":"mcp__cogwork__thread-read","arguments":{"thread":"t-2"}}
-[   2.8s] [daemon] POST /mcp -> 200
-[   2.8s] c1-tap < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"t-2\",\"title\":\"The title of t-2\",\"calledBy\":\"c1-tap-thread (claude)\"}"}]}
-[   2.8s] c1-tap > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait"}}
-[   2.8s] [daemon] POST /mcp -> 200
-[   2.8s] c1-tap < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"thread\":\"c1-tap-thread\",\"mark\":\"wait\",\"changed\":true}"}]}
-[   2.8s] CHECK pass: the two calls through the wire tap ran | ["{\"thread\":\"t-2\",\"title\":\"The title of t-2\",\"calledBy\":\"c1-tap-thread (claude)\"}","{\"thread\":\"c1-tap-thread\",\"mark\":\"wait\",\"changed\":true}"]
-[   3.3s] c1-tap THE CLAUDE CODE PROCESS ENDED code=0 signal=null
-[   3.3s] c1-tap CLOSED: the process ended and the driver revoked its token
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"protocolHeader":"2026-07-28","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"server/discover","status":400,"contentType":"application/json","refusal":"{\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\",\"error\":{\"code\":-32022,\"message\":\"Unsupported protocol version '2026-07-28'; supported versions: 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05\",\"data\":{\"supported\":[\"2025-11-25\",\"2025-06-18\",\"2025-03-26\",\"2024-11-05\"],\"requested\":\"2026-07-28\"}}}"}
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"initialize","status":200,"newSession":"4a141a1a-8075-4ce7-9030-21e097c9d576","contentType":"application/json","params":{"protocolVersion":"2025-11-25","capabilities":{"roots":{"listChanged":true},"elicitation":{"form":{},"url":{}}},"clientInfo":{"name":"claude-code","title":"Claude Code","version":"2.1.351","description":"Anthropic's agentic coding tool","websiteUrl":"https://claude.com/claude-code"}}}
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"4a141a1a-8075-4ce7-9030-21e097c9d576","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"notifications/initialized","status":202}
-[   3.8s] TAP {"method":"GET","path":"/mcp","hasToken":true,"session":"4a141a1a-8075-4ce7-9030-21e097c9d576","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"text/event-stream","rpc":"(no body)","status":405}
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"4a141a1a-8075-4ce7-9030-21e097c9d576","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/list","status":200,"contentType":"application/json"}
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"4a141a1a-8075-4ce7-9030-21e097c9d576","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/call","status":200,"contentType":"application/json","params":{"name":"thread-read","arguments":{"thread":"t-2"},"_meta":{"progressToken":2}}}
-[   3.8s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"4a141a1a-8075-4ce7-9030-21e097c9d576","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/call","status":200,"contentType":"application/json","params":{"name":"thread-mark","arguments":{"mark":"wait"},"_meta":{"progressToken":3}}}
-[   3.8s] FACT one process with two calls: the requests of Claude Code | {"requests":7,"server/discover":1,"initialize":1,"notifications/initialized":1,"tools/list":1,"tools/call":2,"GET":1,"DELETE":0,"sessions":1,"withNoToken":0}
-[   3.8s] CHECK pass: one process makes one MCP session
-[   3.8s] CHECK pass: one process makes one tools/list request
-[   3.8s] CHECK pass: each request of Claude Code has the token
-[   3.8s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 10 of 10 checks
+[   0.0s] case C1, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-kasVa1
+[   0.0s] MODEL ACCESS a gateway from the settings file of the person. The driver gives each Claude Code process these keys of the `env` block of ~/.claude/settings.json, and no other setting: ["ANTHROPIC_BASE_URL","ANTHROPIC_AUTH_TOKEN","CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY","CLAUDE_CODE_GATEWAY_HINT_HEADERS","CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC","ANTHROPIC_CUSTOM_HEADERS","CLAUDE_CODE_AUTO_COMPACT_WINDOW","CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS"]
+[   1.5s] PREFLIGHT the account can run a model turn: each case uses the agent way
+[   2.0s] [daemon] LISTENING http://127.0.0.1:47731
+[   2.0s] c1-direct START thread=c1-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   2.0s] c1-direct ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   2.0s] c1-direct SPAWN pid=71853 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   2.1s] [daemon] POST /mcp -> 400
+[   2.1s] [daemon] POST /mcp -> 200
+[   2.1s] [daemon] POST /mcp -> 200
+[   2.1s] [daemon] GET /mcp -> 405
+[   2.1s] [daemon] POST /mcp -> 200
+[   2.3s] c1-direct mcpServerStatus() after 258 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   2.3s] CHECK pass: Claude Code connected to the endpoint with the three keys of the entry | {"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   2.3s] CHECK pass: Claude Code lists each Tool of the grant | ["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   2.3s] c1-direct > user "Call the tool mcp__cogwork__thread-read one time with this input: {\"thread\":\"t-1\"}. Then reply with the title that it returns, and nothing else."
+[   2.3s] c1-direct < system/init session=24f8f04f-15c0-444e-a0ca-e9f7d1fd404e model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   2.9s] c1-direct < assistant [{"type":"thinking"}]
+[   3.0s] c1-direct < assistant [{"id":"toolu_01XzHk589bEGKrpwmBUNsVfs","input":{"query":"select:mcp__cogwork__thread-read"},"name":"ToolSearch","type":"tool_use"}]
+[   3.0s] c1-direct < user [{"type":"tool_result","tool_use_id":"toolu_01XzHk589bEGKrpwmBUNsVfs","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-read"}]}] tool_use_result={"matches":["mcp__cogwork__thread-read"],"query":"select:mcp__cogwork__thread-read","total_deferred_tools":20}
+[   3.6s] c1-direct < assistant [{"id":"toolu_01BriYhhXmRk9FvbkQsedLJx","input":{"thread":"t-1"},"name":"mcp__cogwork__thread-read","type":"tool_use"}]
+[   3.7s] [daemon] POST /mcp -> 200
+[   3.7s] c1-direct < user [{"tool_use_id":"toolu_01BriYhhXmRk9FvbkQsedLJx","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"t-1\",\"title\":\"The title of t-1\",\"calledBy\":\"c1-thread (claude)\"}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"t-1\",\"title\":\"The title of t-1\",\"calledBy\":\"c1-thread (claude)\"}"}]
+[   4.1s] c1-direct < assistant [{"text":"The title of t-1","type":"text"}]
+[   4.1s] c1-direct < result subtype=success is_error=false num_turns=3 duration_ms=1851 cost_usd=0.0011391655 permission_denials=[] result="The title of t-1"
+[   4.1s] CHECK pass: the agent called thread-read through the one entry | {"thread":"t-1","title":"The title of t-1","calledBy":"c1-thread (claude)"}
+[   4.1s] CHECK pass: the reply of the agent has the title | The title of t-1
+[   4.1s] RECORD {"thread":"c1-thread","process":"c1-direct","tool":"thread-read","input":{"thread":"t-1"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_01BriYhhXmRk9FvbkQsedLJx","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_01BriYhhXmRk9FvbkQsedLJx"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   4.1s] CHECK pass: the Tool host recorded one call that ran
+[   4.1s] FACT the protocol version that the Tool host recorded | 2025-11-25
+[   4.1s] FACT the client name that the Tool host recorded | claude-code 2.1.351
+[   4.1s] FACT the names of the Tools in the init frame of the turn | ["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"]
+[   4.1s] CHECK pass: the init frame names each Tool of the grant as mcp__cogwork__<name> | [{"name":"cogwork","status":"connected","source":"dynamic"}]
+[   4.1s] CHECK pass: no approval request came | []
+[   4.1s] c1-direct THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   4.1s] c1-direct CLOSED: the process ended and the driver revoked its token
+[   4.1s] FACT the HTTP lines of the daemon for this process | {"POST /mcp -> 400":1,"POST /mcp -> 200":4,"GET /mcp -> 405":1}
+[   4.1s] c1-tap START thread=c1-tap-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   4.1s] c1-tap ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:63262/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   4.1s] c1-tap SPAWN pid=71889 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   4.2s] [daemon] POST /mcp -> 400
+[   4.2s] [daemon] POST /mcp -> 200
+[   4.2s] [daemon] POST /mcp -> 200
+[   4.2s] [daemon] GET /mcp -> 405
+[   4.2s] [daemon] POST /mcp -> 200
+[   4.4s] c1-tap mcpServerStatus() after 217 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   4.4s] c1-tap > user "Call the tool mcp__cogwork__thread-read one time with this input: {\"thread\":\"t-2\"}. Then reply with exactly: DONE."
+[   4.4s] c1-tap < system/init session=f3217519-5fb4-4187-822f-4ab9d2046ca4 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   5.4s] c1-tap < assistant [{"type":"thinking"}]
+[   5.5s] c1-tap < assistant [{"id":"toolu_017Ds6FdR9HCFFs9ZWaD5Kk9","input":{"query":"select:mcp__cogwork__thread-read"},"name":"ToolSearch","type":"tool_use"}]
+[   5.5s] c1-tap < user [{"type":"tool_result","tool_use_id":"toolu_017Ds6FdR9HCFFs9ZWaD5Kk9","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-read"}]}] tool_use_result={"matches":["mcp__cogwork__thread-read"],"query":"select:mcp__cogwork__thread-read","total_deferred_tools":20}
+[   6.4s] c1-tap < assistant [{"id":"toolu_01QLNnKesDVjWeD1jjZV4CMw","input":{"thread":"t-2"},"name":"mcp__cogwork__thread-read","type":"tool_use"}]
+[   6.4s] [daemon] POST /mcp -> 200
+[   6.4s] c1-tap < user [{"tool_use_id":"toolu_01QLNnKesDVjWeD1jjZV4CMw","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"t-2\",\"title\":\"The title of t-2\",\"calledBy\":\"c1-tap-thread (claude)\"}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"t-2\",\"title\":\"The title of t-2\",\"calledBy\":\"c1-tap-thread (claude)\"}"}]
+[   7.2s] c1-tap < assistant [{"text":"DONE.","type":"text"}]
+[   7.2s] c1-tap < result subtype=success is_error=false num_turns=3 duration_ms=2802 cost_usd=0.0011676500000000001 permission_denials=[] result="DONE."
+[   7.2s] c1-tap > user "Call the tool mcp__cogwork__thread-mark one time with this input: {\"mark\":\"wait\"}. Then reply with exactly: DONE."
+[   7.2s] c1-tap < system/init session=f3217519-5fb4-4187-822f-4ab9d2046ca4 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   8.1s] c1-tap < assistant [{"type":"thinking"}]
+[   8.3s] c1-tap < assistant [{"id":"toolu_01W9zt3tjXHmN24VZTz7qJRr","input":{"query":"select:mcp__cogwork__thread-mark"},"name":"ToolSearch","type":"tool_use"}]
+[   8.3s] c1-tap < user [{"type":"tool_result","tool_use_id":"toolu_01W9zt3tjXHmN24VZTz7qJRr","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-mark"}]}] tool_use_result={"matches":["mcp__cogwork__thread-mark"],"query":"select:mcp__cogwork__thread-mark","total_deferred_tools":20}
+[   9.1s] c1-tap < assistant [{"id":"toolu_01CAjgwiMqXoWsa29s4ux74y","input":{"mark":"wait"},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   9.1s] [daemon] POST /mcp -> 200
+[   9.1s] c1-tap < user [{"tool_use_id":"toolu_01CAjgwiMqXoWsa29s4ux74y","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c1-tap-thread\",\"mark\":\"wait\",\"changed\":true}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"c1-tap-thread\",\"mark\":\"wait\",\"changed\":true}"}]
+[   9.8s] c1-tap < assistant [{"text":"DONE.","type":"text"}]
+[   9.8s] c1-tap < result subtype=success is_error=false num_turns=3 duration_ms=2633 cost_usd=0.0019184879999999999 permission_denials=[] result="DONE."
+[   9.8s] CHECK pass: the two calls through the wire tap ran | ["{\"thread\":\"t-2\",\"title\":\"The title of t-2\",\"calledBy\":\"c1-tap-thread (claude)\"}","{\"thread\":\"c1-tap-thread\",\"mark\":\"wait\",\"changed\":true}"]
+[   9.8s] c1-tap THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   9.8s] c1-tap CLOSED: the process ended and the driver revoked its token
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"protocolHeader":"2026-07-28","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"server/discover","status":400,"contentType":"application/json","refusal":"{\"jsonrpc\":\"2.0\",\"id\":\"server-discover-probe-1\",\"error\":{\"code\":-32022,\"message\":\"Unsupported protocol version '2026-07-28'; supported versions: 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05\",\"data\":{\"supported\":[\"2025-11-25\",\"2025-06-18\",\"2025-03-26\",\"2024-11-05\"],\"requested\":\"2026-07-28\"}}}"}
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"initialize","status":200,"newSession":"00c3f01f-5778-4449-9902-ba62bc62cb28","contentType":"application/json","params":{"protocolVersion":"2025-11-25","capabilities":{"roots":{"listChanged":true},"elicitation":{"form":{},"url":{}}},"clientInfo":{"name":"claude-code","title":"Claude Code","version":"2.1.351","description":"Anthropic's agentic coding tool","websiteUrl":"https://claude.com/claude-code"}}}
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"00c3f01f-5778-4449-9902-ba62bc62cb28","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"notifications/initialized","status":202}
+[  10.3s] TAP {"method":"GET","path":"/mcp","hasToken":true,"session":"00c3f01f-5778-4449-9902-ba62bc62cb28","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"text/event-stream","rpc":"(no body)","status":405}
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"00c3f01f-5778-4449-9902-ba62bc62cb28","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/list","status":200,"contentType":"application/json"}
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"00c3f01f-5778-4449-9902-ba62bc62cb28","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/call","status":200,"contentType":"application/json","params":{"name":"thread-read","arguments":{"thread":"t-2"},"_meta":{"claudecode/toolUseId":"toolu_01QLNnKesDVjWeD1jjZV4CMw","progressToken":2}}}
+[  10.3s] TAP {"method":"POST","path":"/mcp","hasToken":true,"session":"00c3f01f-5778-4449-9902-ba62bc62cb28","protocolHeader":"2025-11-25","userAgent":"claude-code/2.1.351 (sdk-ts, agent-sdk/0.3.347)","accept":"application/json, text/event-stream","rpc":"tools/call","status":200,"contentType":"application/json","params":{"name":"thread-mark","arguments":{"mark":"wait"},"_meta":{"claudecode/toolUseId":"toolu_01CAjgwiMqXoWsa29s4ux74y","progressToken":3}}}
+[  10.3s] FACT one process with two calls: the requests of Claude Code | {"requests":7,"server/discover":1,"initialize":1,"notifications/initialized":1,"tools/list":1,"tools/call":2,"GET":1,"DELETE":0,"sessions":1,"withNoToken":0}
+[  10.3s] CHECK pass: one process makes one MCP session
+[  10.3s] CHECK pass: one process makes one tools/list request
+[  10.3s] CHECK pass: each request of Claude Code has the token
+[  10.3s] RESULT PASSED (the agent way): 11 of 11 checks

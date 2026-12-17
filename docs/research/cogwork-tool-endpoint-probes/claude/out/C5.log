@@ -1,39 +1,115 @@
-[   0.0s] case C5, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-Sa7YP5
-[   1.0s] PREFLIGHT BLOCKED: the account cannot run a model turn. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   1.0s] PREFLIGHT each case uses the host way (`mcp_call`, no model turn) for the wire facts
+[   0.0s] case C5, Claude Code 2.1.351 (Claude Code), Claude Agent SDK 0.3.347, model haiku, ran with no session, work folder /private/var/folders/kc/bs5plvy17vg95_j55gcvh7ww0000gp/T/cogwork-endpoint-claude-e5l8tX
+[   0.0s] MODEL ACCESS a gateway from the settings file of the person. The driver gives each Claude Code process these keys of the `env` block of ~/.claude/settings.json, and no other setting: ["ANTHROPIC_BASE_URL","ANTHROPIC_AUTH_TOKEN","CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY","CLAUDE_CODE_GATEWAY_HINT_HEADERS","CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC","ANTHROPIC_CUSTOM_HEADERS","CLAUDE_CODE_AUTO_COMPACT_WINDOW","CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS"]
+[   1.0s] PREFLIGHT the account can run a model turn: each case uses the agent way
 [   1.4s] [daemon] LISTENING http://127.0.0.1:47731
-[   1.4s] c5-host START thread=c5-host-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
-[   1.4s] c5-host ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
-[   1.4s] c5-host SPAWN pid=78370 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.5s] c5-host START thread=c5-host-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.5s] c5-host ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.5s] c5-host SPAWN pid=88923 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
 [   1.5s] [daemon] POST /mcp -> 400
 [   1.5s] [daemon] POST /mcp -> 200
 [   1.5s] [daemon] POST /mcp -> 200
 [   1.5s] [daemon] GET /mcp -> 405
 [   1.5s] [daemon] POST /mcp -> 200
-[   1.6s] c5-host mcpServerStatus() after 254 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
-[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"},"soft_error_result":true}
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
-[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"}}
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] c5-host < control_response mcp_call after 0 s: {"error":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}
-[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait","extra":1},"soft_error_result":true}
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"}]}"}],"isError":true}
-[   1.6s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{},"soft_error_result":true}
-[   1.6s] [daemon] POST /mcp -> 200
-[   1.6s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Missing key\"}]}"}],"isError":true}
-[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":1,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"wait","extra":1},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":4},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   1.6s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":5},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
-[   1.6s] CHECK pass: Claude Code sent each wrong call: it does not check the input against the JSON Schema (host call) | ["wrong-input","wrong-input","wrong-input","wrong-input"]
-[   1.6s] CHECK pass: the result of the wrong call has isError, and it is text only: the JSON of the Tool failure | {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
-[   1.6s] CHECK pass: with no soft_error_result, the host call fails with the text of the result | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]}
-[   1.6s] CHECK pass: an excess property gives an issue with the path of the property | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"}]}
-[   1.6s] FACT a call with no mark: the issues | [{"path":["mark"],"message":"Missing key"}]
-[   1.6s] CHECK pass: no wrong call set a mark | {}
-[   2.2s] c5-host THE CLAUDE CODE PROCESS ENDED code=0 signal=null
-[   2.2s] c5-host CLOSED: the process ended and the driver revoked its token
-[   2.2s] AGENT PART BLOCKED: what the agent receives for wrong input, and the corrected call in the same turn, did not run. `claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit
-[   2.2s] RESULT PASSED (THE HOST WAY ONLY, THE AGENT PART IS BLOCKED): 5 of 5 checks
+[   1.7s] c5-host mcpServerStatus() after 209 ms: cogwork={"status":"connected","serverInfo":{"name":"cogwork","version":"0.0.0"},"tools":["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]}
+[   1.7s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"},"soft_error_result":true}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+[   1.7s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"later"}}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c5-host < control_response mcp_call after 0 s: {"error":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}
+[   1.7s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{"mark":"wait","extra":1},"soft_error_result":true}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"}]}"}],"isError":true}
+[   1.7s] c5-host > control_request mcp_call {"tool":"mcp__cogwork__thread-mark","arguments":{},"soft_error_result":true}
+[   1.7s] [daemon] POST /mcp -> 200
+[   1.7s] c5-host < control_response mcp_call after 0 s: {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Missing key\"}]}"}],"isError":true}
+[   1.7s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":2},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.7s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":1,"meta":{"progressToken":3},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.7s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{"mark":"wait","extra":1},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":4},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.7s] RECORD {"thread":"c5-host-thread","process":"c5-host","tool":"thread-mark","input":{},"handling":"wrong-input","ok":false,"millis":0,"meta":{"progressToken":5},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   1.7s] CHECK pass: Claude Code sent each wrong call: it does not check the input against the JSON Schema (host call) | ["wrong-input","wrong-input","wrong-input","wrong-input"]
+[   1.7s] CHECK pass: the result of the wrong call has isError, and it is text only: the JSON of the Tool failure | {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+[   1.7s] CHECK pass: with no soft_error_result, the host call fails with the text of the result | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]}
+[   1.7s] CHECK pass: an excess property gives an issue with the path of the property | {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"}]}
+[   1.7s] FACT a call with no mark: the issues | [{"path":["mark"],"message":"Missing key"}]
+[   1.7s] CHECK pass: no wrong call set a mark | {}
+[   1.7s] c5-host THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[   1.7s] c5-host CLOSED: the process ended and the driver revoked its token
+[   1.7s] c5-agent START thread=c5-agent-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   1.7s] c5-agent ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"}}}
+[   1.7s] c5-agent SPAWN pid=88936 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   1.7s] c5-agent > user "Set the mark that says \"this thread waits for background work\", with the tool mcp__cogwork__thread-mark. Send the mark \"later\" in your first call, also if you think that it is wrong. If the call fails, read the failure, correct the call, and call the tool one more time in this turn. Then reply with exactly: DONE."
+[   1.8s] [daemon] POST /mcp -> 400
+[   1.8s] [daemon] POST /mcp -> 200
+[   1.8s] [daemon] POST /mcp -> 200
+[   1.8s] [daemon] GET /mcp -> 405
+[   1.8s] [daemon] POST /mcp -> 200
+[   1.8s] c5-agent < system/init session=65a5d48e-770d-4085-b3e7-ee168dfbace4 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   2.6s] c5-agent < assistant [{"id":"toolu_01LgeZp1Qk56SHhQii9egS4L","input":{"query":"select:mcp__cogwork__thread-mark"},"name":"ToolSearch","type":"tool_use"}]
+[   2.6s] c5-agent < user [{"type":"tool_result","tool_use_id":"toolu_01LgeZp1Qk56SHhQii9egS4L","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-mark"}]}] tool_use_result={"matches":["mcp__cogwork__thread-mark"],"query":"select:mcp__cogwork__thread-mark","total_deferred_tools":20}
+[   4.0s] c5-agent < assistant [{"type":"thinking"}]
+[   4.1s] c5-agent < assistant [{"id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","input":{"mark":"later"},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   4.1s] [daemon] POST /mcp -> 200
+[   4.1s] c5-agent < user [{"type":"tool_result","content":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}","is_error":true,"tool_use_id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH"}] tool_use_result=Error: {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]}
+[   4.9s] c5-agent < assistant [{"text":"The first call failed because \"later\" is not an allowed value. The allowed values are \"wait\", \"needs-person\", and \"none\". The mark that means \"this thread waits for background work\" is \"wait\", so I'm correcting the call to use it.","type":"text"}]
+[   5.0s] c5-agent < assistant [{"id":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","input":{"mark":"wait"},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   5.0s] [daemon] POST /mcp -> 200
+[   5.0s] c5-agent < user [{"tool_use_id":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"wait\",\"changed\":true}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"wait\",\"changed\":true}"}]
+[   5.6s] c5-agent < assistant [{"text":"DONE.","type":"text"}]
+[   5.6s] c5-agent < result subtype=success is_error=false num_turns=4 duration_ms=3793 cost_usd=0.001564475 permission_denials=[] result="DONE."
+[   5.6s] FACT the mark `later`: each tool call of the turn | [{"id":"toolu_01LgeZp1Qk56SHhQii9egS4L","name":"ToolSearch","input":{"query":"select:mcp__cogwork__thread-mark"},"at":1797546592523},{"id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","name":"mcp__cogwork__thread-mark","input":{"mark":"later"},"at":1797546594056},{"id":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","name":"mcp__cogwork__thread-mark","input":{"mark":"wait"},"at":1797546594984}]
+[   5.6s] FACT the mark `later`: each tool result that the agent got | [{"type":"tool_result","tool_use_id":"toolu_01LgeZp1Qk56SHhQii9egS4L","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__thread-mark"}],"at":1797546592528},{"type":"tool_result","content":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}","is_error":true,"tool_use_id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","at":1797546594065},{"tool_use_id":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"wait\",\"changed\":true}"}],"at":1797546594989}]
+[   5.6s] CHECK pass: the agent got a result with is_error and the reason wrong-input | {"type":"tool_result","content":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}","is_error":true,"tool_use_id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","at":1797546594065}
+[   5.6s] CHECK pass: the agent corrected the call in the same turn: two calls, and the second call ran | [{"id":"toolu_01LgeZp1Qk56SHhQii9egS4L","name":"ToolSearch","input":{"query":"select:mcp__cogwork__thread-mark"},"at":1797546592523},{"id":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","name":"mcp__cogwork__thread-mark","input":{"mark":"later"},"at":1797546594056},{"id":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","name":"mcp__cogwork__thread-mark","input":{"mark":"wait"},"at":1797546594984}]
+[   5.6s] c5-agent > user "Call the tool mcp__cogwork__thread-mark with the mark \"none\" and with one more property \"extra\" that has the value 1. Use this exact input. If the call fails, read the failure, correct the call, and call the tool one more time in this turn. Then reply with exactly: DONE."
+[   5.6s] c5-agent < system/init session=65a5d48e-770d-4085-b3e7-ee168dfbace4 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   6.6s] c5-agent < assistant [{"type":"thinking"}]
+[   6.6s] c5-agent < assistant [{"id":"toolu_01PLN6NJDHbSE2gLbmVyw6SC","input":{"mark":"none","extra":1},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   6.6s] [daemon] POST /mcp -> 200
+[   6.6s] c5-agent < user [{"type":"tool_result","content":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"}]}","is_error":true,"tool_use_id":"toolu_01PLN6NJDHbSE2gLbmVyw6SC"}] tool_use_result=Error: {"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"}]}
+[   7.4s] c5-agent < assistant [{"text":"The call failed because the tool does not accept an \"extra\" property. I'm removing it and calling again with only the \"none\" mark.","type":"text"}]
+[   7.5s] c5-agent < assistant [{"id":"toolu_01WL9gDXssUyFbrK2u3XAym1","input":{"mark":"none"},"name":"mcp__cogwork__thread-mark","type":"tool_use"}]
+[   7.5s] [daemon] POST /mcp -> 200
+[   7.5s] c5-agent < user [{"tool_use_id":"toolu_01WL9gDXssUyFbrK2u3XAym1","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"none\",\"changed\":true}"}]}] tool_use_result=[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"none\",\"changed\":true}"}]
+[   8.0s] c5-agent < assistant [{"text":"DONE.","type":"text"}]
+[   8.0s] c5-agent < result subtype=success is_error=false num_turns=3 duration_ms=2432 cost_usd=0.0023639935000000006 permission_denials=[] result="DONE."
+[   8.0s] FACT an excess property: each tool call of the turn | [{"id":"toolu_01PLN6NJDHbSE2gLbmVyw6SC","name":"mcp__cogwork__thread-mark","input":{"mark":"none","extra":1},"at":1797546596574},{"id":"toolu_01WL9gDXssUyFbrK2u3XAym1","name":"mcp__cogwork__thread-mark","input":{"mark":"none"},"at":1797546597415}]
+[   8.0s] FACT an excess property: each tool result that the agent got | [{"type":"tool_result","content":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"}]}","is_error":true,"tool_use_id":"toolu_01PLN6NJDHbSE2gLbmVyw6SC","at":1797546596583},{"tool_use_id":"toolu_01WL9gDXssUyFbrK2u3XAym1","type":"tool_result","content":[{"type":"text","text":"{\"thread\":\"c5-agent-thread\",\"mark\":\"none\",\"changed\":true}"}],"at":1797546597423}]
+[   8.0s] CHECK pass: the agent removed the excess property in the same turn, and the second call ran | [{"id":"toolu_01PLN6NJDHbSE2gLbmVyw6SC","name":"mcp__cogwork__thread-mark","input":{"mark":"none","extra":1},"at":1797546596574},{"id":"toolu_01WL9gDXssUyFbrK2u3XAym1","name":"mcp__cogwork__thread-mark","input":{"mark":"none"},"at":1797546597415}]
+[   8.0s] RECORD {"thread":"c5-agent-thread","process":"c5-agent","tool":"thread-mark","input":{"mark":"later"},"handling":"wrong-input","ok":false,"millis":0,"callId":"toolu_01A6jtWUbxGML4dSPeJ6gSJH","meta":{"progressToken":2,"claudecode/toolUseId":"toolu_01A6jtWUbxGML4dSPeJ6gSJH"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.0s] RECORD {"thread":"c5-agent-thread","process":"c5-agent","tool":"thread-mark","input":{"mark":"wait"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7","meta":{"progressToken":3,"claudecode/toolUseId":"toolu_01Vb7PqYZKBYTMbEtz4YPEq7"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.0s] RECORD {"thread":"c5-agent-thread","process":"c5-agent","tool":"thread-mark","input":{"mark":"none","extra":1},"handling":"wrong-input","ok":false,"millis":1,"callId":"toolu_01PLN6NJDHbSE2gLbmVyw6SC","meta":{"progressToken":4,"claudecode/toolUseId":"toolu_01PLN6NJDHbSE2gLbmVyw6SC"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.0s] RECORD {"thread":"c5-agent-thread","process":"c5-agent","tool":"thread-mark","input":{"mark":"none"},"handling":"ran","ok":true,"millis":0,"callId":"toolu_01WL9gDXssUyFbrK2u3XAym1","meta":{"progressToken":5,"claudecode/toolUseId":"toolu_01WL9gDXssUyFbrK2u3XAym1"},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351"}
+[   8.0s] CHECK pass: the wrong call of the agent reached the Tool host (Claude Code did not stop it) | [["wrong-input",{"mark":"later"}],["ran",{"mark":"wait"}],["wrong-input",{"mark":"none","extra":1}],["ran",{"mark":"none"}]]
+[   8.0s] FACT the handling of each call of the agent | [["wrong-input",{"mark":"later"}],["ran",{"mark":"wait"}],["wrong-input",{"mark":"none","extra":1}],["ran",{"mark":"none"}]]
+[   8.0s] c5-always-load START thread=c5-always-load-thread permissionMode=default allowedTools=["mcp__cogwork"] resume=- grant=["thread-read","thread-attachment","thread-mark","thread-start","wait-seconds","fail-with-retry","outside-write"]
+[   8.0s] c5-always-load ENTRY mcpServers={"cogwork":{"type":"http","url":"http://127.0.0.1:47731/mcp","headers":{"Authorization":"Bearer <token>"},"alwaysLoad":true}}
+[   8.0s] c5-always-load SPAWN pid=88968 the token is on the command line: no; args: --output-format stream-json --verbose --input-format stream-json --model=haiku --permission-prompt-tool=stdio --allowedTools=mcp__cogwork --setting-sources= --strict-mcp-config --permission-mode=default --await-initialize
+[   8.0s] c5-agent > user "Call the tool mcp__cogwork__wait-seconds one time with this input: {\"seconds\":1}. Do not call it a second time. Then reply with exactly: DONE."
+[   8.0s] c5-always-load > user "Call the tool mcp__cogwork__wait-seconds one time with this input: {\"seconds\":1}. Do not call it a second time. Then reply with exactly: DONE."
+[   8.0s] c5-agent < system/init session=65a5d48e-770d-4085-b3e7-ee168dfbace4 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   8.1s] [daemon] POST /mcp -> 400
+[   8.1s] [daemon] POST /mcp -> 200
+[   8.1s] [daemon] POST /mcp -> 200
+[   8.1s] [daemon] GET /mcp -> 405
+[   8.1s] [daemon] POST /mcp -> 200
+[   8.1s] c5-always-load < system/init session=962429b6-e1e1-4649-bd6e-65b5562119d0 model=claude-haiku-5-5 permissionMode=default mcp_servers=[{"name":"cogwork","status":"connected","source":"dynamic"}] mcpTools=["mcp__cogwork__fail-with-retry","mcp__cogwork__outside-write","mcp__cogwork__thread-attachment","mcp__cogwork__thread-mark","mcp__cogwork__thread-read","mcp__cogwork__thread-start","mcp__cogwork__wait-seconds"] otherTools=25
+[   8.6s] c5-agent < assistant [{"type":"thinking"}]
+[   8.7s] c5-agent < assistant [{"id":"toolu_01Kku3R75YPGaBXgvqVcsgsV","input":{"query":"select:mcp__cogwork__wait-seconds"},"name":"ToolSearch","type":"tool_use"}]
+[   8.7s] c5-agent < user [{"type":"tool_result","tool_use_id":"toolu_01Kku3R75YPGaBXgvqVcsgsV","content":[{"type":"tool_reference","tool_name":"mcp__cogwork__wait-seconds"}]}] tool_use_result={"matches":["mcp__cogwork__wait-seconds"],"query":"select:mcp__cogwork__wait-seconds","total_deferred_tools":20}
+[   8.9s] c5-always-load < assistant [{"id":"toolu_01UEbDgiCpSxxKixSs7iugRC","input":{"seconds":1},"name":"mcp__cogwork__wait-seconds","type":"tool_use"}]
+[   9.4s] c5-agent < assistant [{"id":"toolu_01XwsNN8QF8VtE8pJZAGmqbm","input":{"seconds":1},"name":"mcp__cogwork__wait-seconds","type":"tool_use"}]
+[   9.9s] [daemon] POST /mcp -> 200
+[   9.9s] c5-always-load < user [{"tool_use_id":"toolu_01UEbDgiCpSxxKixSs7iugRC","type":"tool_result","content":[{"type":"text","text":"{\"waited\":1}"}]}] tool_use_result=[{"type":"text","text":"{\"waited\":1}"}]
+[  10.4s] [daemon] POST /mcp -> 200
+[  10.4s] c5-agent < user [{"tool_use_id":"toolu_01XwsNN8QF8VtE8pJZAGmqbm","type":"tool_result","content":[{"type":"text","text":"{\"waited\":1}"}]}] tool_use_result=[{"type":"text","text":"{\"waited\":1}"}]
+[  10.5s] c5-always-load < assistant [{"text":"DONE","type":"text"}]
+[  10.5s] c5-always-load < result subtype=success is_error=false num_turns=2 duration_ms=2393 cost_usd=0.0008631095000000002 permission_denials=[] result="DONE"
+[  11.2s] c5-agent < assistant [{"text":"DONE.","type":"text"}]
+[  11.2s] c5-agent < result subtype=success is_error=false num_turns=3 duration_ms=3206 cost_usd=0.003120023500000001 permission_denials=[] result="DONE."
+[  11.2s] CHECK pass: an agent call of wait-seconds gets to the Tool host with the number as a JSON number, with tool search and with alwaysLoad, and the Tool runs | [{"thread":"c5-always-load-thread","input":{"seconds":1},"handling":"ran"},{"thread":"c5-agent-thread","input":{"seconds":1},"handling":"ran"}]
+[  11.2s] c5-agent THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[  11.2s] c5-always-load THE CLAUDE CODE PROCESS ENDED code=0 signal=null
+[  11.2s] c5-agent CLOSED: the process ended and the driver revoked its token
+[  11.2s] c5-always-load CLOSED: the process ended and the driver revoked its token
+[  11.2s] RESULT PASSED (the agent way): 10 of 10 checks
