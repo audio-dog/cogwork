@@ -1,0 +1,24 @@
+docs/research/cogwork-tool-endpoint-probes/README.md
+  s_61a1d5cf93681a::t_93af57104a8ad4 43-49
+docs/research/cogwork-tool-endpoint-probes/all/out/together.log
+  s_61a1d5cf93681a::t_3b9a4234b801b8 1-8
+  s_61a1d5cf93681a::t_c604ce45369420 9-10,12-13
+docs/research/cogwork-tool-endpoint-probes/all/out/together-cursor-mcp-entry.log
+  s_61a1d5cf93681a::t_174dfd7656ae49 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f1e752c137aa29fe48a76b69d9890250c23ebb5",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
