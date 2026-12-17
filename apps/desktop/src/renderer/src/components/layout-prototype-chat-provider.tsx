@@ -19,6 +19,7 @@ import {
   type ThreadNotice,
   type ThreadScript,
 } from "./layout-prototype-chat-scripts";
+import { type ModelSettings, ModelSettingsContext } from "./layout-prototype-composer-model-context";
 import { usePrototype } from "./layout-prototype-context";
 import type { Thread } from "./layout-prototype-data";
 import { useWorkflowsTool } from "./workflow-editor-prototype-chat-effects";
@@ -422,7 +423,25 @@ export function ChatSessionProvider({ children }: { children: ReactNode }) {
     },
   };
 
-  return <ChatSessionContext value={value}>{children}</ChatSessionContext>;
+  const modelSettings: ModelSettings = {
+    state: {
+      model: value.state.model,
+      effort: value.state.effort,
+      permissionMode: value.state.permissionMode,
+    },
+    actions: {
+      setModel: value.actions.setModel,
+      setEffort: value.actions.setEffort,
+      setPermissionMode: value.actions.setPermissionMode,
+    },
+    meta: { harness: thread.harness },
+  };
+
+  return (
+    <ChatSessionContext value={value}>
+      <ModelSettingsContext value={modelSettings}>{children}</ModelSettingsContext>
+    </ChatSessionContext>
+  );
 }
 
 /** The prototype bar: the notices that a person can add to the open thread. */

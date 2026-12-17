@@ -23,7 +23,7 @@ import {
 import type { ReactNode } from "react";
 
 import type { Effort, PermissionMode } from "../store/layout-prototype-chat";
-import { useChatSession } from "./layout-prototype-chat-context";
+import { useModelSettings } from "./layout-prototype-composer-model-context";
 import { useComposerUi } from "./layout-prototype-composer-ui";
 import type { Harness } from "./layout-prototype-data";
 import { harnessGlyph } from "./layout-prototype-sidebar";
@@ -80,8 +80,8 @@ const harnessOfModel = (model: string, fallback: Harness) =>
 
 /** D3: the model decides the Harness, so a model of another Harness hands the thread off. */
 export function useComposerHarness() {
-  const { state, meta } = useChatSession();
-  return harnessOfModel(state.model, meta.thread.harness);
+  const { state, meta } = useModelSettings();
+  return harnessOfModel(state.model, meta.harness);
 }
 
 interface PermissionModeInfo {
@@ -128,7 +128,7 @@ function permissionDisabledReason(mode: PermissionMode, harness: Harness) {
 
 /** The mode that the thread really runs in: a mode that the Harness lacks falls to Full access. */
 function useEffectivePermissionMode() {
-  const { state } = useChatSession();
+  const { state } = useModelSettings();
   const harness = useComposerHarness();
   return permissionDisabledReason(state.permissionMode, harness) === undefined
     ? state.permissionMode
@@ -143,7 +143,7 @@ function effortOf(harness: Harness, effort: Effort) {
 }
 
 function EffortSuffix({ harness }: { harness: Harness }) {
-  const { state } = useChatSession();
+  const { state } = useModelSettings();
   const effort = effortOf(harness, state.effort);
   if (!effort) return null;
   return (
@@ -276,7 +276,7 @@ function modelEmptyLabel(tab: Harness | "favorites", query: string) {
 
 /** `ModelPickerContent`: the search, then the models of the tab, or of every Harness while searching. */
 function ModelList({ tab }: { tab: Harness | "favorites" }) {
-  const { state, actions } = useChatSession();
+  const { state, actions } = useModelSettings();
   const ui = useComposerUi();
   const query = ui.pickerQuery.trim().toLowerCase();
   const tabModels =
@@ -340,7 +340,7 @@ function EffortRow({ level, selected }: { level: EffortLevel; selected: boolean 
 
 /** `ComposerEffortColumn`: the levels of the selected model, under a header that names it. */
 function EffortColumn({ harness }: { harness: Harness }) {
-  const { state, actions } = useChatSession();
+  const { state, actions } = useModelSettings();
   const { efforts } = harnessModels[harness];
   function pick(values: ReadonlyArray<unknown>) {
     const level = efforts.find((candidate) => candidate.value === values[0]);
@@ -406,7 +406,7 @@ function PermissionSegment({ mode, harness }: { mode: PermissionMode; harness: H
 
 /** `ComposerPermissionsSection`: the modes as one toggle, with the mode named below it. */
 function PermissionsSection() {
-  const { actions } = useChatSession();
+  const { actions } = useModelSettings();
   const ui = useComposerUi();
   const harness = useComposerHarness();
   const mode = useEffectivePermissionMode();
@@ -476,7 +476,7 @@ function PickerPermissions() {
  * rail, the searchable models, the effort column, and the Permissions in its footer.
  */
 export function ModelPicker() {
-  const { state } = useChatSession();
+  const { state } = useModelSettings();
   const ui = useComposerUi();
   const harness = useComposerHarness();
   const tab = ui.pickerTab ?? harness;
