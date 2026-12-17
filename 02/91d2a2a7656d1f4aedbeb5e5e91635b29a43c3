@@ -1,0 +1,50 @@
+docs/research/cogwork-tool-endpoint-probes/claude/cases-reach.mjs
+  s_61a1d5cf93681a::t_0f57cbed642720 4-13,254-282
+docs/research/cogwork-tool-endpoint-probes/claude/cases-call.mjs
+  s_61a1d5cf93681a::t_0f57cbed642720 4,74,77-78,81,90-93,95-97,202-203
+  s_61a1d5cf93681a::t_ade4da33813668 109-110,123,125
+  s_61a1d5cf93681a::t_c93cdc686eecf3 16,94
+  s_61a1d5cf93681a::t_7cf79b9bd1b66d 70,82
+  s_61a1d5cf93681a::t_a6581596362a2c 108,111-122,124,126-128
+docs/research/cogwork-tool-endpoint-probes/claude/cases-permission.mjs
+  s_61a1d5cf93681a::t_a2afff6fa6a164 230-240
+  s_61a1d5cf93681a::t_7642f124d9cd4a 98,163-173,222-228
+  s_61a1d5cf93681a::t_57c0c7e5bdf2f6 189-190,254-256,260-277
+  s_61a1d5cf93681a::t_c0b005c6108f4f 229,241
+docs/research/cogwork-tool-endpoint-probes/claude/cases-time.mjs
+  s_61a1d5cf93681a::t_7800bd2b37611d 33-36,102-109,125
+  s_61a1d5cf93681a::t_0f57cbed642720 17
+  s_61a1d5cf93681a::t_e7a08863012439 14
+  s_61a1d5cf93681a::t_862141953f6968 32
+docs/research/cogwork-tool-endpoint-probes/claude/real-claude.mjs
+  s_61a1d5cf93681a::t_0475e6b7b6b90d 5-8,32,51
+  s_61a1d5cf93681a::t_0bc77488e3a693 33,50
+  s_61a1d5cf93681a::t_fe969854daa3c0 52
+docs/research/cogwork-tool-endpoint-probes/claude/probe-setup.mjs
+  s_61a1d5cf93681a::t_0475e6b7b6b90d 39-69,72-77,79-81,84
+  s_61a1d5cf93681a::t_de90d86e10b15d 70-71,78
+docs/research/cogwork-tool-endpoint-probes/claude/claude-process.mjs
+  s_61a1d5cf93681a::t_17e3049dd4678d 222-224,229-230
+  s_61a1d5cf93681a::t_0475e6b7b6b90d 12-20,240
+docs/research/cogwork-tool-endpoint-probes/claude/case-parts.mjs
+  s_61a1d5cf93681a::t_0f57cbed642720 111-117
+  s_61a1d5cf93681a::t_0475e6b7b6b90d 26
+  s_61a1d5cf93681a::t_e7a08863012439 14
+  s_61a1d5cf93681a::t_0d4faac8a0d80a 118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0291d2a2a7656d1f4aedbeb5e5e91635b29a43c3",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
