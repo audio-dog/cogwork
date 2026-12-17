@@ -1,0 +1,137 @@
+packages/engine/GLOSSARY-coordination.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 16,21,26,31,36,53
+docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-204
+packages/contracts/GLOSSARY-configuration.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 10,15-16,22,32-33,38-39,45,66,73
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-269
+packages/engine/GLOSSARY-runs.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 53
+docs/adr/0053-the-end-of-a-turn-is-not-the-end-of-the-work.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 20-22
+docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-203
+packages/engine/GLOSSARY-daemon.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 50
+packages/contracts/GLOSSARY-operations.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 8,24,40,46,51,66,72
+docs/adr/0066-an-agent-of-a-run-marks-its-comments-and-the-work-context-marks-the-access-of-an-author.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-94
+packages/contracts/GLOSSARY-settings.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-37
+docs/adr/0051-a-thread-keeps-its-conversation-when-the-harness-changes.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 11-22
+apps/cli/GLOSSARY.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 65
+docs/adr/0013-two-settings-families-with-different-scope-sets.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 130-138
+packages/contracts/GLOSSARY-contributions.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 15
+packages/scenarios/src/instance.mjs
+  s_00b8cb4b9e38cf::t_3b41f480558383 50,53,58,62-63,70-71,74-76,84-85
+  s_00b8cb4b9e38cf::t_78bcdbc8a781f8 97-100
+  s_00b8cb4b9e38cf::t_907cfda353f2e5 1,4-6
+  s_00b8cb4b9e38cf::t_9acf71235452a6 2-3,7-33,37-49,51-52,54-57,59-61,64-69,72-73,77-83,86-96,101-102
+  s_00b8cb4b9e38cf::t_c0c7f9bb3a2e69 34-36
+docs/adr/0019-per-workspace-operating-instructions-overrides.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 5-9
+packages/contracts/GLOSSARY.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 17,25
+docs/adr/0064-a-workflow-is-one-text-document-and-it-starts-a-run-or-sends-a-message.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-165
+packages/scenarios/AGENTS.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 4-5,10,15-19,39-58
+  s_00b8cb4b9e38cf::t_ddfde1abef2303 59
+docs/adr/0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 20-31
+packages/scenarios/src/open.mjs
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-86
+docs/adr/0016-one-management-contract-for-the-app-and-the-cli.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 177-183
+packages/contracts/GLOSSARY-workflows.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 9,14,19,24,29,34,39,48
+packages/engine/GLOSSARY-triggers.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 8,17,22
+apps/desktop/GLOSSARY-settings.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 25
+AGENTS.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 100-101,112-113
+docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 16-21
+docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 24-33
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 21-39
+packages/contracts/GLOSSARY-harness-contract.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 12-24,60
+packages/engine/GLOSSARY-harness.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 32
+docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-206
+docs/adr/0065-a-run-ends-with-one-value-of-a-closed-set-and-one-limit-stops-a-loop.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-179
+packages/contracts/GLOSSARY-coordination.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 13,20,26,31
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-218
+apps/desktop/AGENTS.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 74-85,96-97,127-128
+docs/adr/0045-the-agent-places-its-pull-request-in-a-stack-with-engine-tools.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 22-27
+packages/engine/docs/adr/0002-diverged-worktree-branches-rebase-then-hand-off.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 3-4
+.mcp.json
+  s_00b8cb4b9e38cf::t_9acf71235452a6 13-23
+packages/claude-code/GLOSSARY.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 14
+docs/adr/0057-an-agent-uses-a-general-tool-first-and-output-actions-go.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 16-19
+docs/adr/0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-196
+packages/engine/docs/adr/0015-workflows-replace-the-fixed-pipeline.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 3-4
+package.json
+  s_00b8cb4b9e38cf::t_9acf71235452a6 17
+packages/scenarios/src/cogwork.mjs
+  s_00b8cb4b9e38cf::t_6eac2a8b538f85 1,31,37-44
+  s_00b8cb4b9e38cf::t_9acf71235452a6 6,24,61
+packages/engine/GLOSSARY-sandbox.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 22
+docs/adr/0063-a-workflow-is-one-agent-and-a-chain-of-workflows-is-a-trigger.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-134
+docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 1-234
+packages/contracts/GLOSSARY-work.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 8,13,29
+packages/contracts/GLOSSARY-runs.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 10,44-45,50,56
+packages/scenarios/package.json
+  s_00b8cb4b9e38cf::t_9acf71235452a6 8
+docs/adr/0049-a-project-is-a-folder-with-one-or-more-repositories.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 12-17
+docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 14-16
+packages/contracts/GLOSSARY-human-touchpoints.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 14,20
+docs/adr/0015-one-control-store-with-engine-owned-migrations.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 13-15
+packages/contracts/GLOSSARY-triggers.md
+  s_00b8cb4b9e38cf::t_9acf71235452a6 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "22d6368aade119b796f039226ed700829df152ae",
+  "prompts": {},
+  "sessions": {
+    "s_00b8cb4b9e38cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f8cc28c-f5e7-4e10-89a1-3d8d97d47942",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
