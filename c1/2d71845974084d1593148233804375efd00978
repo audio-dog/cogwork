@@ -1,0 +1,24 @@
+packages/engine/prototype/harness-interaction/harness-interaction-recovery.ts
+  s_d2ef3b01c3266c::t_a9fe423b7e94d0 46
+  s_d2ef3b01c3266c::t_d56877f8753ae9 57-58
+packages/engine/prototype/harness-interaction/harness-interaction.ts
+  s_d2ef3b01c3266c::t_444ba84c33b74d 227-228
+packages/engine/prototype/harness-interaction/daemon.ts
+  s_d2ef3b01c3266c::t_0eb2a74da599b9 84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c12d71845974084d1593148233804375efd00978",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
