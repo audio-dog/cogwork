@@ -1,0 +1,56 @@
+docs/research/cogwork-tool-endpoint-probes/tsconfig.json
+  s_9947044ea253a7::t_4189e8c2624f8e 1-5
+docs/research/cogwork-tool-endpoint-probes/endpoint/cogwork-tool.ts
+  s_9947044ea253a7::t_b95060f1d9125c 4-5,7,52-53,57-58,61-62,80-100,103-111,118-120
+  s_9947044ea253a7::t_629aeb6c68763b 66-77
+  s_9947044ea253a7::t_8e00348fe796c5 101-102
+  s_9947044ea253a7::t_2429799ec34f0d 54-56
+  s_9947044ea253a7::t_3eb01da84fdc2f 112-117
+  s_9947044ea253a7::t_aec2b4625e5c73 1-3,6,8-51,59-60,63-65,78-79
+docs/research/cogwork-tool-endpoint-probes/endpoint/mcp-endpoint.ts
+  s_9947044ea253a7::t_0b4862eeee5df7 80,84-87
+  s_9947044ea253a7::t_11fe890f0744cb 1-79,81-83,88-124
+docs/research/cogwork-tool-endpoint-probes/endpoint/tool-host.ts
+  s_9947044ea253a7::t_a3075ce3746fba 91
+  s_9947044ea253a7::t_4ceb2309a23578 1,4-20,23-34,36-38,40-41,51-54,56-68,70-77,80-82,85-86,88-89,92-96,98-104,121,123-124,126,134,141,143,145-147,149-152,167-168,179,198,201-206,208-224,226-232,234
+  s_9947044ea253a7::t_e047e6f2f0ca68 107-108,119-120
+  s_9947044ea253a7::t_1a197493a1f93a 42-47,69,197,199
+  s_9947044ea253a7::t_d766bb7ba9ca88 22
+  s_9947044ea253a7::t_61b5f84051d9f8 200
+  s_9947044ea253a7::t_ffc434800d754d 83-84
+  s_9947044ea253a7::t_fe35d88e254b89 155-158
+  s_9947044ea253a7::t_d172b7dfa60027 185,189-191,193-196
+  s_9947044ea253a7::t_6a163cb554dec7 2-3,21,35,48-50,55,78-79,87,90,97,122,125,127-133,135-140,142,144,148,153-154,159-166,169-178,180-184,186-188,192,207,225,233
+  s_9947044ea253a7::t_877910ab864c5a 105-106,109-118
+  s_9947044ea253a7::t_cb0a57ed73a8e5 39
+docs/research/cogwork-tool-endpoint-probes/endpoint/probe-tools.ts
+  s_9947044ea253a7::t_6e2572cf143610 11
+  s_9947044ea253a7::t_e28290c5affdce 191
+  s_9947044ea253a7::t_1aa623cdbac7a1 67-84
+  s_9947044ea253a7::t_ba35365e26d92c 164
+  s_9947044ea253a7::t_8b29c652024d36 1-10,12-66,85-163,165-190,192-199
+docs/research/cogwork-tool-endpoint-probes/endpoint/daemon.ts
+  s_9947044ea253a7::t_4f771466e33192 77
+  s_9947044ea253a7::t_975e43fbce8e34 41-71
+  s_9947044ea253a7::t_a83fa6ce154c49 1-10,12,14-35,72-76,78-87,89-95
+  s_9947044ea253a7::t_2d45e7a7333bba 13
+  s_9947044ea253a7::t_dc52b841d03b9f 11
+  s_9947044ea253a7::t_857beadf28fec7 88
+  s_9947044ea253a7::t_685df31c935960 36-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1d70128816ff75c209580a69ea2c460057fc6f7",
+  "prompts": {},
+  "sessions": {
+    "s_9947044ea253a7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d858d9ed-3f79-4cea-8327-d91686b93ebd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
