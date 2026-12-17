@@ -148,7 +148,7 @@ function SettingsIconLink() {
             variant="ghost"
             className="text-muted-foreground"
             nativeButton={false}
-            render={<Link to="/settings" />}
+            render={<Link to="/settings-prototype" />}
           />
         }
       >
