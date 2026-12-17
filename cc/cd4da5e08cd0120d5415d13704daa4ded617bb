@@ -1,0 +1,26 @@
+docs/adr/0055-a-thread-is-the-conversation-and-a-run-is-a-record-of-unattended-work.md
+  s_0f5c6ffc1d66d4::t_bad624be6b32fa 40,44
+  s_0f5c6ffc1d66d4::t_aebe4fd4baffb5 41-43
+docs/adr/0056-the-thread-store-holds-the-conversation-and-a-client-follows-it-by-cursor.md
+  s_0f5c6ffc1d66d4::t_bad624be6b32fa 17-19,178-180,185-197,199,201-203,208,211-212,222
+  s_0f5c6ffc1d66d4::t_54a626603bac42 181-184,198,200,204-207,209-210,213-221
+docs/adr/0068-a-portable-handoff-gives-a-session-the-part-of-the-conversation-that-it-did-not-see.md
+  s_0f5c6ffc1d66d4::t_bad624be6b32fa 22,24,273-283,285,287-294,298-301,306,310
+  s_0f5c6ffc1d66d4::t_8fbd26291477de 23,284,286,295-297,302-305,307-309
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cccd4da5e08cd0120d5415d13704daa4ded617bb",
+  "prompts": {},
+  "sessions": {
+    "s_0f5c6ffc1d66d4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "601665af-f56c-4094-a432-80e57f9088b2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
