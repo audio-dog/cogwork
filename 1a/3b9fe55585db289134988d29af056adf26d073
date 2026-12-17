@@ -1,0 +1,37 @@
+docs/research/portable-handoff-prototype/results/summary.json
+  s_ac1029ebc95d3b::t_6db9bc44edce6d 1-178
+docs/research/portable-handoff-prototype-details.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-65
+docs/research/portable-handoff-prototype-for-other-tickets.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-79
+docs/research/portable-handoff-prototype-decisions-that-must-change.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-26
+docs/research/portable-handoff-prototype-cases.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-32
+docs/research/portable-handoff-prototype.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 56-63
+  s_ac1029ebc95d3b::t_db2d8e579d9c00 1-55
+docs/research/portable-handoff-prototype-not-verified.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-36
+docs/research/portable-handoff-prototype/summarize.mjs
+  s_ac1029ebc95d3b::t_74d3256d875309 26-29
+  s_ac1029ebc95d3b::t_5a97fcc9c0856d 1-25
+docs/research/portable-handoff-prototype-selection-interface.md
+  s_ac1029ebc95d3b::t_20a8f0a3c95129 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a3b9fe55585db289134988d29af056adf26d073",
+  "prompts": {},
+  "sessions": {
+    "s_ac1029ebc95d3b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "20ea7c81-bfe4-4d7e-8b58-0cb9b0c3aadb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
