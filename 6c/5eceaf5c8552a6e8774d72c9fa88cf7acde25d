@@ -1,0 +1,26 @@
+docs/research/portable-handoff-prototype/codex-native.mjs
+  s_ac1029ebc95d3b::t_cf1bae6bcb9d16 1-108,111-112,114-115,125,132,134,136,139,141-147,199-321,323-326
+  s_ac1029ebc95d3b::t_b637a0dc09300f 148-154,160-172,178-182,188-198,322
+  s_ac1029ebc95d3b::t_9f00832bbb688b 109-110,113,116-119,124,133,135,137-138,140
+  s_ac1029ebc95d3b::t_68eff865aab751 120-123,126-131,155-159,173-177,183-187
+docs/research/portable-handoff-prototype/cursor-native.mjs
+  s_ac1029ebc95d3b::t_bbd73d8d746579 1-82
+docs/research/portable-handoff-prototype/claude-native.mjs
+  s_ac1029ebc95d3b::t_8e07b999d55fa0 1-235
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6c5eceaf5c8552a6e8774d72c9fa88cf7acde25d",
+  "prompts": {},
+  "sessions": {
+    "s_ac1029ebc95d3b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "20ea7c81-bfe4-4d7e-8b58-0cb9b0c3aadb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
