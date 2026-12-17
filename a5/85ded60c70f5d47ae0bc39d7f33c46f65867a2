@@ -1,0 +1,30 @@
+docs/research/checkpoint-rewind-probes/cursor/FINDINGS.md
+  s_0f7b9be8820f77::t_6e7a01d75e9d72 107-108
+  s_0f7b9be8820f77::t_2fad1f8fadc0b6 121-124
+  s_0f7b9be8820f77::t_443d6f021ba2ef 117-120
+  s_0f7b9be8820f77::t_543af222691582 62
+  s_0f7b9be8820f77::t_6d2e23339e66ee 179-183
+  s_0f7b9be8820f77::t_7049aa77ee4ab0 103-106,109-110
+  s_0f7b9be8820f77::t_44562631890f81 1-61,63-102,111-116,125-178
+docs/research/checkpoint-rewind-probes/cursor/FINDINGS-case-14.md
+  s_0f7b9be8820f77::t_6d2e23339e66ee 1-124,127-226
+  s_0f7b9be8820f77::t_443d6f021ba2ef 125-126
+docs/research/checkpoint-rewind-probes/cursor/FINDINGS-handoff.md
+  s_0f7b9be8820f77::t_6d2e23339e66ee 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a585ded60c70f5d47ae0bc39d7f33c46f65867a2",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
