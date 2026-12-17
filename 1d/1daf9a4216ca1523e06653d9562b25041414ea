@@ -1,0 +1,37 @@
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_00b8cb4b9e38cf::t_3f6fdd05c6d367 1-54
+packages/scenarios/src/cogwork.mjs
+  s_00b8cb4b9e38cf::t_2e2b47bf9d6238 86-88
+  s_00b8cb4b9e38cf::t_3f6fdd05c6d367 1,7-9,35-36,41,45-46,53-54,57-59,62-63,109-114,119-128,131
+packages/scenarios/AGENTS.md
+  s_00b8cb4b9e38cf::t_463191276b5cde 19-24,28-29
+  s_00b8cb4b9e38cf::t_611cdbefb26137 80-81
+packages/scenarios/src/fake-github.mjs
+  s_00b8cb4b9e38cf::t_4d3743c9158f53 321-326,352-354
+  s_00b8cb4b9e38cf::t_cafd5e92a50490 13-20,26-30,32-33,67,74,98-101,107,119-127,131-132,202,231-239,242-253,255-264,266-320,327-348,355-362,372,375-376,378
+  s_00b8cb4b9e38cf::t_b5993b0f1baa7a 23-25
+  s_00b8cb4b9e38cf::t_3f6fdd05c6d367 1-12,21-22,31,34-66,68-73,75-97,102-106,108-118,128-130,133-201,203-230,240-241,254,265,349-351,363-371,373-374,377,379-421
+packages/claude-code/src/fixtures/fake-claude.mjs
+  s_00b8cb4b9e38cf::t_11a919e6413af5 175
+  s_00b8cb4b9e38cf::t_3f6fdd05c6d367 153-174,176-183
+packages/scenarios/src/fake-network.mjs
+  s_00b8cb4b9e38cf::t_7f355ad12e0bcc 70-71,76-77,83-86,90,93,97-98,121
+  s_00b8cb4b9e38cf::t_f4fc667adbd485 109-110
+  s_00b8cb4b9e38cf::t_3f6fdd05c6d367 1-69,72-75,78-82,87-89,91-92,94-96,99-108,111-120,122-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d1daf9a4216ca1523e06653d9562b25041414ea",
+  "prompts": {},
+  "sessions": {
+    "s_00b8cb4b9e38cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f8cc28c-f5e7-4e10-89a1-3d8d97d47942",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
