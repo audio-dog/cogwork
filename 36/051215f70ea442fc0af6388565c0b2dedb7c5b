@@ -1,0 +1,21 @@
+docs/research/cogwork-tool-endpoint-probes/.gitignore
+  s_9947044ea253a7::t_3661a240f47382 1-5
+docs/research/cogwork-tool-endpoint-probes/README.md
+  s_9947044ea253a7::t_95dcaffda5b779 1-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "36051215f70ea442fc0af6388565c0b2dedb7c5b",
+  "prompts": {},
+  "sessions": {
+    "s_9947044ea253a7": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d858d9ed-3f79-4cea-8327-d91686b93ebd",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
