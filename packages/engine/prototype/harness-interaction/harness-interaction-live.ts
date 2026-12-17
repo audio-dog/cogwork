@@ -16,7 +16,7 @@ import { claudeDriver } from "./claude-driver";
 import { codexDriver } from "./codex-driver";
 import type { Fact, HarnessDriver, HarnessName, LaunchInputs } from "./driver";
 import { commandLoop } from "./harness-interaction-commands";
-import { isAlive, type processRecords, signalPid } from "./harness-interaction-records";
+import { descendantsOf, isAlive, type processRecords, signalPid } from "./harness-interaction-records";
 import { applyFact, type Emit, endRequests, openRequest, updateEntry } from "./harness-interaction-requests";
 import {
   type Command,
@@ -76,9 +76,14 @@ export const makeLiveSession = (deps: LiveDeps) => {
       if (ended._tag === "process-ended") {
         live.connection?.onProcessEnded(ended.detail);
         // PO-41 change: the commands of the agent stay as OS processes after a
-        // SIGKILL. The module stops each one that it saw below the process.
-        orphans = [...live.descendants].filter(isAlive);
+        // SIGKILL. The module stops each one that it saw below the process,
+        // and each process below those now: a child can start after the look.
+        const seen = [...live.descendants].filter(isAlive);
+        const below = yield* Effect.forEach(seen, (pid) => descendantsOf(deps.spawner, pid));
+        orphans = [...new Set([...seen, ...below.flatMap((pids) => [...pids])])];
         for (const pid of orphans) signalPid(pid, "SIGTERM");
+        yield* Effect.sleep("1 second");
+        for (const pid of orphans.filter(isAlive)) signalPid(pid, "SIGKILL");
       } else {
         // PO-33, PO-34: the close of the adapter, then SIGTERM, then SIGKILL.
         const started = Date.now();
