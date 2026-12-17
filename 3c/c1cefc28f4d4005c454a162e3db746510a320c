@@ -1,0 +1,33 @@
+docs/research/checkpoint-rewind-probes/claude/FINDINGS-case-17.md
+  s_0f7b9be8820f77::t_16e8f8ef5b0442 1-102
+docs/research/checkpoint-rewind-probes/claude/FINDINGS.md
+  s_0f7b9be8820f77::t_ac2ea7a1717a9a 183-191
+  s_0f7b9be8820f77::t_aef99508a4c397 53-56
+  s_0f7b9be8820f77::t_d6bb2fba17f2b2 113-118
+  s_0f7b9be8820f77::t_7efb9e61524c41 157-158
+  s_0f7b9be8820f77::t_16e8f8ef5b0442 199-203
+  s_0f7b9be8820f77::t_2076354d7608ad 139-140
+  s_0f7b9be8820f77::t_d98c8a70e9c527 80-82
+  s_0f7b9be8820f77::t_43c637271dd94e 141
+  s_0f7b9be8820f77::t_5a8e640cab4c20 1-52,57-79,83-112,119-138,142-156,159-182,192-198
+docs/research/checkpoint-rewind-probes/claude/FINDINGS-case-12.md
+  s_0f7b9be8820f77::t_16e8f8ef5b0442 1-128
+docs/research/checkpoint-rewind-probes/claude/.gitignore
+  s_0f7b9be8820f77::t_7528fde267614a 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3cc1cefc28f4d4005c454a162e3db746510a320c",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
