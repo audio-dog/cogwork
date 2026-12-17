@@ -1,0 +1,157 @@
+docs/research/cogwork-skill-to-each-harness-probes/mcp-probe-server.mjs
+  s_2944647d72291c::t_64f18a8dd34024 93
+  s_2944647d72291c::t_55e7c64d3edf98 1-24,27-62,67-76,80-92,94-105,111-153
+  s_2944647d72291c::t_01e423418fdffb 25-26,63-66,77-79,106-110
+docs/research/cogwork-skill-to-each-harness-probes/cursor/cases.mjs
+  s_2944647d72291c::t_f53eda76fab012 1-33,36-60,67,80,99-102,109-111,118-124,130-151,158
+  s_2944647d72291c::t_74942e75db2456 34-35,61-66,68-79,81-98,103-108,112-117,125-129,152-157
+docs/research/cogwork-skill-to-each-harness.md
+  s_2944647d72291c::t_68fb9e2b88d5c0 1-33,39-72,81-83,101-103,105-106,109,111-139
+  s_2944647d72291c::t_01e423418fdffb 34-38,73-80,84-100,104,107-108,110
+docs/research/cogwork-skill-to-each-harness-codex.md
+  s_2944647d72291c::t_7c462c5daafee8 37-38,41-51,55
+  s_2944647d72291c::t_775a55b0149b42 58,60
+  s_2944647d72291c::t_5a081362b8812f 52-54,56,59
+  s_2944647d72291c::t_ef2b9279283f70 1-36,39-40,57,61-87,92-162,168-227,233-251
+  s_2944647d72291c::t_8f429a1634118e 88-91,163-167
+  s_2944647d72291c::t_64f18a8dd34024 228-232
+docs/research/cogwork-skill-to-each-harness-probes/cursor/wire.mjs
+  s_2944647d72291c::t_f53eda76fab012 1-3,5-7,12-46,51-54
+  s_2944647d72291c::t_74942e75db2456 4,8-11,47-49
+  s_2944647d72291c::t_9f854a1ff4c132 50
+docs/research/cogwork-skill-to-each-harness-probes/codex/mcp-status.mjs
+  s_2944647d72291c::t_82c65d5b983884 8-82
+  s_2944647d72291c::t_7ba03c0de6da5a 1-7,83-92
+docs/research/cogwork-skill-to-each-harness-probes/cursor/bundle-grep.mjs
+  s_2944647d72291c::t_1c085db5fcab4c 1-8
+docs/research/cogwork-skill-to-each-harness-probes/codex/capability-root-list.mjs
+  s_2944647d72291c::t_82c65d5b983884 5,15-18
+  s_2944647d72291c::t_a33f9ecfe77f3d 1-4,6-14,19-58
+docs/research/cogwork-skill-to-each-harness-probes/claude/turn.mjs
+  s_2944647d72291c::t_767e1007f9d5f7 2,20-21,28-31,45-46,90-92
+  s_2944647d72291c::t_86914e01d6754f 1,3-15,17-19,22-27,32-44,56,58-80,82-88,96-97,99-100,102-117,120-130
+  s_2944647d72291c::t_81b9fdb3fe2bd8 98
+  s_2944647d72291c::t_1c085db5fcab4c 16,81,118-119
+  s_2944647d72291c::t_af8ee7c3fb5473 47-55,57,89,93-95,101
+docs/research/cogwork-skill-to-each-harness-probes/codex/list.mjs
+  s_2944647d72291c::t_f3e38ddc8b947d 1-4,6-25,28-30,36-51,53,57-68
+  s_2944647d72291c::t_82c65d5b983884 5,26-27,54-56
+  s_2944647d72291c::t_e1951030103219 31-35,52
+docs/research/cogwork-skill-to-each-harness-probes/claude/plugin/cogwork/skills/cogwork-probe-stack/SKILL.md
+  s_2944647d72291c::t_c932ed0f4acd8e 1-14
+docs/research/cogwork-skill-to-each-harness-probes/claude/list.mjs
+  s_2944647d72291c::t_b9ec8c534523a1 19,35,40-43,78,112
+  s_2944647d72291c::t_81b9fdb3fe2bd8 95
+  s_2944647d72291c::t_0e30ac07341b5f 1-2,4-13,15-18,20-27,31-34,44-46,51,55-56,66-69,73-77,79-87,89-94,96-111,113-114,125,127-140
+  s_2944647d72291c::t_767e1007f9d5f7 3,28-30,36-39,48-50,52-54,57-62,70-72
+  s_2944647d72291c::t_1c085db5fcab4c 14,47,63-65,88,115-124,126
+docs/research/cogwork-skill-to-each-harness-probes/claude/plugin/cogwork/.claude-plugin/plugin.json
+  s_2944647d72291c::t_c932ed0f4acd8e 1-5
+docs/research/cogwork-skill-to-each-harness-probes/cursor/summarize.mjs
+  s_2944647d72291c::t_f2dbf813ecb6f7 42
+  s_2944647d72291c::t_74942e75db2456 31-33,47-49,60-64
+  s_2944647d72291c::t_130d16643c5352 1-20,22-30,34-41,43-46,50-52
+  s_2944647d72291c::t_0e5d36c7634793 55-59
+  s_2944647d72291c::t_1d05f4f286f3d6 53-54
+  s_2944647d72291c::t_9f854a1ff4c132 21
+docs/research/cogwork-skill-to-each-harness-probes/cursor/results.jsonl
+  s_2944647d72291c::t_528f72937b02ce 6
+  s_2944647d72291c::t_452786333e0420 20
+  s_2944647d72291c::t_7d71bf402123f2 1-5,7-19
+docs/research/cogwork-skill-to-each-harness-probes/skill/cogwork-probe-stack/SKILL.md
+  s_2944647d72291c::t_d615cf202af513 1-14
+docs/research/cogwork-skill-to-each-harness-probes/codex/turn.mjs
+  s_2944647d72291c::t_e13d92ee583a18 27-31,36-39,44,68-83,88-103,114,117,131-132,151-152,156-158,181
+  s_2944647d72291c::t_5a826a6b808e5a 17,104-105,122,135-141,197
+  s_2944647d72291c::t_0e864f443505cf 55
+  s_2944647d72291c::t_82c65d5b983884 3-16,32-35,62-66,84-87,142-149,153-155,159-172,183-195,198-211
+  s_2944647d72291c::t_aee509c9ae3a18 134
+  s_2944647d72291c::t_7347711c16ab67 1-2,18-26,40-43,45-54,56-61,67,106-113,115-116,118-121,123-130,133,150,173-180,182,196,212-219
+docs/research/cogwork-skill-to-each-harness-probes/codex/temp-home.mjs
+  s_2944647d72291c::t_e1951030103219 79,99-101
+  s_2944647d72291c::t_017225a0a0c52b 10-12,14-33,38-47,57-60,66-73,77-78,83-92,98,102-107
+  s_2944647d72291c::t_82c65d5b983884 1-9,13,34-37,48-56,61-65,74-76,80-82,93-97
+docs/research/cogwork-skill-to-each-harness-probes/codex/list-repo-and-collision.mjs
+  s_2944647d72291c::t_d5f170211166d3 1-4,6-15,20-33,43-49
+  s_2944647d72291c::t_82c65d5b983884 5,16-19,34-42
+docs/research/cogwork-skill-to-each-harness-probes/cursor/capture-requests.mjs
+  s_2944647d72291c::t_9f854a1ff4c132 15,43-45
+  s_2944647d72291c::t_74942e75db2456 23-26
+  s_2944647d72291c::t_d8a21c70d3fdc5 1-14,16-22,27-42,46-55
+docs/research/cogwork-skill-to-each-harness-claude.md
+  s_2944647d72291c::t_d655b147e2a31b 50-64
+  s_2944647d72291c::t_616ee46bd6fe11 1-3,5-49,65-81,84-86,89-112
+  s_2944647d72291c::t_7f7ffd1be4e649 82-83,87-88
+  s_2944647d72291c::t_64f18a8dd34024 4
+docs/research/cogwork-skill-to-each-harness-probes/cursor/mcp-skills-extension-server.mjs
+  s_2944647d72291c::t_74942e75db2456 14-15,52-56
+  s_2944647d72291c::t_a720c3de4aba1c 1-13,16-30,32-51,57-62
+  s_2944647d72291c::t_9f854a1ff4c132 31
+docs/research/cogwork-skill-to-each-harness-probes/cursor/instrument-sdk.mjs
+  s_2944647d72291c::t_d2688bc15e691e 2-9,13-15,18-20,23-25,27,40
+  s_2944647d72291c::t_4f29f80023e7f5 1,12,16-17,21-22,26,28-32,35-39,41
+  s_2944647d72291c::t_74942e75db2456 10-11,33-34
+docs/research/cogwork-skill-to-each-harness-probes/cursor/skill-turn.mjs
+  s_2944647d72291c::t_452786333e0420 33,54
+  s_2944647d72291c::t_9f854a1ff4c132 104-106,108,146-148,150-151,155-157,159,166-169
+  s_2944647d72291c::t_1540190cc06840 222-228,247-248,251-256,258-259,265-266,270,272
+  s_2944647d72291c::t_74942e75db2456 6,70-73,117-120,131-135,175-177,211-215,217-221,249-250,301-305,316-322,330-332,348-350
+  s_2944647d72291c::t_57f5fe8f9b5407 46-52
+  s_2944647d72291c::t_0feafb7383073b 66-69,74
+  s_2944647d72291c::t_f53eda76fab012 2-4,7-20,22,341
+  s_2944647d72291c::t_1c085db5fcab4c 1,5,21,23-32,34-45,53,55-65,75-103,107,109,114-116,121-122,141-145,152-154,161-165,170-174,178-210,216,267-269,271,273-300,306-315,323-329,333-338,340,342-347,351-355
+  s_2944647d72291c::t_7c462c5daafee8 110-113
+  s_2944647d72291c::t_528f72937b02ce 149
+  s_2944647d72291c::t_05d19458bfc903 123-130,136-140,158,160,339
+  s_2944647d72291c::t_b3b365a0815012 229-246,257,260-264
+docs/research/cogwork-skill-to-each-harness-claude-disk-and-t3code.md
+  s_2944647d72291c::t_bef3b8320c69b9 15,27-35
+  s_2944647d72291c::t_c6d672a2d9f5db 1-14,16-26,36-127
+docs/research/cogwork-skill-to-each-harness-probes/codex/app-server.mjs
+  s_2944647d72291c::t_5a826a6b808e5a 1-6,11-52,59-118,123-125
+  s_2944647d72291c::t_82c65d5b983884 7-10,53-58,119-122
+docs/research/cogwork-skill-to-each-harness-cursor.md
+  s_2944647d72291c::t_74942e75db2456 61-72
+  s_2944647d72291c::t_b3acd6b94e4732 46
+  s_2944647d72291c::t_50a7489d6e0409 1-24,26-44,47-60,73-86,89-118,120-142,144-155
+  s_2944647d72291c::t_e0c2c560bf16a5 25,87-88,119,143
+  s_2944647d72291c::t_4340c9305f16c6 45
+docs/research/cogwork-skill-to-each-harness-cursor-findings.md
+  s_2944647d72291c::t_46d3cec72a367b 1-11,13-19,22,25-28,31,36,38-42,48,51-121,126-152,160-162,167-169,172-200
+  s_2944647d72291c::t_74942e75db2456 29-30,32-35,43-47,49-50,153-159
+  s_2944647d72291c::t_98cf17b8df11ca 37,122-125,163-166,170-171
+  s_2944647d72291c::t_4340c9305f16c6 12,20-21,23-24
+docs/research/cogwork-skill-to-each-harness-claude-findings.md
+  s_2944647d72291c::t_ec8a6056d3cda0 1-111,114-167
+  s_2944647d72291c::t_4fecf023b7f360 112-113,168-169
+docs/research/cogwork-skill-to-each-harness-probes/claude/probe-lib.mjs
+  s_2944647d72291c::t_6353df6fe12b8e 2-11,14-18,22-25,29-33,36,42-47,49-51,56-59,68-88,90,100-101,107-124
+  s_2944647d72291c::t_767e1007f9d5f7 12-13,19-21,26,28,34-35,152-153
+  s_2944647d72291c::t_81b9fdb3fe2bd8 27,89,91-99,102-106
+  s_2944647d72291c::t_8de21bce7ebc53 154-156
+  s_2944647d72291c::t_1c085db5fcab4c 1,125-151,157-159
+  s_2944647d72291c::t_b9ec8c534523a1 37-41,48,52-55,60-67
+docs/research/cogwork-skill-to-each-harness-probes/one-folder-list.mjs
+  s_2944647d72291c::t_346feeac947573 1-5,15-31,36-61
+  s_2944647d72291c::t_01e423418fdffb 6-14,32-35
+docs/research/cogwork-skill-to-each-harness-probes/cursor/credential.mjs
+  s_2944647d72291c::t_1c085db5fcab4c 1-16
+docs/research/cogwork-skill-to-each-harness-probes/codex/measure.sh
+  s_2944647d72291c::t_d441967ab36382 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6758e134383ec1d79b2d6ddfc03a4e90d08c1383",
+  "prompts": {},
+  "sessions": {
+    "s_2944647d72291c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a563c308-3532-4972-adc9-d7001df11e04",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
