@@ -1,0 +1,59 @@
+docs/research/checkpoint-rewind-probes/claude/package.json
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-9
+docs/research/checkpoint-rewind-probes/claude/out/case-17-thread-move-interrupt.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-104
+docs/research/checkpoint-rewind-probes/claude/out/case-17-thread-move-deferred-tool.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-122
+docs/research/checkpoint-rewind-probes/claude/out/case-12-rewind.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-134
+docs/research/checkpoint-rewind-probes/claude/claude-case-rewind-fixtures.mjs
+  s_0f7b9be8820f77::t_bc5cfd88062746 1-12
+docs/research/checkpoint-rewind-probes/claude/out/case-17-thread-move.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-104
+docs/research/checkpoint-rewind-probes/claude/out/case-17-resume-folder.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-28
+docs/research/checkpoint-rewind-probes/claude/claude-case-rewind-points.mjs
+  s_0f7b9be8820f77::t_bc5cfd88062746 1-297
+docs/research/checkpoint-rewind-probes/claude/out/case-17-thread-move-none.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-85
+docs/research/checkpoint-rewind-probes/claude/out/case-12-rewind-points.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-111
+docs/research/checkpoint-rewind-probes/claude/claude-case-rewind.mjs
+  s_0f7b9be8820f77::t_bc5cfd88062746 1-239
+docs/research/checkpoint-rewind-probes/claude/out/case-17-thread-move-env.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-116
+docs/research/checkpoint-rewind-probes/claude/claude-case-thread-move.mjs
+  s_0f7b9be8820f77::t_3b265f7df2ad25 1-371
+docs/research/checkpoint-rewind-probes/claude/claude-case-turn-diff.mjs
+  s_0f7b9be8820f77::t_cd90d0b5f3eff9 1-126
+docs/research/checkpoint-rewind-probes/claude/claude-connection.mjs
+  s_0f7b9be8820f77::t_a4aaa437fd16ec 1-212
+docs/research/checkpoint-rewind-probes/claude/claude-probe-adapter.mjs
+  s_0f7b9be8820f77::t_2257c7e6589806 1-371
+docs/research/checkpoint-rewind-probes/claude/claude-probe-setup.mjs
+  s_0f7b9be8820f77::t_508d737c1a7bae 1-317
+docs/research/checkpoint-rewind-probes/claude/claude-probe-thread.mjs
+  s_0f7b9be8820f77::t_9722144870cb29 1-157
+docs/research/checkpoint-rewind-probes/claude/claude-raw.mjs
+  s_0f7b9be8820f77::t_9b38d2da4ee5ba 1-145
+docs/research/checkpoint-rewind-probes/claude/out/case-6-turn-diff.log
+  s_0f7b9be8820f77::t_818d3faa320efc 1-102
+docs/research/checkpoint-rewind-probes/claude/real-claude.mjs
+  s_0f7b9be8820f77::t_a23735d3437546 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b21fdaa0f6836aa4c286bf50d0c113ad424b9f77",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
