@@ -1,0 +1,11 @@
+[  0.2s] case 15-truncate, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  1.5s] FACT rows in the store at the end: {"count":0,"byType":{}}
+[  1.5s] FACT the snapshot of the package is at position: 86
+[  1.5s] CHECK pass: with 'since-snapshot', the rows of the removed turns are NOT in the store
+[  1.9s] FACT on the SAME host, a client from cursor 0 gets the events from the memory of the host: 47 events, the fold shows 4 messages
+[  1.9s] CHECK pass: after a restart, session.transcript() is the rewound conversation with turn 4
+[  2.4s] EVENTS that a client from cursor 0 gets after the restart, the first 3: 1 events
+[  2.4s]   cursor  86 op=session CUSTOM harness.gap {"from":"0","resumeAt":"86","reason":"truncated"}
+[  2.4s] CHECK pass: a client from cursor 0 gets a harness.gap event first
+[  2.4s] CHECK pass: after the restart, the fold from cursor 0 is NOT equal to the transcript: the events of each turn are gone (the fold shows 0 messages, the transcript 4)
+[  2.4s] RESULT PASSED: 4 of 4 checks

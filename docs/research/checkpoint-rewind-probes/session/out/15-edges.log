@@ -1,0 +1,40 @@
+[  0.5s] case 15-edges, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  1.6s] 
+===== 1. session.unrevert undoes a revert (a redo of the hidden messages) =====
+[  1.7s] FACT session.unrevert(): {"inputId":"in-mxrxm6us-qif4fou","status":"accepted"}
+[  2.0s] NEW ROWS of the unrevert: 3 rows
+[  2.0s]   seq  63 harness.event op=session CUSTOM harness.revert {"messageId":"msg-1vln-1"}
+[  2.0s]   seq  64 harness.revert {"revert":null}
+[  2.0s]   seq  65 harness.event op=session CUSTOM harness.revert {"messageId":null}
+[  2.1s] CHECK pass: after unrevert, the transcript has the 6 messages again
+[  2.5s] EVENTS of the revert and the unrevert: 2 events
+[  2.5s]   cursor  63 op=session CUSTOM harness.revert {"messageId":"msg-1vln-1"}
+[  2.5s]   cursor  65 op=session CUSTOM harness.revert {"messageId":null}
+[  2.5s] CHECK pass: the fold with the rule 'hide-at-revert' does NOT get the messages back: it shows 2 (harness.revert { messageId: null } does not say which messages come back)
+[  2.9s] CHECK pass: a new fold from cursor 0 is wrong too after an unrevert: it shows 2
+[  2.9s] 
+===== 2. A second revert, to a later message, while a revert stands =====
+[  3.0s] FACT revert to the end of turn 1, then revert to the end of turn 2: {"inputId":"in-mxrxm7un-rk9jo4l","status":"accepted"}
+[  3.3s] FACT the transcript: [["user","user-in-mxrxm629-d2lc9ee","Remember fact A: apple."],["assistant","msg-1vln-1","Noted. Fact A is apple."],["user","user-in-mxrxm6ax-0q13rav","Remember fact B: banana."],["assistant","msg-1vln-2","Noted. Fact B is banana."]]
+[  3.3s] CHECK pass: a revert to a hidden message is accepted: the messages of turn 2 come back
+[  3.7s] EVENTS of the two reverts: 3 events
+[  3.7s]   cursor  67 op=session CUSTOM harness.revert {"messageId":"msg-1vln-1"}
+[  3.7s]   cursor  69 op=session CUSTOM harness.revert {"messageId":null}
+[  3.7s]   cursor  71 op=session CUSTOM harness.revert {"messageId":"msg-1vln-2"}
+[  3.7s] 
+===== 3. A revert to a user message, and to the first message =====
+[  3.7s] FACT revert to the user message of turn 2: {"inputId":"in-mxrxm8fd-s4cz8wz","status":"accepted"}
+[  3.7s] FACT the transcript (the user message stays, with no reply): [["user","user-in-mxrxm629-d2lc9ee","Remember fact A: apple."],["assistant","msg-1vln-1","Noted. Fact A is apple."],["user","user-in-mxrxm6ax-0q13rav","Remember fact B: banana."]]
+[  3.7s] FACT revert to the first message of the thread: {"inputId":"in-mxrxm8fv-m0smip7","status":"accepted"}
+[  3.7s] FACT the transcript: [["user","user-in-mxrxm629-d2lc9ee","Remember fact A: apple."]]
+[  3.7s] CHECK pass: session.revert cannot remove the first message: it stays
+[  3.7s] FACT revert to an unknown id: {"inputId":"in-mxrxm8gj-qseyo66","status":"rejected","reason":"unknown_message"}
+[  3.7s] CHECK pass: an unknown id is refused with 'unknown_message'
+[  3.7s] FACT revert with messageId null: {"inputId":"in-mxrxm8gm-3pdhym5","status":"rejected","reason":"unknown_message"}
+[  3.7s] 
+===== 4. The next turn after a revert to a user message =====
+[  3.8s] FACT the messages that the adapter got: [["user","Remember fact A: apple."],["user","A new message after the rewind."]]
+[  3.8s] CHECK pass: the adapter gets two user messages in sequence
+[  3.8s] FACT session.unrevert() after the turn: {"inputId":"in-mxrxm8i5-sxo30al","status":"accepted"}
+[  3.8s] FACT the transcript at the end: [["user","user-in-mxrxm629-d2lc9ee","Remember fact A: apple."],["user","user-in-mxrxm8go-ihaac2s","A new message after the rewind."],["assistant","msg-1vln-4","Reply 4. The adapter got 2 messages (uu)."]]
+[  3.8s] RESULT PASSED: 7 of 7 checks

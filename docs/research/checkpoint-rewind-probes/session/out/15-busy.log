@@ -1,0 +1,38 @@
+[  0.1s] case 15-busy, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  0.2s] 
+===== 1. A revert while a turn runs =====
+[  0.2s] FACT the status of the session: running
+[  0.2s] FACT session.revert while the turn runs: {"inputId":"in-mxrxm9gz-dq6t002","status":"rejected","reason":"busy"}
+[  0.2s] CHECK pass: the package refuses the revert with 'busy'
+[  0.2s] FACT session.unrevert while the turn runs: {"inputId":"in-mxrxm9gz-sijf5w2","status":"rejected","reason":"busy"}
+[  0.2s] 
+===== 2. A revert while a turn runs and an input is in the queue =====
+[  0.2s] FACT the receipt of the second input: {"inputId":"in-mxrxm9gz-pw1y1sd","status":"queued","operationId":"op-chat-mxrxm9gz-3"}
+[  0.2s] FACT the snapshot: {"status":"running","queuedTurns":1}
+[  0.2s] FACT session.revert with a queued input: {"inputId":"in-mxrxm9h1-s5leysv","status":"rejected","reason":"busy"}
+[  0.2s] CHECK pass: the package refuses the revert with 'busy'
+[  0.3s] FACT the transcript after the two turns: nothing was removed: 6
+[  0.3s] 
+===== 3. A revert while a request of the turn is open =====
+[  0.3s] FACT the open request: {"waitId":"q-mxrxm9iq-696s2l4","kind":"question","message":"Approve Bash: touch a.txt"}
+[  0.3s] FACT the snapshot: {"status":"running","pendingWaits":1}
+[  0.3s] FACT session.revert with an open request: {"inputId":"in-mxrxm9iu-tomejoo","status":"rejected","reason":"busy"}
+[  0.3s] CHECK pass: the package refuses the revert with 'busy'
+[  0.3s] the adapter got the answer {"approved":true}
+[  0.3s] 
+===== 4. A revert in the same tick as a send =====
+[  0.3s] FACT session.revert just after session.send, with no await between them: {"inputId":"in-mxrxm9jg-va1x2yh","status":"accepted"}
+[  0.3s] FACT the transcript after the two: [["user","Turn one."],["assistant","Reply 1."]]
+[  0.3s] FACT the messages that the adapter got for turn five: [["user","Turn one."],["assistant","Reply 1."],["user","Turn two."],["assistant","Reply 2."],["user","Turn three, in the queue."],["assistant","Reply 3."],["user","Turn four, with a request."],["assistant","Reply 4."],["user","Turn five, sent just before a revert."]]
+[  0.3s] CHECK pass: the revert is accepted, the turn runs first, and then the revert hides the new turn too
+[  0.4s] FACT session.unrevert: {"inputId":"in-mxrxm9kw-q35y0qu","status":"accepted"}
+[  0.4s] 
+===== 5. A revert on the idle thread =====
+[  0.4s] FACT session.revert on the idle thread: {"inputId":"in-mxrxm9l4-f0yz72o","status":"accepted"}
+[  0.4s] CHECK pass: the revert is accepted when the thread is idle
+[  0.4s] CHECK pass: the transcript has only turn 1
+[  0.4s] 
+===== 6. A send while the revert stands, with no await: the order of the two =====
+[  0.4s] FACT the messages that the adapter got: [["user","Turn one."],["assistant","Reply 1."],["user","The turn after the rewind."]]
+[  0.4s] CHECK pass: the adapter gets turn 1 and the new message
+[  0.4s] RESULT PASSED: 7 of 7 checks

@@ -1,0 +1,26 @@
+[  0.3s] case 16-control, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  1.6s] 
+===== 1. One turn: the model calls a tool, and chat() runs it (a tool phase) =====
+[  4.7s] FACT model calls in the turn: 2
+[  4.7s] CHECK pass: the file is in the work folder
+[  4.8s] FACT the transcript: [["user","user-in-mxrxmwcg-gfcvnfi","Make the file note.txt with the text hello."],["assistant","msg-1797534509761-ntevz54","","toolCalls=call-2503-1"],["tool",null,"{\"ok\":true}","toolCallId=call-2503-1"],["assistant","msg-2503-2","Done 1."]]
+[  5.1s] ROWS of type tanstack/snapshots:step: 1
+[  5.1s]   seq  17 tanstack/snapshots:step {"from":"1766483793937eed1e3b0926a5a74633da742b85","to":"5f3c54fb2da93b8cce35adafb1372e69609f6d26","files":["note.txt"],"toolCallIds":["call-2503-1"]}
+[  5.1s] ROWS of the plugins (type tanstack/* or harness.plugin.state): 2
+[  5.1s]   seq  17 tanstack/snapshots:step {"from":"1766483793937eed1e3b0926a5a74633da742b85","to":"5f3c54fb2da93b8cce35adafb1372e69609f6d26","files":["note.txt"],"toolCallIds":["call-2503-1"]}
+[  5.1s]   seq  27 harness.plugin.state {"plugin":"tanstack/snapshots","delta":{"path":[],"value":{"steps":[],"undo":{"end":"5f3c54fb2da93b8cce35adafb1372e69609f6d26","steps":[{"from":"1766483793937eed1e3b0926a5a74633da742b85","to":"5f3c54fb2da93b8cce35adafb1372e69609f6d26","files":["note.txt"],"toolCallIds":["call-2503-1"]}]}}}}
+[  5.5s] EVENTS of the plugins on the feed: 1
+[  5.5s]   cursor 18 harness.plugin.event {"plugin":"tanstack/snapshots","name":"tanstack/workspace-tools:file-changed","value":{"path":"/private/tmp/wf1741/session/16-control-work-VQxuwK/note.txt","change":"created","patch":"diff --git a/note.txt b/note.txt\nnew file mode 100644\nindex 0000000..ce01362\n--- /dev/null\n+++ b/note.txt\n@@ -0…(376 chars)
+[  5.5s] FACT the tool events on the feed: ["TOOL_CALL_START","TOOL_CALL_ARGS","TOOL_CALL_END","TOOL_CALL_RESULT"]
+[  5.5s] FACT the shadow repositories in dataDir: ["d059a4048cc7c1966c01cbf1d190a11cb665af80"]
+[  5.5s] CHECK pass: the log has one tanstack/snapshots:step record with note.txt
+[  5.5s] 
+===== 2. session.revert to the user message: does it restore the file? =====
+[  6.7s] FACT session.revert: {"inputId":"in-mxrxmzdk-uzkkvcm","status":"accepted"}
+[  7.0s]   seq  33 harness.event op=session CUSTOM harness.plugin.event {"plugin":"tanstack/snapshots","name":"tanstack/workspace-tools:file-changed","value":{"path":"/private/tmp/wf1741/session/16-control-work-VQxuwK/note.txt","change":"deleted","patch":"diff --git a/not…(353 chars)
+[  7.0s]   seq  34 harness.revert {"revert":{"messageId":"user-in-mxrxmwcg-gfcvnfi","files":{"now":"5f3c54fb2da93b8cce35adafb1372e69609f6d26","files":["note.txt"]}}}
+[  7.0s]   seq  35 harness.event op=session CUSTOM harness.revert {"messageId":"user-in-mxrxmwcg-gfcvnfi"}
+[  7.0s] CHECK pass: the revert removed the file: it used the snapshots
+[  7.8s] FACT session.unrevert: {"inputId":"in-mxrxn0kj-tzlf6uv","status":"accepted"}
+[  7.8s] CHECK pass: the unrevert brought the file back
+[  7.8s] RESULT PASSED: 4 of 4 checks

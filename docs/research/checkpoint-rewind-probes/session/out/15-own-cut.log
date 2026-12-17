@@ -1,0 +1,57 @@
+[  0.2s] case 15-own-cut, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  0.2s] 
+===== 1. Three turns, then the plugin cuts the transcript to the end of turn 1 =====
+[  1.1s] NEW ROWS in the store after the cut: 2 rows
+[  1.1s]   seq  62 harness.event op=session CUSTOM harness.plugin.event {"plugin":"cogwork/rewind","name":"cogwork/rewind:rewound","value":{"toMessageId":"msg-2108-1","removedMessageIds":["user-in-mxrxmife-kc8k3za","msg-2108-2","user-in-mxrxmift-5bdt2rb","msg-2108-3"]}}
+[  1.1s]   seq  63 harness.transcript {"keep":2,"add":[]}
+[  1.1s] FACT the append calls of the cut: [{"seq":62,"types":["event:harness.plugin.event"]},{"seq":63,"types":["harness.transcript"]}]
+[  1.1s] CHECK pass: the cut is TWO append calls: the public event first, then the transcript change
+[  1.1s] CHECK pass: each row of turn 1, 2 and 3 is in the store, with no change
+[  1.1s] CHECK pass: session.transcript() has only the messages of turn 1
+[  1.5s] EVENTS that the client gets after its cursor: 1 events
+[  1.5s]   cursor  62 op=session CUSTOM harness.plugin.event {"plugin":"cogwork/rewind","name":"cogwork/rewind:rewound","value":{"toMessageId":"msg-2108-1","removedMessageIds":["user-in-mxrxmife-kc8k3za","msg-2108-2","user-in-mxrxmift-5bdt2rb","msg-2108-3"]}}
+[  1.5s] CHECK pass: the fold of the client is equal to the transcript
+[  1.5s] FACT session.unrevert() after the cut: {"inputId":"in-mxrxmjcm-iqce40g","status":"accepted"}
+[  1.5s] CHECK pass: session.unrevert() brings nothing back: no revert stands
+[  1.5s] CHECK pass: session.revert to a removed message is refused ({"inputId":"in-mxrxmjcq-ebz5904","status":"rejected","reason":"unknown_message"})
+[  1.5s] 
+===== 2. The fourth turn, and a restart =====
+[  1.6s] FACT the messages that the adapter got for turn 4: [["user","Remember fact A: apple."],["assistant","Noted. Fact A is apple."],["user","Which facts do you know?"]]
+[  1.6s] CHECK pass: the adapter of turn 4 gets turn 1 and the new message
+[  2.0s] CHECK pass: after the restart, a fold from cursor 0 is equal to the transcript
+[  2.0s] CHECK pass: the cursors only increase
+[  2.0s] 
+===== 3. A cut to no message (a rewind to the first sent message) =====
+[  2.3s] FACT the transcript: []
+[  2.3s] CHECK pass: the transcript is empty
+[  2.3s] FACT the messages that the adapter got: [["user","The first message again, edited."]]
+[  2.3s] CHECK pass: the adapter gets only the new message
+[  2.7s] CHECK pass: a fold from cursor 0 is equal to the transcript
+[  2.7s] FACT rows at the end: no row was deleted: 106
+[  2.7s] 
+===== The daemon is killed in the tick in which the rewind resolved =====
+[  3.6s] CHECK pass: phase 1 made the rewind and was killed ()
+[  3.6s] FACT phase 1: the result of the rewind, and the cursor of the client after turn 3: {"result":"resolved","cursor":"61"}
+[  3.6s] ROWS in the store after cursor 61, before the new host writes: 2 rows
+[  3.6s]   seq  62 harness.event op=session CUSTOM harness.plugin.event {"plugin":"cogwork/rewind","name":"cogwork/rewind:rewound","value":{"toMessageId":"msg-22iy-1","removedMessageIds":["user-in-mxrxmkn7-uef3f01","msg-22iy-2","user-in-mxrxmknl-hf8zfur","msg-22iy-3"]}}
+[  3.6s]   seq  63 harness.transcript {"keep":2,"add":[]}
+[  3.6s] CHECK pass: the store has the public event of the rewind
+[  3.6s] FACT the ownership of the log that the killed host left: {"released":false,"expiresInMs":2982}
+[  3.6s] FACT session.transcript() on the new host: [["user","user-in-mxrxmklp-q50f4ww","Remember fact A: apple."],["assistant","msg-22iy-1","Noted. Fact A is apple."]]
+[  3.6s] CHECK pass: after the restart, the transcript has only turn 1: the rewind is durable
+[  4.4s] EVENTS that the client gets after cursor 61, before the fourth turn: 1 events
+[  4.4s]   cursor  62 op=session CUSTOM harness.plugin.event {"plugin":"cogwork/rewind","name":"cogwork/rewind:rewound","value":{"toMessageId":"msg-22iy-1","removedMessageIds":["user-in-mxrxmkn7-uef3f01","msg-22iy-2","user-in-mxrxmknl-hf8zfur","msg-22iy-3"]}}
+[  4.4s] CHECK pass: before the fourth turn, the fold of the client is equal to the transcript (the fold shows 2 messages, the transcript 2)
+[  7.0s] FACT the messages that the adapter got for turn 4: [["user","Remember fact A: apple."],["assistant","Noted. Fact A is apple."],["user","Which facts do you know?"]]
+[  7.0s] CHECK pass: the adapter of turn 4 gets no removed message
+[  7.4s] EVENTS of the fourth turn, to the first event of the run: 7 events
+[  7.4s]   cursor  65 op=session CUSTOM harness.ownership.changed {"epoch":3,"reason":"taken_over"}
+[  7.4s]   cursor  66 op=session CUSTOM harness.input.accepted {"inputId":"in-mxrxmnix-jugx1ra","op":"prompt","message":"Which facts do you know?"}
+[  7.4s]   cursor  69 op=op-chat-mxrxmnix…(18 chars) CUSTOM harness.input.applied {"inputId":"in-mxrxmnix-jugx1ra","operationId":"op-chat-mxrxmnix-6"}
+[  7.4s]   cursor  70 op=op-chat-mxrxmnix…(18 chars) CUSTOM harness.operation.started {"operationId":"op-chat-mxrxmnix-6","kind":"chat"}
+[  7.4s]   cursor  73 op=op-chat-mxrxmnix…(18 chars) RUN_STARTED runId=op-chat-mxrxmnix-6
+[  7.4s]   cursor  74 op=op-chat-mxrxmnix…(18 chars) TEXT_MESSAGE_START messageId=msg-2108-6
+[  7.4s]   cursor  75 op=op-chat-mxrxmnix…(18 chars) TEXT_MESSAGE_CONTENT messageId=msg-2108-6 delta=Noted. Fact A is apple.
+[  7.8s] CHECK pass: after the fourth turn, the fold of the client and a fold from cursor 0 are equal to the transcript (the client fold shows 4 messages, the fold from cursor 0 shows 4, the transcript 4)
+[  7.8s] CHECK pass: the cursors only increase
+[  7.8s] RESULT PASSED: 19 of 19 checks

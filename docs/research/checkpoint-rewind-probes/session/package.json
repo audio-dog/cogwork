@@ -1,0 +1,9 @@
+{
+  "name": "prototype-checkpoint-rewind-session",
+  "private": true,
+  "description": "PROTOTYPE, not for a pull request. The Claude Agent SDK for the cases of run-claude.mjs. The cases of run.mjs need no install.",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.347"
+  }
+}

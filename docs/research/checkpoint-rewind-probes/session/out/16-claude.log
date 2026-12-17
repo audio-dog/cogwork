@@ -1,0 +1,28 @@
+[  0.6s] case 16-claude, node v26.13.0, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  1.2s] 
+===== 1. One turn: the agent of the real CLI makes one file =====
+[  1.2s] SEND Use the Write tool to create the file note.txt in the current folder with the text hello. Then reply with only the word: done
+[  1.6s] SPAWN the CLI pid=6982
+[  9.2s] REPLY done
+[  9.2s] CHECK pass: the file is in the work folder
+[  9.2s] FACT the transcript: [["user","user-in-mxrxh0cb-s7dr1n5","Use the Write tool to create the file note.txt in the current folder with the text hello. Then reply with only the word: done"],["assistant",null,"","toolCalls=toolu_011q3EtY7xCnxLBzzNLJUsxv"],["tool",null,"File created successfully at: /private/tmp/wf1741/session/16-claude-work-ewGkZE/note.txt (file state is current in your context — no need to Read it back)","toolCallId=toolu_011q3EtY7xCnxLBzzNLJUsxv"],["assistant","msg_011Ci7pQQ3FwpAsK5dxJiMcz","done"]]
+[  9.5s] ROWS of type tanstack/snapshots:step: 0
+[  9.5s] ROWS of the plugins (type tanstack/* or harness.plugin.state): 1
+[  9.5s]   seq  29 harness.plugin.state {"plugin":"tanstack/snapshots","delta":{"path":[],"value":{"steps":[],"undo":{"end":"1766483793937eed1e3b0926a5a74633da742b85","steps":[]}}}}
+[  9.9s] EVENTS of the plugins on the feed: 1
+[  9.9s]   cursor 21 sandbox.file {"type":"create","path":"/workspace/note.txt","timestamp":1797534239935}
+[  9.9s] FACT the tool events on the feed: ["TOOL_CALL_START","TOOL_CALL_ARGS","TOOL_CALL_ARGS","TOOL_CALL_END","TOOL_CALL_RESULT"]
+[  9.9s] FACT the shadow repositories in dataDir: ["e022202105497d8ce131872046bd147d4946ac3f"]
+[  9.9s] FACT the tools that the CLI ran: ["Write"]
+[  9.9s] CHECK pass: the log has NO tanstack/snapshots:step record
+[  9.9s] FACT the plugin state in the snapshot of the session: {"tanstack/snapshots":{"steps":[],"undo":{"end":"1766483793937eed1e3b0926a5a74633da742b85","steps":[]}}}
+[  9.9s] 
+===== 2. session.revert to the user message: does it restore the file? =====
+[ 10.0s] FACT session.revert: {"inputId":"in-mxrxh72l-qytrb87","status":"accepted"}
+[ 10.3s] NEW ROWS in the store after the revert: 2 rows
+[ 10.3s]   seq  35 harness.revert {"revert":{"messageId":"user-in-mxrxh0cb-s7dr1n5"}}
+[ 10.3s]   seq  36 harness.event op=session CUSTOM harness.revert {"messageId":"user-in-mxrxh0cb-s7dr1n5"}
+[ 10.3s] CHECK pass: the revert is accepted
+[ 10.3s] CHECK pass: the file is STILL in the work folder: the revert restored no file
+[ 10.3s] FACT session.unrevert: {"inputId":"in-mxrxh7b7-xarxu8c","status":"accepted"}
+[ 10.3s] RESULT PASSED: 4 of 4 checks

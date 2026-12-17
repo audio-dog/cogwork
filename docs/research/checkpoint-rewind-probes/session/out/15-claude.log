@@ -1,0 +1,64 @@
+[  1.3s] case 15-claude, node v26.13.0, CLI 2.1.351 (Claude Code), SDK 0.3.347, model haiku, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox":"1.7.2","ai-claude-code":"1.2.0","ai-sandbox-local-process":"1.0.1"}
+[  2.4s] 
+===== 1. Three turns with the real CLI =====
+[  2.4s] SEND Remember this for later: code word A is APRICOT. Reply with only the word: noted
+[  2.9s] SPAWN the CLI pid=39498
+[  8.2s] REPLY noted
+[  8.2s] SEND Remember this for later: code word B is BISON. Reply with only the word: noted
+[  9.5s] REPLY noted
+[  9.5s] SEND Reply with only the word: ok
+[ 11.6s] REPLY ok
+[ 11.6s] FACT the transcript after turn 3: [["user","user-in-mxrxjcrq-stfysju","Remember this for later: code word A is APRICOT. Reply with only the word: noted"],["assistant","msg_011Ci7pYQLLokFEjxMu5a1qb","noted"],["user","user-in-mxrxjh9e-wev72sc","Remember this for later: code word B is BISON. Reply with only the word: noted"],["assistant","msg_011Ci7pYXE5NB8yCoiLLiAL5","noted"],["user","user-in-mxrxji9y-0ayxrzz","Reply with only the word: ok"],["assistant","msg_011Ci7pYgCaLfQFMGnThhoud","ok"]]
+[ 12.0s] CHECK pass: the fold of the client is equal to the transcript after turn 3
+[ 12.3s] FACT rows in the store after turn 3: {"count":76,"byType":{"harness.input":3,"harness.event":49,"harness.run.node":3,"harness.input.applied":3,"harness.run":3,"harness.transcript":6,"harness.usage":3,"harness.run.update":3,"harness.input.settled":3}}
+[ 12.3s] FACT the Claude session id of the thread, in the adapter: b58be3bd-d277-4996-a6a3-8fb5ad2e55b6
+[ 12.3s] 
+===== 2. session.revert to the end of turn 1 =====
+[ 12.3s] FACT the revert target: ["assistant","msg_011Ci7pYQLLokFEjxMu5a1qb","noted"]
+[ 12.3s] FACT the receipt of session.revert: {"inputId":"in-mxrxjkdw-jh3zctv","status":"accepted"}
+[ 12.6s] NEW ROWS in the store after the revert: 2 rows
+[ 12.6s]   seq  77 harness.revert {"revert":{"messageId":"msg_011Ci7pYQLLokFEjxMu5a1qb"}}
+[ 12.6s]   seq  78 harness.event op=session CUSTOM harness.revert {"messageId":"msg_011Ci7pYQLLokFEjxMu5a1qb"}
+[ 12.6s] CHECK pass: keepLogRecords 'all': each row of turn 1, 2 and 3 is in the store, with no change
+[ 12.6s] CHECK pass: session.transcript() has only the messages of turn 1
+[ 13.0s] EVENTS that the client gets after cursor 76: 1 events
+[ 13.0s]   cursor  78 op=session CUSTOM harness.revert {"messageId":"msg_011Ci7pYQLLokFEjxMu5a1qb"}
+[ 13.0s] CHECK pass: the client gets one event for the revert: CUSTOM harness.revert { messageId }
+[ 13.0s] CHECK pass: the fold of the client is equal to the transcript
+[ 13.0s] FACT the adapter got a call at the revert: false
+[ 13.0s] FACT the CLI process of the thread after the revert: {"pid":39498,"spawns":1}
+[ 13.0s] 
+===== 3. The fourth turn: the log is rewound, the native conversation is not =====
+[ 13.0s] SEND List each code word that you know from this conversation. Reply with only the code words.
+[ 14.1s] REPLY APRICOT
+BISON
+[ 14.1s] FACT the messages that the adapter got for turn 4: [["user","Remember this for later: code word A is APRICOT. Reply with only the word: noted"],["assistant","noted"],["user","List each code word that you know from this conversation. Reply with only the code words."]]
+[ 14.1s] CHECK pass: the adapter of turn 4 gets turn 1 and the new message, and no message of turn 2 or 3
+[ 14.1s] FACT the CLI starts of the thread (one process for the four turns means no native rewind): [{"threadId":"thread-15-claude","pid":39498}]
+[ 14.1s] CHECK pass: the reply of the agent has code word A
+[ 14.1s] CHECK pass: the reply of the agent STILL has code word B: session.revert did not rewind the native conversation (APRICOT
+BISON)
+[ 14.1s] FACT the transcript after turn 4: [["user","user-in-mxrxjcrq-stfysju","Remember this for later: code word A is APRICOT. Reply with only the word: noted"],["assistant","msg_011Ci7pYQLLokFEjxMu5a1qb","noted"],["user","user-in-mxrxjkxn-f73cjmb","List each code word that you know from this conversation. Reply with only the code words."],["assistant","msg_011Ci7pYt1EKYZyUXUQnyphG","APRICOT\nBISON"]]
+[ 14.4s] NEW ROWS of the fourth turn, to the first event of the run: 12 rows
+[ 14.4s]   seq  79 harness.input {"inputId":"in-mxrxjkxn-f73cjmb","input":{"op":"prompt","message":"List each code word that you know from this conversation. Reply with only the code words.","busy":"queue"},"at":1797534354875}
+[ 14.4s]   seq  80 harness.event op=session CUSTOM harness.input.accepted {"inputId":"in-mxrxjkxn-f73cjmb","op":"prompt","message":"List each code word that you know from this conversation. Reply with only the code words."}
+[ 14.4s]   seq  81 harness.transcript {"keep":2,"add":[]}
+[ 14.4s]   seq  82 harness.revert {"revert":null}
+[ 14.4s]   seq  83 harness.event op=session CUSTOM harness.revert {"messageId":null}
+[ 14.4s]   seq  84 harness.run.node {"runId":"op-chat-mxrxjkxn-4","kind":"turn","inputId":"in-mxrxjkxn-f73cjmb"}
+[ 14.4s]   seq  85 harness.input.applied {"inputId":"in-mxrxjkxn-f73cjmb","operationId":"op-chat-mxrxjkxn-4","attempt":1}
+[ 14.4s]   seq  86 harness.event op=op-chat-mxrxjkxn…(18 chars) CUSTOM harness.input.applied {"inputId":"in-mxrxjkxn-f73cjmb","operationId":"op-chat-mxrxjkxn-4"}
+[ 14.4s]   seq  87 harness.event op=op-chat-mxrxjkxn…(18 chars) CUSTOM harness.operation.started {"operationId":"op-chat-mxrxjkxn-4","kind":"chat"}
+[ 14.4s]   seq  88 harness.event op=op-chat-mxrxjkxn…(18 chars) RUN_STARTED
+[ 14.4s]   seq  89 harness.event op=op-chat-mxrxjkxn…(18 chars) CUSTOM sandbox.starting {"provider":"local-process"}
+[ 14.4s]   seq  90 harness.event op=op-chat-mxrxjkxn…(18 chars) ACTIVITY_SNAPSHOT messageId=sandbox-op-chat-mxrxjkxn-4
+[ 14.8s] CHECK pass: the fold of the client is equal to the transcript after turn 4
+[ 15.2s] CHECK pass: the fold of a client from cursor 0 is equal to the transcript after turn 4
+[ 15.2s] CHECK pass: the cursors only increase
+[ 15.2s] CHECK pass: each row of the removed turns is still in the store
+[ 15.2s] FACT rows after turn 4: {"count":106,"byType":{"harness.input":4,"harness.event":67,"harness.run.node":4,"harness.input.applied":4,"harness.run":4,"harness.transcript":9,"harness.usage":4,"harness.run.update":4,"harness.input.settled":4,"harness.revert":2}}
+[ 15.2s] 
+===== 4. A daemon restart: a new host on the same store file =====
+[ 15.3s] CHECK pass: after the restart, session.transcript() is the rewound conversation with turn 4
+[ 15.7s] CHECK pass: after the restart, the fold from cursor 0 is equal to the transcript
+[ 15.7s] RESULT PASSED: 14 of 14 checks

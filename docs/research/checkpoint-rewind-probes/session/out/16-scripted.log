@@ -1,0 +1,27 @@
+[  0.1s] case 16-scripted, node v26.13.0, packages {"ai":"1.12.0","ai-harness":"0.8.0","ai-persistence":"1.2.0"}
+[  1.1s] 
+===== 1. One turn: the external-style adapter changes one file =====
+[  1.8s] CHECK pass: the file is in the work folder
+[  1.8s] FACT the transcript: [["user","user-in-mxrxmrzn-559q576","Make the file note.txt with the text hello."],["assistant","msg-24d0-3","Done. I made note.txt."]]
+[  2.1s] ROWS of type tanstack/snapshots:step: 0
+[  2.1s] ROWS of the plugins (type tanstack/* or harness.plugin.state): 1
+[  2.1s]   seq  22 harness.plugin.state {"plugin":"tanstack/snapshots","delta":{"path":[],"value":{"steps":[],"undo":{"end":"1766483793937eed1e3b0926a5a74633da742b85","steps":[]}}}}
+[  2.5s] EVENTS of the plugins on the feed: 0
+[  2.5s] FACT the tool events on the feed: ["TOOL_CALL_START","TOOL_CALL_ARGS","TOOL_CALL_END","TOOL_CALL_RESULT"]
+[  2.6s] FACT the shadow repositories in dataDir: ["9a1f9dbfdd5e9f79fc7ace0af6605afa8b39351b"]
+[  2.6s] CHECK pass: the log has NO tanstack/snapshots:step record
+[  2.6s] FACT the plugin state in the snapshot of the session: {"tanstack/snapshots":{"steps":[],"undo":{"end":"1766483793937eed1e3b0926a5a74633da742b85","steps":[]}}}
+[  2.6s] 
+===== 2. session.revert to the user message: does it restore the file? =====
+[  2.6s] FACT session.revert: {"inputId":"in-mxrxmt5g-w12d969","status":"accepted"}
+[  2.9s]   seq  28 harness.revert {"revert":{"messageId":"user-in-mxrxmrzn-559q576"}}
+[  2.9s]   seq  29 harness.event op=session CUSTOM harness.revert {"messageId":"user-in-mxrxmrzn-559q576"}
+[  2.9s] CHECK pass: the revert is accepted
+[  2.9s] CHECK pass: the file is STILL in the work folder: the revert restored no file
+[  3.0s] FACT session.unrevert: {"inputId":"in-mxrxmten-13f6suq","status":"accepted"}
+[  3.0s] 
+===== 3. The /undo command of the plugin =====
+[  3.7s] FACT the result of /undo: Undid the last turn. Files restored: 0.
+[  3.7s] FACT the transcript after /undo: []
+[  3.7s] CHECK pass: the file is STILL in the work folder after /undo
+[  3.7s] RESULT PASSED: 5 of 5 checks
