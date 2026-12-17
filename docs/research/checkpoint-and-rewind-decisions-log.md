@@ -54,3 +54,48 @@ asks this, for a fork that reads the log of its parent up to its fork point
   rewind does not show it [I].
 - The read of a fork did not run in this prototype. `host.fork`, which Cogwork no longer calls,
   copied only the visible messages [R].
+
+## An addition: the form of the rewind copies t3code
+
+Added on 2026-12-17, after the resolution. The decision above compared only `session.revert` and
+the cut of Cogwork. The rewind of t3code was then read in source at `61ee644f`. It did not run.
+A path with no folder is in `.repos/t3code/apps/server/src/orchestration-v2/`. In t3code a **run**
+is what Cogwork calls a turn.
+
+### What t3code does
+
+| Step                       | Fact                                                                                                                                                                                                        | Source                                                                     |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| The request                | The command writes one event (`checkpoint.rollback-requested`) and puts one effect (`provider-thread.rollback`) in a durable queue, in the transaction of the command. Nothing is changed at that time.     | [S] `Orchestrator.ts:16092-16352`                                          |
+| The hold                   | An effect that waits blocks each later effect of the same thread, also while it waits for a new try: "so turns cannot race a pending rollback". After a crash the effect still waits, and it runs again.    | [S] `EffectOutbox.ts:355-405`                                              |
+| The order                  | The native conversation first, then the files, then its own store.                                                                                                                                          | [S] `CheckpointRollbackService.ts:458-601`                                 |
+| The write to its own store | One group of events in one transaction, with the lock of the thread. Each removed run gets the status `rolled_back`. The later checkpoints get `stale`, and the plans of the removed runs get `superseded`. | [S] `CheckpointRollbackService.ts:467-601`, `EventSink.ts:500-533`         |
+| Nothing is deleted         | "Rolled-back turns remain in audit history but no longer exist in the provider conversation." Each reader leaves out a run with the status `rolled_back`.                                                   | [S] `CheckpointRollbackService.ts:444`, `ProjectionStore.ts:1876`, `:2728` |
+| A fork                     | A fork shows a run of its parent, unless the run was rolled back before the fork was made.                                                                                                                  | [S] `ProjectionStore.ts:1886-1903`                                         |
+| A turn that runs           | Only the client refuses: "Interrupt the current turn before reverting checkpoints." The server has the order of the queue.                                                                                  | [S] `apps/web/src/components/chat/useTimelineRewind.ts:133-136`            |
+| A failure                  | A second command (`checkpoint.rollback.fail`) records the message for the client. There is no redo.                                                                                                         | [S] `EffectWorker.ts:582-611`                                              |
+
+t3code is of the same kind as the cut of Cogwork: its own event, no deleted record, and readers
+that hide the turns. It is not of the kind of `session.revert`.
+
+### What the decision gets from it
+
+| Point                | Before                                                                    | After                                                                                                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The crash repair     | Not run. "The event names the target, so Cogwork can make the cut again." | **Cogwork records the request for a rewind before it changes anything.** A request that did not end runs again when the daemon starts. While a request is open, no turn of that thread starts. This is also the hold that the plugin needs. |
+| The order            | The conversation first, then the files (GC-52). The log had no place.     | **The native conversation, then the files, then the event in the log.** Until the event, each client shows the turns. A crash before the event leaves a log that is not changed, and the request runs again.                                |
+| The unit             | The messages after a target message.                                      | **The removed turns.** The event names each removed turn, and the fold removes those turns. The checkpoints and the facts of a turn (SS-31) have the turn as their key, and the rewind of Codex has the turn as its unit [R].               |
+| The number of writes | Two: the event, then `replaceTranscript`.                                 | One, if Cogwork does not need `replaceTranscript` (see below). If it does, the event is first.                                                                                                                                              |
+
+Two conditions:
+
+- **The native rewind must be safe to do again.** On Claude Code the rewind point is a launch
+  option, and a second launch with the same point is the same rewind [I]. On Codex a second
+  `thread/revert` for a turn that is gone gives "turn not found" [R]: the adapter must read that as
+  "done" when the turn is not in `thread/turns/list` [I]. On Cursor the second try makes one more
+  Session, and the earlier one gets the mark "ended by a rewind" [I].
+- **Is `replaceTranscript` necessary?** Not checked. With an external Harness adapter the Harness
+  keeps the conversation, the portable handoff reads the timeline, and Cogwork no longer calls
+  `host.fork`. If no code of Cogwork reads the transcript of the package, the event is sufficient,
+  and the rewind is one write [I]. A build ticket must check what the adapter gets from the package
+  in the next turn: in case 15 the adapter got the kept messages and the new message [R].
