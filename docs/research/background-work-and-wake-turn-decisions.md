@@ -26,7 +26,7 @@ of each row is **S** (shared): the chat and the AFK system get the same result.
 | ID                  | The text of the decision                                                                               | What ran                                                                                                                                                                                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | HI-60               | Claude: `task_started` and `task_notification`. The ticket adds: "`backgroundTasks()` gives the list". | `backgroundTasks()` moves the tool call that runs to the background. The list is the `task_*` frames, with `background_tasks_changed` as the second source [R].                                                                                                                                   |
-| HI-60               | Cursor: "the background shell events"                                                                  | **The published `@cursor/sdk` has no such event, no list and no stop, and it stops each background shell at the end of the run.** t3code has them from a patch of `@cursor/sdk` [R, S]. See the open decision below.                                                                              |
+| HI-60               | Cursor: "the background shell events"                                                                  | **The published `@cursor/sdk` has no such event, no list and no stop, and it stops each background shell at the end of the run.** t3code has them from a patch of `@cursor/sdk` [R, S]. See the decision of the maintainer below.                                                                              |
 | HI-30               | "Then the adapter stops the background work."                                                          | This step is necessary for more than background work. Claude: `interrupt` stops a Subagent, and it does not stop a command. Codex: `turn/interrupt` stops no command, also not the command that the turn waits for; the Stop needs `thread/backgroundTerminals/clean`, which is experimental [R]. |
 | HI-63               | "The adapter gives it to the session as a wake turn."                                                  | The session way: `session.send` as a follow-up with an input id that the module makes. `note(text, { wake: true })` also works, with the text two times in the transcript and no id for the module [R].                                                                                           |
 | HI-04               | A Run does not end while the activity is _working_                                                     | The thread was _idle_ for a moment between the end of an item and its wake turn. The facts `wake.queued` and `wake.ended` close that moment [R].                                                                                                                                                  |
@@ -37,12 +37,21 @@ of each row is **S** (shared): the chat and the AFK system get the same result.
 | The Cursor decision | "A steer stops the command that runs, and the SDK reports that command as a success."                  | A steer moves the command to the background. The published SDK then stops it at the end of the run [R].                                                                                                                                                                                           |
 | TO-21               | Each adapter writes one MCP server entry `cogwork`                                                     | The Tools need MCP annotations, and the Codex entry needs `tool_timeout_sec` [R]. See [the Tools part](./background-work-and-wake-turn-tools.md).                                                                                                                                                 |
 
-## One decision for the maintainer: background work on Cursor
+## The decision of the maintainer: background work on Cursor
 
-A Cursor agent has background work that continues after a turn only with a change to
-`@cursor/sdk`. This is a product question, because one rule of the map says "when t3code has a
-feature on a Harness, Cogwork does not remove that feature for that Harness", and a second rule
-says that the maintainer prefers no patch.
+**Decided on 2026-12-16: choice 1. Cogwork patches `@cursor/sdk`, as t3code does.** The build pins
+the version of the SDK, and one case of the Harness test set fails when the three edits do not
+apply to a new version of the SDK.
+
+The reason: it is the only choice in which a background shell of the agent is never lost with no
+sign, and it keeps the feature of t3code. One rule of the map says "when t3code has a feature on a
+Harness, Cogwork does not remove that feature for that Harness". A second rule says that the
+maintainer prefers no patch: that rule is about the TanStack AI packages, and no TanStack AI patch
+changes here.
+
+The context: a Cursor agent has background work that continues after a turn only with a change to
+`@cursor/sdk`. The published SDK stops each background shell at the end of the run, with no event
+and no error, and the agent replies as if the shell runs [R].
 
 | Choice                                       | What it gives                                                                                                                  | What it costs                                                                                                                                                              | What ran                                                 |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |

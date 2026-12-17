@@ -24,8 +24,8 @@ inference.
   thread on the same connection. The list and the stop of one command are experimental calls.
 - **Cursor: not with the published `@cursor/sdk`** [R]. The SDK has no event, no list and no stop
   for a background shell, and it stops each one at the end of the run. t3code has them from a patch
-  of `@cursor/sdk`. With the same three edits, each case passed [R]. This is
-  [one decision for the maintainer](./background-work-and-wake-turn-decisions.md).
+  of `@cursor/sdk`. With the same three edits, each case passed [R]. The maintainer decided:
+  [Cogwork patches `@cursor/sdk`](./background-work-and-wake-turn-decisions.md).
 
 **Do the wake turn, the mark Tool, the Cogwork question Tool on Codex, and a Stop with a steer in
 delivery work through the live-turn contract with no change?**
@@ -61,7 +61,7 @@ the thread, kept in the adapter object.
 | The list, the mark Tool, the wake turn, a message during background work, the Stop, the end of the process | **No patch** [R, the published packages] | **No patch** [R, the published packages] | **No patch** of a TanStack AI package [R, the published packages] |
 | A steer (case 12), and a request in a turn                                                                 | The two patches that exist               | The two patches that exist | The two patches that exist                                                   |
 | A change to a patch, or a new patch of a TanStack AI package                                               | None                                     | None                       | None                                                                         |
-| A patch of a different package                                                                             | None                                     | None                       | `@cursor/sdk`, for a shell that continues after the turn (the open decision) |
+| A patch of a different package                                                                             | None                                     | None                       | `@cursor/sdk`, for a shell that continues after the turn (decided) |
 
 ## The parts
 
