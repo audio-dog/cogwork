@@ -105,8 +105,6 @@ What the adapter needs from Cogwork:
 Do not use an MCP prompt or an MCP resource for this (SK-C-13, SK-C-14). Keep the Cogwork Tool path
 as the fallback for a Harness with no native option: it works here also (SK-C-11).
 
-The maintainer must decide one thing: is the usage record in `~/.claude.json` a "change to the
-configuration of the person"? Each run of the Harness writes that file already, for the plugins of
-the person [R]. The `plugins` option adds entries with the names of Cogwork. If that is not
-acceptable, only the Cogwork Tool path and the system prompt path are left, and Cogwork fills the
-menus itself.
+The maintainer decided one thing on 2026-12-17: the usage record in `~/.claude.json` is acceptable.
+Each run of the Harness writes that file already, for the plugins of the person [R]. The `plugins`
+option adds entries with the names of Cogwork.

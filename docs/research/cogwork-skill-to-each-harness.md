@@ -43,8 +43,8 @@ Three limits:
    organization. The service refused each of 43 turn requests. The proof stops at the data that the
    SDK sends to the Cursor service.
 2. **Claude Code records the use in `~/.claude.json`.** This is a state file of the Harness in the
-   home folder. The record has the names of Cogwork (SK-09). The maintainer decides if that is a
-   change to the configuration of the person.
+   home folder. The record has the names of Cogwork (SK-09). The maintainer accepted this on
+   2026-12-17, in a dated comment on the ticket.
 3. **On Codex the agent does not always load the Skill by itself.** The model gets only the name and
    the path of a Skill. One line of text made it 1 of 1 (SK-06).
 
