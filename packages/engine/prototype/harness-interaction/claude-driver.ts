@@ -117,10 +117,9 @@ export const claudeDriver: HarnessDriver = {
         } catch (error) {
           endReason = error instanceof RequestEnded ? error.reason : String(error);
         }
-        if (inTurn)
-          active!.out.push(
-            chunks.custom("cogwork.request.ended", { id: request.id, reason: endReason ?? "answered" }),
-          );
+        const ended = { id: request.id, reason: endReason ?? "answered" };
+        if (inTurn && !active!.out.isEnded) active!.out.push(chunks.custom("cogwork.request.ended", ended));
+        else if (inTurn) sink.fact({ type: "request.ended", ...ended });
         if (answer?.approved) {
           const session = (options.suggestions ?? []).map((update) => ({
             ...update,

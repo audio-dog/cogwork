@@ -42,9 +42,10 @@ export const case13: CaseBody = async ({ daemon, inputs, check, harness, facts }
   );
   check("the background work is reported lost", (ended?.value?.lostBackground ?? []).length > 0);
   const feed = await daemon.feed(T);
-  const requestEnded = feed
-    .filter((item) => item.event?.name === "cogwork.request.ended")
-    .map((item) => item.event.value);
+  const requestEnded = [
+    ...feed.filter((item) => item.event?.name === "cogwork.request.ended").map((item) => item.event.value),
+    ...(await eventsNamed(daemon, T, "cogwork.request.ended")).map((event) => event.value),
+  ];
   check("the open request ended", requestEnded.length > 0, requestEnded);
   check(
     "the turn failed",

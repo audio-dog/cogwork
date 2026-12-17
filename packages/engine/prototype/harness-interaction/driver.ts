@@ -37,7 +37,9 @@ export type Fact =
   | { readonly type: "between-turns"; readonly method: string; readonly detail?: unknown }
   | { readonly type: "native.session"; readonly id: string }
   /** The Harness took the input of the turn (PO-44). */
-  | { readonly type: "input.taken"; readonly inputId: string };
+  | { readonly type: "input.taken"; readonly inputId: string }
+  /** A request of a turn ended after its turn stream closed: the plugin writes the end (PO-61). */
+  | { readonly type: "request.ended"; readonly id: string; readonly reason: string };
 
 export interface HarnessRequest {
   readonly id: string;

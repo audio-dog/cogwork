@@ -90,5 +90,12 @@ export const applyFact =
           return;
         case "input.taken":
           return;
+        case "request.ended":
+          emit(live.threadId, "cogwork.request.ended", {
+            id: fact.id,
+            reason: fact.reason,
+            afterTheTurn: true,
+          });
+          return;
       }
     });

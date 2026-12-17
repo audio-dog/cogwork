@@ -128,9 +128,9 @@ export const codexDriver: HarnessDriver = {
         } catch (error) {
           endReason = error instanceof RequestEnded ? error.reason : String(error);
         }
-        owner?.out.push(
-          chunks.custom("cogwork.request.ended", { id: requestId, reason: endReason ?? "answered" }),
-        );
+        const ended = { id: requestId, reason: endReason ?? "answered" };
+        if (owner && !owner.out.isEnded) owner.out.push(chunks.custom("cogwork.request.ended", ended));
+        else if (owner) sink.fact({ type: "request.ended", ...ended });
         if (method === "item/tool/requestUserInput") {
           const questions: Array<{ id: string }> = params.questions ?? [];
           return respond(message.id, {
