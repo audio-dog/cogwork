@@ -1,0 +1,82 @@
+apps/desktop/src/renderer/src/store/workflow-editor-prototype.ts
+  s_8a464edc79cc88::t_fc5dc959e078cd 13-18
+  s_8a464edc79cc88::t_a4d4a354c6df24 43
+  s_8a464edc79cc88::t_992d9a61e0125f 1-12,19-42,44-63
+apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx
+  s_8a464edc79cc88::t_75fac2166237d3 413
+apps/desktop/src/renderer/src/components/layout-prototype-notices.tsx
+  s_8a464edc79cc88::t_27b77c83aa1a9c 108
+  s_8a464edc79cc88::t_362b777d60285b 36,74-75
+apps/desktop/src/renderer/src/router.tsx
+  s_8a464edc79cc88::t_0b5fd0b7f0b3a7 18
+  s_8a464edc79cc88::t_69ee662302d160 6-9,13
+  s_4961d99ef2f2f0::t_2427f6ef04709e 19
+apps/desktop/src/renderer/src/components/layout-prototype-shell.tsx
+  s_8a464edc79cc88::t_75fac2166237d3 47-48,284
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx
+  s_8a464edc79cc88::t_fc5dc959e078cd 11,229
+  s_8a464edc79cc88::t_b6b412553cc925 1-10,12-59,69-192,194-228,230-288
+  s_8a464edc79cc88::t_d7d6bf397af7b7 60-68,193
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-list.tsx
+  s_8a464edc79cc88::t_d67c40d816c875 1-117
+apps/desktop/src/renderer/src/components/layout-prototype-data.ts
+  s_e7fe629c796ac1::t_ce9d4670026864 88-98
+  s_4961d99ef2f2f0::t_58a8805fb095e4 87
+apps/desktop/src/renderer/src/components/workflow-editor-prototype.tsx
+  s_8a464edc79cc88::t_84c677818f32e5 1-38
+apps/desktop/src/renderer/src/components/layout-prototype-context.ts
+  s_8a464edc79cc88::t_75fac2166237d3 7
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-bar.tsx
+  s_8a464edc79cc88::t_ff34219482b0ea 1-94
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-outline.tsx
+  s_8a464edc79cc88::t_8e26a720716299 1-88
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-location.ts
+  s_8a464edc79cc88::t_1f625030715f8b 1-6,8-37,40-41,43-44
+  s_8a464edc79cc88::t_004ad2ca982384 7,38-39,42
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_8a464edc79cc88::t_4548c979aaecb7 5-7,9-11,14-15,19,24-25,28-30,32,34,39-41,47
+  s_8a464edc79cc88::t_fc5dc959e078cd 21-23,26-27,31,33
+  s_4961d99ef2f2f0::t_8e627ea3b3b183 20
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_8a464edc79cc88::t_fc5dc959e078cd 11-16
+apps/desktop/src/renderer/src/components/layout-prototype-bar.tsx
+  s_8a464edc79cc88::t_4dcc2955fb8813 132,134-135
+  s_8a464edc79cc88::t_1476e4436bdbca 20,23
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-context.ts
+  s_8a464edc79cc88::t_88fd6723087354 1-129
+apps/desktop/src/renderer/src/components/layout-prototype-provider.tsx
+  s_8a464edc79cc88::t_fc5dc959e078cd 9,38
+  s_8a464edc79cc88::t_75fac2166237d3 2-3,6,11,39-46,76,82,84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba40e9ca066ff4cd3598bb5c432dac22393e88e2",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_8a464edc79cc88": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94a9cdc1-cc76-454e-814f-fbf0c9dbda3a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e7fe629c796ac1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "695e6a29-7e6c-40fe-b730-6f8733a4ebbd",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
