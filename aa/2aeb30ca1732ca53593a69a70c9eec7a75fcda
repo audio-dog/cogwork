@@ -1,0 +1,21 @@
+docs/research/portable-handoff-prototype/host-fork.mjs
+  s_ac1029ebc95d3b::t_68eff865aab751 112-117,128-133
+  s_ac1029ebc95d3b::t_fd39812a1fdaea 1-105,118-127,134-162
+  s_ac1029ebc95d3b::t_544101265ebb18 106-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa2aeb30ca1732ca53593a69a70c9eec7a75fcda",
+  "prompts": {},
+  "sessions": {
+    "s_ac1029ebc95d3b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "20ea7c81-bfe4-4d7e-8b58-0cb9b0c3aadb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
