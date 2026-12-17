@@ -1,0 +1,40 @@
+packages/engine/prototype-usage-limits/harness-limits.ts
+  s_b6b886dac5107d::t_063589c7000c33 86-88,96-105,107
+  s_b6b886dac5107d::t_1b424f246980ef 168-184,186-195
+  s_b6b886dac5107d::t_12ba5795a482cb 1-85,89-95,106,108-167,185,196-230
+packages/engine/prototype-usage-limits/usage-state.ts
+  s_b6b886dac5107d::t_2644979bbe785e 1-69,75-79
+  s_b6b886dac5107d::t_244e9fd4e9aeca 70-74
+packages/engine/prototype-usage-limits/usage-state.test.ts
+  s_b6b886dac5107d::t_73d2ef147ecd1c 12,33-56,65-141
+  s_b6b886dac5107d::t_83604c057d6184 21,23
+  s_b6b886dac5107d::t_ffc0f8884edc6a 147-235
+  s_b6b886dac5107d::t_70e3781eaefb43 58,62,144-145,236-304,309-310
+  s_b6b886dac5107d::t_0f9ee90e599fc9 60-61
+  s_b6b886dac5107d::t_dbaed5284ca523 10,13-20,22,24-25
+  s_bf0a048fcbb78b::t_041741ac974513 1-9,11,26-32,57,59,63-64,142-143,146,305-308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "82ebff74bc15f3ce484bac179abe7b5b81cf49d4",
+  "prompts": {},
+  "sessions": {
+    "s_b6b886dac5107d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "51275f8b-ea62-4bca-ad0b-eb2cd2402a49",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_bf0a048fcbb78b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e682b282-d0ce-4a09-aaf4-189ab0369e0b",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
