@@ -1,0 +1,55 @@
+packages/harness-account-prototype/src/claude-cases.ts
+  s_085b3a175b08a1::t_d3666d984b480d 100-114
+  s_085b3a175b08a1::t_cce0e7377ddce2 55,170,182,184-327,329-346,348-356
+  s_085b3a175b08a1::t_c7f00d1d1d7bf4 83
+  s_085b3a175b08a1::t_90de8246290309 175,181,328,347,357-359,361,379,387-388
+  s_085b3a175b08a1::t_72e6ae2b1fa06e 6,14-20
+  s_085b3a175b08a1::t_bd11f993372f49 57,63,77,122,124-155,165
+  s_085b3a175b08a1::t_0acefb76969902 1-5,7-13,21-54,56,58-62,64-76,78-82,84-99,115-121,123,156-164,166-169,171-174,176-180,183,360,362-378,380-386,389
+packages/harness-account-prototype/package.json
+  s_085b3a175b08a1::t_38f5c3156236a7 1-21
+packages/harness-account-prototype/src/account-folder.ts
+  s_085b3a175b08a1::t_79761a0924bdaa 1-220
+packages/harness-account-prototype/src/claude-sign-in.ts
+  s_085b3a175b08a1::t_8c0a5fa978d4fc 1-128
+packages/harness-account-prototype/src/codex-app-server.ts
+  s_085b3a175b08a1::t_808b2b582bf819 1-216
+packages/harness-account-prototype/src/codex-cases.ts
+  s_085b3a175b08a1::t_8228d2278ddfbd 1-250
+packages/harness-account-prototype/src/cursor-cases.ts
+  s_085b3a175b08a1::t_108f9a02f9e758 1-164
+packages/harness-account-prototype/src/harness-command.ts
+  s_085b3a175b08a1::t_31dbc42ff87cc8 1-64
+packages/harness-account-prototype/src/main.ts
+  s_085b3a175b08a1::t_70d5ac3ff59efb 1-28
+packages/harness-account-prototype/src/scratch.ts
+  s_085b3a175b08a1::t_1bd8a855066354 1-161
+packages/harness-account-prototype/tsconfig.json
+  s_085b3a175b08a1::t_b1b62f365a921b 1-9
+pnpm-lock.yaml
+  s_61a1d5cf93681a::t_b137c98fb884c7 866-890,1256-1291,2747-2752,6609-6634,7719-7724
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66c932f0fb233a9085c2481b3168ecca5de678a9",
+  "prompts": {},
+  "sessions": {
+    "s_085b3a175b08a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7daa707e-2b56-4a4b-986d-2022a5e8f2d7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
