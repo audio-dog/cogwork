@@ -1,0 +1,22 @@
+14:23:32 load 5.10 4.52 4.03 | turn-bytes
+14:24:00 load 4.45 4.43 4.01 | long-thread harness
+14:24:26 load 3.96 4.32 3.99 | long-thread engine
+14:25:12 load 3.06 4.04 3.90 | long-thread harness, a new host for each turn
+14:25:15 load 3.06 4.04 3.90 | open, round 1
+14:25:23 load 3.27 4.05 3.91 | open, round 2
+14:25:31 load 3.16 4.02 3.90 | open, round 3
+14:25:40 load 2.98 3.95 3.87 | open, round 4
+14:25:47 load 2.75 3.87 3.85 | open, round 5
+14:25:55 load 2.61 3.82 3.83 | rebuild search
+14:26:04 load 2.43 3.74 3.80 | rebuild no-search
+14:26:11 load 2.32 3.70 3.78 | rebuild search
+14:26:21 load 3.64 3.92 3.86 | rebuild search --page-rows=100
+14:26:32 load 3.27 3.83 3.83 | eight-threads, round 1
+14:27:12 load 3.03 3.72 3.79 | eight-threads, round 2
+14:27:50 load 2.30 3.46 3.69 | eight-threads, round 3
+14:28:31 load 2.69 3.45 3.68 | eight-threads, round 4
+14:29:13 load 2.89 3.46 3.67 | eight-threads, round 5
+14:29:56 load 3.10 3.44 3.65 | eight-threads-disk-load, round 1
+14:30:19 load 3.62 3.52 3.67 | eight-threads-disk-load, round 2
+14:30:42 load 3.83 3.57 3.69 | eight-threads-disk-load, round 3
+14:31:05 load 4.17 3.65 3.71 | done
