@@ -71,9 +71,18 @@ export const case16: CaseBody = async (context) => {
     inputsSent.length === 2 && inputsSent[1].continuation === true,
     inputsSent,
   );
+  const runs = after.filter(
+    (record) => record.type === "harness.run.node" && record.inputId === receipt.inputId,
+  );
+  const settledAfter = after.filter(
+    (record) => record.type === "harness.input.settled" && record.inputId === receipt.inputId,
+  );
   check(
     "17: one turn with two operations",
-    after.some((record) => record.type === "harness.operation.resumed"),
+    runs.length === 2 &&
+      settledAfter.length === 1 &&
+      customs(after, "harness.operation.resumed").length === 1,
+    { runs: runs.map((record) => record.runId), settled: settledAfter.map((record) => record.outcome) },
   );
   check("17: the boot wrote the event of PO-40", JSON.stringify(after).includes("the daemon stopped"));
 };

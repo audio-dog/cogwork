@@ -77,7 +77,7 @@ export const summarizeRecords = (records: Array<Record<string, any>>) =>
         : `${record.seq} ${record.type} ${JSON.stringify({
             inputId: record.inputId?.slice?.(0, 8),
             runId: record.runId ?? record.operationId,
-            status: record.status ?? record.outcome ?? record.settlement?.outcome,
+            status: record.status ?? record.outcome ?? record.patch?.status ?? record.run?.status,
             resumedFrom: record.resumedFrom,
             reason: record.reason,
           })}`,
