@@ -4,7 +4,7 @@
 
 import { expect, test } from "./cogwork.mjs";
 
-const variants = ["A", "B", "C"];
+const variants = ["A", "B", "C", "D"];
 const workflows = ["implement", "escalate", "morning-summary", "granola-to-issue", "correct-the-findings"];
 const places = variants.flatMap((variant) => workflows.map((workflow) => ({ variant, workflow })));
 
