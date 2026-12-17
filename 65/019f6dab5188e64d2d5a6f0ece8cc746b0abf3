@@ -1,0 +1,23 @@
+packages/engine/prototype/harness-interaction/claude-driver.ts
+  s_d2ef3b01c3266c::t_c17d103ca15674 98
+  s_d2ef3b01c3266c::t_e51ebe0748b6e7 311-316
+packages/engine/prototype/harness-interaction/codex-driver.ts
+  s_d2ef3b01c3266c::t_b86104d6f869f1 97
+  s_d2ef3b01c3266c::t_617eb970d11597 329-334
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "65019f6dab5188e64d2d5a6f0ece8cc746b0abf3",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
