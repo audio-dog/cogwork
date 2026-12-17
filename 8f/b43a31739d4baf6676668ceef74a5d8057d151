@@ -1,0 +1,25 @@
+docs/research/cogwork-tool-endpoint-probes/client/out/scripted-checks.log
+  s_61a1d5cf93681a::t_e802da2d1a33ab 8-10,14,16-17,19,21-28,35,44
+docs/research/cogwork-tool-endpoint-probes/endpoint/mcp-endpoint.ts
+  s_61a1d5cf93681a::t_ee0ac3f7baf0cc 76-80,83-84
+docs/research/cogwork-tool-endpoint-probes/client/scripted-checks.mjs
+  s_61a1d5cf93681a::t_e802da2d1a33ab 20,23,72-76,84-85,103-106,115-118,122-130,142-143,146,156
+docs/research/cogwork-tool-endpoint-probes/endpoint/tool-host.ts
+  s_61a1d5cf93681a::t_15411d3fa49008 105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8fb43a31739d4baf6676668ceef74a5d8057d151",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
