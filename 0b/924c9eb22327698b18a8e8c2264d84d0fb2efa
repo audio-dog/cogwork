@@ -1,0 +1,61 @@
+docs/research/checkpoint-rewind-probes/cursor/cursor-case-rewind-fixtures.mjs
+  s_0f7b9be8820f77::t_0fe57659722b15 1,4-5
+  s_0f7b9be8820f77::t_6655562caa4328 2-3
+docs/research/checkpoint-rewind-probes/cursor/cursor-case-rewind-old-agent.mjs
+  s_0f7b9be8820f77::t_0fe57659722b15 7
+  s_0f7b9be8820f77::t_8e32178498635e 1-6,8-162
+docs/research/checkpoint-rewind-probes/cursor/out/14-strict-sentence-run.log
+  s_0f7b9be8820f77::t_815f21be721e9b 1-20
+docs/research/checkpoint-rewind-probes/cursor/cursor-case-rewind.mjs
+  s_0f7b9be8820f77::t_0fe57659722b15 26,29
+  s_0f7b9be8820f77::t_6655562caa4328 28
+  s_0f7b9be8820f77::t_8e32178498635e 1-25,27,30-360
+docs/research/checkpoint-rewind-probes/cursor/.gitignore
+  s_0f7b9be8820f77::t_650fa7d0edc135 1-5
+docs/research/checkpoint-rewind-probes/cursor/cursor-case-turn-diff.mjs
+  s_0f7b9be8820f77::t_89aa92d71463e2 1-168
+docs/research/checkpoint-rewind-probes/cursor/cursor-child-adapter.mjs
+  s_0f7b9be8820f77::t_9cc1acbc390069 1-361
+docs/research/checkpoint-rewind-probes/cursor/cursor-child-connection.mjs
+  s_0f7b9be8820f77::t_502e16b3cc16d6 1-195
+docs/research/checkpoint-rewind-probes/cursor/cursor-credential.mjs
+  s_0f7b9be8820f77::t_7a8f736ae57fcd 1-87
+docs/research/checkpoint-rewind-probes/cursor/cursor-probe-setup.mjs
+  s_0f7b9be8820f77::t_5ce7167e106282 1-343
+docs/research/checkpoint-rewind-probes/cursor/cursor-sdk-child.mjs
+  s_0f7b9be8820f77::t_2916675961e416 1-204
+docs/research/checkpoint-rewind-probes/cursor/cursor-user-rules-check.mjs
+  s_0f7b9be8820f77::t_a414209643b3ff 1-65
+docs/research/checkpoint-rewind-probes/cursor/handoff-text.mjs
+  s_0f7b9be8820f77::t_7344690dbcb60e 1-176
+docs/research/checkpoint-rewind-probes/cursor/out/14-gpt-5.4-mini.log
+  s_0f7b9be8820f77::t_d11ac06ee85b4e 1-326
+docs/research/checkpoint-rewind-probes/cursor/out/14-previous-run.log
+  s_0f7b9be8820f77::t_7de9848f35b7fb 1-368
+docs/research/checkpoint-rewind-probes/cursor/out/14.log
+  s_0f7b9be8820f77::t_7ca4b0cb6c47f9 1-371
+docs/research/checkpoint-rewind-probes/cursor/out/6.log
+  s_0f7b9be8820f77::t_73f0c6cf382250 1-143
+docs/research/checkpoint-rewind-probes/cursor/out/user-rules-check.log
+  s_0f7b9be8820f77::t_527266f702f9bc 1-7
+docs/research/checkpoint-rewind-probes/cursor/package.json
+  s_0f7b9be8820f77::t_153991e33bf75d 1-9
+docs/research/checkpoint-rewind-probes/cursor/real-cursor.mjs
+  s_0f7b9be8820f77::t_f733a8288bf272 1-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b924c9eb22327698b18a8e8c2264d84d0fb2efa",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
