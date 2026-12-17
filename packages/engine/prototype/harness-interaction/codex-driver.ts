@@ -94,7 +94,7 @@ export const codexDriver: HarnessDriver = {
       const onRequest = async (message: RpcMessage) => {
         const params = message.params ?? {};
         const ofSession = params.threadId === undefined || params.threadId === codexThreadId;
-        const inTurn = turn !== undefined && !turn.done && ofSession;
+        const inTurn = turn !== undefined && !turn.done;
         const method = message.method!;
         const requestId = `codex-${String(message.id)}`;
         const kind = method === "item/tool/requestUserInput" ? "question" : "approval";
@@ -326,6 +326,12 @@ export const codexDriver: HarnessDriver = {
             await sleep(hold);
           }
           if (active.done) return;
+          out.push(
+            chunks.custom("cogwork.harness.input", {
+              inputId: input.inputId,
+              continuation: input.continuation,
+            }),
+          );
           const started = await call("turn/start", {
             threadId: codexThreadId,
             input: [textInput(input.continuation ? CONTINUATION_MESSAGE : input.text)],

@@ -95,7 +95,7 @@ export const claudeDriver: HarnessDriver = {
       ) => {
         sink.wire("canUseTool", { toolName, toolInput, agentID: options.agentID });
         const active = turn && !turn.done ? turn : undefined;
-        const inTurn = active !== undefined && options.agentID === undefined;
+        const inTurn = active !== undefined;
         const command =
           toolName === "Bash" && typeof toolInput.command === "string" ? toolInput.command : undefined;
         const request = {
@@ -308,6 +308,12 @@ export const claudeDriver: HarnessDriver = {
             await sleep(hold);
           }
           if (active.done) return;
+          out.push(
+            chunks.custom("cogwork.harness.input", {
+              inputId: turnInput.inputId,
+              continuation: turnInput.continuation,
+            }),
+          );
           active.uuid = randomUUID();
           input.push({
             type: "user",
