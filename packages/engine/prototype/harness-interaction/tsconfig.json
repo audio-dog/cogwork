@@ -1,0 +1,11 @@
+{
+  "extends": "@cogwork/types-config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "typeRoots": ["../../../../node_modules/@types"],
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["*.ts"],
+  "exclude": ["node_modules", "data"]
+}
