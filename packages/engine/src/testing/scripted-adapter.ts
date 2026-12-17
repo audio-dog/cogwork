@@ -65,10 +65,9 @@ export const subagentCallTurn = (
 
 export const hasToolResults = (options: TextOptions) => options.messages.some(({ role }) => role === "tool");
 
-export const scriptedAdapter = (
+export const streamAdapter = (
   model: string,
-  turn: (options: TextOptions) => ReadonlyArray<StreamChunk>,
-  calls: Array<TextOptions> = [],
+  chatStream: (options: TextOptions) => AsyncIterable<StreamChunk>,
 ) =>
   ({
     kind: "text",
@@ -82,10 +81,22 @@ export const scriptedAdapter = (
       toolCallMetadata: undefined,
       systemPromptMetadata: undefined,
     },
-    chatStream: (options: TextOptions) => {
-      calls.push(options);
-      return toAsyncIterable(turn(options));
-    },
+    chatStream,
     structuredOutput: () => Promise.reject(new Error("unexpected structured output")),
     supportsCombinedToolsAndSchema: () => true,
   }) satisfies AnyTextAdapter;
+
+function scriptedStream(
+  turn: (options: TextOptions) => ReadonlyArray<StreamChunk>,
+  calls: Array<TextOptions>,
+  options: TextOptions,
+) {
+  calls.push(options);
+  return toAsyncIterable(turn(options));
+}
+
+export const scriptedAdapter = (
+  model: string,
+  turn: (options: TextOptions) => ReadonlyArray<StreamChunk>,
+  calls: Array<TextOptions> = [],
+) => streamAdapter(model, (options) => scriptedStream(turn, calls, options));
