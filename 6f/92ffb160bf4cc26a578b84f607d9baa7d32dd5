@@ -1,0 +1,35 @@
+packages/engine/src/thread-measure-rebuild.ts
+  s_44632aac35aa4b::t_4f9c0d69cbd43a 199-200
+  s_9c6a109c481591::t_3e43bf1c162a59 120-121,123
+  s_9c6a109c481591::t_4ef75cee15462b 195
+  s_9c6a109c481591::t_f457c32c78e541 19
+  s_9c6a109c481591::t_bc55d1440cab10 6
+  s_44632aac35aa4b::t_14fbecfe3d1aeb 1-5,7-12,14-18,20-51,55-95,97-119,122,124-194,196-198,201-205
+  s_9c6a109c481591::t_2f2b0323bea437 13
+  s_9c6a109c481591::t_69f91897c65d53 52-54
+  s_9c6a109c481591::t_0e5364084dc9ac 96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f92ffb160bf4cc26a578b84f607d9baa7d32dd5",
+  "prompts": {},
+  "sessions": {
+    "s_44632aac35aa4b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "19a49a0f-36f3-48fb-a3ac-6c8883c5bab9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_9c6a109c481591": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9f4082ba-6c4c-4e45-afe0-bf42846a9bdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
