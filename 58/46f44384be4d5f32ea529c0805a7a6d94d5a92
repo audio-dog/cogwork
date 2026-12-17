@@ -1,0 +1,73 @@
+docs/research/checkpoint-rewind-probes/codex/raw-revert-stored.mjs
+  s_0f7b9be8820f77::t_6a2f4a91201da9 1-32,34-49
+  s_0f7b9be8820f77::t_b8f0575f0df51f 33
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move-turn-cwd-workspace-write.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-76
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move-workspace-write.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-77
+docs/research/checkpoint-rewind-probes/codex/out/raw-revert-stored.log
+  s_0f7b9be8820f77::t_95ee59792511e7 1-5
+docs/research/checkpoint-rewind-probes/codex/case-17-thread-move.mjs
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-379
+docs/research/checkpoint-rewind-probes/codex/out/raw-revert-facts.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-55
+docs/research/checkpoint-rewind-probes/codex/out/case-06-turn-diff-shell-compound.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-77
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move-settings-update.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-50
+docs/research/checkpoint-rewind-probes/codex/codex-probe-setup.mjs
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-392
+docs/research/checkpoint-rewind-probes/codex/case-13-rewind.mjs
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-259
+docs/research/checkpoint-rewind-probes/codex/case-06-turn-diff.mjs
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-165
+docs/research/checkpoint-rewind-probes/codex/out/case-06-turn-diff.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-67
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move-turn-cwd.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-54
+docs/research/checkpoint-rewind-probes/codex/out/case-06-turn-diff-shell-apply-patch.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-68
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-56
+docs/research/checkpoint-rewind-probes/codex/out/case-17-thread-move-sigkill.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-53
+docs/research/checkpoint-rewind-probes/codex/out/case-13-rewind.log
+  s_0f7b9be8820f77::t_c989ec2d5c82e1 1-119,121-134
+  s_0f7b9be8820f77::t_f63e77df9614f8 120
+docs/research/checkpoint-rewind-probes/codex/codex-connection.mjs
+  s_0f7b9be8820f77::t_badc8ba5b19db8 1-192
+docs/research/checkpoint-rewind-probes/codex/codex-probe-adapter.mjs
+  s_0f7b9be8820f77::t_648d108ca4138e 1-319
+docs/research/checkpoint-rewind-probes/codex/codex-turn-events.mjs
+  s_0f7b9be8820f77::t_fcd0afe12cb21a 1-272
+docs/research/checkpoint-rewind-probes/codex/codex-turn-move.mjs
+  s_0f7b9be8820f77::t_d9070ea2912c41 1-113
+docs/research/checkpoint-rewind-probes/codex/codex-turn-requests.mjs
+  s_0f7b9be8820f77::t_2ea032aff85be6 1-181
+docs/research/checkpoint-rewind-probes/codex/codex-turn-start.mjs
+  s_0f7b9be8820f77::t_d406023cda9f2b 1-199
+docs/research/checkpoint-rewind-probes/codex/codex-turn-steers.mjs
+  s_0f7b9be8820f77::t_ffc4a1d0d04cf4 1-125
+docs/research/checkpoint-rewind-probes/codex/raw-client.mjs
+  s_0f7b9be8820f77::t_a99a89370f5d34 1-180
+docs/research/checkpoint-rewind-probes/codex/raw-revert-facts.mjs
+  s_0f7b9be8820f77::t_937c9d50e0cfab 1-360
+docs/research/checkpoint-rewind-probes/codex/run-all.mjs
+  s_0f7b9be8820f77::t_f0a806a4f3a838 1-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5846f44384be4d5f32ea529c0805a7a6d94d5a92",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
