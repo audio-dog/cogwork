@@ -1,0 +1,27 @@
+apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx
+  s_4961d99ef2f2f0::t_114b3ed16bf362 44
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_4961d99ef2f2f0::t_7b4a067644d697 26
+apps/desktop/src/renderer/src/components/layout-prototype-shell.tsx
+  s_4961d99ef2f2f0::t_7b4a067644d697 2-4,31,34,39,195,212-213,222,228,246,249
+apps/desktop/src/renderer/src/components/layout-prototype-bar.tsx
+  s_4961d99ef2f2f0::t_7b4a067644d697 36-37,39
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_4961d99ef2f2f0::t_7b4a067644d697 10,12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66f65a931d740ea991ff5630544f9f9096ef5a38",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
