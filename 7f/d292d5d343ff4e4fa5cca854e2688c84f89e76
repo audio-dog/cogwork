@@ -1,0 +1,125 @@
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c8-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-26
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c5-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-20,22-37
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c5-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-30
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c10c-t.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-44
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c9c-t.log
+  s_61a1d5cf93681a::t_7f4d014b470646 9-31
+  s_61a1d5cf93681a::t_b680587625d5e4 1-8
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c11-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-23
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c9a-m.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-24
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c3-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-20,22-36
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c2-t.log
+  s_61a1d5cf93681a::t_a4c3adb7e8704a 83-105
+  s_61a1d5cf93681a::t_7f4d014b470646 1-80
+  s_61a1d5cf93681a::t_c7fa8df18a5c9f 81-82
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c6-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-16,19-31,34-46,49-63
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c2-m.log
+  s_61a1d5cf93681a::t_8fcae30c15699f 6-87
+  s_61a1d5cf93681a::t_0981cb5cd976e5 1-5
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c10a-m.log
+  s_61a1d5cf93681a::t_a4c3adb7e8704a 1-46
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c7-m-approval-auto-review.log
+  s_61a1d5cf93681a::t_7f4d014b470646 1-16,18-34
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c1-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-21,24-39
+docs/research/cogwork-tool-endpoint-probes/cursor/out/preflight.log
+  s_61a1d5cf93681a::t_93c682c8556c7d 1-16
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c7-m-approval.log
+  s_61a1d5cf93681a::t_7f4d014b470646 1-19,21-49
+docs/research/cogwork-tool-endpoint-probes/cursor/out/concurrent.log
+  s_61a1d5cf93681a::t_c604ce45369420 1-31
+docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS.md
+  s_61a1d5cf93681a::t_0aa91dc295eddc 49-71,78-85
+  s_61a1d5cf93681a::t_983a6018079195 6,14,16-18,30,32-34,36-42,44-45,72-77,89,93-94,98-108
+docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-reach.md
+  s_61a1d5cf93681a::t_1b88a6963644fa 7,9-11,14-15,18-22,25-27,30-56,60,66-86,95-96,99-100,103-105,107-108,110-112,114,117-118,120-124,127,130-134,139-141,143-149,159-165,171-173,179-184,188-192,195-197,199,202-218
+  s_61a1d5cf93681a::t_9effacd9a3422a 106,109,119,135,142
+  s_61a1d5cf93681a::t_0aa91dc295eddc 87-91
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c6-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-25
+docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-owner-and-next.md
+  s_61a1d5cf93681a::t_0aa91dc295eddc 10-11,13-15,89-104,118-128,135
+  s_61a1d5cf93681a::t_b5d93be599cddc 1,12,16-38,45-52,54-69,71-88,105-117,129-134,136-153
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c10a-t.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-39
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c1-m-sandbox.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-22
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c3-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-43
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c9b-m-150-wire.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 13-29
+  s_61a1d5cf93681a::t_0196acf212f398 1-12
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c8-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-34
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c11-t.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-27
+docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-call.md
+  s_61a1d5cf93681a::t_0aa91dc295eddc 142
+  s_61a1d5cf93681a::t_64cd1266aaa733 5,7-9,11-16,23,25-30,32,34-39,42-44,47-48,50,52-54,58,61-65,67,69,75,85-87,91-93,96-99,102-106,114-115,121,124,133-141,143-156
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c7-m-auto-review.log
+  s_61a1d5cf93681a::t_7f4d014b470646 1-16,18-33
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c1-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-14,17-30
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c1-m-wire.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-21,24-38
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c9a-t.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-28
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c4-t.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-72
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c7-t-auto-review.log
+  s_61a1d5cf93681a::t_7f4d014b470646 1-26,28-44
+docs/research/cogwork-tool-endpoint-probes/cursor/out/concurrent-t.log
+  s_61a1d5cf93681a::t_3b9a4234b801b8 1-2,5-6,9-25,28-41
+  s_61a1d5cf93681a::t_8fcae30c15699f 3-4,7-8,26-27
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c4-m.log
+  s_61a1d5cf93681a::t_b1ec5976e63d24 1-37,39-63
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c9b-m-330-progress.log
+  s_61a1d5cf93681a::t_1016a271f8364d 13
+  s_61a1d5cf93681a::t_7f4d014b470646 14-30
+  s_61a1d5cf93681a::t_3f0bede3ecb2fe 1-12
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c10b-t.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-49
+docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-time-and-edges.md
+  s_61a1d5cf93681a::t_2ef8ee20305926 169
+  s_61a1d5cf93681a::t_d7525668039ae8 7,9-43,47-48,51-52,56,58-60,62-63,66-105,108-111,114-119,121-135,138-140,143-144,146-150,152-153,155,157-158,160-168,170-175,178-179,182,189-191,194-195,198,203-210
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c7-t-full-access.log
+  s_61a1d5cf93681a::t_5f74352dadea0b 1-80
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c5-m-structured-content.log
+  s_61a1d5cf93681a::t_3837d47f53d17b 1-29
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c6-m-structured-content.log
+  s_61a1d5cf93681a::t_8f3fa2e5baab05 1-23
+docs/research/cogwork-tool-endpoint-probes/cursor/out/c10b-m.log
+  s_6a9c5bd7720f47::t_539bb308ae48d9 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7fd292d5d343ff4e4fa5cca854e2688c84f89e76",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_6a9c5bd7720f47": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a4b7a12d443ce71de",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
