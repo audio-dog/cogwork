@@ -20,6 +20,7 @@ import lockfile, { type LockOptions } from "proper-lockfile";
 import { messageOf } from "./control-store-rows";
 import * as controlStoreSchema from "./control-store-schema";
 import * as SqliteSchema from "./sqlite-schema";
+import * as threadStoreSchema from "./thread-store-schema";
 
 export class ControlStoreBootError extends Data.TaggedError("ControlStoreBootError")<{
   readonly message: string;
@@ -181,7 +182,9 @@ const disablesForeignKeys = (statement: string) =>
   /^PRAGMA\s+foreign_keys\s*=\s*OFF\s*;?$/i.test(statement.trim());
 
 export const controlStoreSchemaStatements = Effect.fn("ControlStore.schemaStatements")(function* () {
-  return yield* SqliteSchema.statements(controlStoreSchema).pipe(Effect.mapError(schemaDiffError));
+  return yield* SqliteSchema.statements({ ...controlStoreSchema, ...threadStoreSchema }).pipe(
+    Effect.mapError(schemaDiffError),
+  );
 });
 
 export const convergeSchema = Effect.fn("ControlStore.convergeSchema")(function* (

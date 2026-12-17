@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
+import { setTimeout as delay } from "node:timers/promises";
 
 // The contract of the real `claude -p --input-format stream-json --replay-user-messages`, which this
 // fake must keep: each stdin line is one user message; the CLI writes a message back with `isReplay`
@@ -83,6 +84,25 @@ const question = async () => {
   return `answers=${JSON.stringify(result.updatedInput.answers)}`;
 };
 
+const slowWords = Array.from({ length: 40 }, (_, index) => `w${String(index + 1).padStart(2, "0")}`);
+const slowWordDelayMs = 150;
+
+const streamEvent = (event) => write({ type: "stream_event", event, parent_tool_use_id: null });
+
+// The real CLI with `--include-partial-messages` writes the text of a reply as `stream_event`
+// lines, and then the complete `assistant` message with the same message id.
+const slowReply = async (turnNumber) => {
+  const body = slowWords.join(" ");
+  streamEvent({ type: "message_start", message: { id: `assistant-${turnNumber}` } });
+  streamEvent({ type: "content_block_start", index: 0, content_block: { type: "text", text: "" } });
+  for (const part of [`turn ${turnNumber}:`, ...slowWords.map((word) => ` ${word}`)]) {
+    streamEvent({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text: part } });
+    await delay(slowWordDelayMs);
+  }
+  streamEvent({ type: "content_block_stop", index: 0 });
+  return body;
+};
+
 const noMessageAfterReply = () => null;
 
 const turnsByPromptWord = [
@@ -90,6 +110,7 @@ const turnsByPromptWord = [
   { word: "APPROVAL", reply: approval, messageAfterReply: noMessageAfterReply },
   { word: "QUESTION", reply: question, messageAfterReply: noMessageAfterReply },
   { word: "REPLY-UNTIL-STEER", reply: () => "replied", messageAfterReply: readMessage },
+  { word: "SLOW-REPLY", reply: slowReply, messageAfterReply: noMessageAfterReply },
 ];
 
 const turnThatRepeats = (prompt) => ({

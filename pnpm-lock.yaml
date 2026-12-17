@@ -635,6 +635,9 @@ importers:
       '@tanstack/ai-claude-code':
         specifier: 'catalog:'
         version: 1.2.0(patch_hash=ddaa4f108d3e86ffb98fc499b8dbd55b34ab7b26d0a778a8b5c0d1515051c236)(@tanstack/ai-sandbox@1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))
+      '@tanstack/ai-harness':
+        specifier: 'catalog:'
+        version: 0.8.0(patch_hash=353453381845817f9ba21126038ebb6b54eaee72dc05ac335714604d8ea6856e)(@opentelemetry/api@1.10.0)(@tanstack/ai-persistence@1.2.0(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))(@vscode/ripgrep@1.18.0)
       '@tanstack/ai-sandbox':
         specifier: 'catalog:'
         version: 1.7.2(patch_hash=235fde173df6a961aa54c7770f84aee5c82b211b16a2a413acf19a94c612de69)(094808068b7f3e8489ae6b9265828160)
@@ -657,9 +660,6 @@ importers:
       '@effect/vitest':
         specifier: catalog:effect
         version: 4.2.1(effect@4.2.1)(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0)))
-      '@tanstack/ai-harness':
-        specifier: 'catalog:'
-        version: 0.8.0(patch_hash=353453381845817f9ba21126038ebb6b54eaee72dc05ac335714604d8ea6856e)(@opentelemetry/api@1.10.0)(@tanstack/ai-persistence@1.2.0(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0))))(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))(@vscode/ripgrep@1.18.0)
       '@tanstack/ai-persistence':
         specifier: 'catalog:'
         version: 1.2.0(@tanstack/ai@1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4))(vitest@5.1.0(@opentelemetry/api@1.10.0)(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.2.2(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.13)(yaml@2.9.0)))
@@ -718,6 +718,9 @@ importers:
 
   packages/contracts:
     dependencies:
+      '@tanstack/ai':
+        specifier: 'catalog:'
+        version: 1.12.0(patch_hash=6c827832b3541274c168a5ffcf11c3946dc9d6137c62d95bf0e2281e7a9140b8)(@opentelemetry/api@1.10.0)(zod@4.5.4)
       effect:
         specifier: catalog:effect
         version: 4.2.1

@@ -19,6 +19,7 @@
     "@cogwork/engine": "workspace:*",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-claude-code": "catalog:",
+    "@tanstack/ai-harness": "catalog:",
     "@tanstack/ai-sandbox": "catalog:",
     "@tanstack/ai-sandbox-local-process": "catalog:",
     "effect": "catalog:effect"
@@ -28,7 +29,6 @@
     "@cogwork/types-config": "workspace:*",
     "@effect/platform-node": "catalog:effect",
     "@effect/vitest": "catalog:effect",
-    "@tanstack/ai-harness": "catalog:",
     "@tanstack/ai-persistence": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

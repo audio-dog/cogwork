@@ -43,6 +43,7 @@ import {
   OperationSettingBatch,
   OperationSettingRefused,
 } from "./settings";
+import { threadCommands, threadQueries } from "./thread-rpc";
 import {
   WorkflowAttention,
   WorkflowCatalogKey,
@@ -231,6 +232,7 @@ export const DaemonQueries = RpcGroup.make(
   GetWorkflowTemplates,
   ListWorkflowOptions,
   PreviewStartOver,
+  ...threadQueries,
 ).middleware(PrincipalMiddleware);
 
 export class CancelRunError extends Schema.TaggedError<CancelRunError, { readonly brand: unique symbol }>()(
@@ -482,6 +484,7 @@ export const DaemonCommands = RpcGroup.make(
   PublishWorkflow,
   SwitchWorkflow,
   DeleteWorkflow,
+  ...threadCommands,
 ).middleware(PrincipalMiddleware);
 
 export const DaemonRpcs = DaemonQueries.merge(DaemonCommands);

@@ -32,6 +32,7 @@ import {
 import type { HarnessRunner } from "./harness";
 import { PerformanceHealthSource } from "./performance-health-source";
 import * as RunLedger from "./run-ledger";
+import { harnessLayer, scriptedModel } from "./thread-stream-fixtures";
 import { inMemoryGateServer } from "./tool-gate-fixtures";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
@@ -275,6 +276,7 @@ function makeSlackReviewServerFixture() {
         userAgentsDir: path.join(root, ".agents"),
         worktrees: worktreeLayer,
         harnessRunners: [slackReviewRunner(probe)],
+        threadHarness: harnessLayer(scriptedModel()),
         appVersion: "test",
         performanceEvidenceRoot: path.join(root, "cache", "perf"),
         performanceHealth: Layer.succeed(PerformanceHealthSource, {

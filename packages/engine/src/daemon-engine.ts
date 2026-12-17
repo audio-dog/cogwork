@@ -60,6 +60,9 @@ import { httpClientLayer as slackClientLayer } from "./slack-client";
 import { make as makeSlackSource } from "./slack-source";
 import { layer as slackWriteLayer } from "./slack-write";
 import { SourceControlProvider } from "./source-control";
+import * as ThreadIndexStore from "./thread-index-store";
+import * as ThreadLogStore from "./thread-log-store";
+import * as ThreadStream from "./thread-stream";
 import { layer as toolGateLayer } from "./tool-gate";
 import { trackerTriggerSourceOf } from "./tracker-trigger-source";
 import { layer as triggerObservationLayer } from "./trigger-observation";
@@ -99,6 +102,8 @@ export interface HostAdapters<E = never, R = never> {
   readonly pluginProvisionRoot?: string;
   readonly worktrees: Layer.Layer<WorktreeManager, E, R>;
   readonly harnessRunners: ReadonlyArray<Harness.HarnessRunner>;
+  /** PROTOTYPE of wayfinder ticket #1728: the Harness that the threads of the thread stream run. */
+  readonly threadHarness: Layer.Layer<ThreadStream.ThreadHarness, E, R>;
   readonly appVersion: string;
   readonly performanceEvidenceRoot: string;
   readonly performanceHealth: Layer.Layer<PerformanceHealthSource, E, R>;
@@ -137,6 +142,15 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     backupDirectory: adapters.controlStoreBackupDirectory,
   });
   const workflowArtifacts = workflowArtifactStoreLayer.pipe(Layer.provide(controlStore));
+  const threadStream = ThreadStream.layer.pipe(
+    Layer.provide(
+      Layer.mergeAll(ThreadLogStore.layer, ThreadIndexStore.layer).pipe(
+        Layer.provide(ThreadLogStore.listenersLayer),
+      ),
+    ),
+    Layer.provide(adapters.threadHarness),
+    Layer.provide(controlStore),
+  );
   // One GitHub client, built once: the issue tracker and the establish-time credential check must
   // share it, or the second instance resolves its own credentials and drifts from the first.
   const githubClient = GitHub.clientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
@@ -321,6 +335,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     McpSkill.layer.pipe(Layer.provide(credentials)),
     runControlLayer,
     adapters.worktrees,
+    threadStream,
   );
   const scheduler = Layer.unwrap(
     Effect.map(ControlStore, (store) =>

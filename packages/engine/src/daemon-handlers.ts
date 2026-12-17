@@ -49,6 +49,7 @@ import { RequestBudget } from "./request-budget";
 import { RunLedger } from "./run-ledger";
 import { Scheduler } from "./scheduler";
 import { previewStartOver, startOver } from "./start-over";
+import { ThreadStream } from "./thread-stream";
 import { TriggerObservation } from "./trigger-observation";
 import { Workflows } from "./workflow";
 import { WorkflowAttention } from "./workflow-attention";
@@ -181,4 +182,24 @@ export const handlersLayer = DaemonRpcs.toLayer({
     Effect.flatMap(Workflows, ({ switch: switchWorkflow }) => switchWorkflow(payload)),
   DeleteWorkflow: (payload) =>
     Effect.flatMap(Workflows, ({ delete: deleteWorkflow }) => deleteWorkflow(payload)),
+  WatchThreads: () => Stream.unwrap(Effect.map(ThreadStream, (threads) => threads.watchThreads())),
+  FollowThread: ({ threadId, start }) =>
+    Stream.unwrap(Effect.map(ThreadStream, (threads) => threads.follow(threadId, start))),
+  ReadEarlierThreadTurns: ({ threadId, before, turns }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.readEarlier(threadId, before, turns)),
+  ReadThreadMedia: ({ threadId, id }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.readMedia(threadId, id)).pipe(
+      Effect.map((bytes) => ({ bytes })),
+    ),
+  StartThread: ({ threadId, origin }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.start(threadId, origin)),
+  SendThreadMessage: ({ threadId, ...message }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.send(threadId, message)),
+  AnswerThreadRequest: ({ threadId, waitId, answer }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.answer(threadId, waitId, answer)),
+  StopThreadTurn: ({ threadId }) => Effect.flatMap(ThreadStream, (threads) => threads.stop(threadId)),
+  ChangeThreadModel: ({ threadId, to }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.changeModel(threadId, to)),
+  PutThreadMedia: ({ threadId, ...upload }) =>
+    Effect.flatMap(ThreadStream, (threads) => threads.putMedia(threadId, upload)),
 });

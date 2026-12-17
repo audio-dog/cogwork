@@ -19,6 +19,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import { type LogStoreArg, ownershipQueries, type OwnerRow } from "./thread-log-ownership";
 import { refuse } from "./thread-store-contract";
+import { turnProjection } from "./thread-turn-projector";
 
 type Listener = () => void;
 
@@ -93,6 +94,7 @@ export const make = Effect.gen(function* () {
   const listeners = yield* ThreadLogListeners;
   const runPromise = yield* FiberSet.makeRuntimePromise();
   const ownership = ownershipQueries(sql);
+  const turns = turnProjection(sql);
 
   const requireOwner = Effect.fn("ThreadLogStore.requireOwner")(function* (logId: string, epoch: number) {
     const owner = yield* ownership.ownerOf(logId);
@@ -135,6 +137,10 @@ export const make = Effect.gen(function* () {
     if (!Arr.isArrayNonEmpty(rows)) return;
     yield* sql`INSERT INTO thread_log_records ${sql.insert(rows)}`;
     yield* sql`UPDATE thread_log_owners SET head = ${seq + rows.length - 1} WHERE log_id = ${logId}`;
+    yield* turns.project(
+      logId,
+      records.map((record, index) => ({ seq: seq + index, record })),
+    );
   });
 
   const read = Effect.fn("ThreadLogStore.read")(function* ({

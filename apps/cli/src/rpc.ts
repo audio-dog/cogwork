@@ -1,10 +1,10 @@
 import * as os from "node:os";
 
-import { claudeCodeRunner } from "@cogwork/claude-code";
+import { claudeCodeRunner, claudeCodeThreadHarness } from "@cogwork/claude-code";
 import { codexRunner } from "@cogwork/codex-cli";
 import { DaemonRpcs, type DataFolder, HarnessName, type WorkspaceId } from "@cogwork/contracts";
 import { cursorRunner } from "@cogwork/cursor-acp";
-import { ContextAssembler, Daemon, PerformanceHealth, Provider, Replay } from "@cogwork/engine";
+import { ContextAssembler, Daemon, PerformanceHealth, Provider, Replay, ThreadStream } from "@cogwork/engine";
 import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import * as NodeSocketServer from "@effect/platform-node/NodeSocketServer";
 import * as Cause from "effect/Cause";
@@ -367,6 +367,26 @@ const performanceHealthLayer = (options: DaemonOptions) =>
     }),
   });
 
+/**
+ * PROTOTYPE of wayfinder ticket #1728: the Harness of the thread stream. A Scenario sets the two
+ * variables to run the fake CLI of the live turn.
+ */
+const threadHarnessLayer = (dataFolder: DataFolder) =>
+  Layer.effect(
+    ThreadStream.ThreadHarness,
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const executable = yield* Config.String("COGWORK_PROTOTYPE_THREAD_CLAUDE").pipe(
+        Config.withDefault("claude"),
+      );
+      const model = yield* Config.String("COGWORK_PROTOTYPE_THREAD_MODEL").pipe(Config.withDefault("haiku"));
+      const directory = path.join(dataFolder.root, "cache", "thread-prototype");
+      yield* fs.makeDirectory(directory, { recursive: true });
+      return { define: claudeCodeThreadHarness({ executable, model, directory }) };
+    }),
+  ).pipe(Layer.orDie);
+
 export const serverLayer = (options: DaemonOptions) =>
   Layer.unwrap(
     Effect.gen(function* () {
@@ -395,6 +415,7 @@ export const serverLayer = (options: DaemonOptions) =>
         userAgentsDir,
         worktrees: worktreeManagerLayer(dataFolder.socket),
         harnessRunners: runners,
+        threadHarness: threadHarnessLayer(dataFolder),
         appVersion: "0.0.1",
         performanceEvidenceRoot: dataFolder.cache.performanceEvidence,
         performanceHealth: performanceHealthLayer(options),

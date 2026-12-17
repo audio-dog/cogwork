@@ -48,6 +48,7 @@ export * as SlackWrite from "./slack-write";
 export * as SourceControl from "./source-control";
 export * as SqliteSchema from "./sqlite-schema";
 export * as SubagentRunner from "./subagent-runner";
+export * as ThreadStream from "./thread-stream";
 export * as Tools from "./tools";
 export * as TriggerObservation from "./trigger-observation";
 export * as TriggerSource from "./trigger-source";
