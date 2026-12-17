@@ -1,0 +1,21 @@
+packages/engine/prototype/harness-interaction/cases-common.ts
+  s_92328214ed2ab2::t_af362ff0bc1c66 80
+packages/engine/prototype/harness-interaction/cases-daemon.ts
+  s_92328214ed2ab2::t_af362ff0bc1c66 74-79,82-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2fe72817321d3f7f9e1369fbade85968daca3bbf",
+  "prompts": {},
+  "sessions": {
+    "s_92328214ed2ab2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3895a7d1-9635-4586-90a9-49614ee74d98",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
