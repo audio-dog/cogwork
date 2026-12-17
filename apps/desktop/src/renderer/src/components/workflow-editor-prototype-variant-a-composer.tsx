@@ -4,6 +4,7 @@
 // workflow-editor-prototype files.
 
 import { InputGroupTextarea } from "@cogwork/ui/components/input-group";
+import { cn } from "@cogwork/ui/lib/utils";
 import { type ReactNode, useRef } from "react";
 
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
@@ -16,6 +17,7 @@ import {
 } from "./workflow-editor-prototype-variant-a-composer-context";
 import { MentionButton, MentionMenu } from "./workflow-editor-prototype-variant-a-mention-menu";
 import { MoreChip } from "./workflow-editor-prototype-variant-a-more";
+import { withoutEndLines } from "./workflow-editor-prototype-variant-a-prompt";
 import { UsesRow } from "./workflow-editor-prototype-variant-a-uses";
 
 const promptClassName = "min-h-44 px-4 pt-4 pb-3 text-sm leading-6 md:text-sm";
@@ -40,29 +42,44 @@ function ComposerFooter({ children }: { children: ReactNode }) {
 }
 
 function RunComposerProvider({ children }: { children: ReactNode }) {
-  const promptRef = useRef<HTMLTextAreaElement>(null);
+  const promptRef = useRef<HTMLElement>(null);
   const composer = useMentionComposer(promptRef);
   return <ComposerContext value={composer}>{children}</ComposerContext>;
 }
 
-/** The instructions, with the menu of `@` at the caret. */
+function Placeholder({ children }: { children: string }) {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute top-4 left-4 text-sm leading-6 text-muted-foreground"
+    >
+      {children}
+    </span>
+  );
+}
+
+/**
+ * The instructions, with a chip for each Cogwork Tool, Skill and MCP server, and the menu of `@`
+ * at the caret. The field has no React children: the composer owns its text and its chips. The
+ * `ref` function changes with the text, so React calls it again after each change of the
+ * instructions, and the field then gets a text that it does not show: a choice in the menu, a
+ * discard, or a change of the chat agent. What a person types is already in the field.
+ */
 function Instructions() {
   const { state } = useWorkflowEditor();
-  const { actions, meta } = useComposer();
+  const { actions } = useComposer();
+  const text = withoutEndLines(state.body);
   return (
     <div className="relative">
-      <InputGroupTextarea
-        ref={meta.promptRef}
+      <div
+        ref={(field) => actions.attach(field, text)}
         aria-label="Instructions"
-        placeholder="Tell the agent what to do"
-        rows={7}
-        className={promptClassName}
-        value={state.body}
-        onChange={(event) => actions.change(event.currentTarget)}
-        onSelect={(event) => actions.select(event.currentTarget)}
-        onKeyDown={actions.keyDown}
-        onBlur={actions.blur}
+        // Plain text only: a paste brings no format, and Enter makes a new line and no block.
+        contentEditable="plaintext-only"
+        spellCheck
+        className={cn(promptClassName, "break-words whitespace-pre-wrap outline-none")}
       />
+      {text === "" && <Placeholder>Tell the agent what to do</Placeholder>}
       <MentionMenu />
     </div>
   );

@@ -1,9 +1,8 @@
 // PROTOTYPE — throwaway. The `@` of the instructions in variant A of the Workflow editor
-// (wayfinder ticket #1536): the token before the caret, the rows of the mention menu, the text
-// after a choice, and the place of the caret in the field. Delete this file with the other
+// (wayfinder ticket #1536): the token before the caret, the rows of the mention menu, and the text
+// after a choice. Delete this file with the other
 // workflow-editor-prototype files.
 
-import type { CaretAnchor } from "../store/workflow-editor-prototype-variant-a";
 import type { McpServer, McpServerState, Mention, MentionGroup } from "./workflow-editor-prototype-data";
 
 export interface MentionToken {
@@ -108,64 +107,4 @@ export const withAtSign = (body: string, caret: number): MentionInsert => {
   const before = body.slice(0, caret);
   const lead = before === "" || /\s$/.test(before) ? "" : " ";
   return { body: `${before}${lead}@${body.slice(caret)}`, caret: caret + lead.length + 1 };
-};
-
-const mirroredStyles = [
-  "boxSizing",
-  "width",
-  "fontFamily",
-  "fontSize",
-  "fontWeight",
-  "fontStyle",
-  "letterSpacing",
-  "lineHeight",
-  "paddingTop",
-  "paddingRight",
-  "paddingBottom",
-  "paddingLeft",
-  "tabSize",
-  "textIndent",
-  "wordSpacing",
-] as const;
-
-/** The width of the mention menu: `w-88`. The menu stays inside the field. */
-const menuWidth = 352;
-
-/** The room that the menu needs below the line: its greatest height (`max-h-72`), and the prototype bar. */
-const menuRoom = 360;
-
-/**
- * Where a position of the text is in the field: the left of its character, and the two edges of
- * its line. A text field does not give this, so a hidden copy of the field with the same text
- * gives it. The menu goes above the line when the window has no room below it.
- */
-export const caretAnchorOf = (field: HTMLTextAreaElement, position: number): CaretAnchor => {
-  const style = getComputedStyle(field);
-  const mirror = document.createElement("div");
-  mirroredStyles.forEach((property) => {
-    mirror.style[property] = style[property];
-  });
-  mirror.style.position = "absolute";
-  mirror.style.visibility = "hidden";
-  mirror.style.top = "0";
-  mirror.style.left = "0";
-  mirror.style.whiteSpace = "pre-wrap";
-  mirror.style.overflowWrap = "break-word";
-  mirror.textContent = field.value.slice(0, position);
-  const marker = document.createElement("span");
-  marker.textContent = field.value.slice(position) || ".";
-  mirror.append(marker);
-  document.body.append(mirror);
-  const lineHeight = Number.parseFloat(style.lineHeight) || marker.offsetHeight;
-  const lineTop = marker.offsetTop - field.scrollTop;
-  const left = Math.max(0, Math.min(marker.offsetLeft, field.clientWidth - menuWidth));
-  mirror.remove();
-  const roomAbove = field.getBoundingClientRect().top + lineTop;
-  const roomBelow = window.innerHeight - roomAbove - lineHeight;
-  return {
-    left,
-    top: lineTop + lineHeight,
-    bottom: field.offsetHeight - lineTop,
-    above: roomBelow < menuRoom && roomAbove > roomBelow,
-  };
 };

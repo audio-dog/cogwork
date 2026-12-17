@@ -3,7 +3,7 @@
 // types `@`. Delete this file with the other workflow-editor-prototype files.
 
 import { useAtom } from "@effect/atom-react";
-import { createContext, type KeyboardEvent, type RefObject, use } from "react";
+import { createContext, type RefObject, use } from "react";
 
 import {
   workflowEditorVariantAAtoms as atoms,
@@ -12,10 +12,14 @@ import {
   noMentionMenu,
 } from "../store/workflow-editor-prototype-variant-a";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
-import type { Mention } from "./workflow-editor-prototype-data";
+import {
+  type McpServer,
+  mcpServerStateLabels,
+  type Mention,
+  mentionNamed,
+} from "./workflow-editor-prototype-data";
 import { writeBody, writeFrontMatter } from "./workflow-editor-prototype-document";
 import {
-  caretAnchorOf,
   type MentionRow,
   type MentionRowGroup,
   mentionRowGroups,
@@ -24,6 +28,18 @@ import {
   withAtSign,
   withMention,
 } from "./workflow-editor-prototype-variant-a-composer-mentions";
+import {
+  buildPrompt,
+  endLinesOf,
+  placePromptCaret,
+  promptAnchorOf,
+  promptCaret,
+  type PromptChip,
+  type PromptChipLookup,
+  promptLacksChips,
+  promptText,
+  withoutEndLines,
+} from "./workflow-editor-prototype-variant-a-prompt";
 import { useChangeRecord } from "./workflow-editor-prototype-variant-a-ui";
 
 export interface ComposerContextValue {
@@ -36,10 +52,11 @@ export interface ComposerContextValue {
     readonly anchor: CaretAnchor | null;
   };
   readonly actions: {
-    readonly change: (field: HTMLTextAreaElement) => void;
-    readonly select: (field: HTMLTextAreaElement) => void;
-    readonly keyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
-    readonly blur: () => void;
+    /**
+     * Gives the field to the composer, and puts the instructions in it when it shows a different
+     * text. The result takes the field from the composer again.
+     */
+    readonly attach: (field: HTMLElement | null, text: string) => () => void;
     readonly highlight: (index: number) => void;
     /** Puts the mention in place of the `@` token. An MCP server also goes into `requires`. */
     readonly pick: (mention: Mention) => void;
@@ -47,7 +64,7 @@ export interface ComposerContextValue {
     readonly insertAtSign: () => void;
   };
   readonly meta: {
-    readonly promptRef: RefObject<HTMLTextAreaElement | null>;
+    readonly promptRef: RefObject<HTMLElement | null>;
   };
 }
 
@@ -66,7 +83,21 @@ const dismissedFor = (current: MentionMenuState, token: MentionToken | undefined
 const showRow = (index: number) =>
   document.querySelector(`[data-wfa-mention-row="${index}"]`)?.scrollIntoView({ block: "nearest" });
 
-export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | null>): ComposerContextValue {
+/** The chip of a name in the instructions. An MCP server that is not ready has the warning colour. */
+function chipOf(servers: ReadonlyArray<McpServer>, name: string): PromptChip | undefined {
+  const mention = mentionNamed(name);
+  if (mention === undefined) return undefined;
+  const serverState = servers.find((server) => server.name === name)?.state ?? "ready";
+  const warning = mention.kind === "server" && serverState !== "ready";
+  return {
+    kind: mention.kind,
+    name,
+    warning,
+    title: warning ? `${mention.description} (${mcpServerStateLabels[serverState]})` : mention.description,
+  };
+}
+
+export function useMentionComposer(promptRef: RefObject<HTMLElement | null>): ComposerContextValue {
   const { state, actions, meta } = useWorkflowEditor();
   const record = useChangeRecord();
   const [stored, setStored] = useAtom(atoms.mentionMenu);
@@ -79,6 +110,7 @@ export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | nu
       : mentionRowGroups(meta.catalogs.mentionGroups, meta.catalogs.servers, token.query);
   const rows = groups.flatMap((group) => group.rows);
   const activeIndex = Math.min(menu.index, Math.max(rows.length - 1, 0));
+  const lookup: PromptChipLookup = (name) => chipOf(meta.catalogs.servers, name);
 
   const update = (change: (current: MentionMenuState) => MentionMenuState) =>
     setStored((current) =>
@@ -86,20 +118,20 @@ export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | nu
     );
 
   /** The caret of the field, and the place of the menu: the `@` of the token at the caret. */
-  const placeOf = (field: HTMLTextAreaElement) => {
-    const caret = field.selectionStart;
-    const next = mentionTokenAt(field.value, caret);
-    return { caret, next, anchor: next === undefined ? null : caretAnchorOf(field, next.start) };
+  const placeOf = (field: HTMLElement) => {
+    const caret = promptCaret(field);
+    const next = mentionTokenAt(promptText(field), caret);
+    return { caret, next, anchor: next === undefined ? null : promptAnchorOf(field, next.start) };
   };
 
-  // React writes the new text into the field after the event, and that moves the caret to the
-  // end. The caret goes to its place in the next frame, when the field has the new text.
+  // The field gets the new text after the event, and that moves the caret to the start. The caret
+  // goes to its place in the next frame, when the field has the new text.
   const moveCaret = (caret: number) => {
     function placeCaret() {
       const field = promptRef.current;
       if (field === null) return;
       field.focus();
-      field.setSelectionRange(caret, caret);
+      placePromptCaret(field, caret);
       const place = placeOf(field);
       update((current) => ({ ...current, caret: place.caret, anchor: place.anchor }));
     }
@@ -109,13 +141,16 @@ export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | nu
 
   const pick = (mention: Mention) => {
     if (token === undefined) return;
-    const inserted = withMention(state.body, token, mention);
+    // The new lines at the end of the document are not in the field, so a mention at the end of
+    // the field gets a space after it, as in the middle of a line.
+    const inserted = withMention(withoutEndLines(state.body), token, mention);
+    const body = `${inserted.body}${endLinesOf(state.body)}`;
     const requires = meta.view?.requires ?? [];
     moveCaret(inserted.caret);
-    if (mention.kind !== "server" || requires.includes(mention.name)) return actions.setBody(inserted.body);
+    if (mention.kind !== "server" || requires.includes(mention.name)) return actions.setBody(body);
     // `setBody` and `requireServer` each start from the text of the last render, so the two
     // together keep only the second. The mention and `requires` go in as one text.
-    const withBody = writeBody(state.text, inserted.body);
+    const withBody = writeBody(state.text, body);
     const next = writeFrontMatter(withBody, ["requires"], [...requires, mention.name]);
     record(withBody, next);
     actions.setText(next);
@@ -127,8 +162,8 @@ export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | nu
     showRow(index);
   };
 
-  const keyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (token === undefined || event.nativeEvent.isComposing) return;
+  const keyDown = (event: KeyboardEvent) => {
+    if (token === undefined || event.isComposing) return;
     if (event.key === "Escape") {
       event.preventDefault();
       update((current) => ({ ...current, dismissed: token.start }));
@@ -146,37 +181,69 @@ export function useMentionComposer(promptRef: RefObject<HTMLTextAreaElement | nu
     pick(row.mention);
   };
 
+  const change = (field: HTMLElement) => {
+    if (promptLacksChips(field, lookup)) {
+      const caret = promptCaret(field);
+      buildPrompt(field, promptText(field), lookup);
+      placePromptCaret(field, caret);
+    }
+    const place = placeOf(field);
+    actions.setBody(`${promptText(field)}${endLinesOf(state.body)}`);
+    update((current) => ({
+      ...current,
+      caret: place.caret,
+      index: 0,
+      anchor: place.anchor,
+      dismissed: dismissedFor(current, place.next),
+    }));
+  };
+
+  const select = (field: HTMLElement) => {
+    const place = placeOf(field);
+    update((current) => ({
+      ...current,
+      caret: place.caret,
+      anchor: place.anchor,
+      dismissed: dismissedFor(current, place.next),
+    }));
+  };
+
+  const blur = () => {
+    if (token !== undefined) update((current) => ({ ...current, dismissed: token.start }));
+  };
+
+  // The composer owns the field as an editor library owns its element: the text and the chips in
+  // it, its role, and its listeners. The listeners have the values of this render, and the
+  // function that React gets takes them off before the field gets the listeners of the next one.
+  const attach = (field: HTMLElement | null, text: string) => {
+    const listeners = new AbortController();
+    if (field === null) return () => listeners.abort();
+    const options = { signal: listeners.signal };
+    promptRef.current = field;
+    field.setAttribute("role", "textbox");
+    field.setAttribute("aria-multiline", "true");
+    if (promptText(field) !== text) buildPrompt(field, text, lookup);
+    field.addEventListener("input", () => change(field), options);
+    // A field that is `plaintext-only` has no select event in React, and the browser has none for an element.
+    field.addEventListener("keyup", () => select(field), options);
+    field.addEventListener("mouseup", () => select(field), options);
+    field.addEventListener("focus", () => select(field), options);
+    field.addEventListener("keydown", keyDown, options);
+    field.addEventListener("blur", blur, options);
+    return () => {
+      listeners.abort();
+      promptRef.current = null;
+    };
+  };
+
   return {
     state: { token, groups, rows, activeIndex, anchor: menu.anchor },
     actions: {
-      change: (field) => {
-        const place = placeOf(field);
-        actions.setBody(field.value);
-        update((current) => ({
-          ...current,
-          caret: place.caret,
-          index: 0,
-          anchor: place.anchor,
-          dismissed: dismissedFor(current, place.next),
-        }));
-      },
-      select: (field) => {
-        const place = placeOf(field);
-        update((current) => ({
-          ...current,
-          caret: place.caret,
-          anchor: place.anchor,
-          dismissed: dismissedFor(current, place.next),
-        }));
-      },
-      keyDown,
-      blur: () => {
-        if (token !== undefined) update((current) => ({ ...current, dismissed: token.start }));
-      },
+      attach,
       highlight: (index) => update((current) => ({ ...current, index })),
       pick,
       insertAtSign: () => {
-        const inserted = withAtSign(state.body, menu.caret ?? state.body.length);
+        const inserted = withAtSign(state.body, menu.caret ?? withoutEndLines(state.body).length);
         actions.setBody(inserted.body);
         moveCaret(inserted.caret);
       },
