@@ -1,0 +1,19 @@
+docs/research/checkpoint-and-rewind-decisions-log.md
+  s_0f7b9be8820f77::t_9fee0065e183f7 57-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "170138428ac9d52a68ce2d1afb7907fc5b15cec7",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
