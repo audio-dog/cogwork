@@ -1,0 +1,13 @@
+DAEMON one endpoint at http://127.0.0.1:60876/mcp for the three Harnesses
+DRIVER claude exit code 0: {"harness":"claude","via":"host calls (mcp_call, no model turn)","agentBlockedBy":"`claude -p` (exit code 1) said: You've hit your individual spend limit · run /usage-credits to ask your admin for a higher limit","ok":true,"thread":"concurrent-claude","read":{"thread":"shared-1","title":"The title of shared-1","calledBy":"concurrent-claude (claude)"},"wait":{"waited":10},"mark":{"thread":"concurrent-claude","mark":"wait","changed":true},"protocolVersion":"2025-11-25","client":"claude-code 2.1.351","calls":[{"tool":"thread-read","handling":"ran","ok":true,"millis":0},{"tool":"wait-seconds","handling":"ran","ok":true,"millis":10002},{"tool":"thread-mark","handling":"ran","ok":true,"millis":0}]}
+DRIVER codex exit code 0: {"harness":"codex","thread":"thread-concurrent-codex","process":"process-1","turn":"completed","calls":[{"tool":"thread-read","status":"completed","durationMs":1,"result":{"thread":"shared-1","title":"The title of shared-1","calledBy":"thread-concurrent-codex (codex)"},"error":null},{"tool":"wait-seconds","status":"completed","durationMs":10004,"result":{"waited":10},"error":null},{"tool":"thread-mark","status":"completed","durationMs":2,"result":{"thread":"thread-concurrent-codex","mark":"wait","changed":true},"error":null}],"reply":"[{\"thread\":\"shared-1\",\"title\":\"The title of shared-1\",\"calledBy\":\"thread-concurrent-codex (codex)\"},{\"waited\":10},{\"thread\":\"thread-concurrent-codex\",\"mark\":\"wait\",\"changed\":true}]"}
+DRIVER cursor exit code 1: {"harness":"cursor","route":"M","thread":"cursor-concurrent-swjndz","calledBy":"","waited":"","mark":"","records":[],"reply":""}
+RECORDS {"harness":"claude","threads":["concurrent-claude"],"client":"claude-code 2.1.351","protocolVersion":"2025-11-25","calls":["thread-read ran ok=true 0 ms","wait-seconds ran ok=true 10002 ms","thread-mark ran ok=true 0 ms"],"wait":{"from":1797542217654,"to":1797542227656}}
+RECORDS {"harness":"codex","threads":["thread-concurrent-codex"],"client":"codex-mcp-client 0.178.0","protocolVersion":"2025-06-18","calls":["thread-read ran ok=true 0 ms","wait-seconds ran ok=true 10001 ms","thread-mark ran ok=true 0 ms"],"wait":{"from":1797542221741,"to":1797542231742}}
+RECORDS {"harness":"cursor","threads":[],"calls":[]}
+OVERLAP 2 `wait-seconds` calls ran, and they were open together for 5915 ms
+CHECK FAIL: each driver passed its own checks
+CHECK FAIL: the Tool host recorded calls of the three Harnesses
+CHECK pass: each Harness process has its own thread
+CHECK FAIL: the three `wait-seconds` calls ran at the same time
+RESULT FAILED
