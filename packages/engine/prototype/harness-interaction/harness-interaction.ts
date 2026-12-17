@@ -224,6 +224,8 @@ export const make = Effect.gen(function* () {
         if (registry.has(threadId))
           yield* command<void, never>(threadId, (reply) => ({ _tag: "Release", reason: "archive", reply }));
       }),
+    /** Case 19 only: the archive flag with no release, so that a turn of an archived thread meets a daemon stop. */
+    markArchived: (threadId: string) => Effect.promise(() => host.sessions.archive({ threadId })),
     feed,
     boot,
     setContinueAfterRestart: (threadId: string, value: boolean) =>

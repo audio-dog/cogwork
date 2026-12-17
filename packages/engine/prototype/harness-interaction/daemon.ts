@@ -81,6 +81,8 @@ const handle = (interaction: Interaction.HarnessInteraction["Service"], command:
       return interaction.release(threadId, command.reason ?? "release");
     case "archive":
       return interaction.archive(threadId);
+    case "markArchived":
+      return interaction.markArchived(threadId);
     case "view":
       return interaction.view(threadId);
     case "feed":

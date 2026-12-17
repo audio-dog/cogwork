@@ -43,7 +43,7 @@ export const recoverDecision =
         } satisfies RecoverDecision;
       }
       const rows = yield* deps.sql<{ record: string }>`
-        SELECT record FROM thread_log_records WHERE log_id = ${threadId} ORDER BY seq`.pipe(
+        SELECT record FROM thread_log_records WHERE log_id = ${`:${threadId}`} ORDER BY seq`.pipe(
         Effect.orElseSucceed(() => [] as Array<{ record: string }>),
       );
       const records = rows.map((row) => JSON.parse(row.record) as Record<string, any>);
@@ -54,8 +54,8 @@ export const recoverDecision =
           .map((record) => record.runId),
       );
       const starts = records
-        .filter((record) => record.type === "harness.run" && runIds.has(record.runId))
-        .map((record) => Number(record.startedAt));
+        .filter((record) => record.type === "harness.run" && runIds.has(record.run?.runId))
+        .map((record) => Number(record.run.startedAt));
       const continuations = chainOf(starts, Date.now());
       // PO-44: the adapter wrote this fact when the Harness took the input.
       const taken = rows.some(
