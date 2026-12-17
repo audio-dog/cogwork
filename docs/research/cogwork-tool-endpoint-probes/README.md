@@ -40,6 +40,13 @@ COGWORK_PROBE_PORT=47730 ../../../node_modules/.bin/node endpoint/daemon.ts   # 
 ../../../node_modules/.bin/tsc -p tsconfig.json                              # the type check
 ```
 
+The three Harnesses against one daemon at the same time. `CURSOR_ROUTE=T` gives the Cursor agent
+custom tools in the place of an `mcpServers` entry:
+
+```sh
+CURSOR_ROUTE=T ../../../node_modules/.bin/node all/run-together.mjs      # all/out/together.log
+```
+
 With no `COGWORK_PROBE_PORT`, the daemon takes a free port. The MCP endpoint is `<origin>/mcp`.
 
 ## The `/control` route
