@@ -28,7 +28,7 @@ const PrototypeSearch = Schema.Struct({
     ),
   ),
   editor: Schema.optionalKey(
-    Schema.Literals(["A", "B", "C"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+    Schema.Literals(["A", "B", "C", "D"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
   ),
   workflow: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
 });

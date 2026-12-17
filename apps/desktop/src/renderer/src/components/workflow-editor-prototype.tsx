@@ -9,13 +9,15 @@ import { WorkflowImportReview } from "./workflow-editor-prototype-import";
 import { VariantA } from "./workflow-editor-prototype-variant-a";
 import { VariantB } from "./workflow-editor-prototype-variant-b";
 import { VariantC } from "./workflow-editor-prototype-variant-c";
+import { VariantD } from "./workflow-editor-prototype-variant-d";
 
 /** The key is the id of the Workflow, so the state of a variant starts again for each Workflow. */
 function OpenVariant() {
   const { state } = useWorkflowEditor();
   if (state.variant === "B") return <VariantB key={state.workflowId} />;
   if (state.variant === "C") return <VariantC key={state.workflowId} />;
-  return <VariantA key={state.workflowId} />;
+  if (state.variant === "A") return <VariantA key={state.workflowId} />;
+  return <VariantD key={state.workflowId} />;
 }
 
 /**

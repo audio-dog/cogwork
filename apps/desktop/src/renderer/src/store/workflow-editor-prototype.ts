@@ -8,13 +8,16 @@ import * as Atom from "effect/reactivity/Atom";
 import { type WorkflowFixture, workflowFixtures } from "../components/workflow-editor-prototype-data";
 import type { Refusal } from "../components/workflow-editor-prototype-document-read";
 
-export type EditorVariant = "A" | "B" | "C";
+export type EditorVariant = "A" | "B" | "C" | "D";
 
-const editorVariants: ReadonlyArray<EditorVariant> = ["A", "B", "C"];
+const editorVariants: ReadonlyArray<EditorVariant> = ["A", "B", "C", "D"];
 
-/** The variant that the search param of the route names. A value that is not a variant is A. */
+/**
+ * The variant that the search param of the route names. A value that is not a variant is D: the
+ * variant that the maintainer made from the other three.
+ */
 export const editorVariantOf = (value: string | undefined): EditorVariant =>
-  editorVariants.find((variant) => variant === value) ?? "A";
+  editorVariants.find((variant) => variant === value) ?? "D";
 
 export interface NewerRevision {
   readonly revision: number;

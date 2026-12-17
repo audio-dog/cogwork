@@ -45,6 +45,7 @@ import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { SidebarResizeHandle, useSidebarWidth } from "./sidebar-resize";
 import { WorkflowEditorPrototype } from "./workflow-editor-prototype";
+import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 import { WorkflowList } from "./workflow-editor-prototype-list";
 
 const runAttentionThreads = attentionThreads.filter((thread) => thread.run);
@@ -231,6 +232,27 @@ function WorkflowsPageList() {
   return <AttentionList rows={runAttentionThreads} />;
 }
 
+/**
+ * Variant D of the Workflow editor has three columns: the list, the editor, and the conversation.
+ * Its list is thus only as wide as the names need.
+ */
+function WorkflowsPageListColumn() {
+  const { state } = usePrototype();
+  const { state: editor } = useWorkflowEditor();
+  const narrow = state.surface === "workflows" && editor.variant === "D";
+  return (
+    <div
+      className={cn(
+        "shrink-0 overflow-auto border-r",
+        narrow && "w-64",
+        !narrow && "w-[42%] max-w-[620px] min-w-[340px]",
+      )}
+    >
+      <WorkflowsPageList />
+    </div>
+  );
+}
+
 /** t3code opens the thread of a workflow step in a pane beside the list, with a link to the full thread. */
 function RunThreadPane() {
   const { actions } = usePrototype();
@@ -277,9 +299,7 @@ function WorkflowsPage() {
         </Tabs>
       </TopBar>
       <div className="flex min-h-0 flex-1">
-        <div className="w-[42%] max-w-[620px] min-w-[340px] shrink-0 overflow-auto border-r">
-          <WorkflowsPageList />
-        </div>
+        <WorkflowsPageListColumn />
         <div className="flex min-w-0 flex-1 flex-col">
           {state.surface === "workflows" ? <WorkflowEditorPrototype /> : <RunThreadPane />}
         </div>

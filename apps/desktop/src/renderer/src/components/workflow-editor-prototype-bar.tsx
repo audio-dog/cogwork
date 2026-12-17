@@ -28,6 +28,7 @@ const editorVariants: ReadonlyArray<CyclerOption<EditorVariant>> = [
   { key: "A", name: "Composer" },
   { key: "B", name: "Document" },
   { key: "C", name: "Conversation" },
+  { key: "D", name: "Combined" },
 ];
 
 function StatesMenu() {
@@ -64,6 +65,10 @@ function EditorNotes() {
         <div className="grid grid-cols-[1.5rem_1fr] gap-2">
           <dt className="text-muted-foreground">C</dt>
           <dd>The chat agent writes. The document shows what changed.</dd>
+        </div>
+        <div className="grid grid-cols-[1.5rem_1fr] gap-2">
+          <dt className="text-muted-foreground">D</dt>
+          <dd>The composer of A, with a switch to the text of B, and the conversation of C at the right.</dd>
         </div>
       </dl>
     </PrototypeNotes>

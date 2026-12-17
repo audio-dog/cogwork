@@ -53,7 +53,7 @@ function StopLine({ path, children }: { path: FrontMatterPath; children: string 
 }
 
 /** Open point 6: one banner for the Diagnostics that stop the Workflow. Advice is not here. */
-function StopsBanner() {
+export function StopsBanner() {
   const { meta } = useWorkflowEditor();
   const stops = meta.diagnostics.filter((diagnostic) => diagnostic.class === "stops");
   if (stops.length === 0) return null;
