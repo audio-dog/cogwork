@@ -1,0 +1,19 @@
+apps/desktop/package.json
+  s_8a464edc79cc88::t_48b8aac3f87248 53-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e09b21a640b0a2125fa6b49651c25653b68e373",
+  "prompts": {},
+  "sessions": {
+    "s_8a464edc79cc88": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94a9cdc1-cc76-454e-814f-fbf0c9dbda3a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
