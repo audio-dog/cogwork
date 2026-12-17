@@ -1,0 +1,90 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-effects.ts
+  s_e7fe629c796ac1::t_958d264ab3c9d9 56,58-60,62-70
+  s_e7fe629c796ac1::t_584e263b5acdd5 28-30
+  s_e7fe629c796ac1::t_9f1377421618ea 1-27,31-55,57,61,71-98
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-details.tsx
+  s_e7fe629c796ac1::t_5df7c0d1259499 5,8
+  s_e7fe629c796ac1::t_8760acf76ba8bd 1-4,6-7,9-15,17-40,42-69,72,74,79,81,84-85
+  s_e7fe629c796ac1::t_e6e501b3c7a5b3 16
+  s_e7fe629c796ac1::t_f37518d8b3a133 41
+  s_e7fe629c796ac1::t_1f72c3b0e91125 70-71,73,75-78,80,82-83
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts.ts
+  s_e7fe629c796ac1::t_6ed5333e5f7971 26
+  s_e7fe629c796ac1::t_d2b8bd97b00526 40-41
+  s_e7fe629c796ac1::t_4055491fdc39f4 132
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-diff.ts
+  s_e7fe629c796ac1::t_d89635aa56171f 1-80
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-history.ts
+  s_e7fe629c796ac1::t_10e62c1837386b 1-42
+apps/desktop/src/renderer/src/components/layout-prototype-chat-provider.tsx
+  s_e7fe629c796ac1::t_c178e1eb10e541 24
+  s_e7fe629c796ac1::t_b3395a2056cab8 95,99,101
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx
+  s_e7fe629c796ac1::t_5d71aad86745b8 1-158
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details.tsx
+  s_e7fe629c796ac1::t_fe9c95aaea8555 46
+  s_e7fe629c796ac1::t_d280b942801cb2 59
+  s_e7fe629c796ac1::t_414b2a0cde87e7 206-210
+  s_e7fe629c796ac1::t_28dd357fd35c30 170
+  s_4961d99ef2f2f0::t_850168905ad9e8 211-212
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-tool.ts
+  s_e7fe629c796ac1::t_66c4e5143c17cd 1-51
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-script.ts
+  s_e7fe629c796ac1::t_9c7739529ebfa4 1-252
+apps/desktop/src/renderer/src/components/layout-prototype-timeline-rows.ts
+  s_e7fe629c796ac1::t_b019614714d846 90
+  s_e7fe629c796ac1::t_d1f390ec05c981 11
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx
+  s_e7fe629c796ac1::t_c8efca1e598507 251
+  s_e7fe629c796ac1::t_76d989cc83d0c7 215-221
+  s_e7fe629c796ac1::t_86d0b19aa2abd6 191
+  s_e7fe629c796ac1::t_932a1ad7cc0d2c 64-65,67-68,70-82
+  s_e7fe629c796ac1::t_26ae17eed54100 190
+  s_e7fe629c796ac1::t_aef7e82c6123e2 1-63,66,69,83-109,121-162,164,169-189,192-214,222-250,252-261
+  s_e7fe629c796ac1::t_ae00ada1ac0449 165-168
+  s_e7fe629c796ac1::t_f49b551739036f 110-120
+  s_e7fe629c796ac1::t_a18b0f19054c2b 163
+apps/desktop/src/renderer/src/components/layout-prototype-messages-person.tsx
+  s_e7fe629c796ac1::t_a8b1e6c84a7e50 283
+  s_e7fe629c796ac1::t_6dc675a781b781 249,258,261
+  s_e7fe629c796ac1::t_8fd742d19d4f5c 51
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-document.tsx
+  s_e7fe629c796ac1::t_3d49a8b8ca85b9 1-181
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-words.ts
+  s_e7fe629c796ac1::t_8727886744ff9b 1-51
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-layout.ts
+  s_e7fe629c796ac1::t_50ebe28190e9ec 130
+  s_e7fe629c796ac1::t_c459e042da9c12 340-341
+  s_e7fe629c796ac1::t_ef1cdd1252cd74 354
+apps/desktop/src/renderer/src/components/layout-prototype-work-log.tsx
+  s_e7fe629c796ac1::t_bcae95389198b1 61
+  s_e7fe629c796ac1::t_2e62b4e71c6fab 329-330
+apps/desktop/src/renderer/src/components/layout-prototype-chat-tools.ts
+  s_e7fe629c796ac1::t_44bf8a8e588ead 239-240
+  s_e7fe629c796ac1::t_582c434e107950 9-10
+  s_e7fe629c796ac1::t_6fdf6725226089 290
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3175bd8caa749cf270a7c2e697a8b7bb216aa4ae",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e7fe629c796ac1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "695e6a29-7e6c-40fe-b730-6f8733a4ebbd",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
