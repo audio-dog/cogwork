@@ -1,0 +1,25 @@
+packages/engine/prototype/harness-interaction/daemon.ts
+  s_d2ef3b01c3266c::t_961349f7c5cc60 15
+  s_d2ef3b01c3266c::t_e92d77cb0f6069 1-14,16-119
+packages/engine/prototype/harness-interaction/client.ts
+  s_d2ef3b01c3266c::t_8c4321b74f1e06 1-68,76-201
+  s_d2ef3b01c3266c::t_9d08e8d59df68c 69-75
+packages/engine/prototype/harness-interaction/smoke.ts
+  s_d2ef3b01c3266c::t_66ce096a9fba44 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35dfd63fd21602c3546e2a3e69bd391852fa8b8d",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
