@@ -1,0 +1,27 @@
+docs/research/portable-handoff-prototype/harnesses.mjs
+  s_ac1029ebc95d3b::t_9069a38984652a 203,206
+  s_ac1029ebc95d3b::t_264ac74eb42282 479-497
+  s_ac1029ebc95d3b::t_457201e30093aa 1-202,204-205,207-478,498-550
+docs/research/portable-handoff-prototype/smoke.mjs
+  s_ac1029ebc95d3b::t_8fbcaf9c13b1ab 1-35
+docs/research/portable-handoff-prototype/lib.mjs
+  s_ac1029ebc95d3b::t_0321c218381036 1-129
+docs/research/portable-handoff-prototype/handoff.mjs
+  s_ac1029ebc95d3b::t_85668ef8939136 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "330a5101f3a9fb8015f9801b955fcc7e75d2b630",
+  "prompts": {},
+  "sessions": {
+    "s_ac1029ebc95d3b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "20ea7c81-bfe4-4d7e-8b58-0cb9b0c3aadb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
