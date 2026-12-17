@@ -1,0 +1,51 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-review.tsx
+  s_e7fe629c796ac1::t_8ba601e8984183 1-121
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-provider.tsx
+  s_e7fe629c796ac1::t_8c5c106dcf92df 1-51,54-61,64-136
+  s_e7fe629c796ac1::t_b5e5bfc8b135ab 52-53
+  s_e7fe629c796ac1::t_5b9d90f614dbbb 62-63
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-samples.ts
+  s_e7fe629c796ac1::t_c9ea6083deb9c2 1-77
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx
+  s_e7fe629c796ac1::t_62bac7d9fd9264 1-186
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx
+  s_e7fe629c796ac1::t_03f529d67149b8 1-186
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-context.ts
+  s_e7fe629c796ac1::t_5eb7da295f47ba 1-70
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-parts.tsx
+  s_e7fe629c796ac1::t_1ab074eb5e3d78 1-32
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import.tsx
+  s_8a464edc79cc88::t_dd6edce9a4c0c5 5-6,8,13,73,78-79
+  s_e7fe629c796ac1::t_bf237b72ab9ba3 1-4,7,9-12,14-72,74-77
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-import.ts
+  s_e7fe629c796ac1::t_c9b4219bd30912 1-21
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-choose.tsx
+  s_e7fe629c796ac1::t_105380824ba827 14,17,26,33,39-46,49-55,57-58,60,64
+  s_e7fe629c796ac1::t_4761b7ca50b2b8 47-48
+  s_e7fe629c796ac1::t_d4504e91972336 1-8,10-13,15-16,18-25,27-32,34-38,56,59,61-63,65-105
+  s_e7fe629c796ac1::t_60c38f554fad6d 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "275a3480e3eda4cef218a52de86da609d6c1c481",
+  "prompts": {},
+  "sessions": {
+    "s_8a464edc79cc88": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "94a9cdc1-cc76-454e-814f-fbf0c9dbda3a",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e7fe629c796ac1": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "695e6a29-7e6c-40fe-b730-6f8733a4ebbd",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
