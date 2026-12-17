@@ -1,13 +1,14 @@
 // PROTOTYPE — throwaway. The provider of the chat home layout prototype (wayfinder ticket #1535).
-// It is the only file that knows that the state is in atoms. Delete it with the other
-// layout-prototype files.
+// It is the only file that knows that the state is in atoms, and that the surface is in the search
+// params of the route. Delete it with the other layout-prototype files.
 
 import { useAtom } from "@effect/atom-react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { layoutPrototypeAtoms } from "../store/layout-prototype";
+import { layoutPrototypeAtoms, type Surface, surfaceOf } from "../store/layout-prototype";
 import { PrototypeContext, type PrototypeContextValue } from "./layout-prototype-context";
-import { conversationOf, threadById, workflows } from "./layout-prototype-data";
+import { conversationOf, threadById } from "./layout-prototype-data";
 import { withListMotion } from "./layout-prototype-motion";
 import {
   applyThreadAction,
@@ -23,11 +24,9 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const [home, setHome] = useAtom(layoutPrototypeAtoms.home);
   const [draftProject, setDraftProject] = useAtom(layoutPrototypeAtoms.draftProject);
   const [threadId, setThreadId] = useAtom(layoutPrototypeAtoms.threadId);
-  const [surface, setSurface] = useAtom(layoutPrototypeAtoms.surface);
   const [panelOpen, setPanelOpen] = useAtom(layoutPrototypeAtoms.panelOpen);
   const [panelTab, setPanelTab] = useAtom(layoutPrototypeAtoms.panelTab);
   const [detailsOpen, setDetailsOpen] = useAtom(layoutPrototypeAtoms.detailsOpen);
-  const [workflowName, setWorkflowName] = useAtom(layoutPrototypeAtoms.workflowName);
   const [threads, setThreads] = useAtom(layoutPrototypeAtoms.threads);
   const [projectScope, setProjectScope] = useAtom(layoutPrototypeAtoms.projectScope);
   const [pinnedProjects, setPinnedProjects] = useAtom(layoutPrototypeAtoms.pinnedProjects);
@@ -36,6 +35,15 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const [undo, setUndo] = useAtom(layoutPrototypeAtoms.undo);
   const thread = threads.find((candidate) => candidate.id === threadId) ?? threadById(threadId);
   const undoId = undo?.id ?? 0;
+  const surface = surfaceOf(useSearch({ from: "/layout-prototype" }).surface);
+  const navigate = useNavigate({ from: "/layout-prototype" });
+
+  // The chat surface has no search param, so the prototype opens on it with a plain URL.
+  const showSurface = (next: Surface) =>
+    navigate({
+      search: (current) => ({ ...current, surface: next === "chat" ? undefined : next }),
+      replace: true,
+    });
 
   const actOnThread = (id: string, action: ThreadAction) => {
     const summary = undoSummary[action.kind];
@@ -55,7 +63,6 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       panelOpen,
       panelTab,
       detailsOpen,
-      workflowName,
       projectScope,
       pinnedProjects,
       groupBy,
@@ -66,22 +73,21 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
     actions: {
       startNewThread: () => {
         setHome(true);
-        setSurface("chat");
+        return showSurface("chat");
       },
       chooseDraftProject: setDraftProject,
       openThread: (id) => {
         setHome(false);
         setThreadId(id);
-        setSurface((current) => (current === "workflows" ? "chat" : current));
+        if (surface === "workflows") return showSurface("chat");
       },
-      showSurface: setSurface,
+      showSurface,
       togglePanel: () => setPanelOpen((open) => !open),
       showPanelTab: (tab) => {
         setPanelTab(tab);
         setPanelOpen(true);
       },
       toggleDetails: () => setDetailsOpen((open) => !open),
-      openWorkflow: setWorkflowName,
       actOnThread,
       undo: () =>
         withListMotion(() => {
@@ -101,7 +107,6 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       threads,
       thread,
       conversation: conversationOf(thread),
-      workflow: workflows.find((workflow) => workflow.name === workflowName) ?? workflows[0],
     },
   };
 

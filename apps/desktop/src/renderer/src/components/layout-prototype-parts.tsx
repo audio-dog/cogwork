@@ -26,7 +26,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/
 import { cn } from "@cogwork/ui/lib/utils";
 import {
   RiAddLine,
-  RiFlashlightLine,
   RiGitPullRequestLine,
   RiLayoutBottomLine,
   RiLayoutRightLine,
@@ -49,8 +48,6 @@ import {
   runThreads,
   type Thread,
   threadById,
-  type WorkflowDefinition,
-  workflows,
 } from "./layout-prototype-data";
 import { RunStateBadge } from "./layout-prototype-notices";
 import { ProjectMonogram } from "./layout-prototype-sidebar";
@@ -413,7 +410,7 @@ export function RightPanel() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The lists of the AFK system: what needs the person, the Runs, the Workflows
+// The lists of the AFK system: what needs the person, and the Runs
 // ---------------------------------------------------------------------------------------------
 
 function ListHeading({ label, count }: { label: string; count: number }) {
@@ -514,86 +511,6 @@ export function AttentionList({ rows }: { rows: ReadonlyArray<Thread> }) {
           <AttentionRow key={thread.id} thread={thread} />
         ))}
       </ItemGroup>
-    </div>
-  );
-}
-
-function WorkflowRow({ workflow }: { workflow: WorkflowDefinition }) {
-  const { state, actions } = usePrototype();
-  return (
-    <Item
-      size="xs"
-      variant={state.workflowName === workflow.name ? "muted" : "default"}
-      render={
-        <button
-          type="button"
-          aria-label={workflow.name}
-          onClick={() => actions.openWorkflow(workflow.name)}
-        />
-      }
-      className="text-start hover:bg-muted/50"
-    >
-      <ItemContent>
-        <ItemTitle>{workflow.name}</ItemTitle>
-        <ItemDescription className="line-clamp-1">{workflow.trigger}</ItemDescription>
-      </ItemContent>
-    </Item>
-  );
-}
-
-export function WorkflowList() {
-  return (
-    <div className="flex flex-col pb-3">
-      <ListHeading label="Workflows" count={workflows.length} />
-      <ItemGroup className="px-1">
-        {workflows.map((workflow) => (
-          <WorkflowRow key={workflow.name} workflow={workflow} />
-        ))}
-      </ItemGroup>
-    </div>
-  );
-}
-
-/** A placeholder for the Workflow editor. Its own prototype is the ticket #1536. */
-export function WorkflowDetail() {
-  const { meta } = usePrototype();
-  const { workflow } = meta;
-  return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-8">
-      <div className="flex items-center gap-3">
-        <h1 className="text-lg font-semibold">{workflow.name}</h1>
-        <span className="text-xs text-muted-foreground">Last run {workflow.lastRun}</span>
-        <Button size="sm" variant="outline" className="ml-auto">
-          Edit in chat
-        </Button>
-      </div>
-      <Item variant="outline">
-        <ItemMedia variant="icon">
-          <RiFlashlightLine />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>Trigger</ItemTitle>
-          <ItemDescription>{workflow.trigger}</ItemDescription>
-        </ItemContent>
-      </Item>
-      <Item variant="outline">
-        <ItemContent>
-          <ItemTitle>Instructions</ItemTitle>
-          <ItemDescription>The editor comes in a later prototype.</ItemDescription>
-        </ItemContent>
-      </Item>
-      <Item variant="outline">
-        <ItemContent>
-          <ItemTitle>Tools</ItemTitle>
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {workflow.tools.map((tool) => (
-              <Badge key={tool} variant="outline" className="font-mono">
-                {tool}
-              </Badge>
-            ))}
-          </div>
-        </ItemContent>
-      </Item>
     </div>
   );
 }

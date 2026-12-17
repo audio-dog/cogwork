@@ -4,7 +4,7 @@
 import { createContext, use } from "react";
 
 import type { PanelTab, Surface } from "../store/layout-prototype";
-import type { Conversation, Thread, WorkflowDefinition } from "./layout-prototype-data";
+import type { Conversation, Thread } from "./layout-prototype-data";
 import type { GroupBy } from "./layout-prototype-sidebar-views";
 import type { ThreadAction } from "./layout-prototype-thread-actions";
 
@@ -17,7 +17,6 @@ export interface PrototypeContextValue {
     readonly panelOpen: boolean;
     readonly panelTab: PanelTab;
     readonly detailsOpen: boolean;
-    readonly workflowName: string;
     readonly projectScope: ReadonlyArray<string>;
     readonly pinnedProjects: ReadonlyArray<string>;
     readonly groupBy: GroupBy;
@@ -34,7 +33,6 @@ export interface PrototypeContextValue {
     readonly togglePanel: () => void;
     readonly showPanelTab: (tab: PanelTab) => void;
     readonly toggleDetails: () => void;
-    readonly openWorkflow: (name: string) => void;
     readonly actOnThread: (id: string, action: ThreadAction) => void;
     readonly undo: () => void;
     readonly dismissUndo: () => void;
@@ -48,7 +46,6 @@ export interface PrototypeContextValue {
     readonly threads: ReadonlyArray<Thread>;
     readonly thread: Thread;
     readonly conversation: Conversation;
-    readonly workflow: WorkflowDefinition;
   };
 }
 

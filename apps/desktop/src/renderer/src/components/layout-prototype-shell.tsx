@@ -40,12 +40,12 @@ import {
   RunList,
   ThreadBody,
   ThreadBreadcrumb,
-  WorkflowDetail,
-  WorkflowList,
 } from "./layout-prototype-parts";
 import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { SidebarResizeHandle, useSidebarWidth } from "./sidebar-resize";
+import { WorkflowEditorPrototype } from "./workflow-editor-prototype";
+import { WorkflowList } from "./workflow-editor-prototype-list";
 
 const runAttentionThreads = attentionThreads.filter((thread) => thread.run);
 const firstRunId = runThreads[0].id;
@@ -281,7 +281,7 @@ function WorkflowsPage() {
           <WorkflowsPageList />
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
-          {state.surface === "workflows" ? <WorkflowDetail /> : <RunThreadPane />}
+          {state.surface === "workflows" ? <WorkflowEditorPrototype /> : <RunThreadPane />}
         </div>
       </div>
       <PrototypeBar />

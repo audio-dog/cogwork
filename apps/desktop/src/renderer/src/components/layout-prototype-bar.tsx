@@ -17,8 +17,10 @@ import { RiAlarmWarningLine, RiPlayLine } from "@remixicon/react";
 import { useChatSession } from "./layout-prototype-chat-context";
 import { useAddedNotices } from "./layout-prototype-chat-provider";
 import type { NoticeKind } from "./layout-prototype-chat-scripts";
+import { usePrototype } from "./layout-prototype-context";
 import { ToolCallVisibilityMenu } from "./layout-prototype-work-log";
 import { PrototypeNotes, PrototypeSwitcher } from "./prototype-switcher";
+import { WorkflowEditorBar } from "./workflow-editor-prototype-bar";
 
 function NoteRow({ label, children }: { label: string; children: string }) {
   return (
@@ -127,8 +129,10 @@ export function ChatPrototypeBar() {
   );
 }
 
-/** The bar of the Workflows page. */
+/** The bar of the Workflows page. The Definitions tab has the bar of the Workflow editor. */
 export function PrototypeBar() {
+  const { state } = usePrototype();
+  if (state.surface === "workflows") return <WorkflowEditorBar />;
   return (
     <PrototypeSwitcher>
       <LayoutNotes />

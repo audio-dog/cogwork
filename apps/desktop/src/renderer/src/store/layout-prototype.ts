@@ -8,6 +8,12 @@ import { type Thread, threads } from "../components/layout-prototype-data";
 import type { GroupBy } from "../components/layout-prototype-sidebar-views";
 
 export type Surface = "chat" | "attention" | "runs" | "workflows";
+
+const surfaces: ReadonlyArray<Surface> = ["chat", "attention", "runs", "workflows"];
+
+/** The surface that the search param of the route names. A value that is not a surface is the chat. */
+export const surfaceOf = (value: string | undefined): Surface =>
+  surfaces.find((surface) => surface === value) ?? "chat";
 export type PanelTab = "diff" | "files" | "terminal" | "subagents" | "linked";
 
 export const noProject = "none";
@@ -24,11 +30,9 @@ export const layoutPrototypeAtoms = {
   home: Atom.make(true),
   draftProject: Atom.make("cogwork"),
   threadId: Atom.make("t-layout"),
-  surface: Atom.make<Surface>("chat"),
   panelOpen: Atom.make(false),
   panelTab: Atom.make<PanelTab>("diff"),
   detailsOpen: Atom.make(false),
-  workflowName: Atom.make("Triage"),
   threads: Atom.make<ReadonlyArray<Thread>>(threads),
   /** TH-39: the Projects whose threads the sidebar shows. Empty is all Projects. */
   projectScope: Atom.make<ReadonlyArray<string>>([]),

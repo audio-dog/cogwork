@@ -85,6 +85,18 @@ export const threads: ReadonlyArray<Thread> = [
     terminalProcesses: 1,
   },
   {
+    id: "t-workflows",
+    title: "Review each agent pull request",
+    project: "cogwork",
+    worktree: null,
+    harness: "claude",
+    model: "Opus 5",
+    activity: "idle",
+    shelf: "active",
+    time: "now",
+    unread: false,
+  },
+  {
     id: "t-formatting",
     title: "Reply Formatting",
     project: "cogwork",
@@ -401,40 +413,6 @@ export const attentionReason = (thread: Thread) => {
   if (thread.activity === "approval") return "Needs approval";
   return "Needs input";
 };
-
-export interface WorkflowDefinition {
-  readonly name: string;
-  readonly trigger: string;
-  readonly lastRun: string;
-  readonly tools: ReadonlyArray<string>;
-}
-
-export const workflows: ReadonlyArray<WorkflowDefinition> = [
-  {
-    name: "Triage",
-    trigger: "New issue in Linear or GitHub",
-    lastRun: "12m ago",
-    tools: ["set_triage_label", "ask_reporter", "link_work_item"],
-  },
-  {
-    name: "Implement",
-    trigger: "ready-for-agent label",
-    lastRun: "9m ago",
-    tools: ["publish_pull_request", "file_remaining_work", "run_scenario"],
-  },
-  {
-    name: "Follow-up",
-    trigger: "Review comment or failed check on a PR",
-    lastRun: "4m ago",
-    tools: ["publish_pull_request", "reply_to_review"],
-  },
-  {
-    name: "Retro",
-    trigger: "Run finished",
-    lastRun: "1h ago",
-    tools: ["file_remaining_work"],
-  },
-];
 
 export interface TraceStep {
   readonly title: string;

@@ -33,6 +33,7 @@ import {
   UnresponsiveStopLine,
 } from "./layout-prototype-notices-status-lines";
 import { pendingQuestions } from "./layout-prototype-pending";
+import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 
 // ---------------------------------------------------------------------------------------------
 // E7: the Run of the thread
@@ -70,7 +71,8 @@ const runIsActive = (state: RunState) => state === "working" || state === "waiti
  * later message: the maintainer cut helper text.
  */
 export function RunBanner() {
-  const { meta, actions } = usePrototype();
+  const { meta } = usePrototype();
+  const editor = useWorkflowEditor();
   const { run } = meta.thread;
   if (!run) return null;
   return (
@@ -103,13 +105,7 @@ export function RunBanner() {
               </>
             )}
             <span aria-hidden>·</span>
-            <InlineButton
-              tone="muted"
-              onClick={() => {
-                actions.openWorkflow(run.workflow);
-                actions.showSurface("workflows");
-              }}
-            >
+            <InlineButton tone="muted" onClick={() => editor.actions.openWorkflowNamed(run.workflow)}>
               Open workflow
             </InlineButton>
           </span>
