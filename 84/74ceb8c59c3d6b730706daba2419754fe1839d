@@ -1,0 +1,30 @@
+apps/desktop/src/renderer/src/components/layout-prototype-composer-model-context.ts
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 1-35
+apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 26,83-84,131,146,279,343,409,479
+apps/desktop/src/renderer/src/components/layout-prototype-project-scope-context.ts
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 1-31
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-header.tsx
+  s_4961d99ef2f2f0::t_ed7db2d3818920 7,21-22
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 3,25-26,29-30,32-39,41,48,51,71-79
+apps/desktop/src/renderer/src/components/layout-prototype-project-scope.tsx
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 1-229
+apps/desktop/src/renderer/src/components/layout-prototype-chat-provider.tsx
+  s_4961d99ef2f2f0::t_eb6ecdf43ff354 22,426-444
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8474ceb8c59c3d6b730706daba2419754fe1839d",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
