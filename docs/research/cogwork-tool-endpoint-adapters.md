@@ -7,7 +7,7 @@ labels are in that note.
 
 The code is in
 [`cogwork-tool-endpoint-probes/endpoint/`](./cogwork-tool-endpoint-probes/README.md). It is
-PROTOTYPE code. The type check passes, and 18 checks with a scripted MCP client pass
+PROTOTYPE code. The type check passes, and 19 checks with a scripted MCP client pass
 (`client/out/scripted-checks.log`).
 
 | File              | Content                                                                                      | Names `effect/ai` |
@@ -55,6 +55,8 @@ Each module has the mark `@stability unstable` in Effect 4.2.1.
   "`Schema.Struct({})` as the input of a Tool stops the registration", does not apply. A Tool with
   no input uses `Schema.Record(Schema.String, Schema.Never)` [R, scripted].
 - `toolSource` is the export that makes one list for each thread possible. It is new in 4.2.0.
+- A number input uses `Schema.Finite`, so that the Tool list has `{"type":"number"}` with no
+  string form (TE-03) [R].
 - Codex needs `v2025_06_18` only, and the two other Harnesses need `v2025_11_25` only [R].
 - Claude Code first sends `server/discover` with the protocol version `2026-07-28`. The endpoint
   answers with the HTTP status 400, and Claude Code then uses `initialize` with `2025-11-25` [R,
@@ -65,6 +67,7 @@ Each module has the mark `@stability unstable` in Effect 4.2.1.
 ## What each adapter writes
 
 Each adapter gives no other Tool of Cogwork, and it opens no tool bridge of `@tanstack/ai-sandbox`.
+Each [R] below is an agent call.
 
 ### Claude Code
 
@@ -82,12 +85,17 @@ allowedTools: ["mcp__cogwork"],
 
 - [R] The entry, the header and `allowedTools` (`claude/out/C1.log`, `C7.log`). The token is not
   on the command line of the process.
-- [R] `timeout` is in milliseconds. With no key, Claude Code ended a host call after 60 seconds;
-  with `600000`, a call of 330 seconds ran (`claude/out/C9.log`). The value above is the one of
-  t3code, 65 minutes [S]; it did not run.
-- [D] `alwaysLoad: true` puts each Tool in the prompt. If it is necessary did not run.
-- [R, host calls] `setMcpServers` with the same entry and a new header gives a live process a new
-  token (`claude/out/C10.log`).
+- [R] `timeout` is in milliseconds. With no key, Claude Code ended a call after 60 seconds, and
+  the agent got `The operation timed out.` With `600000`, a call of 330 seconds ran in the turn
+  (`claude/out/C9.log`). The value above is the one of t3code, 65 minutes [S]; it did not run.
+- [R] The Tools are behind the tool search of Claude Code. The agent calls `ToolSearch` one time
+  before its first call of a Tool, and the Tool then stays loaded for the next turns and after a
+  resume. `alwaysLoad: true` in the entry removes that step; it is not necessary
+  (`claude/out/C3.log`, `C4.log`).
+- [R] In plan mode, the adapter gets an approval request for each Tool with `readOnlyHint: false`,
+  with the rule also, and it must answer it (`claude/out/C7.log`).
+- [R] `setMcpServers` with the same entry and a new header gives a live process a new token
+  (`claude/out/C10.log`).
 
 ### Codex
 
@@ -121,40 +129,48 @@ the thread, in its `open` request: the name, the description, the input schema a
 annotations. The callback of a custom tool sends the call to the adapter on the connection of the
 program, with the `toolCallId` of the SDK. The adapter calls the Tool host.
 
-- [R, before TE-01] The custom tools ran with the sandbox of the SDK on, with Auto-review off and
-  on. The agent got `ask-person`, `thread-read` and an image (PH-92: yes).
+- [R] The custom tools ran with the sandbox of the SDK on and off, and with Auto-review off and
+  on. The SDK asked for no approval in any of them (`cursor/out/c7-t-full-access.log`,
+  `c7-t-auto-review.log`). The agent got `ask-person`, `thread-read` and an image (PH-92: yes).
 - [R] The connection names the thread. The program has no token and no address of the endpoint.
+- [R] The program must get the custom tools again at each `Agent.resume`. A resumed program with
+  no custom tools has no Cogwork Tool (`cursor/out/c4-t.log`).
 - [R] `toolCallId` has a newline character. It is the same value as the `callId` of the
   `tool-call-started` update. `sessionId` differs for a subagent, so it is not a key of the thread.
+- [R] When the callback fails, the agent gets the text that the adapter gives. The SDK update of
+  that call does not always have the text, so the adapter must not read it from the update
+  (`cursor/out/c10b-t.log`).
+- [R] When the adapter stops, the program loses its input, cancels its turn and ends with no
+  error. A new program that resumes the agent works, and the SDK does not send the open call again
+  (`cursor/out/c10c-t.log`).
 - [R] The program gets the environment of the adapter, and the agent read it with a shell command.
   Give the program a small environment.
 - [I] In the probe, the adapter calls the endpoint over HTTP with the token of the thread, because
   the probe has no Tool host in its process. In the daemon, the adapter calls the Tool host in the
   same process, and this path needs no token (ADR 0061).
 
-The `mcpServers` entry `{ cogwork: { url, headers } }` ran in Full access [R, before TE-01]. Its
-limits are in [the decisions part](./cogwork-tool-endpoint-decisions.md).
+The `mcpServers` entry `{ cogwork: { url, headers } }` also ran [R]. Its limits are in
+[the decisions part](./cogwork-tool-endpoint-decisions.md).
 
 ## The life of the token, for the owner of the Harness process
 
 The runs agree with PO-50 of ADR 0061: the Harness interaction module makes the token when the
-Harness process starts and revokes it when the process ends.
+Harness process starts and revokes it when the process ends. The Cursor column is for the
+`mcpServers` entry: with custom tools, the Cursor program has no token.
 
-| Fact                                                                                              | Claude Code                                                  | Codex                                                        | Cursor (`mcpServers` entry)                                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------- |
-| **The token must exist before the process starts.** The Harness connects before the first turn.   | [R] first request 0.2 s after the start                      | [R] at `thread/start` and `thread/resume`                    | [R] the entry is an argument of `Agent.create`                |
-| **Each request has the token,** so it must be valid for the life of the process.                  | [R] 7 of 7 requests                                          | [R]                                                          | [R]                                                           |
-| **The token is in memory only.**                                                                  | [R] not on the command line. A session file was not checked. | [R] with `http_headers`: in no file under `~/.codex`         | [R] not in the environment, the command line or the SDK store |
-| **An entry with no valid token gives a thread with no Tool,** and the Harness does not try again. | [I]                                                          | [R] status `failed`; the agent has no Tool                   | Not run                                                       |
-| **A revoke while the process lives stops its Tools.** The Tool does not run.                      | [R] status `needs-auth`, no more calls                       | [R] the agent gets `Authentication required`                 | [R] the agent called 8 times in 164 s and searched files      |
-| **Revoke after the process ends.**                                                                | [R] Claude Code sends no request at its end                  | [R] `DELETE /mcp` then gets 401; one error line; exit code 0 | [R]                                                           |
-| **A new process gets a new token and the same address.**                                          | [R]                                                          | [R]                                                          | [R]                                                           |
-| **After the daemon starts again, each old token is unknown.**                                     | [R] a new entry with `setMcpServers`, or the process ends    | [R] Codex does not connect again: end the process            | Not run                                                       |
+| Fact                                                                                              | Claude Code                                                  | Codex                                                        | Cursor (`mcpServers` entry)                                      |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| **The token must exist before the process starts.** The Harness connects before the first turn.   | [R] first request 0.2 s after the start                      | [R] at `thread/start` and `thread/resume`                    | [R] the entry is an argument of `Agent.create`                   |
+| **Each request has the token,** so it must be valid for the life of the process.                  | [R] 7 of 7 requests                                          | [R]                                                          | [R]                                                              |
+| **The token is in memory only.**                                                                  | [R] not on the command line. A session file was not checked. | [R] with `http_headers`: in no file under `~/.codex`         | [R] not in the environment, the command line or the SDK store    |
+| **An entry with no valid token gives a thread with no Tool,** and the Harness does not try again. | [I]                                                          | [R] status `failed`; the agent has no Tool                   | Not run                                                          |
+| **A revoke while the process lives stops its Tools.** The Tool does not run.                      | [R] each later call gets 401, and the agent tells the person | [R] the agent gets `Authentication required`                 | [R] the agent called 3 to 8 times, and in one run searched files |
+| **Revoke after the process ends.**                                                                | [R] Claude Code sends no request at its end                  | [R] `DELETE /mcp` then gets 401; one error line; exit code 0 | [R]                                                              |
+| **A new process gets a new token and the same address.**                                          | [R]                                                          | [R]                                                          | [R]                                                              |
+| **After the daemon starts again, each old token is unknown.**                                     | [R] `setMcpServers` with a new token, or the process ends    | [R] Codex does not connect again: end the process            | [R] a new token in `send({ mcpServers })`, or the program ends   |
 
-- Each Claude Code [R] is a host call.
-- On Cursor, a revoke while the program lives made the agent call the Tool many times and search
-  for the token in files outside its folder. If the owner must revoke the token of a live process,
-  it must cancel the turn first.
+- On Cursor with the entry, a revoke while the program lives made the agent call the Tool again and
+  again. If the owner must revoke the token of a live process, it must cancel the turn first.
 - A revoke during a call that waits did not run. The endpoint checks the token when a request
   starts [S], so that call can end with its result [I].
 - No process lives longer than the daemon (ADR 0061), so the row of the daemon restart is a check
@@ -164,12 +180,12 @@ Harness process starts and revokes it when the process ends.
 
 **None.** Each driver changed no file in `node_modules` and no patch file.
 
-| Cases                                                   | What the case uses                                                                         |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Claude Code, cases 1 to 10 and the image, the host part | The types of the Claude Agent SDK. The agent parts did not run.                            |
-| Codex, cases 1 to 10 and the image                      | The keys of the configuration of `codex app-server`. The driver sets `experimentalApi`.    |
-| Cursor, the custom tools                                | `customTools` of `@cursor/sdk` 1.6.0                                                       |
-| Cursor, the `mcpServers` entry                          | `mcpServers`, and `onToolApproval` below Full access. The call id has no fix from outside. |
+| Cases                                    | What the case uses                                                                         |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Claude Code, cases 1 to 10 and the image | The types of the Claude Agent SDK                                                          |
+| Codex, cases 1 to 10 and the image       | The keys of the configuration of `codex app-server`. The driver sets `experimentalApi`.    |
+| Cursor, the custom tools                 | `customTools` of `@cursor/sdk` 1.6.0                                                       |
+| Cursor, the `mcpServers` entry           | `mcpServers`, and `onToolApproval` below Full access. The call id has no fix from outside. |
 
 The patch of `@cursor/sdk` for background work (BG-01) is a different subject. This ticket adds no
 patch and removes none.
