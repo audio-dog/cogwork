@@ -1,0 +1,21 @@
+docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md
+  s_c9fa09e51bdb67::t_dbcf2ff006a4b8 22-25
+docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md
+  s_c9fa09e51bdb67::t_dbcf2ff006a4b8 29-33,196-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c55adf080c757df1bf31acf3a780506a5ce795c3",
+  "prompts": {},
+  "sessions": {
+    "s_c9fa09e51bdb67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10a722df-1d3a-4846-90a1-ae8cb8658afe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
