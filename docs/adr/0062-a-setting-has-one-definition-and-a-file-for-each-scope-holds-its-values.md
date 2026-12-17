@@ -26,6 +26,11 @@
   (2026-12-16). The Project actions are a setting, a list, and not a field of the Project record.
   The settings file of the Project folder is `.cogwork/settings.json`, the **Project file**. The
   "on" state of a custom worktree command is a row in the Control store.
+- **Amended on 2026-12-17** by [the resolution of the prototype ticket](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432),
+  with the maintainer. The files that a person edits have the extension `.jsonc`: `settings.jsonc`,
+  `keybindings.jsonc` and `projects/<ProjectId>/settings.jsonc`. In a `.json` file, an editor shows
+  an error for a comment unless a `$schema` key loads the schema of Cogwork, and a list, such as the
+  keybindings, cannot hold that key. The "Evidence" section has a dated note.
 - **System:** shared. The chat and the AFK system read a setting through the same function. The
   keybindings and the Settings pages are chat only.
 
@@ -188,6 +193,12 @@ which daemon limits stay as Setting definitions.
 - **Read in source, not run.** `Schema.toJsonSchemaDocument` is in the installed Effect.
 - **Not run.** The file watch when an editor saves with a rename, and the copy of the last good
   values. A prototype ticket on the map holds these.
+- **Note (2026-12-17).** The prototype ran each call, on macOS and on Linux: the JSON Schema from
+  the Setting definitions in the JSON language service of VS Code, the file watch, the edit, and the
+  copy of the last good values. `jsonc-parser` has three defects, not one. A removal of the first
+  key removes the comments above the next key, and a removal of a later key removes the comment at
+  the end of the line of the key before. Cogwork corrects the three with its own code for an insert
+  and for a removal. See [the resolution of the prototype ticket](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432).
 
 ## Considered options
 

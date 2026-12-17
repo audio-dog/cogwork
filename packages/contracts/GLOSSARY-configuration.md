@@ -20,6 +20,7 @@ The principal-owned configuration source for installed plugins, connections, and
 **Installing a Plugin writes here and nowhere else** — by elimination, since the Workspace input may not enable executable behaviour, the Runtime host holds no contributions, and the overlay is per-workspace while an install is not. "Shared across workspaces" is not shared across machines: nothing synchronizes a Settings profile today, so an install is machine-local in practice and no design may assume otherwise.
 _Avoid_: User settings, global config, portable install
 _Note (2026-12-15)_: ADR [0062](../../docs/adr/0062-a-setting-has-one-definition-and-a-file-for-each-scope-holds-its-values.md) changes the target: the settings of this Scope are in the **Settings file** `settings.json` at the root of the Data folder. A person sees this Scope and the machine facts of the **Runtime host** as one level, the machine. The install records stay in the Control store. This entry describes the code on `main` and changes with the build.
+_Note (2026-12-17)_: The file is `settings.jsonc`, not `settings.json`. See [the resolution of the prototype ticket](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432).
 
 **Runtime host**:
 The execution environment that binds portable configuration to machine-specific checkout paths, installed harnesses, and local credential storage.
@@ -31,6 +32,7 @@ _Avoid_: Repo settings, private workspace overlay
 _Note (2026-12-10)_: ADR [0050](../../docs/adr/0050-a-project-can-have-a-settings-file-and-its-commands-are-offers.md) changes the target: a Project can have a settings file in its folder, and a command in it is an offer. This entry describes the code on `main` and changes with the build.
 _Note (2026-12-15)_: ADR [0060](../../docs/adr/0060-a-project-has-a-minted-identity-and-a-repository-is-known-by-its-path.md) gives the target term, **Project input**. Where Cogwork or a Harness reads committed files of a Project, the start is the working folder of the thread. A **Repository** below it adds nothing of its own. The add of a Project is the trust act. [#1532](https://github.com/audio-dog/cogwork/issues/1532) decides if Cogwork keeps its own scan of `.agents/`.
 _Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md) names the settings file of this Scope: the **Project file**, `.cogwork/settings.json` in the Project folder. Cogwork reads it only from the Project folder, not from the working folder of a thread.
+_Note (2026-12-17)_: The file is `.cogwork/settings.jsonc`, not `.cogwork/settings.json`. See [the resolution of the prototype ticket](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432).
 
 **Private workspace overlay**:
 Principal-owned configuration scoped to one workspace but stored outside its repository, for repo-specific customization that must not be committed.
