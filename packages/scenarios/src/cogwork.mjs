@@ -1,8 +1,11 @@
-import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
 import { test as base } from "@playwright/test";
+
+import { makeFakeGitHub } from "./fake-github.mjs";
+import { startFakeNetwork } from "./fake-network.mjs";
 
 const repository = path.resolve(import.meta.dirname, "../../..");
 const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
@@ -29,24 +32,35 @@ const prepareInstance = async () => {
   const home = path.join(root, "home");
   await mkdir(bin);
   await mkdir(home);
+  const turn = path.join(root, "turn.json");
+  // The Engine passes a Harness CLI only the variables that it allows, so the wrapper sets this one.
   await Promise.all(
     Object.entries(fakeClis).map(([name, cli]) =>
       writeExecutable(
         path.join(bin, name),
-        `#!/bin/sh\nexec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
+        `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
       ),
     ),
   );
+  // The Claude Code adapter of TanStack AI starts each turn with `node`.
+  await symlink(process.execPath, path.join(bin, "node"));
   const display = Object.fromEntries(
     displayVariables.flatMap((name) => {
       const value = process.env[name];
       return value === undefined ? [] : [[name, value]];
     }),
   );
+  const github = await makeFakeGitHub(root, home);
+  const network = await startFakeNetwork(path.join(root, "network"), { "api.github.com": github.handle });
   return {
     root,
+    turn,
+    github,
+    network,
     environment: {
       ...display,
+      ...network.environment,
+      GITHUB_TOKEN: github.token,
       COGWORK_HOME: path.join(root, "data"),
       COGWORK_NODE: process.execPath,
       // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
@@ -69,6 +83,9 @@ const electronBinary = () => createRequire(path.join(desktop, "package.json"))("
  * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
  *   gets a picture with the label `end` when it stops.
  * @property {string} dataFolder The Data folder of the instance.
+ * @property {import("./fake-github.mjs").FakeGitHub} github
+ * @property {(folder: string) => Promise<void>} chooseFolder Playwright cannot operate a native dialog.
+ * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn
  */
 
 export const test = base.extend({
@@ -89,13 +106,29 @@ export const test = base.extend({
       await testInfo.attach(label, { path: file, contentType: "image/png" });
     };
     const dataFolder = instance.environment.COGWORK_HOME;
-    await provide({ window, capture, dataFolder });
+    const chooseFolder = (folder) =>
+      app.evaluate(({ dialog }, chosen) => {
+        dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [chosen] });
+      }, folder);
+    const scriptTurn = (turn) => writeFile(instance.turn, JSON.stringify(turn));
+    await provide({ window, capture, dataFolder, github: instance.github, chooseFolder, scriptTurn });
     // `prove` puts the pictures of the base and of the change with the same label in one row.
     await capture("end");
     if (testInfo.status !== testInfo.expectedStatus) {
       await testInfo.attach("desktop log", { path: path.join(dataFolder, "cache/logs/main.log") });
+      const network = testInfo.outputPath("network.json");
+      await writeFile(
+        network,
+        JSON.stringify(
+          { unanswered: instance.github.unanswered, refused: instance.network.refused },
+          null,
+          2,
+        ),
+      );
+      await testInfo.attach("network", { path: network, contentType: "application/json" });
     }
     await app.close();
+    await instance.network.close();
     await rm(instance.root, { recursive: true, force: true });
   },
 });

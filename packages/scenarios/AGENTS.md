@@ -16,10 +16,17 @@ after. The instance has its own Data folder (`COGWORK_HOME`), so it has its own 
 lock, daemon, socket, and Control store. It cannot reach the app or the data of the person.
 
 - **Home.** `HOME` is an empty folder: no `~/.agents`, no `gh` login, no Harness login.
+- **GitHub.** `github` (the fixture) is a fake GitHub that holds one repository, `acme/example`. The
+  instance reaches it through an HTTPS proxy with a Scenario certificate authority: the app runs its
+  real GitHub adapter and sees only HTTP answers. The fake sits at the network edge, not at the
+  Engine ports (ADR 0004), so the built app carries no fake code path. Every other host is refused.
+  Use `github.openPullRequest`, `github.failCheck`, and `github.comment` to change the repository,
+  and `github.comments` to read what Cogwork wrote.
 - **Harness CLIs.** `claude`, `codex`, and `agent` are the fake CLIs of the Harness packages
   (`packages/*/src/fixtures/fake-*.mjs`). `PATH` holds only the fake CLIs and the system folders, so
   a Scenario makes no model call. `COGWORK_SKIP_LOGIN_SHELL=1` tells the desktop app to keep that
-  `PATH` and not to add the `PATH` of a login shell.
+  `PATH` and not to add the `PATH` of a login shell. `cogwork.scriptTurn({ result })` makes the next
+  turns of the fake `claude` end with that result; `result: null` ends a turn with no result.
 - **App.** The app is the build in `apps/desktop/out`. `pnpm scenarios` builds it first. If you run
   Playwright directly (`pnpm --filter @cogwork/scenarios scenarios <file>`), build first:
   `pnpm --filter @cogwork/desktop build`.
@@ -70,7 +77,7 @@ verdict in the Verification section of the pull request.
 
 ## What a Scenario cannot do yet
 
-- **Start a Run.** A Run starts from a Trigger, and no Trigger source works without a tracker or a
-  Connection. The fake CLIs answer only the readiness probes today.
+- **Start a Run from a Trigger other than a failed check.** `failed-check-starts-a-run` starts one
+  through GitHub. Linear has no fake, and no Scenario drives a Connection other than GitHub.
 - **Replay recorded CLI output.** The fake CLIs print fixed output. No command records the output
   of a real CLI.

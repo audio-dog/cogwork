@@ -150,6 +150,37 @@ if (runErrorMessage) {
   process.exit(0);
 }
 
+const readScriptedTurn = (file) =>
+  readFile(file, "utf8").then(
+    (text) => JSON.parse(text),
+    () => null,
+  );
+const scriptedTurn = process.env.FAKE_HARNESS_TURN
+  ? await readScriptedTurn(process.env.FAKE_HARNESS_TURN)
+  : null;
+
+if (scriptedTurn) {
+  const { result } = scriptedTurn;
+  const turn = [
+    init,
+    {
+      type: "assistant",
+      message: { id: "assistant-1", content: [{ type: "text", text: "completed" }] },
+      parent_tool_use_id: null,
+    },
+    {
+      type: "result",
+      subtype: "success",
+      result: result === null ? "completed" : JSON.stringify(result),
+      structured_output: result ?? undefined,
+      usage: { input_tokens: 13, output_tokens: 8 },
+      total_cost_usd: 0.01,
+    },
+  ];
+  process.stdout.write(`${turn.map((event) => JSON.stringify(event)).join("\n")}\n`);
+  process.exit(0);
+}
+
 const events = [
   init,
   {
