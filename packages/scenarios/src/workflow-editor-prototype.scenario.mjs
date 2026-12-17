@@ -26,7 +26,7 @@ test("Each variant of the Workflow editor prototype shows each kind of Workflow 
 
   for (const { variant, workflow } of places) {
     await open(window, `/layout-prototype?surface=workflows&editor=${variant}&workflow=${workflow}`);
-    await expect(window.getByRole("tab", { name: "Definitions" })).toBeVisible();
+    await expect(window.getByRole("button", { name: "Import" })).toBeVisible();
     await window.waitForTimeout(400);
     await capture(`${variant}-${workflow}`);
   }
