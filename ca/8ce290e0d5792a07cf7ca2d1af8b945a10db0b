@@ -1,0 +1,42 @@
+packages/engine/src/index.ts
+  s_0b49a719ecc61b::t_f73b69c0a23362 51
+packages/claude-code/src/thread-stream.test.ts
+  s_0b49a719ecc61b::t_0dc6c1a46ccce0 32-33
+  s_0b49a719ecc61b::t_780ed764033c4e 2,41-56,66,72-123
+  s_0b49a719ecc61b::t_eea83500637354 68-69
+  s_0b49a719ecc61b::t_00dd3cd3f71a8d 1,3-31,34-40,57-65,67,70-71,124-127
+packages/engine/src/thread-store.ts
+  s_0b49a719ecc61b::t_f73b69c0a23362 1-11
+packages/claude-code/src/fixtures/fake-claude-live.mjs
+  s_0b49a719ecc61b::t_f73b69c0a23362 110-113,115-131,140,172-175
+  s_0b49a719ecc61b::t_ce51b7c39361c4 143-154,170-171
+  s_0b49a719ecc61b::t_469a019097184a 14-17,60,64,100,114,179
+packages/engine/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_f73b69c0a23362 21,139
+packages/engine/src/daemon-engine.ts
+  s_0b49a719ecc61b::t_f73b69c0a23362 63,145
+packages/claude-code/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_780ed764033c4e 154-155
+  s_0b49a719ecc61b::t_0dc6c1a46ccce0 104,121-141
+  s_0b49a719ecc61b::t_09568b5f0636a7 1-103,105-120,142-153,156-159
+packages/contracts/src/thread-fold.ts
+  s_0b49a719ecc61b::t_780ed764033c4e 387-390
+packages/claude-code/src/thread-stream-real-cli.test.ts
+  s_0b49a719ecc61b::t_ad845db63c67fb 1-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca8ce290e0d5792a07cf7ca2d1af8b945a10db0b",
+  "prompts": {},
+  "sessions": {
+    "s_0b49a719ecc61b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec25570d-2b4b-420b-9281-f82af3fb3212",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
