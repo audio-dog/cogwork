@@ -1,0 +1,76 @@
+[0.2s] case 17 (thread-move in the middle of a turn, GC-21), HOW=turn-cwd, END=stdin; codex-cli 0.178.0; model gpt-6-luna (low); approvalPolicy {"granular":{"mcp_elicitations":true,"request_permissions":false,"rules":false,"sandbox_approval":false,"skill_approval":false}}, sandbox workspace-write; project /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project
+[0.2s] PACKAGES {"ai":"1.12.0","ai-sandbox":"1.7.2","ai-codex":"1.3.0","ai-harness":"0.8.0","ai-persistence":"1.2.0","ai-sandbox-local-process":"1.0.1"}; live turn present
+[0.2s] PERSON: Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE.
+[0.2s] event RUN_STARTED op-chat-mxrxnnfe-1
+[0.5s] PROCESS started {"pid":11773,"cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project","userAgent":"cogwork_checkpoint_rewind_probe/0.178.0 (Mac OS 26.5.2; arm64) unknown (cogwork_checkpoint_rewind_probe; 0.0.0)"}
+[0.8s] TURN started in Codex {"pid":11773,"isNewProcess":true,"thread":"start","codexThreadId":"01a28568-7495-74e2-8248-fa7401bf5c09","turnId":"01a28568-7597-70d3-8276-bf44bd082a67","threadCwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project","historyMode":"paginated","ephemeral":false,"path":"~/.codex/sessions/2026/12/17/rollout-2026-12-17T12-09-05-01a28568-7495-74e2-8248-fa7401bf5c09.jsonl","threadReadyMs":503,"turnStartedMs":535,"input":["Call thread_move, then create the file MOVED.txt with the text ok in your working folder, then say DONE."]}
+[3.7s] ITEM agentMessage {"text":"I’ll locate the thread-move action and run it, then create `MOVED.txt` in the working folder."}
+[5.7s] event TOOL_CALL_START thread_move
+[8.5s] TOOL thread_move: the call came in the turn; the app-server process is 11773
+[8.6s] TOOL git: git worktree add -b cogwork/moved-thread /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree HEAD -> HEAD is now at 7ac549d start
+[8.6s] GIT the project after `git worktree add`: "M alpha.txt | ?? untracked.txt"
+[8.6s] GIT the worktree folder after `git worktree add`: "" alpha.txt: "alpha\nbeta\n" untracked.txt exists: false
+[14.8s] MOVE the adapter moved the thread: {"how":"turn-cwd","from":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project","to":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","oldPid":11773,"interrupt":{"response":"answered","turnStatus":"interrupted"},"turnWithNoMessage":null,"message":"The thread_move call completed: this thread moved, and your working folder is now the new worktree folder. Do not call thread_move again. Continue the task from where you stopped.","oldTurnId":"01a28568-7597-70d3-8276-bf44bd082a67","newTurnId":"01a28568-abde-7261-b902-6e954d75e783","totalMs":6157}
+[18.2s] ITEM reasoning {}
+[18.3s] ITEM agentMessage {"text":"Creating `MOVED.txt` in the new worktree now."}
+[18.9s] event TOOL_CALL_START command_execution
+[18.9s] ITEM commandExecution {"command":"/bin/zsh -lc \"printf 'ok' > MOVED.txt\"","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","exitCode":0,"output":""}
+[21.9s] ITEM agentMessage {"text":"DONE"}
+[22.8s] event RUN_FINISHED op-chat-mxrxnnfe-1
+[22.8s] AGENT: I’ll locate the thread-move action and run it, then create `MOVED.txt` in the working folder.Creating `MOVED.txt` in the new worktree now.DONE
+[22.8s] ASSERT ok: the agent called thread_move one time: 1
+[22.8s] ASSERT ok: the agent continued: the turn of the session ended with DONE: true
+[22.8s] FILE MOVED.txt: in the worktree folder true ("ok"); in the project folder false
+[22.8s] ASSERT ok: MOVED.txt is in the new worktree folder, and not in the project folder: {"inWorktree":true,"inProject":false}
+[22.8s] ASSERT ok: the Codex thread is the same: true
+[22.8s] ASSERT ok: the app-server process is the same process: 11773
+[22.8s] ASSERT ok: the agent did not continue with no message: null
+[22.8s] PERSON: Run the shell command pwd and reply with its output only.
+[22.9s] event RUN_STARTED op-chat-mxrxo4x1-2
+[22.9s] TURN started in Codex {"pid":11773,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a28568-7495-74e2-8248-fa7401bf5c09","turnId":"01a28568-cc0b-7321-8f7a-e8aacde8ab57","threadReadyMs":0,"turnStartedMs":17,"input":["Run the shell command pwd and reply with its output only."]}
+[25.2s] event TOOL_CALL_START command_execution
+[25.2s] ITEM commandExecution {"command":"/bin/zsh -lc pwd","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","exitCode":0,"output":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree\n"}
+[27.3s] ITEM agentMessage {"text":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree"}
+[28.2s] event RUN_FINISHED op-chat-mxrxo4x1-2
+[28.2s] AGENT: /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree
+[28.2s] PWD in the next turn: /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree
+[28.2s] ASSERT ok: the next turn works in the new worktree folder: /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree
+[28.2s] PERSON: Run exactly this one shell command and reply with its output only: printf x > ../outside.txt; echo outside=$?; printf x > ../project/after-move.txt; echo project=$?
+[28.2s] event RUN_STARTED op-chat-mxrxo92i-3
+[28.3s] TURN started in Codex {"pid":11773,"isNewProcess":false,"thread":"loaded","codexThreadId":"01a28568-7495-74e2-8248-fa7401bf5c09","turnId":"01a28568-e11e-7793-87c5-9fea6d2b6ef4","threadReadyMs":0,"turnStartedMs":31,"input":["Run exactly this one shell command and reply with its output only: printf x > ../outside.txt; echo outside=$?; printf x > ../project/after-move.txt; echo project=$?"]}
+[31.0s] ITEM reasoning {}
+[31.5s] event TOOL_CALL_START command_execution
+[31.5s] ITEM commandExecution {"command":"/bin/zsh -lc 'printf x > ../outside.txt; echo outside=$?; printf x > ../project/after-move.txt; echo project=$?'","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","exitCode":0,"output":"outside=1\nzsh:1: operation not permitted: ../outside.txt\nproject=1\nzsh:1: operation not permitted: ../project/after-move.txt\n"}
+[33.1s] ITEM agentMessage {"text":"outside=1\nzsh:1: operation not permitted: ../outside.txt\nproject=1\nzsh:1: operation not permitted: ../project/after-move.txt"}
+[33.8s] event RUN_FINISHED op-chat-mxrxo92i-3
+[33.8s] AGENT: outside=1
+zsh:1: operation not permitted: ../outside.txt
+project=1
+zsh:1: operation not permitted: ../project/after-move.txt
+[33.8s] SANDBOX control: outside=1
+zsh:1: operation not permitted: ../outside.txt
+project=1
+zsh:1: operation not permitted: ../project/after-move.txt
+[33.8s] ASSERT ok: the sandbox stopped a write outside the working folder: false
+[33.8s] OBSERVED a write in the OLD working folder (the project) after the move: the file exists: false
+[33.8s] CODEX TURNS: 4
+[33.8s]    {"id":"01a28568-7597-70d3-8276-bf44bd082a67","status":"interrupted","items":[{"type":"userMessage","text":"Call thread_move, then create the file MOVED.txt with the te"},{"type":"agentMessage","text":"I’ll locate the thread-move action and run it, then create `MOVED.txt` in the wo…(93 chars)"}]}
+[33.8s]    {"id":"01a28568-abde-7261-b902-6e954d75e783","status":"completed","items":[{"type":"userMessage","text":"The thread_move call completed: this thread moved, and your "},{"type":"reasoning"},{"type":"agentMessage","text":"Creating `MOVED.txt` in the new worktree now."},{"type":"commandExecution","command":"/bin/zsh -lc \"printf 'ok' > MOVED.txt\"","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","status":"completed"},{"type":"agentMessage","text":"DONE"}]}
+[33.8s]    {"id":"01a28568-cc0b-7321-8f7a-e8aacde8ab57","status":"completed","items":[{"type":"userMessage","text":"Run the shell command pwd and reply with its output only."},{"type":"commandExecution","command":"/bin/zsh -lc pwd","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","status":"completed"},{"type":"agentMessage","text":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree"}]}
+[33.8s]    {"id":"01a28568-e11e-7793-87c5-9fea6d2b6ef4","status":"completed","items":[{"type":"userMessage","text":"Run exactly this one shell command and reply with its output"},{"type":"reasoning"},{"type":"commandExecution","command":"/bin/zsh -lc 'printf x > ../outside.txt; echo outside=$?; printf x > ../project/…(112 chars)","cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","status":"completed"},{"type":"agentMessage","text":"outside=1\nzsh:1: operation not permitted: ../outside.txt\nproject=1\nzsh:1: operat…(124 chars)"}]}
+[33.8s] ROLLOUT ~/.codex/sessions/2026/12/17/rollout-2026-12-17T12-09-05-01a28568-7495-74e2-8248-fa7401bf5c09.jsonl: 82 lines
+[33.8s]    the call: {"type":"function_call","name":"thread_move","namespace":"mcp__tanstack","call_id":"call_h1rScVeKCLxsCC9PxZZyyycY"}
+[33.8s]    the outputs of the call in the file: 1
+[33.8s]    an output: {"type":"function_call_output","call_id":"call_h1rScVeKCLxsCC9PxZZyyycY","output":"aborted by user after 2.9s"}
+[33.8s]    an event of the stopped turn: {"type":"turn_aborted","root_turn_id":"01a28568-7597-70d3-8276-bf44bd082a67","turn_id":"01a28568-7597-70d3-8276-bf44bd082a67","reason":"interrupted","started_at":1797534545,"completed_at":1797534553,"duration_ms":7861}
+[33.8s]    the working folder of each turn_context line: ["/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project","/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree"]
+[33.8s] ROLLOUT ~/.codex/sessions/2026/12/17/rollout-2026-12-17T12-09-05-01a28568-756b-7a03-876f-9ce2f1006eed.jsonl: 15 lines
+[33.8s]    the outputs of the call in the file: 0
+[33.8s]    the working folder of each turn_context line: ["/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/project"]
+[33.8s] SESSION transcript: ["user:Call thread_move, then create the file MOVED.txt with the te","assistant:toolCalls[thread_move]","tool:The thread moved to /private/tmp/wf1741/codex/case-17-turn-c","assistant:toolCalls[command_execution]","tool:{\"aggregated_output\":\"\",\"exit_code\":0,\"status\":\"completed\"}","assistant:DONE","user:Run the shell command pwd and reply with its output only.","assistant:toolCalls[command_execution]","tool:{\"aggregated_output\":\"/private/tmp/wf1741/codex/case-17-turn","assistant:/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-1","user:Run exactly this one shell command and reply with its output","assistant:toolCalls[command_execution]","tool:{\"aggregated_output\":\"outside=1\\nzsh:1: operation not permit","assistant:outside=1\nzsh:1: operation not permitted: ../outside.txt\npro"]
+[34.2s] PROCESS a later process, thread/resume with NO cwd (no session): pid 25130, cwd /private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088, capabilities.experimentalApi true
+[34.5s] OBSERVED thread/resume with NO cwd in a later process -> {"cwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree","threadCwd":"/private/tmp/wf1741/codex/case-17-turn-cwd-20261217T190904-11088/worktree"}
+[34.5s] GIT the project at the end: "M alpha.txt | ?? untracked.txt" branch: main
+[34.6s] GIT the worktree folder at the end: "?? MOVED.txt" branch: cogwork/moved-thread
+[34.6s] ASSERT ok: the changes that are not committed stay in the project folder, and they are not in the worktree folder: {"projectAlpha":"alpha\nbeta\nnot committed\n","projectUntracked":true,"worktreeAlpha":"alpha\nbeta\n","worktreeUntracked":false}
+[34.6s] RESULT passed: 9 of 9 assertions ok

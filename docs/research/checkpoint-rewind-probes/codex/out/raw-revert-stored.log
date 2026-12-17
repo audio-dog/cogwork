@@ -1,0 +1,5 @@
+[0.0s] raw-revert-stored; codex-cli 0.178.0; no model call; the Codex thread 01a28559-73c3-7152-a1f2-c0f03079f5fa
+[0.2s] PROCESS a new process: pid 62801, cwd /private/tmp/wf1741-claude/codex/raw-revert-stored-1797540929614, capabilities.experimentalApi false
+[0.4s] thread/turns/list with no thread/resume -> {"result":[{"id":"01a28559-74bc-7db3-bf84-6234e69fe28b","status":"completed","userMessages":["Reply with the one word ONE."],"items":["userMessage","agentMessage"]}]}
+[0.4s] thread/read with includeTurns: false -> {"result":{"threadId":"01a28559-73c3-7152-a1f2-c0f03079f5fa","historyMode":"paginated","status":{"type":"notLoaded"},"path":"~/.codex/sessions/2026/12/17/rollout-2026-12-17T11-52-50-01a28559-73c3-7152-a1f2-c0f03079f5fa_01a28559-9493-7ec2-96af-1495dd50cec3.jsonl"}}
+[0.4s] process exit: {"code":0,"signal":null}
