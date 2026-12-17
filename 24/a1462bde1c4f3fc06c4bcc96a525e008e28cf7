@@ -1,0 +1,30 @@
+docs/research/thread-stream-prototype-cases.md
+  s_0b49a719ecc61b::t_a708c36d64efad 1-17,34-76
+  s_0b49a719ecc61b::t_98d817ad00a8c9 18-33
+docs/research/thread-stream-prototype.md
+  s_0b49a719ecc61b::t_b98d3b6e7c51c8 83-120
+  s_0b49a719ecc61b::t_98d817ad00a8c9 31-40,48-56,71-77
+  s_0b49a719ecc61b::t_79d449c9545114 1-30,41-47,57-70,78-82,121-161
+packages/claude-code/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_f3ff48a91bbff7 84-97
+packages/claude-code/src/thread-stream-real-cli.test.ts
+  s_0b49a719ecc61b::t_f3ff48a91bbff7 11,34,39
+docs/research/thread-stream-probes/results/real-claude.json
+  s_0b49a719ecc61b::t_add6c2246034c4 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "24a1462bde1c4f3fc06c4bcc96a525e008e28cf7",
+  "prompts": {},
+  "sessions": {
+    "s_0b49a719ecc61b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec25570d-2b4b-420b-9281-f82af3fb3212",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
