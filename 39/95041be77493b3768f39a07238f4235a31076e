@@ -1,0 +1,104 @@
+packages/settings-prototype/src/setting-definition.ts
+  s_e8f5bc583cc2bc::t_e8abbb1f48922b 1-161
+packages/settings-prototype/src/setting-resolution.test.ts
+  s_e8f5bc583cc2bc::t_cb88ffcb9e220c 1-261
+packages/settings-prototype/src/settings-file-io.ts
+  s_e8f5bc583cc2bc::t_4b460efc215cc1 1-97
+packages/settings-prototype/src/watch-probe-main.ts
+  s_e8f5bc583cc2bc::t_89a25c0afb1514 1-29
+  s_c9fa09e51bdb67::t_ebcb92baaefb1f 30-32
+packages/settings-prototype/src/watch-proofs.test.ts
+  s_e8f5bc583cc2bc::t_d20d8a2c6068a0 1-12
+packages/settings-prototype/src/settings-file-watch.ts
+  s_e8f5bc583cc2bc::t_1673849e61d232 1-32,47-53,56,58-77
+  s_e8f5bc583cc2bc::t_677824a82244d3 33-46,54-55,57
+packages/settings-prototype/src/settings-json-schema.test.ts
+  s_e8f5bc583cc2bc::t_c107120010b325 2,8-16,28,32-33,38,51-56,68,75,79-80,90-99,115-116,120,141-142,147-150,156-175,178-184
+  s_e8f5bc583cc2bc::t_ff23f069e28c0f 1,3-7,17-27,29-31,34-37,39-50,57-67,69-74,76-78,81-89,100-114,117-119,122-140,143-146,151-155,176-177,185-224
+  s_e8f5bc583cc2bc::t_ac06c1e8c9ec51 121
+  s_c9fa09e51bdb67::t_2e0b9e11e51174 225-281
+packages/settings-prototype/vitest.config.ts
+  s_e8f5bc583cc2bc::t_faeb4734af12b6 1
+packages/settings-prototype/src/settings-store-fixtures.ts
+  s_e8f5bc583cc2bc::t_99d12acc375697 1-134
+packages/settings-prototype/src/settings-json-schema.ts
+  s_e8f5bc583cc2bc::t_14fb2738ffaff7 1,38-42,45,49-52
+  s_e8f5bc583cc2bc::t_ada7b8943ce6cf 2-37,43-44,46-48,53-94
+  s_c9fa09e51bdb67::t_c755e97e3b67f1 95-96
+packages/settings-prototype/src/watch-proofs.ts
+  s_e8f5bc583cc2bc::t_9241a7a93d9050 1-12,14-19,21-284
+  s_e8f5bc583cc2bc::t_d20d8a2c6068a0 13,20,285-291
+packages/settings-prototype/src/settings-store.test.ts
+  s_c9fa09e51bdb67::t_e14765da2c5ffc 1-156
+  s_c9fa09e51bdb67::t_0a605fb31dd672 157-163
+packages/settings-prototype/src/jsonc-text.test.ts
+  s_e8f5bc583cc2bc::t_296da8044f91cf 1-92,99,141,145,147-149,151-152,154-155,193,195,207-282
+  s_e8f5bc583cc2bc::t_523224b8c35490 93-98,100-140,142-144,146,150,153,156-192,194,196-206
+  s_c9fa09e51bdb67::t_e8f9517b655fa7 283-284
+packages/settings-prototype/src/keybinding-rule.ts
+  s_e8f5bc583cc2bc::t_9694e9bd471417 1-21
+packages/settings-prototype/src/settings-store.ts
+  s_e8f5bc583cc2bc::t_650d24d85bf884 14-300
+  s_c9fa09e51bdb67::t_56d91cc119cc39 1-13,301-321
+packages/settings-prototype/src/setting-resolution.ts
+  s_e8f5bc583cc2bc::t_c6f17ae6ded3f1 67-68,89-90,122
+  s_e8f5bc583cc2bc::t_b4929e214070fc 1-66,69-88,91-121,123-151
+packages/settings-prototype/tsconfig.json
+  s_e8f5bc583cc2bc::t_6f7301cb51a1d8 1-5
+packages/settings-prototype/src/setting-definitions.ts
+  s_e8f5bc583cc2bc::t_91e921a678eea3 1-164
+packages/settings-prototype/package.json
+  s_e8f5bc583cc2bc::t_c6f17ae6ded3f1 12
+  s_e8f5bc583cc2bc::t_8531efbf7be38f 1-11,13-26
+packages/settings-prototype/src/jsonc-text.ts
+  s_e8f5bc583cc2bc::t_5dd4cea6063ca4 244
+  s_e8f5bc583cc2bc::t_dc0f21e71f5d11 153-157,160,167
+  s_e8f5bc583cc2bc::t_3acc0e865119bb 180-181,184,189
+  s_e8f5bc583cc2bc::t_115a1277736222 1-152,158-159,161-166,168-173,176-178,182-183,185-188,190-192,234-235,240-243
+  s_e8f5bc583cc2bc::t_10b97c2baafbbb 174-175,179,237
+  s_e8f5bc583cc2bc::t_f58ed46c127d38 193-233,236,238-239,245-251
+packages/settings-prototype/src/editor-fixtures.ts
+  s_e8f5bc583cc2bc::t_14fb2738ffaff7 31-43,52
+  s_e8f5bc583cc2bc::t_d93adf052265bd 1-30,44-51,53-82
+  s_c9fa09e51bdb67::t_eff95303fa3891 83-93
+packages/settings-prototype/README.md
+  s_c9fa09e51bdb67::t_da1dd4ca983e2a 1-55
+packages/settings-prototype/src/proof-loop-main.ts
+  s_c9fa09e51bdb67::t_c9a630017e6286 1-31
+packages/settings-prototype/src/settings-snapshot.ts
+  s_81ca3f20fd031d::t_4ff19ae7ec2897 1-59
+pnpm-lock.yaml
+  s_e8f5bc583cc2bc::t_b972d5fd7842ca 915-951,3432-3434,4779-4781,6124-6135,8358-8359,9627-9628,10792-10805
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3995041be77493b3768f39a07238f4235a31076e",
+  "prompts": {},
+  "sessions": {
+    "s_81ca3f20fd031d": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "12f53e07-e9c1-4386-b8cb-3f5618a812ab",
+        "model": "claude-fable-5-2-high"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_c9fa09e51bdb67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "10a722df-1d3a-4846-90a1-ae8cb8658afe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_e8f5bc583cc2bc": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "e2c64192-0956-4285-99a2-29baf6c1cff2",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
