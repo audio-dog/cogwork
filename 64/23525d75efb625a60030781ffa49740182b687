@@ -1,0 +1,36 @@
+packages/engine/prototype/harness-interaction/harness-interaction.ts
+  s_d2ef3b01c3266c::t_f002e601840661 17
+  s_d2ef3b01c3266c::t_13e078f5063ad0 6,23-28,30-38,51,53-54,58-59,62,69-79,134,136-140,142,144,146,149,152-154,156,170,173,185,199-206,209-226,230,232
+  s_d2ef3b01c3266c::t_79b57a3d184109 1-5,7-16,18-22,29,39-50,52,55-57,60-61,63-68,80-133,135,141,143,145,147-148,150-151,155,157-169,171-172,174-184,186-198,207-208,227-229,231,233-242
+packages/engine/prototype/harness-interaction/harness-interaction-commands.ts
+  s_d2ef3b01c3266c::t_8c8d0523dcbba6 1-119
+packages/engine/prototype/harness-interaction/harness-interaction-requests.ts
+  s_d2ef3b01c3266c::t_180692f9976ae8 1-94
+packages/engine/prototype/harness-interaction/harness-interaction-adapter.ts
+  s_d2ef3b01c3266c::t_74e56a5dfea4ca 1-98
+packages/engine/prototype/harness-interaction/harness-interaction-live.ts
+  s_d2ef3b01c3266c::t_360cf055e98abb 1-241
+packages/engine/prototype/harness-interaction/harness-interaction-records.ts
+  s_d2ef3b01c3266c::t_b5767a74a81af7 1-70
+packages/engine/prototype/harness-interaction/harness-interaction-state.ts
+  s_d2ef3b01c3266c::t_3f9b9ef489ac09 1-143
+packages/engine/prototype/harness-interaction/harness-interaction-recovery.ts
+  s_d2ef3b01c3266c::t_ace7410f7f8348 1-12,18,20,28-81
+  s_d2ef3b01c3266c::t_80a8e68dba56ad 13-17,19,21-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6423525d75efb625a60030781ffa49740182b687",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
