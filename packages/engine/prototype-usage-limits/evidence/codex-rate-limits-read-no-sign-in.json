@@ -1,0 +1,108 @@
+{
+  "label": "no-sign-in",
+  "codexHome": "<set>",
+  "steps": [
+    {
+      "name": "initialize",
+      "startedAtMs": 5,
+      "tookMs": 127,
+      "ok": true,
+      "value": {
+        "userAgent": "cogwork_prototype_1748/0.178.0 (Mac OS 26.5.2; arm64) dumb (cogwork_prototype_1748; 0.0.0)",
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ]
+      }
+    },
+    {
+      "name": "account/read",
+      "startedAtMs": 132,
+      "tookMs": 3,
+      "ok": true,
+      "value": {
+        "account": null,
+        "userId": null,
+        "requiresOpenaiAuth": true,
+        "workspaceRouting": null
+      }
+    },
+    {
+      "name": "memory before the reads",
+      "startedAtMs": 135,
+      "tookMs": 7,
+      "ok": true,
+      "value": 59
+    },
+    {
+      "name": "account/rateLimits/read, first",
+      "startedAtMs": 142,
+      "tookMs": 3,
+      "ok": false,
+      "error": {
+        "code": -32600,
+        "message": "codex account authentication required to read rate limits"
+      }
+    },
+    {
+      "name": "account/rateLimits/read, second",
+      "startedAtMs": 145,
+      "tookMs": 3,
+      "ok": false,
+      "error": {
+        "code": -32600,
+        "message": "codex account authentication required to read rate limits"
+      }
+    },
+    {
+      "name": "memory after the reads",
+      "startedAtMs": 148,
+      "tookMs": 6,
+      "ok": true,
+      "value": 60
+    },
+    {
+      "name": "same limits before and after",
+      "startedAtMs": 154,
+      "tookMs": 0,
+      "ok": true,
+      "value": true
+    },
+    {
+      "name": "stop",
+      "startedAtMs": 154,
+      "tookMs": 7,
+      "ok": true,
+      "value": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "atMs": 132,
+      "method": "configWarning",
+      "params": {
+        "summary": "Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.\n    1. /Users/<user>/.cursor/worktrees/cogwork/7i0b/.codex\n       To load project-local config, hooks, and exec policies, add /Users/<user>/sites/cogwork as a trusted project in /Users/<user>/.cursor/worktrees/cogwork/7i0b/packages/engine/prototype-usage-limits/out/codex-home-empty/config.toml.\n",
+        "details": null
+      }
+    },
+    {
+      "atMs": 132,
+      "method": "remoteControl/status/changed",
+      "params": {
+        "status": "disabled",
+        "serverName": "<redacted>",
+        "installationId": "<redacted>",
+        "environmentId": null
+      }
+    }
+  ],
+  "stderr": [
+    "2026-12-17T18:48:01.618806Z ERROR codex_app_server: Project-local config, hooks, and exec policies are disabled in the following folders until the project is trusted, but skills still load.\n    1. /Users/<user>/.cursor/worktrees/cogwork/7i0b/.codex\n       To load project-local config, hooks, and exec policies, add /Users/<user>/sites/cogwork as a trusted project in /Users/<user>/"
+  ],
+  "totalMs": 161
+}

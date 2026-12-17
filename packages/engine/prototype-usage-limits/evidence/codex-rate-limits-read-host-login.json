@@ -1,0 +1,233 @@
+{
+  "label": "host-login",
+  "codexHome": "<default>",
+  "steps": [
+    {
+      "name": "initialize",
+      "startedAtMs": 8,
+      "tookMs": 206,
+      "ok": true,
+      "value": {
+        "userAgent": "cogwork_prototype_1748/0.178.0 (Mac OS 26.5.2; arm64) dumb (cogwork_prototype_1748; 0.0.0)",
+        "keys": [
+          "userAgent",
+          "codexHome",
+          "platformFamily",
+          "platformOs"
+        ]
+      }
+    },
+    {
+      "name": "account/read",
+      "startedAtMs": 214,
+      "tookMs": 11,
+      "ok": true,
+      "value": {
+        "account": null,
+        "userId": null,
+        "requiresOpenaiAuth": false,
+        "workspaceRouting": null
+      }
+    },
+    {
+      "name": "memory before the reads",
+      "startedAtMs": 225,
+      "tookMs": 10,
+      "ok": true,
+      "value": 81
+    },
+    {
+      "name": "account/rateLimits/read, first",
+      "startedAtMs": 235,
+      "tookMs": 556,
+      "ok": true,
+      "value": {
+        "ordinaryUsageAllowed": true,
+        "rateLimits": {
+          "limitId": "codex",
+          "limitName": null,
+          "normalModelSlug": null,
+          "primary": {
+            "usedPercent": 0,
+            "windowDurationMins": 300,
+            "resetsAt": 1797551260
+          },
+          "secondary": {
+            "usedPercent": 0,
+            "windowDurationMins": 10080,
+            "resetsAt": 1798138060
+          },
+          "credits": {
+            "hasCredits": true,
+            "unlimited": false,
+            "balance": null
+          },
+          "individualLimit": null,
+          "spendControlReached": false,
+          "planType": "team",
+          "rateLimitReachedType": null
+        },
+        "rateLimitsByLimitId": {
+          "codex": {
+            "limitId": "codex",
+            "limitName": null,
+            "normalModelSlug": null,
+            "primary": {
+              "usedPercent": 0,
+              "windowDurationMins": 300,
+              "resetsAt": 1797551260
+            },
+            "secondary": {
+              "usedPercent": 0,
+              "windowDurationMins": 10080,
+              "resetsAt": 1798138060
+            },
+            "credits": {
+              "hasCredits": true,
+              "unlimited": false,
+              "balance": null
+            },
+            "individualLimit": null,
+            "spendControlReached": false,
+            "planType": "team",
+            "rateLimitReachedType": null
+          }
+        },
+        "rateLimitResetCredits": {
+          "availableCount": 1,
+          "credits": [
+            {
+              "id": "<redacted>",
+              "resetType": "codexRateLimits",
+              "status": "available",
+              "grantedAt": 1795674922,
+              "expiresAt": 1798266922,
+              "title": "Full reset (Weekly + 5 hr)",
+              "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+            }
+          ]
+        },
+        "accountId": "<redacted>",
+        "rateLimitUpsell": null
+      }
+    },
+    {
+      "name": "account/rateLimits/read, second",
+      "startedAtMs": 791,
+      "tookMs": 466,
+      "ok": true,
+      "value": {
+        "ordinaryUsageAllowed": true,
+        "rateLimits": {
+          "limitId": "codex",
+          "limitName": null,
+          "normalModelSlug": null,
+          "primary": {
+            "usedPercent": 0,
+            "windowDurationMins": 300,
+            "resetsAt": 1797551261
+          },
+          "secondary": {
+            "usedPercent": 0,
+            "windowDurationMins": 10080,
+            "resetsAt": 1798138061
+          },
+          "credits": {
+            "hasCredits": true,
+            "unlimited": false,
+            "balance": null
+          },
+          "individualLimit": null,
+          "spendControlReached": false,
+          "planType": "team",
+          "rateLimitReachedType": null
+        },
+        "rateLimitsByLimitId": {
+          "codex": {
+            "limitId": "codex",
+            "limitName": null,
+            "normalModelSlug": null,
+            "primary": {
+              "usedPercent": 0,
+              "windowDurationMins": 300,
+              "resetsAt": 1797551261
+            },
+            "secondary": {
+              "usedPercent": 0,
+              "windowDurationMins": 10080,
+              "resetsAt": 1798138061
+            },
+            "credits": {
+              "hasCredits": true,
+              "unlimited": false,
+              "balance": null
+            },
+            "individualLimit": null,
+            "spendControlReached": false,
+            "planType": "team",
+            "rateLimitReachedType": null
+          }
+        },
+        "rateLimitResetCredits": {
+          "availableCount": 1,
+          "credits": [
+            {
+              "id": "<redacted>",
+              "resetType": "codexRateLimits",
+              "status": "available",
+              "grantedAt": 1795674922,
+              "expiresAt": 1798266922,
+              "title": "Full reset (Weekly + 5 hr)",
+              "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+            }
+          ]
+        },
+        "accountId": "<redacted>",
+        "rateLimitUpsell": null
+      }
+    },
+    {
+      "name": "memory after the reads",
+      "startedAtMs": 1257,
+      "tookMs": 8,
+      "ok": true,
+      "value": 87
+    },
+    {
+      "name": "same limits before and after",
+      "startedAtMs": 1265,
+      "tookMs": 0,
+      "ok": true,
+      "value": false
+    },
+    {
+      "name": "stop",
+      "startedAtMs": 1265,
+      "tookMs": 9,
+      "ok": true,
+      "value": {
+        "code": 0,
+        "signal": null
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "atMs": 214,
+      "method": "remoteControl/status/changed",
+      "params": {
+        "status": "disabled",
+        "serverName": "<redacted>",
+        "installationId": "<redacted>",
+        "environmentId": null
+      }
+    },
+    {
+      "atMs": 875,
+      "method": "skills/changed",
+      "params": {}
+    }
+  ],
+  "stderr": [],
+  "totalMs": 1274
+}

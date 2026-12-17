@@ -1,0 +1,284 @@
+{
+  "label": "configured-provider",
+  "codexHome": "<default>",
+  "modelProvider": "<configuration>",
+  "account": {
+    "type": null,
+    "planType": null,
+    "requiresOpenaiAuth": false
+  },
+  "limitsBefore": {
+    "tookMs": 612,
+    "rateLimits": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 0,
+        "windowDurationMins": 300,
+        "resetsAt": 1797551331
+      },
+      "secondary": {
+        "usedPercent": 0,
+        "windowDurationMins": 10080,
+        "resetsAt": 1798138131
+      },
+      "credits": {
+        "hasCredits": true,
+        "unlimited": false,
+        "balance": null
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "team",
+      "rateLimitReachedType": null
+    },
+    "limitIds": [
+      "codex"
+    ]
+  },
+  "thread": {
+    "model": "gpt-6.3-astra",
+    "modelProvider": "ramp-router"
+  },
+  "promptSentAtMs": 1086,
+  "turnEnded": "turn/completed",
+  "turnEndedAtMs": 6152,
+  "limitsAfter": {
+    "tookMs": 529,
+    "rateLimits": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 0,
+        "windowDurationMins": 300,
+        "resetsAt": 1797551336
+      },
+      "secondary": {
+        "usedPercent": 0,
+        "windowDurationMins": 10080,
+        "resetsAt": 1798138136
+      },
+      "credits": {
+        "hasCredits": true,
+        "unlimited": false,
+        "balance": null
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "team",
+      "rateLimitReachedType": null
+    },
+    "limitIds": [
+      "codex"
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "notifications": [
+    {
+      "atMs": 287,
+      "method": "remoteControl/status/changed"
+    },
+    {
+      "atMs": 799,
+      "method": "skills/changed"
+    },
+    {
+      "atMs": 1087,
+      "method": "thread/started"
+    },
+    {
+      "atMs": 1087,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1087,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1087,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1087,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1088,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1088,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1090,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1090,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1147,
+      "method": "thread/status/changed"
+    },
+    {
+      "atMs": 1147,
+      "method": "turn/started",
+      "params": {
+        "threadId": "<redacted>",
+        "turn": {
+          "id": "<redacted>",
+          "clientTurnId": null,
+          "rootTurnId": "<redacted>",
+          "items": [],
+          "itemsView": "notLoaded",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1797533331,
+          "completedAt": null,
+          "durationMs": null
+        }
+      }
+    },
+    {
+      "atMs": 1713,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1969,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 2699,
+      "method": "item/started"
+    },
+    {
+      "atMs": 2699,
+      "method": "item/completed"
+    },
+    {
+      "atMs": 3017,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 3534,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 4697,
+      "method": "item/started"
+    },
+    {
+      "atMs": 4747,
+      "method": "item/agentMessage/delta"
+    },
+    {
+      "atMs": 4806,
+      "method": "item/completed"
+    },
+    {
+      "atMs": 4822,
+      "method": "thread/tokenUsage/updated",
+      "params": {
+        "threadId": "<redacted>",
+        "turnId": "<redacted>",
+        "tokenUsage": {
+          "total": {
+            "totalTokens": 16344,
+            "inputTokens": 16339,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 16336,
+            "outputTokens": 5,
+            "reasoningOutputTokens": 0
+          },
+          "last": {
+            "totalTokens": 16344,
+            "inputTokens": 16339,
+            "cachedInputTokens": 0,
+            "cacheWriteInputTokens": 16336,
+            "outputTokens": 5,
+            "reasoningOutputTokens": 0
+          },
+          "modelContextWindow": 258400
+        }
+      }
+    },
+    {
+      "atMs": 4822,
+      "method": "account/rateLimits/updated",
+      "params": {
+        "rateLimits": {
+          "limitId": "codex",
+          "limitName": null,
+          "normalModelSlug": null,
+          "primary": null,
+          "secondary": null,
+          "credits": null,
+          "individualLimit": null,
+          "spendControlReached": null,
+          "planType": null,
+          "rateLimitReachedType": null
+        }
+      }
+    },
+    {
+      "atMs": 4824,
+      "method": "hook/started"
+    },
+    {
+      "atMs": 4826,
+      "method": "hook/started"
+    },
+    {
+      "atMs": 6151,
+      "method": "hook/completed"
+    },
+    {
+      "atMs": 6152,
+      "method": "hook/completed"
+    },
+    {
+      "atMs": 6152,
+      "method": "thread/status/changed"
+    },
+    {
+      "atMs": 6152,
+      "method": "turn/completed",
+      "params": {
+        "threadId": "<redacted>",
+        "turn": {
+          "id": "<redacted>",
+          "clientTurnId": null,
+          "rootTurnId": "<redacted>",
+          "items": [
+            {
+              "type": "agentMessage",
+              "moderation": null,
+              "id": "<redacted>",
+              "text": "ok",
+              "phase": "final_answer",
+              "memoryCitation": null,
+              "delivery": null,
+              "questions": null,
+              "startedAtMs": 1797533334937,
+              "completedAtMs": 1797533335044
+            }
+          ],
+          "itemsView": "summary",
+          "status": "completed",
+          "error": null,
+          "startedAt": 1797533331,
+          "completedAt": 1797533336,
+          "durationMs": 5026
+        }
+      }
+    }
+  ],
+  "stderr": []
+}

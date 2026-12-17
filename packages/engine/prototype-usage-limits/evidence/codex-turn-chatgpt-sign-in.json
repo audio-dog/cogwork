@@ -1,0 +1,296 @@
+{
+  "label": "chatgpt-sign-in",
+  "codexHome": "<default>",
+  "modelProvider": "openai",
+  "account": {
+    "type": null,
+    "planType": null,
+    "requiresOpenaiAuth": false
+  },
+  "limitsBefore": {
+    "tookMs": 563,
+    "rateLimits": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 0,
+        "windowDurationMins": 300,
+        "resetsAt": 1797551350
+      },
+      "secondary": {
+        "usedPercent": 0,
+        "windowDurationMins": 10080,
+        "resetsAt": 1798138150
+      },
+      "credits": {
+        "hasCredits": true,
+        "unlimited": false,
+        "balance": null
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "team",
+      "rateLimitReachedType": null
+    },
+    "limitIds": [
+      "codex"
+    ]
+  },
+  "thread": {
+    "model": "gpt-6.3-astra",
+    "modelProvider": "openai"
+  },
+  "promptSentAtMs": 844,
+  "turnEnded": "turn/completed",
+  "turnEndedAtMs": 6431,
+  "limitsAfter": {
+    "tookMs": 406,
+    "rateLimits": {
+      "limitId": "codex",
+      "limitName": null,
+      "normalModelSlug": null,
+      "primary": {
+        "usedPercent": 1,
+        "windowDurationMins": 300,
+        "resetsAt": 1797551355
+      },
+      "secondary": {
+        "usedPercent": 0,
+        "windowDurationMins": 10080,
+        "resetsAt": 1798138155
+      },
+      "credits": {
+        "hasCredits": true,
+        "unlimited": false,
+        "balance": null
+      },
+      "individualLimit": null,
+      "spendControlReached": false,
+      "planType": "team",
+      "rateLimitReachedType": null
+    },
+    "limitIds": [
+      "codex"
+    ]
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "notifications": [
+    {
+      "atMs": 153,
+      "method": "remoteControl/status/changed"
+    },
+    {
+      "atMs": 734,
+      "method": "skills/changed"
+    },
+    {
+      "atMs": 844,
+      "method": "thread/started"
+    },
+    {
+      "atMs": 844,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 844,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 844,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 844,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 844,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 845,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 853,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 853,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 862,
+      "method": "thread/status/changed"
+    },
+    {
+      "atMs": 862,
+      "method": "turn/started",
+      "params": {
+        "threadId": "<redacted>",
+        "turn": {
+          "id": "<redacted>",
+          "clientTurnId": null,
+          "rootTurnId": "<redacted>",
+          "items": [],
+          "itemsView": "notLoaded",
+          "status": "inProgress",
+          "error": null,
+          "startedAt": 1797533350,
+          "completedAt": null,
+          "durationMs": null
+        }
+      }
+    },
+    {
+      "atMs": 1551,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 1884,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 2638,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 2812,
+      "method": "mcpServer/startupStatus/updated"
+    },
+    {
+      "atMs": 3161,
+      "method": "item/started"
+    },
+    {
+      "atMs": 3161,
+      "method": "item/completed"
+    },
+    {
+      "atMs": 5086,
+      "method": "item/started"
+    },
+    {
+      "atMs": 5106,
+      "method": "item/agentMessage/delta"
+    },
+    {
+      "atMs": 5214,
+      "method": "item/completed"
+    },
+    {
+      "atMs": 5282,
+      "method": "thread/tokenUsage/updated",
+      "params": {
+        "threadId": "<redacted>",
+        "turnId": "<redacted>",
+        "tokenUsage": {
+          "total": {
+            "totalTokens": 17020,
+            "inputTokens": 17015,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 5,
+            "reasoningOutputTokens": 0
+          },
+          "last": {
+            "totalTokens": 17020,
+            "inputTokens": 17015,
+            "cachedInputTokens": 3840,
+            "cacheWriteInputTokens": 0,
+            "outputTokens": 5,
+            "reasoningOutputTokens": 0
+          },
+          "modelContextWindow": 258400
+        }
+      }
+    },
+    {
+      "atMs": 5282,
+      "method": "account/rateLimits/updated",
+      "params": {
+        "rateLimits": {
+          "limitId": "codex",
+          "limitName": null,
+          "normalModelSlug": null,
+          "primary": {
+            "usedPercent": 0,
+            "windowDurationMins": 300,
+            "resetsAt": 1797551353
+          },
+          "secondary": {
+            "usedPercent": 0,
+            "windowDurationMins": 10080,
+            "resetsAt": 1798138153
+          },
+          "credits": {
+            "hasCredits": true,
+            "unlimited": false,
+            "balance": null
+          },
+          "individualLimit": null,
+          "spendControlReached": null,
+          "planType": "team",
+          "rateLimitReachedType": null
+        }
+      }
+    },
+    {
+      "atMs": 5283,
+      "method": "hook/started"
+    },
+    {
+      "atMs": 5283,
+      "method": "hook/started"
+    },
+    {
+      "atMs": 6430,
+      "method": "hook/completed"
+    },
+    {
+      "atMs": 6430,
+      "method": "hook/completed"
+    },
+    {
+      "atMs": 6430,
+      "method": "thread/status/changed"
+    },
+    {
+      "atMs": 6430,
+      "method": "turn/completed",
+      "params": {
+        "threadId": "<redacted>",
+        "turn": {
+          "id": "<redacted>",
+          "clientTurnId": null,
+          "rootTurnId": "<redacted>",
+          "items": [
+            {
+              "type": "agentMessage",
+              "moderation": null,
+              "id": "<redacted>",
+              "text": "ok",
+              "phase": "final_answer",
+              "memoryCitation": null,
+              "delivery": null,
+              "questions": null,
+              "startedAtMs": 1797533355139,
+              "completedAtMs": 1797533355267
+            }
+          ],
+          "itemsView": "summary",
+          "status": "completed",
+          "error": null,
+          "startedAt": 1797533350,
+          "completedAt": 1797533356,
+          "durationMs": 5558
+        }
+      }
+    }
+  ],
+  "stderr": []
+}
