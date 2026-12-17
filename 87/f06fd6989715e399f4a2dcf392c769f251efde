@@ -1,0 +1,20 @@
+docs/research/harness-interaction-prototype-results.md
+  s_92328214ed2ab2::t_70526a034449d2 34
+  s_92328214ed2ab2::t_c230eb26a73422 1-33,35-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "87f06fd6989715e399f4a2dcf392c769f251efde",
+  "prompts": {},
+  "sessions": {
+    "s_92328214ed2ab2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3895a7d1-9635-4586-90a9-49614ee74d98",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
