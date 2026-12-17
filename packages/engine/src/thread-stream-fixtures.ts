@@ -41,7 +41,7 @@ const whenPromptHas = (prompt: string, word: string, chunks: ReadonlyArray<Strea
  * - `slow`: the reply stops after its first part, until the test opens the gate of the prompt.
  * - `tool`: the reply has reasoning, a tool call with its result, and text.
  * - `fail`: the model call ends with `RUN_ERROR`.
- * - `fact`: the reply has a `CUSTOM` chunk of Cogwork, a Subagent with text, and an activity.
+ * - `fact`: the reply has a `CUSTOM` chunk of Cogwork, and a Subagent with text.
  */
 export function scriptedModel() {
   const counter = { chunks: 0, calls: 0 };

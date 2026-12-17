@@ -370,11 +370,8 @@ export function makeThreadFold() {
       applyCustom(event);
       return;
     }
-    if (event.chunk.type === EventType.RUN_ERROR) {
-      applyRunError(event);
-      return;
-    }
     process(event);
+    if (event.chunk.type === EventType.RUN_ERROR) applyRunError(event);
   }
 
   return {

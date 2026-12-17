@@ -66,14 +66,16 @@ type ThreadListItem =
   positions [R].
 - `Gap` ends the stream. The client drops its fold and opens the thread again. With
   `keepLogRecords: 'all'` (SS-20) no gap can come [I]. A log that lost records and has no snapshot
-  does not open at all: the call fails with `ThreadFailure` [R].
+  did not open: the call failed with `ThreadFailure` ("Log is truncated"). This ran one time in
+  the session, with a test that is not on the branch. The reader of the package has a path for a
+  `truncated` gap [S]; it needs a snapshot to reach it [I].
 - A cursor is opaque. The daemon puts the thread into the cursor of a position in the log of a
   parent (`"41@<parent id>"`), because two logs can have the same position [R]. A client never
   compares two cursors.
 - The stream does not continue after a lost socket. The client calls again with `After`.
 - `ReadEarlierThreadTurns` is a closed range. For a fork, the range continues in the log of the
-  parent at the fork point, and `hasEarlier` stays true until the first turn of the oldest
-  ancestor [R].
+  parent at the fork point, and `hasEarlier` stays true until the first turn of the parent
+  [R, one level]. A chain of forks uses the same code and did not run [I].
 - One reader costs the daemon one page of the log (at most 500 records) and one chunk that waits
   for the acknowledgement of the client. The package keeps the newest 8 MB of events of an open
   thread in memory one time, for all readers of that thread [S].
@@ -89,7 +91,8 @@ caller, so the module earns its place.
 **What is not in the three calls.** The bytes of an attachment need a fourth read call,
 `ReadThreadMedia({ threadId, id })`. The decision record says "three calls read a thread"; that
 sentence is true for the timeline and not for the bytes of an attachment. The commands are separate
-calls: `StartThread`, `SendThreadMessage`, `AnswerThreadRequest`, `StopThreadTurn`, `PutThreadMedia`.
+calls: `StartThread`, `SendThreadMessage`, `AnswerThreadRequest`, `StopThreadTurn`, `ChangeThreadModel`,
+`PutThreadMedia`.
 
 ## Module 2: the fold of a thread
 

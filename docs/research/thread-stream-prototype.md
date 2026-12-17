@@ -12,7 +12,8 @@ from thread events (SS-52). A **Harness** is an external coding-agent CLI that C
 
 The parts of this note:
 
-- [Each case, and how it ran](./thread-stream-prototype-cases.md)
+- [Each case, and how it ran](./thread-stream-prototype-cases.md), with the faults that the first
+  runs and a review of the code found
 - [The proposed interface](./thread-stream-prototype-interface.md)
 - [For the other tickets](./thread-stream-prototype-for-other-tickets.md): the patches, the events
   that the reducer reads, where the code lives, and the points for the maintainers of TanStack AI
@@ -68,13 +69,13 @@ and `pnpm --filter @cogwork/claude-code exec vitest run src/thread-stream.test.t
 
 All on one machine (macOS, Apple silicon, Node 22.23.1 for the scripts and the tests) [R].
 
-| Measurement                                                           | Result                                                     | How                                                                                                                                                                                        |
-| --------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| From the open of a thread to the first paint of its last 10 turns     | 233 to 245 ms, in 5 runs                                   | Scenario `thread-stream-earlier-turns`: from the click on the row of the thread to the last user message. A thread of 12 short turns. The number includes the wait loop of the test driver |
-| The fold of 1 MB of events (2,852 events, 62 turns, 124 messages)     | 6.9 ms                                                     | `fold-bench.ts`, the median of 7 runs. A turn has reasoning, three tool calls with a result of 2.5 KB each, and 20 text events                                                             |
-| The fold of the last 10 turns of that thread (460 events)             | 0.47 ms                                                    | The same script                                                                                                                                                                            |
-| One live event: `apply` and then `timeline`                           | median 0.004 ms, 99th percentile 0.012 ms, maximum 0.29 ms | The same script, for each of the 2,852 events                                                                                                                                              |
-| The Scenario of the daemon stop, from the start of the app to its end | 16 s                                                       | It includes 6 s for the lease of the log, and 6 s for the reply that runs again                                                                                                            |
+| Measurement                                                           | Result                                                     | How                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From the open of a thread to the first paint of its last 10 turns     | 233 to 248 ms, in 6 runs                                   | Scenario `thread-stream-earlier-turns`: from the start of the step that opens the thread (the wait for its row, and the click) to the last user message. A thread of 12 short turns. The number includes the wait loop of the test driver |
+| The fold of 1 MB of events (2,852 events, 62 turns, 124 messages)     | 6.9 ms                                                     | `fold-bench.ts`, the median of 7 runs. A turn has reasoning, three tool calls with a result of 2.5 KB each, and 20 text events                                                                                                            |
+| The fold of the last 10 turns of that thread (460 events)             | 0.47 ms                                                    | The same script                                                                                                                                                                                                                           |
+| One live event: `apply` and then `timeline`                           | median 0.004 ms, 99th percentile 0.012 ms, maximum 0.29 ms | The same script, for each of the 2,852 events                                                                                                                                                                                             |
+| The Scenario of the daemon stop, from the start of the app to its end | 16 s                                                       | It includes 6 s for the lease of the log, and 6 s for the reply that runs again                                                                                                                                                           |
 
 The fold is not a cost. The open time is the time of the calls and of the first render. The
 measurement of a long thread in the store is in
@@ -107,8 +108,9 @@ The rows of the three turns:
 Four facts from this run:
 
 - **The tokens of an operation that a host stop cut are not in the row.** The first operation of
-  turn 3 wrote no `harness.usage`, so the row has only the tokens of the second operation. The
-  account of the person paid for the two.
+  turn 3 has no tokens in the row: the row has only the tokens of the second operation. The cause
+  is an inference from the probe of the package, where an operation that a stop cut writes no
+  `harness.usage` [R, scripted model]. The provider counted the tokens of the two [I].
 - **The model of the row is the name that the adapter gives** (`claude-code/haiku`). The model id
   of the provider (`claude-haiku-5-5`) is only in an event of the adapter, `claude-code.session-id`.
 - **The tool call shows before its approval request.** The feed has `TOOL_CALL_START`, then the
@@ -126,14 +128,15 @@ fit.
 
 - **W1. A tool call of a real Harness does not show.** `toolCallOf` of the layout prototype accepts
   18 tool names of its scripts. A `Bash` call of Claude Code has a different name and form, and the
-  timeline drops it with no error [S]. A `subagent` part does not show for the same reason. The
+  timeline drops it with no error [S]. A `subagent` part does not show: the rows of the timeline drop that part type [S]. The
   build needs a card for a tool call that it does not know.
 - **W2. "Load earlier turns" knows only a count of turns.** The component hides turns of a list
   that it has. A real thread does not have the earlier turns yet. The provider gives a hidden first
   message so that the control shows [R]. The build must give the control the value `hasEarlier`.
 - **W3. An image of the composer is a blob URL, and the window cannot read it back** (the content
-  security policy). The attachment now keeps its `File`. This is the one change to a layout
-  component [R].
+  security policy). The attachment now keeps its `File`. This is the one change to a
+  component that shows a thread [R]. The shell, the provider of the list and the home composer
+  also changed, to choose the new provider, to add the real threads, and to start a thread.
 - **W4. No loading state.** A thread shows the text of an empty timeline until its history comes.
 - **W5. These values are not on the stream, so they are empty:** how long a turn worked, the mark
   of a stopped or steered reply, the model of the thread, retry, rename, pin, snooze and settle. A

@@ -25,26 +25,26 @@ package has with no patch [S].
 
 Each event that code of the prototype reads. An event that is not in this table changes nothing.
 
-| Event                                                  | The fold | The projector | The stream service | What it gives                                                                              |
-| ------------------------------------------------------ | -------- | ------------- | ------------------ | ------------------------------------------------------------------------------------------ |
-| Each AG-UI chunk (text, reasoning, tool, …)            | yes      |               |                    | `StreamProcessor` makes the messages                                                       |
-| `timestamp` of each chunk                              | yes      |               |                    | The time of a message. A chunk with no `timestamp` gives a message with no time            |
-| `subagentRunId` and `messageId` of a child chunk       | yes      |               |                    | The time of each message of a Subagent                                                     |
-| `RUN_STARTED`, `RUN_FINISHED` (`timestamp`)            |          | yes           |                    | The start and the end of a turn                                                            |
-| `RUN_ERROR` (`message`, `timestamp`)                   | yes      |               |                    | The line "The agent stopped"                                                               |
-| `harness.input.accepted` (`inputId`, `op`, `message`)  | yes      | yes           |                    | The text of a user message; a pending input; the position of the input                     |
-| `harness.input.queued` (`delivery`)                    | yes      |               |                    | A steer that waits                                                                         |
-| `harness.input.applied` (`operationId`)                | yes      | yes           |                    | The user message enters the timeline; the first position of a turn                         |
-| `harness.input.rejected`, `harness.input.settled`      | yes      | yes           |                    | An input that failed; the end of a carried input                                           |
-| `harness.operation.started`                            | yes      |               | yes                | The operations that run                                                                    |
-| `harness.operation.finished` (`status`)                | yes      | yes           | yes                | The status and the last position of a turn                                                 |
-| `harness.operation.resumed` (`resumedFrom`)            | yes      | yes           | yes                | The fold removes the messages of the first operation; the row of the turn joins the two    |
-| `harness.usage` (`model`, `usage`)                     |          | yes           |                    | The model and the tokens of a turn                                                         |
-| `harness.question` (`questionId`, `message`, `schema`) | yes      |               |                    | An approval request or an agent question. Only the `schema` says which one it is           |
-| `harness.wait.opened`, `harness.wait.settled`          | yes      |               | yes                | The end of a request (`outcome`); a new state of the thread                                |
-| `harness.plugin.event` (`plugin`, `name`, `value`)     | yes      |               |                    | A fact of the Cogwork plugin: the answer of a request, a change of the model               |
-| `harness.gap` (`reason`)                               |          |               | yes                | The `Gap` item                                                                             |
-| `CUSTOM` with a name `cogwork.*`                       | yes      |               |                    | A fact of a Harness adapter (HE-02). The prototype keeps it with its cursor and shows none |
+| Event                                                  | The fold | The projector | The stream service | What it gives                                                                                     |
+| ------------------------------------------------------ | -------- | ------------- | ------------------ | ------------------------------------------------------------------------------------------------- |
+| Each AG-UI chunk (text, reasoning, tool, …)            | yes      |               |                    | `StreamProcessor` makes the messages                                                              |
+| `timestamp` of each chunk                              | yes      |               |                    | The time of a message. A chunk with no `timestamp` gives a message with the time of the fold      |
+| `subagentRunId` and `messageId` of a child chunk       | yes      |               |                    | The time of each message of a Subagent                                                            |
+| `RUN_STARTED`, `RUN_FINISHED` (`timestamp`)            |          | yes           |                    | The start and the end of a turn                                                                   |
+| `RUN_ERROR` (`message`, `timestamp`)                   | yes      |               |                    | The line "The agent stopped"                                                                      |
+| `harness.input.accepted` (`inputId`, `op`, `message`)  | yes      | yes           |                    | The text of a user message; a pending input; the position of the input                            |
+| `harness.input.queued` (`delivery`)                    | yes      |               |                    | A steer that waits                                                                                |
+| `harness.input.applied` (`operationId`)                | yes      | yes           |                    | The user message enters the timeline; the first position of a turn                                |
+| `harness.input.rejected`, `harness.input.settled`      | yes      | yes           |                    | An input that failed; the end of a carried input                                                  |
+| `harness.operation.started`                            | yes      |               | yes                | The operations that run                                                                           |
+| `harness.operation.finished` (`status`)                | yes      | yes           | yes                | The status and the last position of a turn                                                        |
+| `harness.operation.resumed` (`resumedFrom`)            | yes      | yes           | yes                | The fold removes the messages of the first operation; the row of the turn joins the two           |
+| `harness.usage` (`model`, `usage`)                     |          | yes           |                    | The model and the tokens of a turn                                                                |
+| `harness.question` (`questionId`, `message`, `schema`) | yes      |               |                    | An approval request or an agent question. Only the `schema` says which one it is                  |
+| `harness.wait.opened`, `harness.wait.settled`          | settled  |               | yes                | The fold reads the end of a request (`outcome`). The stream service reads the two for a new state |
+| `harness.plugin.event` (`plugin`, `name`, `value`)     | yes      |               |                    | A fact of the Cogwork plugin: the answer of a request, a change of the model                      |
+| `harness.gap` (`reason`)                               |          |               | yes                | The `Gap` item                                                                                    |
+| `CUSTOM` with a name `cogwork.*`                       | yes      |               |                    | A fact of a Harness adapter (HE-02). The prototype keeps it with its cursor and shows none        |
 
 Three things for the list of facts that an adapter must add:
 
@@ -57,7 +57,7 @@ Three things for the list of facts that an adapter must add:
 - **HE-03 passed for the fold [R].** `SUBAGENT_STARTED`, the chunks of the child with
   `subagentRunId`, and `SUBAGENT_FINISHED`, from a scripted adapter through a real session and the
   SQL store, are in the log, have cursors, and give a `subagent` part that holds the messages of
-  the child. `ACTIVITY_SNAPSHOT` is in the log and on the feed [R]; the fold gives it to
+  the child (`thread-stream-facts.test.ts`). `ACTIVITY_SNAPSHOT` is in the log and on the feed [R]; the fold gives it to
   `StreamProcessor`, which makes a message with the role `activity`.
 
 ## For "Grill: what the rework deletes, and the target code structure" (#1532)

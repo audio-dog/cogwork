@@ -30,7 +30,7 @@ const TurnFact = Schema.Union([
   }),
   custom("harness.input.applied", { inputId, operationId }),
   custom("harness.input.rejected", { inputId }),
-  custom("harness.input.settled", { inputId }),
+  custom("harness.input.settled", { inputId, outcome: Schema.optional(Schema.String) }),
   custom("harness.operation.resumed", { operationId, resumedFrom: operationId }),
   custom("harness.operation.finished", { operationId, status: Schema.String }),
   custom("harness.usage", {
@@ -117,6 +117,26 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
     `;
   });
 
+  /**
+   * The recovery of the package can end an input and start no operation for it. Then no
+   * `harness.operation.finished` comes, and this event is the end of the turn of the input.
+   */
+  const settleInput = Effect.fn("TurnProjection.settleInput")(function* (
+    logId: string,
+    seq: number,
+    now: number,
+    input: string,
+    outcome: string | undefined,
+  ) {
+    yield* closeInput(logId, seq, input);
+    yield* sql`
+      UPDATE thread_turns
+      SET status = ${outcome ?? "settled"}, last_seq = COALESCE(last_seq, ${seq}),
+          ended_at = COALESCE(ended_at, ${now})
+      WHERE log_id = ${logId} AND input_id = ${input} AND status = 'running'
+    `;
+  });
+
   const projectFact = (logId: string, seq: number, operation: string, now: number, fact: TurnFact) =>
     TurnFact.match(fact, {
       "harness.input.accepted": ({ value }) =>
@@ -129,7 +149,7 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
           ? Effect.void
           : startTurn(logId, seq, value.inputId, value.operationId),
       "harness.input.rejected": ({ value }) => Effect.asVoid(closeInput(logId, seq, value.inputId)),
-      "harness.input.settled": ({ value }) => Effect.asVoid(closeInput(logId, seq, value.inputId)),
+      "harness.input.settled": ({ value }) => settleInput(logId, seq, now, value.inputId, value.outcome),
       "harness.operation.resumed": ({ value }) =>
         Effect.asVoid(sql`
           UPDATE thread_turns
@@ -139,7 +159,8 @@ export const turnProjection = (sql: SqlClient.SqlClient) => {
       "harness.operation.finished": ({ value }) =>
         Effect.asVoid(sql`
           UPDATE thread_turns
-          SET status = ${value.status}, last_seq = ${seq}, ended_at = COALESCE(ended_at, ${now})
+          SET status = ${value.status}, last_seq = ${seq},
+              ended_at = CASE WHEN ${value.status} = 'completed' THEN COALESCE(ended_at, ${now}) ELSE ${now} END
           WHERE log_id = ${logId} AND operation_id = ${value.operationId}
         `),
       "harness.usage": ({ value }) =>

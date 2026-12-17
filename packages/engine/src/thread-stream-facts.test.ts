@@ -1,6 +1,7 @@
-import { foldThreadEvents, ThreadFollowItem, ThreadListItem } from "@cogwork/contracts";
+import { foldThreadEvents, makeThreadFold, ThreadFollowItem, ThreadListItem } from "@cogwork/contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
+import type { UIMessage } from "@tanstack/ai";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Schema from "effect/Schema";
@@ -51,6 +52,8 @@ const messageWithImage = Effect.fn("test.messageWithImage")(function* () {
   };
 });
 
+const textsOf = ({ parts }: UIMessage) => parts.map((part) => (part.type === "text" ? part.content : ""));
+
 describe("ThreadStream facts", { timeout: 60_000 }, () => {
   it.live(
     "gives a fact of an adapter and a fact of the Cogwork plugin a cursor, and has them after a restart",
@@ -83,6 +86,22 @@ describe("ThreadStream facts", { timeout: 60_000 }, () => {
             .flatMap(({ parts }) => parts.map((part) => (part.type === "tool-call" ? part.arguments : "")))
             .join("\n"),
           "The model changed to opus",
+        );
+        assert.deepStrictEqual(
+          timeline.messages.flatMap(({ parts }) =>
+            parts.flatMap((part) =>
+              part.type === "subagent" ? part.subagent.messages.flatMap(textsOf) : [],
+            ),
+          ),
+          ["The child found it."],
+        );
+        const live = makeThreadFold();
+        held.carried.forEach(live.carry);
+        held.events.slice(0, secondTurn).forEach(live.apply);
+        const beforeTheSecondTurn = live.timeline().messages;
+        held.events.slice(secondTurn).forEach(live.apply);
+        assert.isTrue(
+          beforeTheSecondTurn.every((message, index) => message === live.timeline().messages[index]),
         );
       }).pipe(Effect.provide(NodeServices.layer)),
   );

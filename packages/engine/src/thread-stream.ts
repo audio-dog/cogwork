@@ -396,6 +396,18 @@ export const make = Effect.gen(function* () {
   const turnsOf = (threadId: ThreadId) =>
     Effect.mapError(turns.turnsOf(logIdOf({ logId: threadId })), failed("store", threadId));
 
+  /**
+   * A turn that runs again can ask the person. The answer goes through the session of the thread,
+   * so this service opens the session of each thread that the host continued.
+   */
+  const holdResumed = (threads: ReadonlyArray<ThreadId>) =>
+    Effect.forEach(threads, (threadId) => sessionOf(threadId).pipe(Effect.ignore), {
+      concurrency: 1,
+      discard: true,
+    }).pipe(
+      Effect.tap(() => Effect.logInfo("thread stream resumed the turns that a daemon stop cut", { threads })),
+    );
+
   yield* bounded("host", noThread, "resume the stopped turns", () =>
     host.resumePending({ harnesses: [harness] }),
   ).pipe(
@@ -404,9 +416,7 @@ export const make = Effect.gen(function* () {
       onSuccess: (threads) =>
         threads.length === 0
           ? Effect.void
-          : Effect.logInfo("thread stream resumed the turns that a daemon stop cut", {
-              threads: threads.map(({ threadId }) => threadId),
-            }),
+          : holdResumed(threads.map(({ threadId }) => ThreadId.make(threadId))),
     }),
     Effect.repeat(Schedule.spaced(resumeStoppedTurnsEach)),
     Effect.forkScoped,
