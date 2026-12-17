@@ -279,7 +279,13 @@ export const codexDriver: HarnessDriver = {
           ...(current.model ? { model: current.model } : {}),
         };
         const answer = resume
-          ? await call("thread/resume", { threadId: resume, excludeTurns: true, ...runtime })
+          ? await call("thread/resume", { threadId: resume, excludeTurns: true, ...runtime }).catch(
+              (error: Error) => {
+                if (!error.message.includes("no rollout found")) throw error;
+                console.error(`[prototype] ${sink.threadId} no rollout for ${resume}: a new Codex thread`);
+                return call("thread/start", runtime);
+              },
+            )
           : await call("thread/start", runtime);
         codexThreadId = answer.thread.id;
         sink.fact({ type: "native.session", id: codexThreadId! });

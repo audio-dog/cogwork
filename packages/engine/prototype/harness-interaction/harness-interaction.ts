@@ -153,7 +153,11 @@ export const make = Effect.gen(function* () {
       threads.push({ threadId, continues, archived: entry.archived === true });
       if (continues) {
         continuing.add(threadId);
-        yield* liveFor(threadId, entry.metadata.inputs as LaunchInputs);
+        yield* liveFor(threadId, entry.metadata.inputs as LaunchInputs).pipe(
+          Effect.catchCause((cause) =>
+            Effect.sync(() => console.error(`[prototype] boot: ${threadId} did not start: ${String(cause).slice(0, 300)}`)),
+          ),
+        );
         emit(threadId, "cogwork.harness.process.ended", { reason: "the daemon stopped", atBoot: true });
       } else {
         const handle: any = yield* Effect.promise(() => host.open(harness, { threadId }));
