@@ -1,6 +1,9 @@
-import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
+
+import { makeFakeGitHub } from "./fake-github.mjs";
+import { startFakeNetwork } from "./fake-network.mjs";
 
 const repository = path.resolve(import.meta.dirname, "../../..");
 const appCheckout = process.env.COGWORK_SCENARIO_APP_DIR ?? repository;
@@ -28,6 +31,9 @@ const electronBinary = () => createRequire(path.join(desktop, "package.json"))("
  * @property {{ executablePath: string, args: string[], cwd: string, env: Record<string, string> }} launch
  *   The command that starts the built desktop app on the Data folder of the instance.
  * @property {() => Promise<void>} remove Removes the instance folder. Call it after the app stops.
+ * @property {string} turn
+ * @property {import("./fake-github.mjs").FakeGitHub} github
+ * @property {import("./fake-network.mjs").FakeNetwork} network
  */
 
 /**
@@ -41,24 +47,33 @@ export const prepareInstance = async () => {
   const bin = path.join(root, "bin");
   const home = path.join(root, "home");
   const dataFolder = path.join(root, "data");
+  const turn = path.join(root, "turn.json");
   await mkdir(bin);
   await mkdir(home);
+  // The Engine passes a Harness CLI only the variables that it allows, so the wrapper sets this one.
   await Promise.all(
     Object.entries(fakeClis).map(([name, cli]) =>
       writeExecutable(
         path.join(bin, name),
-        `#!/bin/sh\nexec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
+        `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
       ),
     ),
   );
+  // The Claude Code adapter of TanStack AI starts each turn with `node`.
+  await symlink(process.execPath, path.join(bin, "node"));
   const display = Object.fromEntries(
     displayVariables.flatMap((name) => {
       const value = process.env[name];
       return value === undefined ? [] : [[name, value]];
     }),
   );
+  const github = await makeFakeGitHub(root, home);
+  const network = await startFakeNetwork(path.join(root, "network"), { "api.github.com": github.handle });
   return {
     dataFolder,
+    turn,
+    github,
+    network,
     launch: {
       executablePath: electronBinary(),
       // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
@@ -66,6 +81,8 @@ export const prepareInstance = async () => {
       cwd: desktop,
       env: {
         ...display,
+        ...network.environment,
+        GITHUB_TOKEN: github.token,
         COGWORK_HOME: dataFolder,
         COGWORK_NODE: process.execPath,
         // Without this, the desktop app puts the PATH of a login shell before the PATH below, and a
@@ -77,6 +94,9 @@ export const prepareInstance = async () => {
         PATH: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":"),
       },
     },
-    remove: () => rm(root, { recursive: true, force: true }),
+    remove: async () => {
+      await network.close();
+      await rm(root, { recursive: true, force: true });
+    },
   };
 };
