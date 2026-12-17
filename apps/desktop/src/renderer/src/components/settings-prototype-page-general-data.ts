@@ -2,23 +2,12 @@
 import type { SettingDefinition } from "./settings-prototype-definitions";
 import type { SettingsSectionLayout } from "./settings-prototype-pages";
 
-export const navigationEntriesTargetId = "navigation-entries";
-
 export const generalSections: ReadonlyArray<SettingsSectionLayout> = [
   { id: "notifications", title: "Notifications" },
-  {
-    id: "sidebar",
-    title: "Sidebar",
-    customTargets: [
-      {
-        id: navigationEntriesTargetId,
-        title: "Navigation entries",
-        searchTerms: "hide show sidebar tabs pull requests issues usage",
-      },
-    ],
-  },
+  { id: "sidebar", title: "Sidebar" },
   { id: "confirmations", title: "Confirmations" },
   { id: "display", title: "Display" },
+  { id: "background", title: "Background activity" },
 ];
 
 const machineOnly = { projectCanOverride: false, page: "general" } as const;
@@ -130,25 +119,6 @@ export const generalDefinitions: ReadonlyArray<SettingDefinition> = [
   },
   {
     ...machineOnly,
-    key: "confirmations.quit",
-    section: "confirmations",
-    title: "Quit shortcut",
-    ariaLabel: "Quit shortcut behavior",
-    description: "Hold mode also quits on two quick presses.",
-    control: {
-      kind: "select",
-      triggerClassName: "w-full sm:w-40",
-      options: [
-        { value: "direct", label: "Direct" },
-        { value: "hold", label: "Hold" },
-        { value: "double-click", label: "Double press" },
-      ],
-    },
-    default: "hold",
-    searchTerms: "confirmation desktop app exit direct hold double click press twice",
-  },
-  {
-    ...machineOnly,
     key: "display.usageLimitsShowUsed",
     section: "display",
     title: "Show usage consumed",
@@ -156,27 +126,6 @@ export const generalDefinitions: ReadonlyArray<SettingDefinition> = [
     control: { kind: "switch" },
     default: false,
     searchTerms: "usage limits bars direction used remaining quota percent",
-  },
-  {
-    ...machineOnly,
-    key: "display.language",
-    section: "display",
-    title: "Language",
-    description: "System default follows your browser or OS language.",
-    control: {
-      kind: "select",
-      triggerClassName: "w-full sm:w-40",
-      options: [
-        { value: "system", label: "System default" },
-        { value: "en", label: "English" },
-        { value: "de", label: "Deutsch" },
-        { value: "es", label: "Español" },
-        { value: "fr", label: "Français" },
-        { value: "ja", label: "日本語" },
-      ],
-    },
-    default: "system",
-    searchTerms: "locale translation english deutsch german español spanish français french japanese 日本語",
   },
   {
     ...machineOnly,
@@ -196,5 +145,16 @@ export const generalDefinitions: ReadonlyArray<SettingDefinition> = [
     },
     default: "locale",
     searchTerms: "timestamp clock locale system browser os 12 hour 24 hour",
+  },
+  {
+    ...machineOnly,
+    key: "background.keepAwakeWhileAgentsWork",
+    section: "background",
+    title: "Keep awake while agents work",
+    description:
+      "Stop the computer from going to sleep while agents are working, and let it sleep once they finish. Closing a laptop lid still puts it to sleep.",
+    control: { kind: "switch" },
+    default: true,
+    searchTerms: "caffeinate sleep prevent stay awake power laptop lid inhibit",
   },
 ];

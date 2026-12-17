@@ -1,6 +1,15 @@
 // PROTOTYPE — throwaway (#1739).
-import { DefinitionsPage } from "./settings-prototype-row";
+import { SettingsPageContainer } from "./settings-prototype-layout";
+import { InterfaceSection } from "./settings-prototype-page-appearance-interface";
+import { ColorsAndThemesSection } from "./settings-prototype-page-appearance-themes";
+import { TypographySection } from "./settings-prototype-page-appearance-typography";
 
 export function AppearanceSettingsPage() {
-  return <DefinitionsPage />;
+  return (
+    <SettingsPageContainer>
+      <ColorsAndThemesSection />
+      <InterfaceSection />
+      <TypographySection />
+    </SettingsPageContainer>
+  );
 }

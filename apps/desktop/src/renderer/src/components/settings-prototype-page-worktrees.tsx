@@ -1,10 +1,17 @@
 // PROTOTYPE — throwaway (#1739).
 import { Textarea } from "@cogwork/ui/components/textarea";
-import type { ComponentType } from "react";
+import { type ComponentType, useState } from "react";
 
 import { useSetting } from "./settings-prototype-context";
 import { settingRowId } from "./settings-prototype-definitions";
 import { AdvancedSettings, SettingsPageContainer } from "./settings-prototype-layout";
+import {
+  type CleanupReport,
+  DeleteNowRow,
+  emptyCleanupReport,
+  initialCleanupReport,
+  LastRunFold,
+} from "./settings-prototype-page-worktrees-cleanup";
 import { SettingRow, SettingsLayoutSection } from "./settings-prototype-row";
 
 function BranchPrefixRow() {
@@ -50,6 +57,7 @@ function BranchNamingRows() {
 }
 
 export function WorktreesSettingsPage() {
+  const [cleanupReport, setCleanupReport] = useState<CleanupReport | null>(initialCleanupReport);
   return (
     <SettingsPageContainer>
       <SettingsLayoutSection id="worktree-creation">
@@ -66,6 +74,8 @@ export function WorktreesSettingsPage() {
         <SettingRow settingKey="worktrees.cleanup.onThreadDelete" />
         <SettingRow settingKey="worktrees.cleanup.onMerge" />
         <SettingRow settingKey="worktrees.cleanup.afterDays" />
+        <DeleteNowRow report={cleanupReport} onRun={() => setCleanupReport(emptyCleanupReport)} />
+        <LastRunFold report={cleanupReport} />
         <AdvancedSettings
           targetIds={[
             settingRowId("worktrees.cleanup.settledAfterDays"),

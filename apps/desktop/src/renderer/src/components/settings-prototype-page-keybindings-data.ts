@@ -2,6 +2,272 @@
 import type { SettingDefinition } from "./settings-prototype-definitions";
 import type { SettingsSectionLayout } from "./settings-prototype-pages";
 
-export const keybindingsSections: ReadonlyArray<SettingsSectionLayout> = [];
+export interface KeybindingRule {
+  readonly key: string;
+  readonly command: string;
+  readonly when?: string;
+}
+
+export const keybindingsFileName = "keybindings.jsonc";
+
+const jumpNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const threadJumpCommands = jumpNumbers.map((n) => `thread.jump.${n}`);
+const modelPickerJumpCommands = jumpNumbers.map((n) => `modelPicker.jump.${n}`);
+
+const commandLabels: Readonly<Record<string, string>> = {
+  "workspace.focusNext": "Focus Next Workspace Area",
+  "workspace.focusPrevious": "Focus Previous Workspace Area",
+  "composer.sendAlternate": "Composer: Opposite Queue or Steer Action",
+  "composer.sendBackground": "Composer: Start in Background",
+  "composer.sendAndNewThread": "Composer: Send and Start New Thread",
+  "composer.sendAndNextThread": "Composer: Send and Go to Next Thread",
+  "thread.steerQueuedMessage": "Queue: Send First Queued Message",
+  "thread.editQueuedMessage": "Queue: Edit Last Queued Message",
+  "thread.copyReference": "Pull Request: Copy Link or Thread",
+  "sidebar.toggle": "Sidebar: Toggle",
+  "navigation.back": "Navigation: Back",
+  "navigation.forward": "Navigation: Forward",
+  "terminal.toggle": "Terminal: Toggle",
+  "terminal.split": "Terminal: Split",
+  "terminal.splitVertical": "Terminal: Split Vertical",
+  "terminal.new": "Terminal: New",
+  "terminal.close": "Terminal: Close",
+  "terminal.previous": "Terminal: Previous",
+  "terminal.next": "Terminal: Next",
+  "rightPanel.toggle": "Right Panel: Toggle",
+  "rightPanel.new": "Right Panel: New",
+  "threadPanel.toggle": "Thread Panel: Toggle",
+  "rightPanel.toggleMaximized": "Right Panel: Toggle Maximized",
+  "rightPanel.close": "Right Panel: Close",
+  "diff.toggle": "Diff: Toggle",
+  "commandPalette.toggle": "Command Palette: Toggle",
+  "filePicker.toggle": "File Picker: Toggle",
+  "projectSearch.toggle": "Project Search: Toggle",
+  "usage.open": "Usage: Toggle",
+  "usage.cost": "Usage: Cost",
+  "usage.tokens": "Usage: Tokens",
+  "usage.limits": "Usage: Limits",
+  "usage.period.day": "Usage: Period: Past 24h",
+  "usage.period.week": "Usage: Period: 7 days",
+  "usage.period.month": "Usage: Period: 30 days",
+  "usage.period.quarter": "Usage: Period: 90 days",
+  "theme.select": "Theme: Select",
+  "appearance.cycle": "Appearance: Cycle",
+  "themeEditor.toggle": "Theme Editor: Toggle",
+  "composer.effort": "Composer: Effort",
+  "composer.increaseEffort": "Composer: Increase Effort",
+  "composer.decreaseEffort": "Composer: Decrease Effort",
+  "composer.mode": "Composer: Mode",
+  "composer.workspace": "Composer: Workspace",
+  "composer.previousWorktree": "Composer: Previous Worktree",
+  "composer.branch": "Composer: Branch",
+  "chat.new": "Chat: New",
+  "chat.newLocal": "Chat: New Local",
+  "chat.newWithoutProject": "Chat: New Without Project",
+  "chat.find": "Chat: Find",
+  "editor.openFavorite": "Editor: Open Favorite",
+  "modelPicker.toggle": "Model Picker: Toggle",
+  "modelPicker.previousProvider": "Model Picker: Previous Provider",
+  "modelPicker.nextProvider": "Model Picker: Next Provider",
+  "thread.stop": "Thread: Stop",
+  "thread.previous": "Thread: Previous",
+  "thread.next": "Thread: Next",
+  "thread.settle": "Thread: Settle",
+  "thread.pin": "Thread: Pin",
+  "thread.regenerateTitle": "Thread: Regenerate Title",
+  "thread.undo": "Thread: Undo",
+  "view.reopenClosed": "Reopen Closed Tab",
+};
+
+export const projectActionCommands = ["script.dev.run", "script.test.run"];
+
+export const staticKeybindingCommands: ReadonlyArray<string> = [
+  ...Object.keys(commandLabels),
+  ...threadJumpCommands,
+  ...modelPickerJumpCommands,
+];
+
+export const usageCommandOrder: ReadonlyArray<string> = [
+  "usage.open",
+  "usage.cost",
+  "usage.tokens",
+  "usage.limits",
+  "usage.period.day",
+  "usage.period.week",
+  "usage.period.month",
+  "usage.period.quarter",
+];
+
+const titleCaseCommandSegment = (segment: string) =>
+  segment
+    .replaceAll(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .split(/[-_\s]+/)
+    .filter((part) => part.length > 0)
+    .map((part) => part.slice(0, 1).toUpperCase() + part.slice(1))
+    .join(" ");
+
+const patternLabels: ReadonlyArray<{
+  readonly matches: (command: string) => boolean;
+  readonly label: (command: string) => string;
+}> = [
+  {
+    matches: (command) => command.startsWith("thread.jump."),
+    label: (command) => `Thread: Jump: ${command.slice("thread.jump.".length)}`,
+  },
+  {
+    matches: (command) => command.startsWith("modelPicker.jump."),
+    label: (command) => `Model Picker: Jump: ${command.slice("modelPicker.jump.".length)}`,
+  },
+  {
+    matches: (command) => command.startsWith("script.") && command.endsWith(".run"),
+    label: (command) =>
+      `Run Script: ${titleCaseCommandSegment(command.slice("script.".length, -".run".length))}`,
+  },
+];
+
+export const commandLabel = (command: string) =>
+  commandLabels[command] ??
+  patternLabels.find((pattern) => pattern.matches(command))?.label(command) ??
+  command.split(".").map(titleCaseCommandSegment).join(": ");
+
+const steerWhenOutsideTerminal =
+  "!terminalFocus && (!editableFocus || composerFocus) && (isMac || !composerFocus || composerEmpty)";
+
+export const defaultKeybindings: ReadonlyArray<KeybindingRule> = [
+  { key: "mod+b", command: "sidebar.toggle" },
+  { key: "f6", command: "workspace.focusNext" },
+  { key: "shift+f6", command: "workspace.focusPrevious" },
+  { key: "mod+f6", command: "workspace.focusNext" },
+  { key: "mod+shift+f6", command: "workspace.focusPrevious" },
+  { key: "mod+[", command: "navigation.back", when: "!terminalFocus" },
+  { key: "mod+]", command: "navigation.forward", when: "!terminalFocus" },
+  { key: "mod+j", command: "terminal.toggle" },
+  { key: "mod+alt+b", command: "rightPanel.toggle" },
+  { key: "mod+alt+e", command: "rightPanel.toggleMaximized" },
+  { key: "mod+shift+b", command: "threadPanel.toggle", when: "!terminalFocus" },
+  { key: "mod+t", command: "rightPanel.new", when: "rightPanelOpen && !terminalFocus" },
+  { key: "mod+d", command: "terminal.split", when: "terminalFocus" },
+  { key: "mod+shift+d", command: "terminal.splitVertical", when: "terminalFocus" },
+  { key: "mod+n", command: "terminal.new", when: "terminalFocus" },
+  { key: "mod+w", command: "terminal.close", when: "terminalFocus" },
+  { key: "ctrl+alt+[", command: "terminal.previous", when: "terminalFocus && !isMac" },
+  { key: "ctrl+alt+]", command: "terminal.next", when: "terminalFocus && !isMac" },
+  { key: "mod+w", command: "rightPanel.close", when: "!terminalFocus" },
+  { key: "mod+shift+t", command: "view.reopenClosed" },
+  { key: "mod+d", command: "diff.toggle", when: "!terminalFocus" },
+  { key: "mod+k", command: "commandPalette.toggle", when: "!terminalFocus" },
+  { key: "mod+p", command: "filePicker.toggle", when: "!terminalFocus" },
+  { key: "mod+shift+f", command: "projectSearch.toggle", when: "!terminalFocus" },
+  { key: "mod+u", command: "usage.open", when: "!terminalFocus" },
+  { key: "mod+alt+a", command: "theme.select", when: "!terminalFocus" },
+  { key: "mod+alt+shift+a", command: "appearance.cycle", when: "!terminalFocus" },
+  { key: "mod+alt+shift+t", command: "themeEditor.toggle" },
+  { key: "mod+shift+enter", command: "thread.steerQueuedMessage", when: "!terminalFocus" },
+  { key: "alt+arrowup", command: "thread.editQueuedMessage", when: "composerFocus" },
+  { key: "mod+enter", command: "composer.sendAlternate", when: "composerFocus && turnRunning" },
+  { key: "mod+enter", command: "composer.sendBackground", when: "composerFocus && draftThreadRoute" },
+  { key: "mod+alt+enter", command: "composer.sendBackground", when: "composerFocus && draftThreadRoute" },
+  { key: "mod+alt+enter", command: "composer.sendAndNewThread", when: "composerFocus && !draftThreadRoute" },
+  {
+    key: "mod+enter",
+    command: "composer.sendAndNextThread",
+    when: "composerFocus && !draftThreadRoute && !turnRunning",
+  },
+  { key: "ctrl+enter", command: "thread.steerQueuedMessage", when: steerWhenOutsideTerminal },
+  { key: "mod+n", command: "chat.new", when: "!terminalFocus" },
+  { key: "mod+shift+o", command: "chat.new", when: "!terminalFocus" },
+  { key: "mod+shift+n", command: "chat.newLocal", when: "!terminalFocus" },
+  { key: "mod+alt+n", command: "chat.newWithoutProject", when: "!terminalFocus" },
+  { key: "mod+f", command: "chat.find", when: "!terminalFocus && !previewFocus" },
+  { key: "mod+shift+m", command: "modelPicker.toggle", when: "!terminalFocus" },
+  { key: "mod+shift+e", command: "composer.effort", when: "!terminalFocus" },
+  { key: "mod+shift+a", command: "composer.mode", when: "!terminalFocus" },
+  { key: "mod+shift+x", command: "composer.workspace", when: "!terminalFocus" },
+  { key: "mod+shift+g", command: "composer.branch", when: "!terminalFocus" },
+  { key: "mod+shift+l", command: "composer.previousWorktree", when: "!terminalFocus" },
+  { key: "mod+shift+arrowup", command: "modelPicker.previousProvider", when: "modelPickerOpen" },
+  { key: "mod+shift+arrowdown", command: "modelPicker.nextProvider", when: "modelPickerOpen" },
+  { key: "mod+o", command: "editor.openFavorite" },
+  { key: "mod+shift+[", command: "thread.previous" },
+  { key: "mod+shift+]", command: "thread.next" },
+  { key: "cmd+shift+[", command: "terminal.previous", when: "terminalFocus && isMac" },
+  { key: "cmd+shift+]", command: "terminal.next", when: "terminalFocus && isMac" },
+  { key: "mod+shift+c", command: "thread.copyReference", when: "!terminalFocus" },
+  { key: "mod+shift+s", command: "thread.settle", when: "!terminalFocus" },
+  { key: "mod+shift+p", command: "thread.pin", when: "!terminalFocus" },
+  { key: "mod+z", command: "thread.undo", when: "!terminalFocus && !editableFocus" },
+  ...threadJumpCommands.map((command, index) => ({
+    key: `mod+${index + 1}`,
+    command,
+    when: "!modelPickerOpen && isDesktop",
+  })),
+  ...modelPickerJumpCommands.map((command, index) => ({
+    key: `mod+${index + 1}`,
+    command,
+    when: "modelPickerOpen && isDesktop",
+  })),
+  { key: "c", command: "usage.cost", when: "usagePageOpen" },
+  { key: "t", command: "usage.tokens", when: "usagePageOpen" },
+  { key: "l", command: "usage.limits", when: "usagePageOpen" },
+  { key: "mod+shift+1", command: "usage.period.day", when: "usagePageOpen" },
+  { key: "mod+shift+2", command: "usage.period.week", when: "usagePageOpen" },
+  { key: "mod+shift+3", command: "usage.period.month", when: "usagePageOpen" },
+  { key: "mod+shift+4", command: "usage.period.quarter", when: "usagePageOpen" },
+];
+
+export const initialPersonKeybindingRules: ReadonlyArray<KeybindingRule> = [
+  { key: "mod+shift+r", command: "script.dev.run" },
+  { key: "mod+alt+t", command: "script.test.run" },
+];
+
+export const coreWhenVariables = ["terminalFocus", "terminalOpen", "composerEmpty", "isDesktop", "true", "false"];
+
+const keybindingGroups: ReadonlyArray<{
+  readonly id: string;
+  readonly title: string;
+  readonly prefixes: ReadonlyArray<string>;
+}> = [
+  {
+    id: "navigation",
+    title: "Navigation",
+    prefixes: ["navigation", "sidebar", "rightPanel", "commandPalette", "filePicker", "projectSearch", "editor"],
+  },
+  { id: "threads", title: "Threads", prefixes: ["thread", "chat", "pullRequest"] },
+  { id: "composer", title: "Composer", prefixes: ["composer", "modelPicker"] },
+  { id: "terminal", title: "Terminal", prefixes: ["terminal"] },
+  { id: "preview", title: "Preview & diff", prefixes: ["preview", "diff"] },
+  { id: "appearance", title: "Appearance", prefixes: ["theme", "appearance", "themeEditor"] },
+  { id: "scripts", title: "Project scripts", prefixes: ["script"] },
+];
+
+const otherKeybindingGroup = { id: "other", title: "Other", prefixes: [] };
+
+export const allKeybindingGroups = [...keybindingGroups, otherKeybindingGroup];
+
+export const keybindingGroupFor = (command: string) => {
+  const prefix = command.split(".")[0] ?? "";
+  return keybindingGroups.find((group) => group.prefixes.includes(prefix)) ?? otherKeybindingGroup;
+};
+
+export const keybindingSectionId = (groupId: string) => `keybindings-${groupId}`;
+export const keybindingSearchAnchorId = (command: string) => `keybinding-${command}`;
+
+const defaultKeysOf = (command: string) =>
+  defaultKeybindings
+    .filter((rule) => rule.command === command)
+    .map((rule) => rule.key)
+    .join(" ");
+
+export const keybindingsSections: ReadonlyArray<SettingsSectionLayout> = allKeybindingGroups.map((group) => ({
+  id: keybindingSectionId(group.id),
+  title: group.title,
+  customTargets: [...staticKeybindingCommands, ...projectActionCommands]
+    .filter((command) => keybindingGroupFor(command).id === group.id)
+    .map((command) => ({
+      id: keybindingSearchAnchorId(command),
+      title: commandLabel(command),
+      searchTerms: `${command} ${defaultKeysOf(command)}`,
+    })),
+}));
 
 export const keybindingsDefinitions: ReadonlyArray<SettingDefinition> = [];

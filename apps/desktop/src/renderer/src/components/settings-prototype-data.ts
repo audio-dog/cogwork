@@ -49,10 +49,9 @@ export const initialSettingsFiles: SettingsFiles = {
     parseError: null,
     entries: {
       "notifications.threads": "notifications",
-      "confirmations.quit": "double-click",
       "worktrees.submodules": "recursive",
       "worktrees.branchPrefix": "ts",
-      "worktrees.cleanup.onMerge": true,
+      "worktrees.cleanup.onMerge": false,
     },
   },
   projectFiles: {
@@ -72,7 +71,7 @@ export const initialSettingsFiles: SettingsFiles = {
   },
   projectValues: {
     [projectWithFile]: { parseError: null, entries: { "worktrees.submodules": "top-level" } },
-    prj_docs: { parseError: null, entries: { "worktrees.cleanup.afterDays": 14 } },
+    prj_docs: { parseError: null, entries: { "worktrees.cleanup.afterDays": 14, "harnesses.accounts.cursor.enabled": false } },
     [projectWithProblem]: { parseError: null, entries: {} },
   },
 };
