@@ -1,0 +1,41 @@
+packages/engine/src/thread-turn-projector.ts
+  s_0b49a719ecc61b::t_8f12b7bbf3cdd1 33,120-139,152,162-163
+packages/contracts/src/thread-fold.ts
+  s_0b49a719ecc61b::t_8f12b7bbf3cdd1 374
+docs/research/thread-stream-prototype-cases.md
+  s_0b49a719ecc61b::t_0ff7b524f12dc6 70-71
+  s_0b49a719ecc61b::t_de5bea513feb15 18-33
+  s_0b49a719ecc61b::t_44e75740cde613 78-113
+docs/research/thread-stream-prototype-interface.md
+  s_0b49a719ecc61b::t_005eff28c7bc33 69-71,77-78,94-95
+packages/engine/src/thread-stream-facts.test.ts
+  s_0b49a719ecc61b::t_de5bea513feb15 1,4,55-56,90-105
+packages/engine/src/thread-stream-fixtures.ts
+  s_0b49a719ecc61b::t_ffe96223249e9a 44
+packages/engine/src/thread-stream.ts
+  s_0b49a719ecc61b::t_dd8f8aaec24d4d 404,408
+  s_0b49a719ecc61b::t_8f12b7bbf3cdd1 399-403,405-407,409-410,419
+docs/research/thread-stream-prototype-for-other-tickets.md
+  s_0b49a719ecc61b::t_de5bea513feb15 28-47
+  s_0b49a719ecc61b::t_005eff28c7bc33 60
+docs/research/thread-stream-prototype.md
+  s_0b49a719ecc61b::t_005eff28c7bc33 74,111-113,131,137-139
+  s_0b49a719ecc61b::t_de5bea513feb15 72-73,75-78
+  s_0b49a719ecc61b::t_d5a74ca2c034ee 15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "053498f0a3d5147b035f7048f7092f95fff9a49d",
+  "prompts": {},
+  "sessions": {
+    "s_0b49a719ecc61b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec25570d-2b4b-420b-9281-f82af3fb3212",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
