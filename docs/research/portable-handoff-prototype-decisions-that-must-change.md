@@ -56,4 +56,9 @@ the list of the runs that a fork shows, because a later rollback changes the row
 
 Not verified: none of this ran. How a rewind of the parent shows in the part before the fork point
 depends on [Prototype the checkpoint and the rewind](https://github.com/audio-dog/cogwork/issues/1741).
-The maintainer did not decide if the timeline of a side chat shows the rows of its parent.
+
+The maintainer decided on 2026-12-17, as in t3code: **the timeline of a side chat shows no row of its
+parent** (PH-81). The agent of the side chat still gets the conversation of the parent up to the
+start of the side chat. So for a side chat, the read of the log of the parent serves the selection
+and `thread-read` only. The dated comment:
+[the change to PH-81](https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371).
