@@ -81,6 +81,20 @@ export const isSettled = (inputId: string) => (item: ThreadFollowItem) =>
     (fact) => fact.name === "harness.input.settled" && fact.value.inputId === inputId,
   );
 
+/** True at the first text of the turn that took the input `inputId`. */
+export const isFirstTextOf = (inputId: string) => {
+  const seen = { applied: false };
+  const applied = (item: ThreadFollowItem) =>
+    Option.exists(
+      factOf(item),
+      (fact) => fact.name === "harness.input.applied" && fact.value.inputId === inputId,
+    );
+  return (item: ThreadFollowItem) => {
+    seen.applied = seen.applied || applied(item);
+    return seen.applied && isChunk("TEXT_MESSAGE_CONTENT")(item);
+  };
+};
+
 export const isChunk = (type: string) => (item: ThreadFollowItem) =>
   ThreadFollowItem.guards.Event(item) && item.event.chunk.type === type;
 

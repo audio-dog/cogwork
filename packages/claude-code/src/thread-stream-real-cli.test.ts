@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 
 import {
   answeredTurn,
-  isChunk,
+  isFirstTextOf,
   isSettled,
   onNewDaemon,
   rolesAndPartsOf,
@@ -31,12 +31,12 @@ const textAndApprovedCommand = Effect.fn("test.textAndApprovedCommand")(function
   const text = yield* turn("in-1", "Reply with exactly the two words: thread stream");
   const command = yield* answeredTurn(
     "in-2",
-    "Run the shell command `echo cogwork-probe` with the Bash tool, and then tell me its output.",
+    "Use the Write tool to make the file probe.txt with the content cogwork-probe. Then reply with the word done.",
     1,
     { approved: true },
   );
   yield* send("in-3", "Count from 1 to 60. Write each number on its own line, and no other text.");
-  yield* timelineUntil(isChunk("TEXT_MESSAGE_CONTENT"));
+  yield* timelineUntil(isFirstTextOf("in-3"));
   return { text, command };
 });
 
