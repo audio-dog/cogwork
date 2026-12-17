@@ -1,0 +1,124 @@
+docs/research/cogwork-tool-endpoint-probes/codex/out/c7-approve.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-43
+docs/research/cogwork-tool-endpoint-probes/codex/out/c9a.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-37
+docs/research/cogwork-tool-endpoint-probes/codex/out/c9d.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-51
+docs/research/cogwork-tool-endpoint-probes/codex/out/c7.log
+  s_61a1d5cf93681a::t_136f6e2944d651 151-154,232-235,297-360
+  s_61a1d5cf93681a::t_d81b0ea892a367 220-222
+  s_61a1d5cf93681a::t_da45d25874bc43 39-42
+  s_61a1d5cf93681a::t_179beff3f084de 141-145
+  s_61a1d5cf93681a::t_971f8c9c8bb9f7 12-17,43-133,182-187,264-269
+  s_61a1d5cf93681a::t_14731df8230949 1-11,18-38,134-140,146-150,155-181,188-219,223-231,236-263,270-296
+docs/research/cogwork-tool-endpoint-probes/codex/out/c9b.log
+  s_61a1d5cf93681a::t_ddf5f28e939c6b 4-5
+  s_61a1d5cf93681a::t_e804f4d976a3d7 27-51
+  s_61a1d5cf93681a::t_c1d92f29ed0bdc 1-3,6-26
+docs/research/cogwork-tool-endpoint-probes/codex/FINDINGS.md
+  s_61a1d5cf93681a::t_36f46a474d9b01 141,151-153
+  s_61a1d5cf93681a::t_765607c2f62593 29-31,82-84,95,126-140,146-147,175-184
+  s_61a1d5cf93681a::t_9726d8477822a3 1-27,32-46,52-54,69-81,85-93,97-98,100-110,112-120,122-125,142-145,148-150,154-155,157-160,185-187
+  s_61a1d5cf93681a::t_f187b96f4de217 55-68,161-174
+  s_61a1d5cf93681a::t_0b2e9f589a6c9c 28,111
+  s_61a1d5cf93681a::t_94d5d53f8e3f74 94,96,121,156
+  s_61a1d5cf93681a::t_783513b73537ad 47-51,99
+docs/research/cogwork-tool-endpoint-probes/codex/out/c5.log
+  s_61a1d5cf93681a::t_971f8c9c8bb9f7 59-72
+  s_61a1d5cf93681a::t_d6b317f7ca12ac 1-58
+docs/research/cogwork-tool-endpoint-probes/codex/out/c9c.log
+  s_61a1d5cf93681a::t_504c62a2d2e705 22-25
+  s_61a1d5cf93681a::t_ddf5f28e939c6b 3-4
+  s_61a1d5cf93681a::t_8b0662c6a3419f 33-43
+  s_61a1d5cf93681a::t_a230c75ccad97f 1-2,5-21,26-32
+docs/research/cogwork-tool-endpoint-probes/codex/out/c8.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-65
+docs/research/cogwork-tool-endpoint-probes/codex/out/concurrent.log
+  s_61a1d5cf93681a::t_152b2c7d05be8e 1-54
+docs/research/cogwork-tool-endpoint-probes/codex/out/c10b.log
+  s_61a1d5cf93681a::t_20ef0e19cace83 110-119
+  s_61a1d5cf93681a::t_136f6e2944d651 1-109
+docs/research/cogwork-tool-endpoint-probes/codex/out/c3-direct.log
+  s_61a1d5cf93681a::t_fb25ef97cf8695 41-78
+  s_61a1d5cf93681a::t_02e747b13c8205 1-40
+docs/research/cogwork-tool-endpoint-probes/codex/out/c10a.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-102
+docs/research/cogwork-tool-endpoint-probes/codex/out/c4.log
+  s_61a1d5cf93681a::t_313d6bc8cde1de 26
+  s_61a1d5cf93681a::t_fb25ef97cf8695 1
+  s_61a1d5cf93681a::t_db36c321bc7ab4 2-25,27-104
+docs/research/cogwork-tool-endpoint-probes/codex/out/c11.log
+  s_61a1d5cf93681a::t_20ef0e19cace83 1-25
+  s_00b8cb4b9e38cf::t_e438791cda363e 26-39
+docs/research/cogwork-tool-endpoint-probes/codex/out/c7-decline.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-50
+docs/research/cogwork-tool-endpoint-probes/codex/FINDINGS-call.md
+  s_61a1d5cf93681a::t_69ab93f88dfa80 8,255
+  s_61a1d5cf93681a::t_a7732f5059dfd6 171-173
+  s_61a1d5cf93681a::t_7cc31f719a2bf7 6-7,9-13,31-32,43,45-52,55,62,74-76,79-85,146-147,155,163-165,199,201-202,204,211,214-217,223,232,234-237,243-254,256-267,269-275,277-278
+  s_61a1d5cf93681a::t_783513b73537ad 95-100,119-123,128-133
+  s_61a1d5cf93681a::t_8bc272a53eb9ec 1-5,14-30,33-42,44,53-54,56-61,63-73,77-78,86-94,101-118,124-127,134-145,148-154,156-162,166-170,174-198,200,203,205-210,212-213,218-222,224-231,233,238-242,268,276
+docs/research/cogwork-tool-endpoint-probes/codex/FINDINGS-time-edges.md
+  s_61a1d5cf93681a::t_2408439379aa64 19,84-85,104,142
+  s_61a1d5cf93681a::t_7ee640963ccf5a 1-10,18,20-28,30-38,40-47,49-66,68-70,72-78,86-100,103,105-121,124-141,143-158,160-161,174-178
+  s_61a1d5cf93681a::t_783513b73537ad 11-12,162-163,166
+  s_61a1d5cf93681a::t_998d2ab15bb4c2 13-14,17,71,101-102,122-123,159,164-165,168-173
+  s_61a1d5cf93681a::t_72fcda60c79328 15-16,29,39,48,67,79-83,167
+docs/research/cogwork-tool-endpoint-probes/codex/out/c1.log
+  s_61a1d5cf93681a::t_ddf5f28e939c6b 1-20
+  s_61a1d5cf93681a::t_aecd55d6810875 21-68
+docs/research/cogwork-tool-endpoint-probes/codex/out/c7-plan.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-64,69-86
+  s_61a1d5cf93681a::t_cf2c2344d25fef 65-68
+docs/research/cogwork-tool-endpoint-probes/codex/FINDINGS-reach.md
+  s_61a1d5cf93681a::t_69ab93f88dfa80 59,106-108,116,118,178-179,182-184,192
+  s_61a1d5cf93681a::t_9da9d5f7ef432d 46-49,91,176-177
+  s_61a1d5cf93681a::t_783513b73537ad 17-25
+  s_61a1d5cf93681a::t_5096ecf3e3737d 154-163
+  s_61a1d5cf93681a::t_9491ff32f56c00 1-16,26-45,50-58,60-90,92-105,109-115,117,119-153,164-175,180-181,185-191,193-194
+docs/research/cogwork-tool-endpoint-probes/codex/out/c3.log
+  s_61a1d5cf93681a::t_a15c36373a911e 41-71
+  s_61a1d5cf93681a::t_585e018c743d01 1-40
+docs/research/cogwork-tool-endpoint-probes/codex/out/c9a-default.log
+  s_61a1d5cf93681a::t_136f6e2944d651 1-37
+docs/research/cogwork-tool-endpoint-probes/codex/out/c1-direct.log
+  s_61a1d5cf93681a::t_7fd0988e415d09 1-72
+docs/research/cogwork-tool-endpoint-probes/codex/out/c1-env.log
+  s_61a1d5cf93681a::t_06d737e29f3969 1-84
+docs/research/cogwork-tool-endpoint-probes/codex/out/c1-tap.log
+  s_61a1d5cf93681a::t_432f05f3fbc301 1-79
+docs/research/cogwork-tool-endpoint-probes/codex/out/c11-structured-content.log
+  s_61a1d5cf93681a::t_a35f713b70a698 1-40
+docs/research/cogwork-tool-endpoint-probes/codex/out/c11-tap-no-structured-content.log
+  s_61a1d5cf93681a::t_4476c90d506f9c 1-48
+docs/research/cogwork-tool-endpoint-probes/codex/out/c2-no-token.log
+  s_61a1d5cf93681a::t_45b0b0574ea35f 1-59
+docs/research/cogwork-tool-endpoint-probes/codex/out/c2.log
+  s_61a1d5cf93681a::t_2c6eb5d1673593 1-77
+docs/research/cogwork-tool-endpoint-probes/codex/out/c6.log
+  s_61a1d5cf93681a::t_c269a19b57d3e5 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e591b3884523e00e3ae79c22a9e724b7d9966db0",
+  "prompts": {},
+  "sessions": {
+    "s_00b8cb4b9e38cf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1f8cc28c-f5e7-4e10-89a1-3d8d97d47942",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
