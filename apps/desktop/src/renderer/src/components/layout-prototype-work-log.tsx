@@ -58,6 +58,7 @@ import {
   WorkIcon,
   WorkLogLine,
 } from "./layout-prototype-work-log-visual-system";
+import { WorkflowsToolRow } from "./workflow-editor-prototype-chat-cards";
 
 /** A8, A9: the tool calls of a turn, between two messages or other rows. */
 export function WorkGroupRow({ row }: { row: Extract<TimelineRow, { kind: "work-group" }> }) {
@@ -325,6 +326,8 @@ export function ToolRow({ row }: { row: Extract<TimelineRow, { kind: "tool" }> }
       return <CompactionRow call={call} />;
     case "lifecycle":
       return <LifecycleRow call={call} />;
+    case "workflows":
+      return <WorkflowsToolRow call={call} live={row.live} />;
   }
 }
 

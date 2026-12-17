@@ -21,6 +21,7 @@ import {
 } from "./layout-prototype-chat-scripts";
 import { usePrototype } from "./layout-prototype-context";
 import type { Thread } from "./layout-prototype-data";
+import { useWorkflowsTool } from "./workflow-editor-prototype-chat-effects";
 
 const transports = new Map<string, ConnectConnectionAdapter>();
 
@@ -91,11 +92,13 @@ export function ChatSessionProvider({ children }: { children: ReactNode }) {
   const { thread } = layout;
   const script = scriptOf(thread);
   const id = thread.id;
+  const workflowsTool = useWorkflowsTool(thread, script);
 
   const chat = useChat({
     threadId: id,
-    initialMessages: script.chat.get(script.openWith),
+    initialMessages: script.chat.get(workflowsTool.openWith),
     connection: transportOf(thread, script),
+    onChunk: workflowsTool.onChunk,
     onFinish: (message) => {
       const finishedAt = nowMillis();
       const startedAt = runStartedAt[id];

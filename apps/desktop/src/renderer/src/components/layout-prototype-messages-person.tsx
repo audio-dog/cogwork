@@ -32,7 +32,6 @@ import {
   type SteerState,
   useChatSession,
 } from "./layout-prototype-chat-context";
-import { usePrototype } from "./layout-prototype-context";
 import { ChatMarkdown } from "./layout-prototype-markdown";
 import {
   FileAttachment,
@@ -49,6 +48,7 @@ import {
   Timestamp,
 } from "./layout-prototype-messages-row-parts";
 import type { TimelineRow } from "./layout-prototype-timeline-rows";
+import { useTriggerSender } from "./workflow-editor-prototype-chat-details";
 
 export type PersonTimelineRow = Extract<TimelineRow, { kind: "person" }>;
 
@@ -246,7 +246,7 @@ export function OwnMessageRow({ row }: { row: PersonTimelineRow }) {
 /** B9: `AutomationMessageRow` of t3code. A Trigger sends a long runbook, so it folds to one line. */
 export function AutomationRow({ row }: { row: PersonTimelineRow }) {
   const { meta } = useChatSession();
-  const { actions } = usePrototype();
+  const sender = useTriggerSender(row.annotation.automation);
   const text = textOf(row.message);
   const steer = meta.steerStateOf(row.message);
   return (
@@ -255,10 +255,10 @@ export function AutomationRow({ row }: { row: PersonTimelineRow }) {
         {steer !== "none" && <SteerMark state={steer} />}
         <Bubble variant="secondary" align="end" className="group-data-[open]/automation:w-full">
           <BubbleContent className="w-full rounded-2xl p-0">
-            <AuthorHeading>Automation</AuthorHeading>
+            <AuthorHeading>{sender.label}</AuthorHeading>
             <CollapsibleTrigger className="flex w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-2xl px-3 py-2 text-start text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
               <RiCalendarScheduleLine aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-              <span className="shrink-0 text-muted-foreground">Automation</span>
+              <span className="shrink-0 text-muted-foreground">{sender.label}</span>
               <span className="min-w-0 flex-1 truncate">{firstLineOf(text)}</span>
               <RiArrowDownSLine
                 aria-hidden
@@ -280,7 +280,7 @@ export function AutomationRow({ row }: { row: PersonTimelineRow }) {
             size="xs"
             variant="link"
             className="h-auto px-0 text-muted-foreground"
-            onClick={() => actions.showSurface("workflows")}
+            onClick={sender.open}
           >
             Open automation
           </Button>

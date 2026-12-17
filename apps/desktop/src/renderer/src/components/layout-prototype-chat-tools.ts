@@ -6,6 +6,8 @@
 
 import type { UIMessage } from "@tanstack/ai-client";
 
+import type { WorkflowsInput, WorkflowsOutput } from "./workflow-editor-prototype-chat-tool";
+
 export interface CommandInput {
   readonly command: string;
   readonly cwd?: string;
@@ -234,6 +236,8 @@ export interface PrototypeTools {
   readonly lifecycle: { readonly input: LifecycleInput; readonly output: Record<string, never> };
   readonly html_render: { readonly input: HtmlRenderInput; readonly output: Record<string, never> };
   readonly worktree_setup: { readonly input: WorktreeSetupInput; readonly output: WorktreeSetupOutput };
+  /** WM-70, the Workflow editor prototype (#1536). */
+  readonly workflows: { readonly input: WorkflowsInput; readonly output: WorkflowsOutput };
 }
 
 export type ToolName = keyof PrototypeTools;
@@ -283,6 +287,7 @@ const toolNames = new Set<string>([
   "lifecycle",
   "html_render",
   "worktree_setup",
+  "workflows",
 ]);
 
 const isToolName = (name: string): name is ToolName => toolNames.has(name);

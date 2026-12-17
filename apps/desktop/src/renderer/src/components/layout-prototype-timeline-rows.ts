@@ -8,6 +8,7 @@ import type { UIMessage } from "@tanstack/ai-client";
 
 import type { MessageAnnotation, ThreadScript } from "./layout-prototype-chat-scripts";
 import { type AnyToolCall, toolCallOf, workToolNames } from "./layout-prototype-chat-tools";
+import { changesWorkflow } from "./workflow-editor-prototype-chat-tool";
 
 export type WorkToolCall = Extract<
   AnyToolCall,
@@ -86,6 +87,7 @@ const staysInView = (call: SingleToolCall, live: boolean) => {
   if (live) return true;
   if (call.name === "plan" || call.name === "html_render") return true;
   if (call.name === "compaction" || call.name === "lifecycle") return true;
+  if (call.name === "workflows") return changesWorkflow(call.input);
   if (call.name === "ask_user" || call.name === "request_approval" || call.name === "request_secret") {
     return call.output === undefined;
   }

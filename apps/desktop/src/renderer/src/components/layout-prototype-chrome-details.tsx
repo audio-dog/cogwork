@@ -43,6 +43,7 @@ import {
 } from "./layout-prototype-chrome-details-workspace";
 import { usePrototype } from "./layout-prototype-context";
 import { agentTasks } from "./layout-prototype-pending";
+import { ThreadWorkflowsSection, useThreadWorkflows } from "./workflow-editor-prototype-chat-details";
 
 // ---------------------------------------------------------------------------------------------
 // The items of "Choose what to show" (`threadDetailsItems.ts`)
@@ -55,6 +56,7 @@ const detailsItems = [
   { id: "changes", label: "Changes", defaultVisible: true },
   { id: "lineage", label: "Lineage", defaultVisible: true },
   { id: "sideChats", label: "Side chats", defaultVisible: true },
+  { id: "workflows", label: "Workflows", defaultVisible: true },
   { id: "tasks", label: "Agent tasks", defaultVisible: false },
   { id: "usage", label: "Usage limits", defaultVisible: false },
   { id: "context", label: "Context window", defaultVisible: false },
@@ -165,6 +167,7 @@ function DetailsSections() {
   const { details } = meta;
   const relations = useRelations();
   const tasks = agentTasks(state.messages);
+  const threadWorkflows = useThreadWorkflows(thread.id);
   const lineageShows =
     isVisible("lineage") &&
     relations.related.length + relations.active.length + relations.previous.length > 0;
@@ -198,6 +201,13 @@ function DetailsSections() {
         id: "side-chats",
         render: (className: string) => (
           <SideChatsSection sideChats={relations.sideChats} className={className} />
+        ),
+      },
+    isVisible("workflows") &&
+      threadWorkflows.length > 0 && {
+        id: "workflows",
+        render: (className: string) => (
+          <ThreadWorkflowsSection workflows={threadWorkflows} className={className} />
         ),
       },
     isVisible("tasks") &&

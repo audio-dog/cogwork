@@ -23,6 +23,7 @@ import {
 import { tool, type Writer } from "./layout-prototype-chat-scripts-steps";
 import type { ApprovalInput } from "./layout-prototype-chat-tools";
 import type { Harness, Thread } from "./layout-prototype-data";
+import { workflowsScript, workflowsThreadId } from "./workflow-editor-prototype-chat-script";
 
 export type ContextChipKind = "file" | "thread" | "skill" | "pull-request";
 
@@ -36,8 +37,8 @@ export interface ContextChip {
 export interface MessageAnnotation {
   /** TC-03: the person sent it while the agent worked, into the turn that ran. */
   readonly steer?: true;
-  /** AU-03: a Trigger sent it. */
-  readonly automation?: { readonly trigger: string };
+  /** AU-03: a Trigger sent it. WM-60: `workflow` is the name of the Workflow that has the Trigger. */
+  readonly automation?: { readonly trigger: string; readonly workflow?: string };
   readonly contextChips?: ReadonlyArray<ContextChip>;
   /** The turn stopped before it ended: Stop, a steer, or an error. */
   readonly interrupted?: "stopped" | "steered" | "failed";
@@ -128,6 +129,7 @@ const scriptBuilders = new Map<string, (thread: Thread) => ThreadScript>([
   ["t-forge-lint", secretScript],
   ["r-follow-up", worktreeSetupScript],
   ["t-formatting", formattingScript],
+  [workflowsThreadId, workflowsScript],
   [
     "t-scratch",
     (thread) => idleScript(thread, [{ kind: "provider-setup", harness: "claude", state: "signed-out" }]),

@@ -127,7 +127,7 @@ const layoutChat = createChat({
     },
     { id: "layout-a2", metadata: at(7) },
   )
-  .user("List this project's pull requests that are waiting for review.", {
+  .user("List the pull requests of this Project that wait for my review.", {
     id: "layout-u3",
     metadata: at(30),
   })
@@ -337,7 +337,8 @@ const layoutChat = createChat({
 export const layoutScript: ThreadScript = {
   chat: layoutChat,
   openWith: 14,
-  shownTurns: 4,
+  // The fifth turn from the end is the message that the Trigger of Morning summary sent (WM-60).
+  shownTurns: 5,
   annotations: {
     "layout-u2": {
       contextChips: [
@@ -350,7 +351,7 @@ export const layoutScript: ThreadScript = {
       ],
     },
     "layout-a2": { workedMs: 182_000 },
-    "layout-u3": { automation: { trigger: "Weekdays at 9:00" } },
+    "layout-u3": { automation: { trigger: "Each weekday at 09:00", workflow: "Morning summary" } },
     "layout-a3": { workedMs: 41_000 },
     "layout-a1": { workedMs: 130_000 },
     "layout-a4": { workedMs: 96_000 },
