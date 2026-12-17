@@ -1,0 +1,36 @@
+docs/research/workflow-editor-prototype-catalog-composer.md
+  s_4961d99ef2f2f0::t_d118d96abbbe64 1-38,40-59
+  s_4961d99ef2f2f0::t_993997c127c20d 39
+docs/research/workflow-editor-prototype-catalog-page.md
+  s_4961d99ef2f2f0::t_1d2234f1ea058e 1-42
+docs/research/workflow-editor-prototype-catalog-text-and-agent.md
+  s_4961d99ef2f2f0::t_ee4186d136b849 1-34
+docs/research/workflow-editor-prototype-catalog-chat-and-import.md
+  s_4961d99ef2f2f0::t_5fc811cddab1ea 1-40
+docs/research/workflow-editor-prototype-catalog.md
+  s_4961d99ef2f2f0::t_b875392a10a5b9 1-39,42-63
+  s_4961d99ef2f2f0::t_993997c127c20d 40-41
+docs/research/workflow-editor-prototype-catalog-triggers.md
+  s_4961d99ef2f2f0::t_b75176b289ed0d 1-41
+docs/research/workflow-editor-prototype-catalog-decisions.md
+  s_4961d99ef2f2f0::t_993997c127c20d 41,45,47-49
+  s_4961d99ef2f2f0::t_a0f03f98bcf070 1-40,42-44,46
+docs/research/workflow-editor-prototype-catalog-open.md
+  s_4961d99ef2f2f0::t_58c4fe2382bb00 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b519eae114a16b8b5610a13ab8960ad88e375291",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
