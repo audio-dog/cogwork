@@ -19,6 +19,10 @@
   (an agent cannot take an offer), and ADR
   [0059](./0059-a-work-item-that-matches-has-an-owner-and-a-reason-and-a-park-has-one-meaning.md)
   (a Work item that waits has an owner and a reason).
+- **Amended on 2026-12-17** by [the resolution of the prototype ticket](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432),
+  with the maintainer. The Project file is `.cogwork/settings.jsonc`, not `.cogwork/settings.json`
+  (PF-01). The file is in Git, so its `$schema` key cannot be a path on one machine, and in a
+  `.json` file an editor then shows an error for a comment.
 - **Changes:** the glossary terms **Project file**, **Offer**, **Project action** and **Custom
   worktree command** are new. **Settings file** names the Project file. **Worktree setup** and
   **Workspace input** get a dated note.
