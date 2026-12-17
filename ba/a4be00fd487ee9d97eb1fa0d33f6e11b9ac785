@@ -1,0 +1,19 @@
+docs/research/cogwork-tool-endpoint-probes/codex/out/concurrent.log
+  s_61a1d5cf93681a::t_3b9a4234b801b8 1-10,15-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "baa4be00fd487ee9d97eb1fa0d33f6e11b9ac785",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
