@@ -1,0 +1,20 @@
+packages/engine/prototype/harness-interaction/harness-interaction-live.ts
+  s_d2ef3b01c3266c::t_087314ce354e9d 79-83,85-86
+  s_d2ef3b01c3266c::t_d3bcb11865e9dd 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4c6bed323f6cadb2abc5adbc16201af740fe11c",
+  "prompts": {},
+  "sessions": {
+    "s_d2ef3b01c3266c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "828866ec-2d51-4550-a8d8-a06de8c15cdb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
