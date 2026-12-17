@@ -1,0 +1,48 @@
+PASS a request with no token gets the HTTP status 401
+     {"status":401,"challenge":"Bearer error=\"invalid_token\""}
+PASS a request with an unknown token gets the HTTP status 401
+PASS a request with a token opens a session
+     {"protocolVersion":"2025-11-25","capabilities":{"logging":{},"tools":{"listChanged":true},"completions":{}},"serverInfo":{"name":"cogwork","version":"0.0.0"}}
+PASS one thread lists `result`, and one does not
+PASS one thread lists `ask-person`, and one does not
+     {"claude":["fail-with-retry","outside-write","result","thread-mark","thread-read","thread-start","wait-seconds"],"codex":["ask-person","fail-with-retry","outside-write","thread-mark","thread-read","thread-start","wait-seconds"]}
+PASS a Tool sends its annotations and its two schemas
+     {"name":"thread-read","description":"Read one thread of Cogwork. The result also names the thread that made this call.","inputSchema":{"type":"object","properties":{"thread":{"type":"string","description":"The id of the thread to read."}},"required":["thread"],"additionalProperties":false},"outputSchema":{"type":"object","properties":{"thread":{"type":"string"},"title":{"type":"string"},"calledBy":{"type":"string"}},"required":["thread","title","calledBy"],"additionalProperties":false},"annotations":{"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}}
+PASS a Tool with no input is in the list
+     {"type":"object","additionalProperties":false}
+PASS the handler gets the thread of the caller as a service
+     [{"content":[{"type":"text","text":"{\"thread\":\"thread-9\",\"title\":\"The title of thread-9\",\"calledBy\":\"thread-claude (claude)\"}"}],"structuredContent":{"thread":"thread-9","title":"The title of thread-9","calledBy":"thread-claude (claude)"},"isError":false},{"content":[{"type":"text","text":"{\"thread\":\"thread-9\",\"title\":\"The title of thread-9\",\"calledBy\":\"thread-codex (codex)\"}"}],"structuredContent":{"thread":"thread-9","title":"The title of thread-9","calledBy":"thread-codex (codex)"},"isError":false}]
+PASS a call of a Tool that the thread does not list does not run it
+     {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"{\"reason\":\"not-found\",\"cause\":\"This thread has no Tool with the name ask-person.\",\"reached\":\"The Tool did not run.\"}"}],"structuredContent":{"reason":"not-found","cause":"This thread has no Tool with the name ask-person.","reached":"The Tool did not run."},"isError":true}}
+PASS wrong input gives a result with isError on protocol 2025-11-25 (structured content: yes)
+     {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"},{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"structuredContent":{"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"},{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]},"isError":true}
+PASS wrong input gives a result with isError on protocol 2025-06-18 (structured content: yes)
+     {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"},{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"structuredContent":{"reason":"wrong-input","cause":"The input of thread-mark is not valid. Correct each issue and call the Tool again.","reached":"The Tool did not run.","issues":[{"path":["extra"],"message":"Expected no excess property"},{"path":["mark"],"message":"Expected \"wait\" | \"needs-person\" | \"none\""}]},"isError":true}
+PASS wrong input gives a result with isError on protocol 2025-03-26 (structured content: no)
+     {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"},{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+PASS wrong input gives a result with isError on protocol 2024-11-05 (structured content: no)
+     {"content":[{"type":"text","text":"{\"reason\":\"wrong-input\",\"cause\":\"The input of thread-mark is not valid. Correct each issue and call the Tool again.\",\"reached\":\"The Tool did not run.\",\"issues\":[{\"path\":[\"extra\"],\"message\":\"Expected no excess property\"},{\"path\":[\"mark\"],\"message\":\"Expected \\\"wait\\\" | \\\"needs-person\\\" | \\\"none\\\"\"}]}"}],"isError":true}
+PASS a Tool failure has the same content as text and as structured content
+     {"content":[{"type":"text","text":"{\"reason\":\"rate-limited\",\"cause\":\"GitHub refused the request: the rate limit of the installation is used up.\",\"reached\":\"Nothing changed. The pull request has no new comment.\",\"retryAfterSeconds\":120}"}],"structuredContent":{"reason":"rate-limited","cause":"GitHub refused the request: the rate limit of the installation is used up.","reached":"Nothing changed. The pull request has no new comment.","retryAfterSeconds":120},"isError":true}
+PASS a second call with the same call id gets the first result, and the Tool runs one time
+     {"first":{"started":"thread-1","startedBy":"thread-claude","threadsStarted":1},"second":{"started":"thread-1","startedBy":"thread-claude","threadsStarted":1},"started":["thread-1","thread-2"]}
+PASS two calls with the same call id at the same time, in two sessions of one thread, run the Tool one time
+PASS a call with a revoked token gets the HTTP status 401, and the Tool does not run
+     {"status":401,"started":["thread-1","thread-2","thread-3"]}
+
+The Tool host recorded 13 calls:
+  thread-claude thread-read ran ok=true protocol=2025-11-25 client=scripted-claude 0.0.0 callId=-
+  thread-codex thread-read ran ok=true protocol=2025-11-25 client=scripted-codex 0.0.0 callId=-
+  thread-claude ask-person not-listed ok=false protocol=2025-11-25 client=scripted-claude 0.0.0 callId=-
+  thread-claude thread-mark wrong-input ok=false protocol=2025-11-25 client=scripted-client 0.0.0 callId=-
+  thread-claude thread-mark wrong-input ok=false protocol=2025-06-18 client=scripted-client 0.0.0 callId=-
+  thread-claude thread-mark wrong-input ok=false protocol=2025-03-26 client=scripted-client 0.0.0 callId=-
+  thread-claude thread-mark wrong-input ok=false protocol=2024-11-05 client=scripted-client 0.0.0 callId=-
+  thread-claude fail-with-retry ran ok=false protocol=2025-11-25 client=scripted-claude 0.0.0 callId=-
+  thread-claude thread-start ran ok=true protocol=2025-11-25 client=scripted-claude 0.0.0 callId=toolu_scripted_1
+  thread-claude thread-start repeated ok=true protocol=2025-11-25 client=scripted-claude 0.0.0 callId=toolu_scripted_1
+  thread-claude thread-start ran ok=true protocol=2025-11-25 client=scripted-claude 0.0.0 callId=toolu_scripted_2
+  thread-codex thread-start ran ok=true protocol=2025-11-25 client=scripted-codex 0.0.0 callId=call_scripted_1
+  thread-codex thread-start repeated ok=true protocol=2025-11-25 client=scripted-client 0.0.0 callId=call_scripted_1
+
+Each check passed.
