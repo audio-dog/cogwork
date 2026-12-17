@@ -1,0 +1,173 @@
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-dialog.tsx
+  s_173b0ec30d9c7c::t_6547867c48fe62 1-458
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-hosts.tsx
+  s_173b0ec30d9c7c::t_7c4d9e0b537273 1-339
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-data.ts
+  s_173b0ec30d9c7c::t_6befff55d326ae 5-31
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-model.ts
+  s_173b0ec30d9c7c::t_a09ee5d90b90c9 272-273
+  s_173b0ec30d9c7c::t_09916ed4509221 1-271,274-342
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-add-dialog.tsx
+  s_173b0ec30d9c7c::t_e7a15abb01d150 1-401
+  s_173b0ec30d9c7c::t_51e86ed0ec0eea 402-413
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-data.ts
+  s_173b0ec30d9c7c::t_b2af26f28808f6 5,7-250
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-accounts.ts
+  s_173b0ec30d9c7c::t_fc849b4fd73154 1-268
+  s_173b0ec30d9c7c::t_0caa14f7374876 269-283
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-state.tsx
+  s_173b0ec30d9c7c::t_dca29718bfa738 1-114
+  s_173b0ec30d9c7c::t_e24536b1741c6e 115-116
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-additions.tsx
+  s_173b0ec30d9c7c::t_8a9f11a1f4aead 1-86
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-actions.tsx
+  s_173b0ec30d9c7c::t_166671c5be5974 1-245
+  s_173b0ec30d9c7c::t_1324b7ae9018b9 246-248
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-list.tsx
+  s_173b0ec30d9c7c::t_6e39547b247f0d 1-237
+  s_173b0ec30d9c7c::t_61404a9c5ff5a0 238-254
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-row.tsx
+  s_173b0ec30d9c7c::t_d10ed56bab025b 1-159
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-agents.tsx
+  s_173b0ec30d9c7c::t_9dbf6501851536 1-213
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-models.tsx
+  s_173b0ec30d9c7c::t_2c6dd8b14058f1 1-413
+  s_173b0ec30d9c7c::t_4ebf7fe09e879c 414-452
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-enabled.tsx
+  s_173b0ec30d9c7c::t_0f6e4c2550b038 1-249,252,254
+  s_173b0ec30d9c7c::t_af475fbf934c42 250-251,253,255-280
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-data.ts
+  s_173b0ec30d9c7c::t_434f27e08210c8 2,5-6,8-332
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-keys.ts
+  s_173b0ec30d9c7c::t_241abccd6ef1e0 1-164
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads.tsx
+  s_173b0ec30d9c7c::t_a3c3530cbfab60 2-13,16-53
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-runtime.tsx
+  s_173b0ec30d9c7c::t_dda5ed1bf2b47f 1-279
+  s_173b0ec30d9c7c::t_af6e760fb406b9 280
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-action-editor.tsx
+  s_173b0ec30d9c7c::t_1b763867460542 1-319
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-repositories.tsx
+  s_173b0ec30d9c7c::t_5e0517c9a50a4e 1-385
+  s_173b0ec30d9c7c::t_08b4b05b2d25fb 386-387
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects.tsx
+  s_173b0ec30d9c7c::t_c90f567b8ec274 2-294,297-313
+apps/desktop/src/renderer/src/components/settings-prototype-page-archive.tsx
+  s_173b0ec30d9c7c::t_6d287a934bfe19 2-189,192-249
+  s_173b0ec30d9c7c::t_8a5031955ae8b0 250-251
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-state.ts
+  s_173b0ec30d9c7c::t_54bf5db97754b0 1-150
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-icon.tsx
+  s_173b0ec30d9c7c::t_3c531c202d20fd 1-432
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-rows.tsx
+  s_173b0ec30d9c7c::t_44c37932f9662c 1-243
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-data.ts
+  s_173b0ec30d9c7c::t_39375726109c99 5-7,9-138
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-trackers.tsx
+  s_173b0ec30d9c7c::t_a9d90cdf2177b4 1-171
+  s_173b0ec30d9c7c::t_bf60aed9b1bc2d 172-173
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-snooze-data.ts
+  s_173b0ec30d9c7c::t_e2f60e8714a8c8 1-197
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-data.ts
+  s_173b0ec30d9c7c::t_69049b602175f7 5,7-140
+apps/desktop/src/renderer/src/components/settings-prototype-page-archive-data.ts
+  s_173b0ec30d9c7c::t_4b22d84608ae98 5-19,22-73
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-servers.tsx
+  s_173b0ec30d9c7c::t_5b9bc48586ed72 1-282
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-editor.tsx
+  s_173b0ec30d9c7c::t_d587ed05098fbe 1-233
+  s_173b0ec30d9c7c::t_8d176a38e614d4 234-246
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools.tsx
+  s_173b0ec30d9c7c::t_db5fb067a86062 2-24,27-98
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-snooze.tsx
+  s_173b0ec30d9c7c::t_638f57f86e0d41 1-308
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-sign-in.tsx
+  s_173b0ec30d9c7c::t_4ce9d9b262d803 1-266
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-form.ts
+  s_173b0ec30d9c7c::t_b5c1324e00351c 1-211
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-parts.tsx
+  s_173b0ec30d9c7c::t_9cd35b6330ad57 1-126
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses.tsx
+  s_173b0ec30d9c7c::t_05276ebee375c3 2-153,156-179
+  s_173b0ec30d9c7c::t_1e89988dcf0cc5 180-182
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-worktree-layout.tsx
+  s_173b0ec30d9c7c::t_81922fdfea21ad 1-262
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-color.tsx
+  s_173b0ec30d9c7c::t_d3e19f8ecbee4b 1-104
+apps/desktop/src/renderer/src/components/settings-prototype-data.ts
+  s_173b0ec30d9c7c::t_96c83ce0f9e97b 54,74
+apps/desktop/src/renderer/src/components/settings-prototype-page-about-data.ts
+  s_173b0ec30d9c7c::t_1c5d213f40109f 5-27
+apps/desktop/src/renderer/src/components/settings-prototype-page-about.tsx
+  s_173b0ec30d9c7c::t_37f6100833ddce 2-67,70-91
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-data.ts
+  s_173b0ec30d9c7c::t_ae16d6be7240b2 2,5-8,10-254
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-interface.tsx
+  s_173b0ec30d9c7c::t_08fb7dadec46fe 1-267
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows-data.ts
+  s_173b0ec30d9c7c::t_78b0e7e46d126d 1-218
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows-preview.tsx
+  s_173b0ec30d9c7c::t_411a678e6fa426 1-184
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows.tsx
+  s_173b0ec30d9c7c::t_0c31b71332cfdc 1-444
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-theme-data.ts
+  s_173b0ec30d9c7c::t_9374804f823c6d 1-197
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-themes.tsx
+  s_173b0ec30d9c7c::t_438923ff36e494 1-394
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-typography.tsx
+  s_173b0ec30d9c7c::t_176e9948d40302 1-226
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance.tsx
+  s_173b0ec30d9c7c::t_2a2fb65f555440 2-5,8-14
+apps/desktop/src/renderer/src/components/settings-prototype-page-chat-data.ts
+  s_173b0ec30d9c7c::t_d542fd16fb22b4 5,7-123
+apps/desktop/src/renderer/src/components/settings-prototype-page-chat.tsx
+  s_173b0ec30d9c7c::t_05934edf19db05 2-48,51-66
+apps/desktop/src/renderer/src/components/settings-prototype-page-diffs-data.ts
+  s_173b0ec30d9c7c::t_482bb16d2b2021 5-8,10-87
+apps/desktop/src/renderer/src/components/settings-prototype-page-diffs.tsx
+  s_173b0ec30d9c7c::t_f88286e995d3fc 2-66,69-79
+apps/desktop/src/renderer/src/components/settings-prototype-page-general-data.ts
+  s_173b0ec30d9c7c::t_7e0e1c65776dce 7,10,149-159
+apps/desktop/src/renderer/src/components/settings-prototype-page-general.tsx
+  s_173b0ec30d9c7c::t_13e76b7dc9f7f7 2,5
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-data.ts
+  s_173b0ec30d9c7c::t_d494769f81f31f 5-271
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-new-row.tsx
+  s_173b0ec30d9c7c::t_7d74edfee27e11 1-191
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-row.tsx
+  s_173b0ec30d9c7c::t_673386f6e03f64 1-299
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-rows.ts
+  s_173b0ec30d9c7c::t_905b103742cf57 1-281
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-when-editor.tsx
+  s_173b0ec30d9c7c::t_7d0f23349051ce 1-499
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-when.ts
+  s_173b0ec30d9c7c::t_3150001ccd3310 1-135
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings.tsx
+  s_173b0ec30d9c7c::t_c0089f995ce058 2-141,144-227
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control.tsx
+  s_173b0ec30d9c7c::t_a4a2dc6418e216 2-91,94-119
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees-cleanup.tsx
+  s_173b0ec30d9c7c::t_5326a8957d2394 1-190
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees-data.ts
+  s_173b0ec30d9c7c::t_fcf3f4a790459e 5-7,11-22,25-32,49,146,148,150,159
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees.tsx
+  s_173b0ec30d9c7c::t_b492e08208dfc6 3,8-14,60,77-78
+packages/scenarios/src/settings-prototype.scenario.mjs
+  s_173b0ec30d9c7c::t_3e4c717a0aa1a6 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "85b2ef2d365cc5c9c3083358856afbe8544351b8",
+  "prompts": {},
+  "sessions": {
+    "s_173b0ec30d9c7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05021602-0a95-4096-b783-e3eb7975648a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
