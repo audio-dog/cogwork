@@ -1,0 +1,5 @@
+{
+  "extends": "../../../configs/types/tsconfig.base.json",
+  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true, "erasableSyntaxOnly": true },
+  "include": ["endpoint/**/*.ts"]
+}
