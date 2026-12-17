@@ -1,0 +1,29 @@
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer.tsx
+  s_4961d99ef2f2f0::t_503bbf76fcbcd9 20,45,50-51,56-67,70-71,74-75,77-80,82
+  s_4961d99ef2f2f0::t_293ba1cd7a0f1b 7,52-55
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-mentions.ts
+  s_4961d99ef2f2f0::t_503bbf76fcbcd9 2-3
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-prompt.ts
+  s_4961d99ef2f2f0::t_64bd17a7f9d874 1-197
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-context.ts
+  s_4961d99ef2f2f0::t_58c1eca3f8fe9b 6,55-58,165-166,184-217,219,221-238,242
+  s_4961d99ef2f2f0::t_2e5b98c4c9df9e 59,218,220
+  s_4961d99ef2f2f0::t_503bbf76fcbcd9 15-20,31-42,67,86-100,113,121-124,127-128,134,246
+  s_4961d99ef2f2f0::t_92a95283504ac9 144-147,150,153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7b301f228f513f5ee6de0d491a7bcb298f2f126f",
+  "prompts": {},
+  "sessions": {
+    "s_4961d99ef2f2f0": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2a04bdb9-9e65-4e39-8ecf-297c1485d388",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
