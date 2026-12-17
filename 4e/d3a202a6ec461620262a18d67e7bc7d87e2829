@@ -1,0 +1,90 @@
+docs/research/cogwork-tool-endpoint-probes/claude/out/concurrent.log
+  s_61a1d5cf93681a::t_3b9a4234b801b8 1,4-23,30
+  s_61a1d5cf93681a::t_c604ce45369420 3,24-29,31
+  s_61a1d5cf93681a::t_94adbf60bb4dd7 2
+docs/research/cogwork-tool-endpoint-probes/claude/out/C9.log
+  s_61a1d5cf93681a::t_eee41d63c90c87 20-116
+  s_61a1d5cf93681a::t_3b4e8a4306c2a4 121-149
+  s_61a1d5cf93681a::t_af69ff0124880f 1-19,117-120
+docs/research/cogwork-tool-endpoint-probes/claude/FINDINGS-edges.md
+  s_61a1d5cf93681a::t_a21f345e8aa96c 4,8-9,19,29-31,34,37-47,49-51,53-54,62-64,74,77
+  s_61a1d5cf93681a::t_5a5085df7887b6 17
+  s_61a1d5cf93681a::t_91f3cd79c95c30 16,27,32-33,35-36,48,52,55-61,69-73,75-76,78
+  s_61a1d5cf93681a::t_9b86fd9af09715 20-24,28
+docs/research/cogwork-tool-endpoint-probes/claude/FINDINGS.md
+  s_61a1d5cf93681a::t_c8d3ba1b12c266 73-78,151,166-169
+  s_61a1d5cf93681a::t_78d278e58ed542 24-38,44-46,49-51,80,82,96-97,99,101-112,114,126,130,133-135,189-193
+  s_61a1d5cf93681a::t_5a5085df7887b6 113,115-125
+  s_61a1d5cf93681a::t_ec4c02fcd8a4e4 136
+  s_61a1d5cf93681a::t_9b86fd9af09715 55-69,84-94,139,186-188
+docs/research/cogwork-tool-endpoint-probes/claude/FINDINGS-permission.md
+  s_61a1d5cf93681a::t_4e656b2c368094 23,35-36
+  s_61a1d5cf93681a::t_b695cd6c7fddcf 1-22,24-34,37-41,45-55,64-65,67-87
+  s_61a1d5cf93681a::t_a21f345e8aa96c 42-44
+  s_61a1d5cf93681a::t_9b86fd9af09715 56-63
+  s_61a1d5cf93681a::t_5a5085df7887b6 66
+docs/research/cogwork-tool-endpoint-probes/claude/out/C6.log
+  s_61a1d5cf93681a::t_546b0b8256b3bf 1-52
+docs/research/cogwork-tool-endpoint-probes/claude/out/C5-number-as-string.log
+  s_61a1d5cf93681a::t_ade4da33813668 1-116
+docs/research/cogwork-tool-endpoint-probes/claude/out/C7.log
+  s_61a1d5cf93681a::t_2ff90ce122cbad 2,373
+  s_61a1d5cf93681a::t_a2afff6fa6a164 108,273,278,306,310,359,411,448,452,484
+  s_61a1d5cf93681a::t_cb8f9f388f1b6a 1,3-107,109-269,271-272,274-277,279-289,291-305,307-309,311-340,342,344-346,348-358,360-372,374-406,408-410,412-447,449-451,453-483,485-619
+  s_61a1d5cf93681a::t_7642f124d9cd4a 290,341,407
+  s_61a1d5cf93681a::t_dba774ee48e5af 270,343,347
+docs/research/cogwork-tool-endpoint-probes/claude/FINDINGS-reach.md
+  s_61a1d5cf93681a::t_ec4c02fcd8a4e4 112
+  s_61a1d5cf93681a::t_18ffb58ead2755 4,8,10,23,26,28-35,41,43,45-58,64,69,71-73,77-80,90-97,99,101,105,107-111,114-127,131-135,139-141,144-156
+  s_61a1d5cf93681a::t_5a5085df7887b6 60-63,65,128-130
+  s_61a1d5cf93681a::t_b442230efd49a6 142-143
+  s_61a1d5cf93681a::t_c8d3ba1b12c266 83-87
+  s_61a1d5cf93681a::t_20934419302ce4 59
+docs/research/cogwork-tool-endpoint-probes/claude/out/C3.log
+  s_61a1d5cf93681a::t_c93cdc686eecf3 1,3-40,48,55-56,63-113
+  s_61a1d5cf93681a::t_546b0b8256b3bf 2,41-47,49-54,57-62
+docs/research/cogwork-tool-endpoint-probes/claude/out/C5.log
+  s_61a1d5cf93681a::t_dba774ee48e5af 5-6,14,43-44,46
+  s_61a1d5cf93681a::t_ade4da33813668 1,3,7,13,15-42,45,47-115
+  s_61a1d5cf93681a::t_546b0b8256b3bf 2
+docs/research/cogwork-tool-endpoint-probes/claude/out/C8.log
+  s_61a1d5cf93681a::t_c93cdc686eecf3 1,4-19,21-32,34-49
+  s_61a1d5cf93681a::t_546b0b8256b3bf 2-3,20,33
+docs/research/cogwork-tool-endpoint-probes/claude/out/C5-ambiguous.log
+  s_61a1d5cf93681a::t_7cf79b9bd1b66d 1-83
+docs/research/cogwork-tool-endpoint-probes/claude/out/C10.log
+  s_61a1d5cf93681a::t_22514d7cb4aaeb 2
+  s_61a1d5cf93681a::t_cb8f9f388f1b6a 1,3-269
+docs/research/cogwork-tool-endpoint-probes/claude/out/C2.log
+  s_61a1d5cf93681a::t_546b0b8256b3bf 1-113
+docs/research/cogwork-tool-endpoint-probes/claude/out/C1.log
+  s_61a1d5cf93681a::t_0e007ce16176a8 2,18
+  s_61a1d5cf93681a::t_de90d86e10b15d 1,3-17,19-81
+docs/research/cogwork-tool-endpoint-probes/claude/out/C11.log
+  s_61a1d5cf93681a::t_546b0b8256b3bf 1-31
+docs/research/cogwork-tool-endpoint-probes/claude/FINDINGS-call.md
+  s_61a1d5cf93681a::t_e9c02fce6f4052 21,50-65,67-71,73-76,112,130,132-133,143-146
+  s_61a1d5cf93681a::t_3de150137c08fe 113
+  s_61a1d5cf93681a::t_5a5085df7887b6 160
+  s_61a1d5cf93681a::t_95456271bc7841 1,4-5,14-17,23-26,30-32,36-45,66,80,82,86-88,92-95,97,101,103,106,109-111,114-124,128,134-137,141,147-150,153-159,161-166,170-172,176,178-179,195-206
+  s_61a1d5cf93681a::t_9b86fd9af09715 72
+  s_61a1d5cf93681a::t_c8d3ba1b12c266 138
+docs/research/cogwork-tool-endpoint-probes/claude/out/C4.log
+  s_61a1d5cf93681a::t_546b0b8256b3bf 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ed3a202a6ec461620262a18d67e7bc7d87e2829",
+  "prompts": {},
+  "sessions": {
+    "s_61a1d5cf93681a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "421f82fb-b87d-4152-a5b1-cc589bd80bb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
