@@ -1,0 +1,39 @@
+docs/research/checkpoint-rewind-probes/README.md
+  s_0f7b9be8820f77::t_bffc89f21358e7 1-91
+docs/research/checkpoint-rewind-probes/git/checkpoint.ts
+  s_0f7b9be8820f77::t_1b38683637f5e8 1-244
+docs/research/checkpoint-rewind-probes/.gitignore
+  s_0f7b9be8820f77::t_0da13ae07dde86 1-8
+docs/research/checkpoint-rewind-probes/git/checkpoint-authored-paths.ts
+  s_0f7b9be8820f77::t_ef239d3047b826 1-78
+docs/research/checkpoint-rewind-probes/git/checkpoint-folder.ts
+  s_0f7b9be8820f77::t_38bd9258c035f4 1-88
+docs/research/checkpoint-rewind-probes/git/checkpoint-git.ts
+  s_0f7b9be8820f77::t_dcaf51e5aebf8b 1-69
+docs/research/checkpoint-rewind-probes/git/checkpoint-numstat.ts
+  s_0f7b9be8820f77::t_c426b69a54d122 1-39
+docs/research/checkpoint-rewind-probes/git/checkpoint-promise.ts
+  s_0f7b9be8820f77::t_c4172a58bfb08d 1-31
+docs/research/checkpoint-rewind-probes/git/node-fs.ts
+  s_0f7b9be8820f77::t_7e307cbb2998c3 1-25
+docs/research/checkpoint-rewind-probes/git/revert-rule.ts
+  s_0f7b9be8820f77::t_b7bc894fd519b4 1-53
+docs/research/checkpoint-rewind-probes/git/tsconfig.json
+  s_0f7b9be8820f77::t_67f53902905554 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4aa33e52935ff7a37f53498b5c0147567cf18a6a",
+  "prompts": {},
+  "sessions": {
+    "s_0f7b9be8820f77": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "67239f55-1330-4230-97ff-322eeabfdabe",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
