@@ -1,0 +1,181 @@
+docs/research/settings-pages-catalog-harnesses-audit-additions.md
+  s_173b0ec30d9c7c::t_09c349b5788afd 1-80
+docs/research/settings-pages-catalog-projects-files-danger.md
+  s_173b0ec30d9c7c::t_452583a33bbbfa 1-38
+docs/research/settings-pages-catalog-appearance-sidebar-rows.md
+  s_173b0ec30d9c7c::t_f11145a55b8b82 1-69
+  s_173b0ec30d9c7c::t_761e106998ca8c 70
+docs/research/settings-pages-catalog-source-control.md
+  s_173b0ec30d9c7c::t_2be65a4fe3a8b2 1-66
+  s_173b0ec30d9c7c::t_3a922701ad7feb 67
+docs/research/settings-pages-catalog-threads.md
+  s_173b0ec30d9c7c::t_aa5007126ac013 1-79
+docs/research/settings-pages-catalog-source-control-issue-trackers.md
+  s_173b0ec30d9c7c::t_7143c1f2580329 1-42
+docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md
+  s_173b0ec30d9c7c::t_012c5f10fc32c0 1-31
+docs/research/settings-pages-catalog-appearance-themes.md
+  s_173b0ec30d9c7c::t_c6351cd55563c7 1-53
+docs/research/settings-pages-catalog-worktrees-cleanup.md
+  s_173b0ec30d9c7c::t_dd6d499cca88a7 1-46
+docs/research/settings-pages-catalog-threads-audit-additions.md
+  s_173b0ec30d9c7c::t_fb6c10f98beeee 1-53
+docs/research/settings-pages-catalog-projects-audit-additions.md
+  s_173b0ec30d9c7c::t_e8accdef0bc42e 1-70
+docs/research/settings-pages-catalog-harnesses.md
+  s_173b0ec30d9c7c::t_6d0272cb56d648 1-76
+  s_173b0ec30d9c7c::t_ffa3ef17df0dbf 77-78
+docs/research/settings-pages-catalog-keybindings-file-rules.md
+  s_173b0ec30d9c7c::t_a3ae75a952716b 1-65
+docs/research/settings-pages-catalog-projects-build-notes.md
+  s_173b0ec30d9c7c::t_8048e10a91087c 1-40
+docs/research/settings-pages-catalog-model-picker.md
+  s_173b0ec30d9c7c::t_fe3bb6f7b55d19 1-122
+  s_173b0ec30d9c7c::t_5f4edb506cc390 123-124
+docs/research/settings-pages-catalog-threads-auto-settle-text-generation.md
+  s_173b0ec30d9c7c::t_9376352d8a2f89 1-41
+docs/research/settings-pages-catalog-keybindings-when.md
+  s_173b0ec30d9c7c::t_0fbca2e79ad61b 1-44
+docs/research/settings-pages-catalog-projects-action-editor.md
+  s_173b0ec30d9c7c::t_39d8949ccc2975 1-49
+docs/research/settings-pages-catalog-harnesses-sign-in.md
+  s_173b0ec30d9c7c::t_f8c54d455dfc3f 1-58
+docs/research/settings-pages-catalog-chat-diffs.md
+  s_173b0ec30d9c7c::t_2bde427e70c253 1,3,7-12,16-17,20-26,30-34,38-42,46-49,53-54,57-66,70-88,94-98,102,104-108
+  s_173b0ec30d9c7c::t_e075030fd7fe6e 109-110,112-116
+docs/research/settings-pages-catalog-keybindings-rows.md
+  s_173b0ec30d9c7c::t_121f8b80cca92d 1-90
+docs/research/settings-pages-catalog-harnesses-models.md
+  s_173b0ec30d9c7c::t_650a97002025ca 1-68
+docs/research/settings-pages-catalog-source-control-build-notes.md
+  s_173b0ec30d9c7c::t_b4ec81f5bd61b3 1-93
+docs/research/settings-pages-catalog-appearance-custom-themes.md
+  s_173b0ec30d9c7c::t_f9f2a31f9e3684 1-60
+docs/research/settings-pages-catalog-projects-icon-dialogs.md
+  s_173b0ec30d9c7c::t_2877e19b7efe00 1-49
+docs/research/settings-pages-catalog-appearance-typography.md
+  s_173b0ec30d9c7c::t_fe5b74459441a8 1-51
+docs/research/settings-pages-catalog-worktrees.md
+  s_173b0ec30d9c7c::t_11e6736c8679e1 1-101
+  s_173b0ec30d9c7c::t_3c4be8b65fb11c 102-104
+docs/research/settings-pages-catalog-appearance-interface.md
+  s_173b0ec30d9c7c::t_803031d526bec0 1-63
+docs/research/settings-pages-catalog-harnesses-notes.md
+  s_173b0ec30d9c7c::t_9a3281f0e29d31 1-81
+docs/research/settings-pages-catalog-projects-worktree-layout.md
+  s_173b0ec30d9c7c::t_99ea25acb78c73 1-56
+  s_173b0ec30d9c7c::t_59a566f68071b6 57-66
+docs/research/settings-pages-catalog-projects-repositories.md
+  s_173b0ec30d9c7c::t_53dcdee849fb94 1-53
+docs/research/settings-pages-catalog-keybindings-build.md
+  s_173b0ec30d9c7c::t_f36e47905e18de 1-56
+docs/research/settings-pages-catalog-threads-notes.md
+  s_173b0ec30d9c7c::t_23586a7668ba22 1-91
+  s_173b0ec30d9c7c::t_d255d10263e990 92-96
+docs/research/settings-pages-catalog-general.md
+  s_173b0ec30d9c7c::t_ea5d75b6431bc2 1-90
+docs/research/settings-pages-catalog-harnesses-decisions.md
+  s_173b0ec30d9c7c::t_519e4260769c6f 1-96
+  s_173b0ec30d9c7c::t_c9ed9b149dc67e 97-98
+docs/research/settings-pages-catalog-projects-notes.md
+  s_173b0ec30d9c7c::t_35d052645717a9 1-72
+  s_173b0ec30d9c7c::t_7e83a0accb5cd3 73-81
+docs/research/settings-pages-catalog-projects.md
+  s_173b0ec30d9c7c::t_2b8cedeabd1273 1-77
+  s_173b0ec30d9c7c::t_2614087cc3fd84 78-79
+docs/research/settings-pages-catalog-appearance.md
+  s_173b0ec30d9c7c::t_4c1534eb2398df 1-54
+docs/research/settings-pages-catalog-threads-snooze.md
+  s_173b0ec30d9c7c::t_4d75ae40bca7a7 1-37
+docs/research/settings-pages-catalog-harnesses-editor.md
+  s_173b0ec30d9c7c::t_7004851d9c240f 1-87
+docs/research/settings-pages-catalog-keybindings.md
+  s_173b0ec30d9c7c::t_88af7587dc0341 1-101
+  s_173b0ec30d9c7c::t_bfcfc327bcbf38 102-104
+docs/research/settings-pages-catalog-harnesses-add-dialog.md
+  s_173b0ec30d9c7c::t_631293fab27419 1-85
+docs/research/settings-pages-catalog-harnesses-runtime.md
+  s_173b0ec30d9c7c::t_6d389e088e3434 1-52
+docs/research/settings-pages-catalog-keybindings-audit-additions.md
+  s_173b0ec30d9c7c::t_a1eef56af41b7e 1-64
+docs/research/settings-pages-catalog-source-control-github-host.md
+  s_173b0ec30d9c7c::t_61fe04cd7e8267 1-54
+docs/research/settings-pages-catalog-archive.md
+  s_173b0ec30d9c7c::t_beae8bd10e3170 1-66
+docs/research/settings-pages-catalog-projects-actions.md
+  s_173b0ec30d9c7c::t_4788dc836e1320 1-60
+docs/research/settings-pages-catalog-harnesses-list.md
+  s_173b0ec30d9c7c::t_cdfde9104fe055 1-56
+docs/research/settings-pages-catalog-about.md
+  s_173b0ec30d9c7c::t_f10de4edaf4dd2 1-92
+docs/research/settings-pages-catalog-appearance-decisions.md
+  s_173b0ec30d9c7c::t_20c5251518f867 1-56
+docs/research/settings-pages-catalog-archive-notes.md
+  s_173b0ec30d9c7c::t_9b9d3e5ec90f89 1-60
+docs/research/settings-pages-catalog-definitions-2.md
+  s_173b0ec30d9c7c::t_299221809be292 1-91
+docs/research/settings-pages-catalog-definitions.md
+  s_173b0ec30d9c7c::t_07cabfdcc7535f 1,3,5,7-11,13,15,17-32,34-57,59-64,67,69,71-75,78,80,82-87,90,92,94-113
+docs/research/settings-pages-catalog-frame-audit-additions.md
+  s_173b0ec30d9c7c::t_334c3743f30358 1-36
+docs/research/settings-pages-catalog-frame-notes.md
+  s_173b0ec30d9c7c::t_7f44c3ed63ad46 1,3,5,7-43,49-66,70,72-78,80-81,84-89,92-115,119-121
+docs/research/settings-pages-catalog-frame-problems.md
+  s_173b0ec30d9c7c::t_cdd79fcd03ebaa 1-57
+docs/research/settings-pages-catalog-frame-reset.md
+  s_173b0ec30d9c7c::t_fbb799f324c190 1-47
+docs/research/settings-pages-catalog-frame-rows.md
+  s_173b0ec30d9c7c::t_930d662808fcf3 1-56
+docs/research/settings-pages-catalog-frame-search.md
+  s_173b0ec30d9c7c::t_a2a48746cd0625 1-52
+docs/research/settings-pages-catalog-frame-words.md
+  s_173b0ec30d9c7c::t_decf1b26799d73 1-73
+docs/research/settings-pages-catalog-frame.md
+  s_173b0ec30d9c7c::t_8ee06a863fa064 1-78
+docs/research/settings-pages-catalog-general-notes.md
+  s_173b0ec30d9c7c::t_3ec7580d8c8d50 1-71
+docs/research/settings-pages-catalog-keybindings-commands.md
+  s_173b0ec30d9c7c::t_8cc0c880650cd4 1,3,5,7-9,11-15,17,19-29,31-60,62-64,66-67,69,71-140
+docs/research/settings-pages-catalog-keybindings-decisions.md
+  s_173b0ec30d9c7c::t_1b0fb076a3aa65 1,3,5,11-33,37,41-42,45-84,86,88,90-99
+docs/research/settings-pages-catalog-keybindings-new-row.md
+  s_173b0ec30d9c7c::t_3ada8e60afaca4 1-64
+docs/research/settings-pages-catalog-model-picker-audit-additions.md
+  s_173b0ec30d9c7c::t_e15ce46ac260ed 1-58
+docs/research/settings-pages-catalog-source-control-audit-additions.md
+  s_173b0ec30d9c7c::t_41269b214e9535 1-51
+docs/research/settings-pages-catalog-tools-build-notes.md
+  s_173b0ec30d9c7c::t_556a2a1a85f1dc 1-40,46-61,65,67,70-71,73,75-79,81,83,85-88,91-104
+docs/research/settings-pages-catalog-tools-found-in-your-agents.md
+  s_173b0ec30d9c7c::t_772b9bd2ec49de 1-53
+docs/research/settings-pages-catalog-tools-server-dialog-validation.md
+  s_173b0ec30d9c7c::t_6ac14fa49fea47 1-33
+docs/research/settings-pages-catalog-tools-server-dialog.md
+  s_173b0ec30d9c7c::t_5648aaa3b42b98 1-47
+docs/research/settings-pages-catalog-tools-server-row-actions.md
+  s_173b0ec30d9c7c::t_70fa2f04bc4f34 1-46
+docs/research/settings-pages-catalog-tools.md
+  s_173b0ec30d9c7c::t_b57f64ea3c22f4 1-75
+docs/research/settings-pages-catalog-worktrees-audit-additions.md
+  s_173b0ec30d9c7c::t_60d605eef377e7 1-57
+docs/research/settings-pages-catalog-worktrees-build-notes.md
+  s_173b0ec30d9c7c::t_76c3459d63a9ee 1-70
+docs/research/settings-pages-catalog.md
+  s_173b0ec30d9c7c::t_3cfe533e4a416a 1,3,5,7,9,11,13-17,19-41,45-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "86209cc5c666a1f88d81d51665d3361b56ede37f",
+  "prompts": {},
+  "sessions": {
+    "s_173b0ec30d9c7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05021602-0a95-4096-b783-e3eb7975648a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
