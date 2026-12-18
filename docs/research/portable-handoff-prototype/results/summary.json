@@ -3,25 +3,22 @@
     "script": "claude-native",
     "id": "10-claude-lost",
     "pass": true,
-    "blockedByTheSpendLimit": true,
-    "seconds": 10.6,
-    "note": "resume of the removed file: Claude Code returned an error result: No conversation found with session ID: 981d9541-cde1-4534-867f-0208d34991a1; the new Session knows the fact: BLOCKED by the spend limit"
+    "seconds": 4.3,
+    "note": "resume of the removed file: Claude Code returned an error result: No conversation found with session ID: a21ab6ef-bf3a-487f-a945-25b5833cc05c; the new Session knows the fact: true"
   },
   {
     "script": "claude-native",
     "id": "12-claude-fork",
     "pass": true,
-    "blockedByTheSpendLimit": true,
-    "seconds": 22.6,
-    "note": "the fork holds {\"one\":true,\"two\":true,\"three\":false} in 4 of 6 messages; the agent of the fork knows: BLOCKED by the spend limit"
+    "seconds": 7.4,
+    "note": "the fork holds {\"one\":true,\"two\":true,\"three\":false} in 4 of 6 messages; the agent of the fork knows: {\"one\":true,\"two\":true,\"three\":false}"
   },
   {
     "script": "claude-native",
     "id": "5-claude-slash-command",
     "pass": true,
-    "blockedByTheSpendLimit": true,
-    "seconds": 9,
-    "note": "the command alone ran as a command: true; after a handoff it went to the model: true; the next turn knows the fact: BLOCKED by the spend limit"
+    "seconds": 4.9,
+    "note": "the command alone ran as a command: true; after a handoff it went to the model: true; the next turn knows the fact: true"
   },
   {
     "script": "codex-native",
@@ -74,10 +71,24 @@
   },
   {
     "script": "delivery",
+    "id": "13-claude-code",
+    "pass": true,
+    "seconds": 5.3,
+    "note": "knows fact one true, fact two true, the later fact false"
+  },
+  {
+    "script": "delivery",
     "id": "13-cursor",
     "pass": true,
     "seconds": 13.5,
     "note": "knows fact one true, fact two true, the later fact false"
+  },
+  {
+    "script": "delivery",
+    "id": "15-claude-code-handoff",
+    "pass": true,
+    "seconds": 8.7,
+    "note": "answersTheQuestion true, knowsLaterActivity true, namesNextStep true, didNotContinueTheTask true, changedNothing true"
   },
   {
     "script": "delivery",
@@ -95,9 +106,23 @@
   },
   {
     "script": "delivery",
+    "id": "4-claude-code-to-codex",
+    "pass": true,
+    "seconds": 20.6,
+    "note": "case 4 pass, case 9 pass, case 4b pass"
+  },
+  {
+    "script": "delivery",
     "id": "4-codex-to-cursor",
     "pass": true,
     "seconds": 33.5,
+    "note": "case 4 pass, case 9 pass, case 4b pass"
+  },
+  {
+    "script": "delivery",
+    "id": "4-cursor-to-claude-code",
+    "pass": true,
+    "seconds": 21,
     "note": "case 4 pass, case 9 pass, case 4b pass"
   },
   {
@@ -128,6 +153,20 @@
   },
   {
     "script": "thread-read",
+    "id": "16-claude-code",
+    "pass": true,
+    "seconds": 19.2,
+    "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "thread-read",
+    "id": "16-codex",
+    "pass": false,
+    "seconds": 47.7,
+    "note": "oneItem FAIL, longItemInParts FAIL, range FAIL, search FAIL, image FAIL"
+  },
+  {
+    "script": "thread-read",
     "id": "16-codex-approve",
     "pass": true,
     "seconds": 62.3,
@@ -142,13 +181,6 @@
   },
   {
     "script": "thread-read",
-    "id": "16-codex",
-    "pass": false,
-    "seconds": 47.7,
-    "note": "oneItem FAIL, longItemInParts FAIL, range FAIL, search FAIL, image FAIL"
-  },
-  {
-    "script": "thread-read",
     "id": "16-cursor-custom",
     "pass": true,
     "seconds": 36.9,
@@ -160,6 +192,13 @@
     "pass": true,
     "seconds": 37.7,
     "note": "oneItem pass, longItemInParts pass, range pass, search pass, image pass"
+  },
+  {
+    "script": "tokens",
+    "id": "8-claude-code",
+    "pass": true,
+    "seconds": 2.9,
+    "note": "handoff 63933 bytes (49 items went, 191 stayed); the first turn used 15467 tokens alone and 39661 with the handoff: 24194 tokens for the handoff, 2.64 bytes for each token"
   },
   {
     "script": "tokens",
