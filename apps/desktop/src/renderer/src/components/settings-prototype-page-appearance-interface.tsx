@@ -18,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cogwork/ui/components/select";
+import { Slider } from "@cogwork/ui/components/slider";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine } from "@remixicon/react";
 import { type CSSProperties, useState } from "react";
@@ -57,16 +58,15 @@ function SliderControl({
         {value}
         {suffix}
       </output>
-      <input
+      <Slider
         aria-label={setting.definition.ariaLabel ?? setting.definition.title}
-        className="h-1 min-w-0 flex-1 cursor-pointer accent-primary"
+        className="min-w-0 flex-1"
         id={inputId}
         max={control.maximum}
         min={control.minimum}
-        onChange={(event) => setting.set(Number(event.currentTarget.value))}
+        onValueChange={(next) => setting.set(Number([next].flat()[0]))}
         step={step}
-        type="range"
-        value={value}
+        value={[value]}
       />
     </div>
   );
