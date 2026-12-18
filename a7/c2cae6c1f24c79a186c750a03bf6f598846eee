@@ -1,0 +1,23 @@
+.github/workflows/pull-request.yml
+  s_46ebc51f12b6ba::t_a0ca18bb56544f 156-157
+AGENTS.md
+  s_46ebc51f12b6ba::t_26141e0ce032e1 32-34
+packages/decisions/AGENTS.md
+  s_46ebc51f12b6ba::t_36e1307d0cb491 7-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a7c2cae6c1f24c79a186c750a03bf6f598846eee",
+  "prompts": {},
+  "sessions": {
+    "s_46ebc51f12b6ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf907398-78a9-4040-bf6e-027fba062873",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
