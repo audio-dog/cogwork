@@ -5,6 +5,8 @@
 // The Definitions tab of its Workflows page is the Workflow editor prototype (wayfinder ticket
 // #1536). The search params hold the place: `surface`, `editor` (the variant) and `workflow` (the
 // id), for example `/layout-prototype?surface=workflows&editor=B&workflow=review`.
+// Wayfinder ticket #1755 adds `layout`: the variant of the place of the Workflows and the Runs in
+// the main layout (A, B or C), and the surface `runs`.
 // Delete this route with components/layout-prototype*.{ts,tsx,css}, store/layout-prototype*.ts,
 // components/workflow-editor-prototype*.{ts,tsx}, store/workflow-editor-prototype*.ts,
 // components/prototype-switcher.tsx, and the dependencies `@shadcn/helpers`, `@tanstack/ai-client`,
@@ -23,7 +25,10 @@ import { WorkflowEditorProvider } from "../components/workflow-editor-prototype-
 // the default for a value that it does not know (`surfaceOf`, `editorVariantOf`).
 const PrototypeSearch = Schema.Struct({
   surface: Schema.optionalKey(
-    Schema.Literals(["chat", "workflows"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+    Schema.Literals(["chat", "workflows", "runs"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+  ),
+  layout: Schema.optionalKey(
+    Schema.Literals(["A", "B", "C"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
   ),
   editor: Schema.optionalKey(
     Schema.Literals(["A", "B", "C", "D"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),

@@ -17,40 +17,9 @@ import { RiAlarmWarningLine, RiPlayLine } from "@remixicon/react";
 import { useChatSession } from "./layout-prototype-chat-context";
 import { useAddedNotices } from "./layout-prototype-chat-provider";
 import type { NoticeKind } from "./layout-prototype-chat-scripts";
+import { LayoutCycler, PlaceNotes } from "./layout-prototype-runs-bar";
 import { ToolCallVisibilityMenu } from "./layout-prototype-work-log";
-import { PrototypeNotes, PrototypeSwitcher } from "./prototype-switcher";
-
-function NoteRow({ label, children }: { label: string; children: string }) {
-  return (
-    <div className="grid grid-cols-[6.5rem_1fr] gap-2 text-sm">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd>{children}</dd>
-    </div>
-  );
-}
-
-function LayoutNotes() {
-  return (
-    <PrototypeNotes title="Chat shell, Workflows page">
-      <dl className="flex flex-col gap-2">
-        <NoteRow label="Runs">
-          In the main view, where a person finds them with filters. This prototype does not show them yet.
-        </NoteRow>
-        <NoteRow label="Workflows">A page with only the Workflows and their editor.</NoteRow>
-        <NoteRow label="Side panel">
-          Belongs to the thread. The controls are at the right of the header, and the tabs are at the top.
-        </NoteRow>
-        <NoteRow label="Activity tab">
-          It goes. The thread of a Run is the record of its work (CM-52).
-        </NoteRow>
-        <NoteRow label="Sidebar">
-          The row of t3code above the list, with one more button for the view. The view groups the threads by
-          status, by Project (TH-14) or by worktree (TH-47).
-        </NoteRow>
-      </dl>
-    </PrototypeNotes>
-  );
-}
+import { PrototypeSwitcher } from "./prototype-switcher";
 
 const noticeLabels: ReadonlyArray<{ readonly kind: NoticeKind; readonly label: string }> = [
   { kind: "error", label: "Error" },
@@ -111,10 +80,11 @@ function PlayNextTurn() {
 export function ChatPrototypeBar() {
   return (
     <PrototypeSwitcher>
+      <LayoutCycler />
       <PlayNextTurn />
       <NoticesMenu />
       <ToolCallVisibilityMenu />
-      <LayoutNotes />
+      <PlaceNotes />
     </PrototypeSwitcher>
   );
 }

@@ -68,7 +68,7 @@ function NoOpenThreads({ hasShelved }: { hasShelved: boolean }) {
 }
 
 /** CM-A3: the sidebar holds the chat threads, and the thread of a Run in which a person took part. */
-const isOfThePerson = (thread: Thread) => !thread.run || thread.run.personTookPart;
+export const isOfThePerson = (thread: Thread) => !thread.run || thread.run.personTookPart;
 
 /**
  * The thread list. The shelves are at the bottom of the list, and they scroll with it. A shelf, a
@@ -77,10 +77,12 @@ const isOfThePerson = (thread: Thread) => !thread.run || thread.run.personTookPa
  * The list fades at an edge when it has more rows in that direction, as the sidebar of t3code
  * (`scrollFade` with a size of 0.75rem). The fade goes while the keyboard focus is in the list, so
  * that it does not cut a focus ring.
+ *
+ * `holds` says which threads the list has. Wayfinder ticket #1755 gives a different rule in variant B.
  */
-export function ThreadList() {
+export function ThreadList({ holds = isOfThePerson }: { holds?: (thread: Thread) => boolean }) {
   const { state, meta } = usePrototype();
-  const visible = meta.threads.filter(isOfThePerson).filter(inProjectScope(state.projectScope));
+  const visible = meta.threads.filter(holds).filter(inProjectScope(state.projectScope));
   const sections = sidebarSections(state.groupBy, visible, { twoLineRows: state.twoLineRows });
   return (
     <SidebarContent
