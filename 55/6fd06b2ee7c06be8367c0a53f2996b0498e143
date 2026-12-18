@@ -1,0 +1,61 @@
+packages/engine/prototype/harness-interaction/recordings/codex-case-ht1.ndjson
+  s_b648c89cbeeeb0::t_9687f3b1dc389f 2,4-25
+  s_b648c89cbeeeb0::t_fa4e9fd1fb7672 1
+  s_b648c89cbeeeb0::t_ad75a79352ca5d 3
+packages/engine/prototype/harness-interaction/cases-record.ts
+  s_b648c89cbeeeb0::t_11b0b1c37ea1e1 7,12
+  s_b648c89cbeeeb0::t_a64aef6329135f 1-6,8-11,13-23
+packages/engine/prototype/harness-interaction/recordings.ts
+  s_b648c89cbeeeb0::t_fa929412aa36ca 35,38-51,65,90
+  s_b648c89cbeeeb0::t_b9584962a71338 68
+  s_b648c89cbeeeb0::t_a64aef6329135f 83-85,91,93-95
+  s_b648c89cbeeeb0::t_fef7c7e4170332 1-34,52-64,66-67,69-82,86-89,92,96-99
+  s_b648c89cbeeeb0::t_626422a8eb62ee 36-37
+packages/engine/prototype/harness-interaction/fake/bin/claude
+  s_b648c89cbeeeb0::t_ef6e8d2bdfc03e 1-2
+packages/engine/prototype/harness-interaction/fake/bin/codex
+  s_b648c89cbeeeb0::t_ece0c68825d821 1-2
+packages/engine/prototype/harness-interaction/cases-common.ts
+  s_b648c89cbeeeb0::t_fef7c7e4170332 7,91,93-94,138-139
+packages/engine/prototype/harness-interaction/run-case.ts
+  s_b648c89cbeeeb0::t_11b0b1c37ea1e1 8,12
+packages/engine/prototype/harness-interaction/.gitignore
+  s_b648c89cbeeeb0::t_8464b2a7494d0d 4-6
+packages/engine/prototype/harness-interaction/record.ts
+  s_b648c89cbeeeb0::t_dd8d188748f728 28-30
+  s_b648c89cbeeeb0::t_ac734f59c468cf 1-27,31,33-38
+  s_b648c89cbeeeb0::t_9687f3b1dc389f 32
+packages/engine/prototype/harness-interaction/fake/format.mjs
+  s_b648c89cbeeeb0::t_dd8d188748f728 4,9-11,24-31,34-38
+  s_b648c89cbeeeb0::t_d07474cb2301e0 18-19,21
+  s_b648c89cbeeeb0::t_9687f3b1dc389f 20
+  s_b648c89cbeeeb0::t_66e8f6e136680b 1-3,5-8,12-17,22-23,32-33,39-81
+packages/engine/prototype/harness-interaction/claude-driver.ts
+  s_b648c89cbeeeb0::t_fa929412aa36ca 30,151
+packages/engine/prototype/harness-interaction/harness-process.ts
+  s_b648c89cbeeeb0::t_ac734f59c468cf 19-20,66-69,80,89-90,92-94
+.pre-commit-config.yaml
+  s_b648c89cbeeeb0::t_f48ebdcc50d13e 26-27,32
+packages/engine/prototype/harness-interaction/fake/fake-harness-cli.mjs
+  s_b648c89cbeeeb0::t_1555e210c95815 1-14,16-40,45-63
+  s_b648c89cbeeeb0::t_9687f3b1dc389f 15,41-44
+packages/engine/prototype/harness-interaction/recordings/claude-case-ht1.ndjson
+  s_b648c89cbeeeb0::t_fa929412aa36ca 1
+  s_b648c89cbeeeb0::t_5e6f4ece44fd4f 2-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "556fd06b2ee7c06be8367c0a53f2996b0498e143",
+  "prompts": {},
+  "sessions": {
+    "s_b648c89cbeeeb0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aea7371e-910e-44de-aea5-d15a91215855",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
