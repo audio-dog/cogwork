@@ -31,6 +31,7 @@ import {
 } from "./settings-prototype-page-projects-state";
 import { fileProblems } from "./settings-prototype-resolve";
 import { SettingsLayoutSection } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 const badgeClass =
   "shrink-0 rounded-sm border border-border/60 px-1.5 py-px text-[0.625rem] font-normal text-muted-foreground";
@@ -52,7 +53,9 @@ function ActionsList({
   onEdit: (action: ProjectAction) => void;
 }) {
   if (actions.length === 0)
-    return <p className="px-3 py-2 text-base text-muted-foreground sm:px-4 sm:text-sm">No actions configured.</p>;
+    return (
+      <p className="px-3 py-2 text-base text-muted-foreground sm:px-4 sm:text-sm">No actions configured.</p>
+    );
   return actions.map((action) => (
     <SettingsRow
       key={action.id}
@@ -73,7 +76,9 @@ function ActionsList({
       description={<code className="block max-w-full truncate font-mono">{action.command}</code>}
       control={
         <>
-          {action.keybinding ? <span className="text-xs text-muted-foreground">{action.keybinding}</span> : null}
+          {action.keybinding ? (
+            <span className="text-xs text-muted-foreground">{action.keybinding}</span>
+          ) : null}
           <span className="flex shrink-0 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
             <Button
               size="icon-xs"
@@ -220,15 +225,18 @@ export function ProjectActionsSection() {
         reset={
           overridesMachineList ? (
             <SettingResetButton
-              ariaLabel={meta.words.reset.ariaLabel("Actions")}
-              tooltip={meta.words.reset.project}
+              ariaLabel={settingsWords.reset.ariaLabel("Actions")}
+              tooltip={settingsWords.reset.project}
               onClick={() => saveList(undefined)}
             />
           ) : null
         }
         control={
           <div className="flex flex-wrap items-center gap-1.5">
-            <ImportMenu importable={importable} onImport={(fileAction) => submit(null, inputOfFileAction(fileAction))} />
+            <ImportMenu
+              importable={importable}
+              onImport={(fileAction) => submit(null, inputOfFileAction(fileAction))}
+            />
             <Button
               size="xs"
               variant="outline"
@@ -240,7 +248,10 @@ export function ProjectActionsSection() {
           </div>
         }
       />
-      <ActionsList actions={actions} onEdit={(action) => setRequest({ actionId: action.id, initial: action })} />
+      <ActionsList
+        actions={actions}
+        onEdit={(action) => setRequest({ actionId: action.id, initial: action })}
+      />
       <ProjectFileProblemRows projectId={projectId} />
       <ActionEditorDialog
         request={request}

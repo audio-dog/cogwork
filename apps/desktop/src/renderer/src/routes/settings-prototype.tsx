@@ -7,16 +7,11 @@ import { SettingsPrototypeProvider } from "../components/settings-prototype-prov
 import { SettingsPrototypeShell } from "../components/settings-prototype-shell";
 
 const optionalText = Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone)));
-const optionalVariant = Schema.optionalKey(
-  Schema.Literals(["A", "B", "C"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
-);
 
 const SettingsPrototypeSearch = Schema.Struct({
   page: optionalText,
   project: optionalText,
   jump: optionalText,
-  problem: optionalVariant,
-  words: optionalVariant,
 });
 
 function SettingsPrototypePage() {

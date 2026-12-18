@@ -12,7 +12,6 @@ import {
 import { RiAddLine, RiCloseLine, RiSubtractLine } from "@remixicon/react";
 import { useState } from "react";
 
-import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { snoozeOptionsTargetId } from "./settings-prototype-page-threads-data";
 import {
@@ -37,6 +36,7 @@ import {
   whenLabel,
   whenValues,
 } from "./settings-prototype-page-threads-snooze-data";
+import { settingsWords } from "./settings-prototype-words";
 
 interface KindMemory {
   readonly minutes: number;
@@ -227,7 +227,9 @@ function SnoozeOptionList({
           <SnoozeOptionFields
             option={row.option}
             onChange={(option) =>
-              onChange(rows.map((candidate) => (candidate.key === row.key ? { ...candidate, option } : candidate)))
+              onChange(
+                rows.map((candidate) => (candidate.key === row.key ? { ...candidate, option } : candidate)),
+              )
             }
           />
           <div className="ml-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
@@ -277,7 +279,6 @@ const defaultRows = (now: Date) =>
   );
 
 export function SnoozeOptionsRow() {
-  const { meta } = useSettingsPrototype();
   const [now] = useState(() => new Date());
   const [rows, setRows] = useState(() => defaultRows(now));
   const isDefault = sameSnoozeOptions(
@@ -301,7 +302,7 @@ export function SnoozeOptionsRow() {
         isDefault ? null : (
           <SettingResetButton
             ariaLabel="Reset snooze options to default"
-            tooltip={meta.words.reset.machine}
+            tooltip={settingsWords.reset.machine}
             onClick={() => setRows(defaultRows(now))}
           />
         )

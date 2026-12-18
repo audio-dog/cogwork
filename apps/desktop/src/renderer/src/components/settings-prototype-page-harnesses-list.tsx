@@ -26,6 +26,7 @@ import { accountEnabledKey, harnessOf } from "./settings-prototype-page-harnesse
 import { useAccountEnabled, useHarnessAccounts } from "./settings-prototype-page-harnesses-state";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { useSettingReadOnlyReason } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 export function AccountIcon({ account }: { account: Pick<HarnessAccount, "harness" | "accentColor"> }) {
   return (
@@ -153,7 +154,7 @@ function SettingAccountSwitch({ account }: { account: HarnessAccount }) {
       {canReset ? (
         <SettingResetButton
           ariaLabel={`Reset ${accountDisplayName(account)} enablement to default`}
-          tooltip={state.levelProjectId === null ? meta.words.reset.machine : meta.words.reset.project}
+          tooltip={state.levelProjectId === null ? settingsWords.reset.machine : settingsWords.reset.project}
           onClick={setting.reset}
         />
       ) : null}

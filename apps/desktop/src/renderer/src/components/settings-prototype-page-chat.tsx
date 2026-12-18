@@ -8,9 +8,9 @@ import {
   SettingsRow,
 } from "./settings-prototype-layout";
 import { followUpDescriptionBySendShortcut } from "./settings-prototype-page-chat-data";
-import { RowProblemMark } from "./settings-prototype-problems";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingsLayoutSection, SettingValueControl } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 const followUpKey = "followUps.behavior";
 
@@ -29,13 +29,12 @@ function FollowUpBehaviorRow() {
       reset={
         canReset ? (
           <SettingResetButton
-            ariaLabel={meta.words.reset.ariaLabel(followUp.definition.title)}
-            tooltip={meta.words.reset.machine}
+            ariaLabel={settingsWords.reset.ariaLabel(followUp.definition.title)}
+            tooltip={settingsWords.reset.machine}
             onClick={followUp.reset}
           />
         ) : null
       }
-      problemMark={<RowProblemMark problems={followUp.problems} />}
       control={<SettingValueControl settingKey={followUpKey} />}
     />
   );

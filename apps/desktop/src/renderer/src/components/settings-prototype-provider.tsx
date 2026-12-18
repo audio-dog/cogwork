@@ -3,7 +3,7 @@ import { useAtom } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { problemsPageParam, settingsPrototypeAtoms, variantOf } from "../store/settings-prototype";
+import { settingsPrototypeAtoms } from "../store/settings-prototype";
 import { SettingsPrototypeContext, type SettingsPrototypeContextValue } from "./settings-prototype-context";
 import { prototypeProjects, settingsFilePath } from "./settings-prototype-data";
 import { settingDefinitions } from "./settings-prototype-definitions";
@@ -27,9 +27,6 @@ export function SettingsPrototypeProvider({ children }: { children: ReactNode })
   const navigate = useNavigate({ from: "/settings-prototype" });
 
   const page = pageOf(search.page);
-  const problemVariant = variantOf(search.problem);
-  const wordsVariant = variantOf(search.words);
-  const words = settingsWords[wordsVariant];
   const selectedProject = prototypeProjects.find((project) => project.id === search.project) ?? null;
   const selectedProjectId = selectedProject?.id ?? null;
   const levelProjectId = settingsPages[page].hasProjectSelector ? selectedProjectId : null;
@@ -43,19 +40,11 @@ export function SettingsPrototypeProvider({ children }: { children: ReactNode })
       selectedProjectId,
       levelProjectId,
       jumpTargetId: search.jump ?? null,
-      problemVariant,
-      wordsVariant,
-      showsProblemsPage: search.page === problemsPageParam && problemVariant === "C",
       notice,
     },
     actions: {
       openPage: (next) =>
         navigate({ search: (current) => ({ ...current, page: next, jump: undefined }), replace: true }),
-      openProblemsPage: () =>
-        navigate({
-          search: (current) => ({ ...current, page: problemsPageParam, jump: undefined }),
-          replace: true,
-        }),
       selectProject: (projectId) =>
         navigate({
           search: (current) => ({ ...current, project: projectId ?? undefined, jump: undefined }),
@@ -74,19 +63,14 @@ export function SettingsPrototypeProvider({ children }: { children: ReactNode })
       resetSetting: (key) => setFiles(removeSetting(files, levelProjectId, key)),
       restorePageDefaults: () => setFiles(removeFromMachine(files, pageSettingKeysSetOnMachine)),
       openFile: (ref) =>
-        setNotice({ id: (notice?.id ?? 0) + 1, text: words.openedFile(settingsFilePath(ref)) }),
+        setNotice({ id: (notice?.id ?? 0) + 1, text: settingsWords.openedFile(settingsFilePath(ref)) }),
       dismissNotice: () => setNotice(null),
-      setProblemVariant: (variant) =>
-        navigate({ search: (current) => ({ ...current, problem: variant }), replace: true }),
-      setWordsVariant: (variant) =>
-        navigate({ search: (current) => ({ ...current, words: variant }), replace: true }),
       toggleFixtureProblem: (problem) => setFiles(problem.toggle(files)),
     },
     meta: {
       files,
       projects: prototypeProjects,
       selectedProject,
-      words,
       problems: levelProblems(files, levelProjectId),
       pageSettingKeysSetOnMachine,
     },

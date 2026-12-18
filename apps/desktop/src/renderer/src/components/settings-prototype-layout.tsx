@@ -11,6 +11,7 @@ import { useSettingsPrototype } from "./settings-prototype-context";
 import { settingsPages } from "./settings-prototype-pages";
 import { ProblemsBanner } from "./settings-prototype-problems";
 import { ProjectSelectorSentence } from "./settings-prototype-project-selector";
+import { settingsWords } from "./settings-prototype-words";
 
 const pulseClass = "settings-search-target-pulse";
 
@@ -102,7 +103,6 @@ export function SettingsRow({
   description,
   status,
   reset,
-  problemMark,
   control,
   children,
   className,
@@ -112,7 +112,6 @@ export function SettingsRow({
   description?: ReactNode;
   status?: ReactNode;
   reset?: ReactNode;
-  problemMark?: ReactNode;
   control?: ReactNode;
 }) {
   const targetRef = useSettingsSearchTarget<HTMLDivElement>(rowProps.id);
@@ -135,7 +134,6 @@ export function SettingsRow({
             {reset ? (
               <span className="inline-flex size-5 shrink-0 items-center justify-center">{reset}</span>
             ) : null}
-            {problemMark}
           </div>
           {description ? (
             <p className="max-w-2xl text-xs leading-normal text-pretty text-muted-foreground">
@@ -260,7 +258,7 @@ function Notice() {
 
 function RestoreDefaultsButton() {
   const { actions, meta, state } = useSettingsPrototype();
-  if (state.page !== "general" || state.showsProblemsPage) return null;
+  if (state.page !== "general") return null;
   return (
     <Button
       size="sm"
@@ -269,18 +267,18 @@ function RestoreDefaultsButton() {
       onClick={actions.restorePageDefaults}
     >
       <RiResetLeftLine data-icon="inline-start" />
-      {meta.words.restoreDefaults}
+      {settingsWords.restoreDefaults}
     </Button>
   );
 }
 
 function PageHeader() {
-  const { meta, state } = useSettingsPrototype();
+  const { state } = useSettingsPrototype();
   return (
     <header className="flex flex-col gap-3">
       <div className="flex min-h-9 flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4">
         <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight text-foreground">
-          {state.showsProblemsPage ? meta.words.problem.heading : settingsPages[state.page].label}
+          {settingsPages[state.page].label}
         </h1>
         <Notice />
         <div className="ms-auto flex shrink-0 items-center gap-1">

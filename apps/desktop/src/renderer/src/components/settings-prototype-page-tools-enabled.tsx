@@ -4,6 +4,7 @@ import { createContext, use } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingResetButton } from "./settings-prototype-layout";
+import { settingsWords } from "./settings-prototype-words";
 
 type ValuesByServer = Readonly<Record<string, boolean>>;
 
@@ -81,15 +82,14 @@ export function useMcpEnabled(name: string) {
 }
 
 export function McpEnabledReset({ name }: { name: string }) {
-  const { meta } = useSettingsPrototype();
   const level = useMcpEnabledLevel();
   const enabled = useMcpEnabled(name);
   if (!enabled.isSetAtLevel) return null;
   return (
     <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">
       <SettingResetButton
-        ariaLabel={meta.words.reset.ariaLabel(`Use ${name}`)}
-        tooltip={level.projectId === null ? meta.words.reset.machine : meta.words.reset.project}
+        ariaLabel={settingsWords.reset.ariaLabel(`Use ${name}`)}
+        tooltip={level.projectId === null ? settingsWords.reset.machine : settingsWords.reset.project}
         onClick={enabled.reset}
       />
     </span>

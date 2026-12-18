@@ -11,9 +11,7 @@ import {
 } from "@cogwork/ui/components/alert-dialog";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Button } from "@cogwork/ui/components/button";
-import { Switch } from "@cogwork/ui/components/switch";
-import { ToggleGroup, ToggleGroupItem } from "@cogwork/ui/components/toggle-group";
-import { type ComponentType, useState } from "react";
+import { useState } from "react";
 
 import type { PrototypeProject } from "./settings-prototype-data";
 import { SettingsRow } from "./settings-prototype-layout";
@@ -35,11 +33,6 @@ const commandTitles: Readonly<Record<LayoutCommandKind, string>> = {
 const commandLabels: Readonly<Record<LayoutCommandKind, string>> = {
   create: "Runs when a worktree thread starts, and when its folder is restored",
   remove: "Runs when a thread's worktree is removed",
-};
-
-const whenTurnedOff: Readonly<Record<LayoutCommandKind, string>> = {
-  create: "Off: Cogwork makes no worktree folder, and a Work item waits.",
-  remove: "Off: Cogwork removes the worktrees itself.",
 };
 
 const commandTargets: Readonly<Record<LayoutCommandKind, string>> = {
@@ -80,7 +73,9 @@ function ApprovalRow({ command, approved, onChange }: CommandRowProps) {
           size="xs"
           variant={approved ? "ghost" : "outline"}
           aria-label={
-            approved ? `Revoke approval of the ${command.kind} command` : `Approve the ${command.kind} command`
+            approved
+              ? `Revoke approval of the ${command.kind} command`
+              : `Approve the ${command.kind} command`
           }
           onClick={() => onChange(!approved)}
         >
@@ -92,46 +87,6 @@ function ApprovalRow({ command, approved, onChange }: CommandRowProps) {
     </SettingsRow>
   );
 }
-
-function SwitchRow({ command, approved, onChange }: CommandRowProps) {
-  return (
-    <SettingsRow
-      id={commandTargets[command.kind]}
-      title={commandTitles[command.kind]}
-      description={commandLabels[command.kind]}
-      status={approved ? null : whenTurnedOff[command.kind]}
-      control={
-        <Switch
-          checked={approved}
-          onCheckedChange={onChange}
-          aria-label={`Turn on the ${command.kind} command`}
-        />
-      }
-    >
-      <pre className={`mb-2 ${commandTextClass}`}>{command.command}</pre>
-    </SettingsRow>
-  );
-}
-
-type RowForm = "approval" | "switch" | "error";
-
-const rowForms: ReadonlyArray<{ readonly value: RowForm; readonly label: string }> = [
-  { value: "approval", label: "Badge and button (t3code)" },
-  { value: "switch", label: "Switch (ticket)" },
-  { value: "error", label: "Load error" },
-];
-
-const commandRows: Readonly<Record<Exclude<RowForm, "error">, ComponentType<CommandRowProps>>> = {
-  approval: ApprovalRow,
-  switch: SwitchRow,
-};
-
-const sectionTexts: Readonly<Record<Exclude<RowForm, "error">, string>> = {
-  approval:
-    "sets up worktree threads with its own commands. They run on this machine with your permissions, and only as approved here: a command whose text changes needs approval again.",
-  switch:
-    "sets up worktree threads with its own commands. They run on this machine with your permissions, and only when turned on here: a command whose text changes is off until you turn it on again.",
-};
 
 function ApprovalPrompt({
   project,
@@ -177,7 +132,7 @@ function ApprovalPrompt({
 
 export function ProjectWorktreeLayoutSection({ project }: { project: PrototypeProject }) {
   const prototype = useProjectsPrototype();
-  const [rowForm, setRowForm] = useState<RowForm>("approval");
+  const [showsLoadError, setShowsLoadError] = useState(false);
   const [showsPrompt, setShowsPrompt] = useState(false);
   const commands = layoutCommandsByProject[project.id] ?? [];
   if (commands.length === 0) return null;
@@ -190,44 +145,32 @@ export function ProjectWorktreeLayoutSection({ project }: { project: PrototypePr
       approvedCommandText: {
         ...approvedText,
         ...Object.fromEntries(
-          approvals.map((command) => [approvalKey(project.id, command.kind), approved ? command.command : ""]),
+          approvals.map((command) => [
+            approvalKey(project.id, command.kind),
+            approved ? command.command : "",
+          ]),
         ),
       },
     });
   const unapproved = commands.filter((command) => !isApproved(command));
   const promptCommands = unapproved.length > 0 ? unapproved : commands;
-  const CommandRow = commandRows[rowForm === "error" ? "approval" : rowForm];
 
   return (
     <SettingsLayoutSection id="project-worktree-layout">
       <div className="flex flex-wrap items-center gap-2 px-3 py-2.5 sm:px-4">
-        <Badge variant="secondary">Prototype option</Badge>
-        <ToggleGroup
-          aria-label="Form of the command rows"
-          variant="outline"
-          size="sm"
-          value={[rowForm]}
-          onValueChange={(next) => {
-            const value = rowForms.find((form) => form.value === next[0])?.value;
-            if (value) setRowForm(value);
-          }}
-        >
-          {rowForms.map((form) => (
-            <ToggleGroupItem key={form.value} value={form.value}>
-              {form.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-        <Button size="xs" variant="outline" className="ms-auto" onClick={() => setShowsPrompt(true)}>
+        <Button size="xs" variant="outline" className="ms-auto" onClick={() => setShowsLoadError(true)}>
+          Prototype: show the load error
+        </Button>
+        <Button size="xs" variant="outline" onClick={() => setShowsPrompt(true)}>
           Prototype: show the prompt
         </Button>
       </div>
-      {rowForm === "error" ? (
+      {showsLoadError ? (
         <SettingsRow
           title="Could not load the worktree layout commands"
           description={`${projectFileName}: the file could not be read.`}
           control={
-            <Button size="xs" variant="outline" onClick={() => setRowForm("approval")}>
+            <Button size="xs" variant="outline" onClick={() => setShowsLoadError(false)}>
               Retry
             </Button>
           }
@@ -235,10 +178,12 @@ export function ProjectWorktreeLayoutSection({ project }: { project: PrototypePr
       ) : (
         <>
           <p className="px-3 py-2.5 text-xs text-muted-foreground sm:px-4">
-            This project's <code>{projectFileName}</code> {sectionTexts[rowForm]}
+            This project's <code>{projectFileName}</code> sets up worktree threads with its own commands. They
+            run on this machine with your permissions, and only as approved here: a command whose text changes
+            needs approval again.
           </p>
           {commands.map((command) => (
-            <CommandRow
+            <ApprovalRow
               key={command.kind}
               command={command}
               approved={isApproved(command)}

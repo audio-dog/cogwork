@@ -46,10 +46,8 @@ test("Each page of the Settings pages prototype shows with no error", async ({ c
     await show(`project-cogwork-${page}`, `/settings-prototype?page=${page}&project=prj_cogwork`);
   for (const page of ["projects", "worktrees", "general"])
     await show(`project-billing-${page}`, `/settings-prototype?page=${page}&project=prj_billing`);
-  for (const variant of ["A", "B", "C"]) {
-    await show(`problem-${variant}`, `/settings-prototype?page=worktrees&project=prj_billing&problem=${variant}`);
-    await show(`words-${variant}`, `/settings-prototype?page=worktrees&project=prj_cogwork&words=${variant}`);
-  }
+  await show("problem-banner", "/settings-prototype?page=worktrees&project=prj_billing");
+  await expect(window.getByRole("alert").first()).toBeVisible();
   await show("jump", "/settings-prototype?page=worktrees&jump=setting-worktrees.branchPrefix");
 
   expect(errors).toEqual([]);

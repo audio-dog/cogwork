@@ -23,12 +23,13 @@ import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine } from "@remixicon/react";
 import { type CSSProperties, useState } from "react";
 
-import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
+import { useSetting } from "./settings-prototype-context";
 import { formatSettingValue, settingRowId } from "./settings-prototype-definitions";
 import { AdvancedSettings, SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { threadDetailsTargetId } from "./settings-prototype-page-appearance-data";
 import { SidebarThreadRowsRow } from "./settings-prototype-page-appearance-sidebar-rows";
 import { SettingRow, SettingsLayoutSection } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 function SliderControl({
   settingKey,
@@ -201,7 +202,6 @@ const threadDetailsItems = [
 ] as const;
 
 function ThreadDetailsItemsRow() {
-  const { meta } = useSettingsPrototype();
   const [changed, setChanged] = useState<Readonly<Record<string, boolean>>>({});
   const isVisible = (item: (typeof threadDetailsItems)[number]) => changed[item.id] ?? item.defaultVisible;
   const enabled = threadDetailsItems.filter(isVisible).length;
@@ -216,7 +216,7 @@ function ThreadDetailsItemsRow() {
         isDefault ? null : (
           <SettingResetButton
             ariaLabel="Reset thread details to default"
-            tooltip={meta.words.reset.machine}
+            tooltip={settingsWords.reset.machine}
             onClick={reset}
           />
         )

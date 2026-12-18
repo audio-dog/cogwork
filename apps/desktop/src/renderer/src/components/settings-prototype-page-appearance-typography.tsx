@@ -22,9 +22,9 @@ import {
   installedFonts,
 } from "./settings-prototype-page-appearance-data";
 import { FileTypeIcon } from "./settings-prototype-page-appearance-file-icon";
-import { RowProblemMark } from "./settings-prototype-problems";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingsLayoutSection, SettingValueControl } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 const isMac = navigator.platform.startsWith("Mac");
 
@@ -226,8 +226,8 @@ function FontRow({
       reset={
         canReset ? (
           <SettingResetButton
-            ariaLabel={meta.words.reset.ariaLabel(shownTitle)}
-            tooltip={meta.words.reset.machine}
+            ariaLabel={settingsWords.reset.ariaLabel(shownTitle)}
+            tooltip={settingsWords.reset.machine}
             onClick={() => {
               family.reset();
               size.reset();
@@ -235,7 +235,6 @@ function FontRow({
           />
         ) : null
       }
-      problemMark={<RowProblemMark problems={[...family.problems, ...size.problems]} />}
       control={
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto @min-[32rem]/settings-row:flex-nowrap">
           <div className="flex min-w-36 flex-1 sm:w-44 sm:flex-none">

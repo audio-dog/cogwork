@@ -39,6 +39,7 @@ import {
   type SettingsFiles,
 } from "./settings-prototype-resolve";
 import { SettingsLayoutSection, useSettingReadOnlyReason } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 const stateLabels: Readonly<Record<RepositoryState, string>> = {
   git: "Git repository",
@@ -65,7 +66,11 @@ function RepositoryRow({
   const ignoreSwitch = (
     <label className="flex items-center gap-2 text-xs text-muted-foreground">
       Ignore
-      <Switch checked={ignore.checked} onCheckedChange={ignore.onChange} aria-label={`Ignore ${folder.name}`} />
+      <Switch
+        checked={ignore.checked}
+        onCheckedChange={ignore.onChange}
+        aria-label={`Ignore ${folder.name}`}
+      />
     </label>
   );
   return (
@@ -107,12 +112,19 @@ function RepositoryRow({
   );
 }
 
-function RepositoryRowWithSetting({ folder, onRemove }: { folder: PrototypeRepository; onRemove: () => void }) {
+function RepositoryRowWithSetting({
+  folder,
+  onRemove,
+}: {
+  folder: PrototypeRepository;
+  onRemove: () => void;
+}) {
   const { meta, state } = useSettingsPrototype();
   const settingKey = repositoryIgnoredKey(folder.path);
   const setting = useSetting(settingKey);
   const readOnlyReason = useSettingReadOnlyReason(settingKey);
-  const canReset = readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
+  const canReset =
+    readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
   return (
     <RepositoryRow
       folder={folder}
@@ -123,8 +135,8 @@ function RepositoryRowWithSetting({ folder, onRemove }: { folder: PrototypeRepos
         readOnlyReason,
         reset: canReset ? (
           <SettingResetButton
-            ariaLabel={meta.words.reset.ariaLabel(setting.definition.title)}
-            tooltip={meta.words.reset.project}
+            ariaLabel={settingsWords.reset.ariaLabel(setting.definition.title)}
+            tooltip={settingsWords.reset.project}
             onClick={setting.reset}
           />
         ) : null,
@@ -133,7 +145,13 @@ function RepositoryRowWithSetting({ folder, onRemove }: { folder: PrototypeRepos
   );
 }
 
-function RepositoryRowWithNoSetting({ folder, onRemove }: { folder: PrototypeRepository; onRemove: () => void }) {
+function RepositoryRowWithNoSetting({
+  folder,
+  onRemove,
+}: {
+  folder: PrototypeRepository;
+  onRemove: () => void;
+}) {
   const prototype = useProjectsPrototype();
   const ignored = prototype.state.ignoredWithNoSetting;
   return (
@@ -168,7 +186,13 @@ function toggleProjectFileIgnore(files: SettingsFiles, ref: SettingsFileRef, set
   return replaceSettingsFile(files, ref, { ...file, entries });
 }
 
-function ProjectFileIgnorePrototypeRow({ projectId, folder }: { projectId: string; folder: PrototypeRepository }) {
+function ProjectFileIgnorePrototypeRow({
+  projectId,
+  folder,
+}: {
+  projectId: string;
+  folder: PrototypeRepository;
+}) {
   const { actions, meta } = useSettingsPrototype();
   const ref: SettingsFileRef = { kind: "projectFile", projectId };
   const settingKey = repositoryIgnoredKey(folder.path);
@@ -202,7 +226,8 @@ function ProjectFileIgnorePrototypeRow({ projectId, folder }: { projectId: strin
 
 const parentPathOf = (path: string) => (path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : null);
 const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
-const withoutTrailingSlash = (path: string) => (path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path);
+const withoutTrailingSlash = (path: string) =>
+  path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 
 function AddFolderDialog({
   project,

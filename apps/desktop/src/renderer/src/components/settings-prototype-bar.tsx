@@ -10,24 +10,10 @@ import {
 } from "@cogwork/ui/components/dropdown-menu";
 import { RiAlarmWarningLine } from "@remixicon/react";
 
-import type { ProblemVariant, WordsVariant } from "../store/settings-prototype";
-import { type CyclerOption, PrototypeCycler, PrototypeNotes, PrototypeSwitcher } from "./prototype-switcher";
+import { PrototypeNotes, PrototypeSwitcher } from "./prototype-switcher";
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { fixtureProblems } from "./settings-prototype-data";
 import { settingKeysWithNoPlace } from "./settings-prototype-search";
-import { settingsWords } from "./settings-prototype-words";
-
-const problemOptions: ReadonlyArray<CyclerOption<ProblemVariant>> = [
-  { key: "A", name: "Banner on the page" },
-  { key: "B", name: "Mark at the row, count in the sidebar" },
-  { key: "C", name: "Problems list" },
-];
-
-const wordsOptions: ReadonlyArray<CyclerOption<WordsVariant>> = [
-  { key: "A", name: settingsWords.A.name },
-  { key: "B", name: settingsWords.B.name },
-  { key: "C", name: settingsWords.C.name },
-];
 
 function FilesMenu() {
   const { actions, meta } = useSettingsPrototype();
@@ -62,6 +48,10 @@ function Notes() {
     <PrototypeNotes title="Settings pages (#1739)">
       <ul className="flex list-disc flex-col gap-1.5 ps-4 text-sm">
         <li>The frame copies the Settings of t3code. ADR 0062 gives the behaviour.</li>
+        <li>
+          The three picks are made (2026-12-18): the t3code words, the problem banner on the page with the
+          warning text at the row, and the badge and button for a custom worktree command.
+        </li>
         <li>Projects: cogwork has a Project file, docs-site has none, billing-api has one with problems.</li>
         <li>Worktrees has the rows that a Project can override. General is for the machine only.</li>
         {settingKeysWithNoPlace.length > 0 && (
@@ -73,21 +63,8 @@ function Notes() {
 }
 
 export function SettingsPrototypeBar() {
-  const { actions, state } = useSettingsPrototype();
   return (
     <PrototypeSwitcher>
-      <PrototypeCycler
-        label="Problem"
-        options={problemOptions}
-        current={state.problemVariant}
-        onSelect={actions.setProblemVariant}
-      />
-      <PrototypeCycler
-        label="Words"
-        options={wordsOptions}
-        current={state.wordsVariant}
-        onSelect={actions.setWordsVariant}
-      />
       <FilesMenu />
       <Notes />
     </PrototypeSwitcher>

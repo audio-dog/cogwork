@@ -13,16 +13,17 @@ import { RiArrowDownSLine, RiFolderLine } from "@remixicon/react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { settingsPages } from "./settings-prototype-pages";
+import { settingsWords } from "./settings-prototype-words";
 
 const allProjectsValue = "all";
 
 function ProjectMenu() {
   const { actions, meta, state } = useSettingsPrototype();
-  const label = meta.selectedProject?.name ?? meta.words.selector.allProjects;
+  const label = meta.selectedProject?.name ?? settingsWords.selector.allProjects;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`${meta.words.selector.ariaLabel}: ${label}`}
+        aria-label={`${settingsWords.selector.ariaLabel}: ${label}`}
         render={<Button variant="outline" size="sm" />}
         className="max-w-[min(100%,18rem)] min-w-0"
       >
@@ -37,7 +38,7 @@ function ProjectMenu() {
         >
           <DropdownMenuGroup>
             <DropdownMenuRadioItem value={allProjectsValue}>
-              <span className="truncate">{meta.words.selector.allProjects}</span>
+              <span className="truncate">{settingsWords.selector.allProjects}</span>
             </DropdownMenuRadioItem>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
@@ -56,12 +57,12 @@ function ProjectMenu() {
 }
 
 export function ProjectSelectorSentence() {
-  const { meta, state } = useSettingsPrototype();
-  if (state.showsProblemsPage || !settingsPages[state.page].hasProjectSelector) return null;
+  const { state } = useSettingsPrototype();
+  if (!settingsPages[state.page].hasProjectSelector) return null;
   return (
     <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 px-3 text-sm text-muted-foreground sm:px-4">
       <span className="flex min-w-0 flex-wrap items-center gap-1.5">
-        <span className="shrink-0">{meta.words.selector.sentence}</span>
+        <span className="shrink-0">{settingsWords.selector.sentence}</span>
         <ProjectMenu />
       </span>
     </p>

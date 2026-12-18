@@ -3,7 +3,6 @@ import type { ComponentType } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import type { SettingsPageId } from "./settings-prototype-definitions";
-import { SettingsGroup, SettingsPageContainer } from "./settings-prototype-layout";
 import { AboutSettingsPage } from "./settings-prototype-page-about";
 import { AppearanceSettingsPage } from "./settings-prototype-page-appearance";
 import { ArchiveSettingsPage } from "./settings-prototype-page-archive";
@@ -17,7 +16,6 @@ import { SourceControlSettingsPage } from "./settings-prototype-page-source-cont
 import { ThreadsSettingsPage } from "./settings-prototype-page-threads";
 import { ToolsSettingsPage } from "./settings-prototype-page-tools";
 import { WorktreesSettingsPage } from "./settings-prototype-page-worktrees";
-import { ProblemFileGroups, useSelectionProblems } from "./settings-prototype-problems";
 import { DefinitionsPage } from "./settings-prototype-row";
 
 const customPages: Readonly<Partial<Record<SettingsPageId, ComponentType>>> = {
@@ -36,27 +34,8 @@ const customPages: Readonly<Partial<Record<SettingsPageId, ComponentType>>> = {
   archive: ArchiveSettingsPage,
 };
 
-function ProblemsPage() {
-  const { meta } = useSettingsPrototype();
-  const problems = useSelectionProblems();
-  return (
-    <SettingsPageContainer>
-      <SettingsGroup>
-        <div className="px-3 py-3 sm:px-4">
-          {problems.length > 0 ? (
-            <ProblemFileGroups problems={problems} />
-          ) : (
-            <p className="text-xs text-muted-foreground">{meta.words.problem.none}</p>
-          )}
-        </div>
-      </SettingsGroup>
-    </SettingsPageContainer>
-  );
-}
-
 export function SettingsPageContent() {
   const { state } = useSettingsPrototype();
-  if (state.showsProblemsPage) return <ProblemsPage />;
   const Page = customPages[state.page] ?? DefinitionsPage;
   return <Page key={`${state.page}:${state.levelProjectId}`} />;
 }

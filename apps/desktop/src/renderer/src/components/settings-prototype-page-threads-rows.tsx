@@ -9,9 +9,10 @@ import { settingRowId } from "./settings-prototype-definitions";
 import { SettingResetButton, SettingsInertControl, SettingsRow } from "./settings-prototype-layout";
 import { SettingsModelControl } from "./settings-prototype-page-model-picker";
 import { autoSettleDaysTargetId, machineDescriptions } from "./settings-prototype-page-threads-data";
-import { RowProblemMark, RowProblemStatus } from "./settings-prototype-problems";
+import { RowProblemStatus } from "./settings-prototype-problems";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingValueControl, useSettingReadOnlyReason } from "./settings-prototype-row";
+import { settingsWords } from "./settings-prototype-words";
 
 function LevelSettingRow({ settingKey, control }: { settingKey: string; control?: ReactNode }) {
   const { meta, state } = useSettingsPrototype();
@@ -22,8 +23,9 @@ function LevelSettingRow({ settingKey, control }: { settingKey: string; control?
   const machineDescription =
     state.levelProjectId === null ? machineDescriptions[settingKey]?.(valueKey) : undefined;
   const ownStatus = definition.statusByValue?.[valueKey];
-  const showsProblemStatus = setting.problems.length > 0 && state.problemVariant !== "B";
-  const canReset = readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
+  const showsProblemStatus = setting.problems.length > 0;
+  const canReset =
+    readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
   const shownControl = control ?? <SettingValueControl settingKey={settingKey} />;
   return (
     <SettingsRow
@@ -41,13 +43,14 @@ function LevelSettingRow({ settingKey, control }: { settingKey: string; control?
       reset={
         canReset ? (
           <SettingResetButton
-            ariaLabel={meta.words.reset.ariaLabel(definition.title)}
-            tooltip={state.levelProjectId === null ? meta.words.reset.machine : meta.words.reset.project}
+            ariaLabel={settingsWords.reset.ariaLabel(definition.title)}
+            tooltip={
+              state.levelProjectId === null ? settingsWords.reset.machine : settingsWords.reset.project
+            }
             onClick={setting.reset}
           />
         ) : null
       }
-      problemMark={<RowProblemMark problems={setting.problems} />}
       control={
         readOnlyReason === null ? (
           shownControl

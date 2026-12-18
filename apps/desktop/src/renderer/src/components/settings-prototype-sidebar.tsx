@@ -9,7 +9,6 @@ import { Kbd } from "@cogwork/ui/components/kbd";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
@@ -26,7 +25,6 @@ import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "reac
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { type SettingsNavGroup, settingsNavGroups, settingsPages } from "./settings-prototype-pages";
-import { NavProblemCount, NavProblemsEntry, SidebarFileProblems } from "./settings-prototype-problems";
 import { searchResultBreadcrumb, searchSettings, type SettingsSearchItem } from "./settings-prototype-search";
 
 export const settingsChatRoute = "/layout-prototype";
@@ -81,7 +79,7 @@ function PageNavGroup({ group, labelId }: { group: SettingsNavGroup; labelId: st
       <SidebarGroupContent>
         <SidebarMenu>
           {group.pages.map((page) => {
-            const isActive = !state.showsProblemsPage && state.page === page;
+            const isActive = state.page === page;
             const Icon = settingsPages[page].icon;
             return (
               <SidebarMenuItem key={page}>
@@ -94,7 +92,6 @@ function PageNavGroup({ group, labelId }: { group: SettingsNavGroup; labelId: st
                   <Icon />
                   <span className="truncate">{settingsPages[page].label}</span>
                 </SidebarMenuButton>
-                <NavProblemCount page={page} />
               </SidebarMenuItem>
             );
           })}
@@ -107,7 +104,6 @@ function PageNavGroup({ group, labelId }: { group: SettingsNavGroup; labelId: st
 function PageNav() {
   return (
     <>
-      <NavProblemsEntry />
       {settingsNavGroups.map((group, index) => (
         <PageNavGroup key={group.heading} group={group} labelId={`settings-nav-group-${index}`} />
       ))}
@@ -279,9 +275,6 @@ export function SettingsSidebar() {
           )}
         </SidebarContent>
       </nav>
-      <SidebarFooter>
-        <SidebarFileProblems />
-      </SidebarFooter>
     </Sidebar>
   );
 }

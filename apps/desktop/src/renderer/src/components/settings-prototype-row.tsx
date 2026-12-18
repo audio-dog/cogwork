@@ -30,7 +30,7 @@ import {
   SettingsSection,
 } from "./settings-prototype-layout";
 import { settingsPages } from "./settings-prototype-pages";
-import { RowProblemMark, RowProblemStatus } from "./settings-prototype-problems";
+import { RowProblemStatus } from "./settings-prototype-problems";
 import {
   isSetInWritableFile,
   readSettingsFile,
@@ -39,7 +39,7 @@ import {
   writableFileParseError,
   writableFileRef,
 } from "./settings-prototype-resolve";
-import type { SettingsWords } from "./settings-prototype-words";
+import { settingsWords } from "./settings-prototype-words";
 
 interface ControlProps {
   readonly definition: SettingDefinition;
@@ -186,16 +186,16 @@ interface ReadOnlyFacts {
 
 const readOnlyReasons: ReadonlyArray<{
   readonly applies: (facts: ReadOnlyFacts) => boolean;
-  readonly message: (words: SettingsWords, facts: ReadOnlyFacts) => string;
+  readonly message: (facts: ReadOnlyFacts) => string;
 }> = [
   {
     applies: (facts) => facts.levelProjectId !== null && !facts.definition.projectCanOverride,
-    message: (words) => words.readOnly.projectCannotOverride,
+    message: () => settingsWords.readOnly.projectCannotOverride,
   },
   {
     applies: (facts) => facts.parseError !== null,
-    message: (words, facts) =>
-      words.readOnly.fileDoesNotParse(settingsFilePath(writableFileRef(facts.levelProjectId))),
+    message: (facts) =>
+      settingsWords.readOnly.fileDoesNotParse(settingsFilePath(writableFileRef(facts.levelProjectId))),
   },
 ];
 
@@ -207,7 +207,7 @@ export function useSettingReadOnlyReason(settingKey: string) {
     levelProjectId: state.levelProjectId,
     parseError: writableFileParseError(meta.files, state.levelProjectId),
   };
-  return readOnlyReasons.find((reason) => reason.applies(facts))?.message(meta.words, facts) ?? null;
+  return readOnlyReasons.find((reason) => reason.applies(facts))?.message(facts) ?? null;
 }
 
 export function SettingValueControl({ settingKey }: { settingKey: string }) {
@@ -217,12 +217,12 @@ export function SettingValueControl({ settingKey }: { settingKey: string }) {
 }
 
 function SettingReset({ settingKey }: { settingKey: string }) {
-  const { meta, state } = useSettingsPrototype();
+  const { state } = useSettingsPrototype();
   const setting = useSetting(settingKey);
   return (
     <SettingResetButton
-      ariaLabel={meta.words.reset.ariaLabel(setting.definition.title)}
-      tooltip={state.levelProjectId === null ? meta.words.reset.machine : meta.words.reset.project}
+      ariaLabel={settingsWords.reset.ariaLabel(setting.definition.title)}
+      tooltip={state.levelProjectId === null ? settingsWords.reset.machine : settingsWords.reset.project}
       onClick={setting.reset}
     />
   );
@@ -243,8 +243,9 @@ export function SettingRow({
   const { definition } = setting;
   const valueKey = String(setting.value);
   const ownStatus = definition.statusByValue?.[valueKey];
-  const showsProblemStatus = setting.problems.length > 0 && state.problemVariant !== "B";
-  const canReset = readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
+  const showsProblemStatus = setting.problems.length > 0;
+  const canReset =
+    readOnlyReason === null && isSetInWritableFile(meta.files, state.levelProjectId, settingKey);
   const shownControl = control === undefined ? <SettingValueControl settingKey={settingKey} /> : control;
   return (
     <SettingsRow
@@ -260,7 +261,6 @@ export function SettingRow({
         ) : null
       }
       reset={canReset ? <SettingReset settingKey={settingKey} /> : null}
-      problemMark={<RowProblemMark problems={setting.problems} />}
       control={
         readOnlyReason === null || !shownControl ? (
           shownControl
@@ -289,15 +289,15 @@ export function SettingsFileRow({ file }: { file: SettingsFileRef }) {
   return (
     <SettingsRow
       id={settingsFileRowId(file.kind)}
-      title={meta.words.file[file.kind]}
+      title={settingsWords.file[file.kind]}
       description={<code className="font-mono">{path}</code>}
-      status={exists ? null : meta.words.noFile}
+      status={exists ? null : settingsWords.noFile}
       control={
         <Button
           size="sm"
           variant="outline"
           disabled={!exists}
-          aria-label={meta.words.openFile(path)}
+          aria-label={settingsWords.openFile(path)}
           onClick={() => actions.openFile(file)}
         >
           Open

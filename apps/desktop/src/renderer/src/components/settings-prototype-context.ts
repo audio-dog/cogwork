@@ -1,7 +1,7 @@
 // PROTOTYPE — throwaway (#1739).
 import { createContext, use } from "react";
 
-import type { ProblemVariant, SettingsNotice, WordsVariant } from "../store/settings-prototype";
+import type { SettingsNotice } from "../store/settings-prototype";
 import type { FixtureProblem, PrototypeProject } from "./settings-prototype-data";
 import type { SettingsPageId, SettingValue } from "./settings-prototype-definitions";
 import {
@@ -10,7 +10,6 @@ import {
   type SettingsFiles,
   type SettingsProblem,
 } from "./settings-prototype-resolve";
-import type { SettingsWords } from "./settings-prototype-words";
 
 export interface SettingsPrototypeContextValue {
   readonly state: {
@@ -18,14 +17,10 @@ export interface SettingsPrototypeContextValue {
     readonly selectedProjectId: string | null;
     readonly levelProjectId: string | null;
     readonly jumpTargetId: string | null;
-    readonly problemVariant: ProblemVariant;
-    readonly wordsVariant: WordsVariant;
-    readonly showsProblemsPage: boolean;
     readonly notice: SettingsNotice | null;
   };
   readonly actions: {
     readonly openPage: (page: SettingsPageId) => void;
-    readonly openProblemsPage: () => void;
     readonly selectProject: (projectId: string | null) => void;
     readonly jumpTo: (page: SettingsPageId, targetId: string) => void;
     readonly clearJump: () => void;
@@ -34,15 +29,12 @@ export interface SettingsPrototypeContextValue {
     readonly restorePageDefaults: () => void;
     readonly openFile: (ref: SettingsFileRef) => void;
     readonly dismissNotice: () => void;
-    readonly setProblemVariant: (variant: ProblemVariant) => void;
-    readonly setWordsVariant: (variant: WordsVariant) => void;
     readonly toggleFixtureProblem: (problem: FixtureProblem) => void;
   };
   readonly meta: {
     readonly files: SettingsFiles;
     readonly projects: ReadonlyArray<PrototypeProject>;
     readonly selectedProject: PrototypeProject | null;
-    readonly words: SettingsWords;
     readonly problems: ReadonlyArray<SettingsProblem>;
     readonly pageSettingKeysSetOnMachine: ReadonlyArray<string>;
   };

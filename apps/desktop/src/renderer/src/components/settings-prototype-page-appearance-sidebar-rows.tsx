@@ -39,7 +39,6 @@ import {
 } from "@remixicon/react";
 import { type ComponentType, type KeyboardEvent, useState } from "react";
 
-import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { sidebarRowLayoutTargetId } from "./settings-prototype-page-appearance-data";
 import {
@@ -64,6 +63,7 @@ import {
   useSidebarRowLayout,
 } from "./settings-prototype-page-appearance-sidebar-rows-data";
 import { SidebarRowsPreview } from "./settings-prototype-page-appearance-sidebar-rows-preview";
+import { settingsWords } from "./settings-prototype-words";
 
 const itemIcons: Readonly<
   Record<Exclude<SidebarRowItemId, "spacer">, ComponentType<{ className?: string }>>
@@ -386,7 +386,6 @@ function LayoutLanes() {
 }
 
 export function SidebarThreadRowsRow() {
-  const { meta } = useSettingsPrototype();
   const [layout, setLayout] = useState(defaultSidebarRowLayout);
   const [draggingKey, setDraggingKey] = useState<string | null>(null);
   const isDefault = isDefaultSidebarRowLayout(layout);
@@ -400,7 +399,7 @@ export function SidebarThreadRowsRow() {
         isDefault ? null : (
           <SettingResetButton
             ariaLabel="Reset sidebar thread rows to default"
-            tooltip={meta.words.reset.machine}
+            tooltip={settingsWords.reset.machine}
             onClick={reset}
           />
         )
