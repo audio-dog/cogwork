@@ -152,3 +152,37 @@ jobs:
         with:
           name: scenario-results
           path: packages/scenarios/test-results
+
+  prove-new-scenarios:
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          cache: true
+
+      - name: Permit the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Prove each new Scenario
+        run: |
+          git diff --name-only --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' > new-scenarios.txt
+          cat new-scenarios.txt
+          while read -r scenario; do
+            xvfb-run --auto-servernum pnpm scenarios:prove "$scenario" --base HEAD^1
+          done < new-scenarios.txt
+
+      - name: Upload the proofs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scenario-proofs
+          path: packages/scenarios/.prove
