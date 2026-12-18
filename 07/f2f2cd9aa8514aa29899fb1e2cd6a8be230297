@@ -1,0 +1,20 @@
+package.json
+  s_5cd2bf336ae18c::t_7c5d7ad62b8d97 19
+  s_5cd2bf336ae18c::t_91b40b222c6d69 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "07f2f2cd9aa8514aa29899fb1e2cd6a8be230297",
+  "prompts": {},
+  "sessions": {
+    "s_5cd2bf336ae18c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a5e5cc-5c8b-4a0b-ad98-f56d1097eb30",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
