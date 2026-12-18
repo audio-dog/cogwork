@@ -153,6 +153,8 @@ jobs:
           name: scenario-results
           path: packages/scenarios/test-results
 
+  # This job goes with `packages/decisions` when the two specs of the rework are built. Take
+  # `decisions` out of the required checks of the ruleset `main` before you delete it.
   decisions:
     needs: install
     runs-on: ubuntu-latest

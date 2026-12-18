@@ -29,6 +29,9 @@ Scenario.
 
 ## Decisions
 
+This section is temporary. It goes with `packages/decisions` when the chat spec and the Workflows spec
+are fully built.
+
 A row is one decision of the map with its ID. The rows are in the data files of `docs/decisions/rows`.
 
 - A build ticket names the rows that it builds in one line: `Serves: TH-27, CM-12`.

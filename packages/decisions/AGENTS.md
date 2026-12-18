@@ -4,6 +4,24 @@ The map is the plan for the chat-first Cogwork: [issue 1510](https://github.com/
 Each decision of the map has an ID. This package follows each decision to a proof that passes on
 `main`. The design is [DC-01 to DC-17](https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138).
 
+## This package is temporary
+
+It exists only for the rework to the chat-first Cogwork. It goes when the chat spec and the Workflows
+spec are fully built: `pnpm decisions report` shows no gap, and each journey passed its live runs
+(DC-10). It is not a part of the product, and no product code imports it.
+
+The change that removes it removes these things together:
+
+- `packages/decisions`, the script `decisions` of the root `package.json`, and its entry in `knip.json`;
+- the job `decisions` of `.github/workflows/pull-request.yml`;
+- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
+- the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script.
+
+Before that change, a person with the admin role takes `decisions` out of the required checks of the
+ruleset `main`. A required check that no job reports blocks each pull request.
+
+## The words
+
 These words are for this work. They are not terms of the product glossaries.
 
 - **Row:** one decision with its ID, in a data file. The data files are the only place that holds the
