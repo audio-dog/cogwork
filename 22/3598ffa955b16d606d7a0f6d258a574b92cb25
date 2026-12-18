@@ -1,0 +1,47 @@
+docs/research/harness-test-set-cogwork-tools-call.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-32
+docs/research/harness-test-set.md
+  s_7defa1a48b41ab::t_88d11e0107aea6 85,121-122
+  s_7defa1a48b41ab::t_d27b53cd0a13e5 48-63,86-108,112-116
+  s_7defa1a48b41ab::t_1e78233f0cde3d 8-9,12,14-15,30-45,64-65,67-68,72,74,76-79,84,109-111,117-120,123-127
+  s_7defa1a48b41ab::t_99d94b9e5d7e7a 1-7,10-11,13,46-47,66,69-71,73,75,80-83
+  s_7defa1a48b41ab::t_3693ec4d80046d 16-29
+docs/research/harness-test-set-cogwork-tools-mode-and-time.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-30
+docs/research/harness-test-set-module-tests-and-measurements.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-64
+docs/research/harness-test-set-plan-mode-and-one-harness.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-55
+docs/research/harness-test-set-t3code-scenarios.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-87
+docs/research/harness-test-set-process.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-29
+docs/research/harness-test-set-turn-steer-stop.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-56
+docs/research/harness-test-set-checkpoint-account-skills.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-67
+docs/research/harness-test-set-capabilities.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-56
+docs/research/harness-test-set-session.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-41
+docs/research/harness-test-set-requests.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-29
+docs/research/harness-test-set-background-work.md
+  s_7defa1a48b41ab::t_3693ec4d80046d 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "223598ffa955b16d606d7a0f6d258a574b92cb25",
+  "prompts": {},
+  "sessions": {
+    "s_7defa1a48b41ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffdf2d52-5d93-4ad1-be62-ebb9c3ad6977",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
