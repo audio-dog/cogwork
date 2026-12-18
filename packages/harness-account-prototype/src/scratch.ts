@@ -18,6 +18,8 @@ export const scratchPaths = Effect.gen(function* () {
     markerServer: path.join(root, "marker-mcp-server.mjs"),
     claudeFirst: path.join(root, "claude", "first"),
     claudeSecond: path.join(root, "claude", "second"),
+    claudeThird: path.join(root, "claude", "third"),
+    claudeFourth: path.join(root, "claude", "fourth"),
     claudeSeparate: path.join(root, "claude", "separate"),
     claudeRouterFirst: path.join(root, "claude", "router-first"),
     claudeRouterSecond: path.join(root, "claude", "router-second"),

@@ -10,25 +10,10 @@ import {
   readEntryState,
 } from "./account-folder";
 import { signInToClaude } from "./claude-sign-in";
+import { readRequestsThatHoldTheWord, readTranscript, readTranscriptOwners } from "./claude-transcript";
+import { type Credential, parseJson, runClaudeTurn } from "./claude-turn";
 import { runHarnessCommand } from "./harness-command";
-import {
-  markerMcpServerName,
-  markerSkillName,
-  routerSettingsEnv,
-  scratchPaths,
-  setUpScratch,
-} from "./scratch";
-
-const turnDeadline = "3 minutes";
-const turnModel = "haiku";
-
-const parseJson = (text: string): unknown => {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return undefined;
-  }
-};
+import { routerSettingsEnv, scratchPaths, setUpScratch } from "./scratch";
 
 const keysOf = (value: unknown) => (Predicate.isObject(value) ? Object.keys(value).toSorted() : []);
 
@@ -78,100 +63,32 @@ const readStateFile = Effect.fnUntraced(function* (folder: string) {
   };
 });
 
-interface ClaudeTurn {
-  readonly configDir: string;
-  readonly prompt: string;
-  readonly sessionArgs: ReadonlyArray<string>;
-  readonly env?: Record<string, string>;
-}
-
-const runClaudeTurn = Effect.fn("runClaudeTurn")(function* (turn: ClaudeTurn) {
-  const paths = yield* scratchPaths;
-  const result = yield* runHarnessCommand({
-    command: "claude",
-    args: [
-      "-p",
-      turn.prompt,
-      "--output-format",
-      "stream-json",
-      "--verbose",
-      "--model",
-      turnModel,
-      ...turn.sessionArgs,
-    ],
-    env: { CLAUDE_CONFIG_DIR: turn.configDir, ENABLE_CLAUDEAI_MCP_SERVERS: "false", ...turn.env },
-    cwd: paths.project,
-    deadline: turnDeadline,
-  });
-  const events = result.stdout.split("\n").map(parseJson).filter(Predicate.isObject);
-  const init = events.find((event) => event.type === "system" && event.subtype === "init");
-  const last = events.findLast((event) => event.type === "result");
-  const mcpServers = Array.isArray(init?.mcp_servers) ? init.mcp_servers : [];
-  const skills = Array.isArray(init?.skills) ? init.skills : [];
-  return {
-    exitCode: result.exitCode,
-    stderr: result.stderr.trim().slice(0, 600),
-    sessionId: last?.session_id ?? init?.session_id,
-    apiKeySource: init?.apiKeySource,
-    mcpServerCount: mcpServers.length,
-    markerMcpServer: mcpServers.find(
-      (server) => Predicate.isObject(server) && server.name === markerMcpServerName,
-    ),
-    markerSkillListed: skills.includes(markerSkillName),
-    isError: last?.is_error,
-    resultText: typeof last?.result === "string" ? last.result.slice(0, 300) : last?.result,
-  };
-});
-
-const readTranscriptLines = Effect.fnUntraced(function* (firstFolder: string, sessionId: string) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const projects = path.join(firstFolder, "projects");
-  const slugs = yield* fileSystem.readDirectory(projects).pipe(Effect.orElseSucceed(() => []));
-  const candidates = slugs.map((slug) => path.join(projects, slug, `${sessionId}.jsonl`));
-  const existing = yield* Effect.filter(candidates, (candidate) =>
-    fileSystem.exists(candidate).pipe(Effect.orElseSucceed(() => false)),
-  );
-  const filePath = existing[0];
-  if (filePath === undefined) return undefined;
-  return (yield* fileSystem.readFileString(filePath)).split("\n").filter((line) => line.length > 0);
-});
-
-const readTranscriptOwners = Effect.fnUntraced(function* (firstFolder: string, sessionId: string) {
-  const lines = (yield* readTranscriptLines(firstFolder, sessionId)) ?? [];
-  const accounts = new Map<unknown, string>();
-  return lines
-    .map(parseJson)
-    .filter(Predicate.isObject)
-    .filter((entry) => entry.type === "session-owner" || entry.type === "api-request-route")
-    .map((entry) => {
-      if (entry.type === "api-request-route") return `route:${String(entry.credential)}`;
-      const known = accounts.get(entry.accountUuid) ?? `account-${accounts.size + 1}`;
-      accounts.set(entry.accountUuid, known);
-      return `owner:${String(entry.via)}:${entry.accountUuid === undefined ? "none" : known}`;
-    });
-});
-
-const readTranscript = Effect.fnUntraced(function* (firstFolder: string, sessionId: string) {
-  const lines = yield* readTranscriptLines(firstFolder, sessionId);
-  if (lines === undefined) return { found: false as const };
-  const entries = lines.map(parseJson);
-  const types = entries.filter(Predicate.isObject).map((entry) => String(entry.type));
-  return {
-    found: true as const,
-    lines: lines.length,
-    linesThatAreNotJson: entries.filter((entry) => entry === undefined).length,
-    userEntries: types.filter((type) => type === "user").length,
-    assistantEntries: types.filter((type) => type === "assistant").length,
-  };
-});
-
 const newSessionId = Effect.sync(() => crypto.randomUUID());
 
-const signIn = (folder: "claudeFirst" | "claudeSecond" | "claudeSeparate") =>
+type ClaudeAccountFolder = "claudeSecond" | "claudeThird" | "claudeFourth";
+type ClaudeSharedFolder = "claudeFirst" | ClaudeAccountFolder;
+
+const isAccountFolder = (folder: string): folder is ClaudeAccountFolder =>
+  ["claudeSecond", "claudeThird", "claudeFourth"].includes(folder);
+
+const folderByName: Record<string, ClaudeSharedFolder> = {
+  first: "claudeFirst",
+  second: "claudeSecond",
+  third: "claudeThird",
+  fourth: "claudeFourth",
+};
+
+/** `COGWORK_1763_PAIR=third,fourth` runs cases 5 and 6 on two other folders that share `projects`. */
+const [startName = "first", resumeName = "second"] = (process.env.COGWORK_1763_PAIR ?? "").split(",");
+const pair = {
+  start: folderByName[startName] ?? "claudeFirst",
+  resume: folderByName[resumeName] ?? "claudeSecond",
+};
+
+const signIn = (folder: ClaudeSharedFolder | "claudeSeparate") =>
   Effect.gen(function* () {
     const paths = yield* setUpScratch();
-    if (folder === "claudeSecond") yield* makeSecondFolder(paths.claudeFirst, paths.claudeSecond);
+    if (isAccountFolder(folder)) yield* makeSecondFolder(paths.claudeFirst, paths[folder]);
     const before = yield* readStateFile(paths[folder]);
     const signedIn = yield* signInToClaude(paths[folder]);
     return {
@@ -226,9 +143,82 @@ const ownerGuard = (input: {
     };
   });
 
+const rememberedWord = "plum-1763";
+const rememberPrompt = `Remember the word ${rememberedWord}. Reply with the one word: ok`;
+const recallPrompt = "Which word did I ask you to remember? Reply with that word only.";
+
+/**
+ * Part 3 of ticket 1763. Each session starts on one account and continues on a different one. The
+ * first session resumes with no flag and then with the flag, as an adapter that tries again does.
+ * The second session resumes with the flag at once.
+ */
+const resumeOnDifferentAccount = (input: {
+  readonly startFolder: ClaudeSharedFolder;
+  readonly resumeFolder: ClaudeSharedFolder;
+  readonly startCredential?: Credential;
+  readonly resumeCredential?: Credential;
+}) =>
+  Effect.gen(function* () {
+    const paths = yield* scratchPaths;
+    const runSession = Effect.fnUntraced(function* (resumes: ReadonlyArray<ReadonlyArray<string>>) {
+      const sessionId = yield* newSessionId;
+      const started = yield* runClaudeTurn({
+        configDir: paths[input.startFolder],
+        prompt: rememberPrompt,
+        sessionArgs: ["--session-id", sessionId],
+        credential: input.startCredential,
+      });
+      const resumed = yield* Effect.forEach(resumes, (flags) =>
+        runClaudeTurn({
+          configDir: paths[input.resumeFolder],
+          prompt: recallPrompt,
+          sessionArgs: ["--resume", sessionId, ...flags],
+          credential: input.resumeCredential,
+        }).pipe(Effect.map((turn) => ({ flags, ...turn }))),
+      );
+      return {
+        started,
+        resumed,
+        owners: yield* readTranscriptOwners(paths.claudeFirst, sessionId),
+        requestsThatHoldTheWord: yield* readRequestsThatHoldTheWord(
+          paths.claudeFirst,
+          sessionId,
+          rememberedWord,
+        ),
+        transcript: yield* readTranscript(paths.claudeFirst, sessionId),
+      };
+    });
+    return {
+      noFlagThenFlag: yield* runSession([[], ["--allow-account-switch"]]),
+      flagAtOnce: yield* runSession([["--allow-account-switch"]]),
+    };
+  });
+
 export const claudeCases = {
   "claude-sign-in-first": signIn("claudeFirst"),
   "claude-2-sign-in-second": signIn("claudeSecond"),
+  "claude-sign-in-third": signIn("claudeThird"),
+  "claude-sign-in-fourth": signIn("claudeFourth"),
+  "claude-7-first-to-third": resumeOnDifferentAccount({
+    startFolder: "claudeFirst",
+    resumeFolder: "claudeThird",
+  }),
+  "claude-8-gateway-then-sign-in": resumeOnDifferentAccount({
+    startFolder: "claudeFirst",
+    resumeFolder: "claudeSecond",
+    startCredential: "gateway",
+    resumeCredential: "sign-in",
+  }),
+  "claude-8-sign-in-then-gateway": resumeOnDifferentAccount({
+    startFolder: "claudeFirst",
+    resumeFolder: "claudeSecond",
+    startCredential: "sign-in",
+    resumeCredential: "gateway",
+  }),
+  "claude-7-third-to-first": resumeOnDifferentAccount({
+    startFolder: "claudeThird",
+    resumeFolder: "claudeFirst",
+  }),
   "claude-sign-in-separate": signIn("claudeSeparate"),
 
   "claude-1-not-signed-in": Effect.gen(function* () {
@@ -287,26 +277,32 @@ export const claudeCases = {
     const paths = yield* scratchPaths;
     const sessionId = yield* newSessionId;
     const first = yield* runClaudeTurn({
-      configDir: paths.claudeFirst,
-      prompt: "Remember the word plum-1747. Reply with the one word: ok",
+      configDir: paths[pair.start],
+      prompt: rememberPrompt,
       sessionArgs: ["--session-id", sessionId],
     });
-    const question = "Which word did I ask you to remember? Reply with that word only.";
     const resumed = yield* runClaudeTurn({
-      configDir: paths.claudeSecond,
-      prompt: question,
+      configDir: paths[pair.resume],
+      prompt: recallPrompt,
       sessionArgs: ["--resume", sessionId],
     });
     const resumedWithSwitch = yield* runClaudeTurn({
-      configDir: paths.claudeSecond,
-      prompt: question,
+      configDir: paths[pair.resume],
+      prompt: recallPrompt,
       sessionArgs: ["--resume", sessionId, "--allow-account-switch"],
     });
     return {
+      pair,
       sessionId,
       first,
       resumed,
       resumedWithSwitch,
+      owners: yield* readTranscriptOwners(paths.claudeFirst, sessionId),
+      requestsThatHoldTheWord: yield* readRequestsThatHoldTheWord(
+        paths.claudeFirst,
+        sessionId,
+        rememberedWord,
+      ),
       transcript: yield* readTranscript(paths.claudeFirst, sessionId),
     };
   }),
@@ -367,12 +363,12 @@ export const claudeCases = {
     const turns = yield* Effect.all(
       {
         first: runClaudeTurn({
-          configDir: paths.claudeFirst,
+          configDir: paths[pair.start],
           prompt,
           sessionArgs: ["--session-id", sessions.first],
         }),
         second: runClaudeTurn({
-          configDir: paths.claudeSecond,
+          configDir: paths[pair.resume],
           prompt,
           sessionArgs: ["--session-id", sessions.second],
         }),
@@ -380,6 +376,7 @@ export const claudeCases = {
       { concurrency: "unbounded" },
     );
     return {
+      pair,
       turns,
       transcripts: {
         first: yield* readTranscript(paths.claudeFirst, sessions.first),

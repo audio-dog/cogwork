@@ -23,13 +23,13 @@ Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs, **[I]** infer
 
 ## The answer
 
-| Decision           | Result                                                                                                                                                                                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| HA-07, Codex       | **Holds,** with two additions to the layout of t3code.                                                                                                                                                                                                         |
-| HA-07, Claude Code | **Must change.** "Only the sign-in" is not sufficient. The account folder must also keep `.claude.json` and the policy files of the organization. The links to the other entries work.                                                                         |
-| HA-08              | **Holds** for Claude Code and Codex. Each sign-in started from a script, gave a link, and the script read no credential.                                                                                                                                       |
-| HA-09              | **Holds.** A key from a sign-in with no store of the SDK, and an explicit key on each call.                                                                                                                                                                    |
-| HA-10              | **Holds for the shared native conversation.** Codex and Cursor: the second account continued the conversation and gave the word of the first turn. Claude Code: the second account read and continued the same transcript; the reply of the model did not run. |
+| Decision           | Result                                                                                                                                                                                                                                                           |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HA-07, Codex       | **Holds,** with two additions to the layout of t3code.                                                                                                                                                                                                           |
+| HA-07, Claude Code | **Must change.** "Only the sign-in" is not sufficient. The account folder must also keep `.claude.json` and the policy files of the organization. The links to the other entries work.                                                                           |
+| HA-08              | **Holds** for Claude Code and Codex. Each sign-in started from a script, gave a link, and the script read no credential.                                                                                                                                         |
+| HA-09              | **Holds.** A key from a sign-in with no store of the SDK, and an explicit key on each call.                                                                                                                                                                      |
+| HA-10              | **Holds for the shared native conversation.** Codex and Cursor: the second account continued the conversation and gave the word of the first turn. Claude Code: the second account read and continued the same transcript; the reply ran with the gateway token. |
 
 Some parts did not run. See [Not run](#not-run).
 
@@ -111,12 +111,14 @@ No folder. An account is one API key. The local agent store is one folder for al
 
 ## Not run
 
-- **The reply of the model on Claude Code** (cases 5 and 6). The Claude account of the maintainer is
-  at its spend limit, and the two folders have the same account. The transcript shows that the second
-  account continues the conversation; it does not show that the model gets the full history.
-- **The check behind `--allow-account-switch`** with two different claude.ai accounts. It needs a
-  second vendor account and usage on the two. Until then, the adapter passes the flag on each resume
-  in print mode: it costs nothing, and the documentation names this case.
+- **The reply of the model on Claude Code with the sign-in** (cases 5 and 6): the account is at its
+  spend limit. The cases ran to a reply with the gateway token.
+- **The check behind `--allow-account-switch`** with two different claude.ai accounts: there is no
+  second paid account. The adapter passes the flag on each resume in print mode.
+
+  For the two, see
+  [ticket 1763](./second-harness-account-prototype-claude-code.md#ticket-1763-the-reply-of-the-model-and-the-check-behind-the-flag).
+
 - **Two different vendor accounts** on each Harness. Each "second account" here is the same account
   with a second sign-in.
 - **The device code sign-in of Codex to its end.** The start and the cancel ran.
