@@ -1,0 +1,67 @@
+apps/desktop/src/renderer/src/components/settings-prototype-layout.tsx
+  s_173b0ec30d9c7c::t_928f97fe0631be 105,115,136
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-servers.tsx
+  s_173b0ec30d9c7c::t_8b4617704073b2 73,75,88
+apps/desktop/src/renderer/src/components/settings-prototype-row.tsx
+  s_173b0ec30d9c7c::t_629333ff2302b6 263
+docs/research/settings-pages-catalog-appearance-decisions.md
+  s_513498b66b86fc::t_264a940690c776 49-51
+docs/research/settings-pages-catalog-archive-notes.md
+  s_513498b66b86fc::t_afcfa013ead519 55-57
+docs/research/settings-pages-catalog-frame-notes.md
+  s_513498b66b86fc::t_1c0322957da4ca 113-115
+docs/research/settings-pages-catalog-general-notes.md
+  s_513498b66b86fc::t_262c0bab855226 67-69
+docs/research/settings-pages-catalog-harnesses-audit-additions.md
+  s_513498b66b86fc::t_ae564580ab66c8 76-78
+docs/research/settings-pages-catalog-harnesses-decisions.md
+  s_513498b66b86fc::t_1dc8da276b0011 89-91
+docs/research/settings-pages-catalog-keybindings-decisions.md
+  s_513498b66b86fc::t_50c81ceb8c0bc7 84-86
+docs/research/settings-pages-catalog-model-picker-audit-additions.md
+  s_513498b66b86fc::t_5ee3962321041a 54-56
+docs/research/settings-pages-catalog-model-picker.md
+  s_513498b66b86fc::t_1f0af9dfbfd4d4 120-122
+docs/research/settings-pages-catalog-open-questions-answers-2.md
+  s_173b0ec30d9c7c::t_570b5c3c480f11 1-56
+docs/research/settings-pages-catalog-open-questions-answers.md
+  s_173b0ec30d9c7c::t_22e2082df489d2 1-57
+docs/research/settings-pages-catalog-projects-audit-additions.md
+  s_513498b66b86fc::t_da93f888a9411a 64-66
+docs/research/settings-pages-catalog-projects-notes.md
+  s_513498b66b86fc::t_292c78dda18f71 74-76
+docs/research/settings-pages-catalog-source-control-build-notes.md
+  s_513498b66b86fc::t_e84e1795cb9e69 88-90
+docs/research/settings-pages-catalog-threads-notes.md
+  s_513498b66b86fc::t_2517d0d9a29595 94-96
+docs/research/settings-pages-catalog-tools-build-notes.md
+  s_513498b66b86fc::t_6889caaa725823 97-99
+docs/research/settings-pages-catalog-worktrees-audit-additions.md
+  s_513498b66b86fc::t_be192c14144c15 50-52
+docs/research/settings-pages-catalog.md
+  s_513498b66b86fc::t_0c17c8d29f6edb 41,65,67-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c76261f00c8bd5e1f3af1fdb1cee0bb406bc6df",
+  "prompts": {},
+  "sessions": {
+    "s_173b0ec30d9c7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05021602-0a95-4096-b783-e3eb7975648a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_513498b66b86fc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c4f4735f-8a84-4f4d-9f9c-9815d7453272",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
