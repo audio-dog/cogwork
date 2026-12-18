@@ -5,6 +5,7 @@
   "description": "Scenario tests that start the built desktop app on a new Data folder",
   "type": "module",
   "scripts": {
+    "live": "node src/live.mjs",
     "open": "node src/open.mjs",
     "prove": "node src/prove.mjs",
     "scenarios": "playwright test",

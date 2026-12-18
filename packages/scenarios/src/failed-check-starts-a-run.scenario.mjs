@@ -1,14 +1,27 @@
 import { expect, test } from "./cogwork.mjs";
 
+const lightModels = {
+  claude: /^Haiku/,
+  "claude-ramp-router": /^Haiku/,
+  codex: /^gpt-5\.6-luna/,
+  cursor: /^Auto/,
+};
+
+const endStates = ["Succeeded", "Declined", "Failed", "Exhausted", "Interrupted", "Crashed"];
+
 const card = (window, title) =>
   window.locator("[data-slot=card]", { has: window.getByText(title, { exact: true }) });
 
 test("A failed check on a pull request starts a Run of the GitHub stacked follow-up Workflow", async ({
   cogwork,
 }) => {
-  const { window, github } = cogwork;
+  const { window, github, harness } = cogwork;
   const pull = await github.openPullRequest({ title: "Add the greeting", branch: "add-greeting" });
-  github.failCheck(pull.number, { name: "test", summary: "1 test failed" });
+  // A real model does the task of the check, so the summary names the one change that passes it.
+  github.failCheck(pull.number, {
+    name: "greeting",
+    summary: "The file `add-greeting.txt` must hold the one line `Hello, world!`. It holds a different line.",
+  });
   await cogwork.scriptTurn({
     result: {
       summary: "The test passes again.",
@@ -36,11 +49,8 @@ test("A failed check on a pull request starts a Run of the GitHub stacked follow
   await window.getByRole("button", { name: "New Workflow" }).click();
   await card(window, "GitHub stacked follow-up").getByRole("button", { name: "Use template" }).click();
   await window.getByRole("button", { name: /^Provider and model:/ }).click();
-  await window.getByRole("button", { name: "Claude Code", exact: true }).click();
-  await window
-    .getByRole("button", { name: /^Sonnet/ })
-    .first()
-    .click();
+  await window.getByRole("button", { name: harness.label, exact: true }).click();
+  await window.getByRole("button", { name: lightModels[harness.name] }).first().click();
   await window.getByRole("button", { name: "Save" }).click();
   await window.getByRole("button", { name: "Save", disabled: true }).waitFor();
   await window.getByRole("switch", { name: "Turn this Workflow on" }).click();
@@ -48,7 +58,9 @@ test("A failed check on a pull request starts a Run of the GitHub stacked follow
   await window.getByRole("button", { name: "Paused" }).click();
 
   await window.getByRole("link", { name: "Feed" }).click();
-  await expect(window.getByRole("row", { name: `Succeeded PR #${pull.number} ${pull.title}` })).toBeVisible({
-    timeout: 60_000,
-  });
+  const ended = window
+    .getByRole("row", { name: new RegExp(`^(${endStates.join("|")}) PR #${pull.number} ${pull.title}`) })
+    .first();
+  await expect(ended).toBeVisible({ timeout: cogwork.turnTimeout });
+  await expect(ended).toHaveAccessibleName(/^Succeeded /);
 });

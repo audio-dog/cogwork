@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+
+import { buildLiveResult, type LiveOutcome, liveRunRefusal, reachesHost } from "./live-run.ts";
+import type { ReportTest } from "./proof.ts";
+
+const harnesses = ["claude", "codex", "cursor"];
+
+const run = {
+  journey: "packages/scenarios/src/thread.scenario.mjs",
+  harness: "codex",
+  cliVersion: "codex-cli 1.0.0",
+  commit: "head000000000",
+  uncommittedChanges: false,
+  date: "2026-12-18T00:00:00.000Z",
+};
+
+const testOf = (test: Partial<ReportTest>) => ({
+  title: "The thread shows the reply",
+  failedExpectation: false,
+  captures: [{ label: "reply", path: "/results/playwright/reply.png" }],
+  ...test,
+});
+
+const played = (tests: ReadonlyArray<Partial<ReportTest>>, usageLimit?: string) => ({
+  report: { tests: tests.map(testOf) },
+  usageLimit,
+});
+
+const failedStep = { status: "failed", message: "Error: expect(locator).toBeVisible() failed" };
+
+const resultOf = (outcome: LiveOutcome) =>
+  buildLiveResult(run, outcome, (path) => path.replace("/results/", ""));
+
+describe("a live run", () => {
+  it.each([
+    { name: "passed", outcome: played([{ status: "passed" }]), status: "passed", exitCode: 0 },
+    { name: "failed", outcome: played([failedStep]), status: "failed", exitCode: 1 },
+    {
+      name: "stopped at a usage limit",
+      outcome: played([failedStep], "You've hit your usage limit"),
+      status: "not-run",
+      exitCode: 2,
+    },
+    {
+      name: "found no sign-in",
+      outcome: { notRun: "Codex has no sign-in on this machine." },
+      status: "not-run",
+      exitCode: 2,
+    },
+    {
+      name: "wrote no report",
+      outcome: { report: undefined, usageLimit: undefined },
+      status: "failed",
+      exitCode: 1,
+    },
+    {
+      name: "ran two tests",
+      outcome: played([{ status: "passed" }, { status: "passed" }]),
+      status: "failed",
+      exitCode: 1,
+    },
+  ])("is $status when the journey $name", ({ outcome, status, exitCode }) => {
+    const { result, exitCode: actual } = resultOf(outcome);
+
+    expect(result.status).toBe(status);
+    expect(actual).toBe(exitCode);
+  });
+
+  it("gives the usage limit as the reason, not the failed step", () => {
+    const { result } = resultOf(played([failedStep], "You've hit your usage limit"));
+
+    expect(result.reason).toBe("You've hit your usage limit");
+  });
+
+  it("holds the journey, the Harness, the commit and the pictures", () => {
+    const { result } = resultOf(played([{ status: "passed" }]));
+
+    expect(result).toMatchObject({
+      ...run,
+      title: "The thread shows the reply",
+      pictures: [{ label: "reply", path: "playwright/reply.png" }],
+    });
+  });
+
+  it("does not start in CI", () => {
+    expect(liveRunRefusal({ CI: "true" }, "codex", harnesses)).toContain("does not run in CI");
+  });
+
+  it("does not start for a Harness that it does not know", () => {
+    expect(liveRunRefusal({}, "gemini", harnesses)).toContain("claude | codex | cursor");
+  });
+
+  it("starts for a known Harness outside CI", () => {
+    expect(liveRunRefusal({}, "codex", harnesses)).toBeUndefined();
+  });
+});
+
+describe("a host that a live run reaches", () => {
+  it.each([
+    { host: "api.openai.com", hostname: "api.openai.com", reached: true },
+    { host: "api.openai.com", hostname: "evil.api.openai.com", reached: false },
+    { host: ".cursor.sh", hostname: "agentn.us.api5.cursor.sh", reached: true },
+    { host: ".cursor.sh", hostname: "evilcursor.sh", reached: false },
+    { host: ".cursor.sh", hostname: "cursor.sh.evil.example", reached: false },
+  ])("$host and $hostname: $reached", ({ host, hostname, reached }) => {
+    expect(reachesHost(host, hostname)).toBe(reached);
+  });
+});
