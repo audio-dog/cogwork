@@ -6,10 +6,9 @@ import * as Schema from "effect/Schema";
 
 import { DecisionsError } from "./decisions-error.ts";
 import type { Ticket } from "./report.ts";
-import { runCommand } from "./subprocess.ts";
+import { type RunCommand, runCommandWith } from "./subprocess.ts";
 
 export interface GitHubService {
-  /** Each issue, open and closed. A build ticket is an issue with a `Serves:` line. */
   readonly tickets: Effect.Effect<ReadonlyArray<Ticket>, DecisionsError>;
   readonly ticketsClosedBy: (pullRequest: number) => Effect.Effect<ReadonlyArray<Ticket>, DecisionsError>;
   readonly writeBody: (ticket: number, body: string) => Effect.Effect<void, DecisionsError>;
@@ -17,7 +16,11 @@ export interface GitHubService {
 
 export class GitHub extends Context.Service<GitHub, GitHubService>()("@cogwork/decisions/github") {}
 
-const issueFields = `number state body closedByPullRequestsReferences(first: 20, includeClosedPrs: true) { nodes { number merged } }`;
+const linkLimit = 20;
+
+const issueFields = `number state body closedByPullRequestsReferences(first: ${linkLimit}, includeClosedPrs: true) {
+  totalCount nodes { number merged baseRefName }
+}`;
 
 const issuesQuery = `query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
@@ -27,17 +30,22 @@ const issuesQuery = `query($owner: String!, $name: String!, $endCursor: String) 
 
 const closedByQuery = `query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
-    pullRequest(number: $number) { closingIssuesReferences(first: 20) { nodes { ${issueFields} } } }
+    pullRequest(number: $number) {
+      closingIssuesReferences(first: ${linkLimit}) { totalCount nodes { ${issueFields} } }
+    }
   }
 }`;
+
+const links = <Node extends Schema.Constraint>(node: Node) =>
+  Schema.Struct({ totalCount: Schema.Int, nodes: Schema.Array(node) });
 
 const Issue = Schema.Struct({
   number: Schema.Int,
   state: Schema.Literals(["OPEN", "CLOSED"]),
   body: Schema.String,
-  closedByPullRequestsReferences: Schema.Struct({
-    nodes: Schema.Array(Schema.Struct({ number: Schema.Int, merged: Schema.Boolean })),
-  }),
+  closedByPullRequestsReferences: links(
+    Schema.Struct({ number: Schema.Int, merged: Schema.Boolean, baseRefName: Schema.String }),
+  ),
 });
 
 const IssuePages = Schema.fromJsonString(
@@ -54,9 +62,7 @@ const ClosedIssues = Schema.fromJsonString(
   Schema.Struct({
     data: Schema.Struct({
       repository: Schema.Struct({
-        pullRequest: Schema.Struct({
-          closingIssuesReferences: Schema.Struct({ nodes: Schema.Array(Issue) }),
-        }),
+        pullRequest: Schema.Struct({ closingIssuesReferences: links(Issue) }),
       }),
     }),
   }),
@@ -65,27 +71,57 @@ const ClosedIssues = Schema.fromJsonString(
 const decodeIssuePages = Schema.decodeUnknownEffect(IssuePages);
 const decodeClosedIssues = Schema.decodeUnknownEffect(ClosedIssues);
 
+const cannotReadAnswer = (cause: { readonly message: string }) =>
+  new DecisionsError({ message: `GitHub gave an answer that the script cannot read: ${cause.message}` });
+
+const hasEachLink = ({ totalCount, nodes }: { totalCount: number; nodes: ReadonlyArray<unknown> }) =>
+  totalCount === nodes.length;
+
+const isMergedIntoMain = ({ merged, baseRefName }: { merged: boolean; baseRefName: string }) =>
+  merged && baseRefName === "main";
+
 const ticketOf = ({ number, state, body, closedByPullRequestsReferences }: typeof Issue.Type): Ticket => ({
   number,
   open: state === "OPEN",
   // An issue that a person edits on the web site has the line ends of Windows.
   body: body.replaceAll("\r\n", "\n"),
   mergedPullRequests: closedByPullRequestsReferences.nodes
-    .filter(({ merged }) => merged)
-    .map((pullRequest) => pullRequest.number),
+    .values()
+    .filter(isMergedIntoMain)
+    .map((pullRequest) => pullRequest.number)
+    .toArray(),
 });
 
-const unexpectedAnswer = (cause: { readonly message: string }) =>
-  new DecisionsError({ message: `GitHub gave an answer that the script cannot read: ${cause.message}` });
+const ticketsOf = Effect.fn("GitHub.ticketsOf")(function* (issues: ReadonlyArray<typeof Issue.Type>) {
+  const hasEachPullRequest = issues.every((issue) => hasEachLink(issue.closedByPullRequestsReferences));
+  if (hasEachPullRequest) return issues.map(ticketOf);
+  return yield* new DecisionsError({
+    message: `An issue has more than ${linkLimit} pull requests that close it.`,
+  });
+});
+
+export const ticketsOfIssuePages = (answer: string) =>
+  decodeIssuePages(answer).pipe(
+    Effect.mapError(cannotReadAnswer),
+    Effect.flatMap((pages) => ticketsOf(pages.flatMap(({ data }) => data.repository.issues.nodes))),
+  );
+
+const ticketsOfClosedIssues = (answer: string) =>
+  decodeClosedIssues(answer).pipe(
+    Effect.mapError(cannotReadAnswer),
+    Effect.map(({ data }) => data.repository.pullRequest.closingIssuesReferences),
+    Effect.filterOrFail(
+      hasEachLink,
+      () => new DecisionsError({ message: `The pull request closes more than ${linkLimit} issues.` }),
+    ),
+    Effect.flatMap(({ nodes }) => ticketsOf(nodes)),
+  );
 
 // `gh` replaces `{owner}` and `{repo}` with the repository of the checkout, or of `GH_REPO`.
 const repositoryFields = ["-F", "owner={owner}", "-F", "name={repo}"];
 
-export const make = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]): GitHubService => {
-  const gh = (label: string, args: ReadonlyArray<string>) =>
-    runCommand(label, "gh", args, import.meta.dirname).pipe(
-      Effect.provideService(ChildProcessSpawner.ChildProcessSpawner, spawner),
-    );
+export const make = (run: RunCommand): GitHubService => {
+  const gh = (label: string, args: ReadonlyArray<string>) => run(label, "gh", args, import.meta.dirname);
   return {
     tickets: gh("gh api graphql (the issues)", [
       "api",
@@ -95,10 +131,7 @@ export const make = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
       ...repositoryFields,
       "-f",
       `query=${issuesQuery}`,
-    ]).pipe(
-      Effect.flatMap((pages) => Effect.mapError(decodeIssuePages(pages), unexpectedAnswer)),
-      Effect.map((pages) => pages.flatMap(({ data }) => data.repository.issues.nodes.map(ticketOf))),
-    ),
+    ]).pipe(Effect.flatMap(ticketsOfIssuePages)),
     ticketsClosedBy: (pullRequest) =>
       gh(`gh api graphql (pull request ${pullRequest})`, [
         "api",
@@ -108,10 +141,7 @@ export const make = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
         `number=${pullRequest}`,
         "-f",
         `query=${closedByQuery}`,
-      ]).pipe(
-        Effect.flatMap((answer) => Effect.mapError(decodeClosedIssues(answer), unexpectedAnswer)),
-        Effect.map(({ data }) => data.repository.pullRequest.closingIssuesReferences.nodes.map(ticketOf)),
-      ),
+      ]).pipe(Effect.flatMap(ticketsOfClosedIssues)),
     writeBody: (ticket, body) =>
       gh(`gh api (the body of #${ticket})`, [
         "api",
@@ -125,4 +155,7 @@ export const make = (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]
   };
 };
 
-export const layer = Layer.effect(GitHub, Effect.map(ChildProcessSpawner.ChildProcessSpawner, make));
+export const layer = Layer.effect(
+  GitHub,
+  Effect.map(ChildProcessSpawner.ChildProcessSpawner, (spawner) => make(runCommandWith(spawner))),
+);

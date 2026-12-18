@@ -27,7 +27,6 @@ export interface Ticket {
 export interface ProofName {
   readonly kind: ProofKind;
   readonly id: string;
-  /** For a Scenario: the row is a step with a picture, and not a tag of the whole Scenario. */
   readonly step: boolean;
   readonly file: string;
 }
@@ -60,9 +59,15 @@ const placementsOf = (specFiles: ReadonlyArray<SpecFile>) => {
   };
 };
 
+const found = (group: FindingGroup, subject: string, message: string | undefined): ReadonlyArray<Finding> =>
+  message === undefined ? [] : [{ group, subject, message }];
+
 const servedRowIds = (index: RowIndex, ticket: Ticket) => {
   const named = servedIds(ticket.body) ?? [];
-  return [...new Set([...named, ...named.flatMap((id) => index.linesOf(id).map((line): string => line.id))])];
+  const ofNamedFeatures = rowsOf(index, named)
+    .filter(Row.guards.feature)
+    .flatMap((feature) => [...index.linesOf(feature.id).map(({ id }) => id), ...feature.bears]);
+  return [...new Set<string>([...named, ...ofNamedFeatures])];
 };
 
 const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
@@ -102,11 +107,10 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const specGap = (row: Row) =>
     Row.matchOrElse(row, { feature: featureSpecGap, "acceptance-line": lineSpecGap }, listedRowSpecGap);
 
-  const ticketGap = (row: Row) => {
-    if (servingTickets(row).length > 0) return undefined;
-    const orItsFeature = Row.guards["acceptance-line"](row) ? `, or its feature ${row.feature}` : "";
-    return `no \`Serves:\` line of a build ticket names it${orItsFeature}`;
-  };
+  const ticketGap = (row: Row) =>
+    servingTickets(row).length > 0
+      ? undefined
+      : "no `Serves:` line of a build ticket names it, or a feature that has it";
 
   const mergeGap = (row: Row) => {
     const serving = servingTickets(row);
@@ -117,10 +121,10 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const proofGap = (row: Row) => {
     const kind = proofKindOf(row);
     if (kind === "none") return undefined;
-    if (Row.guards["acceptance-line"](row)) {
-      return steps.has(row.id) ? undefined : "no Scenario declares it as a step";
-    }
-    return proofs.has(`${kind} ${row.id}`) ? undefined : missingProof[kind];
+    const proof = Row.guards["acceptance-line"](row)
+      ? { exists: steps.has(row.id), missing: "no Scenario declares it as a step" }
+      : { exists: proofs.has(`${kind} ${row.id}`), missing: missingProof[kind] };
+    return proof.exists ? undefined : proof.missing;
   };
 
   const links: ReadonlyArray<{
@@ -133,35 +137,25 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
     { group: "proof", gap: proofGap },
   ];
 
-  /** A row with a proof of none is done when it is in a spec. */
-  const firstGap = (row: Row, linkCount: number): ReadonlyArray<Finding> => {
+  const firstGap = (row: Row, linkCount: number) => {
     const linksOfRow = links.slice(0, proofKindOf(row) === "none" ? 1 : linkCount);
     const broken = linksOfRow
       .values()
       .map(({ group, gap }) => ({ group, message: gap(row) }))
       .find(({ message }) => message !== undefined);
-    return broken?.message === undefined
-      ? []
-      : [{ group: broken.group, subject: row.id, message: broken.message }];
-  };
-
-  const unproven = (row: Row): ReadonlyArray<Finding> => {
-    const message = proofGap(row);
-    return message === undefined ? [] : [{ group: "proof", subject: row.id, message }];
+    return broken === undefined ? [] : found(broken.group, row.id, broken.message);
   };
 
   return {
     gapToSpec: (row: Row) => firstGap(row, 1),
     gapToProof: (row: Row) => firstGap(row, links.length),
-    isMerged: (row: Row) => firstGap(row, 3).length === 0,
-    unproven,
+    isMerged: (row: Row) => firstGap(row, links.length - 1).length === 0,
+    unproven: (row: Row) => found("proof", row.id, proofGap(row)),
   };
 };
 
-const flag =
-  (group: FindingGroup, applies: (row: Row) => boolean, message: string) =>
-  (row: Row): ReadonlyArray<Finding> =>
-    applies(row) ? [{ group, subject: row.id, message }] : [];
+const flag = (group: FindingGroup, applies: (row: Row) => boolean, message: string) => (row: Row) =>
+  found(group, row.id, applies(row) ? message : undefined);
 
 const isBehaviourOrState = (row: Row) =>
   Row.guards["prototype-item"](row) && (row.aspect === "behaviour" || row.aspect === "state");
@@ -205,12 +199,15 @@ const liveRunFlag = ({ index, results }: Evidence, isMerged: (row: Row) => boole
       .filter(Result.guards["live-run"])
       .flatMap((run) => (run.passed ? [`${run.journey} ${run.harness}`] : [])),
   );
-  return (row: Row): ReadonlyArray<Finding> => {
+  return (row: Row) => {
     if (!Row.guards.journey(row)) return [];
     if (!rowsOf(index, row.features).every(isMerged)) return [];
     const missing = harnesses.filter((harness) => !passed.has(`${row.id} ${harness}`));
-    if (missing.length === 0) return [];
-    return [{ group: "live-run", subject: row.id, message: `no live run passed on ${missing.join(", ")}` }];
+    return found(
+      "live-run",
+      row.id,
+      missing.length === 0 ? undefined : `no live run passed on ${missing.join(", ")}`,
+    );
   };
 };
 
@@ -226,13 +223,13 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
     ids.length === 0
       ? ["the `Serves:` line names no ID"]
       : ids.filter((id) => !index.byId.has(id)).map(unknownIdMessage(index));
-  return messages.map((message): Finding => ({ group: "ticket-ids", subject: `#${ticket.number}`, message }));
+  return messages.flatMap((message) => found("ticket-ids", `#${ticket.number}`, message));
 };
 
-const ticketViewFindings = (index: RowIndex, ticket: Ticket): ReadonlyArray<Finding> =>
-  ticket.open && printTicketBody(index, ticket.body) !== ticket.body
-    ? [{ group: "view", subject: `#${ticket.number}`, message: "run `pnpm decisions print`" }]
-    : [];
+const ticketViewFindings = (index: RowIndex, ticket: Ticket) => {
+  const isStale = ticket.open && printTicketBody(index, ticket.body) !== ticket.body;
+  return found("view", `#${ticket.number}`, isStale ? "run `pnpm decisions print`" : undefined);
+};
 
 const ticketFindings = (index: RowIndex) => (ticket: Ticket) => [
   ...ticketIdFindings(index, ticket),
@@ -249,14 +246,13 @@ const specFileFindings =
       ...unknownIds.map(unknownIdMessage(index)),
       ...(marksWithNoEnd(text) > 0 ? ["a mark has no `<!-- decisions:end -->`"] : []),
       ...(printSpecFile(index, text) === text ? [] : ["run `pnpm decisions print`"]),
-    ].map((message): Finding => ({ group: "view", subject: path, message }));
+    ].flatMap((message) => found("view", path, message));
   };
 
 const buildTickets = (tickets: ReadonlyArray<Ticket>) =>
   tickets.filter((ticket) => servedIds(ticket.body) !== undefined);
 
-/** Each row, to the end of its chain, and each flag. */
-export const reportAll = (evidence: Evidence): ReadonlyArray<Finding> => {
+export const reportAll = (evidence: Evidence) => {
   const { index, specFiles, results } = evidence;
   const chain = makeChain(evidence);
   const finders = [
@@ -273,8 +269,7 @@ export const reportAll = (evidence: Evidence): ReadonlyArray<Finding> => {
   ];
 };
 
-/** The completion test of a spec ticket. Nothing is built then, so the chain stops at "in a spec". */
-export const reportSpec = (evidence: Evidence, spec: SpecName): ReadonlyArray<Finding> => {
+export const reportSpec = (evidence: Evidence, spec: SpecName) => {
   const { index, specFiles } = evidence;
   const finders = [makeChain(evidence).gapToSpec, ...specStageFlags(index)];
   return [
@@ -286,11 +281,7 @@ export const reportSpec = (evidence: Evidence, spec: SpecName): ReadonlyArray<Fi
   ];
 };
 
-/** The gate of a pull request (DC-12). `closedTickets`: the tickets that the pull request closes. */
-export const reportPullRequest = (
-  evidence: Evidence,
-  closedTickets: ReadonlyArray<Ticket>,
-): ReadonlyArray<Finding> => {
+export const reportPullRequest = (evidence: Evidence, closedTickets: ReadonlyArray<Ticket>) => {
   const { index, specFiles } = evidence;
   const tickets = buildTickets(closedTickets);
   const servedIdsOfTickets = [...new Set(tickets.flatMap((ticket) => servedRowIds(index, ticket)))];

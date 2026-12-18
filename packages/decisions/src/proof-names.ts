@@ -1,23 +1,25 @@
 import * as Schema from "effect/Schema";
 
+import { idsIn, withoutFences } from "./printed-view.ts";
 import type { ProofName } from "./report.ts";
 import { type ProofKind, rowIdSource } from "./row.ts";
 
 const bracketPattern = new RegExp(String.raw`\[(${rowIdSource}(?:,\s*${rowIdSource})*)\]`, "g");
 const provesLinePattern = /^Proves:(.*)$/gm;
-
-const idsIn = (text: string) => text.split(/[\s,]+/).filter((id) => id !== "");
+const lineThatRunsNoTest = /\.(?:skip|todo|fixme)\b|^\s*(?:\/\/|\/?\*)/;
 
 const idsInBrackets = (text: string) =>
-  [...text.matchAll(bracketPattern)].flatMap(([, ids]) => idsIn(ids ?? ""));
+  text
+    .split("\n")
+    .values()
+    .filter((line) => !lineThatRunsNoTest.test(line))
+    .flatMap((line) => line.matchAll(bracketPattern))
+    .flatMap(([, ids]) => idsIn(ids ?? ""))
+    .toArray();
 
 const idsInProvesLines = (text: string) =>
-  [...text.matchAll(provesLinePattern)].flatMap(([, ids]) => idsIn(ids ?? ""));
+  [...withoutFences(text).matchAll(provesLinePattern)].flatMap(([, ids]) => idsIn(ids ?? ""));
 
-/**
- * Where a proof of each kind is, and how it names its rows. The script reads the names and runs no proof:
- * the `test` job and the `scenarios` job of CI run each proof that is on `main`.
- */
 export const textProofPlaces: ReadonlyArray<{
   readonly kind: ProofKind;
   readonly pathspecs: ReadonlyArray<string>;
@@ -49,12 +51,8 @@ export const textProofPlaces: ReadonlyArray<{
   { kind: "document", pathspecs: [":(glob)docs/**/*.md"], idsIn: idsInProvesLines },
 ];
 
-export const namesInText = (
-  place: (typeof textProofPlaces)[number],
-  file: string,
-  text: string,
-): ReadonlyArray<ProofName> =>
-  [...new Set(place.idsIn(text))].map((id) => ({ kind: place.kind, id, step: false, file }));
+export const namesInText = (place: (typeof textProofPlaces)[number], file: string, text: string) =>
+  [...new Set(place.idsIn(text))].map((id): ProofName => ({ kind: place.kind, id, step: false, file }));
 
 interface Suite {
   readonly specs: ReadonlyArray<typeof ScenarioSpec.Type>;
@@ -66,6 +64,7 @@ const ScenarioSpec = Schema.Struct({
   tags: Schema.Array(Schema.String),
   tests: Schema.Array(
     Schema.Struct({
+      expectedStatus: Schema.String,
       annotations: Schema.Array(
         Schema.Struct({ type: Schema.String, description: Schema.optional(Schema.String) }),
       ),
@@ -78,7 +77,8 @@ const Suite = Schema.Struct({
   suites: Schema.optional(Schema.Array(Schema.suspend((): Schema.Codec<Suite> => Suite))),
 });
 
-/** What `playwright test --list --reporter=json` writes. It starts no app. */
+// The output of `playwright test --list --reporter=json`. Playwright writes a tag with no `@`, and
+// `expectedStatus: "skipped"` for `test.skip` and `test.fixme`.
 export const ScenarioListing = Schema.fromJsonString(Schema.Struct({ suites: Schema.Array(Suite) }));
 
 const specsOf = (suite: Suite): ReadonlyArray<typeof ScenarioSpec.Type> => [
@@ -86,17 +86,17 @@ const specsOf = (suite: Suite): ReadonlyArray<typeof ScenarioSpec.Type> => [
   ...(suite.suites ?? []).flatMap(specsOf),
 ];
 
-/** A tag `@ID` names a row for the whole Scenario. An annotation of the type `step` names a row for one step. */
-export const namesInScenarioListing = (listing: typeof ScenarioListing.Type): ReadonlyArray<ProofName> =>
-  listing.suites
-    .flatMap(specsOf)
-    .flatMap(({ file, tags, tests }) => [
-      ...tags.map((id) => ({ kind: "scenario" as const, id, step: false, file })),
-      ...tests
-        .flatMap(({ annotations }) => annotations)
-        .flatMap(({ type, description }) =>
-          type === "step" && description !== undefined
-            ? [{ kind: "scenario" as const, id: description, step: true, file }]
-            : [],
-        ),
-    ]);
+const namesInSpec = ({ file, tags, tests }: typeof ScenarioSpec.Type) => {
+  const testsThatRun = tests.filter(({ expectedStatus }) => expectedStatus !== "skipped");
+  if (testsThatRun.length === 0) return [];
+  const steps = testsThatRun
+    .flatMap(({ annotations }) => annotations)
+    .flatMap(({ type, description }) => (type === "step" ? [description ?? ""] : []));
+  return [
+    ...tags.map((id): ProofName => ({ kind: "scenario", id, step: false, file })),
+    ...steps.map((id): ProofName => ({ kind: "scenario", id, step: true, file })),
+  ];
+};
+
+export const namesInScenarioListing = (listing: typeof ScenarioListing.Type) =>
+  listing.suites.flatMap(specsOf).flatMap(namesInSpec);

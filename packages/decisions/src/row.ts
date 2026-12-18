@@ -1,7 +1,6 @@
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-// Each ID of the census (#1714) has this form. An acceptance line can take the ID of its feature and `.n`.
 export const rowIdSource = String.raw`[A-Z]{1,3}(?:-[A-Z]{1,3})?-[A-Z]?\d{1,4}[a-z]?(?:\.\d{1,2})?`;
 
 export const RowId = Schema.String.check(Schema.isPattern(new RegExp(`^${rowIdSource}$`))).pipe(
@@ -9,8 +8,13 @@ export const RowId = Schema.String.check(Schema.isPattern(new RegExp(`^${rowIdSo
 );
 export type RowId = typeof RowId.Type;
 
-export const proofKinds = ["scenario", "harness-case", "module-test", "structure-check", "document"] as const;
-export const ProofKind = Schema.Literals(proofKinds);
+export const ProofKind = Schema.Literals([
+  "scenario",
+  "harness-case",
+  "module-test",
+  "structure-check",
+  "document",
+]);
 export type ProofKind = typeof ProofKind.Type;
 
 const Proof = Schema.Union([ProofKind, Schema.Struct({ none: Schema.NonEmptyString })]);
@@ -48,7 +52,7 @@ export const Row = Schema.Union([
     feature: RowId,
     cites: Schema.Array(RowId),
   }),
-  Schema.Struct({ kind: Schema.Literal("journey"), ...common, features: Schema.Array(RowId) }),
+  Schema.Struct({ kind: Schema.Literal("journey"), ...common, features: Schema.NonEmptyArray(RowId) }),
   Schema.Struct({
     kind: Schema.Literal("assumption"),
     ...common,

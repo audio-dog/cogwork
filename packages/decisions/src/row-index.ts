@@ -10,7 +10,6 @@ export const specFolders: Record<SpecName, string> = {
 
 const areaOf = (id: string) => id.slice(0, id.indexOf("-"));
 
-/** An In row of the automation area belongs to the Workflows spec. Each other In row belongs to the chat spec. */
 export const specOfFeature = (feature: Feature): SpecName =>
   areaOf(feature.id) === "AU" ? "workflows" : "chat";
 
@@ -44,7 +43,6 @@ const specsOfFeatures = (index: RowIndex, ids: ReadonlyArray<string>) => [
   ...new Set(rowsOf(index, ids).values().filter(Row.guards.feature).map(specOfFeature)),
 ];
 
-/** A row that no feature lists belongs to no spec, so each spec reports it. */
 const specsOfListedRow = (index: RowIndex, row: Row) => {
   const listed = [...new Set(index.listedBy(row.id).map(specOfFeature))];
   return listed.length === 0 ? specNames : listed;
@@ -99,22 +97,33 @@ const brokenLinks = (index: RowIndex, row: Row) => {
 
 const isFeatureThatIsNotIn = (row: Row) => Row.guards.feature(row) && row.answer !== "In";
 
-const proofRules = [
+const isInFeature = (row: Row) => Row.guards.feature(row) && row.answer === "In";
+
+const proofRules: ReadonlyArray<{
+  readonly applies: (row: Row) => boolean;
+  readonly allows: (proof: ReturnType<typeof proofKindOf>) => boolean;
+  readonly message: string;
+}> = [
   {
     applies: isFeatureThatIsNotIn,
-    proof: "none",
+    allows: (proof) => proof === "none",
     message: "is a feature that is not In, so its proof must be none",
   },
   {
+    applies: isInFeature,
+    allows: (proof) => proof !== "none",
+    message: "is an In feature, so it must name a proof",
+  },
+  {
     applies: Row.isAnyOf(["acceptance-line", "journey"]),
-    proof: "scenario",
+    allows: (proof) => proof === "scenario",
     message: "is checked in a Scenario, so its proof must be scenario",
   },
-] as const;
+];
 
 const brokenProofRules = (row: Row) =>
   proofRules.flatMap((rule) =>
-    rule.applies(row) && proofKindOf(row) !== rule.proof ? [dataFinding(row.id)(rule.message)] : [],
+    rule.applies(row) && !rule.allows(proofKindOf(row)) ? [dataFinding(row.id)(rule.message)] : [],
   );
 
 export const checkRows = (index: RowIndex) => [

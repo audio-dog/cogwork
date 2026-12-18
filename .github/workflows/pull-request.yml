@@ -153,7 +153,6 @@ jobs:
           name: scenario-results
           path: packages/scenarios/test-results
 
-  # DC-12 of https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138
   decisions:
     needs: install
     runs-on: ubuntu-latest
@@ -192,14 +191,16 @@ jobs:
 
       - name: Prove each new Scenario
         run: |
-          git diff --name-only --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' > "$RUNNER_TEMP/new-scenarios"
+          git diff --name-only --no-renames --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' > "$RUNNER_TEMP/new-scenarios"
           mkdir -p "$RUNNER_TEMP/proofs"
+          status=0
           # `prove` removes its last proof when it starts, so each proof is copied. The loop reads on
           # descriptor 3, because a command in the loop can read the standard input.
           while read -r scenario <&3; do
-            xvfb-run --auto-servernum pnpm scenarios:prove "$scenario" --base HEAD^1 < /dev/null
+            xvfb-run --auto-servernum pnpm scenarios:prove "$scenario" --base HEAD^1 < /dev/null || status=$?
             cp -r packages/scenarios/.prove "$RUNNER_TEMP/proofs/$(basename "$scenario" .scenario.mjs)"
           done 3< "$RUNNER_TEMP/new-scenarios"
+          exit "$status"
 
       - name: Upload the proofs
         if: always()

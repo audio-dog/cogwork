@@ -21,17 +21,28 @@ describe("the rows that a proof names", () => {
     expect(idsIn("module-test", text)).toEqual(["CM-12", "CM-13", "AS-01"]);
   });
 
-  it("reads the `Proves:` line of a document, and not an ID in its prose", () => {
-    const text = "# Security\n\nProves: SP-01, SP-08\n\nSee [PF-04] and SP-20.\n";
+  it("does not read a test that does not run", () => {
+    const text = `
+      it.skip("keeps the name [CM-12]", () => {});
+      it.todo("refuses an empty name [AS-01]");
+      // it("keeps the order [CM-13]", () => {});
+    `;
+
+    expect(idsIn("module-test", text)).toEqual([]);
+  });
+
+  it("reads the `Proves:` line of a document, and not an ID in its prose or in a code fence", () => {
+    const text =
+      "# Security\n\nProves: SP-01, SP-08\n\nSee [PF-04] and SP-20.\n\n```md\nProves: SP-09\n```\n";
 
     expect(idsIn("document", text)).toEqual(["SP-01", "SP-08"]);
   });
 
-  // Playwright 1.65 wrote this shape, and the tag with no `@`, for a Scenario with
-  // `{ tag: ["@TH-27"], annotation: [{ type: "step", description: "TH-27.1" }] }`.
-  it.effect("reads the tags and the declared steps from the list of Playwright", () =>
-    Effect.gen(function* () {
-      const listing = yield* Schema.decodeEffect(ScenarioListing)(`{
+  it.effect(
+    "reads the tags and the declared steps of each Scenario that runs, from the list of Playwright",
+    () =>
+      Effect.gen(function* () {
+        const listing = yield* Schema.decodeEffect(ScenarioListing)(`{
         "config": {},
         "suites": [{
           "title": "rename.scenario.mjs",
@@ -40,21 +51,39 @@ describe("the rows that a proof names", () => {
             "title": "A person renames a thread",
             "tags": ["TH-27"],
             "file": "rename.scenario.mjs",
-            "tests": [{ "annotations": [{ "type": "step", "description": "TH-27.1" }, { "type": "slow" }], "results": [] }]
+            "tests": [{
+              "expectedStatus": "passed",
+              "annotations": [{ "type": "step", "description": "TH-27.1" }, { "type": "slow" }],
+              "results": []
+            }]
+          }, {
+            "title": "A Scenario with test.skip",
+            "tags": ["TH-30"],
+            "file": "pin.scenario.mjs",
+            "tests": [{
+              "expectedStatus": "skipped",
+              "annotations": [{ "type": "step", "description": "TH-30.1" }, { "type": "skip" }],
+              "results": []
+            }]
           }],
           "suites": [{
             "title": "group",
             "file": "rename.scenario.mjs",
-            "specs": [{ "title": "nested", "tags": ["JO-01"], "file": "rename.scenario.mjs", "tests": [] }]
+            "specs": [{
+              "title": "nested",
+              "tags": ["JO-01"],
+              "file": "rename.scenario.mjs",
+              "tests": [{ "expectedStatus": "passed", "annotations": [], "results": [] }]
+            }]
           }]
         }]
       }`);
 
-      assert.deepStrictEqual(namesInScenarioListing(listing), [
-        { kind: "scenario", id: "TH-27", step: false, file: "rename.scenario.mjs" },
-        { kind: "scenario", id: "TH-27.1", step: true, file: "rename.scenario.mjs" },
-        { kind: "scenario", id: "JO-01", step: false, file: "rename.scenario.mjs" },
-      ]);
-    }),
+        assert.deepStrictEqual(namesInScenarioListing(listing), [
+          { kind: "scenario", id: "TH-27", step: false, file: "rename.scenario.mjs" },
+          { kind: "scenario", id: "TH-27.1", step: true, file: "rename.scenario.mjs" },
+          { kind: "scenario", id: "JO-01", step: false, file: "rename.scenario.mjs" },
+        ]);
+      }),
   );
 });

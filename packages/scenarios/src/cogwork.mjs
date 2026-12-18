@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { test as base } from "@playwright/test";
 
-import { declaredStepsProblem } from "./declared-steps.ts";
+import { namedRowsProblem } from "./declared-steps.ts";
 import { prepareInstance } from "./instance.mjs";
 
 /**
@@ -21,8 +21,26 @@ import { prepareInstance } from "./instance.mjs";
  */
 
 export const test = base.extend({
+  // An automatic fixture, so that the check also runs for a Scenario that does not use `cogwork`.
+  // Playwright refuses a first parameter that is not a destructuring pattern, and the lint rules
+  // refuse an empty one. `playwright` exists one time for each worker, so it costs nothing here.
+  ranSteps: [
+    async ({ playwright: _playwright }, provide, testInfo) => {
+      const ranSteps = [];
+      await provide(ranSteps);
+      const isDeclaredStep = ({ type, description }) => type === "step" && description !== undefined;
+      const problem = namedRowsProblem({
+        status: testInfo.status,
+        tags: testInfo.tags,
+        declaredSteps: testInfo.annotations.filter(isDeclaredStep).map(({ description }) => description),
+        ranSteps,
+      });
+      if (problem !== undefined) throw new Error(problem);
+    },
+    { auto: true },
+  ],
   /** @type {import("@playwright/test").TestFixture<Cogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
-  cogwork: async ({ playwright }, provide, testInfo) => {
+  cogwork: async ({ playwright, ranSteps }, provide, testInfo) => {
     const instance = await prepareInstance();
     const app = await playwright._electron.launch(instance.launch);
     const window = await app.firstWindow();
@@ -31,7 +49,6 @@ export const test = base.extend({
       await window.screenshot({ path: file });
       await testInfo.attach(label, { path: file, contentType: "image/png" });
     };
-    const ranSteps = [];
     const step = (rowId, body) =>
       base.step(rowId, async () => {
         await body();
@@ -70,11 +87,6 @@ export const test = base.extend({
     }
     await app.close();
     await instance.remove();
-    const declaredSteps = testInfo.annotations.flatMap(({ type, description }) =>
-      type === "step" && description !== undefined ? [description] : [],
-    );
-    const problem = testInfo.status === "passed" ? declaredStepsProblem(declaredSteps, ranSteps) : undefined;
-    if (problem !== undefined) throw new Error(problem);
   },
 });
 

@@ -29,11 +29,15 @@ Scenario.
 
 ## Decisions
 
-A row is one decision of the map with its ID, in the data files of `docs/decisions/rows`. A build
-ticket names the rows that it serves in one line, `Serves: TH-27, CM-12`, and each proof names its
-row. `pnpm decisions report` shows the first broken link of each row, and the CI job `decisions`
-refuses a pull request that closes a build ticket when a served row has no proof. Read
-`packages/decisions/AGENTS.md` before you write a row, a spec file, a build ticket, or a proof of a row.
+A row is one decision of the map with its ID. The rows are in the data files of `docs/decisions/rows`.
+
+- A build ticket names the rows that it builds in one line: `Serves: TH-27, CM-12`.
+- A proof of a row names the row: a Scenario, a test, or a document.
+- `pnpm decisions report` follows each row from its spec to its proof, and shows where a row stops.
+- The CI job `decisions` fails a pull request that closes a build ticket when a row of the ticket has
+  no proof.
+
+Read `packages/decisions/AGENTS.md` before you write a row, a spec file, a build ticket, or a proof of a row.
 
 ## Effect TS
 

@@ -4,13 +4,23 @@ import type { RowIndex } from "./row-index.ts";
 import { Row } from "./row.ts";
 
 const blockPattern =
-  /<!-- decisions:(features|out-of-scope|rows|serves)([^>]*)-->\r?\n([\s\S]*?)<!-- decisions:end -->/g;
+  /<!-- decisions:(features|out-of-scope|rows|serves)([^>]*)-->\r?\n((?:(?!<!-- decisions:)[\s\S])*?)<!-- decisions:end -->/g;
 const beginMarkPattern = /<!-- decisions:(?!end)/g;
-const servesLinePattern = /^Serves:(.*)$/m;
+const fencePattern = /^(```|~~~)[\s\S]*?^\1/gm;
+const servesLinePattern = /^[ \t]*(?:[-*][ \t]+)?\**serves\**[ \t]*:\**(.*)$/gim;
+const idEdgePattern = /^[`*]+|[`*.]+$/g;
 
 const notice = "<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->";
 
-const idsIn = (text: string) => text.split(/[\s,]+/).filter((id) => id !== "");
+export const idsIn = (text: string) =>
+  text
+    .split(/[\s,]+/)
+    .values()
+    .map((id) => id.replaceAll(idEdgePattern, ""))
+    .filter((id) => id !== "")
+    .toArray();
+
+export const withoutFences = (text: string) => text.replaceAll(fencePattern, "");
 
 export const blocksOf = (text: string) =>
   [...text.matchAll(blockPattern)].map(([, part, mark]) => ({ part, ids: idsIn(mark ?? "") }));
@@ -18,13 +28,13 @@ export const blocksOf = (text: string) =>
 export const marksWithNoEnd = (text: string) =>
   [...text.matchAll(beginMarkPattern)].length - blocksOf(text).length;
 
-/** The IDs of the `Serves:` line. `undefined`: the text has no such line, so it is not a build ticket. */
 export const servedIds = (body: string) => {
-  const line = servesLinePattern.exec(body)?.[1];
-  return line === undefined ? undefined : idsIn(line);
+  const lines = [...withoutFences(body).matchAll(servesLinePattern)];
+  return lines.length === 0 ? undefined : lines.flatMap(([, ids]) => idsIn(ids ?? ""));
 };
 
-const oneLine = (text: string) => text.replaceAll(/\s+/g, " ").trim();
+// Words that hold a mark would end the part early, and the next print would then change the text again.
+const oneLine = (text: string) => text.replaceAll("<!--", "&lt;!--").replaceAll(/\s+/g, " ").trim();
 
 const systemLabels = { shared: "shared", chat: "chat only", afk: "AFK" };
 
@@ -95,13 +105,11 @@ const renderBlock = (index: RowIndex, part: string, mark: string, ids: ReadonlyA
     "<!-- decisions:end -->",
   ].join("\n");
 
-/** Writes each part of a spec file again from the rows. A second call changes nothing. */
 export const printSpecFile = (index: RowIndex, text: string) =>
   text.replaceAll(blockPattern, (_block, part: string, mark: string) =>
     renderBlock(index, part, mark, idsIn(mark)),
   );
 
-/** Writes the rows of the `Serves:` line into the body of a build ticket. A body with no part gets one. */
 export const printTicketBody = (index: RowIndex, body: string) => {
   const ids = servedIds(body);
   if (ids === undefined) return body;

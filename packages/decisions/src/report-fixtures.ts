@@ -204,7 +204,6 @@ export const liveRuns: ReadonlyArray<Result> = [
   { kind: "live-run", journey: id("JO-01"), harness: "cursor", passed: true },
 ];
 
-/** Each row is at the end of its chain, and no flag is up. */
 export const completeEvidence = (ofRows: ReadonlyArray<Row> = rows): Evidence => {
   const index = indexRows(ofRows);
   const closedTicket = (number: number, body: string, pullRequest: number): Ticket => ({

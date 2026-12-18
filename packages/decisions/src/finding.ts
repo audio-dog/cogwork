@@ -23,7 +23,6 @@ export type FindingGroup = (typeof groups)[number]["group"];
 
 export interface Finding {
   readonly group: FindingGroup;
-  /** A row ID, a ticket, or a file. */
   readonly subject: string;
   readonly message: string;
 }

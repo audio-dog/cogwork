@@ -41,6 +41,8 @@ const withTicket = (evidence: Evidence, number: number, change: Partial<Ticket>)
 const groupsFor = (findings: ReturnType<typeof reportAll>, subject: string) =>
   findings.filter((finding) => finding.subject === subject).map(({ group }) => group);
 
+const failedRun = { kind: "live-run", journey: RowId.make("JO-01"), harness: "claude-code" } as const;
+
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
 
 describe("the report of all rows", () => {
@@ -87,8 +89,8 @@ describe("the report of all rows", () => {
     },
     {
       name: "a row that no `Serves:` line names",
-      evidence: withTicket(complete, 10, { body: "Serves: TH-27\n" }),
-      subject: "CM-12",
+      evidence: withChange(complete, { tickets: complete.tickets.filter(({ number }) => number !== 14) }),
+      subject: "JO-01",
       groups: ["ticket"],
     },
     {
@@ -142,6 +144,26 @@ describe("the report of all rows", () => {
       evidence: withChange(complete, { results: [...liveRuns, { ...pictureAgrees, agrees: false }] }),
       subject: "LP-45",
       groups: ["prototype-picture"],
+    },
+    {
+      name: "a journey with a live run that did not pass",
+      evidence: withChange(complete, {
+        results: [{ ...failedRun, passed: false }, ...liveRuns.slice(1), pictureAgrees],
+      }),
+      subject: "JO-01",
+      groups: ["live-run"],
+    },
+    {
+      name: "a spec file that names an ID that no row has",
+      evidence: withChatSpec(chatSpecTemplate.replace("rows JO-01", "rows ZZ-99, JO-01")),
+      subject: chatSpecPath,
+      groups: ["view"],
+    },
+    {
+      name: "an In feature with a proof of none",
+      evidence: completeEvidence(rowsWith({ ...renameFeature, proof: { none: "No reason." } })),
+      subject: "TH-27",
+      groups: ["data"],
     },
     {
       name: "an assumption that is open",
@@ -200,6 +222,12 @@ describe("the report of all rows", () => {
     expect(groupsFor(reportAll(evidence), subject)).toEqual(groups);
   });
 
+  it("takes a row in `bears` of a named feature as served", () => {
+    const onlyTheFeature = withTicket(complete, 10, { body: "Serves: TH-27\n" });
+
+    expect(groupsFor(reportAll(onlyTheFeature), "CM-12")).toEqual([]);
+  });
+
   it("shows only the first broken link of a row", () => {
     const nothingBuilt = withChange(complete, { tickets: [], proofNames: [] });
 
@@ -255,12 +283,23 @@ describe("the report of one pull request", () => {
   });
 
   it.each([
-    { name: "a served row with no proof", id: "CM-12" },
-    { name: "an acceptance line of a served feature with no step", id: "TH-27.1" },
-  ])("shows $name", ({ id }) => {
+    { name: "a row of the `Serves:` line with no proof", body: "Serves: TH-27, CM-12\n", id: "CM-12" },
+    { name: "a row in `bears` of a served feature with no proof", body: "Serves: TH-27\n", id: "CM-12" },
+    { name: "an acceptance line of a served feature with no step", body: "Serves: TH-27\n", id: "TH-27.1" },
+  ])("shows $name", ({ body, id }) => {
     const unproven = withChange(complete, { proofNames: proofNames.filter((name) => name.id !== id) });
+    const ticket = { number: 10, open: false, body, mergedPullRequests: [] };
 
-    expect(groupsFor(reportPullRequest(unproven, closed), id)).toEqual(["proof"]);
+    expect(groupsFor(reportPullRequest(unproven, [ticket]), id)).toEqual(["proof"]);
+  });
+
+  it.each([
+    { name: "an open ticket with no printed part", body: "Serves: TH-27\n", group: "view" },
+    { name: "a ticket that names an ID that no row has", body: "Serves: ZZ-99\n", group: "ticket-ids" },
+  ])("shows $name", ({ body, group }) => {
+    const ticket = { number: 10, open: true, body, mergedPullRequests: [] };
+
+    expect(groupsFor(reportPullRequest(complete, [ticket]), "#10")).toContain(group);
   });
 
   it("passes a pull request that closes no build ticket, when rows have gaps", () => {

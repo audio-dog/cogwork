@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
+import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { DecisionsError } from "./decisions-error.ts";
@@ -8,7 +9,7 @@ import { namesInScenarioListing, namesInText, ScenarioListing, textProofPlaces }
 import type { SpecFile } from "./report.ts";
 import { indexRows, specFolders, specNames } from "./row-index.ts";
 import { ResultFile, RowFile } from "./row.ts";
-import { runCommand } from "./subprocess.ts";
+import { type RunCommand, runCommandWith } from "./subprocess.ts";
 
 const rowsFolder = "docs/decisions/rows";
 const resultsFolder = "docs/decisions/results";
@@ -50,25 +51,24 @@ const readFiles = Effect.fn("Decisions.readFiles")(function* (
   );
 });
 
-export const readRowIndex = Effect.fn("Decisions.readRowIndex")(function* (root: string) {
-  const files = yield* readFiles(root, rowsFolder, ".json");
-  const rows = yield* Effect.forEach(
+const readJsonFiles = Effect.fn("Decisions.readJsonFiles")(function* <A>(
+  root: string,
+  folder: string,
+  decode: (text: string) => Effect.Effect<ReadonlyArray<A>, Schema.SchemaError>,
+) {
+  const files = yield* readFiles(root, folder, ".json");
+  const decoded = yield* Effect.forEach(
     files,
-    ({ path, text }) => decodeRowFile(text).pipe(Effect.mapError(cannotRead(path))),
+    ({ path, text }) => decode(text).pipe(Effect.mapError(cannotRead(path))),
     { concurrency: "unbounded" },
   );
-  return indexRows(rows.flat());
+  return decoded.flat();
 });
 
-export const readResults = Effect.fn("Decisions.readResults")(function* (root: string) {
-  const files = yield* readFiles(root, resultsFolder, ".json");
-  const results = yield* Effect.forEach(
-    files,
-    ({ path, text }) => decodeResultFile(text).pipe(Effect.mapError(cannotRead(path))),
-    { concurrency: "unbounded" },
-  );
-  return results.flat();
-});
+export const readRowIndex = (root: string) =>
+  Effect.map(readJsonFiles(root, rowsFolder, decodeRowFile), indexRows);
+
+export const readResults = (root: string) => readJsonFiles(root, resultsFolder, decodeResultFile);
 
 export const readSpecFiles = Effect.fn("Decisions.readSpecFiles")(function* (root: string) {
   const files = yield* Effect.forEach(
@@ -83,12 +83,13 @@ export const readSpecFiles = Effect.fn("Decisions.readSpecFiles")(function* (roo
 });
 
 const readTextProofNames = Effect.fn("Decisions.readTextProofNames")(function* (
+  run: RunCommand,
   root: string,
   place: (typeof textProofPlaces)[number],
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const listed = yield* runCommand(
+  const listed = yield* run(
     "git ls-files",
     "git",
     ["ls-files", "--cached", "--others", "--exclude-standard", "--deduplicate", "--", ...place.pathspecs],
@@ -107,10 +108,13 @@ const readTextProofNames = Effect.fn("Decisions.readTextProofNames")(function* (
   return names.flat();
 });
 
-const readScenarioProofNames = Effect.fn("Decisions.readScenarioProofNames")(function* (root: string) {
+const readScenarioProofNames = Effect.fn("Decisions.readScenarioProofNames")(function* (
+  run: RunCommand,
+  root: string,
+) {
   const path = yield* Path.Path;
   const folder = path.join(root, scenariosFolder);
-  const listing = yield* runCommand(
+  const listing = yield* run(
     "playwright test --list",
     path.join(folder, "node_modules/.bin/playwright"),
     ["test", "--list", "--reporter=json"],
@@ -123,10 +127,11 @@ const readScenarioProofNames = Effect.fn("Decisions.readScenarioProofNames")(fun
 });
 
 export const readProofNames = Effect.fn("Decisions.readProofNames")(function* (root: string) {
+  const run = runCommandWith(yield* ChildProcessSpawner.ChildProcessSpawner);
   const [scenarioNames, textNames] = yield* Effect.all(
     [
-      readScenarioProofNames(root),
-      Effect.forEach(textProofPlaces, (place) => readTextProofNames(root, place), {
+      readScenarioProofNames(run, root),
+      Effect.forEach(textProofPlaces, (place) => readTextProofNames(run, root, place), {
         concurrency: "unbounded",
       }),
     ],

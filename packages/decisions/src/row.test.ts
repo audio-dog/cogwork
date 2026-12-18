@@ -19,7 +19,7 @@ const validFile = `[{
 }]`;
 
 describe("a data file of rows", () => {
-  it.effect("decodes a row that has each field of its kind", () =>
+  it.effect("decodes a feature", () =>
     Effect.gen(function* () {
       const rows = yield* decode(validFile);
 

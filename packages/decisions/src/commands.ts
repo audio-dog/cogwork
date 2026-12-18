@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
 import { readProofNames, readResults, readRowIndex, readSpecFiles, writeFile } from "./checkout.ts";
-import { GapsFound } from "./decisions-error.ts";
+import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
 import { printSpecFile, printTicketBody } from "./printed-view.ts";
@@ -21,35 +21,33 @@ const readLocalEvidence = (root: string) =>
 
 const allRows = Effect.fn("Decisions.allRows")(function* (root: string) {
   const github = yield* GitHub;
-  const [{ index, specFiles, results }, proofNames, tickets] = yield* Effect.all(
+  const [local, proofNames, tickets] = yield* Effect.all(
     [readLocalEvidence(root), readProofNames(root), github.tickets],
     { concurrency: "unbounded" },
   );
-  return {
-    title: "All rows",
-    findings: reportAll({ index, specFiles, results, proofNames, tickets }),
-  };
+  const evidence = { ...local, proofNames, tickets };
+  return { title: "All rows", evidence, findings: reportAll(evidence) };
 });
 
 const oneSpec = (spec: SpecName) =>
   Effect.fn("Decisions.oneSpec")(function* (root: string) {
-    const { index, specFiles, results } = yield* readLocalEvidence(root);
-    return {
-      title: `The ${spec} spec`,
-      findings: reportSpec({ index, specFiles, results, proofNames: [], tickets: [] }, spec),
-    };
+    const local = yield* readLocalEvidence(root);
+    const evidence = { ...local, proofNames: [], tickets: [] };
+    return { title: `The ${spec} spec`, evidence, findings: reportSpec(evidence, spec) };
   });
 
 const onePullRequest = (pullRequest: number) =>
   Effect.fn("Decisions.onePullRequest")(function* (root: string) {
     const github = yield* GitHub;
-    const [{ index, specFiles, results }, proofNames, closed] = yield* Effect.all(
+    const [local, proofNames, tickets] = yield* Effect.all(
       [readLocalEvidence(root), readProofNames(root), github.ticketsClosedBy(pullRequest)],
       { concurrency: "unbounded" },
     );
+    const evidence = { ...local, proofNames, tickets };
     return {
       title: `Pull request ${pullRequest}`,
-      findings: reportPullRequest({ index, specFiles, results, proofNames, tickets: closed }, closed),
+      evidence,
+      findings: reportPullRequest(evidence, tickets),
     };
   });
 
@@ -57,13 +55,16 @@ export const report = Effect.fn("Decisions.report")(function* (
   root: string,
   scope: { readonly spec: Option.Option<SpecName>; readonly pullRequest: Option.Option<number> },
 ) {
+  if (Option.isSome(scope.spec) && Option.isSome(scope.pullRequest)) {
+    return yield* new DecisionsError({ message: "Give --spec or --pull-request, and not the two." });
+  }
   const read = Option.map(scope.spec, oneSpec).pipe(
     Option.orElse(() => Option.map(scope.pullRequest, onePullRequest)),
     Option.getOrElse(() => allRows),
   );
-  const { title, findings } = yield* read(root);
-  yield* Console.log(renderFindings(title, findings));
-  if (findings.length > 0) return yield* new GapsFound({ count: findings.length });
+  const { title, evidence, findings } = yield* read(root);
+  yield* Console.log(renderFindings(`${title}, ${evidence.index.rows.length} row(s)`, findings));
+  if (findings.length > 0) return yield* new GapsFound();
 });
 
 export const print = Effect.fn("Decisions.print")(function* (root: string) {

@@ -1,40 +1,38 @@
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
-import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
+import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Stream from "effect/Stream";
 
 import { DecisionsError } from "./decisions-error.ts";
 
 const deadline = "5 minutes";
 
-/** The output of a command that exits with 0. `label` names the command in an error. */
-export const runCommand = Effect.fn("Decisions.runCommand")(function* (
-  label: string,
-  command: string,
-  args: ReadonlyArray<string>,
-  cwd: string,
-) {
-  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const result = yield* spawner.spawn(ChildProcess.make(command, [...args], { cwd })).pipe(
-    Effect.flatMap((handle) =>
-      Effect.all(
-        {
-          stdout: Stream.mkString(Stream.decodeText(handle.stdout)),
-          stderr: Stream.mkString(Stream.decodeText(handle.stderr)),
-          exitCode: handle.exitCode,
-        },
-        { concurrency: "unbounded" },
+export const runCommandWith =
+  (spawner: ChildProcessSpawner.ChildProcessSpawner["Service"]) =>
+  (label: string, command: string, args: ReadonlyArray<string>, cwd: string) =>
+    spawner.spawn(ChildProcess.make(command, [...args], { cwd })).pipe(
+      Effect.flatMap((handle) =>
+        Effect.all(
+          {
+            stdout: Stream.mkString(Stream.decodeText(handle.stdout)),
+            stderr: Stream.mkString(Stream.decodeText(handle.stderr)),
+            exitCode: handle.exitCode,
+          },
+          { concurrency: "unbounded" },
+        ),
       ),
-    ),
-    Effect.scoped,
-    Effect.mapError((cause) => new DecisionsError({ message: `${label} did not run: ${cause.message}` })),
-    Effect.timeoutOrElse({
-      duration: deadline,
-      orElse: () => new DecisionsError({ message: `${label} did not end in ${deadline}` }),
-    }),
-  );
-  if (result.exitCode === 0) return result.stdout;
-  return yield* new DecisionsError({
-    message: `${label} exited with ${result.exitCode}: ${result.stderr.trim()}`,
-  });
-});
+      Effect.scoped,
+      Effect.mapError((cause) => new DecisionsError({ message: `${label} did not run: ${cause.message}` })),
+      Effect.timeoutOrElse({
+        duration: deadline,
+        orElse: () => new DecisionsError({ message: `${label} did not end in ${deadline}` }),
+      }),
+      Effect.filterOrFail(
+        ({ exitCode }) => exitCode === 0,
+        ({ exitCode, stderr }) =>
+          new DecisionsError({ message: `${label} exited with ${exitCode}: ${stderr.trim()}` }),
+      ),
+      Effect.map(({ stdout }) => stdout),
+    );
+
+export type RunCommand = ReturnType<typeof runCommandWith>;

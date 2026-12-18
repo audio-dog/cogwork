@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { printSpecFile, printTicketBody } from "./printed-view.ts";
-import { chatSpecTemplate, pinFeature, rows, rowsWith } from "./report-fixtures.ts";
+import { printSpecFile, printTicketBody, servedIds } from "./printed-view.ts";
+import { chatSpecTemplate, nameDecision, pinFeature, rows, rowsWith } from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
 
 const index = indexRows(rows);
@@ -30,6 +30,52 @@ describe("the printed view of a spec file", () => {
     expect(features).toContain("**TH-27.1** (acceptance line, chat only, proof: scenario)");
     expect(features).toContain("**CM-12** (decision, shared, proof: module-test)");
     expect(features).toContain("Reason: The name belongs to the thread.");
+  });
+});
+
+describe("a mark that is not correct", () => {
+  it("keeps the prose after a mark with no end mark", () => {
+    const text =
+      "<!-- decisions:features TH-27 -->\n\nProse.\n\n<!-- decisions:rows R-01 -->\n<!-- decisions:end -->\n";
+    const printed = printSpecFile(index, text);
+
+    expect(printed).toContain("<!-- decisions:features TH-27 -->\n\nProse.\n");
+    expect(printed).toContain("**R-01** (rule,");
+  });
+
+  it("changes nothing in a second run when the words of a row hold a mark", () => {
+    const withMark = indexRows(
+      rowsWith({ ...nameDecision, words: "Use <!-- decisions:end --> as the end." }),
+    );
+    const printed = printSpecFile(withMark, chatSpecTemplate);
+
+    expect(printSpecFile(withMark, printed)).toBe(printed);
+  });
+
+  it("changes nothing in a second run for a ticket with a `serves` mark and no end mark", () => {
+    const printed = printTicketBody(index, "Serves: TH-27\n\n<!-- decisions:serves -->\n");
+
+    expect(printTicketBody(index, printed)).toBe(printed);
+  });
+});
+
+describe("the `Serves:` line", () => {
+  it.each([
+    { name: "a plain line", body: "Serves: TH-27, CM-12", ids: ["TH-27", "CM-12"] },
+    { name: "bold text", body: "**Serves:** TH-27", ids: ["TH-27"] },
+    { name: "a list item with code marks", body: "- Serves: `TH-27`, `CM-12`.", ids: ["TH-27", "CM-12"] },
+    { name: "a small letter and a space", body: "  serves : TH-27", ids: ["TH-27"] },
+    { name: "two lines", body: "Serves: TH-27\n\nServes: CM-12", ids: ["TH-27", "CM-12"] },
+    { name: "a line with no ID", body: "Serves:", ids: [] },
+  ])("reads $name", ({ body, ids }) => {
+    expect(servedIds(body)).toEqual(ids);
+  });
+
+  it.each([
+    { name: "a line in a code fence", body: "Example:\n\n```md\nServes: TH-27\n```\n" },
+    { name: "the word in a sentence", body: "A ticket names its rows: `Serves: TH-27`." },
+  ])("does not read $name", ({ body }) => {
+    expect(servedIds(body)).toBeUndefined();
   });
 });
 
