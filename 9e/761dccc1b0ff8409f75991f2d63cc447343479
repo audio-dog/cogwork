@@ -1,0 +1,22 @@
+docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md
+  s_7defa1a48b41ab::t_40675ac423b2a1 38-40,90-91
+  s_7defa1a48b41ab::t_a18a496166e37c 1-37,41-89,92-218
+docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md
+  s_7defa1a48b41ab::t_590dcb32f3249f 23-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9e761dccc1b0ff8409f75991f2d63cc447343479",
+  "prompts": {},
+  "sessions": {
+    "s_7defa1a48b41ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffdf2d52-5d93-4ad1-be62-ebb9c3ad6977",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
