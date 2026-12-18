@@ -152,3 +152,59 @@ jobs:
         with:
           name: scenario-results
           path: packages/scenarios/test-results
+
+  # DC-12 of https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138
+  decisions:
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+
+    steps:
+      # `HEAD` is the merge of the change into its base, and `HEAD^1` is that base, for a pull request
+      # and for a merge group. The second commit lets `prove` build the app of the base.
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          cache: true
+
+      - name: Check the rows of the tickets that this pull request closes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          MERGE_GROUP_REF: ${{ github.event.merge_group.head_ref }}
+        run: |
+          # The ref of a merge group is `refs/heads/gh-readonly-queue/main/pr-<number>-<commit>`.
+          number="${PULL_REQUEST:-$(sed -E 's|.*/pr-([0-9]+)-.*|\1|' <<< "$MERGE_GROUP_REF")}"
+          pnpm decisions report --pull-request "$number"
+
+      - name: Permit the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Prove each new Scenario
+        run: |
+          git diff --name-only --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' > "$RUNNER_TEMP/new-scenarios"
+          mkdir -p "$RUNNER_TEMP/proofs"
+          # `prove` removes its last proof when it starts, so each proof is copied. The loop reads on
+          # descriptor 3, because a command in the loop can read the standard input.
+          while read -r scenario <&3; do
+            xvfb-run --auto-servernum pnpm scenarios:prove "$scenario" --base HEAD^1 < /dev/null
+            cp -r packages/scenarios/.prove "$RUNNER_TEMP/proofs/$(basename "$scenario" .scenario.mjs)"
+          done 3< "$RUNNER_TEMP/new-scenarios"
+
+      - name: Upload the proofs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scenario-proofs
+          path: ${{ runner.temp }}/proofs
+          if-no-files-found: ignore
