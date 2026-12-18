@@ -1,0 +1,41 @@
+docs/research/second-harness-account-prototype-codex.md
+  s_085b3a175b08a1::t_e49653ff85c3c8 1-74
+docs/research/second-harness-account-prototype.md
+  s_085b3a175b08a1::t_e49653ff85c3c8 105-110
+  s_085b3a175b08a1::t_b70751450daaa1 30,34,122
+  s_085b3a175b08a1::t_03d790bc7b8bf8 50
+  s_085b3a175b08a1::t_48300e3a8f0c3d 19,28,72,74-79
+  s_085b3a175b08a1::t_39bfa940482adb 1-18,20-25,33,35-49,51-59,69-71,73,80-86,104,111-121,123-143,150-187
+  s_085b3a175b08a1::t_8f66804d65141b 26-27,29,31-32,60-68,87-103,144-149
+packages/harness-account-prototype/src/cursor-cases.ts
+  s_085b3a175b08a1::t_ca691976b84737 154
+packages/harness-account-prototype/src/codex-cases.ts
+  s_085b3a175b08a1::t_f2ba78bd8cdb17 6-8,17,187-188,191-228,230-234,238
+  s_085b3a175b08a1::t_53ee5068ef5946 146-159,184-185
+  s_085b3a175b08a1::t_617dfcefc30ccf 186
+docs/research/second-harness-account-prototype-claude-code.md
+  s_085b3a175b08a1::t_e49653ff85c3c8 1-149
+docs/research/second-harness-account-prototype-cursor.md
+  s_085b3a175b08a1::t_e49653ff85c3c8 1-27
+packages/harness-account-prototype/src/account-folder.ts
+  s_085b3a175b08a1::t_e5787c36452411 199-205,215-216,220-225
+  s_085b3a175b08a1::t_fd0fafec1c9ebb 228
+packages/harness-account-prototype/src/claude-cases.ts
+  s_085b3a175b08a1::t_45be9dad38174c 59-60,63,269
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f119feaabb94453cb9dbd9f1f90416b600e0cd1d",
+  "prompts": {},
+  "sessions": {
+    "s_085b3a175b08a1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7daa707e-2b56-4a4b-986d-2022a5e8f2d7",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
