@@ -123,7 +123,11 @@ function WhenVariableSelect({ value, onChange }: { value: string; onChange: (val
           focusable={false}
         />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false} align="start" className="max-h-72 w-auto min-w-(--anchor-width)">
+      <SelectContent
+        alignItemWithTrigger={false}
+        align="start"
+        className="max-h-72 w-auto min-w-(--anchor-width)"
+      >
         <SelectGroup>
           {options.map((option) => (
             <SelectItem key={option} value={option}>
@@ -299,7 +303,8 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
   const children = flattenWhenChildren(node, operator);
   const expressions = children.map((child) => `${child.type}-${whenAstToExpression(child)}`);
   const childKeys = expressions.map(
-    (expression, index) => `${expression}-${expressions.slice(0, index).filter((other) => other === expression).length}`,
+    (expression, index) =>
+      `${expression}-${expressions.slice(0, index).filter((other) => other === expression).length}`,
   );
   const changeTo = (nextChildren: ReadonlyArray<KeybindingWhenNode>, nextOperator = operator) =>
     onChange(buildWhenExpressionGroup(nextChildren, nextOperator) ?? defaultWhenCondition());

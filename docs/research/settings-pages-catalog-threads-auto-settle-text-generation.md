@@ -13,7 +13,7 @@ The first sections of the page are in `settings-pages-catalog-threads.md`. That 
 To settle a thread is to mark it as finished, so that it leaves the active list of the sidebar.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-58 | Section heading | "Auto-settle" | The section always shows. It has two rows, or four when SP-TH-62 is on. | not a setting | TH-19 | `S/SettingsPanels.tsx:2117` (threads-data) | W |
 | SP-TH-59 | Row "Auto-settle merged threads" | Title: "Auto-settle merged threads". Description: "Settle a thread when its pull request merges. Closed pull requests still settle automatically." | A Project can override it. | `threads.autoSettleOnMerge`, default on, `machine+Project` | TH-19 | `S/SettingsPanels.tsx:2119-2147` (threads-data) | W |
 | SP-TH-60 | Switch of SP-TH-59 | Aria label: "Auto-settle merged threads" | On by default. | as SP-TH-59 | TH-19 | same | W |
@@ -27,7 +27,7 @@ To settle a thread is to mark it as finished, so that it leaves the active list 
 ### Text generation
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-67 | Section heading | "Text generation" | One row, then the fold "Advanced". The last section of the page. | not a setting | MO-11a | `S/SettingsPanels.tsx:2219` (threads-data) | W |
 | SP-TH-68 | Row "Text generation model" | Title: "Text generation model". Description: "For thread titles and other generated text. Source control has its own setting." | A Project can override it. The status line "OpenCode is turned off." shows for the fixture value, as SP-TH-15. | `threads.textGenerationModel`, default `codex:gpt-6-luna` (shown as "GPT-5.6 mini"), `machine+Project`. The value list has no "Automatic" and no "None". | MO-11a, TH-12 | `S/SettingsPanels.tsx:2219-2324` (threads-rows) | W |
 | SP-TH-69 | Model picker and effort control of SP-TH-68 | Aria label: "Text generation model: {name}". Effort aria label: "Text generation model effort: {level}". | SP-MP-1 to SP-MP-30. The picker shows the same models as each other picker. | model as SP-TH-68. Effort: `threads.textGenerationEffort`, default `low`, `machine+Project` (SP-TH-121) | MO-11a, SP-D6 | same (model-picker) | W |

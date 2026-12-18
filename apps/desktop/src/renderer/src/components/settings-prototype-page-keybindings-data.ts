@@ -220,7 +220,14 @@ export const initialPersonKeybindingRules: ReadonlyArray<KeybindingRule> = [
   { key: "Mod+Alt+T", command: "script.test.run" },
 ];
 
-export const coreWhenVariables = ["terminalFocus", "terminalOpen", "composerEmpty", "isDesktop", "true", "false"];
+export const coreWhenVariables = [
+  "terminalFocus",
+  "terminalOpen",
+  "composerEmpty",
+  "isDesktop",
+  "true",
+  "false",
+];
 
 const keybindingGroups: ReadonlyArray<{
   readonly id: string;
@@ -230,7 +237,15 @@ const keybindingGroups: ReadonlyArray<{
   {
     id: "navigation",
     title: "Navigation",
-    prefixes: ["navigation", "sidebar", "rightPanel", "commandPalette", "filePicker", "projectSearch", "editor"],
+    prefixes: [
+      "navigation",
+      "sidebar",
+      "rightPanel",
+      "commandPalette",
+      "filePicker",
+      "projectSearch",
+      "editor",
+    ],
   },
   { id: "threads", title: "Threads", prefixes: ["thread", "chat", "pullRequest"] },
   { id: "composer", title: "Composer", prefixes: ["composer", "modelPicker"] },

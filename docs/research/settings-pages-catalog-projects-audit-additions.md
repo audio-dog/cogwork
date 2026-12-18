@@ -11,7 +11,7 @@ An independent check of the Projects files made these rows on 2026-12-18. `setti
 ### More item rows
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-250 | "Model" and "Workspace" of "New threads" when the Settings file of the Project does not parse | Tooltip: "projects/{ProjectId}/settings.jsonc does not parse. Repair the file to change this setting." | The model trigger, the effort button and the select are in the read-only form (SP-FR-116, SP-FR-117, SP-MP-2): 50% strength, no reaction. No reset button shows (SP-FR-112). The rows of the Project record (Name, icon, Pin, Archive), "Actions", "Add folder" and "Remove project" stay in use: they do not write that file in the prototype. | as SP-PR-22, SP-PR-24 | SET-24 | Cogwork (row) | W |
 | SP-PR-251 | Problem text at the rows of this page | The words of SP-FR-146 | "Model" and "Workspace" are definition rows: a problem of their key shows as warning text at the row (SP-FR-146, SP-D16). The ignore switch rows, the row "Actions" and the rows of "Worktree layout" are rows of the page: they show no problem text, also when a file holds a bad value for their key. The banner (SP-FR-144) still lists the problem, and its link "Show the setting" (SP-FR-142) uses the target of the definition, the section "Repositories" (read in source, not run). | not a setting | SET-08, PF-16, SP-D16 | Cogwork (row, projects-repositories) | W; S for the rows of the page: see SP-PR-261. |
 | SP-PR-252 | "Keybinding" of the action editor: Enter and Space | Stored text, for example "enter", "mod+enter", "mod+ " | With the focus in the field, Enter is recorded as a shortcut. It does not send the form. Space is recorded as a space character. A key that gives a capital letter is stored in lower case ("shift+t"). | as SP-PR-98 | PJ-08 | `.repos/t3code/apps/web/src/components/projectScriptEditor.tsx` (projects-action-editor) | W; S for the key form: SP-PR-209. |
@@ -25,7 +25,7 @@ An independent check of the Projects files made these rows on 2026-12-18. `setti
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-PR-259 | "Name": Enter does not save while a text composition (IME) is open; a rule for Escape (go back to the saved name, or save); a limit on the length. | The prototype has no composition check. Escape saves and closes Settings (SP-PR-257). | `S/ProjectSettingsPanel.tsx:596-599` |
 | SP-PR-260 | The focus goes back to the control that opened a dialog, a menu or a popover when it closes: "Choose icon", "Choose file", "Add action", the edit button of a row, "Import scripts", "Add folder", "Remove project". After a delete of an action, the focus goes to a control that still exists. | Not run in the prototype. The row of a deleted action is gone. | Cogwork |
 | SP-PR-261 | A problem of the key of an ignore switch, or of the list of actions, shows at its row with the words of SP-FR-146, and "Show the setting" jumps to that row. A bad item in the list of actions (a missing name, a command that is too long) names the item. | These rows are not definition rows (SP-PR-251). | SET-08, PF-16 |
@@ -47,14 +47,14 @@ An independent check of the Projects files made these rows on 2026-12-18. `setti
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-PR-276 | The words of the worktree layout section and of the prompt are the t3code words ("Approve", "Revoke", "Approved", "Needs approval", "Approve and continue"). The records PF-11 to PF-15 and ADR 0050 say "turn on" for the same act, and the survey proposed "turn on". | SP-D17. The glossary term "approval request" is a different thing (an agent asks the person): a spec must not mix the two. |
 | SP-PR-277 | A value of the Project file shows with no words "Project file" at its row. PF-14 says that the row shows "Project file" (SET-10). | SP-D1 removed the mark for the source. SP-FR-256 has the open consequence. |
 
 ## Left out
 
 | Row of t3code or of Cogwork | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | A row for linked paths, and a row for one setup command of a Project (Cogwork on `main`) | Reject | PF-07: a setup action does that work (SP-PR-105). |
 | The issue tracker and the GitHub Connection of a Project | — | PM-05, PM-22, PM-24: they are set on "Source control & issues" with the Project selected, in a different catalog part. |
 | The submodule mode and the sparse pattern file of the Project file | — | PF-05: their rows are on the Worktrees page, in a different catalog part. |
@@ -66,7 +66,7 @@ An independent check of the Projects files made these rows on 2026-12-18. `setti
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-PR-278 | A Project file that does not parse: are its actions, its icon and its commands ignored (the words of SP-PR-86, from t3code), or do the last good values stay in use (SET-24, SP-FR-131, SP-FR-251)? The words of SP-PR-86 and the banner line "Cogwork uses the last values that it read" say opposite things on one page. | The import menu hides. The icon and the commands stay. The settings keys of the file keep the last values. |
 | SP-PR-279 | Does the confirmation of "Remove project" say that the Project goes out of each Workflow that lists it (PM-12)? | Only the thread count and the path. |
 | SP-PR-280 | A Project folder that is inside a Repository and is not its root gets no worktree (PM-10), and a Project with no Repository has no worktree (PM-21). Does the row "Workspace" or the section "Repositories" say this? | Nothing. The empty text SP-PR-123 does not name worktrees. |

@@ -91,7 +91,12 @@ function KeybindingsGroups({
       ...group,
       rows: rows.flatMap((row, index) =>
         keybindingGroupFor(row.command).id === group.id
-          ? [{ row, anchorId: isFirstRowOfCommand(row, index) ? keybindingSearchAnchorId(row.command) : undefined }]
+          ? [
+              {
+                row,
+                anchorId: isFirstRowOfCommand(row, index) ? keybindingSearchAnchorId(row.command) : undefined,
+              },
+            ]
           : [],
       ),
     }))

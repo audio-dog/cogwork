@@ -9,7 +9,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-TO-109 | A real server list for the machine: the daemon keeps it (t3code: the key `mcpServers` of the settings file), and gives each server that is on to each agent (Claude, Codex, Cursor) of a thread. | The list is page state. It is lost when the page closes. | `settings/ToolsSettingsPanel.tsx`; `packages/contracts/src/settings.ts:1726`; MS-07 |
 | SP-TO-110 | Secret values (a secret variable, a secret header, a client secret) go to the Credential store, not to a Settings file. The form shows only that a value is saved. | The prototype drops the value and keeps a flag. | `docs/user/tools.md:5-6` of t3code; SE-05 |
 | SP-TO-111 | The on and off value of a server as a real setting: a key with the identity of the server (ADR 0062), in the machine Settings file and in the Settings file of a Project, and read from the Project file. The build must name the key. | Page state with a chain made by hand (`tools-enabled.tsx`). | ADR 0062 ("One table of Setting definitions"); SET-06, MS-02 |
@@ -42,7 +42,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-TO-130 | The page always shows. In t3code it shows only when the Labs setting for the gateway is on. | MS-07 is In. MS-09 is Later. |
 | SP-TO-131 | Each server row has an on and off switch, for the machine and for a Project. t3code stores the value and has no switch. | MS-02 and SET-06. |
 | SP-TO-132 | A server row has a reset button and no mark for the source of the value. | SET-10; SP-D1. |
@@ -63,7 +63,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | "Sign in" that works, "Sign out" ("Signing out…"), the sign-in dialog, the automatic sign-in after an add, the toasts "Signed in to ${server}", "Signed out of ${server}", "Couldn't sign out of ${server}" | Defer | MS-09 |
 | Group "Signed in" and the three notes for a signed-in server | Defer | MS-09 |
 | Note "Plain HTTP" | Defer | MS-09. Its text is about the sign-in that the gateway sends. |
@@ -81,7 +81,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q320 | What does a URL server with an OAuth sign-in show while the gateway is Later? | The row is in "Needs sign-in" with a disabled "Sign in" button, no status note and no explanation (SP-TO-25). |
 | SP-Q321 | Is a switch on each row the right form for a server that is on or off for a Project? | Yes: a switch and a reset button (SP-TO-28, SP-TO-32). The source mark is gone: SP-D1. |
 | SP-Q322 | Can a Project add, edit or remove a server in Settings (MS-02)? | No. For a Project, only the switch and its reset work. |
@@ -99,7 +99,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-TO-153 | Can a server exist for one Project only (added by an agent from a thread, MS-10b with MS-02)? If yes, how does this page show it? | The page shows the machine list at each level. See SP-TO-146. |
 | SP-TO-154 | Where does a person see or change the plugins of a Harness (MS-05, In)? | No row on this page and no row in any part of this catalog. The survey of t3code found no plugin row on the Tools page. |
 | SP-TO-155 | Does the disabled "Sign in" button (SP-TO-25) get a tooltip or a text with the cause? | No tooltip and no text (SP-Q320 accepted the row as it is; the cause is not shown to a person). |

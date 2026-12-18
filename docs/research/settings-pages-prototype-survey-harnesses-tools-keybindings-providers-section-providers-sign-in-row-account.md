@@ -5,7 +5,7 @@ One row with the title "Account". [S] `PAS:180-181`. The row shows in the sectio
 Description of the row, by state:
 
 | State | Exact words | Source |
-|---|---|---|
+| --- | --- | --- |
 | Signed in, with an email | "Signed in as {email}" (the email is hidden until a click) | `PAS:183-196` |
 | Signed in, no email | "Signed in." | `PAS:99` |
 | Signed out | "Sign in on {environment}." | `PAS:106` |
@@ -20,7 +20,7 @@ Description of the row, by state:
 Controls of the row, by state:
 
 | Control | Exact words | Condition | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Select | aria-label "Sign-in method"; first option "Provider default"; then the method names of the server | not active, and more than one method | `PAS:210-233` |
 | Button | "Sign in" | signed out | `PAS:334` |
 | Button | "Retry sign-in" | the last flow failed or was cancelled | `PAS:331` |
@@ -37,7 +37,7 @@ Controls of the row, by state:
 Content below the row, by interaction type:
 
 | Type | Exact words | Source |
-|---|---|---|
+| --- | --- | --- |
 | Device code | "Enter code {code} in your browser." | `PAS:366-376` |
 | Terminal | A terminal of 16rem height, aria-label "Provider sign-in terminal". While it loads: "Loading sign-in terminal…" | `PAS:377-432`; `ProviderAuthTerminal.tsx:72` |
 | Credentials | One input for each field of the server, with the label of the server, then the button "Connect" | `PAS:504-545` |
@@ -55,9 +55,4 @@ Error texts of the sign-in (red, below the row):
 - "Could not open the provider link." [S] `ProviderAuthTerminal.tsx:49`
 - "Could not load the sign-in terminal. Cancel and retry sign-in." [S] `ProviderAuthTerminal.tsx:61`
 
-Feature ID: PS-03. Answer: In. Proposal: Add.
-Cogwork change: HA-08. Cogwork starts the sign-in of the CLI itself, with the folder of the account. It does not read, store or send a credential.
-Cogwork change: HA-09. For Cursor, the two methods are a browser sign-in and a paste of the key.
-Cogwork change: HA-14. "Sign in again" is a new action, with the end date.
-Could not confirm which interaction type (browser, terminal, device code, paste) each of the three drivers uses. The server decides it.
-
+Feature ID: PS-03. Answer: In. Proposal: Add. Cogwork change: HA-08. Cogwork starts the sign-in of the CLI itself, with the folder of the account. It does not read, store or send a credential. Cogwork change: HA-09. For Cursor, the two methods are a browser sign-in and a paste of the key. Cogwork change: HA-14. "Sign in again" is a new action, with the end date. Could not confirm which interaction type (browser, terminal, device code, paste) each of the three drivers uses. The server decides it.

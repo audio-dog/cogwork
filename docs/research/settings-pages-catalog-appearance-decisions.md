@@ -7,7 +7,7 @@ This file has the last four tables of the Appearance page. The index of the page
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-AP-184 | The standard theme card has the name "Cogwork", not "T3 Code". | Word rule. |
 | SP-AP-185 | "Interface font" and "Prompt font" always show. In t3code "Prompt font" shows only with "Separate fonts" on, and the prompt preview is then below "Interface font". | SP-D11. |
 | SP-AP-186 | "Separate fonts" says "Set the code and terminal fonts separately instead of one monospace font." t3code: "Set the prompt, code, and terminal fonts separately instead of one monospace font." | SP-D11: the prompt font is not a part of the switch. |
@@ -24,7 +24,7 @@ This file has the last four tables of the Appearance page. The index of the page
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Appearance › Interface › Advanced › Environment identification (select "Dev artwork", "Nightly artwork", "Version pill", "None") | Defer | It identifies the Dev and Nightly release tracks. The tracks are ST-14b, Later. |
 | Appearance › Themes › a card for each theme that an environment publishes | Reject | Environments are out of scope. |
 | Appearance › Interface › Thread details › item "Machine load" | Defer | RM-24, Later |
@@ -34,7 +34,7 @@ This file has the last four tables of the Appearance page. The index of the page
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q100 | Is "Harness" the correct word for the chip that t3code calls "Provider"? | Yes. The chip is "Harness". |
 | SP-Q101 | Does the built-in theme "T3 Chat" keep its name? | Yes. The second card is "T3 Chat". |
 | SP-Q104 | Is "Worktree" the name of the thread details item "Environment and worktree"? | Yes. The first item is "Worktree", on by default. |
@@ -51,7 +51,7 @@ This file has the last four tables of the Appearance page. The index of the page
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q106 (second part) | Are the color scheme, the theme owners, the thread details items and the sidebar row layout keys of `settings.jsonc`? | Not shown. They are local state of the page. Each other value of the page is a key of the file. |
 | SP-AP-196 | Does the dialog "Add a theme" have the search of community themes ("Search community themes", "Find open-source themes from Open VSX.")? It calls an outside service. | Not shown. The dialog is a placeholder. |
 | SP-AP-237 | Does the composer show effort as bars when "Effort display" is "Bars"? The Settings prototype has the option. The model picker catalog defers the bars form. | The option "Bars" is there and changes only the value. |

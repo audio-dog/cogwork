@@ -19,7 +19,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Pointers to the frame catalog (the parts that all four pages share)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-1 | Page heading | "General" | Pointer. The full row is SP-FR-64. These four pages do not show the sentence "Applying settings for": SP-FR-69. | not a setting | SP-D8 | frame catalog | W |
 | SP-GE-2 | Page column and scroll area | none | Pointer. The full row is SP-FR-16. | not a setting | SP-D8 | frame catalog | W |
 | SP-GE-3 | Section and its box of rows | The section title | Pointer. The full rows are SP-FR-76 and SP-FR-77. | not a setting | ADR 0062 | frame catalog | W |
@@ -37,7 +37,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Notifications
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-14 | Section heading | "Notifications" | No description. No action. | not a setting | NO-01 | `SP:886` (`P:page-general-data.ts`) | W |
 | SP-GE-15 | Row with a select | Title: "Thread notifications". Description: "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Cogwork is open." Options: "Off", "Notifications only", "Sound only", "Notifications with sound" | Default "Off". Trigger width 14rem (full width on a narrow window). The fixture file starts with "Notifications only", so the select shows it and the reset button shows at the start. Search words: "notification sound alert completion input approval desktop". | `notifications.threads`: `off` \| `notifications` \| `sound` \| `notifications-and-sound`. Default `off`. machine | NO-01 | `settings/NotificationSettings.tsx:26` (`P:page-general-data.ts`) | W |
 | SP-GE-16 | Row with a switch | Title: "In-app notifications". Description: "Show a toast when another thread finishes, fails, or needs input or approval while this app has focus." | Default off. Search words: "notification toast popup completion input approval failure". | `notifications.inApp`: boolean. Default `false`. machine | NO-04 | `SP:888` (`P:page-general-data.ts`) | W |
@@ -45,7 +45,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Sidebar
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-17 | Section heading | "Sidebar" | No description. No action. | not a setting | PJ-16 | `SP:906` | W |
 | SP-GE-18 | Row with a select | Title: "Project order". Description: "Order of projects in the sidebar project picker and command palette." Options: "Last user message", "Created at", "Manual" | Default "Last user message". Trigger width 11rem. Search words: "sort projects sidebar manual created recent". | `sidebar.projectOrder`: `updated_at` \| `created_at` \| `manual`. Default `updated_at`. machine | PJ-16 | `SP:943` (`P:page-general-data.ts`) | W |
 | SP-GE-19 | Row with a switch | Title: "Working section". Description: "Fold working and monitoring threads into a Working section. They return to the top of the inbox when they need you." | Default on. Search words: "hide fold running monitoring threads inbox sidebar shelf". | `sidebar.workingSection`: boolean. Default `true`. machine | TH-13 | `SP:983` (`P:page-general-data.ts`) | W |
@@ -53,7 +53,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Confirmations
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-20 | Section heading | "Confirmations" | No description. No action. | not a setting | TH-44 | `SP:1016` | W |
 | SP-GE-21 | Row with a switch | Title: "Unpin confirmation". Description: "Ask before unpinning a thread from the pinned section." Aria label of the switch: "Confirm thread unpinning" | Default off. Search words: "ask before thread pinned section". | `confirmations.threadUnpin`: boolean. Default `false`. machine | TH-44 | `SP:1017` | W |
 | SP-GE-22 | Row with a switch | Title: "Archive confirmation". Description: "Require a second click on the inline archive action before a thread is archived." Aria label: "Confirm thread archiving" | Default off. Search words: "ask before thread second click inline action". | `confirmations.threadArchive`: boolean. Default `false`. machine | TH-44 | `SP:1042` | W |
@@ -63,7 +63,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Display
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-25 | Section heading | "Display" | No description. No action. | not a setting | US-09 | `SP:1164` | W |
 | SP-GE-26 | Row with a switch | Title: "Show usage consumed". Description: "Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance." | Default off. Search words: "usage limits bars direction used remaining quota percent". | `display.usageLimitsShowUsed`: boolean. Default `false`. machine | US-09 | `SP:1165` | W |
 | SP-GE-27 | Row with a select | Title: "Time format". Description: "System default follows your browser or OS clock preference." Options: "System default", "12-hour", "24-hour". Aria label of the select: "Timestamp format" | Default "System default". Trigger width 10rem. Search words: "timestamp clock locale system browser os 12 hour 24 hour". The fixture can put the bad value `military` in the file: the page then shows the banner "1 problem" with the line "`display.timestampFormat` Value not valid. …" and the link "Show the setting" (SP-FR-144, SP-FR-141, SP-FR-142), the row shows the warning text (SP-FR-146), the select shows "System default", and the reset button shows (SP-FR-138). This is the start state of the fixture. | `display.timestampFormat`: `locale` \| `12-hour` \| `24-hour`. Default `locale`. machine | TL-12 | `SP:1239` | W |
@@ -71,7 +71,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 ### Background activity
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-28 | Section heading | "Background activity" | No description. No action. The section has one row. | not a setting | AU-16 | Cogwork. t3code has the row on its Maintenance page. | W |
 | SP-GE-29 | Row with a switch | Title: "Keep awake while agents work". Description: "Stop the computer from going to sleep while agents are working, and let it sleep once they finish. Closing a laptop lid still puts it to sleep." | Default on. The switch changes only the value. Search words: "caffeinate sleep prevent stay awake power laptop lid inhibit". | `background.keepAwakeWhileAgentsWork`: boolean. Default `true`. machine | AU-16 | `SP:2470` (`P:page-general-data.ts`) | S: the build must hold the computer awake while a Run works, and release it when no Run works. |
 
@@ -80,7 +80,7 @@ The page heading is "General". Sections in sequence: "Notifications", "Sidebar",
 "Files" is the last section. It is new: SP-D4 moved "Open settings file" from the header to a row.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-GE-30 | Section heading | "Files" | No description. No action. The section has one row on General. Frame row: SP-FR-124. | not a setting | SP-D4 | Cogwork (`P:page-general-data.ts`, `P:page-general.tsx`) | W |
 | SP-GE-31 | Row "Settings file" | Title: "Settings file". Description: the path of the file in a monospace font: "settings.jsonc" | Frame row: SP-FR-126. The row is not a setting: it has no reset button and no problem text. The row id is `settings-file-machine`. The row stays active when the file does not parse, so a person can open the file to repair it. The settings search finds it by "Settings file" and by the search words "settings.jsonc json open edit file". | not a setting: the Settings file of the machine | SP-D4 | Cogwork (`P:row.tsx` `SettingsFileRow`) | W |
 | SP-GE-32 | Button "Open" of the row | "Open". Aria label: "Open settings.jsonc" | Outline button, size `sm`. Frame row: SP-FR-129. A click shows only the notice SP-GE-34. | not a setting | SP-D4 | Cogwork (`P:row.tsx`) | S: the build must open the real file in the editor of the person. |

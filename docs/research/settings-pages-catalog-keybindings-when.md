@@ -11,7 +11,7 @@ A `when` condition says in which state of the app a rule applies. An empty condi
 ### The "When" line of a row
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-75 | Word before the condition button, below the row title | "When" | Extra small muted text. The line is 1.5 rem high. | NS-view | ST-03 | `KS:1074-1100` (`R:283-290`) | W |
 | SP-KB-76 | Condition button: ghost, extra small, with a chevron-down icon at its end | The `when` text in a mono font, such as `!terminalFocus`. With no condition: "Always" (muted). aria-label "Edit when clause for {label}" | It shows the `when` draft of the row, so it changes while the editor is open. Long text is cut with an ellipsis; the button does not grow past the row. A click opens the "When" editor. | NS-rule | ST-03 | `KS:948-996` (`WE:461-504`) | W |
 | SP-KB-77 | The form of a `when` text that the page writes | `a && b && c`, `!a`, `a \|\| b`, `!terminalFocus && (!editableFocus \|\| composerFocus)` | One space on each side of `&&` and `\|\|`. No space after `!`. Parentheses only where the meaning needs them: around an "or" inside an "and", around an "and" inside an "or", and around a group after `!`. | NS-rule | ST-03, SET-12 | `KL` (`W:10-22`) | W |
@@ -21,7 +21,7 @@ A `when` condition says in which state of the app a rule applies. An empty condi
 The editor is a popover (`Popover` of `@cogwork/ui`) below the condition button, at its start edge, 6 px away. Its content is 34 rem wide, or the window width less 2 rem when that is smaller. Parts from top to bottom: the heading line, the text field, the visual editor.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-78 | The editor as a whole | — | Each change is a draft of the row at once: the condition button and the conflict warning of the row follow it. Nothing is written until "Save" of the row. The popover has no "Done", "Cancel" or "Apply" button. It closes with Escape or a click outside. Each time it opens, the text field starts from the draft of the row. | NS-rule | ST-03 | `KS:633-722`, `:1095` (`WE:365-504`) | W |
 | SP-KB-79 | Heading of the popover, top left | "When" | Small medium text. | NS-view | ST-03 | `KS:633-662` (`WE:398-401`) | W |
 | SP-KB-80 | Button at the top right, outline, small, plus icon | "Condition" | Adds one condition at the top level. With an existing expression, the result is `{expression} && terminalFocus`. With none, it is `terminalFocus`. Disabled while the text has an error. | NS-rule | ST-03 | `KS:633-662` (`WE:170-199`, `:391-394`) | W |

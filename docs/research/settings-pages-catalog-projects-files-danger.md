@@ -13,7 +13,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 The section is the place of "Open settings file" for a Project (SP-D4). A Project has two files of settings. The **Project file** is in the Project folder, and the people who commit to the Project write it. The **Project settings** are the file that the app writes when a person changes a setting with this Project selected. It is in the Data folder of Cogwork, not in the Project folder. The General page has the same kind of row for the Settings file of the machine. The frame has the shared rows: the section SP-FR-125, the two file rows SP-FR-127 and SP-FR-128, the button SP-FR-129, the state with no file SP-FR-130, and the words SP-FR-170, SP-FR-171 and SP-FR-173 to SP-FR-175.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-182 | Section heading | "Files" | Two rows. | not a setting | SP-D4 | Cogwork (projects) | W |
 | SP-PR-183 | Row "Project file" | Title: "Project file". Description: ".cogwork/settings.jsonc" in a code font. | The path is from the Project folder. A search target (search words: settings.jsonc, json, open, edit, file). | not a setting: a file | SP-D4, PF-16 | Cogwork (row, words) | W |
 | SP-PR-184 | Status line of "Project file" when the Project has no such file | "This file does not exist." | Very small, muted, below the path. The button "Open" is then disabled. To see it: select docs-site. | not a setting | SP-D4 | Cogwork (row) | W |
@@ -26,7 +26,7 @@ The section is the place of "Open settings file" for a Project (SP-D4). A Projec
 ### Danger
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-190 | Section heading | "Danger" | One row. | not a setting | PJ-13 | `S/ProjectSettingsPanel.tsx:704-742` (projects) | W |
 | SP-PR-191 | Row "Remove project" | Title: "Remove project". Description: "Deletes the project entry and its threads. Files on disk are not touched." | A search target (search words: delete, remove, project, threads). | not a setting: an action | PJ-13 | same | W |
 | SP-PR-192 | Button "Remove project" | "Remove project", with a trash icon | A small outline button with a border and text in the destructive colour, and a light destructive background on hover. It opens the confirmation. It removes nothing by itself. | not a setting | PJ-13 | same | W |

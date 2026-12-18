@@ -13,7 +13,7 @@
 Status notes. Each note is a coloured dot, a label, and a tooltip. [S] `Tools:675-729`, `tools.logic:59-98`
 
 | Condition | Label | Tooltip | Dot |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Signed in, and turned off | "Turned off" | "Turned off in settings. T3 Code still holds its sign-in." | warning |
 | Signed in, and a command server | "Local" | "Runs on this machine. T3 Code still holds its sign-in." | warning |
 | Signed in, and plain HTTP to a different machine | "Plain HTTP" | "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in." | warning |
@@ -39,4 +39,3 @@ Toasts of the row. [S]
 
 - "Signed out of ${server}" (success). "Couldn't sign out of ${server}" (error, with the error text). `Tools:429-437`
 - "Removed ${server}" (success). "Couldn't remove ${server}" (error, with the error text). `Tools:453-461`
-

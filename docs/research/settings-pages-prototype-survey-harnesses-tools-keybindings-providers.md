@@ -1,7 +1,6 @@
 ## Providers
 
-Source: t3code at `61ee644f`, read in source. Each claim below has the label [S] (read in source) unless a line says a different thing. Nothing was run.
-Scope: Claude (`claudeAgent`), Codex (`codex`) and Cursor (`cursor`) only.
+Source: t3code at `61ee644f`, read in source. Each claim below has the label [S] (read in source) unless a line says a different thing. Nothing was run. Scope: Claude (`claudeAgent`), Codex (`codex`) and Cursor (`cursor`) only.
 
 File names used in the Source column (all in `apps/web/src/components/settings/` unless a path is given):
 

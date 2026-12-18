@@ -46,7 +46,7 @@ function FolderDot({ threads }: { threads: ReadonlyArray<Thread> }) {
   }
   if (threads.some((thread) => thread.unread))
     return <span className="size-1.5 shrink-0 rounded-full bg-success" />;
-  if (threads.some(isWorking)) return <span className="size-1.5 shrink-0 rounded-full bg-info" />;
+  if (threads.some(isWorking)) return <span className="bg-info size-1.5 shrink-0 rounded-full" />;
   return null;
 }
 

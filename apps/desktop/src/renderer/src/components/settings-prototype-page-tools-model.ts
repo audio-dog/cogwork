@@ -158,7 +158,8 @@ const noteRules: ReadonlyArray<{
   },
 ];
 
-export const mcpServerNote = (facts: ServerFacts) => noteRules.find((rule) => rule.applies(facts))?.note ?? null;
+export const mcpServerNote = (facts: ServerFacts) =>
+  noteRules.find((rule) => rule.applies(facts))?.note ?? null;
 
 export const mcpServerGroupOf = (facts: ServerFacts): McpServerGroup =>
   facts.enabled && facts.server.transport.type === "http" && facts.server.signIn === "signed-out"
@@ -176,7 +177,8 @@ export function groupMcpServers(servers: ReadonlyArray<ServerFacts>) {
       servers: servers
         .filter((facts) => mcpServerGroupOf(facts) === group)
         .toSorted(
-          (left, right) => sortRank(left) - sortRank(right) || left.server.name.localeCompare(right.server.name),
+          (left, right) =>
+            sortRank(left) - sortRank(right) || left.server.name.localeCompare(right.server.name),
         ),
     }))
     .filter((entry) => entry.servers.length > 0);
@@ -263,8 +265,13 @@ const numberedName = (base: string, suffix: number) =>
 
 export function suggestMcpServerName(name: string, taken: ReadonlySet<string>) {
   const base = nameBase(name);
-  const candidates = [base, ...Array.from({ length: taken.size + 1 }, (_, index) => numberedName(base, index + 2))];
-  return candidates.find((candidate) => !taken.has(candidate) && !reservedMcpServerNames.has(candidate)) ?? base;
+  const candidates = [
+    base,
+    ...Array.from({ length: taken.size + 1 }, (_, index) => numberedName(base, index + 2)),
+  ];
+  return (
+    candidates.find((candidate) => !taken.has(candidate) && !reservedMcpServerNames.has(candidate)) ?? base
+  );
 }
 
 const isSuggestedName = (agentName: string, candidate: string) => {
@@ -307,14 +314,20 @@ export function isAgentMcpServerAdded(server: AgentMcpServer, servers: ReadonlyA
 
 export type AgentMcpServerState = "can-add" | "added" | "unsupported";
 
-export function agentMcpServerState(server: AgentMcpServer, servers: ReadonlyArray<McpServer>): AgentMcpServerState {
+export function agentMcpServerState(
+  server: AgentMcpServer,
+  servers: ReadonlyArray<McpServer>,
+): AgentMcpServerState {
   if (server.transport === undefined) return "unsupported";
   return isAgentMcpServerAdded(server, servers) ? "added" : "can-add";
 }
 
 const stateRanks: Readonly<Record<AgentMcpServerState, number>> = { "can-add": 0, added: 1, unsupported: 2 };
 
-export const sortAgentMcpServers = (found: ReadonlyArray<AgentMcpServer>, servers: ReadonlyArray<McpServer>) =>
+export const sortAgentMcpServers = (
+  found: ReadonlyArray<AgentMcpServer>,
+  servers: ReadonlyArray<McpServer>,
+) =>
   found.toSorted(
     (left, right) =>
       stateRanks[agentMcpServerState(left, servers)] - stateRanks[agentMcpServerState(right, servers)] ||

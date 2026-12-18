@@ -117,7 +117,11 @@ function AgentMcpServerRow({
         )}
       </div>
       <div className="col-start-1 row-start-3 min-w-0 @min-[42rem]/tools-table:col-start-3 @min-[42rem]/tools-table:row-start-1">
-        <HintedText focusable label={formatAgentSourcesDetail(server.sources)} className={statusTextClassName}>
+        <HintedText
+          focusable
+          label={formatAgentSourcesDetail(server.sources)}
+          className={statusTextClassName}
+        >
           <span aria-hidden className={cn("inline-flex shrink-0 items-center gap-1", quiet && "opacity-60")}>
             {agents.map((source) => (
               <AgentIcon key={source.driver} driver={source.driver} />
@@ -162,7 +166,11 @@ export function AgentMcpServersSection({
       >
         <SelectTrigger aria-label="Show servers from" className="min-w-40" size="sm">
           <SelectValue>
-            {shown === "all" ? "All agents" : <AgentOption source={agents.find((source) => source.driver === shown)} />}
+            {shown === "all" ? (
+              "All agents"
+            ) : (
+              <AgentOption source={agents.find((source) => source.driver === shown)} />
+            )}
           </SelectValue>
         </SelectTrigger>
         <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">

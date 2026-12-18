@@ -11,7 +11,7 @@ No value in this section is a setting in the Settings file. The key is a secret.
 The Linear row has three connection states. The prototype starts in "connected", with the Project "cogwork" bound to "Engineering".
 
 | State | How to reach it in the prototype | Dot | Text after the label | Badge | Summary | Rows in the details |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | disconnected | Click the disconnect button | grey | none | none | SP-SC-48 | the key row |
 | connected | Type a key and leave the field | green | the workspace name | none | SP-SC-47 | the key row, "Projects", one row for each Project |
 | rejected | Type the key `rejected` (a fixture trick) | grey | none | "Credential rejected" | SP-SC-49 | the key row |
@@ -21,7 +21,7 @@ The Linear row has three connection states. The prototype starts in "connected",
 ### Issue trackers
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-SC-43 | Section heading | "Issue trackers" | Section id `issue-trackers`. One row: Linear. GitHub Issues has no row. The settings search has an entry for the section: title "Issue trackers", hidden words "linear issues tracker team api key connect bind project". The result scrolls to the section heading. It does not open the details of the row. | not a setting | IS-04 | `settings/IssueTrackerSettings.tsx` (`source-control.tsx`, `source-control-data.ts`) | W |
 | SP-SC-44 | Row "Linear" | Label: "Linear" | The row has the Linear icon (18 px), the label (14 px, medium), an optional workspace name (SP-SC-46), an optional badge (SP-SC-50), a summary line below, and an arrow button at the right. It has no switch. The row background changes on hover. | not a setting | IS-04 | `settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx` `LinearTrackerRow`, `source-control-row.tsx`) | W |
 | SP-SC-45 | Status dot on the Linear icon | none | 8 px, top left of the icon. Green in the state "connected". Grey (muted, 35 %) in "disconnected" and in "rejected". | not a setting | IS-04 | `settings/IssueTrackerSettings.tsx` (`source-control-trackers.tsx`) | W |

@@ -282,7 +282,7 @@ function EmptyTitleWarning() {
   useTimeoutEffect(() => setWarning(false), warning ? 4000 : undefined);
   if (!warning) return null;
   return (
-    <output className="shrink-0 text-xs font-normal text-warning-foreground">
+    <output className="text-warning-foreground shrink-0 text-xs font-normal">
       Thread title cannot be empty
     </output>
   );

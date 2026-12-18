@@ -8,4 +8,3 @@
 - "Remove" deletes a rule that is not a default. [S] `KS:1629-1661`. The comment in source: "Reset to default is the way back; removing would drop the default for good." [S] `KS:1015`.
 - In the client, a rule of the person for a command replaces each default of that command. [S] `sh/kb:557-575`. This works in t3code because the file holds the defaults too. Cogwork change: SET-12 needs a different merge, in which a rule removes one default.
 - Cogwork change: SET-12, ADR 0062. "Unassign" writes a rule that removes a default. "Reset to default" removes the rule of the person from the file; it does not write the default.
-

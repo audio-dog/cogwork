@@ -72,7 +72,9 @@ function ProjectIconRow({ project }: ProjectProps) {
   const record = prototype.recordOf(project.id);
   const projectFileIconPath = projectFileIconPathByProject[project.id];
   const usesProjectFileIcon = record.icon.kind === "automatic" && projectFileIconPath !== undefined;
-  const shownIcon: ProjectIcon = usesProjectFileIcon ? { kind: "file", path: projectFileIconPath } : record.icon;
+  const shownIcon: ProjectIcon = usesProjectFileIcon
+    ? { kind: "file", path: projectFileIconPath }
+    : record.icon;
   const Dialog = dialog === null ? null : iconDialogs[dialog];
   return (
     <SettingsRow
@@ -241,7 +243,11 @@ function RemovedProject({ project }: ProjectProps) {
     <SettingsPageContainer className="gap-6">
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-sm text-muted-foreground">
         This project is no longer available.
-        <Button size="xs" variant="outline" onClick={() => prototype.patchRecord(project.id, { removed: false })}>
+        <Button
+          size="xs"
+          variant="outline"
+          onClick={() => prototype.patchRecord(project.id, { removed: false })}
+        >
           Prototype: put the project back
         </Button>
       </div>

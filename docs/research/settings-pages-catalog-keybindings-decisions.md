@@ -7,7 +7,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`.
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-KB-300 | The header has "Applying settings for" and the Project picker, with no part for environments. t3code has the same sentence with an environment part. The choice changes nothing on the page. | SP-D2. Cogwork has no environments. |
 | SP-KB-301 | Settings takes the full window. The page starts with its title as a heading; it has no header bar. | SP-D8. |
 | SP-KB-302 | The file holds only the rules of the person. t3code writes each default into the file at startup. | SET-12, ADR 0062. |
@@ -35,7 +35,7 @@ The badges "Custom" and "Project" stay. SP-D1 removed the mark for the source of
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | `composer.dictation` "Composer: Start or Finish Dictation" | Defer | CO-17 |
 | `composer.stash` "Composer: Stash" | Defer | CO-16 |
 | `preview.toggle`, `preview.refresh`, `preview.focusUrl`, `preview.zoomIn`, `preview.zoomOut`, `preview.resetZoom`, `preview.find` | Defer | BR-01 (the built-in browser) |
@@ -56,7 +56,7 @@ The list of the twelve command ids with their t3code defaults is in `settings-pa
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q4 | Does a machine-only page hide the Project selector? | For Keybindings: no. The page shows "Applying settings for" and the Project picker, and the choice changes nothing. SP-D2. |
 | SP-Q500 | What is the form of the rule that removes a default? | The key and the command of the default, with `when: "false"`. |
 | SP-Q501 | How many rules does a new key on a default row write? | Two: the remove rule for the old key, then the rule for the new key. The other defaults of the command stay. |
@@ -77,7 +77,7 @@ The list of the twelve command ids with their t3code defaults is in `settings-pa
 Questions of the assessment that the prototype answers:
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | Assessment 1 | Does the file hold the library text or the t3code text? | The library text (`Mod+Shift+K`). SP-D3. |
 | Assessment 5 | Must a person be able to bind bare Backspace? | No. Bare Backspace and bare Delete cannot be recorded (SP-KB-48). |
 
@@ -88,7 +88,7 @@ Each question of this table has an answer in [the answers to the open questions]
 The prototype shows no answer to these questions.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q511 | Which editor opens `keybindings.jsonc`? t3code uses the preferred editor of the person. What does the button do when the file does not exist? | The button shows a status line only. |
 | SP-KB-Q1 | Which Project actions does the page list? A keybinding is for the machine, and the Project picker changes nothing (SP-D2). The Project actions are a setting, a list, with a value for the machine and a value for one Project, and the list of a Project replaces the list of the machine (ADR 0069). Two Projects can each have an action "test": is `script.test.run` one command for the two? | Two fixed commands for each Project choice. |
 | SP-KB-Q2 | On macOS four default rows show a conflict warning at rest (SP-KB-70). Does the build change the defaults or the conflict rule, or does the warning stay? t3code has the same two defaults for each of the two keys. | The warning shows. |

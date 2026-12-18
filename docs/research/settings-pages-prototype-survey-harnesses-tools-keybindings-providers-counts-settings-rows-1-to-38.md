@@ -7,4 +7,3 @@
 The non-row UI has its own Answer and Proposal in each table. It is not in these counts.
 
 ---
-

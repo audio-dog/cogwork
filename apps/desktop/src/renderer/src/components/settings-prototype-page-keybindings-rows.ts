@@ -60,7 +60,8 @@ const bindingOf = (rule: KeybindingRule): Binding => ({
 
 const defaultBindings = defaultKeybindings.map(bindingOf);
 
-const hasSameKey = (left: Binding, right: Binding) => left.command === right.command && left.key === right.key;
+const hasSameKey = (left: Binding, right: Binding) =>
+  left.command === right.command && left.key === right.key;
 const isSameBinding = (left: Binding, right: Binding) => hasSameKey(left, right) && left.when === right.when;
 
 const removedDefaultOf = (binding: Binding) =>
@@ -81,7 +82,9 @@ const compareCommands = (left: string, right: string, text: (command: string) =>
   );
 };
 
-export function buildKeybindingRows(personRules: ReadonlyArray<KeybindingRule>): ReadonlyArray<KeybindingRow> {
+export function buildKeybindingRows(
+  personRules: ReadonlyArray<KeybindingRule>,
+): ReadonlyArray<KeybindingRow> {
   const person = personRules.map((rule, ruleIndex) => ({ binding: bindingOf(rule), ruleIndex }));
   const removals = person.filter((entry) => removedDefaultOf(entry.binding) !== undefined);
   const isRemoved = (entry: Binding) => removals.some((removal) => hasSameKey(removal.binding, entry));
@@ -99,18 +102,16 @@ export function buildKeybindingRows(personRules: ReadonlyArray<KeybindingRule>):
 
   const defaultRows = defaultBindings
     .filter((entry) => !isRemoved(entry))
-    .map(
-      (entry): KeybindingRow => ({
-        ...entry,
-        id: rowId(entry),
-        source: "Default",
-        isUnassigned: false,
-        defaultKey: entry.key,
-        defaultWhen: entry.when,
-        chord: keybindingChordOf(entry.key),
-        ruleIndex: null,
-      }),
-    );
+    .map((entry): KeybindingRow => ({
+      ...entry,
+      id: rowId(entry),
+      source: "Default",
+      isUnassigned: false,
+      defaultKey: entry.key,
+      defaultWhen: entry.when,
+      chord: keybindingChordOf(entry.key),
+      ruleIndex: null,
+    }));
   const personRows = person
     .filter((entry) => !removals.includes(entry) || !isReplaced(entry))
     .map(({ binding, ruleIndex }): KeybindingRow => {
@@ -156,8 +157,12 @@ function withoutRulesEqualToDefaults(rules: ReadonlyArray<KeybindingRule>): Read
   });
 }
 
-export const addKeybindingRule = (rules: ReadonlyArray<KeybindingRule>, command: string, key: string, when: string) =>
-  withoutRulesEqualToDefaults([...rules, ruleOf(command, key, when)]);
+export const addKeybindingRule = (
+  rules: ReadonlyArray<KeybindingRule>,
+  command: string,
+  key: string,
+  when: string,
+) => withoutRulesEqualToDefaults([...rules, ruleOf(command, key, when)]);
 
 const savedRules: ReadonlyArray<{
   readonly applies: (row: KeybindingRow) => boolean;
@@ -225,13 +230,10 @@ export function keybindingConflictLabels(
   return [...new Set(labels)].toSorted();
 }
 
-const foldSearchText = (text: string) =>
-  text
-    .normalize("NFD")
-    .replaceAll(/\p{M}/gu, "")
-    .toLowerCase();
+const foldSearchText = (text: string) => text.normalize("NFD").replaceAll(/\p{M}/gu, "").toLowerCase();
 
-const matchesSearchQuery = (text: string, query: string) => foldSearchText(text).includes(foldSearchText(query.trim()));
+const matchesSearchQuery = (text: string, query: string) =>
+  foldSearchText(text).includes(foldSearchText(query.trim()));
 
 export const commandMatchesQuery = (command: string, query: string) =>
   matchesSearchQuery(`${command} ${commandLabel(command)}`, query);
@@ -251,13 +253,19 @@ export function filterKeybindingRows(rows: ReadonlyArray<KeybindingRow>, query: 
 }
 
 export function buildKeybindingCommandOptions(rows: ReadonlyArray<KeybindingRow>) {
-  const commands = new Set([...staticKeybindingCommands, ...projectActionCommands, ...rows.map((row) => row.command)]);
+  const commands = new Set([
+    ...staticKeybindingCommands,
+    ...projectActionCommands,
+    ...rows.map((row) => row.command),
+  ]);
   return [...commands].toSorted((left, right) => compareCommands(left, right, commandLabel));
 }
 
 const knownWhenVariables = new Set([
   ...coreWhenVariables,
-  ...defaultKeybindings.flatMap((rule) => whenIdentifiers(parseKeybindingWhenExpression(rule.when ?? "") ?? undefined)),
+  ...defaultKeybindings.flatMap((rule) =>
+    whenIdentifiers(parseKeybindingWhenExpression(rule.when ?? "") ?? undefined),
+  ),
 ]);
 
 export const defaultWhenVariable = coreWhenVariables[0] ?? "terminalFocus";

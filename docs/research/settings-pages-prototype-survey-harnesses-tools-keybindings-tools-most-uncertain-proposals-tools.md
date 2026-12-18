@@ -7,4 +7,3 @@
 A fourth point: the source with the driver `cursor` has the name "Grok Build" in t3code. The proposal uses the name "Cursor" (R4). I did not check that the Cursor SDK of Cogwork reads `~/.cursor/mcp.json`.
 
 ---
-

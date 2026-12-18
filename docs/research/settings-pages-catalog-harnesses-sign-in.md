@@ -15,8 +15,8 @@ Rows of "Setup" for each Harness:
 ### Editor: section "Setup", row "Runtime" (Codex and Claude)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
-| SP-HA-92 | Section heading | "Setup" | | Page | PS-03 | `PIC` (editor) | W |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SP-HA-92 | Section heading | "Setup" |  | Page | PS-03 | `PIC` (editor) | W |
 | SP-HA-93 | Row title and description | "Runtime" / "Install and manage {Harness label}." Example: "Install and manage Codex." | Cursor has no such row: Cogwork uses the Cursor SDK, not a CLI. | Live | PS-03 | `PSS` (runtime) | W |
 | SP-HA-94 | Install status, at the right | "Installed." or "Not installed." | 0.75rem, muted, `role="status"`. The right block is 14rem wide and its text is at the right when the row is 32rem wide or more. | Live | PS-03 | `PSS` (runtime) | S: each fixture account is installed. |
 | SP-HA-95 | Button "Install {Harness label}" | "Install Codex", "Install Claude" | Outline, small, below the status. It shows only when the CLI is not installed and the account has no custom binary path. A click installs the CLI. | Live | PS-03 | `PSS` (runtime) | S: the state changes at once. The build must run the install, show progress, and show a failure. |
@@ -27,7 +27,7 @@ Rows of "Setup" for each Harness:
 The row shows for Codex and Claude always, and for Cursor when no key is saved. The dialog "Add account" uses the same row in its sign-in step.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-97 | Row title | "Account" | The controls are at the right, in one line that can wrap, with 0.375rem between them. | Live | PS-03 | `PAS` (sign-in) | W |
 | SP-HA-98 | Description: signed out | "Sign in." | `role="status"`. Also shows after "Cancel" when the account is signed out. | Live | PS-03 | `PAS` ("Sign in on {environment}.") (sign-in) | W |
 | SP-HA-99 | Description: signed in, with an email | "Signed in as {email}" | The email is plain text (SP-D12). | Live | PS-03, SP-D12 | `PAS` (sign-in) | W |
@@ -50,7 +50,7 @@ The row shows for Codex and Claude always, and for Cursor when no key is saved. 
 ### Editor: section "Setup", the Cursor rows
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-115 | Row "Cursor API key": title and description | "Cursor API key" / "Optional. Overrides browser sign-in for this account." | The title is the label of the field. The row shows always for a Cursor account, as the last row of "Setup". | Not a setting: a secret in the Credential store (HA-09) | PS-03, SE-04, HA-09 | `PIC` ("Grok Build API key") (sign-in) | W |
 | SP-HA-116 | Key field | Placeholder "Paste API key" (no key saved) or "Saved" (a key is saved) | A password field, height 1.75rem, 14rem wide when the row is 32rem wide or more. No autocomplete, no spell check. A text that is not empty saves when the field loses focus. Then the field is empty again with the placeholder "Saved". A saved key never shows. Enter does not save. | same | PS-03, SE-04, HA-09 | `PIC` (sign-in) | S: nothing is stored. The build must write the key to the Credential store and check it. |
 | SP-HA-117 | Clear button of the key | aria-label "Clear Cursor API key" | A ghost icon button (small) with a red "x" icon, right of the field. Shows only when a key is saved. A click removes the key at once, with no confirm. The row "Account" shows again. | same | PS-03, HA-09 | `PIC` (sign-in) | S |

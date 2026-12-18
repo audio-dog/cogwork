@@ -17,7 +17,7 @@ Shared parts: a section is SP-FR-76 and SP-FR-77, a row is SP-FR-84 to SP-FR-93,
 ### Worktree layout
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-151 | Section heading | "Worktree layout" | — | not a setting | GI-10 | `S/ProjectWorktreeLayoutSettings.tsx:30-194` (projects-worktree-layout) | W |
 | SP-PR-152 | When the section shows | none | Only when a Project is selected and its Project file declares one command or more. If not, the full section is not there, with its heading. A Project that declares one command has one row. Fixtures: cogwork declares two, billing-api declares "create" only, docs-site declares none. | not a setting | GI-10, PF-11 | `S/ProjectWorktreeLayoutSettings.tsx:92-93` (projects-worktree-layout) | W |
 | SP-PR-153 | Prototype control: the load error button, in a line at the top of the section box | "Prototype: show the load error" | A very small outline button at the right end of the line, before SP-PR-154. A click shows the load error row (SP-PR-170) in place of the section text and the command rows. Before the form "Switch" was removed, this place had a toggle group for the form. Not part of the product. | not a setting | — | Cogwork | W |
@@ -41,7 +41,7 @@ Shared parts: a section is SP-FR-76 and SP-FR-77, a row is SP-FR-84 to SP-FR-93,
 The prompt is not a part of the Settings page. In the product it is mounted at the root of the app.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-173 | The prompt, and when it opens | none | An alert dialog of the app, `2xl` wide at most. In the product it opens when a person starts a worktree thread in a Project and a command that the start needs has no permission for its text now: the first time, and after each change of the text. In the prototype only SP-PR-154 opens it. | not a setting | PF-14, GI-10 | `WorktreeLayoutApprovalDialogHost.tsx:27-85` (projects-worktree-layout) | W as a dialog; S for the trigger. |
 | SP-PR-174 | Title | "Let this project run its worktree commands?" | — | not a setting | PF-14 | same | W |
 | SP-PR-175 | Description | "{Project name} sets up worktree threads with its own commands from `.cogwork/settings.jsonc`. They run on this machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes." (the file name in a code font) | The Project name is the name from the Project picker. | not a setting | PF-14 | same | W |
@@ -56,7 +56,7 @@ The prompt is not a part of the Settings page. In the product it is mounted at t
 The form "Switch" (form B of the first catalog) had these rows. The maintainer rejected it on 2026-12-18. The build does not make them. The IDs are not used again.
 
 | Variant | What it was | Rejected by |
-|---|---|---|
+| --- | --- | --- |
 | SP-PR-156, section text of the form "Switch" | "This project's `.cogwork/settings.jsonc` sets up worktree threads with its own commands. They run on this machine with your permissions, and only when turned on here: a command whose text changes is off until you turn it on again." | SP-D17 |
 | SP-PR-165, rows with no badge | The title of a row was only "Create command" or "Remove command". | SP-D17 |
 | SP-PR-166, switch of a command row | Aria label "Turn on the create command" or "Turn on the remove command". On = the command is permitted for the text on the screen. No confirmation. | SP-D17 |

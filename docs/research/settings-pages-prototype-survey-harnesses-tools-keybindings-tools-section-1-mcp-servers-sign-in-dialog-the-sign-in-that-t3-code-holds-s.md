@@ -14,4 +14,3 @@ Source: `apps/web/src/components/chat/McpSignInDialog.tsx`. The chat uses the sa
 - When the server is signed in already, the start gives no link, and the dialog closes with the success toast. `:65-66`
 
 Cogwork change: MS-09 is Later, so the sign-in that the app holds is Later. AQ-09 (the sign-in notice of an agent in the chat) is In, and it uses this same dialog.
-

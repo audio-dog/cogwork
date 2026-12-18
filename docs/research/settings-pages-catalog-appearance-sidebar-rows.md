@@ -14,10 +14,10 @@ Notes for the reader:
 ### Interface › dialog "Sidebar thread rows"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AP-70 | Dialog | none | Maximum width 48rem. Maximum height: the window height less 4rem; the dialog content scrolls. Content from top to bottom, gap 20px: Preview, Layout, the note, Row height, the footer. Each change applies at once to the layout and to the preview. There is no "Cancel" and no "Save". | not a setting | TH-40 | `SR:142-183` (`P:rows` `SidebarThreadRowsRow`) | W |
-| SP-AP-71 | Dialog title | "Sidebar thread rows" | | not a setting | TH-40 | `SR:142` | W |
-| SP-AP-72 | Dialog description | "Choose what each thread row shows, and where." | | not a setting | TH-40 | `SR:142` | W |
+| SP-AP-71 | Dialog title | "Sidebar thread rows" |  | not a setting | TH-40 | `SR:142` | W |
+| SP-AP-72 | Dialog description | "Choose what each thread row shows, and where." |  | not a setting | TH-40 | `SR:142` | W |
 | SP-AP-73 | Close button of the dialog (top corner) | The close button of the Dialog part | It closes the dialog and keeps the layout. Escape and a click outside do the same. | not a setting | TH-40 | `packages/ui/src/components/dialog.tsx` | W |
 | SP-AP-74 | Label of the preview block | "Preview" | 12px, muted, at the left. The button SP-AP-75 is on the same line at the right. | not a setting | TH-40 | `SR:693` (`P:rows-preview`) | W |
 | SP-AP-75 | Button "Randomize" | "Randomize" (shuffle icon before the text) | Ghost button, size `xs`, muted. Each click moves the first sample thread to the end of the list. After four clicks the list is as at the start. | not a setting | TH-40 | `SR:742` | S: not random. The build shows random sample threads, as t3code. |
@@ -60,7 +60,7 @@ Notes for the reader:
 | SP-AP-112 | Radio item of "Thread title" | "One line" | Default. The title shows on one line with an ellipsis. | layout: form `truncate` | TH-40 | `SR:548` | W |
 | SP-AP-113 | Radio item of "Thread title" | "Wrap to two lines" | The title shows on a maximum of two lines. | layout: form `wrap` | TH-40 | `SR:548` | W |
 | SP-AP-114 | Radio item of "Branch and worktree" | "Icon and name" | Default. | layout: form `wide` | TH-40 | `SR:548` | W |
-| SP-AP-115 | Radio item of "Branch and worktree" | "Icon only" | | layout: form `compact` | TH-40 | `SR:548` | W |
+| SP-AP-115 | Radio item of "Branch and worktree" | "Icon only" |  | layout: form `compact` | TH-40 | `SR:548` | W |
 | SP-AP-116 | Note, below the lanes | "A thread's status, such as Working or Done, shows in place of its time. With the time hidden, the status stays at the end of the top line." | 12px, muted, near the lanes. | not a setting | TH-40 | `SR:419` | S: the preview does not obey the second sentence. With "Time and status" in "Hidden", "Working" and "Done" do not show. The build must show the status at the end of the top line. |
 | SP-AP-117 | Label of the row height block | "Row height" | 12px, muted. It is the label of the radio group. | not a setting | TH-40 | `SR:877` (`P:rows` `RowHeightChoice`) | W |
 | SP-AP-118 | Radio card | "Fit each thread" | Default. A row is only as high as the lines that have content (SP-AP-79). | layout: `sameHeight` false | TH-40 | `SR:877-912` | W |

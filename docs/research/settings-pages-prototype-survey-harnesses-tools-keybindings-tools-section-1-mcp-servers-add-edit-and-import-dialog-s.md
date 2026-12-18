@@ -3,7 +3,7 @@
 One dialog has three modes. `Dialog:36-39`
 
 | Mode | Title | Description | Submit button |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | add | "Add an MCP server" | "Every agent in this environment gets it." | "Add server" |
 | edit | "Edit ${server}" | "Every agent in this environment gets it." | "Save" |
 | import | "Add ${server} to T3 Code" | "Every agent gets it from T3 Code. The agent's own config stays as it is." | "Add server" |
@@ -28,7 +28,7 @@ Source: `Dialog:170-183`, `Dialog:421-423`.
 Validation messages. Each shows below its field after the first submit. Only the first problem shows. [S] `Dialog:447-484`, `form.logic:122-162`
 
 | Field | Condition | Message |
-|---|---|---|
+| --- | --- | --- |
 | Name | does not match `^[a-z][a-z0-9_-]*$`, is longer than 48 characters, or is `t3-code` or `t3-code-direct` | "Use lowercase letters, digits, - and _, starting with a letter." |
 | Name | a different server has the name | "T3 Code already has a server with this name." |
 | Command | empty | "Enter the command that starts the server." |
@@ -46,4 +46,3 @@ Error states of the dialog. [S]
 - The server is removed by a different client or an agent while the edit dialog is open: "This MCP server no longer exists." The submit button is disabled. `Dialog:117-120`, `Dialog:405-409`
 
 Toasts of the dialog: "Added ${server}" (add and import), "Saved ${server}" (edit). [S] `Dialog:160-163`
-

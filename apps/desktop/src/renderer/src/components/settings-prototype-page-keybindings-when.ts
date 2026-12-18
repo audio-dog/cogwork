@@ -58,7 +58,11 @@ function parseRest(tokens: ReadonlyArray<string>, left: Parsed, operator: Boolea
   if (tokens[left.next] !== operatorWords[operator]) return left;
   const right = parseOperand(tokens, left.next + 1, operator);
   if (!right) return null;
-  return parseRest(tokens, { node: { type: operator, left: left.node, right: right.node }, next: right.next }, operator);
+  return parseRest(
+    tokens,
+    { node: { type: operator, left: left.node, right: right.node }, next: right.next },
+    operator,
+  );
 }
 
 function parseChain(tokens: ReadonlyArray<string>, at: number, operator: BooleanOperator): Parsed | null {
@@ -109,15 +113,21 @@ export function flattenWhenChildren(
   return [...flattenWhenChildren(node.left, operator), ...flattenWhenChildren(node.right, operator)];
 }
 
-export function buildWhenExpressionGroup(children: ReadonlyArray<KeybindingWhenNode>, operator: BooleanOperator) {
+export function buildWhenExpressionGroup(
+  children: ReadonlyArray<KeybindingWhenNode>,
+  operator: BooleanOperator,
+) {
   const first = children[0];
   if (!first) return undefined;
-  return children.slice(1).reduce<KeybindingWhenNode>((left, right) => ({ type: operator, left, right }), first);
+  return children
+    .slice(1)
+    .reduce<KeybindingWhenNode>((left, right) => ({ type: operator, left, right }), first);
 }
 
 export function conditionParts(node: KeybindingWhenNode) {
   if (node.type === "identifier") return { identifier: node.name, negated: false };
-  if (node.type === "not" && node.node.type === "identifier") return { identifier: node.node.name, negated: true };
+  if (node.type === "not" && node.node.type === "identifier")
+    return { identifier: node.node.name, negated: true };
   return null;
 }
 

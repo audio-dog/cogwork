@@ -9,7 +9,7 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-PR-199 | The Project record is stored: name, icon, pin, archive mark. Each change shows at once in each place that shows a Project: the sidebar, the thread lists, the Project pickers (also the picker of Settings) and the section titles of the Archive page. | The prototype keeps the record in memory, and only the Projects page reads it. | `S/ProjectSettingsPanel.tsx:564-695` |
 | SP-PR-200 | The effects of "Pin" (pinned Projects come first in the Project pickers) and "Archive" (the Project hides from the Project pickers; its threads and files stay). | No picker reads the two fields. | `S/ProjectSettingsPanel.tsx:652-695` |
 | SP-PR-201 | Toasts of the Project record: "Project title cannot be empty", "Failed to rename project", "Failed to update project icon", "Failed to pin project", "Failed to unpin project", "Failed to archive project", "Failed to unarchive project". | The prototype saves in memory. An empty name is ignored with no message (SP-PR-9). | `S/ProjectSettingsPanel.tsx` |

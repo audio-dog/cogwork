@@ -69,15 +69,27 @@ export const projectsSections: ReadonlyArray<SettingsSectionLayout> = [
     id: "project-files",
     title: "Files",
     customTargets: [
-      { id: "settings-file-projectFile", title: "Project file", searchTerms: "settings.jsonc json open edit file" },
-      { id: "settings-file-project", title: "Project settings", searchTerms: "settings.jsonc json open edit file" },
+      {
+        id: "settings-file-projectFile",
+        title: "Project file",
+        searchTerms: "settings.jsonc json open edit file",
+      },
+      {
+        id: "settings-file-project",
+        title: "Project settings",
+        searchTerms: "settings.jsonc json open edit file",
+      },
     ],
   },
   {
     id: "project-danger",
     title: "Danger",
     customTargets: [
-      { id: projectsTargets.removeProject, title: "Remove project", searchTerms: "delete remove project threads" },
+      {
+        id: projectsTargets.removeProject,
+        title: "Remove project",
+        searchTerms: "delete remove project threads",
+      },
     ],
   },
 ];

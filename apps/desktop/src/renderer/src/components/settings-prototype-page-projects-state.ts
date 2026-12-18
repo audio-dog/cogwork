@@ -49,9 +49,19 @@ export const machineLevel = "machine";
 
 export const projectFileActionsByProject: Readonly<Record<string, ReadonlyArray<ProjectFileAction>>> = {
   prj_cogwork: [
-    { name: "Install", command: "pnpm install --frozen-lockfile", icon: "configure", runOnWorktreeCreate: true, async: false },
+    {
+      name: "Install",
+      command: "pnpm install --frozen-lockfile",
+      icon: "configure",
+      runOnWorktreeCreate: true,
+      async: false,
+    },
     { name: "test", command: "pnpm vitest run", icon: "test" },
-    { name: "Storybook", command: "pnpm --filter @cogwork/ui storybook", previewUrl: "http://localhost:6006" },
+    {
+      name: "Storybook",
+      command: "pnpm --filter @cogwork/ui storybook",
+      previewUrl: "http://localhost:6006",
+    },
     { name: "Clean", command: "pnpm clean", icon: "build", runOnSettle: true, stopOnSettle: true },
   ],
   prj_billing: [{ name: "Migrate", command: "make migrate", icon: "configure", runOnWorktreeCreate: true }],
@@ -106,7 +116,9 @@ export const layoutCommandsByProject: Readonly<Record<string, ReadonlyArray<Layo
     },
     { kind: "remove", command: 'git worktree remove --force "$COGWORK_WORKTREE_PATH"' },
   ],
-  prj_billing: [{ kind: "create", command: './scripts/new-worktree.sh "$COGWORK_WORKTREE_PATH" "$COGWORK_BRANCH"' }],
+  prj_billing: [
+    { kind: "create", command: './scripts/new-worktree.sh "$COGWORK_WORKTREE_PATH" "$COGWORK_BRANCH"' },
+  ],
 };
 
 interface ProjectsPrototypeState {
@@ -121,7 +133,14 @@ const initialState: ProjectsPrototypeState = {
   records: {},
   actionsByLevel: {
     [machineLevel]: [
-      { ...emptyActionInput, id: "test", name: "Test", command: "pnpm test", icon: "test", keybinding: "mod+shift+t" },
+      {
+        ...emptyActionInput,
+        id: "test",
+        name: "Test",
+        command: "pnpm test",
+        icon: "test",
+        keybinding: "mod+shift+t",
+      },
       { ...emptyActionInput, id: "lint", name: "Lint", command: "pnpm lint", icon: "lint" },
     ],
   },

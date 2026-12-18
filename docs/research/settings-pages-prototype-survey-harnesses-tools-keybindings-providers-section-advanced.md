@@ -4,7 +4,7 @@
 - Description: none. Header actions: none.
 
 | # | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 32 | "Health check interval" | "Refresh provider status, versions, and models in the background. Set to 0 to disable." | Number field with minus and plus buttons, then the word "seconds". Minimum 0. Step 30. Default 300 (5 minutes) in the default background activity profile. Reset button, aria-label "Reset provider health check interval to default". | `backgroundActivity.providerHealthRefreshInterval` (older key `providerHealthRefreshInterval`) | no | PS-01 | In | Reject | `PSP:1181-1247`; `SS:1212-1214`; `CS:1166`, `:1186`, `:1615`; `SettingsPanels.logic.ts:242` |
 | 33 | "Compact idle threads" | "When to compact an idle Claude thread over 200,000 tokens: after you return, just before its prompt cache expires, or never. Each Claude provider can override this." | Select: "When you return", "Before the cache expires (beta)", "Never"; "Mixed" when the targets differ. Reset button, aria-label "Reset compact idle threads to default". | `idleCompaction` (older key `compactIdleThreads`) | no | PS-10a | In | Add | `SP:1876-1945`; `SS:802-806`; `CS:821-825` |
 
@@ -16,4 +16,3 @@
 - Row 33. The option "Before the cache expires (beta)" has the word "beta". R3: Labs and beta are Later. The option is Defer; the row is Add.
 
 ---
-

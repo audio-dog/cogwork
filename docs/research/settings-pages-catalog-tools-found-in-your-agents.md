@@ -10,14 +10,14 @@ The section is a read-only list. It is not a setting. It is the same at each lev
 
 ## Fixture: the configs and the servers found
 
-| Agent | Config file in the fixture |
-|---|---|
+| Agent  | Config file in the fixture                                                                    |
+| ------ | --------------------------------------------------------------------------------------------- |
 | Claude | `~/.claude.json` (it holds the servers of the person, and the servers of each project folder) |
-| Codex | `~/.codex/config.toml` |
-| Cursor | `~/.cursor/mcp.json` |
+| Codex  | `~/.codex/config.toml`                                                                        |
+| Cursor | `~/.cursor/mcp.json`                                                                          |
 
 | Server in the config | Address or command | "From" cell | Tooltip of "From" | State at the start |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Figma Dev Mode | `http://127.0.0.1:3845/mcp` | Claude · cogwork | "Claude · ~/sites/cogwork (~/.claude.json)" | can add |
 | filesystem | `npx -y @modelcontextprotocol/server-filesystem ~/sites` | Codex | "Codex (~/.codex/config.toml)" | can add (two settings that Cogwork does not keep) |
 | stripe | `https://mcp.stripe.com` (one secret header "Authorization") | Cursor, Claude | two lines: "Cursor (~/.cursor/mcp.json)", "Claude (~/.claude.json)" | can add |
@@ -30,7 +30,7 @@ The section is a read-only list. It is not a setting. It is the same at each lev
 ### Found in your agents
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TO-89 | Section heading | "Found in your agents" | An h2, 16 px, semibold. Section id `agent-mcp-servers`. The second section of the page. It shows at each level. | not a setting | MS-08 | `settings/ToolsSettingsPanel.tsx:799-813` (`tools-agents.tsx` `AgentMcpServersSection`) | W |
 | SP-TO-90 | Section description, below the heading | "Servers from your agents' own configs. Adding one copies it to Cogwork without changing their files." | 12 px, muted, the full width below the heading line. | not a setting | MS-08 | `settings/ToolsSettingsPanel.tsx:804-807` (`tools-agents.tsx`) | W |
 | SP-TO-91 | Search entry of the section | Title: "Found in your agents". Hidden words: "import mcp servers claude codex cursor config". | The result opens the page and scrolls to the section heading. | not a setting | SET-09 | `settings/settingsSearch.ts:1225-1236` (`tools-data.ts`) | W |

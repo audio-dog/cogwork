@@ -5,7 +5,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 The item rows of the page are in four files:
 
 | File | Section | IDs |
-|---|---|---|
+| --- | --- | --- |
 | `settings-pages-catalog-appearance-themes.md` | Colors & themes | SP-AP-1 to SP-AP-24 |
 | `settings-pages-catalog-appearance-interface.md` | Interface | SP-AP-25 to SP-AP-63 |
 | `settings-pages-catalog-appearance-sidebar-rows.md` | Interface › dialog "Sidebar thread rows" | SP-AP-70 to SP-AP-122 |
@@ -18,7 +18,7 @@ The numbers SP-AP-64 to SP-AP-69 and SP-AP-156 to SP-AP-159 are not used. Paths 
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-AP-160 | Store the color scheme and the two theme owners, and apply them to the full app at once. With "System", follow a change of the system appearance while the app runs. | Local state of the page. It is lost when the person leaves the page. | `settings/ThemeSettings.tsx`, hook `useTheme` |
 | SP-AP-161 | The theme editor behind "Create theme", "Duplicate theme" and "Edit theme" (ST-08). The list of its features, with the exact titles, is SP-AP-198 to SP-AP-214 in `settings-pages-catalog-appearance-custom-themes.md`. A separate prototype decides its look: the map holds "Custom themes" as not yet specified. | A dialog with one line of text. | `settings/ThemeEditorPanel.tsx`, `settings/ThemeColorPicker.tsx`, `settings/ThemeCssEditor.tsx`, `settings/themeInspector.ts` |
 | SP-AP-162 | The dialog "Add a theme" behind "Add theme" (ST-07). The list of its features, words and error texts is SP-AP-215 to SP-AP-225 in `settings-pages-catalog-appearance-custom-themes.md`. A separate prototype decides its look. | A dialog with one line of text. | `settings/ThemeImportDialog.tsx`, `settings/ThemeSearchSection.tsx` |

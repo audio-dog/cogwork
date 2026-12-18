@@ -84,7 +84,7 @@ export function ApprovalRow({ call }: { call: ToolCall<"request_approval"> }) {
             </span>
           ) : (
             <>
-              <span className="inline-flex items-center gap-1 text-warning-foreground">
+              <span className="text-warning-foreground inline-flex items-center gap-1">
                 <RiShieldLine aria-hidden className="size-3 shrink-0" />
                 Waiting for approval
               </span>
@@ -191,7 +191,7 @@ export function McpSignInRow({ call }: { call: ToolCall<"mcp_sign_in"> }) {
       <QuietRow icon={<RiPlugLine aria-hidden className="size-4 text-muted-foreground" />}>
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="truncate">Signed in to {server}</span>
-          <RiCheckLine aria-hidden className="size-3.5 shrink-0 text-success-foreground" />
+          <RiCheckLine aria-hidden className="text-success-foreground size-3.5 shrink-0" />
         </span>
       </QuietRow>
     );

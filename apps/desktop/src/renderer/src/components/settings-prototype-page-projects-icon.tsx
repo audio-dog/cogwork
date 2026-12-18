@@ -83,7 +83,24 @@ const iconColors: ReadonlyArray<{
   { value: "rose", swatchClassName: "bg-rose-500", textClassName: "text-rose-500" },
 ];
 
-const projectEmojis = ["🚀", "📦", "🧪", "🔧", "📚", "🌐", "🎨", "⚡", "🐛", "🔒", "🧭", "💡", "🗂️", "🧱", "🌱", "⭐"];
+const projectEmojis = [
+  "🚀",
+  "📦",
+  "🧪",
+  "🔧",
+  "📚",
+  "🌐",
+  "🎨",
+  "⚡",
+  "🐛",
+  "🔒",
+  "🧭",
+  "💡",
+  "🗂️",
+  "🧱",
+  "🌱",
+  "⭐",
+];
 
 const imageFiles: ReadonlyArray<string> = [
   "apps/desktop/resources/icon.png",
@@ -96,7 +113,11 @@ const imageFiles: ReadonlyArray<string> = [
 const textClassOf = (color: string) => iconColors.find((option) => option.value === color)?.textClassName;
 const swatchClassOf = (color: string) => iconColors.find((option) => option.value === color)?.swatchClassName;
 
-const monogramOf = (name: string) => name.replaceAll(/[^\p{L}\p{N}]/gu, "").slice(0, 2).toUpperCase();
+const monogramOf = (name: string) =>
+  name
+    .replaceAll(/[^\p{L}\p{N}]/gu, "")
+    .slice(0, 2)
+    .toUpperCase();
 
 interface PreviewProps {
   readonly icon: ProjectIcon;
@@ -211,7 +232,9 @@ export function ProjectIconPickerDialog({
   const [query, setQuery] = useState("");
   const [emoji, setEmoji] = useState(current.kind === "emoji" ? current.emoji : projectEmojis[0]);
   const [customEmoji, setCustomEmoji] = useState("");
-  const [letters, setLetters] = useState(current.kind === "monogram" ? current.text : monogramOf(project.name));
+  const [letters, setLetters] = useState(
+    current.kind === "monogram" ? current.text : monogramOf(project.name),
+  );
   const monogram = letters.normalize("NFKC").trim().toUpperCase();
   const validMonogram = isValidMonogram(monogram);
   const icons = pickerIcons.filter((entry) => entry.name.includes(query.trim().toLowerCase()));
@@ -385,7 +408,11 @@ export function ProjectIconFileDialog({
         if (!open) onClose();
       }}
     >
-      <DialogContent aria-label="Choose project icon" showCloseButton={false} className="gap-0 p-0 sm:max-w-lg">
+      <DialogContent
+        aria-label="Choose project icon"
+        showCloseButton={false}
+        className="gap-0 p-0 sm:max-w-lg"
+      >
         <DialogTitle className="sr-only">Choose project icon</DialogTitle>
         <form
           onSubmit={(event) => {
@@ -419,7 +446,12 @@ export function ProjectIconFileDialog({
         </div>
         <div className="flex items-center gap-3 border-t px-3 py-2 text-xs text-muted-foreground">
           <span>Select icon ↵</span>
-          <Button size="xs" variant="ghost" className="ms-auto" onClick={() => select("~/Pictures/project-icon.png")}>
+          <Button
+            size="xs"
+            variant="ghost"
+            className="ms-auto"
+            onClick={() => select("~/Pictures/project-icon.png")}
+          >
             Open in Finder
           </Button>
           <Button size="xs" variant="ghost" onClick={onClose}>

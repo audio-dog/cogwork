@@ -9,7 +9,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 ### Dialog "Choose project icon" (button "Choose icon")
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-28 | The dialog | none | A dialog of the app, `lg` wide at most. Its fields start from the current icon of the Project. Nothing is saved before "Save icon". | not a setting | PJ-07 | `S/ProjectIconPickerDialog.tsx:120-294` | W |
 | SP-PR-29 | Title | "Choose project icon" | — | not a setting | PJ-07 | same | W |
 | SP-PR-30 | Description | "Choose an icon, emoji, or monogram." | — | not a setting | PJ-07 | same | W |
@@ -34,7 +34,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 ### File dialog (button "Choose file")
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-48 | The dialog | none | A dialog of the app in the form of a command palette: `lg` wide at most, no padding, no close button. From top to bottom: the search field, the list, the footer. | not a setting | PJ-07 | `S/ProjectFaviconPickerDialog.tsx:102-140` | W |
 | SP-PR-49 | Title, for a screen reader only | "Choose project icon" (title and aria label) | Not visible. | not a setting | PJ-07 | same | W |
 | SP-PR-50 | Search field | Placeholder: "Search image files…" | It has the focus when the dialog opens. Height 11, no box, a line below it. It filters the list: a file stays when its path contains the text (trimmed, no case). | not a setting | PJ-07 | same | W |

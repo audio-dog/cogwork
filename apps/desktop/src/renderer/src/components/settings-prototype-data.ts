@@ -71,7 +71,10 @@ export const initialSettingsFiles: SettingsFiles = {
   },
   projectValues: {
     [projectWithFile]: { parseError: null, entries: { "worktrees.submodules": "top-level" } },
-    prj_docs: { parseError: null, entries: { "worktrees.cleanup.afterDays": 14, "harnesses.accounts.cursor.enabled": false } },
+    prj_docs: {
+      parseError: null,
+      entries: { "worktrees.cleanup.afterDays": 14, "harnesses.accounts.cursor.enabled": false },
+    },
     [projectWithProblem]: { parseError: null, entries: {} },
   },
 };

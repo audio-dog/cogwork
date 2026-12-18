@@ -9,7 +9,7 @@
 #### Settings rows
 
 | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | "Found in your agents" (section; each server is one table row) | "Servers from your agents' own configs. Adding one copies it to T3 Code without changing their files." | Read-only list. Each row has a name with an icon, the address or command, the agents ("From"), and one action or state. | none (the list is read from the config files of the agents) | No | MS-08 | In | Add | `Tools:799-813` |
 | "Add" (button on a row) | none | Button. It opens the dialog in import mode. The aria-label is "Add ${server} to T3 Code". | writes `mcpServers.<name>` | No | MS-08 | In | Add | `Tools:997-1007` |
 | No visible title. The aria-label is "Show servers from". | none | Select. Options: "All agents", then each agent found. Default: "All agents". Not saved. | none | No | MS-08 | In | Add | `Tools:867-895` |
@@ -40,4 +40,3 @@
 Cogwork change: R4. The empty state names only Claude, Codex and Cursor. Kiro, Antigravity and fx are Later.
 
 Cogwork change: the words "T3 Code" in each label become the product name.
-

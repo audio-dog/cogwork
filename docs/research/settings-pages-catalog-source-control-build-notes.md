@@ -9,7 +9,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-SC-76 | The real effect of "Automatically pull": the daemon pulls the default branch of a checkout that has no local changes and no local commits, for the machine value and for each Project value. | The prototype keeps only the value. | `settings/ProjectDefaultsSettings.tsx`; GI-13 |
 | SP-SC-77 | The real effect of "Git fetch interval": a background fetch timer that uses the new value with no restart, and stops when the value is off. | The prototype keeps only the value. | `settings/BackgroundActivitySettings.tsx`; GI-25 |
 | SP-SC-78 | A working "Rescan" (SP-SC-13): it scans Git and `gh` again and updates the rows. A busy state while the scan runs (the button does not react, and it shows that it works). | The button has no action. The prototype has no scan. | `settings/SourceControlSettings.tsx` |
@@ -39,7 +39,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-SC-101 | "Git fetch interval" is a row of "Repositories". In t3code it is in the dialog "Background Activity" on the page Maintenance. | Cogwork has no Maintenance page. The row is near "Automatically pull", which also keeps the remote state current. |
 | SP-SC-102 | "Git fetch interval" has a number field and a switch, with a minimum of 5. t3code has a stepper where 0 is off. | The frame has one number control. Off is the value `null`. |
 | SP-SC-103 | "Automatically pull" has one description. t3code has a machine text ("… Projects can override it.") and a Project text. | The frame gives one description to a setting. No mark shows the source (SP-D1). |
@@ -58,7 +58,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Remove agent credits when merging | Reject | SC-15 |
 | Default merge method | Reject | SC-22 |
 | Jujutsu row with the badge "Coming Soon" | Defer | No feature has a second version control system. |
@@ -76,7 +76,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q300 | Does "Git fetch interval" stay in "Repositories"? | Yes. It is the second row of "Repositories". |
 | SP-Q301 | What are the minimum and the off value of "Git fetch interval"? | Minimum 5 seconds, maximum 3600. A switch turns it off (`null`). A turn on gives 30. |
 | SP-Q302 | Does the GitHub row keep the switch "Offer when adding or publishing a project"? | Yes. The switch shows, on by default. SP-SC-86 makes it real. |
@@ -90,6 +90,6 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-SC-115 | Can the Project file hold the settings of this page (`sourceControl.autoPull`, the writing style, the instructions, the template switch, the writer model)? | The code lets the Project file hold each setting that a Project can override, unless the definition says no. No definition of this page says no. PF-05 lists the fields of the Project file of the first build: the default mode, the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions, and the two custom worktree commands. No key of this page is in that list, so the scope "Project file" of these rows has no decision. PF-05 also says that a later setting needs only a change of the Scopes of its definition. In t3code the file `t3.json` holds only two settings: the submodule mode and the default mode of a new thread. |
 | SP-SC-116 | Where does Cogwork keep the switch of SP-SC-22, the on or off value of a host and the picked login: in the Settings file as settings, or with the credentials? | Page state only. ADR 0062 says that a secret is not a setting. It does not name these three values. |

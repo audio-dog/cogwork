@@ -7,7 +7,7 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-AR-25 | The list is the real archived threads of each Project. It changes when a thread is archived in a different place. | A fixture. | `S/ArchivedThreadsPanel.tsx:87-377` |
 | SP-AR-26 | A loading state: in the section "Archived threads", a row with a spinner and the title "Loading archived threads". t3code has the description "Checking connected environments.": Cogwork needs different words, because it has one machine. | The prototype does not load. | `S/ArchivedThreadsPanel.tsx:322-348` |
 | SP-AR-27 | An error state: a row with the title "Could not load archived threads" and the error text as its description. | The prototype does not load. | same |
@@ -30,7 +30,7 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-AR-36 | The delete confirmation is a dialog of the app. t3code uses a dialog of the system. | The prototype has no dialog of the system, and the dialog holds the checkbox SP-AR-16. The words are the same. |
 | SP-AR-37 | The delete confirmation has the checkbox "Delete the worktree too?" with the path. | GC-30 |
 | SP-AR-38 | A row does not start with the label of the environment. | Cogwork has one machine. |
@@ -41,7 +41,7 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | The label of the environment and " · " at the start of the description of a row | Reject | Cogwork has one machine. |
 | The description "Checking connected environments." of the loading row | Reject | Remote is out of scope. The loading state itself is SP-AR-26. |
 | The name of the group of a Project as the section title, when one Project is on more than one environment | Reject | Cogwork has one machine. The title is the name of the Project. |
@@ -49,7 +49,7 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q235 | "Delete the worktree too?" (GC-30): a checkbox in the delete confirmation, or a second prompt? What shows when "Delete confirmation" on the General page is off? | A checkbox in the delete confirmation, not checked at first. On this page the confirmation always shows: it does not read the setting "Delete confirmation". |
 
 ## Answered: the questions that were open
@@ -57,6 +57,6 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-AR-40 | In what order are the rows of a section: the last archived thread first? | The fixture order. t3code has the last archived thread first (SP-AR-34). |
 | SP-AR-35 | A thread of a Project that is archived or removed: does it show here, and under which heading? | No such fixture. |

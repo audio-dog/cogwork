@@ -9,7 +9,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. "T
 ### The file and the page
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-KB-200 | **Read the rules from `keybindings.jsonc`** in the Data folder, and show a loading state (SP-KB-15) until the first read ends. A file that does not exist is an empty list. | The rules are a fixture in the memory of the page. | ADR 0062; `KS:1509`, `:1558-1560` |
 | SP-KB-201 | **Write each action to the file** as the table in `-file-rules` says. A write keeps the comments of the file and the order of the other rules. | A change is in memory only. | ADR 0062, SET-12 |
 | SP-KB-202 | **Keep the state when the person leaves the page or changes the Project.** The rules come from the file. A draft, the search text and the open "New keybinding" row survive a Project choice (SP-KB-6). | The page is made again on each Project choice, and the rules are local state. | SP-D2 (`settings-prototype-page-registry.tsx:61`) |
@@ -40,7 +40,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. "T
 The library gives the key text, the display, the recorder and the match of one key event. The assessment says that Cogwork owns each item below. The prototype has no part of them except SP-KB-225 and SP-KB-231 for the page.
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-KB-224 | **The list of App commands in `packages/contracts`:** each id, its label, its group and its default rules. The Keybindings page, the command palette and the desktop menu read this one list. The table in `-commands` is its content. The list holds the pattern `script.{id}.run`. | The list is a data file of the prototype in `apps/desktop`. | The assessment, item 1; SET-11; ADR 0062 |
 | SP-KB-225 | **The merge of defaults and rules, at run time:** the defaults first, then the rules of the person in file order, with the remove rules applied. One function gives the result to the page and to the dispatch. | The prototype has the merge for the rows of the page only (`RS`). | The assessment, item 2; SET-12 |
 | SP-KB-226 | **The `when` grammar and its evaluation:** the parser (SP-KB-83), a table of context keys with their value at each moment, and the rule "a context key that is not known is false". | The prototype parses and prints a `when`. It never evaluates one. | The assessment, item 3; ADR 0062 |

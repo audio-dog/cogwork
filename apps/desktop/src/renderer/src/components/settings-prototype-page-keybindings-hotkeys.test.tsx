@@ -58,7 +58,8 @@ function CaptureFieldProbe({ cancels }: { cancels: Array<string> }) {
   );
 }
 
-const press = (field: HTMLInputElement, init: KeyboardEventInit) => act(() => field.dispatchEvent(keydown(init)));
+const press = (field: HTMLInputElement, init: KeyboardEventInit) =>
+  act(() => field.dispatchEvent(keydown(init)));
 
 afterEach(() => {
   HotkeyManager.resetInstance();
@@ -83,11 +84,15 @@ describe("TanStack Hotkeys 1.0.0: the calls the Keybindings design depends on", 
     });
     expect(validateHotkey("Mod+Enter")).toEqual({ valid: true, warnings: [], errors: [] });
     expect(
-      matchesKeyboardEvent(keydown({ key: "Enter", code: "Enter", metaKey: true }), normalizeHotkey("mod+enter"), "mac"),
+      matchesKeyboardEvent(
+        keydown({ key: "Enter", code: "Enter", metaKey: true }),
+        normalizeHotkey("mod+enter"),
+        "mac",
+      ),
     ).toBe(false);
-    expect(matchesKeyboardEvent(keydown({ key: "Enter", code: "Enter", metaKey: true }), "Mod+Enter", "mac")).toBe(
-      true,
-    );
+    expect(
+      matchesKeyboardEvent(keydown({ key: "Enter", code: "Enter", metaKey: true }), "Mod+Enter", "mac"),
+    ).toBe(true);
   });
 
   it("gives an error for text that is not a chord", () => {
@@ -100,7 +105,11 @@ describe("TanStack Hotkeys 1.0.0: the calls the Keybindings design depends on", 
 
   it("gives the key caps of a chord for each platform", () => {
     expect(formatForDisplay("Mod+Shift+K", { platform: "mac", parts: true })).toEqual(["⇧", "⌘", "K"]);
-    expect(formatForDisplay("Mod+Shift+K", { platform: "windows", parts: true })).toEqual(["Ctrl", "Shift", "K"]);
+    expect(formatForDisplay("Mod+Shift+K", { platform: "windows", parts: true })).toEqual([
+      "Ctrl",
+      "Shift",
+      "K",
+    ]);
     expect(formatForDisplay("Mod+Shift+Enter", { platform: "mac" })).toBe("⇧ ⌘ ↵");
     expect(formatForDisplay("Alt+ArrowUp", { platform: "windows" })).toBe("Alt+↑");
     expect(formatForDisplay(["Mod+K", "Mod+S"], { platform: "mac" })).toBe("⌘ K ⌘ S");
@@ -128,7 +137,9 @@ describe("TanStack Hotkeys 1.0.0: the calls the Keybindings design depends on", 
 
   it("cancels on bare Escape, records Escape with a modifier, and clears on bare Backspace", () => {
     expect(recordOn("mac", [{ key: "Escape", code: "Escape" }])).toEqual(["cancel"]);
-    expect(recordOn("mac", [{ key: "Escape", code: "Escape", metaKey: true }])).toEqual(["record Mod+Escape"]);
+    expect(recordOn("mac", [{ key: "Escape", code: "Escape", metaKey: true }])).toEqual([
+      "record Mod+Escape",
+    ]);
     expect(recordOn("mac", [{ key: "Backspace", code: "Backspace" }])).toEqual(["clear"]);
   });
 
@@ -145,7 +156,9 @@ describe("TanStack Hotkeys 1.0.0: the calls the Keybindings design depends on", 
     const container = document.createElement("div");
     document.body.append(container);
     await act(() => createRoot(container).render(<CaptureFieldProbe cancels={cancels} />));
-    const field = container.querySelector<HTMLInputElement>('input[aria-label="Keybinding for Sidebar: Toggle"]');
+    const field = container.querySelector<HTMLInputElement>(
+      'input[aria-label="Keybinding for Sidebar: Toggle"]',
+    );
     if (!field) throw new Error("The key field did not render");
     expect(field.placeholder).toBe("Unassigned");
 

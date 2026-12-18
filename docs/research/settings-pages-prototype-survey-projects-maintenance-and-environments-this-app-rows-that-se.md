@@ -21,4 +21,3 @@ Serve no In feature:
 "Install the CLI command" (ST-29) is not on Maintenance. It is the row "t3 command" on the About page.
 
 ---
-

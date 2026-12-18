@@ -8,4 +8,3 @@
 - Cogwork change: SET-12. A later rule has priority. This agrees with t3code: "The last matching rule in `keybindings.json` wins, even across different commands." [D] `doc:81`.
 - Cogwork change: SET-21. The `settings` Tool reads and changes the Keybinding rules of the person.
 - Cogwork change: one machine, desktop only. The notices for a browser and for a connection (below) have no use. The context key `isWeb` has no use.
-

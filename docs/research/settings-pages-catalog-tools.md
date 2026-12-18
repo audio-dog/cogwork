@@ -28,7 +28,7 @@ This file has the page facts and the list of the section "MCP servers". The othe
 The prototype starts with six servers. At the machine level they show as follows.
 
 | Server | Kind | Address or command | Group | Status note | Button | Switch |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | linear | URL | `https://mcp.linear.app/mcp` | Needs sign-in | none | "Sign in" (disabled) | on |
 | sentry | URL | `https://mcp.sentry.dev/mcp` | Other servers | Unreachable | "Check again" | on |
 | context7 | URL | `https://mcp.context7.com/mcp` | Other servers | No sign-in | none | on |
@@ -43,14 +43,14 @@ Fixture values of the switch for a Project: "docs-site" has playwright off. "bil
 ### Page
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TO-1 | Page entry in the settings sidebar, and the page heading (h1) | "Tools" | The entry is in the sidebar group "Agents", after "Harnesses" and before "Threads". Its icon is a plug. The page always shows: it does not depend on a different setting. Two sections in this order: "MCP servers", "Found in your agents". Shared rows: SP-FR-27 (the entry), SP-FR-64 (the heading). | not a setting: a page | MS-07, ST-01, SP-D8 | `settings/ToolsSettingsPanel.tsx`, `settings/settingsSearch.ts` (`settings-prototype-pages.ts`, `tools.tsx`) | W |
 | SP-TO-2 | Project picker sentence below the heading | "Applying settings for", then a button with "All projects" or the name of a Project | The page shows the sentence. With a Project selected: the list shows the same servers; each switch shows and changes the value for that Project (SP-TO-31); each control that adds, edits or removes a server is disabled (SP-TO-5, SP-TO-37, SP-TO-102); a notice shows above the list (SP-TO-6). | not a setting: the selected level | PJ-10, SET-18, MS-02, SP-D15 | `settings/SettingsScopeSentence.tsx` (`settings-prototype-project-selector.tsx`, `tools.tsx`) | W |
 
 ### MCP servers
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TO-3 | Section heading | "MCP servers" | An h2, 16 px, semibold. Section id `mcp-servers`. No description. The list is in one card with a border. | not a setting | MS-07 | `settings/ToolsSettingsPanel.tsx:130-155` (`tools.tsx`, `tools-data.ts`) | W |
 | SP-TO-4 | Button at the right of the section heading | "Add server" | A small outline button with a plus icon. A click opens the dialog in add mode (SP-TO-46). | not a setting: an action | MS-07 | `settings/ToolsSettingsPanel.tsx:136-139` (`tools.tsx`) | W |
 | SP-TO-5 | Disabled state of "Add server" for a Project | Tooltip and aria label: "MCP servers apply to all projects. Select All projects to add, edit or remove them." | With a Project selected the button is disabled. It is inside a part that takes the keyboard focus, so the tooltip shows on hover and on focus (above the button). The part has the role "group" and `aria-disabled`. | not a setting | MS-07, MS-02 | `settings/ToolsSettingsPanel.tsx:745-776` (`tools-parts.tsx` `EditControl`) | W |

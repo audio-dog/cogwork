@@ -7,7 +7,7 @@
 Step 1, "Provider". [S] `APD:503-527`.
 
 | Part | Exact words | Answer | Proposal | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Heading | "Provider" | In | Add | `APD:505` |
 | Option grid | One radio card for each featured driver: "Codex", "Claude", "Grok Build", "OpenCode", "Antigravity", "Muse Code", "Pi" (registry order) | In for the three; Later for the others (R4, PS-09) | Add three; Defer the others | `APD:72-76`, `:507-513`; `providerClients.ts:50-79` |
 | Note | "We do not recommend managing multiple {Codex or Claude} accounts in T3 Code. More info" (link to the FAQ) | — | Reject | `MultipleAccountsNote.tsx:38-47` |
@@ -24,7 +24,7 @@ Step 1, "Provider". [S] `APD:503-527`.
 Step 2, "Identity". [S] `APD:662-744`.
 
 | # | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 27 | "Label" | "Shown in the provider list." | Text input. Placeholder "e.g. Work". Default: the driver label. | `providerInstances.{id}.displayName` | no | PS-05, PS-06 | In | Add | `APD:666-689`, `:223-227` |
 | 28 | "Instance ID" | "Letters, digits, '-', or '_'." | Text input. Placeholder "{driver}_work". Default: an id from the driver and the label, made free of a conflict. | the key of `providerInstances` | no | PS-05 | In | Add | `APD:690-731`, `:229-239` |
 | 29 | "Accent color" | "Optional marker shown in the picker." | Colour picker (same as row 5). Default none. | `providerInstances.{id}.accentColor` | no | PS-06 | In | Add | `APD:732-743` |
@@ -50,10 +50,7 @@ Sign-in step (after "Sign in to Codex"). [S] `ProviderWizardAuthenticationStep.t
 - When no in-app sign-in exists: "No in-app sign-in advertised. Follow the provider's docs to finish setup." and the button "Open docs".
 - Footer: "Done" when signed in, "Skip for now" when not. The button is disabled while a flow is active.
 
-Cogwork change: HA-01. Title "Add account". "Add instance" becomes "Add account". "Instance ID" needs a Cogwork word.
-Cogwork change: HA-07. For a second account of Claude Code or Codex, the dialog does not ask for a folder: Cogwork makes it.
-Cogwork change: HA-09. For Cursor, the step after the identity is the key: a browser sign-in or a paste.
-Could not confirm whether a Claude account gets a sign-in step in the dialog. In t3code only Codex has the button "Sign in to Codex"; a Claude instance is added with "Add instance", and the person signs in from the editor. [S] `APD:784-816`.
+Cogwork change: HA-01. Title "Add account". "Add instance" becomes "Add account". "Instance ID" needs a Cogwork word. Cogwork change: HA-07. For a second account of Claude Code or Codex, the dialog does not ask for a folder: Cogwork makes it. Cogwork change: HA-09. For Cursor, the step after the identity is the key: a browser sign-in or a paste. Could not confirm whether a Claude account gets a sign-in step in the dialog. In t3code only Codex has the button "Sign in to Codex"; a Claude instance is added with "Add instance", and the person signs in from the editor. [S] `APD:784-816`.
 
 Dialog "Add ChatGPT account" (`AddCodexAccountDialog.tsx`). Title "Add ChatGPT account". Description "Each account has its own Codex instance and sign-in. Choose the other account on the sign-in page." Row "Account name" / "Shown in the provider list and model picker." / placeholder "e.g. Personal or Work". Buttons "Cancel", "Continue" (busy "Adding account…"), "Finish later". [S] `AddCodexAccountDialog.tsx:97-148`. Feature ID PS-03b. Answer: Later. Proposal: Defer.
 
@@ -62,4 +59,3 @@ Codex managed runtime (`CodexSetupSection.tsx`: row "ChatGPT account", "Continue
 Other drivers. Later by R4 (PS-08, PS-09, PS-15): OpenCode, Antigravity, Muse Code, Pi, fx, Kiro, ACP Registry, local ACP command. The id `grok` is a driver that is always off. [S] `CS:2001`. Their fields and the section `AcpSessionManagementSection` were not surveyed.
 
 ---
-

@@ -50,7 +50,10 @@ const conflictDescriptions: ReadonlyArray<{
   readonly text: (labels: ReadonlyArray<string>) => string;
 }> = [
   { applies: (count) => count === 1, text: (labels) => `Conflicts with ${labels[0]}.` },
-  { applies: (count) => count > 3, text: (labels) => `Conflicts with ${labels.slice(0, 3).join(", ")}, and more.` },
+  {
+    applies: (count) => count > 3,
+    text: (labels) => `Conflicts with ${labels.slice(0, 3).join(", ")}, and more.`,
+  },
   { applies: () => true, text: (labels) => `Conflicts with ${labels.join(", ")}.` },
 ];
 
@@ -92,7 +95,10 @@ export interface KeybindingRowActions {
   readonly onRemove: (row: KeybindingRow) => void;
 }
 
-export function useKeybindingRecorder(handlers: { onRecord: (chord: HotkeyChord) => void; onCancel: () => void }) {
+export function useKeybindingRecorder(handlers: {
+  onRecord: (chord: HotkeyChord) => void;
+  onCancel: () => void;
+}) {
   return useHotkeyRecorder({ ignoreInputs: false, recordTab: true, cancelOnBlur: false, ...handlers });
 }
 
@@ -280,7 +286,10 @@ function KeybindingRowTitle({ row }: { row: KeybindingRow }) {
   );
 }
 
-export function WhenLine({ className, ...control }: Parameters<typeof WhenClauseControl>[0] & { className?: string }) {
+export function WhenLine({
+  className,
+  ...control
+}: Parameters<typeof WhenClauseControl>[0] & { className?: string }) {
   return (
     <span className={cn("flex h-6 items-center gap-1.5", className)}>
       <span className="text-xs leading-none text-muted-foreground/70">When</span>

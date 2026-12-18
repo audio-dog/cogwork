@@ -5,4 +5,3 @@
 - `script.{id}.run` is the one pattern. The id has 1 to 24 characters and matches `^[a-z0-9][a-z0-9-]*$`. [S] `con/kb:7`, `:124-131`. The label template is "Run Script: {name}", where the name is the id in title case with spaces for `-`. [S] `KL:590-606`.
 - A `script.*` command has no default. It has a row only when a rule exists. The row is in the group "Project scripts" with the badge "Project". [S] `KL:164-167`, `:288`.
 - A command with no label in the table gets a label from its id: each part in title case, joined with ": ". [S] `KL:595`.
-

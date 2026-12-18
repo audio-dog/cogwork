@@ -18,18 +18,18 @@ import {
 import type { ComponentType } from "react";
 
 import type { SettingsPageId } from "./settings-prototype-definitions";
-import { generalSections } from "./settings-prototype-page-general-data";
+import { aboutSections } from "./settings-prototype-page-about-data";
 import { appearanceSections } from "./settings-prototype-page-appearance-data";
+import { archiveSections } from "./settings-prototype-page-archive-data";
 import { chatSections } from "./settings-prototype-page-chat-data";
 import { diffsSections } from "./settings-prototype-page-diffs-data";
-import { keybindingsSections } from "./settings-prototype-page-keybindings-data";
+import { generalSections } from "./settings-prototype-page-general-data";
 import { harnessesSections } from "./settings-prototype-page-harnesses-data";
-import { toolsSections } from "./settings-prototype-page-tools-data";
-import { threadsSections } from "./settings-prototype-page-threads-data";
+import { keybindingsSections } from "./settings-prototype-page-keybindings-data";
 import { projectsSections } from "./settings-prototype-page-projects-data";
 import { sourceControlSections } from "./settings-prototype-page-source-control-data";
-import { aboutSections } from "./settings-prototype-page-about-data";
-import { archiveSections } from "./settings-prototype-page-archive-data";
+import { threadsSections } from "./settings-prototype-page-threads-data";
+import { toolsSections } from "./settings-prototype-page-tools-data";
 import { worktreesSections } from "./settings-prototype-page-worktrees-data";
 
 export interface SettingsSearchTarget {
@@ -53,14 +53,44 @@ export interface SettingsPageLayout {
 
 export const settingsPages: Readonly<Record<SettingsPageId, SettingsPageLayout>> = {
   general: { label: "General", icon: RiEqualizer2Line, hasProjectSelector: false, sections: generalSections },
-  appearance: { label: "Appearance", icon: RiPaletteLine, hasProjectSelector: false, sections: appearanceSections },
+  appearance: {
+    label: "Appearance",
+    icon: RiPaletteLine,
+    hasProjectSelector: false,
+    sections: appearanceSections,
+  },
   chat: { label: "Chat", icon: RiMessage2Line, hasProjectSelector: false, sections: chatSections },
-  diffs: { label: "Diffs & pull requests", icon: RiFileEditLine, hasProjectSelector: false, sections: diffsSections },
-  keybindings: { label: "Keybindings", icon: RiKeyboardLine, hasProjectSelector: true, sections: keybindingsSections },
-  harnesses: { label: "Harnesses", icon: RiRobot2Line, hasProjectSelector: true, sections: harnessesSections },
+  diffs: {
+    label: "Diffs & pull requests",
+    icon: RiFileEditLine,
+    hasProjectSelector: false,
+    sections: diffsSections,
+  },
+  keybindings: {
+    label: "Keybindings",
+    icon: RiKeyboardLine,
+    hasProjectSelector: true,
+    sections: keybindingsSections,
+  },
+  harnesses: {
+    label: "Harnesses",
+    icon: RiRobot2Line,
+    hasProjectSelector: true,
+    sections: harnessesSections,
+  },
   tools: { label: "Tools", icon: RiPlugLine, hasProjectSelector: true, sections: toolsSections },
-  threads: { label: "Threads", icon: RiQuestionAnswerLine, hasProjectSelector: true, sections: threadsSections },
-  projects: { label: "Projects", icon: RiLayoutMasonryLine, hasProjectSelector: true, sections: projectsSections },
+  threads: {
+    label: "Threads",
+    icon: RiQuestionAnswerLine,
+    hasProjectSelector: true,
+    sections: threadsSections,
+  },
+  projects: {
+    label: "Projects",
+    icon: RiLayoutMasonryLine,
+    hasProjectSelector: true,
+    sections: projectsSections,
+  },
   "source-control": {
     label: "Source control & issues",
     icon: RiGitBranchLine,

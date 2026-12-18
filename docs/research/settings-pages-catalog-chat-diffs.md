@@ -18,7 +18,7 @@ The page heading is "Chat". Sections in sequence: "Composer", "Follow-ups", "Sub
 ### Composer
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-CH-1 | Section heading | "Composer" | No description. No action. | not a setting | CO-01 | `SP:1302` (`P:page-chat-data.ts`) | W |
 | SP-CH-2 | Row with a switch | Title: "Rich text composer". Description: "Show formatted Markdown as you type." | Default on. Search words: "composer rich text tiptap bold italic markdown styled wysiwyg". | `composer.richText`: boolean. Default `true`. machine | CO-01 | `SP:1303` | W |
 | SP-CH-3 | Row with a select | Title: "Send shortcut". Description: "Choose when Enter sends a prompt or inserts a new line" (no full stop). Options: "Enter", "{mod} + Enter for multiline prompts", "{mod} + Enter always" | Default "Enter". The trigger is as wide as its text, and not wider than the row. A change also changes the description of "Follow-up behavior" (SP-CH-8). Search words: "enter return command ctrl multiline prompt new line composer". | `composer.sendShortcut`: `enter` \| `mod-enter-multiline` \| `mod-enter`. Default `enter`. machine | CO-22 | `SP:1329` | W |
@@ -28,7 +28,7 @@ The page heading is "Chat". Sections in sequence: "Composer", "Follow-ups", "Sub
 ### Follow-ups
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-CH-6 | Section heading | "Follow-ups" | No description. No action. The section has one row. | not a setting | TC-04 | `SP:1404` | W |
 | SP-CH-7 | Row with a select | Title: "Follow-up behavior". Options: "Queue", "Steer" | Default "Steer". The trigger is as wide as its text. The page makes this row by hand, because its description follows a different setting. Its reset button has the tooltip "Reset to default" and the aria label "Reset Follow-up behavior to default", and shows when the file holds the key. Search words: "queue steer running turn send default behavior composer". | `followUps.behavior`: `queue` \| `steer`. Default `steer`. machine | TC-04 | `SP:1405` (`P:page-chat.tsx` `FollowUpBehaviorRow`) | W |
 | SP-CH-8 | Description of "Follow-up behavior": three forms | "Send shortcut" = "Enter": "Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter to do the opposite for one message." "Send shortcut" = "{mod} + Enter for multiline prompts": "Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter for single-line prompts or {mod} + Shift + Enter for multiline prompts to do the opposite for one message." "Send shortcut" = "{mod} + Enter always": "Queue follow-ups while the agent runs or steer the current run. Press {mod} + Shift + Enter to do the opposite for one message." | The text changes at once when the person changes "Send shortcut". It does not change with the value of the row. When "Send shortcut" has no form in this list, the form for "Enter" shows. | not a setting | TC-04, CO-22 | `SP:1407-1413` (`P:page-chat-data.ts` `followUpDescriptionBySendShortcut`) | W |
@@ -36,7 +36,7 @@ The page heading is "Chat". Sections in sequence: "Composer", "Follow-ups", "Sub
 ### Subagents and side chats
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-CH-9 | Section heading | "Subagents and side chats" | No description. No action. The section has one row. | not a setting | ST-12 | `SP:1457` | W |
 | SP-CH-10 | Row with a select | Title: "Open subagents and side chats in". Options: "Side panel", "Main view" | Default "Side panel". The trigger is as wide as its text. Search words: "subagent side chat click right panel side panel main view command ctrl middle click". | `sideThreads.openTarget`: `panel` \| `main`. Default `panel`. machine | ST-12 | `SP:1458` | W |
 | SP-CH-11 | Description of the row: two forms | Value "Side panel": "Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the main view instead." Value "Main view": "Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the side panel instead." | The text changes at once with the value of the row. | not a setting | ST-12 | `SP:1461-1463` | W |
@@ -44,7 +44,7 @@ The page heading is "Chat". Sections in sequence: "Composer", "Follow-ups", "Sub
 ### Activity
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-CH-12 | Section heading | "Activity" | No description. No action. The section has one row. | not a setting | SH-05 | `SP:1508` | W |
 | SP-CH-13 | Row with a select | Title: "Tool calls in chat". Description: "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show." Options: "Show all", "Hide successful", "Hide all", "Zen" | Default "Show all". Trigger width 10rem (full width on a narrow window). Search words: "hide tool calls commands edits searches work log activity quiet chat zen final answers only". | `activity.toolCallVisibility`: `showAll` \| `hideSuccessful` \| `hideAll` \| `zen`. Default `showAll`. machine | SH-05 | `SP:1536` | W |
 
@@ -55,7 +55,7 @@ The page heading is "Diffs & pull requests". Sections in sequence: "Diffs", "Pul
 ### Diffs
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-DI-1 | Section heading | "Diffs" | No description. No action. | not a setting | DI-03 | `SP:1736` (`P:page-diffs-data.ts`) | W |
 | SP-DI-2 | Row with a select | Title: "Diff layout". Description: "Show diffs stacked or side by side. The toggle in the diff toolbar changes this too." Options: "Stacked", "Split" | Default "Stacked". Trigger width 10rem (full width on a narrow window). Search words: "stacked split side by side unified inline view". | `diffs.layout`: `stacked` \| `split`. Default `stacked`. machine | DI-03 | `SP:1737` | W |
 | SP-DI-3 | Row with a switch | Title: "Hide whitespace changes". Description: "Set whether the diff panel ignores whitespace-only edits by default." Aria label of the switch: "Hide whitespace changes by default" | Default on. Search words: "diff ignore spaces edits default". | `diffs.ignoreWhitespace`: boolean. Default `true`. machine | DI-03 | `SP:1771` | W |
@@ -68,14 +68,14 @@ The page heading is "Diffs & pull requests". Sections in sequence: "Diffs", "Pul
 ### Pull requests
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-DI-9 | Section heading | "Pull requests" | No description. No action. The section has one row. | not a setting | DI-03 | `SP:1843` | W |
 | SP-DI-10 | Row with a switch | Title: "Open subagents, pull requests, and changes panels proactively". Description: "Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines." | Default off. The title is long: it wraps in the text column of the row. Search words: "proactive automatically open subagents agents diff pull request pr right panel agent completion". | `panels.proactive`: boolean. Default `false`. machine | DI-03 | `SP:1844` | W |
 
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-CH-14 | The real effect of each Chat setting. `composer.richText`: the composer shows formatted Markdown, or plain text. `composer.sendShortcut`: which key sends a prompt and which key makes a new line. `composer.showSkillsInSlashMenu`: Skills in the "/" menu (they always show for "$"). `followUps.behavior`: a message that the person sends while the agent runs goes to the queue, or steers the run; the key of SP-CH-8 does the opposite for one message. `sideThreads.openTarget`: where a click opens a subagent or a side chat; {mod}-click and middle-click open it in the other place. `activity.toolCallVisibility`: which tool calls the timeline shows; approvals, questions and errors always show. | The prototype changes only its file model. | `SP:1285-1660` |
 | SP-CH-15 | "Send shortcut" changes three keybindings (send, new line, the opposite follow-up). The Keybindings page must show the result, and the two pages must not disagree. | The two pages do not talk to each other in the prototype. | `settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-send-shortcut-changes-three-bindings.md` |
 | SP-CH-16 | The read-only rule (SP-FR-116, SP-FR-117) and the warning text of a problem (SP-FR-146) for "Follow-up behavior". In the prototype this row stays active when `settings.jsonc` does not parse, its reset button still shows then, and it shows no warning text for a bad value (the banner shows the problem). | The builder made the row by hand, for the description that changes. | Cogwork (`P:page-chat.tsx`) |
@@ -90,7 +90,7 @@ The page heading is "Diffs & pull requests". Sections in sequence: "Diffs", "Pul
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-CH-18 | "Open subagents and side chats in" does not have the words "or a thread on a linked environment". | Linked environments are RM-06, Out. |
 | SP-CH-19 | The Chat page has no section "Screen reader". | Its two rows are Later. See "Left out". |
 | SP-DI-13 | "Default diff file state" does not have the words "or a pull request's Code tab". | The pull request review is SC-04, Out. |
@@ -100,7 +100,7 @@ The page heading is "Diffs & pull requests". Sections in sequence: "Diffs", "Pul
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Chat › Screen reader › Screen reader announcements (select "Status only", "Status and messages", "Everything") | Defer | ST-20, Later |
 | Chat › Screen reader › Screen reader window title (switch) | Defer | ST-20, Later |
 | Diffs & pull requests › Pull requests › Open pull requests in T3 Code (switch) | Reject | SC-14, Out |
@@ -108,7 +108,7 @@ The page heading is "Diffs & pull requests". Sections in sequence: "Diffs", "Pul
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q103 | Does the section "Pull requests" keep its title? It has one row, and that row is also about subagents and changes. | Yes. The title is "Pull requests". |
 | SP-Q10, SP-Q11 | Questions about the source mark. | Gone: SP-D1. |
 | SP-D15 (SP-Q1) | Which words does Settings use? | Set A. On these pages: tooltip "Reset to default", aria label "Reset {row title} to default". |

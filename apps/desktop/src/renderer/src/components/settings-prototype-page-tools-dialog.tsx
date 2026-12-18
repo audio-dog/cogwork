@@ -240,7 +240,11 @@ function ClientRegistration({
               onChange={(event) => onChange({ issuer: event.target.value })}
             />
           </Field>
-          <Field label="Token endpoint, if not on the issuer's address" field="tokenEndpoint" problem={problem}>
+          <Field
+            label="Token endpoint, if not on the issuer's address"
+            field="tokenEndpoint"
+            problem={problem}
+          >
             <Input
               value={oauth.tokenEndpoint}
               inputMode="url"
@@ -326,7 +330,9 @@ function McpServerForm({
   const update = (patch: Partial<McpServerDraft>) => setDraft((current) => ({ ...current, ...patch }));
   const updateVariable = (id: string, patch: Partial<McpVariableDraft>) =>
     update({
-      variables: draft.variables.map((variable) => (variable.id === id ? { ...variable, ...patch } : variable)),
+      variables: draft.variables.map((variable) =>
+        variable.id === id ? { ...variable, ...patch } : variable,
+      ),
     });
   const submit = () => {
     setAttempted(true);
@@ -401,8 +407,8 @@ function McpServerForm({
             />
           ))}
           <p className="text-xs text-muted-foreground">
-            Write <code>{"${NAME}"}</code> to read a value from this machine's environment variables instead of
-            saving it here.
+            Write <code>{"${NAME}"}</code> to read a value from this machine's environment variables instead
+            of saving it here.
           </p>
         </div>
         {draft.kind === "http" ? (
@@ -450,7 +456,13 @@ export function McpServerDialog({
     >
       <DialogContent className="sm:max-w-xl" showCloseButton={false}>
         {session === null ? null : (
-          <McpServerForm key={session.id} mode={session.mode} names={names} onClose={onClose} onSave={onSave} />
+          <McpServerForm
+            key={session.id}
+            mode={session.mode}
+            names={names}
+            onClose={onClose}
+            onSave={onSave}
+          />
         )}
       </DialogContent>
     </Dialog>

@@ -11,7 +11,7 @@ Source of each row, unless the row says a different one: `.repos/t3code/apps/web
 ### The action editor (dialog)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-90 | The dialog | none | A dialog of the app, `lg` wide at most. Its height is the window height minus 4rem at most, and it scrolls. "Add action" opens it with empty fields, the play icon and all switches off. The edit button of a row opens it with the values of the action. Nothing is saved before the submit. | not a setting | PJ-08 | t3code | W |
 | SP-PR-91 | Title | "Add Action" (new) or "Edit Action" (an action that exists) | — | not a setting | PJ-08 | t3code | W |
 | SP-PR-92 | Description | "Actions are project-scoped commands you can run from the top bar or keybindings." | — | not a setting | PJ-08 | t3code | W |
@@ -41,7 +41,7 @@ Source of each row, unless the row says a different one: `.repos/t3code/apps/web
 ### The delete confirmation
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-115 | The confirmation | none | An alert dialog of the app. It shows in place of the editor, not on top of it. | not a setting | PJ-08 | t3code | W |
 | SP-PR-116 | Title | "Delete action "{name}"?" | The name is the saved name of the action, not the text in the name field. | not a setting | PJ-08 | t3code | W |
 | SP-PR-117 | Description | "This action cannot be undone." | — | not a setting | PJ-08 | t3code | W |

@@ -8,6 +8,12 @@ export default defineConfig({
     functions: ["cn"],
   },
   sortPackageJson: true,
+  overrides: [
+    {
+      files: ["docs/research/settings-pages-*.md"],
+      options: { proseWrap: "never" },
+    },
+  ],
   ignorePatterns: [
     "**/*.gen.ts",
     "configs/lint/anti-slop/**",

@@ -11,7 +11,7 @@ Prototype files in parentheses: `threads`, `threads-data`, `threads-rows`, `snoo
 ### The page and its settings with no row
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-123 | Page header | Heading: "Threads". Sentence: "Applying settings for". Picker: "All projects" or the name of a Project. | The header of the frame: SP-FR-64, SP-FR-67, SP-FR-68, SP-FR-70 to SP-FR-75. A selection changes each row to the values of that level, and it hides the section "Snooze" (SP-TH-37). | not a setting | PJ-10, SP-D15 | `S/SettingsScopeSentence.tsx` (threads) | W |
 | SP-TH-119 | Setting "Model effort" (no row of its own) | Title: "Model effort". Description in the definition: "Effort of the default model for new threads." (shown nowhere). Values in a file: `low`, `medium`, `high`, `max` (labels "Low", "Medium", "High", "Max"). | The control is the effort button of the row "Model" (SP-TH-14, SP-MP-23 to SP-MP-29). The title is the first part of the aria label of that button. The settings search has the result "Model effort" in "Threads › New threads": it jumps to the row "Model". The menu shows the levels of the Harness of the model, not the four values of the definition (SP-MP-27, SP-MP-37). | `threads.defaultModelEffort`, default `medium`, `machine+Project` | MO-07, SP-D6 | Cogwork (threads-data, search) | W |
 | SP-TH-120 | Setting "Fallback model effort" (no row of its own) | Title: "Fallback model effort". Description in the definition: "Effort of the fallback model." (shown nowhere). | As SP-TH-119, for the row "Fallback model" (SP-TH-27). The search result is in "Threads › Usage limits". Read-only with a Project selected. | `threads.fallbackModelEffort`, default `medium`, `machine` | PJ-17, SP-D6 | Cogwork (threads-data, search) | W |
@@ -22,7 +22,7 @@ Prototype files in parentheses: `threads`, `threads-data`, `threads-rows`, `snoo
 ### Snooze (more rows)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-125 | The list when the page opens | The five default options | The lines show sorted by wake time for the clock of that moment, not in the order of the default list. For example, after 18:00 "Today at 18:00" is the last line, with "Passed for today". | as SP-TH-38 | TH-46 | (snooze: `defaultRows`) | W |
 | SP-TH-126 | A line keeps its place and its memory while a person edits | none | Each line has an identity. A change of a field does not move the line and does not make its fields new. The line remembers its last duration and its last time (SP-TH-41) until the page content is made new. A removed line takes its memory with it. | not a setting: page state | TH-46 | (snooze: `key`, `KindMemory`) | W |
 | SP-TH-127 | The editor has no read-only state and no problem text | none | The row is not a definition row. When `settings.jsonc` does not parse, each other row of the page is read-only (SP-FR-116), but this editor still works, and its reset button still shows. | as SP-TH-38 | TH-46 | Cogwork (snooze) | S: see SP-TH-131. |
@@ -30,7 +30,7 @@ Prototype files in parentheses: `threads`, `threads-data`, `threads-rows`, `snoo
 ## The build must also make (not in the prototype), more rows
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-TH-128 | The Scopes of each Setting definition of the page, as PF-04 and PF-05 decide: the Project file holds `threads.workspace` only. A Project file with a different key of this page gets the problem "This file cannot hold this setting. The key is ignored." (SP-FR-134). | The prototype gives this problem only for `threads.permissions`. | PF-04, PF-05, SP-TH-102 |
 | SP-TH-129 | A model value in a Settings file that names a model the machine does not have (a model that is removed, a typing error). The row must show a state: a problem of the kind "bad value" (SP-FR-132), and a text in the trigger. See SP-MP-32. | The fixture has one such value, for a Harness that is off (SP-TH-15). | SP-FR-132 |
 | SP-TH-130 | The valid values of an effort key in a file. The definition permits `low`, `medium`, `high`, `max`. The menu shows the levels of the Harness of the model. The build must give one rule for a level that the Harness does not have (SP-MP-37). | Two lists in the prototype. | SP-TH-119 |
@@ -48,6 +48,6 @@ Prototype files in parentheses: `threads`, `threads-data`, `threads-rows`, `snoo
 This part has no row of a rejected variant. The words are the words of set A (SP-D15). The problem display is display A (SP-D16). The page has no custom worktree command (SP-D17).
 
 | Variant | What it was | Rejected by |
-|---|---|---|
+| --- | --- | --- |
 | Word sets B and C on this page | The tooltips "A Project cannot change this setting. Select This machine to change it." (B) and "This setting has one value for every Project. Select Every Project to change it." (C) on a read-only row, and the reset words of B and C. No Threads row had them as text of its own. | SP-D15 |
 | Problem displays B and C on this page | A mark with a tooltip after the title of "Model", "Permissions" and "Workspace" (B), and a page "Problems" (C), in place of the warning text at the row. | SP-D16 |

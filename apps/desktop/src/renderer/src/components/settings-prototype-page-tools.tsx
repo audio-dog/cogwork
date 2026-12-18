@@ -21,7 +21,8 @@ import { agentMcpServers, initialMcpServers, type McpServer } from "./settings-p
 import { EditControl } from "./settings-prototype-page-tools-parts";
 import { McpServerRows, RemoveMcpServerDialog } from "./settings-prototype-page-tools-servers";
 
-const projectLevelReason = "MCP servers apply to all projects. Select All projects to add, edit or remove them.";
+const projectLevelReason =
+  "MCP servers apply to all projects. Select All projects to add, edit or remove them.";
 
 export function ToolsSettingsPage() {
   const { state } = useSettingsPrototype();

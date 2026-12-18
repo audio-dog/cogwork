@@ -3,7 +3,7 @@
 These rows belong to the Harness accounts and the fallback model. t3code shows them on other pages. The prototype must place them.
 
 | # | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 34 | "Fallback model" (page Threads, in the machine scope only) | "Used for new threads when the default model's provider is out of usage." | Model picker. Trigger label "None" when not set, "Mixed" when the targets differ. Trigger aria-label "Fallback model". Reset button, aria-label "Reset fallback model to default". Default: none (`null`). | `fallbackModelSelection` | no | PJ-17 (MO-13, US-10) | In | Add | `PDS:269-315`; `SS:349-354`; `CS:1526-1528`, `:1248-1278` |
 | 35 | "Resume after usage limits" (page Threads, section "Usage limits") | "Automatically resume threads when their usage limits reset. You can cancel auto-resume in each thread." | Switch. Default off. | `autoResumeLimitedThreads` | no | TC-14, US-08 | In | Add | `SP:2084-2099`; `SS:537-538`; `CS:1562` |
 | 36 | "Snooze until limits reset" (page Threads, section "Usage limits") | "Snooze threads until their usage limits reset. Enable auto-resume to continue the agent after the reset." | Switch. Default off. | `snoozeLimitedThreads` | no | TC-14, US-08 | In | Add | `SP:2100-2115`; `SS:531-532`; `CS:1561` |
@@ -19,4 +19,3 @@ These rows belong to the Harness accounts and the fallback model. t3code shows t
 - Row 38. Cogwork change: HA-29. New. A setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority. t3code has no such switch.
 
 ---
-

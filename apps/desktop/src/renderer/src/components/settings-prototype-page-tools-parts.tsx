@@ -1,7 +1,13 @@
 // PROTOTYPE — throwaway (#1739).
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
-import { RiClaudeFill, RiCursorAiFill, RiGlobalLine, RiOpenaiFill, RiTerminalBoxLine } from "@remixicon/react";
+import {
+  RiClaudeFill,
+  RiCursorAiFill,
+  RiGlobalLine,
+  RiOpenaiFill,
+  RiTerminalBoxLine,
+} from "@remixicon/react";
 import type { ComponentType, ReactNode } from "react";
 
 import type { AgentDriver, AgentMcpServerSource } from "./settings-prototype-page-tools-model";

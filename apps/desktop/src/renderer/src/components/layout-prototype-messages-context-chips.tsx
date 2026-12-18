@@ -10,12 +10,12 @@ import type { ContextChip } from "./layout-prototype-chat-scripts";
 import { usePrototype } from "./layout-prototype-context";
 
 function ChipIcon({ kind }: { kind: ContextChip["kind"] }) {
-  if (kind === "file") return <RiFileLine aria-hidden className="size-[1em] shrink-0 text-info-foreground" />;
+  if (kind === "file") return <RiFileLine aria-hidden className="text-info-foreground size-[1em] shrink-0" />;
   if (kind === "thread")
     return <RiChat3Line aria-hidden className="size-[1em] shrink-0 text-muted-foreground" />;
   if (kind === "skill")
-    return <RiSparklingLine aria-hidden className="size-[1em] shrink-0 text-warning-foreground" />;
-  return <RiGitPullRequestLine aria-hidden className="size-[1em] shrink-0 text-success-foreground" />;
+    return <RiSparklingLine aria-hidden className="text-warning-foreground size-[1em] shrink-0" />;
+  return <RiGitPullRequestLine aria-hidden className="text-success-foreground size-[1em] shrink-0" />;
 }
 
 const chipTooltipOf = (chip: ContextChip) => {

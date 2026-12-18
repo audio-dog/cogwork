@@ -11,7 +11,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`.
 A row has two sides. Left: the title, and one line below it. Right, in this order: the conflict warning, the row menu button, the "Save" button, the key. On a narrow row the right side goes below the left side.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-31 | Row title, heading level 3 | The label of the command, such as "Sidebar: Toggle" | Small medium text. The labels are in the file `-commands`. A command with no label in the list gets one from its id: each part in title case, joined with ": ". | NS-list | ST-03, SET-11 | `KS:1064-1072`, `KL:595` (`R:271-281`; `D:128-131`) | W |
 | SP-KB-32 | Tooltip of the title, above the title | The command id, such as `sidebar.toggle` | Shows on hover of the title or of the badge. | NS-list | ST-03 | `KS:1064-1072` (`R:273-279`) | W |
 | SP-KB-33 | Badge "Custom", outline, after the title | "Custom" | Shows on each row that comes from a rule of the person, when the command id does not start with `script.`. This includes an "Unassigned" row. A default row has no badge. | NS-rule | ST-03, SET-12 | `KS:1054-1062`, `KL:159-181` (`R:276`; `RS:71-72`) | W |
@@ -23,7 +23,7 @@ A row has two sides. Left: the title, and one line below it. Right, in this orde
 ### The key at rest
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-38 | Key button: a ghost button that holds the key caps, at the right end of the row | aria-label "Edit shortcut for {label}: {key label}", for example "Edit shortcut for Sidebar: Toggle: ⌘ B" | Shows when the row has no draft and is not recording. A click starts a recording (SP-KB-43). One key cap (`Kbd` of `@cogwork/ui`) for each part of the chord, from `formatForDisplay(chord, { parts: true })` of the library, with the platform and the keyboard layout of the person. | NS-rule | ST-03, SP-D3 | `KS:905-927` (`R:36-46`, `:201-216`) | W |
 | SP-KB-39 | Key caps on macOS | Modifiers in the order "⌃" "⌥" "⇧" "⌘", then the key. `Mod+Shift+K` shows "⇧" "⌘" "K". `Mod+Alt+Shift+A` shows "⌥" "⇧" "⌘" "A". | `Mod` and `Meta` show "⌘". `Control` shows "⌃". The one-text form has a space between parts: "⇧ ⌘ K". | NS-view | ST-03, SP-D3 | `apps/web/src/keybindings.ts:343-380` (library; `T:101-107`) | W |
 | SP-KB-40 | Key caps on Windows and Linux | Words in the order "Ctrl" "Alt" "Shift", then the key. `Mod+Shift+K` shows "Ctrl" "Shift" "K". | `Mod` and `Control` show "Ctrl". `Meta` shows "Win" on Windows and "Super" on Linux. The one-text form has "+" between parts: "Ctrl+Shift+K". | NS-view | ST-03, SP-D3 | same (library; `T:103`) | W |
@@ -35,7 +35,7 @@ A row has two sides. Left: the title, and one line below it. Right, in this orde
 The page records with `useHotkeyRecorder` of the library, with the options `ignoreInputs: false`, `recordTab: true`, `cancelOnBlur: false`, and one chord (no sequence). During a recording the library takes each key press of the window before the app does, stops its usual effect, and stops each registered hotkey.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-43 | State "Recording": a text field in place of the key button | Placeholder "Press shortcut". aria-label "Keybinding for {label}" | The field is empty, 11 rem wide, 1.75 rem high, mono font, extra small text. It has focus. It starts with a click on the key button, with focus on the field (Tab or click), or with a key press in the field in the state "Draft". Only one field records at a time: a new recording ends each other one. | NS-view | ST-03, SP-D3 | `KS:905-943` (`R:99-138`; `T:143-153`) | W |
 | SP-KB-44 | Recording: a press of only a modifier (Shift, Control, Alt/Option, Command/Meta) | — | Records nothing. The recording continues. | NS-view | ST-03 | `KL:630-639` (library; `T:123`, `:155-156`) | W |
 | SP-KB-45 | Recording: a key with or without modifiers | The field then shows the key text, such as `Mod+Shift+K` or `Shift+K` | The first such press becomes the key draft. The recording ends. Focus stays in the field. The state is "Draft" (SP-KB-52), or "rest" when the chord is equal to the saved key. A held key (repeat) and a press during text composition record nothing. | NS-rule | ST-03, SP-D3 | `KS:807-833` (`R:155-156`, `:167`; `T:115-127`, `:158-160`) | W |
@@ -49,7 +49,7 @@ The page records with `useHotkeyRecorder` of the library, with the options `igno
 ### The draft and "Save"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-52 | State "Draft": the field shows the key text of the draft | For example `Mod+Shift+K`. Placeholder with an empty draft and no recording: "Unassigned" | A row has a draft when its key draft is not the saved key text, or its `when` draft is not the saved `when` text. With a draft the row shows the field, not the key caps, also when only the `when` changed (the field then holds the saved key text). | NS-view | ST-03 | `KS:896-944` (`R:146`, `:193`) | W |
 | SP-KB-53 | Draft: a key press in the field (not Tab, not bare Escape) | — | The usual effect of the key is stopped: a person cannot type or delete text. The press starts a new recording, and the field goes empty. That press is not the recorded key: a chord with a modifier needs one press (the modifier starts the recording), and a key with no modifier needs a second press. Enter does not save. | NS-view | ST-03, SP-D3 | Cogwork (`R:126-135`; `T:165-166`) | W |
 | SP-KB-54 | Draft: Tab in the field | — | Moves focus to the next control. The draft and "Save" stay. | NS-view | ST-03 | `KS:808` (`R:127`) | W |
@@ -63,7 +63,7 @@ The page records with `useHotkeyRecorder` of the library, with the options `igno
 The menu opens at the end edge of its button and is at least 9 rem wide. Each item applies immediately, with no "Save" and no confirmation. A draft of the row is lost.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-59 | Menu item | "Reset to default" | Shows on a "Custom" row of a command that has a default rule. It removes each rule of the person for that command. | NS-rule | ST-03, SET-12 | `KS:1013`, `:1034-1038` (`R:232`, `:252-254`; `RS:198-199`) | W |
 | SP-KB-60 | Menu item, destructive (red) | "Unassign" | Shows only on a default row. It writes one remove rule. The row becomes an "Unassigned" row. | NS-rule | ST-03, SET-12 | `KS:1014`, `:1039-1043` (`R:233`, `:255-259`; `RS:195-196`) | W |
 | SP-KB-61 | Menu item, destructive (red) | "Remove" | Shows on a row that is not a default row and is not "Unassigned". It removes the one rule of the row. | NS-rule | ST-03 | `KS:1016`, `:1044-1048` (`R:234`, `:260-264`; `RS:201-202`) | W |
@@ -72,7 +72,7 @@ The menu opens at the end edge of its button and is at least 9 rem wide. Each it
 ### The "Unassigned" row
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-63 | "Unassigned" row: the row of a remove rule | Title: the label. Badge "Custom". Key button: "Unassigned" (muted). aria-label "Edit shortcut for {label}: Unassigned" | Shows for a remove rule, but not when the next rule in the file is a binding for the same command (that pair is one changed default, and it shows as one "Custom" row). It keeps the place of the default in the order. It never has a conflict. | NS-rule | ST-03, SET-12 | `KS:920-923` (`RS:86-95`, `:114-123`; `R:211-215`) | W |
 | SP-KB-64 | Line below the title of an "Unassigned" row with no draft | "No keyboard shortcut assigned. Click Unassigned to set one." | It is in the place of the "When" line. With a draft the "When" line shows. | NS-view | ST-03 | `KS:1127-1128` (`R:308-310`) | W |
 | SP-KB-65 | Recording on an "Unassigned" row | — | A click on "Unassigned" starts a recording. A recorded key brings back the `when` of the removed default as the `when` draft. Escape puts the `when` draft back, so the row has no draft again. | NS-rule | ST-03 | `KS:788-796` (`R:152-161`) | W |
@@ -80,7 +80,7 @@ The menu opens at the end edge of its button and is at least 9 rem wide. Each it
 ### The conflict warning
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-66 | Warning icon (a triangle, warning colour), first on the right side of the row | aria-label: the first sentence of the tooltip | It can get keyboard focus. It uses the draft of the row, so it shows before a save. It uses the saved state of the other rows. | NS-view | ST-03 | `KL:228-257`, `KS:777-786` (`R:57-66`, `:147-151`; `WE:55-87`) | W |
 | SP-KB-67 | How a conflict is computed | — | The row has a conflict with each other row for which all of these are true. (1) The two key texts are the same chord on this system (`areHotkeysEqual` of the library: `Mod+K` is `Meta+K` on macOS and `Control+K` on other systems). (2) No one of the two `when` texts is `false`. (3) One `when` is empty or `true`, or the two `when` texts are equal. Two different conditions that are not empty give no conflict, also when both can be true. A key draft that is not a known chord gives no conflict. A row of the same command counts. | NS-view | ST-03, SP-D3 | `KL:228-257` (`RS:204-226`) | W |
 | SP-KB-68 | Tooltip of the warning, above the icon, at most 18 rem wide | One command: "Conflicts with {label}." Two or three: "Conflicts with {label}, {label}." More than three: "Conflicts with {label}, {label}, {label}, and more." Then, each time: " The most recent matching binding wins when both conditions can apply." | The labels are in alphabetical order, and each label shows one time. | NS-view | ST-03 | `KS:277-292` (`R:48-66`) | W |

@@ -3,7 +3,7 @@
 Order: the list switch, then the editor sections "{display name}", "Setup", "Runtime", "Environment", "Models". [S] `PIC:1433-1604`.
 
 | # | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | (no title; list row) aria-label "Enable {provider}" | none | Switch. Default on for Codex and Claude, off for Cursor. | `providerInstances.{id}.enabled` | yes: `projectSettingsOverrides.{projectId}.providerInstances.{id}.enabled` | PS-01, PS-05 | In | Add | `PIC:1300-1311`; `CS:1281-1284`, `:1317-1319`, `:1981-1995` |
 | 2 | (no title; list row, Project scope only) tooltip "Overridden for this project" | Popover with two layers: "Project" On/Off (effective, with a check mark), "Device" On/Off | Icon button, aria-label "Overridden for this project. Show where this value comes from". Then a reset button, aria-label "Reset {provider} enablement to default", tooltip "Reset to the device setting". | same as row 1 | yes (this is the override marker) | PS-05 | In | Add | `PIC:673-756`, `:1285-1298` |
 | 3 | "Status" | The status content: "Authenticated as {email}" + " · {method}" + " · {detail}", or the headline + " · {detail}". Then the restart notice (server message), the update button, and the URL sign-in block. | Read only. The email is hidden until a click: aria-label "Toggle account email visibility", tooltips "Click to reveal email" / "Click to hide email". | none (live state) | no | PS-01 | In | Add | `PIC:1109-1134`, `:1350-1402`, `:1436`, `:234-248` |
@@ -55,7 +55,7 @@ Notes on the rows:
 Editor header of one instance. [S] `PIC:1317-1347`, `:1435`.
 
 | Part | Exact words | Condition | Answer | Proposal | Source |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Section title | The display name, with the driver icon | always | In | Add | `PIC:1435` |
 | Badge | The `badgeLabel` of the driver (for example "Early Access" for Kiro) | Codex, Claude and Cursor have no badge | Later (R4) | Defer | `PIC:1319-1323` |
 | Version | For example "v1.2.3" in code style | the server reports a version | In (PS-14) | Add | `PIC:1092-1094`; `PST:129-137` |
@@ -68,11 +68,10 @@ Cogwork change: HA-02. The first account has no delete action. t3code has the sa
 Empty and error states of the editor column:
 
 | State | Exact words | Source |
-|---|---|---|
+| --- | --- | --- |
 | No row selected, the target is gone | "This provider instance is no longer available on this device." | `PSP:1152-1153` |
 | No rows | "No providers configured." | `PSP:1154` |
 | Unknown driver | Row "Driver": "This instance uses {driver}, which is not available in this build. Its configuration is preserved." | `PIC:1415-1430` |
 | Old server drops a field | Toast "Could not update provider instance" / "This environment does not support this setting. Update T3 Code on it." | `PSP:857-866` |
 
 Cogwork change: HA-11. A thread that selects a deleted account shows a banner. t3code has no rule for this case.
-

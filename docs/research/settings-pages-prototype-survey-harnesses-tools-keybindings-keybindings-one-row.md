@@ -17,7 +17,7 @@
 Row menu items:
 
 | Item (exact) | Shows when | Effect | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | "Reset to default" | The badge is "Custom" and the command has a default | Replaces the binding of the row with the default key and the default `when` | `KS:1013`, `:1034-1038`, `:1673-1685` |
 | "Unassign" (red) | The binding is a default | Saves the same key with `when: "false"` in place of the row | `KS:1014`, `:1039-1043`, `:1663-1671` |
 | "Remove" (red) | The binding is not a default, and the row is not unassigned | Removes the rule | `KS:1016`, `:1044-1048`, `:1629-1661` |
@@ -25,4 +25,3 @@ Row menu items:
 - Each item is disabled during a save of the same command. [S] `KS:1026`, `:1452`.
 - No item has a confirmation dialog. [S] `KS:1033-1049`.
 - A default row has only "Unassign". An unassigned row has only "Reset to default". A `script.*` row has only "Remove". An added "Custom" row of a command that has a default has "Reset to default" and "Remove". [S] derived from the three conditions above.
-

@@ -16,7 +16,7 @@ Notes for the reader:
 ### Colors & themes
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AP-1 | Section heading, for screen readers only | "Colors & themes" | An `h2` that does not show. The section has no card. It has two blocks, each with a heading that shows. The settings search can jump to the section, to "Color scheme" and to "Themes": the target gets the focus and the pulse of SP-FR-61, with round corners (xl). | not a setting | ST-06 | `AP:160` (`P:page-appearance-themes.tsx`) | W |
 | SP-AP-2 | Block heading | "Color scheme" | An `h3`, 16px semibold. Search words of the block: "appearance light dark system mode". | not a setting | ST-06 | `TS:879` | W |
 | SP-AP-3 | Group of three tiles, below the heading | Aria label of the group: "Appearance mode" | A grid of three columns of equal width, gap 12px, full width of the page column. One tile is always selected. Default: "System". | Color scheme: `system` \| `light` \| `dark`. Default `system`. machine. Not a key in the prototype (local state). | ST-06 | `TS:716-754` (`P:page-appearance-themes.tsx` `ModeTiles`) | W |
@@ -45,7 +45,7 @@ Notes for the reader:
 ### What a person sees after each action (a check list for the build)
 
 | Action | Light owner | Dark owner | Marks |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Start | Cogwork | Cogwork | The two circles of "Cogwork" have the ring and the badge. |
 | Click the card "Ocean" (or its name) | Ocean | Ocean | The two circles of "Ocean" have the mark. No other circle has it. |
 | Then click the dark circle of "Ember" | Ocean | Ember | The light circle of "Ocean" and the dark circle of "Ember" have the mark. |

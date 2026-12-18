@@ -9,7 +9,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`.
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-SC-117 | The detail after the summary of the GitHub row: "Authenticated as ${account} · ${detail}" and "Authenticated · ${detail}", when the scan gives a detail text. | The fixture has no detail. | `settings/SourceControlSettings.tsx:191-211` |
 | SP-SC-118 | The credential order of GC-70, for each GitHub host: the token saved here, then `GH_TOKEN` in the environment of the daemon, then the `gh` token of the picked login or of the active login. The page has no control that selects a GitHub credential for one Project, and the build must not add one. Cogwork shows no warning when the shell of the agent uses a different account. | The prototype has no credential. | GC-70 |
 | SP-SC-119 | The fetch interval is also the interval at which the daemon reads the Git status again for the diff pane. "Off" stops the two. | The prototype keeps only the value. | GC-44, GI-25 |
@@ -24,7 +24,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`.
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-SC-127 | The row "Git" has no arrow button and no details. In t3code each row of "Version Control" has an arrow button ("Toggle ${label} details"). | The Git row of the prototype has no content for the details. |
 | SP-SC-128 | The aria label of the reset of "Automatically pull" is "Reset Automatically pull to default". t3code: "Reset automatic pull to off". | The frame makes one aria label from the title of the row (SP-FR-166). |
 | SP-SC-129 | The token status says "No token saved; Cogwork uses GH_TOKEN or the gh login." t3code: "No token saved; the server uses ${envVar} or the ${cliName} login." | Cogwork has one machine and one host kind. |
@@ -32,7 +32,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`.
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | The validation text "Enter the ${field} first." of an issue tracker | Defer | IS-05. It is for the extra fields of a tracker. Linear has none. |
 | The section "Server environment" and the hiding of "Issue trackers" when the server has no tracker | Reject | Remote is out of scope. Cogwork always has Linear. |
 | The dialog rows of "Background Activity" other than "Git fetch interval": "Provider health interval", "Host power monitor", "Idle host monitor", the four pause switches | Defer | No feature row. |
@@ -42,7 +42,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`.
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-D15 | Which words name the two levels on this page? | Set A: "Applying settings for", "All projects", "Reset to default", "Reset to inherited value", "Saved on this machine. Select All projects to change it." |
 | SP-D16 | How does a problem of a Settings file show on this page? | Display A: the banner at the top of the page and the warning line at the row. |
 

@@ -7,7 +7,7 @@ This file has the differences from t3code, the rows left out, the accepted answe
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-HA-271 | The word is "account": "Add account", "Refresh account status", "Delete account {id}", "Reset {name} account settings to default", "per-account". t3code says "provider" and "instance". | HA-01 |
 | SP-HA-272 | The section title is "Accounts", and the page is "Harnesses". t3code says "Providers" for the two. | HA-01 |
 | SP-HA-273 | The Cursor Harness has the label "Cursor". The vendored t3code says "Grok Build". | A difference of the vendored copy |
@@ -41,7 +41,7 @@ This file has the differences from t3code, the rows left out, the accepted answe
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Note "We do not recommend managing multiple … accounts" | Reject | D5, HA-01: many accounts are In |
 | Field "Instance ID" and its four error texts | Reject | HA-02 |
 | "Shadow home path" (Codex) | Reject | HA-07 |
@@ -67,7 +67,7 @@ Items that are In and that the prototype left out for cost are not in this table
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q400 | What is the title of the section that lists the accounts? | "Accounts". |
 | SP-Q401 | What is the name of an account, and what is the default label of a new account? | "{Harness} · {label}", for example "Claude · Work". The default label is "Account {n}". |
 | SP-Q402 | Can the Project file hold the switch of an account? | No. Only the machine and the Project value of the person hold it. |
@@ -91,7 +91,7 @@ Items that are In and that the prototype left out for cost are not in this table
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q412 | Which sign-in methods does the select "Sign-in method" show for each Harness? | Claude: "Claude subscription", "Anthropic Console". These are made-up fixture text. Tickets 1747 and 1748 give the facts. |
 | SP-Q409 (second part) | Does Cogwork fetch a model catalog, as the description of "Harness update checks" says? | The t3code description. No code shows an answer. |
 | SP-HA-300 | Where does Cogwork keep the model choices of an account (hidden models, favourites, order, custom models): in the record or in settings keys? Can a Project change them? | They are on the account, for the machine. HA-04 does not list them in the record. |

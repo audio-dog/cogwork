@@ -32,7 +32,7 @@ The page is in the group "Code" of the settings sidebar (SP-FR-29). The heading 
 ### The page in its two states
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-1 | State "All projects" | none | The page shows, in this order: the import row (SP-PR-3), the section "Actions" for the list of the machine (SP-PR-60 and the rows after it), the text SP-PR-5. No other section shows. | not a setting | PJ-08 | `S/ProjectsSettings.tsx:66-75` (projects) | W |
 | SP-PR-2 | State "one Project" | none | The page shows, in this order: the import row, the alert SP-PR-6, the rows of the Project record with no visible title (Name, Project icon, Pin, Archive), then the sections "New threads", "Actions", "Repositories", "Worktree layout" (only when the Project file declares a command), "Files", "Danger". | not a setting | PJ-05 to PJ-14 | `S/ProjectSettingsPanel.tsx:265-769` (projects) | W |
 | SP-PR-3 | Import row, the first block of the page in the two states | Title: "Import projects and their threads" | One row in its own bordered group, with no section title and no description. | not a setting: an action | PJ-12 | `S/ProjectsSettings.tsx:45-57` (projects) | S |
@@ -46,7 +46,7 @@ The page is in the group "Code" of the settings sidebar (SP-FR-29). The heading 
 The section has the title "Project" for a screen reader only.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-8 | Row "Name" | Title: "Name". Description: "The shared name for this project group in the sidebar and thread lists." | No reset button. | not a setting: the name in the Project record | PJ-14, PM-11 | `S/ProjectSettingsPanel.tsx:564-603` (projects) | W |
 | SP-PR-9 | Text input of "Name" | Aria label: "Project name" | Height 7, width 64 (full width when the window is narrow). It shows the name. It saves when the focus leaves it. Enter takes the focus away, so Enter saves too. The spaces at the two ends are removed. An empty text is not saved, and no message shows. The new name shows in the confirmation of "Remove project". In the prototype the Project picker and the Archive page keep the first name. | as SP-PR-8 | PJ-14 | same (projects) | W |
 | SP-PR-10 | Row "Project icon" | Title: "Project icon" | The description shows the current icon (SP-PR-11, SP-PR-12). At the right: the preview, then two buttons. | not a setting: the icon in the Project record | PJ-07, PF-19 | `S/ProjectSettingsPanel.tsx:604-649` (projects) | W |
@@ -64,7 +64,7 @@ The section has the title "Project" for a screen reader only.
 ### New threads
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-21 | Section heading | "New threads" | Two rows. "Permissions" and "Fallback model" are not here: they are on the Threads page. | not a setting | PJ-10 | `S/ProjectSettingsPanel.tsx:699` (projects) | W |
 | SP-PR-22 | Row "Model" | Title: "Model". Description: "Model for new threads in this project." | The same key as "Model" on the Threads page with this Project selected (SP-TH-13): a change in one place shows in the other. The reset button (SP-FR-109, SP-FR-111) has the tooltip "Reset to inherited value" (SP-D15). The status line "OpenCode is turned off." shows as in SP-TH-15. Read-only state: SP-PR-250. | `threads.defaultModel`, default `automatic`, `machine+Project`. The Project file cannot hold it (PF-04: it selects a model); the prototype accepts it there (SP-PR-268). | MO-01, PJ-10 | `S/ProjectDefaultsSettings.tsx:139-221`, `:356-361` (projects) | W |
 | SP-PR-23 | Model picker and effort control of SP-PR-22 | Aria labels: "Model: {name}", "Model effort: {level}" | SP-MP-1 to SP-MP-30. | as SP-PR-22, and `threads.defaultModelEffort` | MO-01, MO-07, SP-D6 | same (model-picker) | W |
@@ -74,6 +74,6 @@ The section has the title "Project" for a screen reader only.
 ### After "Remove project"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-26 | The page of a Project that was removed | "This project is no longer available." | Small, muted, centred. It replaces all blocks of the page, also the import row. The heading and the Project picker stay. In the prototype the Project stays selected and stays in the picker. | not a setting | PJ-13 | `S/ProjectSettingsPanel.tsx:238-246` (projects) | W |
 | SP-PR-27 | Prototype control on that page | "Prototype: put the project back" | A very small outline button below the text. It restores the Project. Not part of the product. | not a setting | — | Cogwork (projects) | W |

@@ -11,7 +11,7 @@ Each list row shows: the icon of the driver (with a colour badge when the instan
 Status line of a list row (and of the "Status" row in the editor). The headline comes from `getProviderSummary`. [S] `PST:59-127`.
 
 | State | Headline (exact) | Detail (exact; the server message has priority) | Dot | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | The switch is off | "Disabled" | none in the card | none | `PIC:877-879` |
 | No server report yet | "Checking provider status" | "Waiting for the server to report installation and authentication details." | warning | `PST:63-69`, `:56` |
 | Disabled, reported by the server | "Disabled" | "This provider is installed but disabled for new sessions in T3 Code." | none | `PST:71-77` |
@@ -28,14 +28,12 @@ Status line of a list row (and of the "Status" row in the editor). The headline 
 - In the list, the detail shows after " · " only for a warning or an error. [S] `PIC:1276`.
 - With a compatibility warning, the detail is one of "Incompatible", "Unsupported", "Limited support", and the full message is a tooltip. [S] `PIC:1101-1108`.
 
-Cogwork change: HA-14. Add the state "the sign-in expires on {date}" with the action "Sign in again", from 7 days before. At the date the state is "signed out". t3code has no such state.
-Cogwork change: HA-15. The words of Cogwork for the state are "signed out" and "not installed" ("Claude · Work is signed out."). t3code uses "Not authenticated" and "Not found".
-Cogwork change: HA-18, HA-21. The usage state of an account (no usage left until a time) is not a state of this card in t3code. [S] no usage text in `PIC`. Could not confirm where Cogwork shows it on this page.
+Cogwork change: HA-14. Add the state "the sign-in expires on {date}" with the action "Sign in again", from 7 days before. At the date the state is "signed out". t3code has no such state. Cogwork change: HA-15. The words of Cogwork for the state are "signed out" and "not installed" ("Claude · Work is signed out."). t3code uses "Not authenticated" and "Not found". Cogwork change: HA-18, HA-21. The usage state of an account (no usage left until a time) is not a state of this card in t3code. [S] no usage text in `PIC`. Could not confirm where Cogwork shows it on this page.
 
 Version advisory (icon in the list row and in the editor header; a click opens a popover). [S] `PIC:1135-1226`, `PST:139-209`.
 
 | Part | Exact words | Source |
-|---|---|---|
+| --- | --- | --- |
 | Title: update | "Update available" | `PST:199` |
 | Detail: update | server message, or "Update available: install {version}." or "Update available: install the latest provider version." | `PST:200-204` |
 | Title: compatibility | "Limited support", "Unsupported version", "Known broken version" | `PST:139-143` |
@@ -50,4 +48,3 @@ Version advisory (icon in the list row and in the editor header; a click opens a
 | Problem line | The server message when the update state is failed or unchanged | `PIC:914-917` |
 
 Feature ID: PS-07, PS-14, ST-14a. Answer: In. Proposal: Add.
-

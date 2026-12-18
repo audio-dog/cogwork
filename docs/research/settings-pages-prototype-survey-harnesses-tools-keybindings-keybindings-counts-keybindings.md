@@ -6,4 +6,3 @@
 - Page UI (the table in "Page frame"): 10 items. Add 8, Reject 2.
 
 ---
-

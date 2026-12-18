@@ -18,7 +18,7 @@ The page is in the group "Agents" of the settings sidebar. The heading of the pa
 ### What each setting row of this page has (the shared row)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-1 | Layout of a setting row | none | Pointer: SP-FR-84 to SP-FR-93 (title, description, status, reset place, control, content below, wide and narrow layout at 512 px). | not a setting | ADR 0062 | frame | W |
 | SP-TH-2 | Reset button of a row | "Reset to default", "Reset to inherited value", "Reset {title} to default" (SP-D15) | Pointer: SP-FR-109 to SP-FR-113, words SP-FR-164 to SP-FR-166. | each setting | SP-D1, SP-D15 | frame | W |
 | SP-TH-3 | Read-only state: a Project is selected and the setting is for the machine only | "Saved on this machine. Select All projects to change it." (SP-D15) | Pointer: SP-FR-115, SP-FR-117, SP-FR-119, words SP-FR-168. On this page: SP-TH-8, 10, 26, 27, 30, 32. | each `machine` setting | SP-D15 | frame | W |
@@ -29,7 +29,7 @@ The page is in the group "Agents" of the settings sidebar. The heading of the pa
 ### New projects
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-7 | Section heading | "New projects" | No description and no header action. | not a setting | PJ-18 | `S/SettingsPanels.tsx:2017` (threads-data) | W |
 | SP-TH-8 | Row "Add project starts in" | Title: "Add project starts in". Description: "Leave empty to use "~/" when the Add Project browser opens." | Read-only with a Project selected (SP-FR-115). | `threads.addProjectBaseDirectory`, default empty text, `machine` | PJ-18 | `S/SettingsPanels.tsx:2017-2047` (threads-data) | W |
 | SP-TH-9 | Text input of SP-TH-8 | Placeholder: "~/". Aria label: "Add project base directory". | It saves when the focus leaves it, with the spaces at the two ends removed, and only when the text changed. Enter does not save. No capital letters by default and no spelling check (SP-FR-106). Limits: SP-TH-136. | as SP-TH-8 | PJ-18 | `S/SettingsPanels.tsx:2017-2047` (row) | W |
@@ -39,7 +39,7 @@ The page is in the group "Agents" of the settings sidebar. The heading of the pa
 ### New threads
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-12 | Section heading | "New threads" | No description. | not a setting | MO-01 | `S/ProjectDefaultsSettings.tsx:351-439` | W |
 | SP-TH-13 | Row "Model" | Title: "Model". Description, All projects, value "Automatic": "Default model for new threads, selected automatically. Projects can override it." All projects, a model: "Default model for new threads. Projects can override it." A Project: "Model for new threads in this project." | The same setting shows on the Projects page for a selected Project (SP-PR-22). | `threads.defaultModel`, default `automatic`, `machine+Project` | MO-01, MO-07, PJ-10 | `S/ProjectDefaultsSettings.tsx:139-221` (threads-rows) | W |
 | SP-TH-14 | Model picker and effort control of SP-TH-13 | Trigger: "Automatic" or the model name. Aria label: "Model: {name}". Effort aria label: "Model effort: {level}". | SP-MP-1 to SP-MP-30. With "Automatic" the effort button hides (SP-MP-24) and the popover opens on "Favorites" (SP-MP-8). The reset of the row gives "Automatic" (SP-MP-10, SP-MP-30). | model as SP-TH-13. Effort: `threads.defaultModelEffort`, default `medium`, `machine+Project` (SP-TH-119) | MO-01, MO-07, SP-D6 | `S/ProjectDefaultsSettings.tsx:139-221` (model-picker) | W |
@@ -59,7 +59,7 @@ The page is in the group "Agents" of the settings sidebar. The heading of the pa
 A usage limit is the limit of a Harness account on how much a person can use it in a period.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-25 | Section heading | "Usage limits" | The order of the rows: Fallback model, Runs use the fallback model, Resume after usage limits, Snooze until limits reset. | not a setting | HA-22 | `S/SettingsPanels.tsx:2083` | W |
 | SP-TH-26 | Row "Fallback model" | Title: "Fallback model". Description: "Used for new threads when the default model's provider is out of usage." | With a Project selected the row stays and is read-only (SP-FR-115). The status line "OpenCode is turned off." shows for the fixture value, as SP-TH-15. | `threads.fallbackModel`, default `none`, `machine` | PJ-17, HA-22 | `S/ProjectDefaultsSettings.tsx:270-349` (threads-rows) | W |
 | SP-TH-27 | Model picker and effort control of SP-TH-26 | Trigger: "None" or the model name. Aria label: "Fallback model: {name}". Effort aria label: "Fallback model effort: {level}". | SP-MP-1 to SP-MP-30. With "None" the effort button hides (SP-MP-24). The reset button of the row is the one way back to "None" (SP-MP-10). | model as SP-TH-26. Effort: `threads.fallbackModelEffort`, default `medium`, `machine` (SP-TH-120) | PJ-17, SP-D6 | same (model-picker) | W |
@@ -73,7 +73,7 @@ A usage limit is the limit of a Harness account on how much a person can use it 
 ### Restarts
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-34 | Section heading | "Restarts" | One row. The section is between "Usage limits" and "Auto-settle". | not a setting | TC-09 | Cogwork (threads-data) | W |
 | SP-TH-35 | Row "Continue threads after restarts" | Title: "Continue threads after restarts". Description: "Automatically resume interrupted threads after an update, crash, or machine restart." | A Project can override it. | `threads.continueAfterRestart`, default on, `machine+Project` | TC-09 | `S/SettingsPanels.tsx:2387-2526` (the Maintenance page of t3code) (threads-data) | W |
 | SP-TH-36 | Switch of SP-TH-35 | Aria label: "Continue threads after restarts" | On by default. | as SP-TH-35 | TC-09 | same | W |

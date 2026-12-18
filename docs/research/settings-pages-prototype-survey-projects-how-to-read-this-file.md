@@ -13,4 +13,3 @@
 Navigation, read in `S/settingsSearch.ts:144-181`: group "Agents" has Threads. Group "Code" has Projects, Source control & issues, Worktrees. Group "Connections" has Secrets. The last group (heading "More", hidden) has Maintenance, Labs, About, Archive.
 
 ---
-

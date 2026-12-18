@@ -128,7 +128,9 @@ function CleanupResult({ entry }: { entry: CleanupEntry }) {
       title={<span className="wrap-anywhere select-text">{entry.path.split("/").findLast(Boolean)}</span>}
       description={
         <span className="block space-y-2 wrap-anywhere select-text">
-          <span className={cn("block", entry.outcome === "failed" && "text-destructive")}>{entry.reason}</span>
+          <span className={cn("block", entry.outcome === "failed" && "text-destructive")}>
+            {entry.reason}
+          </span>
           <span className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 border-l border-border/60 pl-3">
             <span>Project</span>
             <code className="text-foreground/80">{entry.projectPath}</code>

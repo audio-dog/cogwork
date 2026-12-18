@@ -9,7 +9,7 @@ This file has the account list, the on and off switch, and the version advisory.
 ### Section "Accounts": the list row of one account
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-17 | Order of the rows | none | For each Harness in the order Codex, Claude, Cursor: the first account, then the other accounts of that Harness in the order in which a person added them. | Record | PS-05, HA-02 | `PSP` (accounts) | W |
 | SP-HA-18 | List row | none | Minimum height 4.5rem. From left to right: the icon, the text block, the reset button (when it applies), the switch. A selected row has a background of 6 % of the text colour. A row that is not selected gets a light muted background on hover. | Page | PS-01, PS-05 | `PIC` (list) | W |
 | SP-HA-19 | Click area of the row | aria-label "Select {name}" | The full row is one button below the other controls. It has `aria-pressed` for the selection. A click selects the account and shows it in the editor. Keyboard focus shows a ring inside the row. The advisory icon, the reset button and the switch stay their own click targets. | Page | PS-05 | `PIC` (list) | W |
@@ -32,7 +32,7 @@ This file has the account list, the on and off switch, and the version advisory.
 ### Section "Accounts": the on and off switch of an account
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-35 | Switch at the right of each list row | aria-label "Enable {name}" | Default on. With "All projects" selected, it shows and writes the value of the machine. With a Project selected, it shows the value that applies to that Project (the Project value, or else the machine value, or else the default), and a change writes the Project value of the person. | `harnesses.accounts.<id>.enabled`, default `true`, `machine+Project`. The Project file cannot hold it. A key with an identity (SP-FR-193). | PS-05, SET-06, HA-04 | `PIC` (list, data) | W |
 | SP-HA-36 | What an account that is off changes on the page | none | The status line is "Disabled". The expiry line and the usage line of the list hide. The row "Status" of the editor shows "Disabled" and not the email. "Sign in again" and the start button of the sign-in are disabled. The row "Usage", the update button, "Sign out" and each record field stay usable. | same | PS-05 | `PIC` (list, editor, sign-in) | W |
 | SP-HA-37 | Reset button, left of the switch (SP-FR-109 to SP-FR-113) | aria-label "Reset {name} enablement to default". Tooltip "Reset to default" ("All projects") or "Reset to inherited value" (a Project) | A small ghost icon button (1.25rem, a "go back" arrow). It shows only when the selected level holds a value of its own for the key. A click removes that value, and the row gets focus. | same | PS-05, SET-06, SP-D15 | `PIC` (list, frame) | W |
@@ -45,7 +45,7 @@ This file has the account list, the on and off switch, and the version advisory.
 It shows in the list row and in the editor header of an account that has an update.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-41 | Advisory icon button | aria-label "Update available, view details"; tooltip "Update available" | A small ghost icon button with an "arrow up in a circle" icon (0.875rem). In the list it is 1.25rem. A click opens the popover and does not select the row. The tooltip is above. | Live | PS-07, PS-14 | `PIC` (list) | W |
 | SP-HA-42 | Advisory popover | aria-label "Update available" | Opens below the icon, with its right edge at the right edge of the icon. Width 20rem. Escape or a click outside closes it. | Page | PS-07, PS-14 | `PIC` (list) | W |
 | SP-HA-43 | Popover title | "Update available" | Semibold, 0.875rem. | Live | PS-14 | `PST` (list) | W |

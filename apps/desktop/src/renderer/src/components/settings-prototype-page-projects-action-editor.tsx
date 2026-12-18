@@ -101,7 +101,9 @@ function ActionEditorForm({
 
   const captureKeybinding = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Tab") return;
-    const heldModifiers = keyModifiers.filter((modifier) => modifier.held(event)).map((modifier) => modifier.label);
+    const heldModifiers = keyModifiers
+      .filter((modifier) => modifier.held(event))
+      .map((modifier) => modifier.label);
     if (event.key === "Escape" && heldModifiers.length === 0) return;
     event.preventDefault();
     event.stopPropagation();
@@ -141,7 +143,12 @@ function ActionEditorForm({
             <Popover open={iconPickerOpen} onOpenChange={setIconPickerOpen}>
               <PopoverTrigger
                 render={
-                  <Button type="button" variant="outline" className="size-9 shrink-0" aria-label="Choose icon" />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="size-9 shrink-0"
+                    aria-label="Choose icon"
+                  />
                 }
               >
                 <ActionIconGlyph icon={draft.icon} className="size-4.5" />
@@ -210,7 +217,9 @@ function ActionEditorForm({
             value={draft.previewUrl ?? ""}
             onChange={(event) => change({ previewUrl: event.target.value })}
           />
-          <p className="text-xs text-muted-foreground">Open this URL in your browser when this action runs.</p>
+          <p className="text-xs text-muted-foreground">
+            Open this URL in your browser when this action runs.
+          </p>
         </div>
         <label className={switchRowClass}>
           <span>Run automatically on worktree creation</span>
@@ -229,11 +238,17 @@ function ActionEditorForm({
         </label>
         <label className={switchRowClass}>
           <span>Run in the thread's worktree when the thread settles</span>
-          <Switch checked={draft.runOnSettle} onCheckedChange={(checked) => change({ runOnSettle: checked })} />
+          <Switch
+            checked={draft.runOnSettle}
+            onCheckedChange={(checked) => change({ runOnSettle: checked })}
+          />
         </label>
         <label className={switchRowClass}>
           <span>Stop this action when the thread settles</span>
-          <Switch checked={draft.stopOnSettle} onCheckedChange={(checked) => change({ stopOnSettle: checked })} />
+          <Switch
+            checked={draft.stopOnSettle}
+            onCheckedChange={(checked) => change({ stopOnSettle: checked })}
+          />
         </label>
         {validationError ? <p className="text-sm text-destructive">{validationError}</p> : null}
       </form>

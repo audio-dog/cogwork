@@ -13,7 +13,7 @@ Source of each row, unless the row says a different one: `S/SnoozePresetsSetting
 ### Snooze
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TH-37 | Section heading | "Snooze" | The section shows only with "All projects". With a Project selected the full section hides (it is not read-only). It is the third section of the page. | not a setting | TH-46 | `S/SettingsPanels.tsx:2076-2080` (`threads`) | W |
 | SP-TH-38 | Row "Snooze options" | Title: "Snooze options". Description: "Choices in every snooze menu, listed soonest first. Weekdays mean the next one after today." | The row has no control at the right. The list editor is below the text, in the same row. | The list of options. The prototype keeps it in the state of the page, with no key: the list is lost when the page closes or when a Project is selected (SP-FR-17). t3code key: `snoozePresets`. `machine`. Default: "In 1 hour", "In 3 hours", "Today at 18:00", "Tomorrow at 09:00", "Monday at 09:00". | TH-46 | (snooze) | S: the build stores the list as one setting. |
 | SP-TH-39 | Reset button of "Snooze options" | Tooltip: "Reset to default" (SP-FR-164). Aria label: "Reset snooze options to default". | The button of the frame (SP-FR-109, SP-FR-114). It shows when the set of options is not the set of the five defaults. The order does not count. A click puts the five defaults back, soonest first. | as SP-TH-38 | TH-46 | (snooze) | W |

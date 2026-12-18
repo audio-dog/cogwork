@@ -17,7 +17,7 @@ Notes for the reader:
 The rows show in the sequence of this table.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AP-25 | Section heading | "Interface" | No description. No action. | not a setting | ST-26 | `AP:178` | W |
 | SP-AP-26 | Row "Contrast" | Title: "Contrast". Description: "Adjust the contrast of colors and borders across the interface." | A row with the slider SP-AP-27 and the value box SP-AP-28. Search words: "colors borders interface". | `interface.contrast`: a whole number from 50 to 200, in percent. Default `100`. machine | ST-26 | `AP:179` | W |
 | SP-AP-27 | Slider of "Contrast" | Aria label: "Contrast" | The Slider of `@cogwork/ui` (SP-D13). Minimum 50, maximum 200, step 5. It writes the value on each change while the person drags. The control (value box and slider) is 13rem wide, and takes the full width on a narrow window. Look of the part: a track 4px high in the muted color, the filled part in the primary color, a round white thumb of 12px that shows a ring on hover, on focus and while pressed. The keyboard (arrow keys, Home, End) moves the thumb as the Slider part defines. | see SP-AP-26 | ST-26, SP-D13 | `AP:218` (`SliderControl`, `PercentSliderRow`; `packages/ui/src/components/slider.tsx`) | W |

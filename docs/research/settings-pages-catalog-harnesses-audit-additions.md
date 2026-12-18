@@ -9,7 +9,7 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 ### Item rows that the audit added
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-304 | Fixture emails | "taylor@example.com" (Codex, Claude); "taylor@work.example.com" (Claude · Work) | The row "Status" and the row "Account" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets "taylor@example.com". | Live | PS-01, SP-D12 | Cogwork (accounts, state) | S: fixture text. The build shows the email that the Harness reports, or none. |
 | SP-HA-305 | Fixture sign-in addresses | Codex: "https://auth.openai.com/oauth/authorize?client_id=codex". Claude: "https://claude.ai/oauth/authorize?code=true". Cursor: "https://cursor.com/loginDeepControl?mode=login" | "Copy sign-in link" (SP-HA-108) copies this text. | Live | PS-03 | Cogwork (data) | S: made-up addresses. The build uses the address that the CLI or the SDK gives. |
 | SP-HA-306 | A sign-in that waits is a state of the account | none | The waiting state does not belong to the editor or to the dialog. It stays when a person selects a different account and comes back. It stays when the dialog "Add account" closes with the close button, Escape or a click outside during the sign-in step: the editor then shows the same waiting row. Only "Open browser", "Continue" or "Cancel" ends it. The text of the paste form is state of the row, and it is lost on each of these moves. | Live | PS-03 | Cogwork (accounts, sign-in, add-dialog) | W |
@@ -23,7 +23,7 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-HA-313 | The forms of the refresh text: "Checked {time} ago", "Checked {time}" and "Checked unavailable" (no check ran yet, or the time is not known). The busy text for a screen reader while a check runs: t3code "Refreshing providers" (Cogwork word needed: "accounts"). | The text is one of two fixed strings. | `PSP:189-221`, `:1071-1098` |
 | SP-HA-314 | "Update all": the busy text "Updating…" on the button while the updates run. Toast "Could not update {name}" with the error, or "The provider update command could not be started." Toast "Could not check provider updates" with the error, or "Refresh failed." Cogwork words are needed for "provider". | The update is instant and cannot fail. | `ProviderUpdatesAction.tsx:49-58`, `:129-160`; `PSP:724-733` |
 | SP-HA-315 | Failure messages of a delete and of a reset: t3code toasts "Could not delete provider instance" and "Could not reset provider instance", each with the error or "The settings update failed." (Cogwork words needed). The account stays in the list when the delete fails. | Page state only. | `PSP:907-914`, `:956-963` |
@@ -44,7 +44,7 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 ## Left out (added by the audit)
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | The Limits view, `/usage-limits`, the stop message, "% used" and "% left" | Not this part | HA-21, US-04, US-05, US-08, US-09. The row "Usage" of this page shows only the usage state. The Usage page is "Not yet specified" in the map. |
 | Status detail "This provider is installed but disabled for new sessions in T3 Code." | Reject | The status "Disabled" has no detail (SP-HA-26). |
 | Rows "Setup unavailable" / "Provider setup is read-only." and "Update required" / "Update this environment to manage {name}." | Reject | Remote and multi-user are Out. |
@@ -53,7 +53,7 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 ## The decisions HA-01 to HA-33 and their rows
 
 | Decision | Where a person meets it on this page | Rows |
-|---|---|---|
+| --- | --- | --- |
 | HA-01 | The word "account", "Add account", "Claude · Work" | SP-HA-11, 12, 22, 183, 271, 272, 279 |
 | HA-02 | The first account has no delete button; the id comes from the label | SP-HA-17, 58, 204, 258, 280, 303 |
 | HA-03 | A model selection has the account | SP-HA-320 (build) |
@@ -78,5 +78,5 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-HA-329 | For a Cursor account with a saved key, does the page show the end date of a browser sign-in that the key overrides (SP-HA-321)? | The expiry line shows from the fixture date with no look at the key. HA-09 and HA-14 do not say. |

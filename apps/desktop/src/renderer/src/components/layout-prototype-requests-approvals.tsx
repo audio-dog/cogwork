@@ -266,7 +266,7 @@ export function ChildApproval({ notice }: { notice: ChildApprovalNotice }) {
       )}
       {approval.appName && <p className="mt-2 text-muted-foreground">{approval.appName}</p>}
       {approval.providerGone && (
-        <p className="mt-2 text-warning-foreground">
+        <p className="text-warning-foreground mt-2">
           Provider process is gone. Interrupt or restart the child thread to respond.
         </p>
       )}

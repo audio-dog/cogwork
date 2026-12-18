@@ -10,4 +10,3 @@
 - Cogwork change: HA-07. For a second account of Claude Code or Codex, Cogwork makes the folder. A person can point an account at a folder of their own.
 
 ---
-

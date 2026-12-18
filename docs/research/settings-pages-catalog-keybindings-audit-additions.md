@@ -9,7 +9,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. Th
 ### Item rows that the audit added
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-321 | Search field of the toolbar (SP-KB-7): the input type | — | A text input with the role `searchbox`. The Enter key of an on-screen keyboard shows "search" (`enterKeyHint`). Enter does nothing: the list is filtered while the person types. | NS-view | ST-03 | `KS:120-158` (`P:42-46`) | W |
 | SP-KB-322 | "Unassigned" row, during a recording with no key recorded | "No keyboard shortcut assigned. Click Unassigned to set one." and, in the field, "Press shortcut" | The line below the title stays the sentence of SP-KB-64 until a key is recorded. Then the row has a draft, and the "When" line shows with the `when` of the removed default. | NS-view | ST-03 | `KS:1127-1128` (`R:308-310`) | W |
 | SP-KB-323 | "Command" menu: a command that has a row | — | A person can select each command, also one that has one or more rows. The key caps of SP-KB-104 show its bindings. A save then adds one more rule for the command. The code sets no focus after a choice: where the focus goes was not seen in the app. | NS-view | ST-03 | `KS:1238-1310` (`N:52-62`) | W |
@@ -23,7 +23,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. Th
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-KB-330 | **No rule twice in the file.** Before a write, the build removes a rule of the person that is equal to a different rule of the person (same command, same canonical key, same `when`), and it writes one remove rule for one default. Or it refuses the save with a message at the row. | The prototype writes each rule (SP-KB-327). | SET-12 |
 | SP-KB-331 | **A later version of Cogwork changes the defaults** (ADR 0062: "a new default in a later version needs no change to the file"). A new default shows as a default row with no file change. When a rule of the person has the same chord, the rule of the person has priority, and the conflict warning shows. A remove rule whose default is gone (SP-KB-329), and a rule whose command id is gone (SP-KB-326): decide between "ignore with no message" and "a file problem". | One version only. | ADR 0062; `srv/kb:521-556` |
 | SP-KB-332 | **The problem display for `keybindings.jsonc` (SP-D16).** The banner at the top of this page (SP-FR-144) lists each problem of the file, with the file name `keybindings.jsonc`: a file that does not parse (SP-KB-209) and each rule that is not valid (SP-KB-221), with the place of the rule in the file. A rule that has a row also shows the warning text at that row, in the form of SP-FR-146. A rule with no row shows only in the banner. The problems are the same for each Project choice. The frame reads only the three Settings files for problems (SP-FR-136): the build adds `keybindings.jsonc`. | No fixture breaks `keybindings.jsonc`. | SP-D16; ADR 0062 ("A value or a file that is not valid") |
@@ -39,7 +39,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. Th
 ## Left out (added by the audit)
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Keybindings of one Project | Not in t3code. Not added | SP-D2: the Project picker changes nothing on this page |
 | `useHotkeyHint` of the library (a label that shows while a modifier is held) | Not in t3code. Not added | The ticket does not ask for it |
 | The app hotkey list of the library (`defineAppHotkeys`, `CustomHotkeys`, `useCustomHotkeys`, `findAppHotkeyConflicts`) | Reject | It has one hotkey for each id, no order of rules and no `when` (Review 1; the assessment, "The fit with ADR 0062") |
@@ -47,7 +47,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. Th
 ## The rules of ADR 0062, section "App commands and keybindings", and their rows
 
 | Rule of the ADR | Rows |
-|---|---|
+| --- | --- |
 | An App command is an action of the app window that has an id | The words in the first file; the table in `-commands` (82 commands; the audit made it again from the code) |
 | One list of ids is in `packages/contracts`, with the ids of t3code for the features in the chat spec | SP-KB-224 (build); SP-KB-319; "Left out" (12 ids) |
 | The Keybindings page, the command palette and the desktop menu read this list | SP-KB-224, SP-KB-230, SP-KB-232 (build) |

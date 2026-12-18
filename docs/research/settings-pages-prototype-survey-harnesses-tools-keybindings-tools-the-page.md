@@ -13,4 +13,3 @@
 Cogwork change: MS-07 is In and MS-09 (the MCP gateway) is Later. Thus the Cogwork page cannot depend on the gateway switch. The page shows always.
 
 Cogwork change: remote environments are out of scope. Thus the environment selector, the words "this environment" and the message "This connection lacks permission to change settings on the selected environment." have no use in Cogwork.
-

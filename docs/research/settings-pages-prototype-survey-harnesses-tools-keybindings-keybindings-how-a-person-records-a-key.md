@@ -5,7 +5,7 @@
 States of the key control:
 
 | State | What shows | How it starts |
-|---|---|---|
+| --- | --- | --- |
 | Rest | The key caps as a button, or the word "Unassigned" | No draft, not recording |
 | Recording | An empty mono text field, 11 rem wide, with the placeholder "Press shortcut". The aria-label is "Keybinding for {command}" | A click on the key caps, or focus on the field |
 | Draft | The same field with the stored form of the new key, such as `mod+shift+k`. A "Save" button shows left of the field | A key press during Recording |
@@ -32,4 +32,3 @@ Rules:
 - A save replaces the binding of the row: it sends the command, the new key, the new `when`, and the old binding as `replace`. [S] `KS:798-805`.
 - The key that a person records uses the character of the keyboard layout. A letter of a script that is not Latin gives the key of its physical position. [S] `KL:608-626`.
 - Limits: a key has 1 to 64 characters, a `when` has 1 to 256 characters, and the file has 256 rules or fewer. [S] `con/kb:4-8`, `:139-158`.
-

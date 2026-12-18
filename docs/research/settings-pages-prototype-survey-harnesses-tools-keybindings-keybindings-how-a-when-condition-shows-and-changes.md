@@ -15,4 +15,3 @@
 - The context keys in the select, in order: `terminalFocus`, `terminalOpen`, `previewOpen`, `composerEmpty`, `isWeb`, `isDesktop`, `true`, `false`, then each other key of the defaults in alphabetical order (`composerFocus`, `draftThreadRoute`, `editableFocus`, `isMac`, `modelPickerOpen`, `previewFocus`, `rightPanelOpen`, `turnRunning`, `usagePageOpen`). [S] `KL:73-93`, `:460-474`; the second part is derived from `sh/kb:61-170`.
 - A change in the popover is a draft. The "Save" button of the row saves it. [S] `KS:1095`, `:776`.
 - Cogwork change: R4, RM-04, BR-01. `isWeb` is Out. `previewOpen` and `previewFocus` belong to the built-in browser (Later).
-

@@ -9,7 +9,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-WT-55 | The real effect of "Worktree location": a new worktree goes to `<location>/<name of the Project folder>/<name from the branch>`; an empty value uses the Data folder (GC-10). Existing worktrees stay where they are. | The prototype keeps only the text. | `settings/StorageSettings.tsx:56-116`; GC-10 |
 | SP-WT-56 | A check of the "Worktree location" text, and its error state: `~` at the start, a path that is not absolute, a folder that does not exist or that Cogwork cannot write. The build must decide the message and whether the bad value saves. | No check in the prototype. t3code was not read for this. | Cogwork |
 | SP-WT-57 | The real effect of "Start from remote" and "Submodules" on a new worktree, for the value of the Project of the thread. | Values only. | `settings/WorktreesSettings.tsx`, `settings/ProjectDefaultsSettings.tsx:557-619`; GI-16, GI-08 |
@@ -32,7 +32,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-WT-73 | Each cleanup rule is its own setting that a Project can override alone. t3code has a row "Automatic worktree cleanup" (Inherit, Off, Custom) for a Project, and shows the rule rows only for "Custom". | GC-31, PF-06. Accepted with the prototype. |
 | SP-WT-74 | The Project file cannot hold a cleanup key. A key there is a problem (SP-WT-27). | PF-06. |
 | SP-WT-75 | "Delete merged worktrees" is "Delete merged or closed worktrees", with a new description. Its default is on. | GC-31. |
@@ -50,7 +50,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Automatic worktree cleanup (Inherit, Off, Custom) | Reject | Replaced by one setting for each rule (SP-WT-73). |
 | Notices "Update the selected machines to configure project worktree cleanup." and "Update the selected environments to use storage cleanup, or choose a machine that supports it." | Reject | Remote is out of scope. |
 | The machine name before each "Last run" text, and the line "Machine" of a result | Reject | Cogwork has one machine. |
@@ -61,7 +61,7 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q307 | Which words name the "merged or closed" rule? | Title "Delete merged or closed worktrees". Description "Remove worktrees whose pull request is closed, or is merged with its commits included in the default branch." |
 | SP-Q308 | Where do "Delete now" and "Last run" go in "Cleanup"? Do they show when a Project is selected? | After the three main rules and before "Advanced". They show and work at each level. "Delete now" runs the rules of the machine and of each Project. |
 | SP-Q309 | What is the example in the placeholder of "Branch naming instructions"? | The t3code text, not changed: "Use julius/ followed by the issue ID and a short description." |

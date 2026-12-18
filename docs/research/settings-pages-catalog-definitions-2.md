@@ -17,7 +17,6 @@ This file continues `settings-pages-catalog-definitions.md`, which explains the 
 | `repository.~/sites/cogwork-site.ignored` | Projects › Repositories | Ignore ~/sites/cogwork-site | switch | `false` | machine+Project+Project file |
 | `repository.~/work/billing-web.ignored` | Projects › Repositories | Ignore ~/work/billing-web | switch | `false` | machine+Project+Project file |
 
-
 ## Source control & issues (6)
 
 | Key | Page › Section | Title | Control (kind; options; unit; range) | Default | Scope |
@@ -28,7 +27,6 @@ This file continues `settings-pages-catalog-definitions.md`, which explains the 
 | `sourceControl.writingInstructions` | Source control & issues › Commits & pull requests | Custom commit and pull request instructions | text; placeholder "Keep commit subjects under 60 characters. Keep pull request descriptions short and plain." | `""` | machine+Project+Project file |
 | `sourceControl.followPullRequestTemplates` | Source control & issues › Commits & pull requests | Follow pull request templates | switch | `true` | machine+Project+Project file |
 | `sourceControl.writerModel` | Source control & issues › Commits & pull requests | Source control writer model | select; `off` "Off", `claude:opus` "Claude · Opus 5", `claude:sonnet` "Claude · Sonnet 5.5", `claude:haiku` "Claude · Haiku 5", `codex:gpt-6` "Codex · GPT-5.6", `codex:gpt-6-luna` "Codex · GPT-5.6 mini", `cursor:composer` "Cursor · Composer 2.5" | `"off"` | machine+Project+Project file |
-
 
 ## Worktrees (12)
 

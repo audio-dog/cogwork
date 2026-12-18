@@ -9,7 +9,7 @@
 Non-row UI of the page frame:
 
 | UI | Exact words | Condition | Answer | Proposal | Source |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Empty page, no environment | "Reconnect {label} to set up its providers." or "Connect an environment to set up its providers." | The scope has no connected environment | Out (remote) | Reject | route `:17-24` |
 | Device tabs | aria-label "Devices"; each tab shows the machine icon and label; tooltip "{detail} · {statusText}"; details "Primary device", "T3 Connect", "SSH", "Local device", "Remote device" | More than one device, and the page is not scoped | Out (remote) | Reject | `PSP:403-452`, `:225-235` |
 | Placeholder | Title "Device unavailable". Description "Reconnect this device to set up its provider, or select another device." | The target environment is missing | Out (remote) | Reject | `PSP:456-463` |
@@ -19,4 +19,3 @@ Non-row UI of the page frame:
 | Managed policy locks | A lock reason on a control, a notice in "Environment" | An administrator policy applies | Out (ST-13, multi-user) | Reject | `PIC:935-942`, `:1547-1549` |
 
 ---
-

@@ -15,7 +15,7 @@ Notes for the reader:
 ### The theme editor (ST-08)
 
 | ID | Feature | What | Why it is not in the prototype | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SP-AP-198 | ST-08 | Three ways to open the editor. "Create theme": a new theme that starts from the colors of the active theme. "Duplicate theme" on a card: a new theme that starts from that theme, with the name "{theme name} copy". "Edit theme" on a custom card: that theme, with its name and colors. | Placeholder dialog. | `ThemeSettings.tsx:780-864`, `ThemeEditorHost.tsx` |
 | SP-AP-199 | ST-08 | The editor is a floating panel, not a modal dialog. The app stays in view and in use behind it. Title: "Create theme" or "Edit theme". The person can move the panel (drag of its header), change its size (drag of a corner), make it small (aria labels "Minimize the theme editor", "Expand the theme editor") and close it (aria label "Close the theme editor"). | Placeholder dialog. | `ThemeEditorPanel.tsx:869-970` |
 | SP-AP-200 | ST-08 | Live preview. While the editor is open, the full app shows the colors and the CSS of the draft. When the editor closes with no save, the app goes back to the theme that was active. | Placeholder dialog. | `ThemeEditorPanel.tsx` (`applyThemeColorPreview`, `restoreTheme`) |
@@ -37,7 +37,7 @@ Notes for the reader:
 ### The dialog "Add a theme" (ST-07)
 
 | ID | Feature | What | Why it is not in the prototype | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SP-AP-215 | ST-07 | Dialog title: "Add a theme". Two ways to add: a file, or JSON text. A line "or import a file" divides the parts. | Placeholder dialog. | `ThemeImportDialog.tsx:209`, `470` |
 | SP-AP-216 | ST-07 | Drop area "Theme file", with the text "Drop T3 Code or VS Code .json files" (Cogwork: "Drop Cogwork or VS Code .json files"), or the name of the file after a choice. The area shows a mark while a file is over it. Button "Choose files" (a download icon; "Reading…" and disabled while it reads). The person can choose or drop more than one file. Accepted type: `.json`. A VS Code color theme file is accepted and changed to a theme. | Placeholder dialog. | `ThemeImportDialog.tsx:477-565` |
 | SP-AP-217 | ST-07 | Field "Theme JSON": a text area with JSON colors (plain text above 20,000 characters). Placeholder: an example theme with `"version": 1`, `"name": "Rosewood"`, `"appearance": "light"`, `"colors": { ... }`. One file that the person chooses goes into this field, so the person can read it before the add. | Placeholder dialog. | `ThemeImportDialog.tsx:40`, `125-146`, `510-516` |
@@ -53,7 +53,7 @@ Notes for the reader:
 ### Cards of custom themes (ST-07, ST-08)
 
 | ID | Feature | What | Why it is not in the prototype | Source |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SP-AP-226 | ST-07, ST-08 | Which card has which action (this corrects SP-AP-164, which said that the survey did not read it). The standard card and each built-in card: "Duplicate theme" only. Each custom theme card: "Duplicate theme", "Edit theme", "Export theme file", "Remove theme". A card of a collection (one file with more than one variant): the same four, with "Remove themes" in place of "Remove theme". | No custom theme in the prototype. | `ThemeSettings.tsx:353-445`, `770-870` |
 | SP-AP-227 | ST-07 | "Export theme file" writes the theme as a JSON file with the name "{theme id}.json". A person can add that file again with "Add theme". | No custom theme. | `ThemeSettings.tsx:81-90`, `845` |
 | SP-AP-228 | ST-07 | A click on a custom card with only one mode makes the theme the owner of that mode only. A custom card with the two modes becomes the owner of the two (as SP-AP-14). | No custom theme. | `ThemeSettings.tsx:865-869` |

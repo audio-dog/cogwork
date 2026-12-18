@@ -11,7 +11,7 @@
 Toolbar and page UI, in order:
 
 | UI | Exact words | Behaviour | Answer | Proposal | Source |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | Search field | Placeholder and aria-label "Search keybindings" | See "Search" below | In (ST-03) | Add | `KS:120-158` |
 | Button | "Add keybinding" (plus icon) | Shows the row "New keybinding" above the groups. Disabled while that row is open | In (ST-03) | Add | `KS:1706-1714` |
 | Icon button | Tooltip and aria-label "Open keybindings.json" (file icon) | Opens the file in the preferred editor of the person. Disabled when the server gives no file path | In (ST-32) | Add | `KS:1715-1733`, `:1563-1585` |
@@ -22,4 +22,3 @@ Toolbar and page UI, in order:
 | Error toast | Title "Unable to open keybindings file". Description: the error message, or "The keybindings file was not opened." | The editor did not open the file | In (ST-32) | Add | `KS:1576-1582` |
 | Error toast | Title "Unable to save keybinding". Description: the error message, or "The keybinding was not saved." | A save failed | In (ST-03) | Add | `KS:1617-1624` |
 | Error toast | Title "Unable to remove keybinding". Description: the error message, or "The keybinding was not removed." | A remove failed | In (ST-03) | Add | `KS:1651-1658` |
-

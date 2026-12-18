@@ -3,7 +3,7 @@
 Component: `ProjectActionsSettings`, `S/ProjectActionsSettings.tsx:40-219`. It shows with and without a Project.
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Actions | Commands that run in this project's checkout or its worktree, with optional shortcuts. | Menu button "Import scripts" (conditional), then button "Add action". Default: empty list. | `defaultProjectScripts` | yes | PJ-08 | In | Add | `S/ProjectActionsSettings.tsx:120-183`, `K/settings.ts:1514` |
 | (one row for each action) `${script.name}`, with badges "setup", "on settle", "preview · desktop only" | The command, in a code font. | The shortcut label when the action has one. An icon button, aria label "Edit ${{ name }}", that shows on hover or focus. | `defaultProjectScripts[n]` | yes | PJ-08 | In | Add | `S/ProjectActionsList.tsx:28-76` |
 | Different actions across checkouts | Narrow the selection above to one checkout to edit its list. Adding an action here adds it to every selected checkout. | none | none | no | PJ-15 | Out (map) | Reject | `S/ProjectActionsSettings.tsx:184-188` |
@@ -38,4 +38,3 @@ Component: `ProjectActionsSettings`, `S/ProjectActionsSettings.tsx:40-219`. It s
 - Cogwork change: PF-16. The "t3.json is invalid" row becomes the row for a problem of the Project file. It must also show a key that the file cannot hold. t3code has no row for that case.
 - Cogwork change: A2. The built-in browser is Later. The preview URL opens the system browser. The help text "in-app preview", the badge "preview · desktop only" and the switch "Open preview automatically when this action runs" change or go.
 - Cogwork change: PF-13. An agent in Full access can add an action with the `settings` Tool.
-

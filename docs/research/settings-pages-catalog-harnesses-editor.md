@@ -9,7 +9,7 @@ This file has the editor of one account: the frame, the header, the confirm dial
 ### Editor: frame
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-49 | Editor column | none | It scrolls on its own in the two-column layout. It has 1rem of space above and below, and 1.5rem between its sections. | Page | PS-01 | `PIC` (page, editor) | W |
 | SP-HA-50 | Order of the editor sections | "{name}", "Setup", "Runtime", "Environment", "Models" | "Runtime" shows only for a Harness that has runtime fields (Codex, Claude). Cursor has four sections. | Page | PS-01, PS-06 | `PIC` (editor) | W |
 | SP-HA-51 | Editor section | none | A heading (h2, 1rem, semibold), then the rows. The rows have a line above the first, below the last and between them. The section has no card of its own. | Page | PS-01 | `PIC` (editor) | W |
@@ -19,7 +19,7 @@ This file has the editor of one account: the frame, the header, the confirm dial
 ### Editor: header of the first section
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-54 | Heading | The Harness icon (with the colour dot), then "{name}" | One line, cut with "…". | Record | PS-01, HA-01 | `PIC` (editor) | W |
 | SP-HA-55 | Version, at the right | "v{version}" | Code style, muted, 0.75rem. Hides when no version is known. | Live | PS-14 | `PIC` (editor) | W |
 | SP-HA-56 | Version advisory icon | See "Version advisory" in the list file | Shows when an update is available. | Live | PS-07, PS-14 | `PIC` (editor) | W |
@@ -31,7 +31,7 @@ This file has the editor of one account: the frame, the header, the confirm dial
 One alert dialog serves the three confirmations. Escape, "Cancel" or a click outside closes it with no change.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-59 | Confirm dialog of the reset: title and text | "Reset the {name} account to its defaults?" / "Its saved settings, including any custom binary path, will be removed." | Opens from the reset button of the header. | Page | PS-06 | `PSP` (a native confirm in t3code) (editor, page) | W |
 | SP-HA-60 | Button "Reset" in that dialog | "Reset" | Destructive style. It clears the label, the colour, each runtime field and each variable. It does not change the switch, the sign-in, "Usage access" or the model choices. Then the dialog closes, and the reset button of the header goes. | Record | PS-06 | `PSP` (accounts) | W |
 | SP-HA-61 | Confirm dialog of the delete: title and text | "Remove the {name} account?" / "Its saved settings, including any custom binary path, will be removed." | Opens from the delete button of the header. | Page | PS-05 | `PSP` (editor, page) | W |
@@ -43,7 +43,7 @@ One alert dialog serves the three confirmations. Escape, "Cancel" or a click out
 ### Editor: row "Status"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-66 | Row title | "Status" | The row has no control at the right. Its content is below the title, 0.75rem, muted. | Live | PS-01 | `PIC` (editor) | W |
 | SP-HA-67 | Content: signed in, with an email | "Authenticated as {email} · {plan}". Fixture: "Authenticated as taylor@example.com · ChatGPT Pro" | Shows when the account is on, the CLI is installed, the account is signed in, and an email is known. The email is plain text: no blur and no reveal button (SP-D12). No dot. | Live | PS-01, SP-D12 | `PIC` (which hides the email) (editor) | W |
 | SP-HA-68 | Content: each other state | "Disabled"; "Not installed · CLI not detected on PATH."; "Signed out"; "Authenticated · API key"; "Authenticated · {plan}" (signed in, no email known) | The same state rules as the status line of the list. The dot (yellow or red) shows before the headline. The detail shows after " · ". | Live | PS-01, HA-15 | `PIC`, `PST` (editor, accounts) | W |
@@ -54,7 +54,7 @@ One alert dialog serves the three confirmations. Escape, "Cancel" or a click out
 ### Editor: row "Usage"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-72 | Row title | "Usage" | The row has no control. It always shows, for each Harness. | Live | HA-18, HA-05 | Cogwork (additions) | W |
 | SP-HA-73 | Usage line: one group of models | "Has usage"; "No usage left until {time}"; "No usage left" (no reset time is known); "Not known" | One line. A line with no usage left has the normal text colour, and each other line is muted. | Live | HA-18, HA-19, HA-20 | Cogwork (additions, accounts) | S: fixture data. |
 | SP-HA-74 | Usage lines: more than one group of models | "{models}: {state}". Fixture: "Claude Opus 4.5: No usage left until Mon 09:00" and "Other models: Has usage" | One line for each group, in a list. A group is the set of models that one limit window applies to. | Live | HA-18 | Cogwork (additions) | S |
@@ -64,7 +64,7 @@ One alert dialog serves the three confirmations. Escape, "Cancel" or a click out
 ### Editor: row "Display name"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-77 | Row title | "Display name" | No description. The controls are the colour button, then the text field. | Record: label | PS-06 | `PIC` (editor) | W |
 | SP-HA-78 | Text field | aria-label "Display name"; placeholder: the Harness label ("Codex", "Claude", "Cursor") | Height 1.75rem, width 14rem when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text is permitted: the name is then the Harness label only. A change shows at once in the list, in the heading and in each aria-label. The id of the account does not change. | Record: label | PS-06, HA-01, HA-02 | `PIC` (editor) | W |
 | SP-HA-79 | Accent colour button, no colour set | aria-label "Add accent color for {name}" | A ghost icon button (small) with a plus icon. It opens the colour popover. | Record: colour | PS-06 | `ACP` (color) | W |
@@ -80,8 +80,8 @@ One alert dialog serves the three confirmations. Escape, "Cancel" or a click out
 ### Editor: row "Usage access"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-88 | Row title and description, Codex | "Usage access" / "Reads its session history." | The description says what Cogwork reads to get the usage of the account. | Record | US-02, HA-16 | `PIC`, `usage/UsageAccessReads.tsx` (editor, data) | W |
 | SP-HA-89 | Description, Claude | "Reads its session history, and its sign-in to match limits to your account." | No words about reset credits (US-06 is Later). | Record | US-02, HA-16 | `usage/UsageAccessReads.tsx` (data) | W |
-| SP-HA-90 | Description, Cursor | "Asks Cursor for your account's usage, using the API key you gave Cogwork." | | Record | US-02, HA-17 | `usage/UsageAccessReads.tsx` (data) | W |
+| SP-HA-90 | Description, Cursor | "Asks Cursor for your account's usage, using the API key you gave Cogwork." |  | Record | US-02, HA-17 | `usage/UsageAccessReads.tsx` (data) | W |
 | SP-HA-91 | Switch | aria-label "Usage access for {name}" | Off: the row "Usage" shows "Not known" and the usage line of the list hides. Fixture: on for Codex, Claude and Claude · Work; off for Cursor. A new account has it off. | Record: usage access. Off for a new account. | US-02, HA-18 | `PIC` (editor, accounts) | S: the build must start and stop the usage read. |

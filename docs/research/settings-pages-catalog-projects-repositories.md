@@ -14,7 +14,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 ### Repositories
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-120 | Section heading | "Repositories" | — | not a setting | PJ-05 | `S/ProjectRepositoriesSettings.tsx:58-256` (projects-repositories) | W |
 | SP-PR-121 | Header row "Project folder" | Title: "Project folder". Description: the path of the Project folder, for example "~/sites/cogwork". | The first row. The Project folder itself is not a Repository row and has no ignore switch. | not a setting: the Project record | PJ-05 | `S/ProjectRepositoriesSettings.tsx:147-161` (projects-repositories) | W |
 | SP-PR-122 | Button "Add folder" on the header row | "Add folder", with a plus icon | A very small outline button. It opens the dialog "Add folder" (SP-PR-137). Disabled when the Project has 128 Repositories. | not a setting | PJ-05, PM-18 | same | W |
@@ -36,7 +36,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 ### Dialog "Add folder"
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-137 | The dialog | none | A dialog of the app, `lg` wide at most. It is one form: the header with the path field, the folder list, the footer. | not a setting | PJ-05, PM-19 | `S/ProjectRepositoriesSettings.tsx:258-388` (projects-repositories) | W |
 | SP-PR-138 | Title | "Add folder" | — | not a setting | PJ-05 | same | W |
 | SP-PR-139 | Description | "Track a repository or folder anywhere on this machine." | — | not a setting | PJ-05 | same | W |

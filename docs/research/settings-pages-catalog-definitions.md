@@ -26,7 +26,6 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `display.timestampFormat` | General › Display | Time format | select; `locale` "System default", `12-hour` "12-hour", `24-hour` "24-hour" | `"locale"` | machine |
 | `background.keepAwakeWhileAgentsWork` | General › Background activity | Keep awake while agents work | switch | `true` | machine |
 
-
 ## Appearance (19)
 
 | Key | Page › Section | Title | Control (kind; options; unit; range) | Default | Scope |
@@ -51,7 +50,6 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `typography.separateFonts` | Appearance › Typography | Separate fonts | switch | `false` | machine |
 | `typography.fontSmoothing` | Appearance › Typography | Font smoothing | switch | `true` | machine |
 
-
 ## Chat (6)
 
 | Key | Page › Section | Title | Control (kind; options; unit; range) | Default | Scope |
@@ -63,7 +61,6 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `sideThreads.openTarget` | Chat › Subagents and side chats | Open subagents and side chats in | select; `panel` "Side panel", `main` "Main view" | `"panel"` | machine |
 | `activity.toolCallVisibility` | Chat › Activity | Tool calls in chat | select; `showAll` "Show all", `hideSuccessful` "Hide successful", `hideAll` "Hide all", `zen` "Zen" | `"showAll"` | machine |
 
-
 ## Diffs & pull requests (5)
 
 | Key | Page › Section | Title | Control (kind; options; unit; range) | Default | Scope |
@@ -73,7 +70,6 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `diffs.fileState` | Diffs & pull requests › Diffs | Default diff file state | select; `expanded` "Expanded", `collapsed` "Collapsed" | `"collapsed"` | machine |
 | `diffs.colorScheme` | Diffs & pull requests › Diffs | Diff colors | select; `red-green` "Red & green", `blue-orange` "Blue & orange" | `"red-green"` | machine |
 | `panels.proactive` | Diffs & pull requests › Pull requests | Open subagents, pull requests, and changes panels proactively | switch | `false` | machine |
-
 
 ## Harnesses (6)
 
@@ -85,7 +81,6 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `harnesses.accounts.cursor.enabled` | Harnesses › Accounts | Cursor | switch | `true` | machine+Project |
 | `harnesses.idleCompaction` | Harnesses › Advanced | Compact idle threads | select; `on-return` "When you return", `never` "Never" | `"on-return"` | machine |
 | `harnesses.updateChecks` | Harnesses › Advanced | Harness update checks | switch | `true` | machine |
-
 
 ## Threads (19)
 
@@ -110,4 +105,3 @@ This is the table of each **Setting definition** of the prototype: 92 definition
 | `threads.textGenerationEffort` | Threads › Text generation | Text generation model effort | select; `low` "Low", `medium` "Medium", `high` "High", `max` "Max" | `"low"` | machine+Project+Project file |
 | `threads.titleInstructions` | Threads › Text generation | Thread title instructions | text; placeholder "Keep titles to a few words. Lead with the main subject." | `""` | machine+Project+Project file |
 | `threads.responseStreaming` | Threads › Text generation | Response streaming | select; `turn` "Wait for the full response", `paragraph` "Show finished paragraphs" | `"paragraph"` | machine+Project+Project file |
-

@@ -12,7 +12,9 @@ const open = (window, place) =>
 
 const settle = (window) => window.waitForTimeout(400);
 
-test("Each layout variant shows the threads, the Runs and the Workflows with no error", async ({ cogwork }) => {
+test("Each layout variant shows the threads, the Runs and the Workflows with no error", async ({
+  cogwork,
+}) => {
   const { window, capture } = cogwork;
   const errors = [];
   window.on("pageerror", (error) => errors.push(error.message));
@@ -55,7 +57,10 @@ test("Each layout variant shows the threads, the Runs and the Workflows with no 
   await window.getByRole("row", { name: /CLI Output Recorder/ }).click();
   await settle(window);
   await capture("C-run-open");
-  await window.getByRole("button", { name: /Needs you/ }).first().click();
+  await window
+    .getByRole("button", { name: /Needs you/ })
+    .first()
+    .click();
   await settle(window);
   await capture("C-needs-you");
   await window.getByRole("button", { name: "Workflows" }).click();
@@ -64,7 +69,10 @@ test("Each layout variant shows the threads, the Runs and the Workflows with no 
   await capture("C-workflows");
 
   await open(window, "/layout-prototype?layout=D");
-  await window.getByRole("button", { name: /Open Instance Command/ }).first().click();
+  await window
+    .getByRole("button", { name: /Open Instance Command/ })
+    .first()
+    .click();
   await settle(window);
   await capture("D-needs-you-run-open");
   await window.getByRole("button", { name: /Needs you/ }).click();

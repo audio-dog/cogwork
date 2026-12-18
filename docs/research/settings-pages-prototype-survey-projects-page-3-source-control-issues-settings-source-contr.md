@@ -7,7 +7,7 @@ Panel: `SourceControlSettingsPanel`, `S/SourceControlSettings.tsx:457-658`. Orde
 Component: `ProjectDefaultsSettings category="source-control"` (`S/SourceControlSettings.tsx:581`).
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Automatically pull | Machine: "Keeps the default branch current when the checkout has no local changes or commits. Projects can override it." Project: "Keeps this project's default branch current when the checkout has no local changes or commits." | Switch. Default: off. Reset tooltip: "Reset automatic pull to off". | `defaultAutoPull` | yes | GI-13 | In | Add | `S/ProjectDefaultsSettings.tsx:442-470`, `K/settings.ts:1513` |
 | Remove agent credits when merging | Remove recognized agent credit lines from merge and squash messages on hosts that support it, keeping human co-authors. Includes auto-merge. Excludes merge queues, stack merges, and existing commits. | Switch. Default: off. Reset tooltip: "Keep agent credits". | `removeAgentCreditsOnMerge` | yes | SC-15 | Out (map) | Reject | `S/ProjectDefaultsSettings.tsx:471-496`, `K/settings.ts:1671` |
 | Default merge method | Machine: "Pull requests start with this method. Last selected reuses whatever you chose most recently on this device." Project: "Pull requests in this project start with this method." | Select: "Last selected", "Merge", "Squash and merge", "Rebase and merge". Default: Last selected (null). Reset tooltip: "Reset to last selected". | `pullRequestMergeMethod` | yes | SC-22 | Out (map) | Reject | `S/ProjectDefaultsSettings.tsx:497-550`, `C/pullRequest/pullRequestDetail.logic.ts:62-67`, `K/settings.ts:1684` |
@@ -15,7 +15,7 @@ Component: `ProjectDefaultsSettings category="source-control"` (`S/SourceControl
 ### Section "Version Control" (search id `source-control`)
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | (one for each version control system) `${item.label}`, with a status dot; Git has its icon | A summary line: "Available", "Available. ${installHint}", "Not available on this server: ${installHint}", or "Support for ${label} is coming soon." | A switch that is always off for input (aria label "${{ label }} availability"). A chevron button opens the details (aria label "Toggle ${{ label }} details"). | none (found by a scan) | no | GI-05, GI-06 | In | Add | `S/SourceControlSettings.tsx:159-266`, `:268-377`, `:600-611` |
 | (the same row for Jujutsu) with a badge "Coming Soon" | Support for ${label} is coming soon. | none | none | no | none | none | Defer. No feature row has a second version control system. | `S/SourceControlSettings.tsx:64-67`, `:312-316` |
 
@@ -28,7 +28,7 @@ Component: `ProjectDefaultsSettings category="source-control"` (`S/SourceControl
 ### Section "Source control providers"
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | (one for each host) `${item.label}`, with a status dot and a badge when not authenticated | A summary line: "Authenticated", "Signed in as ${account}" (the account is hidden until a click), "Every ${label} host is turned off.", "${label} is not authenticated on this server. Sign in or configure the ${executable} tool on the server host to enable change request features.", "Could not verify ${label}. ${detail}", "Available". | Switch with the tooltip "Offer when adding or publishing a project" (aria label "Offer ${{ label }} when adding or publishing a project"). A chevron button opens the details. | `offeredSourceControlProviders` (a record, host kind to boolean). Default: `{}`. | no | SC-01a for GitHub. SC-01b for each other host. | In for GitHub. Later for the others. | Add for GitHub. Defer for the others. | `S/SourceControlSettings.tsx:268-377`, `:612-640`, `K/settings.ts:1697` |
 | (in the details of GitHub) sign in with the GitHub app | Not signed in: "A far higher GitHub API rate limit than a personal token or gh login." Waiting: "Approve the app on GitHub to finish signing in." Signed in: "Signed in as ${account}". | Button "Sign in with GitHub" (or "Try again"). While waiting: the code, "Copy code", "Copy code & open GitHub", "Cancel", and "Waiting for approval · code expires at ${time}". Signed in: "Sign out", and the links "Install on an organization", "Manage on GitHub". | none (a credential) | no | SC-17 | Later | Defer | `S/SourceControlAppSignInSettings.tsx:172-279` |
 | (in the details) the token of the host | A token saved here is used before `${tokenEnvVar}` and the `${cliName}` login, so ${label} works without the ${cliLabel}. Give it ${tokenAccess}. For GitHub, `tokenAccess` is "read and write access to pull requests and contents". Link: "Create a token". | Input "Host", secret input "Token", buttons "Save" and "Remove". Status: "No token saved; the server uses ${{ envVar }} or the ${{ cliName }} login." or "Saved for ${{ hosts }}." | host credential settings of the host kind (read by `readHostCredentialSettings`) | no | SC-01a | In | Add | `S/SourceControlTokenSettings.tsx:36-178` |
@@ -47,7 +47,7 @@ Component: `ProjectDefaultsSettings category="source-control"` (`S/SourceControl
 Component: `IssueTrackerSettings`, `S/IssueTrackerSettings.tsx:54-518`. The section does not show when the server has no tracker.
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | (one for each tracker and each added account) `${tracker.displayName}`, with a status dot, the workspace name, and a badge "Credential rejected" when the credential fails | A summary line from `issueTrackerSummary`. | A chevron button opens the details (aria label "Toggle ${{ tracker }} details"). | none (a credential on the server) | no | IS-04 for Linear. IS-05 for Jira. | In for Linear. Later for Jira. | Add for Linear. Defer for Jira. | `S/IssueTrackerSettings.tsx:114-316` |
 | (in the details) one row for each extra field of the tracker: `${field.label}` | none | Text input with the placeholder of the field. | none (a credential) | no | IS-04, IS-05 | In for Linear | Add for Linear | `S/IssueTrackerSettings.tsx:424-454` |
 | (in the details) `${tracker.credential.label}` | "Stored on the server." and a link "Create one" when the tracker has a help URL. An error line in red when the connect fails. | Secret input. A destructive icon button (aria label "Disconnect ${{ tracker }}") when connected. | none (a credential) | no | IS-04, IS-05 | In for Linear | Add for Linear | `S/IssueTrackerSettings.tsx:239-291` |
@@ -68,7 +68,7 @@ Component: `IssueTrackerSettings`, `S/IssueTrackerSettings.tsx:54-518`. The sect
 Component: `SourceControlWritingSettingsSection`, `S/SourceControlWritingSettings.tsx:71-650`.
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Commit and pull request writing | The description follows the value. Repository conventions: "Commit messages and pull request titles and descriptions match each project's history." Conventional Commits: "Conventional Commit prefixes, with short pull request titles and descriptions." Custom instructions: "Your instructions shape commit messages and pull request titles and descriptions." | Select: "Repository conventions", "Conventional Commits", "Custom instructions". Default: Repository conventions. With "Custom instructions": a text area below the row, with the placeholder "Keep commit subjects under 60 characters. Keep pull request descriptions short and plain." | `sourceControlWritingStyle` (`mode`, `customInstructions`) | yes | MO-11a, SC-02 | In | Add | `S/SourceControlWritingSettings.tsx:49-70`, `:206-322`, `K/settings.ts:1124-1131` |
 | Review guides (beta) | Add a Guide tab to pull requests. An agent explains the changes and points out decisions that need review. | Switch. Default: off. | `reviewGuidesEnabled` | no | SC-07 | Out (map) | Reject | `S/SourceControlWritingSettings.tsx:324-339`, `K/settings.ts:1678` |
 | Review guide model | Must be a coding agent: it reads the pull request over many steps. Off uses the writer model, or Codex or Claude if that model is a text generator. | Model picker and traits picker, then a switch (aria label "Use a separate review guide model"). Default: off (null). | `reviewGuideModelSelection` | yes | SC-07 | Out (map) | Reject | `S/SourceControlWritingSettings.tsx:342-444`, `K/settings.ts:1679` |
@@ -83,4 +83,3 @@ Component: `SourceControlWritingSettingsSection`, `S/SourceControlWritingSetting
 - Cogwork change: the word "bookmark" in the writer model text is a Jujutsu word. It goes with the Jujutsu row.
 
 ---
-

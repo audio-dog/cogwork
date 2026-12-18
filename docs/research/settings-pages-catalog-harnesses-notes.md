@@ -9,7 +9,7 @@ This file lists what the build must make and the prototype does not have. The wo
 ### Checks, status and versions
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-HA-217 | The check of HA-13 behind the refresh button and on its own schedule: at the start of the daemon, each 5 minutes, on a change of the account, on request, after a turn that ends with a sign-in error or a limit, and at a reset time. | No daemon. The text is fixed. | HA-13; `PSP` |
 | SP-HA-218 | A busy state of the refresh button while a check runs, and a "Checked {time}" text that stays correct as time passes. | For cost. | `PSP` |
 | SP-HA-219 | Status state "no report yet". t3code: "Checking provider status" / "Waiting for the server to report installation and authentication details.", yellow dot. The words need "account" for "provider". | No fixture. | `PST:63-69` |
@@ -27,7 +27,7 @@ This file lists what the build must make and the prototype does not have. The wo
 ### Install and sign-in
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-HA-230 | The install row states: "Checking {name}.", "Downloading {n} MB.", "Downloading {n} MB of {total} MB." with a progress bar (aria-label "{name} download"), "Extracting {name}.", "{size} MB download.". | The install is instant. | `PSS:154-173`, `:250-259` |
 | SP-HA-231 | The install buttons "Retry installation", "Update {name}", "Cancel installation", and the errors "Provider setup failed. Try again." and "Retry setup status" (Cogwork words needed). | For cost. | `PSS:187-197`, `:284-313`, `:356-367` |
 | SP-HA-232 | Custom binary states: "The configured {name} binary is unavailable." and "The configured {name} binary has not been checked.". No install possible: "Automatic installation unavailable. Set a binary path or use another environment." (without the words on an environment). | The path is not checked. | `PSS:167-170`, `:234-236` |
@@ -45,7 +45,7 @@ This file lists what the build must make and the prototype does not have. The wo
 ### The expiry and the usage (HA-14 to HA-20)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-HA-243 | The end date from each Harness that reports one, and the 7 day rule on the real clock. | The date and "today" are fixed. | HA-14 |
 | SP-HA-244 | **Conflict; the decision wins.** At the end date the account is signed out (HA-14): the status is "Signed out" with the yellow dot, the expiry line and "Sign in again" go, and the start button of the row "Account" is "Sign in". The prototype keeps "Authenticated" and the expiry line also after the date. Do not copy the prototype here. | No clock. | HA-14 |
 | SP-HA-245 | The same expiry text with "Sign in again" in the model picker, and one notification when a Workflow that is on selects the account. | Not on this page. | HA-14 |
@@ -58,7 +58,7 @@ This file lists what the build must make and the prototype does not have. The wo
 ### The record, the list and the dialog
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-HA-251 | The record in the Control store, and each secret in the Credential store (HA-04). A save failure shows a message: t3code toast "Could not update provider instance" (Cogwork words needed). | Page state only. | HA-04; `PSP:857-866` |
 | SP-HA-252 | The switch of each account as the setting `harnesses.accounts.<id>.enabled`, also for an account that a person adds. | The frame has a fixed list of definitions. | SET-06 |
 | SP-HA-253 | What a delete removes: the record, the secrets, the folder that Cogwork made (not a folder of the person), and each value of the switch on the machine and in each Project. | Page state only. | HA-04, HA-07 |

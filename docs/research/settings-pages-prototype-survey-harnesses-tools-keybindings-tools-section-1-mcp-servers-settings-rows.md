@@ -1,7 +1,7 @@
 #### Settings rows
 
 | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | "MCP servers" (section title; each server is one table row) | none | List of servers. Each row has a name with an icon, the address or command, a status note, and actions. Default: empty list. | `mcpServers` | No in this page: "MCP servers apply to the whole environment. Select All projects to change them." Yes in the file and for an agent: `projectSettingsOverrides.<project id>.mcpServers` [S][D] | MS-07 (MS-02 for the Project part) | In | Add | `Tools:130-155`; `con/settings:1726`; `con/settings:1277`, `1321` |
 | No row. A server has an on and off value. The page has no switch for it. The page shows only the status "Turned off". | Status tooltip: "Turned off in settings." | No control in the UI. The file holds `"enabled": false`. Default: on. | `mcpServers.<name>.enabled` | Yes in the file: an entry with only `"enabled"` switches a server for the project [D] | MS-07, MS-02 | In | Add (a switch is a Cogwork addition; see "Most uncertain") | `con/agentTools:107-110`; `Tools:723-727`; `form.logic:225`; `docs/user/tools.md:73`, `108-109` |
 | "Sign in" / "Sign out" (button on a server row) | none | Button. "Sign in" opens the sign-in dialog. "Sign out" removes the sign-in that T3 Code holds. | none (the sign-in is not a setting) | No | MS-09 | Later | Defer | `Tools:476-497`; `con/provider:85-116` |
@@ -20,4 +20,3 @@
 | "Client secret" (Manual only) | none | Password input. Placeholder "Only if the client has one". When a secret is saved, the placeholder is "Saved. Type to replace it." | `transport.oauth.clientSecret` | n/a | MS-07 | In | Add | `Dialog:348-363` |
 | "Issuer, if not the server's own" (Manual only) | none | Text input. Placeholder "https://". | `transport.oauth.issuer` | n/a | MS-07 | In | Add | `Dialog:364-379` |
 | "Token endpoint, if not on the issuer's address" (Manual only) | none | Text input. Placeholder "https://". | `transport.oauth.tokenEndpoint` | n/a | MS-07 | In | Add | `Dialog:380-395` |
-

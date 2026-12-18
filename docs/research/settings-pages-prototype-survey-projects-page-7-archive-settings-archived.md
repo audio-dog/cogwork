@@ -5,7 +5,7 @@ Panel: `ArchivedThreadsPanel`, `S/ArchivedThreadsPanel.tsx:87-377`. The navigati
 ### Section "Archived threads" (empty or loading), or one section for each Project
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | "No archived threads", "Loading archived threads" or "Could not load archived threads", with an archive icon or a spinner | "Archived threads will appear here.", "Checking connected environments.", or the error text. | none | none | no | TH-17 | In | Add | `S/ArchivedThreadsPanel.tsx:322-348` |
 | (one for each thread) `${thread.title}` | "Archived ${relative time} · Created ${relative time}". With many environments, the label of the environment and " · " come first. | Two icon buttons with tooltips: "Unarchive" and "Delete" (aria labels "Unarchive ${{ title }}", "Delete ${{ title }}"). A context menu on the row has the same two actions. | none (thread record) | not a setting | TH-17, TH-18 | In | Add | `S/ArchivedThreadsPanel.tsx:32-47`, `:240-317` |
 
@@ -16,4 +16,3 @@ Panel: `ArchivedThreadsPanel`, `S/ArchivedThreadsPanel.tsx:87-377`. The navigati
 - Cogwork change: GC-30. A delete of the last thread of a worktree folder asks "Delete the worktree too?". The delete button on this page follows that rule.
 
 ---
-

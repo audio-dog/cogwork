@@ -10,4 +10,3 @@
 - A locked control is dimmed (50 % opacity) and inert. `apps/web/src/components/ManagedPolicy.tsx:11-37`
 
 Cogwork change: the banner "The MCP gateway is off…" has no use while MS-09 is Later. The managed policy is a multi-user feature and is out of scope.
-

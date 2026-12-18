@@ -14,30 +14,26 @@ export interface SettingsSearchItem {
 const definitionItems = (page: SettingsPageId, sectionId: string, sectionTitle: string) =>
   settingDefinitions
     .filter((definition) => definition.page === page && definition.section === sectionId)
-    .map(
-      (definition): SettingsSearchItem => ({
-        id: settingRowId(definition.key),
-        targetId: definition.searchTargetId ?? settingRowId(definition.key),
-        title: definition.title,
-        page,
-        sectionTitle,
-        searchTerms: [definition.key, definition.searchTerms ?? ""],
-      }),
-    );
+    .map((definition): SettingsSearchItem => ({
+      id: settingRowId(definition.key),
+      targetId: definition.searchTargetId ?? settingRowId(definition.key),
+      title: definition.title,
+      page,
+      sectionTitle,
+      searchTerms: [definition.key, definition.searchTerms ?? ""],
+    }));
 
 export const settingsSearchItems: ReadonlyArray<SettingsSearchItem> = settingsPageIds.flatMap((page) =>
   settingsPages[page].sections.flatMap((section) => [
     ...definitionItems(page, section.id, section.title),
-    ...(section.customTargets ?? []).map(
-      (target): SettingsSearchItem => ({
-        id: target.id,
-        targetId: target.id,
-        title: target.title,
-        page,
-        sectionTitle: section.title,
-        searchTerms: [target.searchTerms ?? ""],
-      }),
-    ),
+    ...(section.customTargets ?? []).map((target): SettingsSearchItem => ({
+      id: target.id,
+      targetId: target.id,
+      title: target.title,
+      page,
+      sectionTitle: section.title,
+      searchTerms: [target.searchTerms ?? ""],
+    })),
   ]),
 );
 

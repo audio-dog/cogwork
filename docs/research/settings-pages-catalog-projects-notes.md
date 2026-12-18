@@ -7,7 +7,7 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-PR-227 | The page has no section "Checkouts" and no "Grouping rule". | PJ-15 is Out. |
 | SP-PR-228 | The words "this checkout" are "this project" in the import menu and in the row for a Project file that does not parse. "checkouts" is "repositories" in the text SP-PR-5. | Cogwork has no list of checkouts on this page. |
 | SP-PR-229 | "this project's machine" and "this environment's machine" are "this machine" (the dialog "Add folder", the section text of "Worktree layout", the approval prompt). | Cogwork has one machine. |
@@ -32,7 +32,7 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Section "Checkouts": "Grouping rule" and "Remove" of a checkout, with the toast "Could not save grouping rule" | Reject | PJ-15 |
 | Actions: the row "Different actions across checkouts" | Reject | PJ-15 |
 | Worktree layout: the badge "Off" and the policy text | Reject | ST-13 |
@@ -50,7 +50,7 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q224 | What is the label of the ignore switch, and where does its source mark go? | A small label "Ignore" at the left of the switch. The source mark is gone (SP-D1). The reset button is after the name and the badge of the Repository. |
 | SP-Q225 | Where is a change of the ignore switch stored? | For the Project, in the settings of the Project. The machine level never has a value, because the section shows only with a Project selected. |
 | SP-Q226 | Does the Project folder show as a Repository row with an ignore switch? | No. It is the header row "Project folder", with "Add folder". |
@@ -76,7 +76,7 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q234 | What does "Open" of "Import projects and their threads" open? | Nothing. Cogwork has no `/welcome` page in the prototype. |
 | SP-PR-248 | "Archive" hides a Project from the Project pickers. Does the Project picker of Settings still list an archived Project, so that a person can open it and press "Unarchive"? | The prototype picker lists all Projects. |
 

@@ -7,7 +7,7 @@ This file has the editor sections "Runtime" and "Environment". The words and sho
 Runtime fields for each Harness, in the order of the editor:
 
 | Harness | Fields in the editor | Fields in the step "Config" of the dialog "Add account" |
-|---|---|---|
+| --- | --- | --- |
 | Codex | "Binary path", "CODEX_HOME path", "Launch arguments" | "Binary path", "Launch arguments" |
 | Claude | "Binary path", "CLAUDE_CONFIG_DIR path", "Auto-compact after", "Compact idle threads", "Launch arguments" | "Binary path", "Auto-compact after", "Compact idle threads", "Launch arguments" |
 | Cursor | none; the section "Runtime" does not show | "Cursor API key" only |
@@ -17,7 +17,7 @@ Runtime fields for each Harness, in the order of the editor:
 ### Editor: section "Runtime" (Codex and Claude)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-120 | Section heading | "Runtime" | The section shows only for Codex and Claude. | Page | PS-06 | `PIC` (editor) | W |
 | SP-HA-121 | Text field of a runtime row: common behaviour | none | The row title is the label of the field. Height 1.75rem, 14rem wide when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text means "use the default". A value that is not empty makes the reset button of the header show (first account). | Record | PS-06 | `PSF` (runtime) | W |
 | SP-HA-122 | Row "Binary path", Codex | "Binary path" / "Path to the Codex binary used by this account." / placeholder "codex" | A value makes the note of the row "Runtime" in "Setup" show, and hides "Install Codex". | Record: binary path | PS-06, HA-04 | `PSF`, `packages/contracts/src/settings.ts` (data) | W; the path is not checked. |
@@ -26,7 +26,7 @@ Runtime fields for each Harness, in the order of the editor:
 | SP-HA-125 | Row "CLAUDE_CONFIG_DIR path" (Claude) | "CLAUDE_CONFIG_DIR path" / "Custom Claude home and config directory. Keeps .claude.json and .claude separate." / placeholder "~/.claude" for the first account; "~/.cogwork/harness-accounts/{id}" for each other account. Fixture: "~/.cogwork/harness-accounts/claude-work" | As the Codex folder row. | Record: folder | PS-06, HA-06, HA-07 | `PSF` (data, runtime) | W; no effect. |
 | SP-HA-126 | Row "Auto-compact after" (Claude) | "Auto-compact after" / "Compact after 100,000 to 1,000,000 tokens. Leave empty to use Claude's default." / placeholder "e.g. 300000" | Valid: empty, or a whole number from 100000 to 1000000. | Record | PS-10a | `PSF` (data) | W |
 | SP-HA-127 | Error text of "Auto-compact after" | "Enter a valid value. It was not saved." | Shows below the field, red, 0.6875rem, when the field loses focus with a value that is not valid. The field is marked `aria-invalid`. The text that the person typed stays in the field, and the saved value does not change. The error goes when the field loses focus with a valid value. | Page | PS-10a | `PSF` (runtime) | W |
-| SP-HA-128 | Row "Compact idle threads" (Claude): title and description | "Compact idle threads" / "When to compact an idle thread over 200,000 tokens: after you return, or never. Overrides the default in Harnesses > Advanced." | | Record | PS-10a | `PSF` (data) | W |
+| SP-HA-128 | Row "Compact idle threads" (Claude): title and description | "Compact idle threads" / "When to compact an idle thread over 200,000 tokens: after you return, or never. Overrides the default in Harnesses > Advanced." |  | Record | PS-10a | `PSF` (data) | W |
 | SP-HA-129 | Select of "Compact idle threads" | aria-label "Compact idle threads"; options "Use default", "When you return", "Never" | Small. Default "Use default" (the empty value). It saves on selection. The menu opens with its left edge at the left edge of the select. "When you return" or "Never" counts as a saved field for the reset button. | Record | PS-10a | `PSF` (runtime, data) | W; no effect. |
 | SP-HA-130 | Row "Launch arguments", Codex | "Launch arguments" / "Additional CLI arguments passed to codex app-server on session start." / no placeholder | One text for all arguments. | Record: launch arguments | PS-06, HA-04 | `PSF` (data) | W; no effect. |
 | SP-HA-131 | Row "Launch arguments", Claude | "Launch arguments" / "Additional CLI arguments passed on session start." / no placeholder | One text for all arguments. | Record: launch arguments | PS-06, HA-04 | `PSF` (data) | W; no effect. |
@@ -36,8 +36,8 @@ Runtime fields for each Harness, in the order of the editor:
 The section shows for each Harness, also for Cursor.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
-| SP-HA-132 | Section heading | "Environment" | | Page | PS-06 | `PIC` (editor) | W |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SP-HA-132 | Section heading | "Environment" |  | Page | PS-06 | `PIC` (editor) | W |
 | SP-HA-133 | Row title and description | "Variables" / "API keys, base URLs, and other per-account CLI settings." | The boxes of the variables show below the row, full width. | Record: environment variables | PS-06, SE-04, HA-04 | `PIC` ("per-instance") (runtime) | W |
 | SP-HA-134 | Button "Add variable" | "Add variable" | Outline, small, with a plus icon. It adds an empty box at the end. A new variable is sensitive. | Record | PS-06 | `PIC` (runtime) | W |
 | SP-HA-135 | Variable box | none | A box with a border and round corners, 0.5rem padding. Line 1: the name field and the remove button. Line 2: the value field and the lock button. The boxes have 0.5rem between them. | Page | PS-06 | `PIC` (runtime) | W |

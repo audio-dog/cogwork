@@ -7,7 +7,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 1. Navigation
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `commandPalette.toggle` | "Command Palette: Toggle" | Navigation | `mod+k` | `!terminalFocus` | ST-04 | In | Add |
 | `editor.openFavorite` | "Editor: Open Favorite" | Navigation | `mod+o` | (none) | GI-15 | In | Add |
 | `filePicker.toggle` | "File Picker: Toggle" | Navigation | `mod+p` | `!terminalFocus` | DI-06 | In | Add |
@@ -23,7 +23,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 2. Threads
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `chat.find` | "Chat: Find" | Threads | `mod+f` | `!terminalFocus && !previewFocus` | SH-02 | In | Add |
 | `chat.new` | "Chat: New" | Threads | `mod+n`; `mod+shift+o` (two rows) | `!terminalFocus` (each) | TH-01 | In | Add |
 | `chat.newLocal` | "Chat: New Local" | Threads | `mod+shift+n` | `!terminalFocus` | TH-01, GI-01 (inf.) | In | Add |
@@ -47,7 +47,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 3. Composer
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `composer.branch` | "Composer: Branch" | Composer | `mod+shift+g` | `!terminalFocus` | GI-02 | In | Add |
 | `composer.cycleHost` | "Composer: Cycle Host" | Composer | none (no row) | — | RM-04 | Out (map) | Reject |
 | `composer.decreaseEffort` | "Composer: Decrease Effort" | Composer | none (no row) | — | MO-03 | In | Add |
@@ -74,7 +74,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 4. Terminal
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `terminal.close` | "Terminal: Close" | Terminal | `mod+w` | `terminalFocus` | TE-01 | In | Add |
 | `terminal.new` | "Terminal: New" | Terminal | `mod+n` | `terminalFocus` | TE-01 | In | Add |
 | `terminal.next` | "Terminal: Next" | Terminal | `cmd+shift+]`; `ctrl+alt+]` (two rows) | `terminalFocus && isMac`; `terminalFocus && !isMac` | TE-01 | In | Add |
@@ -88,7 +88,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 5. Preview & diff
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `diff.toggle` | "Diff: Toggle" | Preview & diff | `mod+d` | `!terminalFocus` | DI-01 | In | Add |
 | `preview.find` | "Preview: Find on Page" | Preview & diff | `mod+f` | `previewFocus` | BR-01 | Later | Defer |
 | `preview.focusUrl` | "Preview: Focus URL" | Preview & diff | `mod+l` | `previewFocus` | BR-01 | Later | Defer |
@@ -103,7 +103,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 6. Appearance
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `appearance.cycle` | "Appearance: Cycle" | Appearance | `mod+alt+shift+a` | `!terminalFocus` | ST-06 | In | Add |
 | `theme.select` | "Theme: Select" | Appearance | `mod+alt+a` | `!terminalFocus` | ST-06 | In | Add |
 | `themeEditor.toggle` | "Theme Editor: Toggle" | Appearance | `mod+alt+shift+t` | (none) | ST-07 | In | Add |
@@ -111,7 +111,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 7. Project scripts
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `script.{id}.run` (pattern) | "Run Script: {name}" | Project scripts | none | (none) | PJ-08 | In | Add |
 
 - Cogwork change: PJ-08, PF-09. The Cogwork word is "Project action". The group title "Project scripts", the label "Run Script: {name}", the badge "Project" and the id prefix `script.` use the t3code word.
@@ -119,7 +119,7 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 #### 8. Other
 
 | Command id | Label (exact) | Group | Default key(s) | when | Feature ID | Answer | Proposal |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | `threadPanel.toggle` | "Thread Panel: Toggle" | Other | `mod+shift+b` | `!terminalFocus` | TH-24 | In | Add |
 | `usage.open` | "Usage: Toggle" | Other | `mod+u` | `!terminalFocus` | US-01 | In | Add |
 | `usage.cost` | "Usage: Cost" | Other | `c` | `usagePageOpen` | US-01 | In | Add |
@@ -136,4 +136,3 @@ The feature IDs come from section 6 of `feature-inventory-audit/settings.md`. Th
 - `threadPanel.toggle` is in "Other" because the prefix `threadPanel` is in no group list. `rightPanel` is in "Navigation". [S] `KL:265-301`.
 - The source comment gives the reason for `mod+f6`: "Some browsers keep plain F6 for their own toolbars". [S] `sh/kb:65`. A desktop app does not need the second row.
 - Cogwork change: D1. The labels "Focus Next Workspace Area" and "Focus Previous Workspace Area" use the word "Workspace", which Project replaced. The Cogwork words are not decided.
-

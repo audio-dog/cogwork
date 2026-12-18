@@ -32,7 +32,7 @@ This file has the page frame, the layout, the header of the section "Accounts", 
 The prototype has four accounts with fixed data. The date of the fixture is 2026-12-17.
 
 | Fixture | What the prototype shows | Product state |
-|---|---|---|
+| --- | --- | --- |
 | Codex: `updateVersion` "0.180.0" | "Update all", the advisory icon, "Install v0.180.0" | The daemon found a newer CLI version for the Harness (PS-07, ST-14a). |
 | Codex: usage "No usage left until 14:05" for "All models" | A usage line in the list and in the editor | Usage state "no usage left until a time" for each model of the account (HA-18, HA-19). |
 | Claude: usage "Has usage"; Claude Haiku 4.5 hidden | "Has usage"; one model in "Hidden from picker" | Usage state "has usage"; a person hid one model. |
@@ -49,7 +49,7 @@ The prototype has four accounts with fixed data. The date of the fixture is 2026
 ### Page frame
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-1 | Sidebar entry of the page, in the group "Agents", first entry (SP-FR-26) | "Harnesses" | Robot icon. The order in the group is Harnesses, Tools, Threads. | Page | PS-01 | t3code "Providers" (`settings-prototype-pages.ts`) | W |
 | SP-HA-2 | Page heading (h1) (SP-FR-64) | "Harnesses" | The page has no header bar (SP-D8). The button "Restore machine defaults" does not show on this page. | Page | SP-D8 | Cogwork (frame) | W |
 | SP-HA-3 | Sentence with the Project picker, below the heading (SP-FR-67, SP-FR-70 to SP-FR-75) | "Applying settings for" + the picker ("All projects", then each Project) | The selection changes three things on this page: the value that each account switch shows and writes; the reset button of each switch; the two rows of "Advanced" become read-only. Nothing else changes: the record of an account is for the machine. | Page | SET-06, SP-D15 | `PSP` (`settings-prototype-project-selector.tsx`) | W |
@@ -59,7 +59,7 @@ The prototype has four accounts with fixed data. The date of the fixture is 2026
 ### Section "Accounts": layout
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-6 | Section card | none | One card with a border and round corners (0.75rem). It holds the list and the editor. The page content has a maximum width of 56rem. | Page | PS-01 | `PSP` (page) | W |
 | SP-HA-7 | Two-column layout | none | From a width of 48rem of the page content (a container query, not the window width): a grid with the list (17rem) and the editor (the rest). The height is the smaller of 44rem and the window height minus 11rem, and not less than 32rem. Each column scrolls on its own. The list has a border on its right side. | Page | PS-01, PS-05 | `PSP` (page) | W |
 | SP-HA-8 | One-column layout | none | Below 48rem: the list is above the editor, with a border below the list. The card has no fixed height, and the page scrolls. A selection does not scroll to the editor. | Page | PS-01 | `PSP` (page) | W |
@@ -69,7 +69,7 @@ The prototype has four accounts with fixed data. The date of the fixture is 2026
 ### Section "Accounts": header
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-11 | Section heading (h2) (SP-FR-76, SP-FR-78, SP-FR-79) | "Accounts" | The section is a search target with the id `harness-accounts`. | Page | HA-01 | `PSP` ("Providers") (page) | W |
 | SP-HA-12 | Icon button next to the heading | aria-label "Add account"; tooltip "Add account" | A small ghost button with a plus icon. It opens the dialog "Add account". The tooltip is above the button. | Page | PS-05, HA-01 | `PSP` (page) | W |
 | SP-HA-13 | Button "Update all", right side of the header | "Update all" | A small ghost text button. It shows only when one or more accounts have an update. A click updates each of them, and the button goes. | Live | PS-07, ST-14a | `ProviderUpdatesAction.tsx` (page) | S: the version changes at once. The build must run the update of each Harness CLI, show progress, and show a failure. |

@@ -5,7 +5,7 @@ Final. The maintainer accepted the prototype on 2026-12-18. Primary source: bran
 This catalog has nine files:
 
 | File | Content |
-|---|---|
+| --- | --- |
 | `settings-pages-catalog-keybindings.md` (this file) | Words, the page header, the toolbar, the page states, the groups |
 | `settings-pages-catalog-keybindings-rows.md` | A row, the key at rest, recording a key, the draft, the row menu, the "Unassigned" row, the conflict warning |
 | `settings-pages-catalog-keybindings-when.md` | The "When" line and the "When" editor |
@@ -52,7 +52,7 @@ Facts for the full page:
 ### Page header
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-1 | Page title, heading level 1, at the top of the main view (SP-FR-64; sidebar entry SP-FR-25) | "Keybindings" | Large semibold text, one line, truncated. The main view has no header bar and no breadcrumb (SP-D8). The page has no description line. | NS-view | ST-03, SP-D8 | `SS:110` (`settings-prototype-layout.tsx:277-293`) | W |
 | SP-KB-2 | Sentence below the title (SP-FR-67) | "Applying settings for" | Muted small text. The Project picker (SP-KB-3) follows it on the same line. The line wraps when narrow. | NS-view | SP-D2, SP-D15 | `SSS:107` (`settings-prototype-project-selector.tsx:58-69`) | W |
 | SP-KB-3 | Project picker: a small outline button after the sentence (SP-FR-70) | "All projects", or the name of the Project. aria-label: "Project scope: All projects" or "Project scope: {name}" | A folder icon shows before a Project name, not before "All projects". A chevron shows after the label. The label truncates; the button is at most 18 rem wide. Default: "All projects". The choice is the same choice that the other pages with a picker use (SP-FR-75). | NS-view | SP-D2, SP-D15 | `SSS` (`settings-prototype-project-selector.tsx:19-56`) | W |
@@ -65,7 +65,7 @@ Facts for the full page:
 The toolbar is one card with one line: the search field, then "Add keybinding", then the file button. The card has no title.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-7 | Search field with a search icon at its start. Component: `InputGroup` of `@cogwork/ui` (SP-D5) | Placeholder and aria-label: "Search keybindings" | Role `searchbox`. On a narrow page it takes the full line and the buttons go below it. On a wide page it takes the space that the buttons leave. It filters the rows while the person types; the list updates as a deferred value, so typing stays fast. The "New keybinding" row is not filtered. | NS-view | ST-03, SP-D5 | `KS:120-158` (`P:36-63`) | W |
 | SP-KB-8 | Search: the matching rule | — | A row matches when the query is in one of six texts of the row: the command id; the label; the key text (`Mod+K`); the key label of this system ("⌘ K" on macOS, "Ctrl+K" on other systems); the `when` text; the source word ("Default", "Custom" or "Project"). The full query must be in one text: the query is not split into words. The match ignores case and accents, and it ignores spaces at the two ends of the query. An "Unassigned" row has the `when` text `false` and the key text of its default. A group with no match does not show. | NS-view | ST-03 | `KL:395-428` (`RS:228-251`) | W |
 | SP-KB-9 | Search: the Escape key, with text in the field | — | Escape with no modifier clears the text. The key event stops there: no other handler of the app gets it, so Settings does not close. | NS-view | ST-03 | `KS:143-151` (`P:48-57`) | W |
@@ -78,7 +78,7 @@ The toolbar is one card with one line: the search field, then "Add keybinding", 
 ### Page states
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-15 | Loading state: two skeleton blocks in place of the groups | No words | Each block is a short bar (the place of a group title) above a tall rounded block (24 rem, then 18 rem). The blocks are hidden from a screen reader. In the prototype they show for the first paint only, because the list renders as a deferred value. The toolbar and the "New keybinding" row show during this state. | NS-view | ST-03 | `KS:1460-1473` (`P:65-78`, `:160`) | W |
 | SP-KB-16 | Empty state of the search: one card in place of the groups | "No keybindings match your search." | Shows when the search gives no row. Component: `Empty` of `@cogwork/ui`. | NS-view | ST-03, SP-D5 | `KS:1768-1772` (`P:99-109`) | W |
 | SP-KB-17 | Layout of the page | — | One column, at most 56 rem wide, in the centre of the main view. The main view scrolls; the sidebar does not. Order: header, the problems banner of the frame (SP-FR-144, SP-D16; when a file has a problem), toolbar, status line, "New keybinding" row, groups. | NS-view | SP-D8 | Cogwork (`settings-prototype-layout.tsx:295-305`) | W |
@@ -88,7 +88,7 @@ The toolbar is one card with one line: the search field, then "Add keybinding", 
 A group is a section: a title (heading level 2) above one card that holds the rows of the group, with a line between two rows.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-18 | Group 1 | "Navigation" | Commands whose id starts with `navigation.`, `sidebar.`, `rightPanel.`, `commandPalette.`, `filePicker.`, `projectSearch.` or `editor.`. | NS-list | ST-03 | `KL:265-317` (`D:225-241`) | W |
 | SP-KB-19 | Group 2 | "Threads" | Prefixes `thread.`, `chat.`, `pullRequest.`. | NS-list | ST-03 | same | W |
 | SP-KB-20 | Group 3 | "Composer" | Prefixes `composer.`, `modelPicker.`. | NS-list | ST-03 | same | W |

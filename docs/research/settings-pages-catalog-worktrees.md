@@ -23,20 +23,20 @@ This file has the page facts and the sections "Creation" and "Branches". The oth
 
 The order of the sources of a value, from low to high: the default, the machine Settings file, the Project file, the value that a person set for the Project in the app (ADR 0062).
 
-| Key | Default | Scope |
-|---|---|---|
-| `worktrees.location` | `""` | machine |
-| `worktrees.startFromRemote` | `true` | machine+Project+Project file |
-| `worktrees.submodules` | `"recursive"` | machine+Project+Project file |
-| `worktrees.branchNaming` | `"static"` | machine+Project+Project file |
-| `worktrees.branchPrefix` | `"cogwork"` | machine+Project+Project file |
-| `worktrees.branchInstructions` | `""` | machine+Project+Project file |
-| `worktrees.cleanup.onThreadDelete` | `false` | machine+Project |
-| `worktrees.cleanup.onMerge` | `true` | machine+Project |
-| `worktrees.cleanup.afterDays` | `30` | machine+Project |
-| `worktrees.cleanup.settledAfterDays` | `null` | machine+Project |
-| `worktrees.cleanup.unchanged` | `false` | machine+Project |
-| `worktrees.cleanup.keepWhen` | `"uncommitted-changes"` | machine+Project |
+| Key                                  | Default                 | Scope                        |
+| ------------------------------------ | ----------------------- | ---------------------------- |
+| `worktrees.location`                 | `""`                    | machine                      |
+| `worktrees.startFromRemote`          | `true`                  | machine+Project+Project file |
+| `worktrees.submodules`               | `"recursive"`           | machine+Project+Project file |
+| `worktrees.branchNaming`             | `"static"`              | machine+Project+Project file |
+| `worktrees.branchPrefix`             | `"cogwork"`             | machine+Project+Project file |
+| `worktrees.branchInstructions`       | `""`                    | machine+Project+Project file |
+| `worktrees.cleanup.onThreadDelete`   | `false`                 | machine+Project              |
+| `worktrees.cleanup.onMerge`          | `true`                  | machine+Project              |
+| `worktrees.cleanup.afterDays`        | `30`                    | machine+Project              |
+| `worktrees.cleanup.settledAfterDays` | `null`                  | machine+Project              |
+| `worktrees.cleanup.unchanged`        | `false`                 | machine+Project              |
+| `worktrees.cleanup.keepWhen`         | `"uncommitted-changes"` | machine+Project              |
 
 The part "Project file" is decided only for `worktrees.submodules` (PF-05). For the other four keys it is open: SP-WT-101.
 
@@ -57,14 +57,14 @@ A row with a key is a shared row part (`settings-prototype-row.tsx`, `settings-p
 ### Page
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-WT-1 | Page entry in the settings sidebar, and the page heading (h1) | "Worktrees" | The entry is the last of the sidebar group "Code", after "Source control & issues". Its icon is a node tree. The heading is the first line of the page (SP-D8). Three sections in this order: "Creation", "Branches", "Cleanup". | not a setting: a page | ST-01, SP-D8 | `settings/WorktreesSettings.tsx` (`settings-prototype-pages.ts`, `worktrees.tsx`) | W |
 | SP-WT-2 | Project picker sentence below the heading | "Applying settings for", then a button with "All projects" or the name of a Project | The page shows the sentence. Each row of the page is a setting, except "Delete now" and "Last run" (SP-WT-35 to SP-WT-47), which are the same at each level. | not a setting: the selected level | PJ-10, SET-18, SP-D15 | `settings/SettingsScopeSentence.tsx` (`settings-prototype-project-selector.tsx`) | W |
 
 ### Creation
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-WT-3 | Section heading | "Creation" | Section id `worktree-creation`. The card has "Worktree location", "Start from remote", then the fold "Advanced". | not a setting | GI-08, GI-16 | `settings/WorktreesSettings.tsx` (`worktrees-data.ts`) | W |
 | SP-WT-4 | Row "Worktree location" | Title: "Worktree location". Description: "Folder where new worktrees are created, on any drive, such as D:\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Cogwork Data folder." | The first row. Hidden search words: "worktree location folder directory path drive external disk". | `worktrees.location`, default `""`, machine | GI-08, GC-10 | `settings/StorageSettings.tsx` (`worktrees-data.ts`) | W |
 | SP-WT-5 | Text field of "Worktree location" | Aria label: "Worktree location". Placeholder: "Default". | A text field (see "Text field" above). An empty text means the default place in the Data folder. The prototype does no check of the path. | the same key | GI-08, GC-10 | `settings/StorageSettings.tsx` (`settings-prototype-row.tsx` `TextControl`) | W |
@@ -78,16 +78,16 @@ A row with a key is a shared row part (`settings-prototype-row.tsx`, `settings-p
 
 The section has one row that always shows ("Worktree branch naming"), and one row below it that depends on the value.
 
-| Value of "Worktree branch naming" | Row below it | Extra text |
-|---|---|---|
-| "Static prefix" (default) | "Branch prefix" (SP-WT-15) | none |
-| "Semantic prefix" | none | the status line SP-WT-14 |
-| "Custom instructions" | "Branch naming instructions" (SP-WT-18) | none |
+| Value of "Worktree branch naming" | Row below it                            | Extra text               |
+| --------------------------------- | --------------------------------------- | ------------------------ |
+| "Static prefix" (default)         | "Branch prefix" (SP-WT-15)              | none                     |
+| "Semantic prefix"                 | none                                    | the status line SP-WT-14 |
+| "Custom instructions"             | "Branch naming instructions" (SP-WT-18) | none                     |
 
 The value is the value that applies at the selected level. Fixture: for the Project "cogwork" the Project file gives "Semantic prefix"; for "billing-api" it gives "Custom instructions".
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-WT-11 | Section heading | "Branches" | Section id `worktree-branches`. | not a setting | GI-04 | `settings/BranchNamingSettings.tsx` (`worktrees-data.ts`) | W |
 | SP-WT-12 | Row "Worktree branch naming" | Title: "Worktree branch naming". Description: "Choose how new worktree branches are named from your first message." | The first row of the section. Hidden search words: "static semantic prefix custom prompt instructions feat fix refactor chore". | `worktrees.branchNaming`, default `"static"`, machine+Project+Project file | GI-04, GC-14, SET-01 | `settings/BranchNamingSettings.tsx` (`worktrees.tsx` `BranchNamingRows`) | W |
 | SP-WT-13 | Select of "Worktree branch naming" | Aria label: "Worktree branch naming". Options: "Static prefix", "Semantic prefix", "Custom instructions". | Values: `"static"`, `"semantic"`, `"custom"`. A pick changes the row below at once (see the table above). The values of the hidden rows stay saved. | the same key | GI-04 | `settings/BranchNamingSettings.tsx` (`settings-prototype-row.tsx`) | W |

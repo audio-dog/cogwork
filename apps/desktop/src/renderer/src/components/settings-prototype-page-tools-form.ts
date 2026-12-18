@@ -74,7 +74,14 @@ export function draftOf(name: string, transport?: McpTransport): McpServerDraft 
 
 export const keepsSavedValue = (variable: McpVariableDraft) => variable.saved && variable.value.length === 0;
 
-export type McpDraftProblemField = "name" | "command" | "url" | "clientId" | "issuer" | "tokenEndpoint" | "variable";
+export type McpDraftProblemField =
+  | "name"
+  | "command"
+  | "url"
+  | "clientId"
+  | "issuer"
+  | "tokenEndpoint"
+  | "variable";
 
 export interface McpDraftProblem {
   readonly field: McpDraftProblemField;
@@ -115,11 +122,14 @@ const variableReasons: ReadonlyArray<{
   {
     reason: "duplicate",
     fails: (draft, variable, index) =>
-      draft.variables.slice(0, index).some((earlier) => variableKey(draft, earlier) === variableKey(draft, variable)),
+      draft.variables
+        .slice(0, index)
+        .some((earlier) => variableKey(draft, earlier) === variableKey(draft, variable)),
   },
   {
     reason: "value",
-    fails: (_draft, variable) => variable.value.length === 0 && variable.sensitive && !keepsSavedValue(variable),
+    fails: (_draft, variable) =>
+      variable.value.length === 0 && variable.sensitive && !keepsSavedValue(variable),
   },
 ];
 
@@ -135,8 +145,11 @@ const draftChecks: ReadonlyArray<DraftCheck> = [
   (draft) => (isServerName(draft.name.trim()) ? undefined : { field: "name", reason: "invalid" }),
   (draft, taken) => (taken.has(draft.name.trim()) ? { field: "name", reason: "taken" } : undefined),
   (draft) =>
-    draft.kind === "stdio" && draft.command.trim().length === 0 ? { field: "command", reason: "missing" } : undefined,
-  (draft) => (draft.kind === "http" && draft.url.trim().length === 0 ? { field: "url", reason: "missing" } : undefined),
+    draft.kind === "stdio" && draft.command.trim().length === 0
+      ? { field: "command", reason: "missing" }
+      : undefined,
+  (draft) =>
+    draft.kind === "http" && draft.url.trim().length === 0 ? { field: "url", reason: "missing" } : undefined,
   (draft) => {
     const url = draft.url.trim();
     const isBad = draft.kind === "http" && !startsWithReference(url) && !isHttpUrl(url);
@@ -168,7 +181,8 @@ const problemMessages: Readonly<Record<string, string>> = {
   "variable:value": "Enter a value, or remove it.",
 };
 
-export const problemMessage = (problem: McpDraftProblem) => problemMessages[`${problem.field}:${problem.reason}`];
+export const problemMessage = (problem: McpDraftProblem) =>
+  problemMessages[`${problem.field}:${problem.reason}`];
 
 const savedVariableOf = (variable: McpVariableDraft): McpVariable => {
   const name = variable.name.trim();

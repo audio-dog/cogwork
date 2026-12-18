@@ -1,7 +1,7 @@
 ### Section "Project" (the title is hidden)
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Name | The shared name for this project group in the sidebar and thread lists. | Text input, aria label "Project name". | none (Project record, `title`) | not a setting | PJ-14 | In | Add | `S/ProjectSettingsPanel.tsx:564-603` |
 | Project icon | The current icon: `${name} · ${color}` for an icon, `${text} · ${color}` for a monogram, the emoji, the icon file path, or "Automatic". | Two buttons: "Choose icon", "Choose file". | none (Project record, `projectIcon`, `faviconPath`) | not a setting | PJ-07 | In | Add | `S/ProjectSettingsPanel.tsx:604-649` |
 | Pin | Pinned projects come first in project pickers. | Switch. | none (Project record, `pinned`) | not a setting | PJ-06 | In | Add | `S/ProjectSettingsPanel.tsx:652-668` |
@@ -13,4 +13,3 @@
 - File picker "Choose project icon" (`S/ProjectFaviconPickerDialog.tsx:102-140`): search placeholder "Search image files…", footer action "Select icon", escape label "Close", and an item "Open in ${{ fileManager }}".
 - Toasts: "Project title cannot be empty", "Failed to rename project", "Failed to update project icon", "Failed to pin project", "Failed to unpin project", "Failed to archive project", "Failed to unarchive project".
 - Cogwork change: PF-19. The icon order is: the icon of the app, then the icon path of the Project file, then an icon that Cogwork finds.
-

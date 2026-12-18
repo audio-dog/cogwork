@@ -11,4 +11,3 @@
 - The key field has the aria-label "Keybinding for new keybinding" or "Keybinding for {command}", and the placeholders "Press shortcut" and "Unassigned". It records as a row does. Escape clears the key draft and removes focus. [S] `KS:1194-1209`, `:1323-1341`.
 - "Save" is disabled with no command, no key, or a `when` that does not parse. It shows "Saving" during a save. After a save that succeeds, the row closes. [S] `KS:1183`, `:1426-1428`, `:1587-1613`.
 - This row is the only way in the page to give a key to a command that has no binding. [S] `KL:345-367`.
-

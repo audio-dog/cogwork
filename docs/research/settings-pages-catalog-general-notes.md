@@ -7,7 +7,7 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-GE-35 | The real effect of each setting. `notifications.threads`: system notifications and sound for a thread that finishes, fails, or needs input or approval. `notifications.inApp`: a toast for a different thread while the app has focus. `sidebar.projectOrder`: the order in the Project picker of the sidebar and in the command palette. `sidebar.workingSection`: the Working section of the sidebar. The four confirmation settings: the confirmation before unpin, archive (second click), delete, and terminal close. `display.usageLimitsShowUsed`: the direction of the usage bars. `display.timestampFormat`: each time that the app shows. | The prototype changes only its file model. | The t3code key of each row is in `settings-pages-prototype-survey-core-page-1-general.md` |
 | SP-GE-36 | The permission flow of "Thread notifications". When the person selects "Notifications only" or "Notifications with sound", the app asks the system for the permission. The select is disabled while the app asks. | An action with an effect outside the app changes only local state in the prototype. | `settings/NotificationSettings.tsx:35` |
 | SP-GE-37 | Error text of "Thread notifications", in place of the description, when the permission fails. t3code has three texts: "Notifications need a supported browser over HTTPS, or the desktop app. Sound only is still available.", "Notifications are unavailable in this browser. Sound only is still available.", "Allow notifications in your browser or system settings, then choose this option again. Sound only is still available." Cogwork is a desktop app: the build needs the third text without "browser or", and must decide if the first two can occur. | Same as SP-GE-36. | `settings/NotificationSettings.tsx:47-67` |
@@ -29,7 +29,7 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-GE-46 | "Keep awake while agents work" is on General, in a new section "Background activity". | t3code has it on its Maintenance page. Cogwork has no Maintenance page. SP-Q102. |
 | SP-GE-47 | The section "Files" and the row "Settings file" are new. | SP-D4. t3code has no row to copy. |
 | SP-GE-48 | "Working section" does not have the sentence "The boring sidebar in Labs has no Working section." | The Labs sidebar is TH-14, Later. |
@@ -43,7 +43,7 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | General › Sidebar › Navigation entries (menu "{n} of {total} on": "Pull requests", "Issues", "Usage") | Defer | TH-41, Later |
 | General › Sidebar › Project grouping | Reject | PJ-15, Out |
 | General › Confirmations › Quit shortcut ("Direct", "Hold", "Double press") | Defer | ST-18, Later |
@@ -53,7 +53,7 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q102 | Where does "Keep awake while agents work" go? | On General, in the section "Background activity", before "Files". |
 | SP-D4 | Is the place of "Open settings file" accepted? (Review 1: "The maintainer did not accept this place yet.") | Yes. The last section of General, "Files", has the row "Settings file" with the button "Open". |
 | SP-Q10, SP-Q11 | Questions about the source mark. | Gone: SP-D1. |
@@ -69,5 +69,5 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q107 | Is "Keep awake while agents work" a setting that the engine reads, or a thing of the app window? | Only a machine setting with a switch. The prototype does not show which process reads it. |

@@ -72,13 +72,20 @@ interface StateControlProps {
 
 function SignInFromThread() {
   return (
-    <span className="text-xs text-muted-foreground">Sign in from a thread when an agent uses this server.</span>
+    <span className="text-xs text-muted-foreground">
+      Sign in from a thread when an agent uses this server.
+    </span>
   );
 }
 
 function CheckAgain({ server, onRecheck }: StateControlProps) {
   return (
-    <Button variant="outline" size="sm" aria-label={`Check ${server.name} again`} onClick={() => onRecheck(server)}>
+    <Button
+      variant="outline"
+      size="sm"
+      aria-label={`Check ${server.name} again`}
+      onClick={() => onRecheck(server)}
+    >
       Check again
     </Button>
   );
@@ -107,7 +114,8 @@ function McpServerRow({
 }) {
   const facts = { server, enabled };
   const note = mcpServerNote(facts);
-  const StateControl = stateControlsByGroup[mcpServerGroupOf(facts)] ?? (note ? stateControlsByNote[note.kind] : null);
+  const StateControl =
+    stateControlsByGroup[mcpServerGroupOf(facts)] ?? (note ? stateControlsByNote[note.kind] : null);
   return (
     <div
       className={cn(

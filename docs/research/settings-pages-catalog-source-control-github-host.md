@@ -15,7 +15,7 @@ No value in this section is a setting in the Settings file. A Project selection 
 ### Source control providers
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-SC-17 | Section heading | "Source control providers" | Section id `source-control-providers`. One row: GitHub. | not a setting | SC-01a | `settings/SourceControlSettings.tsx` (`source-control.tsx`) | W |
 | SP-SC-18 | Row "GitHub" | Label: "GitHub". Version text: "2.63.2" (fixture, the version of `gh`). | The row has the GitHub icon (18 px), the label (14 px, medium, cut with "…" when too long), the version in a code font (12 px, muted), a badge (SP-SC-21), a summary line (SP-SC-20), and at the right an arrow button (SP-SC-23) and a switch (SP-SC-22). Below 640 px the controls go below the text. The row background changes on hover. The switch has an effect only for the dialogs that add or publish a Project, and GitHub is the only host of the first build (A3 of the survey), so the switch has little use there. | not a setting: a scan result | SC-01a, GC-70 | `settings/SourceControlSettings.tsx` (`source-control-hosts.tsx` `GithubRow`, `source-control-row.tsx`) | S for the version. |
 | SP-SC-19 | Status dot on the GitHub icon | none | 8 px, top left of the icon. Green when GitHub is authenticated. Grey (muted, 35 %) when it is not. "Authenticated" means: one host or more is on, or one token or more is saved. | not a setting | SC-01a | `settings/SourceControlSettings.tsx` (`source-control-hosts.tsx`) | W |
@@ -29,7 +29,7 @@ No value in this section is a setting in the Settings file. A Project selection 
 #### Token block
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-SC-26 | Text at the top of the block | "A token saved here is used before `GH_TOKEN` and the `gh` login, so GitHub works without the GitHub CLI. Give it read and write access to pull requests and contents." | 12 px, muted, maximum width 42rem. `GH_TOKEN` and `gh` show as inline code (10 px, muted background, round corners). | not a setting | SC-01a, GC-70 | `settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx` `TokenSettings`) | W |
 | SP-SC-27 | Link at the end of the text | "Create a token" | Opens `https://${host}/settings/personal-access-tokens/new` in the browser, in a new window. `${host}` is the text of the field "Host" (trimmed, lower case), or `github.com` when the field is empty. The link is underlined, with an external-link icon of 12 px. | not a setting | SC-01a | `settings/SourceControlTokenSettings.tsx` (`source-control-row.tsx` `ExternalInlineLink`) | W |
 | SP-SC-28 | Field "Host" | Label: "Host". Placeholder: "github.com". | A text input, height 28 px, in a column of 12rem. Default text: "github.com". No autocomplete. The text decides which host the token is for. Cogwork compares hosts in lower case, without spaces at the ends. | not a setting: a part of a credential | SC-01a | `settings/SourceControlTokenSettings.tsx` (`source-control-hosts.tsx`) | W |
@@ -41,7 +41,7 @@ No value in this section is a setting in the Settings file. A Project selection 
 #### Accounts block
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-SC-33 | Text at the top of the block | "Choose which `gh` login each GitHub host uses, or turn a host off." | 12 px, muted. `gh` is inline code. The block has no eye button and no hidden names (SP-D12). | not a setting | SC-01a, GC-70, SP-D12 | `settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx` `AccountSettings`) | W |
 | SP-SC-34 | Host entry, one for each host where `gh` has a login | The host name. Fixture: "github.com" (logins "octocat" and "octo-work", active "octocat") and "github.acme.dev" (login "sam-rivera"). | The host name is 12 px, medium. The entries have a gap of 16 px. The list comes from the scan of `gh`. | not a setting: a scan result | SC-01a | `settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx` `HostAccounts`) | S: the build must list the real hosts. |
 | SP-SC-35 | Line below the host name, for a host with one login | "Signed in as ${account}" | Shows only when the host has exactly one login. 12 px, muted. The account is plain text in a code font (SP-D12). Such a host has no select. | not a setting | SC-01a, SP-D12 | `settings/SourceControlAccountSettings.tsx` (`source-control-hosts.tsx`) | W |

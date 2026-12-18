@@ -15,14 +15,14 @@ The page has no setting. No row has a reset button, a read-only state or a probl
 ### Page
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AB-1 | Page entry in the settings sidebar, and the page heading (h1) | "About" | The entry is in the last sidebar group (its heading "More" is hidden), before "Archive". Its icon is an "i" in a circle. The heading is the first line of the page (SP-D8). The page has one section. Shared rows: SP-FR-32 (the entry), SP-FR-64 (the heading). | not a setting: a page | ST-01, SP-D8 | `settings/SettingsPanels.tsx:2528-2617` (`AboutSettingsPanel`) (`settings-prototype-pages.ts`, `about.tsx`) | W |
 | SP-AB-2 | No Project picker sentence | none | The sentence "Applying settings for" does not show on this page. A Project that is selected on a different page changes nothing here. Shared row: SP-FR-69. | not a setting | SET-19 | `settings/SettingsScopeSentence.tsx` (`settings-prototype-pages.ts` `hasProjectSelector: false`) | W |
 
 ### App
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AB-3 | Section heading | "App" | An h2, 16 px, semibold. Section id `about`. The three rows are in one card with a border and a line between rows. | not a setting | ST-29, PS-02 | `settings/SettingsPanels.tsx` (`about-data.ts`) | W |
 | SP-AB-4 | Row "Version" | Title: "Version", then the version number (SP-AB-5). Description: "Current version of the application." | The first row. It has no control at the right. The title is 14 px, medium; the word and the number are on one baseline with a gap of 8 px. The description is 12 px, muted. | not a setting: a fact of the app | none (an About page needs it) | `settings/SettingsPanels.tsx:182-376`, `settings/AboutVersionTitle.tsx` (`about.tsx` `AboutVersionTitle`) | W |
 | SP-AB-5 | Version number, a button in the title of the row | The number, such as "0.1.0" (fixture). Aria label: "Copy version ${version}". | A text button in a code font, 10 px, medium weight, muted. On hover it has the normal text colour and an underline, and the pointer is a hand. With the keyboard focus it shows a focus ring. A click, or Enter or Space with the focus on it, copies the number to the clipboard. Nothing on the page changes after the copy. | not a setting | none | `settings/AboutVersionTitle.tsx` (`about.tsx`) | W (the number is a fixture) |
@@ -40,13 +40,13 @@ The page has no setting. No row has a reset button, a read-only state or a probl
 ### Problem banner
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AB-32 | Problem banner at the top of the page | Title: "1 problem" or "${n} problems", then the file "settings.jsonc" and its problems | The banner of the frame (SP-FR-144, SP-FR-145) shows on each page, also on About, below the heading and above "App". This page has no Project picker, so the banner has only the problems of the machine Settings file. No row of this page has a warning line, because no row is a setting. In the prototype it shows when a "Files" item of the prototype bar breaks `settings.jsonc`. | not a setting | SET-08, SET-24, SP-D16 | Cogwork (`settings-prototype-layout.tsx` `SettingsPageContainer`, `settings-prototype-problems.tsx`) | W |
 
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-AB-16 | The real version of the app in SP-AB-5. | The fixture is "0.1.0". | `settings/AboutVersionTitle.tsx` (`APP_VERSION`) |
 | SP-AB-17 | The error toast when the copy of the version fails: title "Could not copy version", with the error text. t3code shows no sign of a copy that works; the prototype shows none. | The prototype frame has no toast. The prototype ignores a failed copy. | `settings/AboutVersionTitle.tsx:17-25` |
 | SP-AB-18 | A real install and a real remove of the `cogwork` command, through the desktop shell. The state of the row comes from the machine when the page opens: installed or not, and the path. | Page state only. | `settings/CliCommandSettingsRow.tsx`; ST-29 |
@@ -64,7 +64,7 @@ The page has no setting. No row has a reset button, a read-only state or a probl
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-AB-27 | The command row is "cogwork command", and the texts say "Cogwork's CLI" and `cogwork` (t3code: "t3 command", "T3 Code's CLI", `t3`). | ST-29. Product name. |
 | SP-AB-28 | The Welcome page text is "See your agents and import projects." t3code adds ", and set up your phone". | Mobile is out of scope. |
 | SP-AB-29 | The row "Version" has no button for updates. Its description is always "Current version of the application." | ST-14b is Later. |
@@ -74,7 +74,7 @@ The page has no setting. No row has a reset button, a read-only state or a probl
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | The update button on "Version" ("Check for Updates", "Checking…", "Downloading…", "Download", "Install", "Up to Date"), the text "Update available.", and the four update toasts | Defer | ST-14b |
 | Update track ("Stable", "Nightly", button "Review") | Defer | ST-14b |
 | Organization ("This environment is managed by …", button "Get help") | Reject | ST-13 |
@@ -87,6 +87,6 @@ The page has no setting. No row has a reset button, a read-only state or a probl
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q312 | Does About keep the "Welcome page" row? | Yes. The row shows with the button "Open". SP-AB-26 makes the button work. |
 | SP-D16 | How does a problem of a Settings file show on this page? | Display A: the banner (SP-AB-32). |

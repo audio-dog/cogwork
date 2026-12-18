@@ -15,7 +15,7 @@ An **action** is a command of a Project that a person runs from the top bar or w
 The section shows in the two states of the page. With "All projects" it edits the list of the machine. With a Project it edits the list of the Project.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-60 | Section heading | "Actions" | — | not a setting | PJ-08 | `S/ProjectActionsSettings.tsx:40-219` (projects-actions) | W |
 | SP-PR-61 | Header row "Actions" | Title: "Actions". Description: "Commands that run in this project's checkout or its worktree, with optional shortcuts." | The first row of the section. The same words in the two states. At the right: the import menu button (when it shows), then "Add action". | One setting whose value is a list (PF-10, ADR 0069). Working key name: `project.actions`. Default: an empty list. Scope `machine+Project`. The Project file holds the same key as an Offer: its actions never run, a person imports them (PF-09). t3code key: `defaultProjectScripts`. The prototype keeps the lists in memory with no key. | PJ-08, PF-10 | `S/ProjectActionsSettings.tsx:120-183` (projects-actions) | W |
 | SP-PR-62 | Which list shows | none | "All projects": the list of the machine. A Project with its own list: that list. A Project with no list of its own: the list of the machine. The first change with a Project selected (add, edit, import, delete) copies the list that shows, with the change, into the list of the Project. | as SP-PR-61 | PF-10 | `S/useProjectScriptSettings.ts` (projects-actions) | W |
@@ -36,7 +36,7 @@ The section shows in the two states of the page. With "All projects" it edits th
 ### The import menu
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-76 | Menu button "Import scripts" | "Import scripts", with a chevron-down icon | A very small ghost button, before "Add action". Its element id is `import-scripts`. | not a setting | PF-09, PF-14, PJ-09 | `S/ProjectActionsSettings.tsx:79-171` (projects-actions) | W |
 | SP-PR-77 | When the button shows | none | All of these are true: a Project is selected; the Project has a Project file; the file parses; the file declares one action or more that the list on the screen does not have. If not, the button is not there (it is not disabled). It never shows with "All projects". | not a setting | PF-09, PJ-09 | same | W |
 | SP-PR-78 | When the list "has" an action of the file | none | An action of the list has the same command text, or the same name (the name compare ignores case). So "test" of the file does not show when the list has "Test". | not a setting | PF-09 | same | W |
@@ -53,7 +53,7 @@ The section shows in the two states of the page. With "All projects" it edits th
 The two kinds of row show after the list of actions, only when a Project is selected. They are in the warning colour. They have no control. To see them in the prototype: select billing-api (it has a key that the file cannot hold), or break its file with the prototype bar.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-PR-86 | Row for a Project file that does not parse | Title: ".cogwork/settings.jsonc is invalid". Description: "A .cogwork/settings.jsonc exists in this project but fails to parse, so every action and icon it declares is ignored. Check the JSON syntax and icon values." | One row. It shows when the Project file has a parse error. | not a setting: a state of the Project file | PJ-09, PF-16 | `S/ProjectActionsSettings.tsx:197-203` (projects-actions) | W |
 | SP-PR-87 | The import menu when the Project file does not parse | none | The button "Import scripts" hides, because the actions of the file are ignored. | not a setting | PF-16 | same | W |
 | SP-PR-88 | Row for a key that the Project file cannot hold | Title: ".cogwork/settings.jsonc cannot hold `{key}`" (the key in a code font). Description: "Cogwork ignores this key. The other keys of the file apply." | One row for each such key. A key is refused when the setting is for the machine only, or when the setting is "Permissions" (`threads.permissions`). The other keys of the file still apply. A key that Cogwork does not know and a value that is not valid get no row here. The banner of problems (SP-FR-144) lists all four kinds, also the two of this section, so a parse error and a key that the file cannot hold show two times on this page. The rule of the build for "cannot hold" is narrower than the rule of the prototype (SP-PR-268). | not a setting: a state of the Project file | PF-16, PF-04, SP-D16 | Cogwork (projects-actions) | W |

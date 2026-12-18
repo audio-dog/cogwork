@@ -56,7 +56,11 @@ export function readSettingsFile(files: SettingsFiles, ref: SettingsFileRef): Se
   return files.projectValues[ref.projectId] ?? emptySettingsFile;
 }
 
-export function replaceSettingsFile(files: SettingsFiles, ref: SettingsFileRef, file: SettingsFile): SettingsFiles {
+export function replaceSettingsFile(
+  files: SettingsFiles,
+  ref: SettingsFileRef,
+  file: SettingsFile,
+): SettingsFiles {
   if (ref.kind === "machine") return { ...files, machine: file };
   if (ref.kind === "projectFile")
     return { ...files, projectFiles: { ...files.projectFiles, [ref.projectId]: file } };
@@ -176,7 +180,10 @@ export interface ResolvedSetting {
 export function resolveSetting(files: SettingsFiles, key: string, projectId: string | null): ResolvedSetting {
   const definition = definitionOf(key);
   const defaultLayer: SettingLayer = { source: "default", set: true, value: definition.default };
-  const fileLayers = [...projectLayers(files, definition, projectId), fileLayer(files, { kind: "machine" }, definition)];
+  const fileLayers = [
+    ...projectLayers(files, definition, projectId),
+    fileLayer(files, { kind: "machine" }, definition),
+  ];
   const effective = fileLayers.find((layer) => layer.set) ?? defaultLayer;
   return {
     definition,

@@ -14,4 +14,3 @@ Component: `WorktreeLayoutApprovalDialogHost`, `C/WorktreeLayoutApprovalDialogHo
 - The footer gets a new key for each request: "a press begun on one request cannot answer the next" (code comment, `:68`).
 - Cogwork change: PF-14. Cogwork copies this prompt, with the title "Let this project run its worktree commands?". `t3.json` becomes the Project file.
 - Cogwork change: PF-11. Only `create` stops the worktree folder. The prompt of t3code can show the two commands in one request.
-

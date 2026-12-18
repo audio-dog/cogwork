@@ -20,7 +20,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`. Th
 "Row" means the row where the person acts. "File" means the list of rules of the person. Step C ("clean") is in the next section.
 
 | Action | Rules written to or removed from `keybindings.jsonc` | Example (file before → file after) |
-|---|---|---|
+| --- | --- | --- |
 | **Add** ("New keybinding" row, "Save") | One rule `{ key, command, when }` is added at the end of the file. Then step C. | empty → `[{"key":"Mod+.","command":"thread.stop"}]` |
 | **Change the key of a default row** ("Save") | Two rules are added at the end of the file, in this order: the remove rule for the old key, then the rule with the new key and the `when` of the draft. Then step C. The page shows the pair as one "Custom" row. | empty → `[{"key":"Mod+B","command":"sidebar.toggle","when":"false"},{"key":"Mod+Shift+K","command":"sidebar.toggle"}]` |
 | **Change only the `when` of a default row** ("Save") | The same two rules: the remove rule for the key, then a rule with the same key and the new `when`. Then step C. | empty → `[{"key":"Mod+[","command":"navigation.back","when":"false"},{"key":"Mod+[","command":"navigation.back","when":"!terminalFocus && isDesktop"}]` |

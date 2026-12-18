@@ -12,7 +12,11 @@ export const generalSections: ReadonlyArray<SettingsSectionLayout> = [
     id: "files",
     title: "Files",
     customTargets: [
-      { id: "settings-file-machine", title: "Settings file", searchTerms: "settings.jsonc json open edit file" },
+      {
+        id: "settings-file-machine",
+        title: "Settings file",
+        searchTerms: "settings.jsonc json open edit file",
+      },
     ],
   },
 ];

@@ -11,7 +11,7 @@ The words and the short names are in `settings-pages-catalog-keybindings.md`.
 The row is the only way on the page to give a key to a command that has no row.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-98 | Row "New keybinding", in its own card above the groups and below the toolbar | Title "New keybinding" | Shows after a click on "Add keybinding" (SP-KB-11). It has a light muted background. The search of the page does not hide it. One such row at a time. Controls on the right, in order: the "Command" menu, the conflict warning, the key field, "Save", the X button. | NS-view | ST-03 | `KS:1399-1434` (`N:93-181`; `P:212-223`) | W |
 | SP-KB-99 | "When" line of the row | "When", then the condition button with "Always". aria-label "Edit when clause for new keybinding", or "Edit when clause for {label}" after a command is selected | The same line and editor as on a row (file `-when`). It starts with no condition. The choice of a command does not fill it. | NS-rule | ST-03 | `KS:1405-1415` (`N:131-139`) | W |
 | SP-KB-100 | "Command" menu: the trigger, an outline small button, 14 rem wide (`Combobox`) | "Command" with no choice, or the label of the selected command (truncated). aria-label "Command" | The menu is open when the row shows, and its search field has focus. A person can change the command after a choice. | NS-view | ST-03, SP-D5 | `KS:1238-1310` (`N:35-67`) | W |
@@ -29,7 +29,7 @@ The row is the only way on the page to give a key to a command that has no row.
 ### Commands with no default binding
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-111 | Four fixed App commands have no default rule | "Thread: Stop" (`thread.stop`), "Thread: Regenerate Title" (`thread.regenerateTitle`), "Composer: Increase Effort" (`composer.increaseEffort`), "Composer: Decrease Effort" (`composer.decreaseEffort`) | They have no row at the start. They show only in the "Command" menu, with no key cap. After a save of a rule, the command has a "Custom" row in its group; the menu of that row has only "Remove". After "Remove" the row is gone again. | NS-list | TC-06, TH-12, MO-03 | `KL:345-367` (`D:136-216`) | W |
 
 ### The Project action rows
@@ -37,7 +37,7 @@ The row is the only way on the page to give a key to a command that has no row.
 A Project action is a command that a Project gives, such as "run the tests". t3code calls it a project script. Its App command id is `script.{id}.run`.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-71 | Fixture row in the group "Project scripts" | Title "Run Script: Dev". Tooltip `script.dev.run`. Badge "Project". Key `Mod+Shift+R`. "When" "Always" | It is a rule of the person from the start of the prototype. A `script.*` command has no default rule, so it has a row only while a rule exists. | NS-rule | PJ-08 | `KL:164-167`, `:590-606` (`D:82`, `:218-221`) | W |
 | SP-KB-72 | Fixture row in the group "Project scripts" | Title "Run Script: Test". Tooltip `script.test.run`. Badge "Project". Key `Mod+Alt+T`. "When" "Always" | The same. | NS-rule | PJ-08 | same | W |
 | SP-KB-73 | Label rule of a Project action command | "Run Script: {name}" | The name is the id part in title case: a space before each capital letter and in place of each `-` or `_`. `script.build-docs.run` gives "Run Script: Build Docs". | NS-list | PJ-08 | `KL:590-606` (`D:101-125`) | W |
@@ -48,7 +48,7 @@ A Project action is a command that a Project gives, such as "run the tests". t3c
 The sidebar search is a part of the frame (SP-FR-39 to SP-FR-63; the entries of a page layout are SP-FR-55). This section lists only what the Keybindings page gives it.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-112 | One search entry for each App command: 82 entries (80 fixed commands and the 2 fixture Project actions) | Title: the label of the command. Second line: "Keybindings › {group title}", such as "Keybindings › Navigation" | Search terms: the command id and each default key text of the command, with a space between them, such as `chat.new Mod+N Mod+Shift+O`. The key text is the library form, not the key label: "mod+k" finds the entry and "⌘K" does not. A command with no default has only its id as a term. The entries do not change with the rules of the person. | NS-list | ST-03 | `SS:217-231` (`D:255-271`; `settings-prototype-search.ts`) | W |
 | SP-KB-113 | A click on such an entry, for a command that has a row | — | The Keybindings page opens. The search field of the page is cleared, so the row is not hidden. The first row of the command scrolls to the centre and gets focus (SP-KB-37). | NS-view | ST-03 | `KS:1495-1504`, `:1550-1553` (`P:155-159`) | W |
 | SP-KB-114 | A click on such an entry, for a command that has no row | — | The page opens and its search field is cleared. Nothing scrolls. This applies to the four commands of SP-KB-111, to a Project action after "Remove", and to a command whose each row is gone. t3code goes to the top of the page. | NS-view | ST-03 | `SS:229` (`P:155-159`) | S |
@@ -59,6 +59,6 @@ The sidebar search is a part of the frame (SP-FR-39 to SP-FR-63; the entries of 
 **This fold is not part of the product. Do not build it.** It lets a person see what each action writes.
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-KB-116 | Fold at the bottom of the page: a closed bar with an arrow icon | "Prototype: the file", and at the right in a mono font "keybindings.jsonc · {n} rules" ("1 rule" for one) | It stays at the bottom edge of the page while the page scrolls. A click opens and closes it; the arrow turns. Start: "keybindings.jsonc · 2 rules". | NS-view | SET-12 | Cogwork (`P:119-147`) | W |
 | SP-KB-117 | Body of the fold | The rules of the person as JSON, with 2 spaces of indent. aria-label "keybindings.jsonc, read-only" | Read-only, mono font, at most 16 rem high, then it scrolls. It changes with each action. It shows no comment and no default rule. | NS-view | SET-12 | Cogwork (`P:136-142`) | W |

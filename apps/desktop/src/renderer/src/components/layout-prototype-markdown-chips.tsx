@@ -233,7 +233,7 @@ export function ThreadChip({ id, label }: { id: string; label: string }) {
           <button
             type="button"
             aria-label={`Thread, ${title}`}
-            className={cn(chipClassName, "cursor-pointer text-info-foreground")}
+            className={cn(chipClassName, "text-info-foreground cursor-pointer")}
             onClick={() => actions.openThread(id)}
           />
         }
@@ -255,7 +255,7 @@ export function SkillChip({ name }: { name: string }) {
           <button
             type="button"
             aria-label={`Skill ${name}`}
-            className={cn(chipClassName, "cursor-pointer text-info-foreground")}
+            className={cn(chipClassName, "text-info-foreground cursor-pointer")}
           />
         }
       >

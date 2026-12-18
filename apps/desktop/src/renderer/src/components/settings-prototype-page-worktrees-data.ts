@@ -17,7 +17,11 @@ export const worktreesSections: ReadonlyArray<SettingsSectionLayout> = [
         title: "Delete now",
         searchTerms: "storage cleanup run now results report removed kept failed",
       },
-      { id: lastRunTargetId, title: "Last run", searchTerms: "storage cleanup results report removed kept failed" },
+      {
+        id: lastRunTargetId,
+        title: "Last run",
+        searchTerms: "storage cleanup results report removed kept failed",
+      },
     ],
   },
 ];

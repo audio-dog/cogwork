@@ -9,7 +9,7 @@ The item rows of the page are in `settings-pages-catalog-threads.md`, `settings-
 ## The build must also make (not in the prototype)
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-TH-78 | The effect of each setting of the page. The prototype keeps each value in memory and no part of the app reads it. See SP-TH-79 to SP-TH-90. | A prototype of the pages only. | ADR 0062 |
 | SP-TH-79 | "Add project starts in": the Add Project browser opens in this folder, or in `~/` when the value is empty. The build decides what occurs for a folder that does not exist. | No Add Project browser in the prototype. | `S/SettingsPanels.tsx:2017-2047` |
 | SP-TH-80 | "Clone into host folders": a clone goes to `<base>/github.com/owner/repo`. | No clone in the prototype. | `S/SettingsPanels.tsx:2048-2071` |
@@ -40,7 +40,7 @@ The item rows of the page are in `settings-pages-catalog-threads.md`, `settings-
 ## Different from t3code, on purpose
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-TH-104 | "Continue threads after restarts" is on the Threads page, in a new section "Restarts". In t3code it is on the Maintenance page. | Cogwork has no Maintenance page. A Project can override the row, and its neighbours in "Usage limits" are for the machine only. |
 | SP-TH-105 | The description of "Continue threads after restarts" does not end with "on the selected environments". | Cogwork has one machine. |
 | SP-TH-106 | "Fallback model" is in "Usage limits", as the first row. In t3code it is in "New threads". | The maintainer: the settings for usage limits are together. |
@@ -59,7 +59,7 @@ The item rows of the page are in `settings-pages-catalog-threads.md`, `settings-
 ## Left out
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | Model rows: the options of a model other than effort | Defer | MO-07 |
 | Model rows: status line "This provider is not available on this environment." | Reject | Remote is out of scope. |
 | "Text generation model": empty state "Connect an environment to choose its text generation model." | Reject | Remote is out of scope. |
@@ -76,7 +76,7 @@ The item rows of the page are in `settings-pages-catalog-threads.md`, `settings-
 ## Accepted with the prototype
 
 | ID | Question | Answer (what the prototype does) |
-|---|---|---|
+| --- | --- | --- |
 | SP-Q200 | Where is "Continue threads after restarts", and what is the title of its section? | A section "Restarts" between "Usage limits" and "Auto-settle". |
 | SP-Q201 | What are the title and the text of the HA-29 switch? | "Runs use the fallback model" / "Start a Run on the fallback model when the model of the Run is out of usage." |
 | SP-Q202 | Does "Fallback model" show or hide when a Project is selected? | It shows, read-only, with the tooltip "Saved on this machine. Select All projects to change it." (the words of SP-D15) |

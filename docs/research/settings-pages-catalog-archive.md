@@ -17,7 +17,7 @@ The page is the last page of the settings sidebar (SP-FR-33), in the last group 
 ### One section for each Project
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AR-1 | The grouping of the page | none | One section for each Project that has one archived thread or more, in the order of the Project list. A Project with no archived thread has no section. | not a setting: thread records | TH-17 | `S/ArchivedThreadsPanel.tsx:349-373` (archive) | W |
 | SP-AR-2 | The effect of the Project picker | none | "All projects" (SP-FR-72): the sections of all Projects. One Project: only the section of that Project. If it has no archived thread, the empty state shows (SP-AR-22). | not a setting | TH-17 | same (archive) | W |
 | SP-AR-3 | Section heading | A folder icon (size 4, muted) and the name of the Project | A heading of level 2, base size, semibold, at least 28 px high: the style of SP-FR-76. No description and no header action. The icon is hidden from a screen reader. | not a setting | TH-17 | same (archive) | W; S for the icon: t3code shows the icon of the Project. |
@@ -34,7 +34,7 @@ The page is the last page of the settings sidebar (SP-FR-33), in the last group 
 ### The delete dialog
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AR-13 | The dialog | none | An alert dialog of the app. It always shows before a delete from this page. | not a setting | TH-18 | `.repos/t3code/apps/web/src/hooks/useThreadActions.ts:1095-1112` (archive) | W |
 | SP-AR-14 | Title | "Delete thread "{thread title}"?" | — | not a setting | TH-18 | same | W |
 | SP-AR-15 | Description | "This permanently clears conversation history for this thread." | — | not a setting | TH-18 | same | W |
@@ -47,7 +47,7 @@ The page is the last page of the settings sidebar (SP-FR-33), in the last group 
 ### More facts of the list and the dialog (added by the audit)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AR-41 | Layout of a thread row | none | The row has a title, a description and a control. It has no reset button, no status line and no problem mark. The title is not truncated: a long title wraps. In a row of 512 px or more the buttons are at the right, in the middle of the row height (SP-FR-92). In a narrower row the buttons go below the text, at the start (SP-FR-93). The row has square corners; the box around the rows has the round corners. | not a setting | TH-17 | `S/ArchivedThreadsPanel.tsx:240-317` (archive, layout: `SettingsRow`) | W |
 | SP-AR-42 | Keyboard on a thread row | none | The Tab key goes to "Unarchive", then to "Delete", row by row. Enter or Space on a button does its action. The row itself is not in the tab order. The tooltip of a button shows on hover and on keyboard focus. | not a setting | TH-17, TH-18 | Cogwork (archive) | W (read in code, not run) |
 | SP-AR-43 | Area of the context menu | none | The full row opens the menu, also a right-click on one of the two buttons. The menu closes on a pick, on Escape and on a click outside. The menu has no keyboard way to open it apart from the context-menu key of the system. | not a setting | TH-17, TH-18 | `S/ArchivedThreadsPanel.tsx:214-238` (archive) | W (read in code, not run) |
@@ -59,7 +59,7 @@ The page is the last page of the settings sidebar (SP-FR-33), in the last group 
 ### Archived threads (the empty state)
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-AR-21 | Section heading of the empty state | "Archived threads" | It has no icon. It shows only in the empty state. | not a setting | TH-17 | `S/ArchivedThreadsPanel.tsx:322-348` (archive) | W |
 | SP-AR-22 | Row of the empty state | Title: an archive icon (size 3.5, muted) and "No archived threads". Description: "Archived threads will appear here." | It shows when the selection has no archived thread: no Project has one, or the selected Project has none, or the person removed the last row. The row has no control. To see it: select docs-site. | not a setting | TH-17 | same (archive) | W |
 | SP-AR-23 | Search target of the page | "Archived threads" | The settings search finds the page with the words: archive, archived, threads, unarchive, delete, restore. The jump goes to the first section that shows, or to the empty state: only that section has the target id "archived-threads". The jump is SP-FR-58 to SP-FR-61: the section scrolls into view, gets the focus (it can take the focus only from code) and pulses. The result line of the search is "Archive › Archived threads" (SP-FR-46). | not a setting | TH-17 | `S/settingsSearch.ts` (archive-data) | W |

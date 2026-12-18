@@ -1,5 +1,3 @@
-// PROTOTYPE — throwaway (#1739).
-import { useAtom } from "@effect/atom-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,6 +19,8 @@ import {
 } from "@cogwork/ui/components/context-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+// PROTOTYPE — throwaway (#1739).
+import { useAtom } from "@effect/atom-react";
 import { RiArchiveLine, RiDeleteBinLine, RiFolderLine, RiInboxUnarchiveLine } from "@remixicon/react";
 import * as Atom from "effect/reactivity/Atom";
 import { type ComponentType, type ReactNode, useState } from "react";
@@ -195,7 +195,8 @@ export function ArchiveSettingsPage() {
   const { meta, state } = useSettingsPrototype();
   const [threads, setThreads] = useAtom(archivedThreadsAtom);
   const [deleting, setDeleting] = useState<ArchivedThread | null>(null);
-  const remove = (thread: ArchivedThread) => setThreads(threads.filter((candidate) => candidate.id !== thread.id));
+  const remove = (thread: ArchivedThread) =>
+    setThreads(threads.filter((candidate) => candidate.id !== thread.id));
   const runAction: Readonly<Record<ArchiveAction, (thread: ArchivedThread) => void>> = {
     unarchive: remove,
     delete: setDeleting,

@@ -9,7 +9,7 @@ This part has no rejected variant: the control has no word of the word sets B an
 ## The shared control: more rows
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-MP-48 | The two forms of the control | none | Form 1, the model trigger and the effort button: "Model" on Threads and on Projects (the same two keys, `threads.defaultModel` and `threads.defaultModelEffort`), "Fallback model", "Text generation model". Form 2, the model trigger only, with no effort button: the writer model of Source control & issues (`sourceControl.writerModel`), which shows only while its switch is on (see that catalog). | see the page rows | SP-D6 | Cogwork (model-picker: `SettingsModelControl`, `SettingsModelPicker`) | W |
 | SP-MP-49 | The parts of the composer picker that Settings uses | none | Settings uses three things of `composer-model`: the rail (`PickerRail`, SP-MP-11 to SP-MP-15), the list with the search, the model rows and the stars (`ModelList`, SP-MP-16 to SP-MP-21), and the table of the Harnesses with their models and effort levels (`harnessModels`). The favourite list, the open tab and the search text come from the state of the composer (`useComposerUi`). | not a setting | SP-D6 | Cogwork (model-picker, composer-model) | W |
 | SP-MP-50 | The parts of the composer picker that Settings does not show | These texts are in `composer-model` and are NOT in Settings: the effort column (header "Effort" with the model name, one line for each level, the text "Default", a check mark, the empty text "No effort levels"); the Permissions button of the footer (aria label "Permissions: {mode}"); the Permissions popover and chip (title "Permissions"; "Supervised" / "Ask before commands and file changes."; "Auto-accept edits" / "Auto-approve edits, ask before other actions."; "Auto" / "Supported providers approve routine actions; others still ask."; "Full access" / "Allow commands and edits without prompts."; the disabled reason "Cursor doesn't support approvals yet."; the chip tooltip "Permissions: {mode}. {description}") | They belong to the chat composer (#1535, #1536) and to its catalog. A build of Settings does not make them. The "Permissions" select of the Threads page is a different control (the Threads catalog, SP-D7). The context of the picker gets fixed values for the effort ("medium") and the Permission mode ("supervised") from Settings, and nothing shows them. | not a setting | SP-D6, SP-D7 | Cogwork (composer-model) | not in Settings |
@@ -28,7 +28,7 @@ This part has no rejected variant: the control has no word of the word sets B an
 ## The build must also make (not in the prototype): more rows
 
 | ID | What | Why it is not in the prototype | Source |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SP-MP-62 | A model that a person hid on the Harnesses page (the switch "Show {name} in the model picker", MO-09) is not in the list. A custom model is always in the list. | A fixed list. | survey: providers, row 20 (`PMS:560-563`) |
 | SP-MP-63 | The App commands of the picker (`modelPicker.toggle`, `modelPicker.nextProvider`, `modelPicker.previousProvider`, `modelPicker.jump.1` to `.9`, with the condition `modelPickerOpen`): the build decides if the Settings picker obeys them while it is open. | The prototype has no App command for the picker. | survey: keybindings, the commands (MO-01) |
 | SP-MP-64 | The empty state of a picker for generated text ("Text generation model", the writer model): t3code has "No text generation providers available." | No fixture with no Harness. | `settings/SettingsPanels.tsx:2219-2324`, `settings/SourceControlWritingSettings.tsx:531-645` |
@@ -41,13 +41,13 @@ This part has no rejected variant: the control has no word of the word sets B an
 ## Different from t3code, on purpose: more rows
 
 | ID | What | Reason |
-|---|---|---|
+| --- | --- | --- |
 | SP-MP-70 | The writer model of Source control & issues has no effort control. t3code has the traits picker there. | Not confirmed as on purpose: see SP-MP-71. |
 
 ## Left out: more rows
 
 | Row of t3code | Answer (Defer / Reject) | Reason or feature ID |
-|---|---|---|
+| --- | --- | --- |
 | The empty states "Connect an environment to choose its text generation model." and "Connect an environment to choose its source control writer model." | Reject | Cogwork has one machine. |
 | The effort column, the Permissions footer and the Permission chip of the composer picker, in Settings | Reject | SP-D6: the Settings form is the rail and the list only (SP-MP-50). |
 
@@ -56,5 +56,5 @@ This part has no rejected variant: the control has no word of the word sets B an
 Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
-|---|---|---|
+| --- | --- | --- |
 | SP-MP-71 | Does the writer model of Source control & issues get an effort control? | No effort button (SP-MP-48, form 2). SP-D6 names the effort control for a model setting and does not except this one. |

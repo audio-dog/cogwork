@@ -22,7 +22,7 @@ At the machine level only 3 and 4 apply. ADR 0062 says that this switch is a set
 ### MCP servers: the actions of a row
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TO-25 | Button "Sign in" | "Sign in". Aria label: "Sign in to ${server}". | A small outline button. Shows on each row of the group "Needs sign-in". It is always disabled, with no tooltip and no text that gives the cause: the sign-in that Cogwork holds is Later (MS-09). | not a setting | MS-07, MS-09 | `settings/ToolsSettingsPanel.tsx:488-497` (`tools-servers.tsx` `DisabledSignIn`) | S |
 | SP-TO-26 | Button "Check again" | "Check again". Aria label: "Check ${server} again". | A small outline button. Shows on a row with the note "Unreachable" (not when the server is off). A click reads the state of the server again. In the prototype the click always gives "needs a sign-in": the row moves to the group "Needs sign-in" and gets the button "Sign in". The button works with a Project selected. | not a setting: an action | MS-07 | `settings/ToolsSettingsPanel.tsx:498-508` (`tools-servers.tsx` `CheckAgain`, `tools.tsx` `recheck`) | S: the build must read the real state. |
 | SP-TO-27 | No state button | none | A row with the note "Turned off", "Local", "Uses headers" or "No sign-in" has no state button. The switch and the "More" button keep their place at the right. | not a setting | MS-07 | `settings/ToolsSettingsPanel.tsx:509` (`tools-servers.tsx`) | W |

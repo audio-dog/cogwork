@@ -17,7 +17,7 @@ Fixture models (name, slug, capability labels):
 ### Editor: section "Models", the bar above the list
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-145 | Section heading | "Models" | The section has no intro text. | Page | MO-09 | `PIC` (editor) | W |
 | SP-HA-146 | Filter field | Placeholder "Filter models"; aria-label "Filter models" | Shows only when the account has 8 models or more (built-in and custom). In the fixture only Cursor has it. Height 1.75rem, width 14rem. No spell check. It keeps the models whose name or slug contains the text, with no difference between upper and lower case. Escape clears a filter that is not empty, and the key press goes no further. While a filter is on, the move buttons hide. | Page | MO-09 | `PMS` (models) | W |
 | SP-HA-147 | Button "Disable all" | "Disable all" | Ghost, extra small, muted. It hides each built-in model from the picker. It shows while one or more built-in models are shown. | Models | MO-09 | `PMS` (models) | W |
@@ -28,7 +28,7 @@ Fixture models (name, slug, capability labels):
 ### Editor: section "Models", the list
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-151 | Model list | none | Maximum height 16rem, then it scrolls. Each row is 1.75rem high. | Page | MO-09 | `PMS` (models) | W |
 | SP-HA-152 | Order of the models | none | Three groups in this order: favourites, the other shown models, hidden models. In a group: the order that the person made, then the order of the Harness, then custom models in the order of their addition. A hidden model is in the hidden group also when it is a favourite. | Models | MO-09, MO-12 | `PMS` (models) | W |
 | SP-HA-153 | Group label "Favorites" | "Favorites" | 0.6875rem, muted. Shows above the first favourite, only when one or more favourites exist. | Page | MO-12 | `PMS` (models) | W |
@@ -51,7 +51,7 @@ Fixture models (name, slug, capability labels):
 ### Editor: section "Models", custom models
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-HA-169 | Add form | none | Shows below the list after "Add custom model": a slug field, then "Add" and "Cancel". The field is above the buttons below a window width of 40rem, and in one line from 40rem. | Page | MO-08 | `PMS` (models) | W |
 | SP-HA-170 | Slug field | Placeholder: "gpt-6.7-codex-ultra-preview" (Codex), "claude-sonnet-5" (Claude), "claude-sonnet-4-6" (Cursor) | Height 1.75rem. No spell check. The text is trimmed on "Add". Enter adds. Escape cancels. The two key presses go no further. A change of the text removes the error text. | Models | MO-08 | `PMS` (models, data) | W |
 | SP-HA-171 | Button "Add" | "Add" | Outline, small. With a valid slug: the model is added with its slug as the name, at the end of the shown models, and the form closes. | Models | MO-08 | `PMS` (models) | W |

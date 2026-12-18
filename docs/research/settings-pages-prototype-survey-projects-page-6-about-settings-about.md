@@ -5,7 +5,7 @@ Panel: `AboutSettingsPanel`, `S/SettingsPanels.tsx:2528-2617`.
 ### Section "App" (id `about`)
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Organization | This environment is managed by ${{ organization }}. Some settings and features follow its policy. | Button "Get help" when the policy has a support URL. | none | no | ST-13 | Out (map) | Reject | `S/SettingsPanels.tsx:2539-2557` |
 | Version, with the version number and a "Copy version" button | "Current version of the application." or "Update available." | Desktop: a button with the text "Check for Updates", "Checking…", "Downloading…", "Download", "Install" or "Up to Date". Browser: no control. | none | no | none for the version. ST-14b for the button. | Later for the button | Add the version and its copy button: an About page needs them. Defer the update button. | `S/SettingsPanels.tsx:182-376`, `S/AboutVersionTitle.tsx:9-53` |
 | Update track | Desktop: "Switches this app and every connected machine whose database the target release supports." Hosted app: "Switches the hosted app release channel." | Select. Desktop: "Stable", "Nightly". Hosted app: "Latest", "Nightly". A button "Review" shows in one state. | none read (an update channel of the app) | no | ST-14b | Later | Defer | `S/SettingsPanels.tsx:378-486` |
@@ -22,9 +22,8 @@ Panel: `AboutSettingsPanel`, `S/SettingsPanels.tsx:2528-2617`.
 ### Section "Legal" (id `legal`)
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Privacy policy | How we handle your data, including the pseudonymous product usage data T3 Code collects. (With a managed policy that turns telemetry off: "How we handle your data. ${{ telemetryOff }}") | Button "View policy". It opens a web link. | none | no | none (near ST-17) | Later | Defer. Telemetry is out of scope, and the text is about telemetry. | `S/SettingsPanels.tsx:2584-2600` |
 | Open source licenses | Notices for dependencies, assets, and optional tools used by T3 Code. | Button "View licenses". It goes to `/settings/open-source-licenses`. | none | no | XX-6 | Later | Defer | `S/SettingsPanels.tsx:2601-2613` |
 
 ---
-

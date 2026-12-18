@@ -27,7 +27,7 @@ A script made the table from the data file of the prototype. No line was typed b
 - The label of a `thread.jump.{n}` command is "Thread: Jump: {n}". The label of a `modelPicker.jump.{n}` command is "Model Picker: Jump: {n}". The label of a `script.{id}.run` command is "Run Script: {name}" (SP-KB-73).
 
 | Command id | Label | Group | Default key(s), in the library form | when | Feature ID |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `commandPalette.toggle` | Command Palette: Toggle | Navigation | `Mod+K` | `!terminalFocus` | ST-04 |
 | `editor.openFavorite` | Editor: Open Favorite | Navigation | `Mod+O` | Always | GI-15 |
 | `filePicker.toggle` | File Picker: Toggle | Navigation | `Mod+P` | `!terminalFocus` | DI-06 |
@@ -123,7 +123,7 @@ A script made the table from the data file of the prototype. No line was typed b
 t3code has 92 fixed command ids. The prototype has 80. These twelve are not in the list of Cogwork. The key and the `when` are the t3code defaults, in the t3code form.
 
 | Command id | Label in t3code | Default in t3code | when | Answer | Reason or feature ID |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `composer.dictation` | Composer: Start or Finish Dictation | `mod+shift+d` | `!terminalFocus` | Defer | CO-17 |
 | `composer.stash` | Composer: Stash | `mod+s` | `!terminalFocus` | Defer | CO-16 |
 | `preview.toggle` | Preview: Toggle | `mod+shift+j` | Always | Defer | BR-01 |

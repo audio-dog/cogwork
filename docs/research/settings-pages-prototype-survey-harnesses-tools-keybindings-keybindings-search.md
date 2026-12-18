@@ -7,4 +7,3 @@
 - The Settings search has one entry for the page, "Keybindings", with the search terms "keyboard shortcuts hotkeys commands bindings json". [S] `SS:1131-1136`.
 - The Settings search also has one entry for each static command. The title is the label. The search terms are the command id and the default keys. [S] `SS:217-231`.
 - Such an entry goes to the first row of the command (anchor `keybinding-{command}`). The page then clears its own search text. An entry of a command with no default goes to the top of the page. [S] `KS:1495-1504`, `:1550-1553`, `SS:229`.
-

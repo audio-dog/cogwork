@@ -3,7 +3,7 @@
 Component: `ProjectWorktreeLayoutSettings`, `S/ProjectWorktreeLayoutSettings.tsx:30-194`. One section for each checkout that is not scratch.
 
 | Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Create command, with a badge | Runs when a worktree thread starts, and when its folder is restored | Button "Approve" (outline) or "Revoke" (ghost). Below the row: the exact command text in a `pre` block (code font, wraps, 12rem high at most, scrolls). Default: not approved. | none. The text is `worktreeLayout.create` of `t3.json`. The approval is a row of the table `layout_command_approvals`. | only the file holds it | GI-10 | In | Add | `S/ProjectWorktreeLayoutSettings.tsx:24-27`, `:133-181`, `C/WorktreeLayoutApprovalDialogHost.tsx:21-24` |
 | Remove command, with a badge | Runs when a thread's worktree is removed | The same as the row above. | none. `worktreeLayout.remove` of `t3.json`. | only the file holds it | GI-10 | In | Add | the same lines |
 | Could not load the worktree layout commands | The error text. | Button "Retry". | none | no | GI-10 | In | Add | `S/ProjectWorktreeLayoutSettings.tsx:77-91` |
@@ -23,4 +23,3 @@ Component: `ProjectWorktreeLayoutSettings`, `S/ProjectWorktreeLayoutSettings.tsx
 - Cogwork change: PF-11, PF-15. When `create` is off, Cogwork makes no worktree folder, and a Work item waits. When `remove` is off, Cogwork removes the worktrees itself. The description of each row can say this.
 - Cogwork change: PF-12, PF-13. Only the app window writes the "on" state. No Tool and no CLI command does.
 - Cogwork change: ST-13 is Out. The managed policy state ("Off") goes.
-

@@ -15,7 +15,7 @@ Order of the form, from the top: Name; the toggle "Command / URL" (add mode only
 ### Dialog: add, edit and import a server
 
 | ID | Item | Words | Behaviour and states | Setting | Serves | Source | State |
-|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | SP-TO-46 | Dialog | Title SP-TO-47, description SP-TO-48, the form, the footer with SP-TO-73 and SP-TO-74 | A dialog in the middle of the window, maximum width 36rem. It has no X button. Escape, a click outside, or "Cancel" closes it with no save. The form is in a box that is 60 % of the window height at most and scrolls when the content is longer; the title and the footer stay in place. Each open starts with a new form: a draft is not kept after a close. Enter in a one-line field submits the form. | not a setting | MS-07, MS-08 | `settings/McpServerDialog.tsx` (`tools-dialog.tsx` `McpServerDialog`) | W |
 | SP-TO-47 | Title | Add: "Add an MCP server". Edit: "Edit ${server}". Import: "Add ${server} to Cogwork". | In edit mode `${server}` is the name of the server. In import mode it is the suggested name (SP-TO-51), not the name in the config of the agent. | not a setting | MS-07, MS-08 | `settings/McpServerDialog.tsx:170-183` (`tools-dialog.tsx` `modeWords`) | W |
 | SP-TO-48 | Description below the title | Add and edit: "Every agent gets it." Import: "Every agent gets it from Cogwork. The agent's own config stays as it is." | none | not a setting | MS-07, MS-08 | the same | W |
