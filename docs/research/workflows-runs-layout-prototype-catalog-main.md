@@ -2,6 +2,17 @@
 
 Part of the [catalog of the Workflows and the Runs in the main layout](./workflows-runs-layout-prototype-catalog.md). Read "How to read a row" there first.
 
+The item rows say what the prototype does. An answer of
+[the questions and the gaps](./workflows-runs-layout-prototype-catalog-open.md) wins. The rows that
+an answer changes:
+
+- WR-60: WR-Q3 (the first thread of the Run).
+- WR-61, WR-62: WR-Q2 (the long words of [the status table](./workflows-runs-layout-prototype-catalog-sidebar-lists.md#8-the-status-of-a-run-as-the-build-makes-it)), WR-Q18 (a still icon).
+- WR-63: WR-G10 (a Workflow that is deleted).
+- WR-65: WR-A3 (the reason of the wait, and no position).
+- WR-66: WR-G4 (no panel controls).
+- WR-83: WR-G11 (icon buttons at a narrow width).
+
 ## 1. A Run in the main view
 
 | ID    | Item                                                                                                                                                                                                                                                                                                    | Sys | Serves        | Source                                  | State            |
