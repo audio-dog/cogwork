@@ -1,0 +1,21 @@
+{
+  "name": "@cogwork/harness-account-prototype",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "case": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@cursor/sdk": "1.5.5",
+    "@effect/platform-node": "catalog:effect",
+    "effect": "catalog:effect"
+  },
+  "devDependencies": {
+    "@cogwork/types-config": "workspace:*",
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}
