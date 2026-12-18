@@ -1,0 +1,39 @@
+apps/desktop/src/renderer/src/store/layout-prototype-work-log.ts
+  s_a45bf6de1e677e::t_2871b775424352 23-26
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_a45bf6de1e677e::t_22f9dc6b5029a4 43-52
+  s_a45bf6de1e677e::t_ab0a5d4e5c0650 10-15
+apps/desktop/src/renderer/src/components/settings-prototype-provider.tsx
+  s_a45bf6de1e677e::t_fbacbd384f47ed 2,8-14,29-33,37-38,40-41
+  s_a45bf6de1e677e::t_5c7e4805b6b5e1 34-36
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx
+  s_a45bf6de1e677e::t_22f9dc6b5029a4 147-148,154,233,295
+  s_a45bf6de1e677e::t_608dc3d850d5b7 5,16,120-146,149
+  s_a45bf6de1e677e::t_72c58d43e616ce 150
+apps/desktop/src/renderer/src/components/layout-prototype-chat-provider.tsx
+  s_a45bf6de1e677e::t_2871b775424352 6,9,12,78-82,143-145
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_a45bf6de1e677e::t_2871b775424352 28-29,34
+apps/desktop/src/renderer/src/routes/settings-prototype.tsx
+  s_a45bf6de1e677e::t_fbacbd384f47ed 15
+apps/desktop/src/renderer/src/components/layout-prototype-provider.tsx
+  s_a45bf6de1e677e::t_2871b775424352 5,9-10,12,25-31,46
+apps/desktop/src/renderer/src/store/workflow-editor-prototype.ts
+  s_a45bf6de1e677e::t_608dc3d850d5b7 60-61,63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c4a51ba1b15358433bd0bde40ab969be4fe04dc",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
