@@ -1,0 +1,59 @@
+apps/desktop/src/renderer/src/components/settings-prototype-bar.tsx
+  s_7defa1a48b41ab::t_61d18fe0055808 13,51-54
+apps/desktop/src/renderer/src/components/settings-prototype-context.ts
+  s_7defa1a48b41ab::t_6120182119775a 4
+apps/desktop/src/renderer/src/components/settings-prototype-layout.tsx
+  s_7defa1a48b41ab::t_bd84a131bbabc8 14,261,270,276,281
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-interface.tsx
+  s_7defa1a48b41ab::t_57a517d205e35c 26,32,219
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows.tsx
+  s_7defa1a48b41ab::t_fa32b67ca06f3d 66,402
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-typography.tsx
+  s_7defa1a48b41ab::t_ec667247a46269 27,229-230
+apps/desktop/src/renderer/src/components/settings-prototype-page-chat.tsx
+  s_7defa1a48b41ab::t_c380ae92c496c4 13,32-33
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-list.tsx
+  s_7defa1a48b41ab::t_47268464f4ed5e 29,157
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-actions.tsx
+  s_7defa1a48b41ab::t_0e970907146341 34,56-58,79-81,228-229,236-239,251-254
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-repositories.tsx
+  s_7defa1a48b41ab::t_e6649aa56e4826 42,69-73,115-121,126-127,138-139,148-154,189-195,229-230
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-worktree-layout.tsx
+  s_7defa1a48b41ab::t_288f9fe70ae68d 14,76-78,135,148-151,161-164,168,173,181-183,186
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-rows.tsx
+  s_7defa1a48b41ab::t_eebe99718c5f2c 12,15,26-28,46-49
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-snooze.tsx
+  s_7defa1a48b41ab::t_112119cc8a25bd 39,230-232,305
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-enabled.tsx
+  s_7defa1a48b41ab::t_85e47ed9b70830 7,91-92
+apps/desktop/src/renderer/src/components/settings-prototype-problems.tsx
+  s_7defa1a48b41ab::t_5c807e17c3772f 5,9-11,25-26,50-51,57,64,73,80,87,110-111,115,124
+apps/desktop/src/renderer/src/components/settings-prototype-project-selector.tsx
+  s_7defa1a48b41ab::t_66fadb059a98ac 16,22,26,41,60-61,65
+apps/desktop/src/renderer/src/components/settings-prototype-provider.tsx
+  s_7defa1a48b41ab::t_638531d499a758 6,66
+apps/desktop/src/renderer/src/components/settings-prototype-row.tsx
+  s_7defa1a48b41ab::t_99caff09b5a33f 33,42,189,193,197-198,210,220,224-225,246-248,292,294,300
+apps/desktop/src/renderer/src/components/settings-prototype-sidebar.tsx
+  s_7defa1a48b41ab::t_454343f4f73aa5 82
+apps/desktop/src/renderer/src/components/settings-prototype-words.ts
+  s_7defa1a48b41ab::t_9cb7c31f8a975c 4-7,10-14,17-26,28-31,33-43
+packages/scenarios/src/settings-prototype.scenario.mjs
+  s_7defa1a48b41ab::t_d68e147603337b 49-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5da6b8eca3d4bc7ef9ebe7f219e980506537fb13",
+  "prompts": {},
+  "sessions": {
+    "s_7defa1a48b41ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffdf2d52-5d93-4ad1-be62-ebb9c3ad6977",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
