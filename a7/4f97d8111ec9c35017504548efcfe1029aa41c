@@ -1,0 +1,73 @@
+packages/decisions/src/github.test.ts
+  s_46ebc51f12b6ba::t_a8118a7d90e1e0 1-5,10-40
+  s_46ebc51f12b6ba::t_52abf8fb8a4e60 6-9
+packages/decisions/src/checkout.ts
+  s_46ebc51f12b6ba::t_48f98f9f6fe71c 4,12,54-60,62,65,68-71,86,92,111-114,117,130,133-134
+packages/decisions/src/commands.ts
+  s_46ebc51f12b6ba::t_d105cceeaf5920 9,24,28-29,34-36,42,46,49-50,58-60,65-67
+packages/decisions/src/decisions-error.ts
+  s_46ebc51f12b6ba::t_a56525637fb2b2 3,15-16
+  s_46ebc51f12b6ba::t_90f29be32c5412 5-10
+packages/decisions/AGENTS.md
+  s_46ebc51f12b6ba::t_90f29be32c5412 3-15,27,35-38,62,68-76,103,109-110,112-113,147-152,160,166-179
+packages/decisions/src/report.test.ts
+  s_46ebc51f12b6ba::t_a8118a7d90e1e0 44-45,92-93,148-167,225-230,286-289,291-300,302
+packages/decisions/src/subprocess.ts
+  s_46ebc51f12b6ba::t_a56525637fb2b2 3,10-22,24-38
+packages/decisions/src/report.ts
+  s_46ebc51f12b6ba::t_d105cceeaf5920 62-64,67-70,110-113,124-127,140,146,152-153,157-158,202,206-210,226,229-232,249,255,272,284
+packages/decisions/src/proof-names.test.ts
+  s_46ebc51f12b6ba::t_a8118a7d90e1e0 24-34,54-67,72-77
+  s_46ebc51f12b6ba::t_52abf8fb8a4e60 35-36,41-45,82-87
+packages/decisions/src/printed-view.ts
+  s_46ebc51f12b6ba::t_a56525637fb2b2 7,9-11,15-23,32-33,36-37
+packages/scenarios/AGENTS.md
+  s_46ebc51f12b6ba::t_90f29be32c5412 79-84,108-109
+packages/decisions/src/printed-view.test.ts
+  s_46ebc51f12b6ba::t_a8118a7d90e1e0 3-4,36-37,40-46,50-80
+  s_46ebc51f12b6ba::t_52abf8fb8a4e60 38-39,47-49
+  s_46ebc51f12b6ba::t_fadff92f5b9717 81
+packages/scenarios/src/cogwork.mjs
+  s_46ebc51f12b6ba::t_90f29be32c5412 25-26,28
+  s_46ebc51f12b6ba::t_26023b8ff6d794 6,24,27,29-41,43
+packages/decisions/src/row.ts
+  s_46ebc51f12b6ba::t_fdc32b2a65616d 11-17,55
+packages/decisions/src/row.test.ts
+  s_46ebc51f12b6ba::t_a8118a7d90e1e0 22
+AGENTS.md
+  s_46ebc51f12b6ba::t_90f29be32c5412 32-40
+packages/decisions/src/row-index.ts
+  s_46ebc51f12b6ba::t_fdc32b2a65616d 100-106,109,112-116,119,122,126
+.github/workflows/pull-request.yml
+  s_46ebc51f12b6ba::t_fdeea593410e49 194,196,200,203
+packages/scenarios/src/declared-steps.test.ts
+  s_46ebc51f12b6ba::t_a56525637fb2b2 21
+  s_46ebc51f12b6ba::t_26023b8ff6d794 3,5-9,13,15-17,19-20,22-25
+packages/decisions/src/proof-names.ts
+  s_46ebc51f12b6ba::t_fdc32b2a65616d 94
+  s_46ebc51f12b6ba::t_48f98f9f6fe71c 3,9,12-18,21,54-55,67,80-81,89-93,95-102
+packages/decisions/src/github.ts
+  s_46ebc51f12b6ba::t_35bfb425a83750 109
+  s_46ebc51f12b6ba::t_d418f5fd661a13 95-101
+  s_46ebc51f12b6ba::t_48f98f9f6fe71c 9,19-23,33-35,39-41,46-48,65,74-79,102-108,110-118,123-124,134,144,158-161
+  s_46ebc51f12b6ba::t_90f29be32c5412 80-82,89-92
+packages/scenarios/src/declared-steps.ts
+  s_46ebc51f12b6ba::t_26023b8ff6d794 1-8,17-23
+  s_46ebc51f12b6ba::t_4dda277dcce30b 24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a74f97d8111ec9c35017504548efcfe1029aa41c",
+  "prompts": {},
+  "sessions": {
+    "s_46ebc51f12b6ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf907398-78a9-4040-bf6e-027fba062873",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
