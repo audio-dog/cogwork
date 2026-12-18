@@ -1,0 +1,80 @@
+// PROTOTYPE — throwaway (#1739).
+import { useAtom } from "@effect/atom-react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+import { settingsPrototypeAtoms } from "../store/settings-prototype";
+import { SettingsPrototypeContext, type SettingsPrototypeContextValue } from "./settings-prototype-context";
+import { prototypeProjects, settingsFilePath } from "./settings-prototype-data";
+import { settingDefinitions } from "./settings-prototype-definitions";
+import { pageOf, settingsPages } from "./settings-prototype-pages";
+import {
+  isSetInWritableFile,
+  levelProblems,
+  removeSetting,
+  type SettingsFiles,
+  writeSetting,
+} from "./settings-prototype-resolve";
+import { settingsWords } from "./settings-prototype-words";
+
+const removeFromMachine = (files: SettingsFiles, keys: ReadonlyArray<string>) =>
+  keys.reduce((next, key) => removeSetting(next, null, key), files);
+
+export function SettingsPrototypeProvider({ children }: { children: ReactNode }) {
+  const [files, setFiles] = useAtom(settingsPrototypeAtoms.files);
+  const [notice, setNotice] = useAtom(settingsPrototypeAtoms.notice);
+  const search = useSearch({ from: "/settings-prototype" });
+  const navigate = useNavigate({ from: "/settings-prototype" });
+
+  const page = pageOf(search.page);
+  const selectedProject = prototypeProjects.find((project) => project.id === search.project) ?? null;
+  const selectedProjectId = selectedProject?.id ?? null;
+  const levelProjectId = settingsPages[page].hasProjectSelector ? selectedProjectId : null;
+  const pageSettingKeysSetOnMachine = settingDefinitions
+    .filter((definition) => definition.page === page && isSetInWritableFile(files, null, definition.key))
+    .map((definition) => definition.key);
+
+  const value: SettingsPrototypeContextValue = {
+    state: {
+      page,
+      selectedProjectId,
+      levelProjectId,
+      jumpTargetId: search.jump ?? null,
+      notice,
+    },
+    actions: {
+      openPage: (next) =>
+        navigate({ search: (current) => ({ ...current, page: next, jump: undefined }), replace: true }),
+      selectProject: (projectId) =>
+        navigate({
+          search: (current) => ({ ...current, project: projectId ?? undefined, jump: undefined }),
+          replace: true,
+          resetScroll: false,
+        }),
+      jumpTo: (next, targetId) =>
+        navigate({ search: (current) => ({ ...current, page: next, jump: targetId }), replace: true }),
+      clearJump: () =>
+        navigate({
+          search: (current) => ({ ...current, jump: undefined }),
+          replace: true,
+          resetScroll: false,
+        }),
+      setSetting: (key, next) => setFiles(writeSetting(files, levelProjectId, key, next)),
+      resetSetting: (key) => setFiles(removeSetting(files, levelProjectId, key)),
+      restorePageDefaults: () => setFiles(removeFromMachine(files, pageSettingKeysSetOnMachine)),
+      openFile: (ref) =>
+        setNotice({ id: (notice?.id ?? 0) + 1, text: settingsWords.openedFile(settingsFilePath(ref)) }),
+      dismissNotice: () => setNotice(null),
+      toggleFixtureProblem: (problem) => setFiles(problem.toggle(files)),
+    },
+    meta: {
+      files,
+      projects: prototypeProjects,
+      selectedProject,
+      problems: levelProblems(files, levelProjectId),
+      pageSettingKeysSetOnMachine,
+    },
+  };
+
+  return <SettingsPrototypeContext value={value}>{children}</SettingsPrototypeContext>;
+}

@@ -1,0 +1,40 @@
+# The chat thread that writes Workflows, and the import
+
+Part of the [catalog of the Workflow editor prototype](./workflow-editor-prototype-catalog.md). Read "How to read a row" there first.
+
+## 14. The `workflows` Tool in a chat thread
+
+The chat thread "Review each agent pull request" has four scripted turns. In turn 1 the agent creates a Workflow. In turn 2 it creates a second one, with a chain Trigger and a match. In turn 3 it replaces the first and turns the two on. In turn 4 it creates one that a Diagnostic stops, and it asks the person what to do. Each call changes the Workflows of the prototype one time.
+
+| ID     | Item                                                                                                                                                                                                                                                      | Sys | Serves              | Source                                                | State |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------- | ----------------------------------------------------- | ----- |
+| WE-100 | A create is a card in the timeline: the label "New Workflow", the name, and "On" or "Off" as it is now. Then the sentence of each Trigger, one line of the agent settings ("Codex · In a worktree · cogwork"), and the first lines of the instructions.   | S   | WM-70               | `chat-cards.tsx`                                      | W     |
+| WE-101 | The card has "Document", which opens the whole text in the card, and "Open in the editor", which opens the Workflow in the editor.                                                                                                                        | S   | WM-70               | `chat-cards.tsx`, `chat-document.tsx`                 | W     |
+| WE-102 | A replace is a card: the label "Workflow changed", the name, "revision 1 → 2", and the change as a line diff with a few lines of context. Its footer has the counts of added and removed lines, "Undo", and "Open in the editor".                         | S   | WM-70, WM-21        | `chat-cards.tsx`, `chat-diff.ts`                      | W     |
+| WE-103 | When a Diagnostic stops the Workflow, the card has a warning in its footer: "Stopped. No Run starts."                                                                                                                                                     | S   | WM-22               | `chat-cards.tsx`                                      | W     |
+| WE-104 | "Turn on", "turn off" and "delete" are one quiet line each ("Turned on Security review"), and they stay in view when the work of the turn folds. "List" and "read" are quiet lines that fold with the work.                                               | S   | WM-70               | `chat-quiet.tsx`, `layout-prototype-timeline-rows.ts` | W     |
+| WE-105 | The agent creates a Workflow off, and it turns a Workflow on only when the person asks. It needs no confirmation in Full access (TO-09). After a create that a Diagnostic stops, the agent reads the Workflow again, says the cause, and asks the person. | S   | WM-21, WM-22, WM-70 | `chat-script.ts`                                      | W     |
+
+## 15. A chat thread shows its Workflows
+
+| ID     | Item                                                                                                                                                                                              | Sys | Serves       | Source                                                     | State |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------ | ---------------------------------------------------------- | ----- |
+| WE-106 | The details card of a chat thread has the section "Workflows" when a Workflow sends a message to the thread: the name and the sentence of its schedule. A click opens the Workflow in the editor. | C   | WM-60, AU-03 | `chat-details.tsx`, `layout-prototype-chrome-details.tsx`  | W     |
+| WE-107 | A message that a Trigger sent has the Workflow as its sender, in place of a person: "Morning summary · Each weekday at 09:00".                                                                    | C   | WM-60, CM-11 | `chat-details.tsx`, `layout-prototype-messages-person.tsx` | W     |
+
+## 16. The review page of an import
+
+The file of an import is the text document (WM-05). "Import" above the list opens the page in the place of the editor. It has two steps.
+
+| ID     | Item                                                                                                                                                                                       | Sys | Serves       | Source                | State             |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- | ------------ | --------------------- | ----------------- |
+| WE-110 | Step 1, "Choose the text": an area "Drop a Workflow file, or choose one", and a field to paste the text. The three sample buttons are for the prototype only.                              | A   | WM-05        | `import-choose.tsx`   | W                 |
+| WE-111 | Step 2, "Review". Its header: the name, the form ("Starts a Run" or "Sends a message"), the file name, and "Change the text".                                                              | A   | WM-05        | `import-review.tsx`   | W                 |
+| WE-112 | "Name": when a Workflow with the name exists, a warning with two choices: "Import as a copy", with a field for the new name, and "Replace {name}".                                         | A   | WM-05        | `import-sections.tsx` | Copy W, Replace S |
+| WE-113 | "What starts it": the sentence of each Trigger, and who can start a Run for a GitHub Trigger.                                                                                              | A   | WM-30, SP-08 | `import-sections.tsx` | W                 |
+| WE-114 | "What the agent can do": the Harness; the Permission mode in plain words; where it works; the Projects. Full access has one more line: "The agent can do what you can do on this machine." | A   | SP-01, WM-20 | `import-agent.tsx`    | W                 |
+| WE-115 | A Project of the file that this machine does not have is a warning: "This machine has no Project {name}.", with a picker of the Projects of the machine. The picker writes `projects`.     | A   | PM-27        | `import-agent.tsx`    | W                 |
+| WE-116 | "What it needs": each required MCP server with its state on this machine.                                                                                                                  | A   | AM-09        | `import-sections.tsx` | W                 |
+| WE-117 | "What it tells the agent" (or "What it sends"): the instructions in full, read only, with the chip of each Cogwork Tool, Skill and MCP server. Then each Diagnostic, by class.             | A   | WM-22, WE-D4 | `import-sections.tsx` | W                 |
+| WE-118 | A text that does not decode: "This text does not decode", the reason, and the text with the line of the refusal marked. "Import" is disabled.                                              | A   | WM-22        | `import-review.tsx`   | W                 |
+| WE-119 | The footer: "It stays off until you turn it on.", "Cancel" and "Import". The import makes the Workflow, off, and opens it in the editor.                                                   | A   | WM-05, WM-21 | `import.tsx`          | W                 |

@@ -1,0 +1,54 @@
+/*
+ * PROTOTYPE — throwaway. The motion of the thread list of the chat home layout prototype (wayfinder
+ * ticket #1535). `layout-prototype-motion.ts` starts a view transition for each change to the list.
+ * The timing is that of t3code (`Sidebar.motion.ts`): 150 ms, ease-out.
+ *
+ * - A row that stays in its zone slides to its new place.
+ * - A row that comes into the list, or that goes out of it, fades.
+ * - A row that goes to a different zone has a different name there, so it fades out and in.
+ *
+ * Delete this file with the other layout-prototype files.
+ */
+
+/* Only the named parts of the sidebar are in a transition. The remainder of the window stays live. */
+html:has([data-thread-list]) {
+  view-transition-name: none;
+}
+
+/* The list contains the groups of its rows, so a row that slides stays inside the scroll area. */
+[data-thread-list] {
+  view-transition-name: thread-list;
+  view-transition-group: contain;
+}
+
+::view-transition-group-children(thread-list) {
+  overflow: clip;
+}
+
+[data-thread-row] {
+  view-transition-name: var(--thread-row-name);
+  view-transition-class: thread-row;
+}
+
+/*
+ * The pictures of a transition are above the page. A menu that is open during a change (the
+ * Projects menu stays open for Shift and a click) gets a name, so that its picture is above the rows.
+ */
+html:has([data-thread-list])
+  :is([data-slot$="menu-content"], [data-slot$="sub-content"], [data-slot="combobox-content"]) {
+  view-transition-name: match-element;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 150ms;
+  animation-timing-function: ease-out;
+}
+
+/* With reduced motion, no row moves. A row that comes in or goes out fades. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.thread-row) {
+    animation: none;
+  }
+}

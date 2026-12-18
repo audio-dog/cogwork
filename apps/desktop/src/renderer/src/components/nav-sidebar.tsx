@@ -28,6 +28,7 @@ import { useAtom } from "@effect/atom-react";
 import {
   RiAlertLine,
   RiEqualizerLine,
+  RiFlaskLine,
   RiFocus2Line,
   RiNodeTree,
   RiPlugLine,
@@ -60,6 +61,8 @@ const views: ReadonlyArray<View> = [
   { label: "Workflows", icon: RiNodeTree, to: "/workflows" },
   { label: "Connections", icon: RiPlugLine, to: "/connections" },
   { label: "Customize", icon: RiEqualizerLine, to: "/customize" },
+  // PROTOTYPE — throwaway link to the chat home layout prototype (ticket #1535). Remove with the prototype.
+  { label: "Chat home (prototype)", icon: RiFlaskLine, to: "/layout-prototype" },
 ];
 
 const isViewActive = (pathname: string, to: string) =>

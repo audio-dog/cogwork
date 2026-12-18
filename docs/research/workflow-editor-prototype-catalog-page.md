@@ -1,0 +1,42 @@
+# The page, the list and the header
+
+Part of the [catalog of the Workflow editor prototype](./workflow-editor-prototype-catalog.md). Read "How to read a row" there first.
+
+## 1. The page and the list of Workflows
+
+WE-D8 replaces the page: the Workflows go into the main layout. The rows WE-1 and WE-2 say what the prototype has; the rows WE-3 to WE-6 stay in each layout.
+
+| ID   | Item                                                                                                                                         | Sys | Serves              | Source                                        | State |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------------- | --------------------------------------------- | ----- |
+| WE-1 | The page has one top row: "Back" (to the home screen) and the title "Workflows". It has no tabs.                                             | A   | WE-D5               | `layout-prototype-shell.tsx`                  | W     |
+| WE-2 | Three columns: the list of Workflows (16rem), the editor, and the conversation (26rem, at most 46 % of the pane).                            | S   | WE-D1, WE-D3, WE-D8 | `layout-prototype-shell.tsx`, `variant-d.tsx` | W     |
+| WE-3 | The heading of the list: "Workflows" with their count, and the buttons "New" and "Import".                                                   | A   | WM-05               | `list.tsx`                                    | W     |
+| WE-4 | "New" opens a menu of the two forms: "Start a Run", "Send a message to a thread". The new Workflow is off, has no save, and is open (WE-97). | A   | WM-04, WM-20        | `list.tsx`                                    | W     |
+| WE-5 | A row: the name, then the sentence of the first Trigger, with "+2" when the Workflow has more Triggers. One line.                            | A   | WM-30               | `list.tsx`                                    | W     |
+| WE-6 | A row has "Off" at its right when the Workflow is off, and a warning mark when a Diagnostic stops it.                                        | A   | WM-22, NW-06        | `list.tsx`                                    | W     |
+
+## 2. The header of the editor
+
+The header is above the two views. It is the same for the two forms.
+
+| ID    | Item                                                                                                                                                                                                                | Sys | Serves       | Source                                  | State       |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------ | --------------------------------------- | ----------- |
+| WE-10 | The name is text that a person edits in place. It writes `name`.                                                                                                                                                    | A   | WM-20        | `variant-a-header.tsx`                  | W           |
+| WE-11 | The switch for on and off, with the word "On" or "Off". The on / off is not in the document, and a change of it makes no revision.                                                                                  | A   | WM-20, WM-21 | `variant-a-header.tsx`                  | W           |
+| WE-12 | "Last run {time}", or "No Run yet".                                                                                                                                                                                 | A   | —            | `variant-a-header.tsx`                  | W           |
+| WE-13 | The save control is at the right. With no change: "Revision {n}" and "Saved", in quiet text. With a change: "Discard" and the button "Save". Cmd+S saves. Save replaces Publish.                                    | A   | WM-21        | `variant-a-header.tsx`, `variant-d.tsx` | W           |
+| WE-14 | A text that does not decode. Before a save, one quiet line below the save control: "A save refuses this text. Line {n}: {reason}". After a save that was refused, the line is red: "The save refused this text. …". | A   | WM-22        | `variant-a-header.tsx`                  | W           |
+| WE-15 | A save when a newer revision exists: "A newer revision exists" and the button "Reload" replace the save control. "Reload" takes the newest text and drops the draft.                                                | A   | WM-21        | `variant-a-header.tsx`                  | W           |
+| WE-16 | The menu "…": "Run now", "Export", and "Delete".                                                                                                                                                                    | A   | WM-35, WM-05 | `variant-a-header.tsx`                  | S, Delete W |
+| WE-17 | The switch "Editor / Text" is below the name row. The view stays from one Workflow to the next.                                                                                                                     | A   | WE-D2        | `variant-d.tsx`                         | W           |
+| WE-18 | After a change of the chat agent, a notice below the switch: "The chat agent changed this Workflow" (or "created"), with "See the change" (opens the text view), "Undo" and "Keep".                                 | S   | WM-70, WE-D3 | `variant-d.tsx`                         | W           |
+| WE-19 | A Diagnostic that stops the Workflow is one red banner at the top of the editor view: "This Workflow does not run: {message}". "Show" scrolls to the control of its path and marks it for a moment.                 | A   | WM-22        | `variant-a-notices.tsx`                 | W           |
+| WE-20 | A front matter that does not parse: the editor view shows "The settings of this Workflow do not parse", the cause, and "Open the text". No chip shows.                                                              | A   | WM-22        | `variant-d.tsx`                         | W           |
+
+## 3. The marks of a Diagnostic
+
+| ID    | Item                                                                                                                                                                                                                                                                                                                                                                             | Sys | Serves       | Source                     | State |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- | ------------ | -------------------------- | ----- |
+| WE-25 | A Diagnostic has its mark at the control of its path: the chip of a match, or the chip "More". A Diagnostic that stops gives the control a red tint and a red mark.                                                                                                                                                                                                              | A   | WM-22        | `variant-a-diagnostic.tsx` | W     |
+| WE-26 | Advice shows only at its control, as a small mark with a hover card that has the message. It has no banner.                                                                                                                                                                                                                                                                      | A   | WM-22        | `variant-a-diagnostic.tsx` | W     |
+| WE-27 | The Diagnostics that the prototype calculates. Stops: a chain Trigger names a Workflow that is not there, or one that sends a message; a match on a field or a value that the result cannot have; plan mode on a Harness with no plan mode. Advice: no `result`, and a different Workflow chains on this one; the instructions name an MCP server that `requires` does not list. | A   | WM-22, WM-34 | `document-check.ts`        | W     |
