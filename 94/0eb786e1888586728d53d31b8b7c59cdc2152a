@@ -1,0 +1,19 @@
+docs/research/cogwork-skill-to-each-harness.md
+  s_d0cdeef7c1c5bf::t_fe04ef92483aef 148-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "940eb786e1888586728d53d31b8b7c59cdc2152a",
+  "prompts": {},
+  "sessions": {
+    "s_d0cdeef7c1c5bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa6c8b5-f5e2-4d03-8112-191c8c96ebdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
