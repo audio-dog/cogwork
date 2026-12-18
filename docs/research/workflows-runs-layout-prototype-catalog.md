@@ -50,15 +50,23 @@ starts from the branch of the [layout prototype](./chat-home-layout-prototype-ca
 
 The earlier catalogs keep their rows. This catalog adds what layout D changes, and it lists each
 inherited item that a build ticket for the Runs or the Workflows touches. A build ticket that serves
-a part of this catalog reads the whole part, the open questions, and the assumptions.
+a part of this catalog reads the whole part, the answers of the questions and the gaps, and the
+assumptions.
+
+**An answer wins over an item row.** The item rows say what the prototype does.
+[Grill: the open questions of the Workflows and Runs layout catalog](https://github.com/audio-dog/cogwork/issues/1767)
+answered each question and each gap on 2026-12-18, and the maintainer accepted each assumption. Each
+part starts with the list of its rows that an answer changes. A build ticket cites an answer by its
+ID: `Serves: WR-Q6, WR-G10`.
 
 ## Parts
 
-- [Decisions, assumptions, and what they replace](./workflows-runs-layout-prototype-catalog-decisions.md)
+- [Decisions, and what they replace](./workflows-runs-layout-prototype-catalog-decisions.md)
+- [The assumptions](./workflows-runs-layout-prototype-catalog-assumptions.md)
 - [The left sidebar: the structure and the filter row](./workflows-runs-layout-prototype-catalog-sidebar.md)
 - [The left sidebar: the lists, the rows, and the status of a Run](./workflows-runs-layout-prototype-catalog-sidebar-lists.md)
 - [The main view: a Run, a queued Run, and the Workflows mode](./workflows-runs-layout-prototype-catalog-main.md)
-- [Open questions, gaps, and what did not run](./workflows-runs-layout-prototype-catalog-open.md)
+- [The questions and the gaps, with their answers, and what did not run](./workflows-runs-layout-prototype-catalog-open.md)
 
 ## Pictures
 
