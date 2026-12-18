@@ -1,0 +1,41 @@
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-file-icon.tsx
+  s_173b0ec30d9c7c::t_1b69301d3f2996 1-3,5,7,21-26,28-43
+  s_173b0ec30d9c7c::t_64eaca99bf3cbd 4,6,8-20,27
+  s_173b0ec30d9c7c::t_36bb90d0d9d440 44-69
+apps/desktop/src/renderer/src/components/settings-prototype-layout.tsx
+  s_173b0ec30d9c7c::t_faa6eb336522cc 6-7,11,141-143,245-294,298-299
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-data.ts
+  s_173b0ec30d9c7c::t_7694e4985aa99c 57,60-77,258,261
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-typography.tsx
+  s_173b0ec30d9c7c::t_a769b4dd774797 2-11,13,19-24,31-40,42,44,47-74,76-79,84,86-88,138-150,152-157,159-165,167-193,202-203,208-209,242-247,258-259,263-270,272,278-294,297-302,305-310,317,322,325-326
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-editor.tsx
+  s_173b0ec30d9c7c::t_bdc0a749b90fdf 31,109
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-sign-in.tsx
+  s_173b0ec30d9c7c::t_0b8dfa6cf6f157 172
+apps/desktop/src/renderer/src/components/settings-prototype-page-registry.tsx
+  s_173b0ec30d9c7c::t_e9c93030f83782 6-7,9,12,14,17-18,44,52
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-hosts.tsx
+  s_173b0ec30d9c7c::t_00c2ea8e335b2c 17,22,105-107,161,164,188,213,215,219-223,226,228,230,252-254,267,273
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-row.tsx
+  s_173b0ec30d9c7c::t_c50457ff28426e 31-32,104-106
+apps/desktop/src/renderer/src/components/settings-prototype-shell.tsx
+  s_173b0ec30d9c7c::t_1746b65a739a21 3-6,10-11,22,27,29-31,35-37,43-47,49-51
+apps/desktop/src/renderer/src/components/settings-prototype-sidebar.tsx
+  s_173b0ec30d9c7c::t_31f7350ed0fe0d 10,20,23-24,32-33,123,125,141,180-190,211-213,234-269,271-281,285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b750081ff19b58fd6f34b025cd0d8295a8bdd9c7",
+  "prompts": {},
+  "sessions": {
+    "s_173b0ec30d9c7c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "05021602-0a95-4096-b783-e3eb7975648a",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
