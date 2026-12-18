@@ -1,7 +1,14 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@cogwork/ui/components/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@cogwork/ui/components/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiAddLine, RiCloseLine, RiLockLine, RiLockUnlockLine } from "@remixicon/react";
 import { useState } from "react";
@@ -31,12 +38,14 @@ function ConfigSelect({ field, value, inputId, onCommit }: ConfigFieldProps) {
       <SelectTrigger id={inputId} size="sm" aria-label={field.title}>
         <SelectValue>{options.find((option) => option.value === value)?.label ?? value}</SelectValue>
       </SelectTrigger>
-      <SelectContent align="start" alignItemWithTrigger={false}>
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
+      <SelectContent align="start" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+        <SelectGroup>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );

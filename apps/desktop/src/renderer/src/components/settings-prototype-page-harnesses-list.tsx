@@ -26,7 +26,6 @@ import { accountEnabledKey, harnessOf } from "./settings-prototype-page-harnesse
 import { useAccountEnabled, useHarnessAccounts } from "./settings-prototype-page-harnesses-state";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { useSettingReadOnlyReason } from "./settings-prototype-row";
-import { SettingSourceMark } from "./settings-prototype-source";
 
 export function AccountIcon({ account }: { account: Pick<HarnessAccount, "harness" | "accentColor"> }) {
   return (
@@ -158,7 +157,6 @@ function SettingAccountSwitch({ account }: { account: HarnessAccount }) {
           onClick={setting.reset}
         />
       ) : null}
-      <SettingSourceMark settingKey={key} />
       {readOnlyReason === null ? (
         control
       ) : (

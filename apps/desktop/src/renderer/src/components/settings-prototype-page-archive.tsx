@@ -15,6 +15,7 @@ import { Checkbox } from "@cogwork/ui/components/checkbox";
 import {
   ContextMenu,
   ContextMenuContent,
+  ContextMenuGroup,
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@cogwork/ui/components/context-menu";
@@ -124,15 +125,17 @@ function ArchivedThreadRow({
         />
       </ContextMenuTrigger>
       <ContextMenuContent>
-        {archiveActions.map(({ action, label }) => (
-          <ContextMenuItem
-            key={action}
-            variant={action === "delete" ? "destructive" : "default"}
-            onClick={() => onAction(action)}
-          >
-            {label}
-          </ContextMenuItem>
-        ))}
+        <ContextMenuGroup>
+          {archiveActions.map(({ action, label }) => (
+            <ContextMenuItem
+              key={action}
+              variant={action === "delete" ? "destructive" : "default"}
+              onClick={() => onAction(action)}
+            >
+              {label}
+            </ContextMenuItem>
+          ))}
+        </ContextMenuGroup>
       </ContextMenuContent>
     </ContextMenu>
   );

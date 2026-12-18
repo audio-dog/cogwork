@@ -116,7 +116,7 @@ function ItemFormMenu({ token }: { token: SidebarRowToken }) {
       >
         <RiArrowDownSLine aria-hidden />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start">
+      <DropdownMenuContent align="start" className="w-auto">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{menuTitle}</DropdownMenuLabel>
           <DropdownMenuRadioGroup

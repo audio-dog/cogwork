@@ -1,10 +1,12 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
+import { Empty, EmptyDescription, EmptyHeader } from "@cogwork/ui/components/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@cogwork/ui/components/input-group";
 import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiAddLine, RiArrowRightSLine, RiFileCodeLine, RiSearchLine } from "@remixicon/react";
+import { matchesKeyboardEvent } from "@tanstack/react-hotkeys";
 import { useDeferredValue, useState } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
@@ -18,7 +20,6 @@ import {
   keybindingSectionId,
   keybindingsFileName,
 } from "./settings-prototype-page-keybindings-data";
-import { isBareEscape } from "./settings-prototype-page-keybindings-keys";
 import { NewKeybindingSettingsRow } from "./settings-prototype-page-keybindings-new-row";
 import { type KeybindingRowActions, KeybindingSettingsRow } from "./settings-prototype-page-keybindings-row";
 import {
@@ -36,7 +37,7 @@ function KeybindingsSearchInput({ query, onChange }: { query: string; onChange: 
   return (
     <InputGroup className="min-w-0 basis-full sm:flex-1 sm:basis-0">
       <InputGroupAddon>
-        <RiSearchLine aria-hidden className="size-3.5" />
+        <RiSearchLine aria-hidden />
       </InputGroupAddon>
       <InputGroupInput
         type="text"
@@ -45,7 +46,7 @@ function KeybindingsSearchInput({ query, onChange }: { query: string; onChange: 
         value={query}
         onChange={(event) => onChange(event.currentTarget.value)}
         onKeyDown={(event) => {
-          if (!isBareEscape(event) || event.nativeEvent.isComposing) return;
+          if (!matchesKeyboardEvent(event.nativeEvent, "Escape")) return;
           event.preventDefault();
           if (query.length === 0 && !event.repeat) {
             event.currentTarget.blur();
@@ -64,11 +65,11 @@ function KeybindingsSearchInput({ query, onChange }: { query: string; onChange: 
 function KeybindingsGroupsSkeleton() {
   return (
     <>
-      <div aria-hidden className="space-y-2.5">
+      <div aria-hidden className="flex flex-col gap-2.5">
         <Skeleton className="h-3 w-24 rounded-full" />
         <Skeleton className="h-96 rounded-xl" />
       </div>
-      <div aria-hidden className="space-y-2.5">
+      <div aria-hidden className="flex flex-col gap-2.5">
         <Skeleton className="h-3 w-24 rounded-full" />
         <Skeleton className="h-72 rounded-xl" />
       </div>
@@ -98,9 +99,11 @@ function KeybindingsGroups({
   if (groups.length === 0) {
     return (
       <SettingsGroup>
-        <div className="px-4 py-12 text-center text-sm text-muted-foreground">
-          No keybindings match your search.
-        </div>
+        <Empty>
+          <EmptyHeader>
+            <EmptyDescription>No keybindings match your search.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       </SettingsGroup>
     );
   }
@@ -117,13 +120,16 @@ function KeybindingsFilePreview({ rules }: { rules: ReadonlyArray<KeybindingRule
   return (
     <SettingsGroup className="sticky bottom-0 z-10 bg-background">
       <Collapsible>
-        <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-1.5 rounded-xl px-3 text-left text-xs font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-4">
+        <CollapsibleTrigger
+          render={<Button variant="ghost" className="group h-10 w-full justify-start px-3 sm:px-4" />}
+        >
           <RiArrowRightSLine
             aria-hidden
-            className="size-3.5 shrink-0 transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
+            data-icon="inline-start"
+            className="transition-transform duration-150 group-data-panel-open:rotate-90 motion-reduce:transition-none"
           />
           Prototype: the file
-          <span className="ml-auto font-mono font-normal">
+          <span className="ml-auto font-mono font-normal text-muted-foreground">
             {keybindingsFileName} · {rules.length} {rules.length === 1 ? "rule" : "rules"}
           </span>
         </CollapsibleTrigger>
@@ -164,7 +170,7 @@ export function KeybindingsSettingsPage() {
 
   return (
     <SettingsPageContainer>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         <SettingsGroup>
           <div className="flex flex-wrap items-center gap-2 px-3 py-3 sm:px-4">
             <KeybindingsSearchInput query={query} onChange={setQuery} />
@@ -174,7 +180,7 @@ export function KeybindingsSettingsPage() {
               disabled={isAddingBinding}
               onClick={() => setIsAddingBinding(true)}
             >
-              <RiAddLine aria-hidden className="size-4" />
+              <RiAddLine aria-hidden data-icon="inline-start" />
               Add keybinding
             </Button>
             <Tooltip>
@@ -189,7 +195,7 @@ export function KeybindingsSettingsPage() {
                   />
                 }
               >
-                <RiFileCodeLine aria-hidden className="size-4" />
+                <RiFileCodeLine aria-hidden />
               </TooltipTrigger>
               <TooltipContent side="top">Open {keybindingsFileName}</TooltipContent>
             </Tooltip>

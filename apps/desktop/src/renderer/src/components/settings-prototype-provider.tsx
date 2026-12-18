@@ -17,9 +17,6 @@ import {
 } from "./settings-prototype-resolve";
 import { settingsWords } from "./settings-prototype-words";
 
-const removeFromProjects = (files: SettingsFiles, key: string, projectIds: ReadonlyArray<string>) =>
-  projectIds.reduce((next, projectId) => removeSetting(next, projectId, key), files);
-
 const removeFromMachine = (files: SettingsFiles, keys: ReadonlyArray<string>) =>
   keys.reduce((next, key) => removeSetting(next, null, key), files);
 
@@ -75,7 +72,6 @@ export function SettingsPrototypeProvider({ children }: { children: ReactNode })
         }),
       setSetting: (key, next) => setFiles(writeSetting(files, levelProjectId, key, next)),
       resetSetting: (key) => setFiles(removeSetting(files, levelProjectId, key)),
-      resetProjectOverrides: (key, projectIds) => setFiles(removeFromProjects(files, key, projectIds)),
       restorePageDefaults: () => setFiles(removeFromMachine(files, pageSettingKeysSetOnMachine)),
       openFile: (ref) =>
         setNotice({ id: (notice?.id ?? 0) + 1, text: words.openedFile(settingsFilePath(ref)) }),

@@ -95,14 +95,16 @@ function AccountList() {
         {state.accounts.map((account) => (
           <AccountListRow key={account.id} account={account} />
         ))}
-        <button
-          type="button"
-          className="flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-left text-sm text-muted-foreground transition-colors outline-none hover:bg-muted/25 hover:text-foreground focus-visible:bg-muted/25 focus-visible:text-foreground sm:px-4"
-          onClick={() => actions.setAddDialogOpen(true)}
-        >
-          <RiAddLine className="size-4 shrink-0" />
-          Add account
-        </button>
+        <div className="p-2">
+          <Button
+            variant="ghost"
+            className="w-full justify-start"
+            onClick={() => actions.setAddDialogOpen(true)}
+          >
+            <RiAddLine data-icon="inline-start" />
+            Add account
+          </Button>
+        </div>
       </div>
     </div>
   );

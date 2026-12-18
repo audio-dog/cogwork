@@ -10,8 +10,6 @@ import { SettingsPrototypeBar } from "./settings-prototype-bar";
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingsPageContent } from "./settings-prototype-page-registry";
 import { settingsPages } from "./settings-prototype-pages";
-import { OpenSettingsFileButton } from "./settings-prototype-problems";
-import { writableFileRef } from "./settings-prototype-resolve";
 import { SettingsSidebarNav } from "./settings-prototype-sidebar";
 
 const chatRoute = "/layout-prototype";
@@ -89,21 +87,19 @@ function RestoreDefaultsButton() {
       disabled={meta.pageSettingKeysSetOnMachine.length === 0 || meta.files.machine.parseError !== null}
       onClick={actions.restorePageDefaults}
     >
-      <RiResetLeftLine className="size-3.5" />
+      <RiResetLeftLine data-icon="inline-start" />
       <span className="max-sm:sr-only">{meta.words.restoreDefaults}</span>
     </Button>
   );
 }
 
 function Header() {
-  const { state } = useSettingsPrototype();
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 border-b ps-5 pe-2">
       <Breadcrumb />
       <Notice />
       <div className="ms-auto flex shrink-0 items-center gap-1">
         <RestoreDefaultsButton />
-        <OpenSettingsFileButton file={writableFileRef(state.levelProjectId)} />
         <CloseButton />
       </div>
     </header>

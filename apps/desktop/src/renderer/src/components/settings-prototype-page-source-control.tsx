@@ -1,17 +1,11 @@
 // PROTOTYPE — throwaway (#1739).
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@cogwork/ui/components/select";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Textarea } from "@cogwork/ui/components/textarea";
 
 import { useSetting } from "./settings-prototype-context";
-import { formatSettingValue, settingRowId } from "./settings-prototype-definitions";
+import { settingRowId } from "./settings-prototype-definitions";
 import { AdvancedSettings, SettingsPageContainer, SettingsSection } from "./settings-prototype-layout";
+import { SettingsModelPicker } from "./settings-prototype-page-model-picker";
 import {
   issueTrackersSectionId,
   versionControlSectionId,
@@ -56,31 +50,9 @@ function WriterModelControl() {
   const model = useSetting("sourceControl.writerModel");
   const { definition } = model;
   const usesDedicatedModel = model.value !== writerModelOff;
-  const models =
-    definition.control.kind === "select"
-      ? definition.control.options.filter((option) => option.value !== writerModelOff)
-      : [];
   return (
     <div className="flex flex-wrap items-center justify-end gap-2">
-      {usesDedicatedModel ? (
-        <Select
-          value={String(model.value)}
-          onValueChange={(next) => {
-            if (typeof next === "string") model.set(next);
-          }}
-        >
-          <SelectTrigger size="sm" aria-label={definition.title}>
-            <SelectValue>{formatSettingValue(definition, model.value)}</SelectValue>
-          </SelectTrigger>
-          <SelectContent align="end" alignItemWithTrigger={false}>
-            {models.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      ) : null}
+      {usesDedicatedModel ? <SettingsModelPicker settingKey="sourceControl.writerModel" /> : null}
       <Switch
         checked={usesDedicatedModel}
         onCheckedChange={(checked) => model.set(checked ? writerModelWhenTurnedOn : writerModelOff)}

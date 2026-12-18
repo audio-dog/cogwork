@@ -16,7 +16,7 @@ import { Switch } from "@cogwork/ui/components/switch";
 import { RiDeleteBinLine, RiInformationLine } from "@remixicon/react";
 import { type ComponentType, useState } from "react";
 
-import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
+import { useSettingsPrototype } from "./settings-prototype-context";
 import type { PrototypeProject } from "./settings-prototype-data";
 import {
   SettingResetButton,
@@ -24,6 +24,7 @@ import {
   SettingsPageContainer,
   SettingsRow,
 } from "./settings-prototype-layout";
+import { SettingsModelControl } from "./settings-prototype-page-model-picker";
 import { ProjectActionsSection } from "./settings-prototype-page-projects-actions";
 import { projectFileName, projectsTargets } from "./settings-prototype-page-projects-data";
 import {
@@ -40,7 +41,7 @@ import {
   useProjectsPrototype,
 } from "./settings-prototype-page-projects-state";
 import { ProjectWorktreeLayoutSection } from "./settings-prototype-page-projects-worktree-layout";
-import { SettingRow, SettingsLayoutSection, SettingValueControl } from "./settings-prototype-row";
+import { SettingRow, SettingsFileRow, SettingsLayoutSection } from "./settings-prototype-row";
 
 interface ProjectProps {
   readonly project: PrototypeProject;
@@ -188,16 +189,6 @@ function ProjectOverviewSection({ project }: ProjectProps) {
   );
 }
 
-function DefaultModelControl() {
-  const model = useSetting("threads.defaultModel");
-  return (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
-      <SettingValueControl settingKey="threads.defaultModel" />
-      {model.value === "automatic" ? null : <SettingValueControl settingKey="threads.defaultModelEffort" />}
-    </div>
-  );
-}
-
 function ProjectDangerSection({ project }: ProjectProps) {
   const prototype = useProjectsPrototype();
   const [confirms, setConfirms] = useState(false);
@@ -271,12 +262,21 @@ function ProjectDetail({ project }: ProjectProps) {
       </Alert>
       <ProjectOverviewSection project={project} />
       <SettingsLayoutSection id="project-new-threads">
-        <SettingRow settingKey="threads.defaultModel" control={<DefaultModelControl />} />
+        <SettingRow
+          settingKey="threads.defaultModel"
+          control={
+            <SettingsModelControl modelKey="threads.defaultModel" effortKey="threads.defaultModelEffort" />
+          }
+        />
         <SettingRow settingKey="threads.workspace" />
       </SettingsLayoutSection>
       <ProjectActionsSection />
       <ProjectRepositoriesSection project={project} />
       <ProjectWorktreeLayoutSection project={project} />
+      <SettingsLayoutSection id="project-files">
+        <SettingsFileRow file={{ kind: "projectFile", projectId: project.id }} />
+        <SettingsFileRow file={{ kind: "project", projectId: project.id }} />
+      </SettingsLayoutSection>
       <ProjectDangerSection project={project} />
     </SettingsPageContainer>
   );

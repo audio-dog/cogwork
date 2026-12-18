@@ -13,11 +13,15 @@ import { sourceControlDefinitions } from "./settings-prototype-page-source-contr
 import { aboutDefinitions } from "./settings-prototype-page-about-data";
 import { archiveDefinitions } from "./settings-prototype-page-archive-data";
 
+import type { ComponentType } from "react";
+
 export type SettingValue = boolean | number | string | null;
 
 export interface SettingOption {
   readonly value: string;
   readonly label: string;
+  readonly description?: string;
+  readonly icon?: ComponentType<{ className?: string }>;
 }
 
 export type SettingControl =

@@ -1,12 +1,5 @@
 // PROTOTYPE — throwaway (#1739).
 import { Input } from "@cogwork/ui/components/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@cogwork/ui/components/select";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Textarea } from "@cogwork/ui/components/textarea";
 import type { ReactNode } from "react";
@@ -14,15 +7,11 @@ import type { ReactNode } from "react";
 import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
 import { settingRowId } from "./settings-prototype-definitions";
 import { SettingResetButton, SettingsInertControl, SettingsRow } from "./settings-prototype-layout";
-import {
-  autoSettleDaysTargetId,
-  machineDescriptions,
-  permissionModes,
-} from "./settings-prototype-page-threads-data";
+import { SettingsModelControl } from "./settings-prototype-page-model-picker";
+import { autoSettleDaysTargetId, machineDescriptions } from "./settings-prototype-page-threads-data";
 import { RowProblemMark, RowProblemStatus } from "./settings-prototype-problems";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingValueControl, useSettingReadOnlyReason } from "./settings-prototype-row";
-import { SettingSourceMark } from "./settings-prototype-source";
 
 function LevelSettingRow({ settingKey, control }: { settingKey: string; control?: ReactNode }) {
   const { meta, state } = useSettingsPrototype();
@@ -58,12 +47,7 @@ function LevelSettingRow({ settingKey, control }: { settingKey: string; control?
           />
         ) : null
       }
-      sourceMark={
-        <>
-          <SettingSourceMark settingKey={settingKey} />
-          <RowProblemMark problems={setting.problems} />
-        </>
-      }
+      problemMark={<RowProblemMark problems={setting.problems} />}
       control={
         readOnlyReason === null ? (
           shownControl
@@ -75,65 +59,16 @@ function LevelSettingRow({ settingKey, control }: { settingKey: string; control?
   );
 }
 
-function ModelPickers({
-  modelKey,
-  effortKey,
-  noModelValue,
-}: {
-  modelKey: string;
-  effortKey: string;
-  noModelValue?: string;
-}) {
-  const model = useSetting(modelKey);
-  return (
-    <div className="flex min-w-0 flex-wrap items-center justify-end gap-1.5">
-      <SettingValueControl settingKey={modelKey} />
-      {model.value === noModelValue ? null : <SettingValueControl settingKey={effortKey} />}
-    </div>
-  );
-}
-
-function PermissionsControl() {
-  const permissions = useSetting("threads.permissions");
-  const current = permissionModes.find((mode) => mode.value === permissions.value);
-  return (
-    <Select
-      value={String(permissions.value)}
-      onValueChange={(next) => {
-        if (typeof next === "string") permissions.set(next);
-      }}
-    >
-      <SelectTrigger size="sm" aria-label="Default permissions">
-        <SelectValue>{current?.label}</SelectValue>
-      </SelectTrigger>
-      <SelectContent align="end" alignItemWithTrigger={false}>
-        {permissionModes.map((mode) => (
-          <SelectItem key={mode.value} value={mode.value} className="min-w-64">
-            <div className="grid gap-0.5">
-              <span className="font-medium">{mode.label}</span>
-              <span className="text-xs leading-4 text-muted-foreground">{mode.description}</span>
-            </div>
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
-
 export function NewThreadsRows() {
   return (
     <>
       <LevelSettingRow
         settingKey="threads.defaultModel"
         control={
-          <ModelPickers
-            modelKey="threads.defaultModel"
-            effortKey="threads.defaultModelEffort"
-            noModelValue="automatic"
-          />
+          <SettingsModelControl modelKey="threads.defaultModel" effortKey="threads.defaultModelEffort" />
         }
       />
-      <LevelSettingRow settingKey="threads.permissions" control={<PermissionsControl />} />
+      <LevelSettingRow settingKey="threads.permissions" />
       <LevelSettingRow settingKey="threads.workspace" />
     </>
   );
@@ -144,11 +79,7 @@ export function FallbackModelRow() {
     <SettingRow
       settingKey="threads.fallbackModel"
       control={
-        <ModelPickers
-          modelKey="threads.fallbackModel"
-          effortKey="threads.fallbackModelEffort"
-          noModelValue="none"
-        />
+        <SettingsModelControl modelKey="threads.fallbackModel" effortKey="threads.fallbackModelEffort" />
       }
     />
   );
@@ -159,7 +90,10 @@ export function TextGenerationModelRow() {
     <SettingRow
       settingKey="threads.textGenerationModel"
       control={
-        <ModelPickers modelKey="threads.textGenerationModel" effortKey="threads.textGenerationEffort" />
+        <SettingsModelControl
+          modelKey="threads.textGenerationModel"
+          effortKey="threads.textGenerationEffort"
+        />
       }
     />
   );

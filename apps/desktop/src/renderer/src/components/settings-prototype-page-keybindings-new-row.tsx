@@ -9,22 +9,19 @@ import {
   ComboboxList,
   ComboboxTrigger,
 } from "@cogwork/ui/components/combobox";
-import { Input } from "@cogwork/ui/components/input";
 import { Kbd } from "@cogwork/ui/components/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiCloseLine } from "@remixicon/react";
-import { type KeyboardEvent, useReducer, useState } from "react";
+import { useFormatForDisplay } from "@tanstack/react-hotkeys";
+import { useReducer, useRef, useState } from "react";
 
 import { SettingsRow } from "./settings-prototype-layout";
 import { commandLabel } from "./settings-prototype-page-keybindings-data";
 import {
-  formatShortcutLabel,
-  isBareEscape,
-  keybindingFromKeyboardEvent,
-} from "./settings-prototype-page-keybindings-keys";
-import {
+  KeybindingCaptureField,
   KeybindingConflictWarning,
   keybindingDraftReducer,
+  useKeybindingRecorder,
   WhenLine,
 } from "./settings-prototype-page-keybindings-row";
 import {
@@ -44,10 +41,11 @@ function NewKeybindingCommandSelect({
   allRows: ReadonlyArray<KeybindingRow>;
   onChange: (command: string) => void;
 }) {
+  const formatForDisplay = useFormatForDisplay();
   const shortcutsOf = (option: string) =>
     allRows.flatMap((row) =>
-      row.command === option && row.shortcut && row.when !== "false"
-        ? [{ id: row.id, label: formatShortcutLabel(row.shortcut), when: row.when }]
+      row.command === option && row.chord && row.when !== "false"
+        ? [{ id: row.id, label: formatForDisplay(row.chord), when: row.when }]
         : [],
     );
   return (
@@ -105,7 +103,6 @@ export function NewKeybindingSettingsRow({
   const [draft, setDraft] = useReducer(keybindingDraftReducer, {
     keyDraft: "",
     whenDraft: undefined,
-    isRecording: false,
     isWhenDraftValid: true,
   });
   const whenDraftExpression = whenAstToExpression(draft.whenDraft);
@@ -117,18 +114,15 @@ export function NewKeybindingSettingsRow({
   const targetLabel = commandDraft === null ? "new keybinding" : commandLabel(commandDraft);
   const canSave = commandDraft !== null && draft.keyDraft.trim().length > 0 && draft.isWhenDraftValid;
 
-  const captureKeybinding = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Tab" && !draft.isRecording) return;
-    event.preventDefault();
-    if (event.key === "Escape") event.stopPropagation();
-    if (isBareEscape(event)) {
-      setDraft({ keyDraft: "", isRecording: false });
-      event.currentTarget.blur();
-      return;
-    }
-    const next = keybindingFromKeyboardEvent(event.nativeEvent);
-    if (next) setDraft({ keyDraft: next, isRecording: false });
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const cancelKeyDraft = () => {
+    setDraft({ keyDraft: "" });
+    fieldRef.current?.blur();
   };
+  const recorder = useKeybindingRecorder({
+    onRecord: (keyDraft) => setDraft({ keyDraft }),
+    onCancel: cancelKeyDraft,
+  });
 
   return (
     <SettingsRow
@@ -147,16 +141,13 @@ export function NewKeybindingSettingsRow({
         <div className="flex flex-wrap items-center gap-2">
           <NewKeybindingCommandSelect command={commandDraft} allRows={allRows} onChange={setCommandDraft} />
           <KeybindingConflictWarning labels={conflictLabels} />
-          <Input
-            data-keybinding-capture=""
-            aria-label={`Keybinding for ${targetLabel}`}
-            value={draft.isRecording ? "" : draft.keyDraft}
-            placeholder={draft.isRecording ? "Press shortcut" : "Unassigned"}
-            className="h-7 w-44 font-mono text-xs md:text-xs"
-            onFocus={() => setDraft({ isRecording: true })}
-            onBlur={() => setDraft({ isRecording: false })}
-            onChange={(event) => setDraft({ keyDraft: event.currentTarget.value })}
-            onKeyDown={captureKeybinding}
+          <KeybindingCaptureField
+            ref={fieldRef}
+            label={targetLabel}
+            keyDraft={draft.keyDraft}
+            recorder={recorder}
+            onChange={(keyDraft) => setDraft({ keyDraft })}
+            onCancel={cancelKeyDraft}
           />
           <Button
             size="sm"
@@ -180,7 +171,7 @@ export function NewKeybindingSettingsRow({
                 />
               }
             >
-              <RiCloseLine className="size-3.5" />
+              <RiCloseLine />
             </TooltipTrigger>
             <TooltipContent side="top">Cancel</TooltipContent>
           </Tooltip>

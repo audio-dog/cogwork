@@ -45,7 +45,7 @@ interface HarnessModels {
 
 const harnessOrder: ReadonlyArray<Harness> = ["claude", "codex", "cursor"];
 
-const harnessModels: Readonly<Record<Harness, HarnessModels>> = {
+export const harnessModels: Readonly<Record<Harness, HarnessModels>> = {
   claude: {
     label: "Claude",
     models: ["Opus 5", "Sonnet 5.5", "Haiku 5"],
@@ -75,7 +75,7 @@ const allModels = harnessOrder.flatMap((harness) =>
   harnessModels[harness].models.map((model) => ({ model, harness })),
 );
 
-const harnessOfModel = (model: string, fallback: Harness) =>
+export const harnessOfModel = (model: string, fallback: Harness) =>
   allModels.find((entry) => entry.model === model)?.harness ?? fallback;
 
 /** D3: the model decides the Harness, so a model of another Harness hands the thread off. */
@@ -199,7 +199,7 @@ function RailButton({
 }
 
 /** `ModelPickerSidebar`: Favorites, then one button for each Harness. */
-function PickerRail({ tab }: { tab: Harness | "favorites" }) {
+export function PickerRail({ tab }: { tab: Harness | "favorites" }) {
   const ui = useComposerUi();
   function select(next: Harness | "favorites") {
     ui.setPickerTab(next);
@@ -275,7 +275,7 @@ function modelEmptyLabel(tab: Harness | "favorites", query: string) {
 }
 
 /** `ModelPickerContent`: the search, then the models of the tab, or of every Harness while searching. */
-function ModelList({ tab }: { tab: Harness | "favorites" }) {
+export function ModelList({ tab }: { tab: Harness | "favorites" }) {
   const { state, actions } = useModelSettings();
   const ui = useComposerUi();
   const query = ui.pickerQuery.trim().toLowerCase();

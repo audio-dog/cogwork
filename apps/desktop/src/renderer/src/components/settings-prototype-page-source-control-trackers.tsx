@@ -3,7 +3,14 @@ import { Badge } from "@cogwork/ui/components/badge";
 import { LinearIcon } from "@cogwork/ui/components/brand-icons";
 import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@cogwork/ui/components/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@cogwork/ui/components/select";
 import { RiCloseLine } from "@remixicon/react";
 import { useState } from "react";
 
@@ -86,12 +93,14 @@ function ProjectBindings({
                 >
                   <SelectValue>{value.length === 0 ? "Not bound" : teamNames(value)}</SelectValue>
                 </SelectTrigger>
-                <SelectContent>
-                  {linearTeams.map((team) => (
-                    <SelectItem key={team.key} value={team.key}>
-                      {team.name} ({team.key})
-                    </SelectItem>
-                  ))}
+                <SelectContent className="w-auto min-w-(--anchor-width)">
+                  <SelectGroup>
+                    {linearTeams.map((team) => (
+                      <SelectItem key={team.key} value={team.key}>
+                        {team.name} ({team.key})
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
                 </SelectContent>
               </Select>
             }

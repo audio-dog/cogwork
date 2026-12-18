@@ -3,6 +3,7 @@ import { Button } from "@cogwork/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -25,25 +26,29 @@ function ProjectMenu() {
         render={<Button variant="outline" size="sm" />}
         className="max-w-[min(100%,18rem)] min-w-0"
       >
-        {meta.selectedProject ? <RiFolderLine aria-hidden className="size-3.5 shrink-0" /> : null}
+        {meta.selectedProject ? <RiFolderLine aria-hidden data-icon="inline-start" /> : null}
         <span className="min-w-0 truncate">{label}</span>
-        <RiArrowDownSLine aria-hidden className="-me-0.5 size-3.5 shrink-0 text-muted-foreground opacity-70" />
+        <RiArrowDownSLine aria-hidden data-icon="inline-end" className="text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-72 max-w-full">
         <DropdownMenuRadioGroup
           value={state.selectedProjectId ?? allProjectsValue}
           onValueChange={(next) => actions.selectProject(next === allProjectsValue ? null : String(next))}
         >
-          <DropdownMenuRadioItem value={allProjectsValue}>
-            <span className="truncate">{meta.words.selector.allProjects}</span>
-          </DropdownMenuRadioItem>
-          <DropdownMenuSeparator />
-          {meta.projects.map((project) => (
-            <DropdownMenuRadioItem key={project.id} value={project.id}>
-              <RiFolderLine aria-hidden className="size-3.5 shrink-0" />
-              <span className="truncate">{project.name}</span>
+          <DropdownMenuGroup>
+            <DropdownMenuRadioItem value={allProjectsValue}>
+              <span className="truncate">{meta.words.selector.allProjects}</span>
             </DropdownMenuRadioItem>
-          ))}
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuGroup>
+            {meta.projects.map((project) => (
+              <DropdownMenuRadioItem key={project.id} value={project.id}>
+                <RiFolderLine aria-hidden />
+                <span className="truncate">{project.name}</span>
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuGroup>
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

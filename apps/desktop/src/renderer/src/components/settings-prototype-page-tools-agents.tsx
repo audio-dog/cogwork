@@ -3,6 +3,7 @@ import { Button } from "@cogwork/ui/components/button";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -164,13 +165,15 @@ export function AgentMcpServersSection({
             {shown === "all" ? "All agents" : <AgentOption source={agents.find((source) => source.driver === shown)} />}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent align="end" alignItemWithTrigger={false}>
-          <SelectItem value="all">All agents</SelectItem>
-          {agents.map((source) => (
-            <SelectItem key={source.driver} value={source.driver}>
-              <AgentOption source={source} />
-            </SelectItem>
-          ))}
+        <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+          <SelectGroup>
+            <SelectItem value="all">All agents</SelectItem>
+            {agents.map((source) => (
+              <SelectItem key={source.driver} value={source.driver}>
+                <AgentOption source={source} />
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     );

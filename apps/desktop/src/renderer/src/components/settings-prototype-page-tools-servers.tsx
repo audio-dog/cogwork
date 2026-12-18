@@ -12,6 +12,7 @@ import { Button } from "@cogwork/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
@@ -22,7 +23,6 @@ import type { ComponentType } from "react";
 import { SettingsRow } from "./settings-prototype-layout";
 import {
   McpEnabledReset,
-  McpEnabledSourceMark,
   McpEnabledSwitch,
   resolveMcpEnabled,
   type McpEnabledValues,
@@ -121,7 +121,6 @@ function McpServerRow({
       <div className="flex min-w-0 items-center gap-1.5">
         <McpServerTitle name={server.name} command={server.transport.type === "stdio"} dimmed={!enabled} />
         <McpEnabledReset name={server.name} />
-        <McpEnabledSourceMark name={server.name} />
         {note ? (
           <span className="inline-flex shrink-0 @min-[42rem]/tools-table:hidden">
             <McpServerNoteBadge note={note} />
@@ -160,10 +159,12 @@ function McpServerRow({
             </DropdownMenuTrigger>
           </EditControl>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={() => actions.onEdit(server)}>Edit</DropdownMenuItem>
-            <DropdownMenuItem variant="destructive" onClick={() => actions.onRemove(server)}>
-              Remove
-            </DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuItem onClick={() => actions.onEdit(server)}>Edit</DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" onClick={() => actions.onRemove(server)}>
+                Remove
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

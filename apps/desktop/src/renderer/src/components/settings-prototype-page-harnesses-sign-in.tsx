@@ -1,7 +1,14 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@cogwork/ui/components/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@cogwork/ui/components/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiCloseLine, RiFileCopyLine } from "@remixicon/react";
 import { type ReactNode, useState } from "react";
@@ -49,12 +56,14 @@ function SignInMethodSelect({ account }: { account: HarnessAccount }) {
       <SelectTrigger size="sm" aria-label="Sign-in method" className="w-44">
         <SelectValue>{method}</SelectValue>
       </SelectTrigger>
-      <SelectContent align="end" alignItemWithTrigger={false}>
-        {[defaultMethod, ...methods].map((name) => (
-          <SelectItem key={name} value={name}>
-            {name}
-          </SelectItem>
-        ))}
+      <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+        <SelectGroup>
+          {[defaultMethod, ...methods].map((name) => (
+            <SelectItem key={name} value={name}>
+              {name}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );

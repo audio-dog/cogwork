@@ -1,5 +1,6 @@
 // PROTOTYPE — throwaway (#1739).
 import type { SettingDefinition } from "./settings-prototype-definitions";
+import { pickerModelOptions } from "./settings-prototype-page-model-picker-data";
 import type { SettingsSectionLayout } from "./settings-prototype-pages";
 
 export const versionControlSectionId = "source-control";
@@ -48,7 +49,7 @@ const page = "source-control" as const;
 const writing = { page, section: "source-control-text-generation", projectCanOverride: true } as const;
 
 export const writerModelOff = "off";
-export const writerModelWhenTurnedOn = "claude-haiku-4-5";
+export const writerModelWhenTurnedOn = "claude:haiku";
 export const writingInstructionsPlaceholder =
   "Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.";
 
@@ -125,12 +126,7 @@ export const sourceControlDefinitions: ReadonlyArray<SettingDefinition> = [
       "Model for commit messages, pull request text, and branch names. When disabled, use the text generation model.",
     control: {
       kind: "select",
-      options: [
-        { value: writerModelOff, label: "Off" },
-        { value: writerModelWhenTurnedOn, label: "Claude Haiku 4.5" },
-        { value: "claude-sonnet-4-5", label: "Claude Sonnet 4.5" },
-        { value: "gpt-5.1-codex-mini", label: "GPT-5.1 Codex mini" },
-      ],
+      options: [{ value: writerModelOff, label: "Off" }, ...pickerModelOptions],
     },
     default: writerModelOff,
     searchTerms: "override generated commit change request pr titles descriptions branch",

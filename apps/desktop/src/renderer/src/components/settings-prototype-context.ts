@@ -31,7 +31,6 @@ export interface SettingsPrototypeContextValue {
     readonly clearJump: () => void;
     readonly setSetting: (key: string, value: SettingValue) => void;
     readonly resetSetting: (key: string) => void;
-    readonly resetProjectOverrides: (key: string, projectIds: ReadonlyArray<string>) => void;
     readonly restorePageDefaults: () => void;
     readonly openFile: (ref: SettingsFileRef) => void;
     readonly dismissNotice: () => void;

@@ -1,5 +1,8 @@
 // PROTOTYPE — throwaway (#1739).
+import { RiLockLine, RiPencilLine, RiShieldCheckLine, RiShieldCrossLine } from "@remixicon/react";
+
 import type { SettingDefinition, SettingOption } from "./settings-prototype-definitions";
+import { effortOptions, pickerModelOptions } from "./settings-prototype-page-model-picker-data";
 import type { SettingsSectionLayout } from "./settings-prototype-pages";
 
 export const snoozeOptionsTargetId = "snooze-options";
@@ -39,42 +42,41 @@ const page = "threads" as const;
 const modelRowId = "setting-threads.defaultModel";
 const fallbackRowId = "setting-threads.fallbackModel";
 const textGenerationRowId = "setting-threads.textGenerationModel";
-const pickerTrigger = "w-full sm:w-52";
 
 const modelOptions: ReadonlyArray<SettingOption> = [
-  { value: "claude:opus", label: "Claude · Opus" },
-  { value: "claude:sonnet", label: "Claude · Sonnet" },
-  { value: "claude:haiku", label: "Claude · Haiku" },
-  { value: "codex:gpt-6", label: "Codex · gpt-6" },
-  { value: "codex:gpt-6-luna", label: "Codex · gpt-6-luna" },
+  ...pickerModelOptions,
   { value: "opencode:big-pickle", label: "OpenCode · big-pickle" },
 ];
 
 const harnessTurnedOff = { "opencode:big-pickle": "OpenCode is turned off." };
 
-const effortControl = {
-  kind: "select",
-  triggerClassName: "w-full sm:w-28",
-  options: [
-    { value: "low", label: "Low" },
-    { value: "medium", label: "Medium" },
-    { value: "high", label: "High" },
-  ],
-} as const;
+const effortControl = { kind: "select", options: effortOptions } as const;
 
-export const permissionModes: ReadonlyArray<SettingOption & { readonly description: string }> = [
-  { value: "approval-required", label: "Supervised", description: "Ask before commands and file changes." },
+const permissionModes: ReadonlyArray<SettingOption> = [
+  {
+    value: "approval-required",
+    label: "Supervised",
+    description: "Ask before commands and file changes.",
+    icon: RiLockLine,
+  },
   {
     value: "auto-accept-edits",
     label: "Auto-accept edits",
     description: "Auto-approve edits, ask before other actions.",
+    icon: RiPencilLine,
   },
   {
     value: "auto",
     label: "Auto",
     description: "Supported providers approve routine actions; others still ask.",
+    icon: RiShieldCheckLine,
   },
-  { value: "full-access", label: "Full access", description: "Allow commands and edits without prompts." },
+  {
+    value: "full-access",
+    label: "Full access",
+    description: "Allow commands and edits without prompts.",
+    icon: RiShieldCrossLine,
+  },
 ];
 
 export const machineDescriptions: Readonly<Record<string, (value: string) => string>> = {
@@ -118,11 +120,7 @@ export const threadsDefinitions: ReadonlyArray<SettingDefinition> = [
     ariaLabel: "Default model",
     description: "Model for new threads in this project.",
     statusByValue: harnessTurnedOff,
-    control: {
-      kind: "select",
-      triggerClassName: pickerTrigger,
-      options: [{ value: "automatic", label: "Automatic" }, ...modelOptions],
-    },
+    control: { kind: "select", options: [{ value: "automatic", label: "Automatic" }, ...modelOptions] },
     default: "automatic",
     projectCanOverride: true,
     searchTerms: "default model new threads harness effort automatic",
@@ -145,7 +143,7 @@ export const threadsDefinitions: ReadonlyArray<SettingDefinition> = [
     title: "Permissions",
     ariaLabel: "Default permissions",
     description: "Permissions for new threads in this project.",
-    control: { kind: "select", options: permissionModes.map(({ value, label }) => ({ value, label })) },
+    control: { kind: "select", options: permissionModes },
     default: "full-access",
     projectCanOverride: true,
     projectFileCannotHold: true,
@@ -176,11 +174,7 @@ export const threadsDefinitions: ReadonlyArray<SettingDefinition> = [
     title: "Fallback model",
     description: "Used for new threads when the default model's provider is out of usage.",
     statusByValue: harnessTurnedOff,
-    control: {
-      kind: "select",
-      triggerClassName: pickerTrigger,
-      options: [{ value: "none", label: "None" }, ...modelOptions],
-    },
+    control: { kind: "select", options: [{ value: "none", label: "None" }, ...modelOptions] },
     default: "none",
     projectCanOverride: false,
     searchTerms: "fallback model usage limit out of usage harness account",
@@ -283,7 +277,7 @@ export const threadsDefinitions: ReadonlyArray<SettingDefinition> = [
     title: "Text generation model",
     description: "For thread titles and other generated text. Source control has its own setting.",
     statusByValue: harnessTurnedOff,
-    control: { kind: "select", triggerClassName: pickerTrigger, options: modelOptions },
+    control: { kind: "select", options: modelOptions },
     default: "codex:gpt-6-luna",
     projectCanOverride: true,
     searchTerms: "text generation model thread titles generated text",

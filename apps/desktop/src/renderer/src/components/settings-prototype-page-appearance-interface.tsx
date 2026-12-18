@@ -10,7 +10,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@cogwork/ui/components/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@cogwork/ui/components/select";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine } from "@remixicon/react";
 import { type CSSProperties, useState } from "react";
@@ -93,12 +100,14 @@ function DefaultMarkedSelect({ settingKey }: { settingKey: string }) {
         <SelectTrigger size="sm" className="w-full min-w-0" aria-label={setting.definition.title}>
           <SelectValue>{formatSettingValue(setting.definition, setting.value)}</SelectValue>
         </SelectTrigger>
-        <SelectContent align="end" alignItemWithTrigger={false}>
-          {control.options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.value === setting.definition.default ? `${option.label} (default)` : option.label}
-            </SelectItem>
-          ))}
+        <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+          <SelectGroup>
+            {control.options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.value === setting.definition.default ? `${option.label} (default)` : option.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>
@@ -221,7 +230,7 @@ function ThreadDetailsItemsRow() {
             {enabled} of {threadDetailsItems.length} on
             <RiArrowDownSLine aria-hidden />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuContent align="end" className="w-auto min-w-(--anchor-width)">
             <DropdownMenuGroup>
               <DropdownMenuLabel>Show in thread details</DropdownMenuLabel>
               {threadDetailsItems.map((item) => (
@@ -235,9 +244,11 @@ function ThreadDetailsItemsRow() {
               ))}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem disabled={isDefault} onClick={reset}>
-              Reset to default
-            </DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuItem disabled={isDefault} onClick={reset}>
+                Reset to default
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       }

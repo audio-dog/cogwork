@@ -113,15 +113,20 @@ function ImportMenu({
           </p>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {importable.map((fileAction) => (
-          <DropdownMenuItem key={`${fileAction.name} ${fileAction.command}`} onClick={() => onImport(fileAction)}>
-            <ActionIconGlyph icon={fileAction.icon ?? "play"} className="size-4 shrink-0" />
-            <div className="min-w-0 flex-1">
-              <div className="truncate font-medium">{fileAction.name}</div>
-              <div className="truncate font-mono text-muted-foreground">{fileAction.command}</div>
-            </div>
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          {importable.map((fileAction) => (
+            <DropdownMenuItem
+              key={`${fileAction.name} ${fileAction.command}`}
+              onClick={() => onImport(fileAction)}
+            >
+              <ActionIconGlyph icon={fileAction.icon ?? "play"} className="size-4 shrink-0" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-medium">{fileAction.name}</div>
+                <div className="truncate font-mono text-muted-foreground">{fileAction.command}</div>
+              </div>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

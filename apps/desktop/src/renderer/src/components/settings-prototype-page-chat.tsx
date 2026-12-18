@@ -11,7 +11,6 @@ import { followUpDescriptionBySendShortcut } from "./settings-prototype-page-cha
 import { RowProblemMark } from "./settings-prototype-problems";
 import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingsLayoutSection, SettingValueControl } from "./settings-prototype-row";
-import { SettingSourceMark } from "./settings-prototype-source";
 
 const followUpKey = "followUps.behavior";
 
@@ -36,12 +35,7 @@ function FollowUpBehaviorRow() {
           />
         ) : null
       }
-      sourceMark={
-        <>
-          <SettingSourceMark settingKey={followUpKey} />
-          <RowProblemMark problems={followUp.problems} />
-        </>
-      }
+      problemMark={<RowProblemMark problems={followUp.problems} />}
       control={<SettingValueControl settingKey={followUpKey} />}
     />
   );

@@ -1,5 +1,12 @@
 // PROTOTYPE — throwaway (#1739).
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@cogwork/ui/components/select";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@cogwork/ui/components/select";
 
 import { useSetting } from "./settings-prototype-context";
 import { formatSettingValue } from "./settings-prototype-definitions";
@@ -53,12 +60,18 @@ function DiffColorsControl() {
           ) : null}
           <SelectValue>{formatSettingValue(colors.definition, colors.value)}</SelectValue>
         </SelectTrigger>
-        <SelectContent align="end" alignItemWithTrigger={false}>
-          {diffColorSchemeEntries.map(([value, entry]) => (
-            <SelectItem key={value} value={value}>
-              {entry.menuLabel}
-            </SelectItem>
-          ))}
+        <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+          <SelectGroup>
+            {diffColorSchemeEntries.map(([value, entry]) => (
+              <SelectItem key={value} value={value}>
+                <span aria-hidden="true" className={entry.dots}>
+                  <span className={`size-2 rounded-full ${entry.deletion}`} />
+                  <span className={`size-2 rounded-full ${entry.addition}`} />
+                </span>
+                {entry.menuLabel}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>

@@ -1,23 +1,28 @@
 // PROTOTYPE — throwaway (#1739).
-import { Button } from "@cogwork/ui/components/button";
-import { Input } from "@cogwork/ui/components/input";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@cogwork/ui/components/input-group";
 import { Kbd } from "@cogwork/ui/components/kbd";
 import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@cogwork/ui/components/sidebar";
-import { cn } from "@cogwork/ui/lib/utils";
 import { useKeyboardEvent } from "@react-hookz/web";
 import { RiCloseLine, RiSearchLine } from "@remixicon/react";
 import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
-import type { SettingsPageId } from "./settings-prototype-definitions";
-import { settingsNavGroups, settingsPages } from "./settings-prototype-pages";
+import { type SettingsNavGroup, settingsNavGroups, settingsPages } from "./settings-prototype-pages";
 import { NavProblemCount, NavProblemsEntry, SidebarFileProblems } from "./settings-prototype-problems";
 import { searchResultBreadcrumb, searchSettings, type SettingsSearchItem } from "./settings-prototype-search";
 
@@ -59,55 +64,55 @@ function scrollResultIntoView(row: HTMLElement | null) {
   row?.scrollIntoView({ block: "nearest" });
 }
 
-function PageIcon({ page }: { page: SettingsPageId }) {
-  const Icon = settingsPages[page].icon;
-  return <Icon className="size-4 shrink-0 text-muted-foreground" />;
+function PageNavGroup({ group, labelId }: { group: SettingsNavGroup; labelId: string }) {
+  const { actions, state } = useSettingsPrototype();
+  return (
+    <SidebarGroup
+      role="group"
+      aria-label={group.headingHidden ? group.heading : undefined}
+      aria-labelledby={group.headingHidden ? undefined : labelId}
+    >
+      {group.headingHidden ? null : <SidebarGroupLabel id={labelId}>{group.heading}</SidebarGroupLabel>}
+      <SidebarGroupContent>
+        <SidebarMenu>
+          {group.pages.map((page) => {
+            const isActive = !state.showsProblemsPage && state.page === page;
+            const Icon = settingsPages[page].icon;
+            return (
+              <SidebarMenuItem key={page}>
+                <SidebarMenuButton
+                  data-settings-section={page}
+                  aria-current={isActive ? "page" : undefined}
+                  isActive={isActive}
+                  onClick={() => actions.openPage(page)}
+                >
+                  <Icon />
+                  <span className="truncate">{settingsPages[page].label}</span>
+                </SidebarMenuButton>
+                <NavProblemCount page={page} />
+              </SidebarMenuItem>
+            );
+          })}
+        </SidebarMenu>
+      </SidebarGroupContent>
+    </SidebarGroup>
+  );
 }
 
 function PageNav() {
-  const { actions, state } = useSettingsPrototype();
   return (
-    <div className="flex flex-col gap-4">
+    <>
       <NavProblemsEntry />
-      <div onKeyDown={handleSettingsSectionKeyDown} className="flex flex-col gap-4">
-        {settingsNavGroups.map((group, index) => (
-          <div key={group.heading} className="flex flex-col gap-1">
-            <h3
-              id={`settings-nav-group-${index}`}
-              className={cn(
-                "px-2 text-xs font-medium text-muted-foreground/80",
-                group.headingHidden && "sr-only",
-              )}
-            >
-              {group.heading}
-            </h3>
-            <div role="group" aria-labelledby={`settings-nav-group-${index}`}>
-              <SidebarMenu>
-                {group.pages.map((page) => {
-                  const isActive = !state.showsProblemsPage && state.page === page;
-                  const Icon = settingsPages[page].icon;
-                  return (
-                    <SidebarMenuItem key={page}>
-                      <SidebarMenuButton
-                        data-settings-section={page}
-                        aria-current={isActive ? "page" : undefined}
-                        isActive={isActive}
-                        onClick={() => actions.openPage(page)}
-                      >
-                        <Icon />
-                        <span className="truncate">{settingsPages[page].label}</span>
-                        <NavProblemCount page={page} />
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+      {settingsNavGroups.map((group, index) => (
+        <PageNavGroup key={group.heading} group={group} labelId={`settings-nav-group-${index}`} />
+      ))}
+    </>
   );
+}
+
+function SearchResultIcon({ item }: { item: SettingsSearchItem }) {
+  const Icon = settingsPages[item.page].icon;
+  return <Icon />;
 }
 
 export function SettingsSidebarNav() {
@@ -169,89 +174,81 @@ export function SettingsSidebarNav() {
       aria-label="Settings sections"
       className="flex w-60 shrink-0 flex-col border-e bg-sidebar text-sidebar-foreground"
     >
-      <SidebarContent className="overflow-x-hidden">
-        <SidebarGroup>
-          <div className="flex flex-col gap-2">
-            <div className="flex h-8 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground">
-              <RiSearchLine className="size-4 shrink-0 text-muted-foreground/80" />
-              <Input
-                ref={searchInputRef}
-                variant="ghost"
-                type="text"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.currentTarget.value);
-                  highlightResult(0);
-                }}
-                onKeyDown={handleSearchKeyDown}
-                placeholder="Search"
-                aria-label="Search settings"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded={isSearching && hasResults}
-                aria-controls={isSearching && hasResults ? "settings-search-results" : undefined}
-                aria-activedescendant={
-                  isSearching && hasResults
-                    ? `settings-search-result-${results[activeResultIndex]?.id}`
-                    : undefined
-                }
-                className="h-auto min-w-0 flex-1 px-0 text-sm hover:bg-transparent focus-visible:bg-transparent"
-              />
-              {isSearching ? (
-                <Button
-                  type="button"
-                  size="icon-xs"
-                  variant="ghost"
-                  className="size-5 shrink-0 text-muted-foreground"
-                  aria-label="Clear settings search"
-                  onClick={() => {
-                    clearSearch();
-                    searchInputRef.current?.focus();
-                  }}
-                >
-                  <RiCloseLine className="size-3" />
-                </Button>
-              ) : (
-                <Kbd>/</Kbd>
-              )}
-            </div>
-            {isSearching && !hasResults ? (
-              <p role="status" className="px-2 py-6 text-center text-xs text-muted-foreground">
-                No settings found
-              </p>
-            ) : null}
+      <SidebarHeader>
+        <InputGroup>
+          <InputGroupAddon>
+            <RiSearchLine />
+          </InputGroupAddon>
+          <InputGroupInput
+            ref={searchInputRef}
+            type="text"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.currentTarget.value);
+              highlightResult(0);
+            }}
+            onKeyDown={handleSearchKeyDown}
+            placeholder="Search"
+            aria-label="Search settings"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={isSearching && hasResults}
+            aria-controls={isSearching && hasResults ? "settings-search-results" : undefined}
+            aria-activedescendant={
+              isSearching && hasResults ? `settings-search-result-${results[activeResultIndex]?.id}` : undefined
+            }
+          />
+          <InputGroupAddon align="inline-end">
             {isSearching ? (
+              <InputGroupButton
+                size="icon-xs"
+                aria-label="Clear settings search"
+                onClick={() => {
+                  clearSearch();
+                  searchInputRef.current?.focus();
+                }}
+              >
+                <RiCloseLine />
+              </InputGroupButton>
+            ) : (
+              <Kbd>/</Kbd>
+            )}
+          </InputGroupAddon>
+        </InputGroup>
+      </SidebarHeader>
+      <SidebarContent onKeyDown={handleSettingsSectionKeyDown}>
+        {isSearching ? (
+          <SidebarGroup>
+            <SidebarGroupContent>
+              {hasResults ? null : (
+                <p role="status" className="px-2 py-6 text-center text-xs text-muted-foreground">
+                  No settings found
+                </p>
+              )}
               <SidebarMenu
                 id={hasResults ? "settings-search-results" : undefined}
                 role={hasResults ? "listbox" : undefined}
                 aria-label={hasResults ? "Settings search results" : undefined}
               >
                 {results.map((item, index) => (
-                  <SidebarMenuItem
-                    key={item.id}
-                    role="presentation"
-                    ref={resultRefAt(index)}
-                  >
+                  <SidebarMenuItem key={item.id} role="presentation" ref={resultRefAt(index)}>
                     <SidebarMenuButton
                       id={`settings-search-result-${item.id}`}
                       role="option"
                       aria-selected={index === activeResultIndex}
                       tabIndex={-1}
-                      size="sm"
+                      size="lg"
                       isActive={index === activeResultIndex}
-                      className="h-auto min-h-10"
                       onMouseMove={() => {
                         setScrollActiveResult(false);
                         setActiveResultIndex(index);
                       }}
                       onClick={() => openResult(item)}
                     >
-                      <PageIcon page={item.page} />
+                      <SearchResultIcon item={item} />
                       <span className="flex min-w-0 flex-col">
-                        <span className="truncate text-sm font-medium text-sidebar-foreground">
-                          {item.title}
-                        </span>
-                        <span className="truncate text-[0.6875rem] text-muted-foreground/75">
+                        <span className="truncate font-medium">{item.title}</span>
+                        <span className="truncate text-xs text-muted-foreground">
                           {searchResultBreadcrumb(item)}
                         </span>
                       </span>
@@ -259,11 +256,11 @@ export function SettingsSidebarNav() {
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
-            ) : (
-              <PageNav />
-            )}
-          </div>
-        </SidebarGroup>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : (
+          <PageNav />
+        )}
       </SidebarContent>
       <SidebarFooter>
         <SidebarFileProblems />

@@ -1,8 +1,10 @@
 // PROTOTYPE — throwaway (#1739).
+import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -13,10 +15,10 @@ import type { ComponentType, ReactNode } from "react";
 import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
 import { settingsFilePath } from "./settings-prototype-data";
 import {
-  formatSettingValue,
   settingDefinitions,
   type SettingControl,
   type SettingDefinition,
+  type SettingOption,
   settingRowId,
   type SettingValue,
 } from "./settings-prototype-definitions";
@@ -31,11 +33,12 @@ import { settingsPages } from "./settings-prototype-pages";
 import { RowProblemMark, RowProblemStatus } from "./settings-prototype-problems";
 import {
   isSetInWritableFile,
+  readSettingsFile,
   type SettingsFileParseError,
+  type SettingsFileRef,
   writableFileParseError,
   writableFileRef,
 } from "./settings-prototype-resolve";
-import { SettingSourceMark } from "./settings-prototype-source";
 import type { SettingsWords } from "./settings-prototype-words";
 
 interface ControlProps {
@@ -50,24 +53,59 @@ function SwitchControl({ definition, value, onChange }: ControlProps) {
   return <Switch checked={value === true} onCheckedChange={onChange} aria-label={labelOf(definition)} />;
 }
 
+function SelectOptionIcon({ option }: { option: SettingOption | undefined }) {
+  const Icon = option?.icon;
+  if (!Icon) return null;
+  return <Icon className="text-muted-foreground" />;
+}
+
+function SelectOptionText({ option }: { option: SettingOption }) {
+  if (!option.description) {
+    return (
+      <>
+        <SelectOptionIcon option={option} />
+        {option.label}
+      </>
+    );
+  }
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className="flex items-center gap-1.5 font-medium">
+        <SelectOptionIcon option={option} />
+        {option.label}
+      </span>
+      <span className="max-w-72 text-xs whitespace-normal text-muted-foreground">{option.description}</span>
+    </span>
+  );
+}
+
 function SelectControl({ definition, value, onChange }: ControlProps) {
   if (definition.control.kind !== "select") return null;
+  const { options, triggerClassName } = definition.control;
   return (
     <Select
+      items={options}
       value={String(value)}
       onValueChange={(next) => {
         if (typeof next === "string") onChange(next);
       }}
     >
-      <SelectTrigger size="sm" className={definition.control.triggerClassName} aria-label={labelOf(definition)}>
-        <SelectValue>{formatSettingValue(definition, value)}</SelectValue>
+      <SelectTrigger size="sm" className={triggerClassName} aria-label={labelOf(definition)}>
+        <SelectOptionIcon option={options.find((option) => option.value === value)} />
+        <SelectValue />
       </SelectTrigger>
-      <SelectContent align="end" alignItemWithTrigger={false}>
-        {definition.control.options.map((option) => (
-          <SelectItem key={option.value} value={option.value}>
-            {option.label}
-          </SelectItem>
-        ))}
+      <SelectContent
+        align="end"
+        alignItemWithTrigger={false}
+        className="w-auto max-w-(--available-width) min-w-(--anchor-width)"
+      >
+        <SelectGroup>
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              <SelectOptionText option={option} />
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );
@@ -222,12 +260,7 @@ export function SettingRow({
         ) : null
       }
       reset={canReset ? <SettingReset settingKey={settingKey} /> : null}
-      sourceMark={
-        <>
-          <SettingSourceMark settingKey={settingKey} />
-          <RowProblemMark problems={setting.problems} />
-        </>
-      }
+      problemMark={<RowProblemMark problems={setting.problems} />}
       control={
         readOnlyReason === null || !shownControl ? (
           shownControl
@@ -244,6 +277,33 @@ export function SettingRow({
         children
       )}
     </SettingsRow>
+  );
+}
+
+export const settingsFileRowId = (kind: SettingsFileRef["kind"]) => `settings-file-${kind}`;
+
+export function SettingsFileRow({ file }: { file: SettingsFileRef }) {
+  const { actions, meta } = useSettingsPrototype();
+  const path = settingsFilePath(file);
+  const exists = readSettingsFile(meta.files, file) !== null;
+  return (
+    <SettingsRow
+      id={settingsFileRowId(file.kind)}
+      title={meta.words.file[file.kind]}
+      description={<code className="font-mono">{path}</code>}
+      status={exists ? null : meta.words.noFile}
+      control={
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!exists}
+          aria-label={meta.words.openFile(path)}
+          onClick={() => actions.openFile(file)}
+        >
+          Open
+        </Button>
+      }
+    />
   );
 }
 

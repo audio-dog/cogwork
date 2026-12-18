@@ -7,6 +7,7 @@ import { Label } from "@cogwork/ui/components/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -219,19 +220,21 @@ function HostAccounts({
                   )}
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent align="end" alignItemWithTrigger={false}>
-                <SelectItem value={activeAccountValue}>
-                  <ActiveAccountLabel account={group.activeAccount} revealed={revealed} />
-                </SelectItem>
-                {group.accounts.map((account, index) => (
-                  <SelectItem key={account} value={account}>
-                    <RedactedAccount
-                      account={account}
-                      revealed={revealed}
-                      hiddenLabel={`Account ${index + 1}`}
-                    />
+              <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+                <SelectGroup>
+                  <SelectItem value={activeAccountValue}>
+                    <ActiveAccountLabel account={group.activeAccount} revealed={revealed} />
                   </SelectItem>
-                ))}
+                  {group.accounts.map((account, index) => (
+                    <SelectItem key={account} value={account}>
+                      <RedactedAccount
+                        account={account}
+                        revealed={revealed}
+                        hiddenLabel={`Account ${index + 1}`}
+                      />
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
               </SelectContent>
             </Select>
           </div>

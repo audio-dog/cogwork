@@ -75,7 +75,7 @@ export function SettingsSection({
       {...sectionProps}
       ref={targetRef}
       tabIndex={sectionProps.id ? -1 : sectionProps.tabIndex}
-      className={cn("space-y-2.5", className)}
+      className={cn("flex flex-col gap-2.5", className)}
     >
       <div
         data-settings-scroll-target
@@ -100,7 +100,7 @@ export function SettingsRow({
   description,
   status,
   reset,
-  sourceMark,
+  problemMark,
   control,
   children,
   className,
@@ -110,7 +110,7 @@ export function SettingsRow({
   description?: ReactNode;
   status?: ReactNode;
   reset?: ReactNode;
-  sourceMark?: ReactNode;
+  problemMark?: ReactNode;
   control?: ReactNode;
 }) {
   const targetRef = useSettingsSearchTarget<HTMLDivElement>(rowProps.id);
@@ -127,13 +127,13 @@ export function SettingsRow({
       )}
     >
       <div className="flex flex-col gap-3 @min-[32rem]/settings-row:grid @min-[32rem]/settings-row:grid-cols-[minmax(0,1fr)_auto] @min-[32rem]/settings-row:items-center @min-[32rem]/settings-row:gap-8">
-        <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-h-5 items-center gap-1.5">
             <h3 className="min-w-0 text-sm font-medium text-foreground">{title}</h3>
             {reset ? (
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center">{reset}</span>
+              <span className="inline-flex size-5 shrink-0 items-center justify-center">{reset}</span>
             ) : null}
-            {sourceMark}
+            {problemMark}
           </div>
           {description ? (
             <p className="max-w-2xl text-xs leading-normal text-pretty text-muted-foreground">{description}</p>
@@ -141,7 +141,7 @@ export function SettingsRow({
           {status ? <div className="pt-0.5 text-xs text-muted-foreground">{status}</div> : null}
         </div>
         {control ? (
-          <div className="flex w-full min-w-0 shrink-0 items-center gap-2 @min-[32rem]/settings-row:w-auto @min-[32rem]/settings-row:justify-end @min-[32rem]/settings-row:[&_[data-slot=select-trigger]]:min-w-40">
+          <div className="flex w-full min-w-0 shrink-0 items-center gap-2 @min-[32rem]/settings-row:w-auto @min-[32rem]/settings-row:justify-end">
             {control}
           </div>
         ) : null}

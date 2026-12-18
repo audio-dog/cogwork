@@ -4,6 +4,7 @@ import { Input } from "@cogwork/ui/components/input";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -108,12 +109,14 @@ function DurationFields({ minutes, onChange }: { minutes: number; onChange: (min
         <SelectTrigger size="sm" className="w-28" aria-label="Unit">
           <SelectValue>{unitLabel(unit, amount)}</SelectValue>
         </SelectTrigger>
-        <SelectContent>
-          {durationUnits.map((value) => (
-            <SelectItem key={value} value={value}>
-              {unitLabel(value, amount)}
-            </SelectItem>
-          ))}
+        <SelectContent className="w-auto min-w-(--anchor-width)">
+          <SelectGroup>
+            {durationUnits.map((value) => (
+              <SelectItem key={value} value={value}>
+                {unitLabel(value, amount)}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>
@@ -160,12 +163,14 @@ function SnoozeOptionFields({
         <SelectTrigger size="sm" className="w-32" aria-label="When">
           <SelectValue>{whenLabel(when)}</SelectValue>
         </SelectTrigger>
-        <SelectContent>
-          {whenValues.map((value) => (
-            <SelectItem key={value} value={value}>
-              {whenLabel(value)}
-            </SelectItem>
-          ))}
+        <SelectContent className="w-auto min-w-(--anchor-width)">
+          <SelectGroup>
+            {whenValues.map((value) => (
+              <SelectItem key={value} value={value}>
+                {whenLabel(value)}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
       {option.kind === "after" ? (

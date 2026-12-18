@@ -31,11 +31,10 @@ export type SettingsFileRef =
 
 export type SettingSource = "project" | "projectFile" | "machine" | "default";
 
-export interface SettingLayer {
+interface SettingLayer {
   readonly source: SettingSource;
   readonly set: boolean;
   readonly value: SettingValue;
-  readonly effective: boolean;
 }
 
 export type SettingsProblemKind = "parse" | "unknownKey" | "cannotHold" | "value";
@@ -145,9 +144,7 @@ export const levelFileRefs = (projectId: string | null): ReadonlyArray<SettingsF
 export const levelProblems = (files: SettingsFiles, projectId: string | null) =>
   levelFileRefs(projectId).flatMap((ref) => fileProblems(files, ref));
 
-type UnrankedLayer = Omit<SettingLayer, "effective">;
-
-function fileLayer(files: SettingsFiles, ref: SettingsFileRef, definition: SettingDefinition): UnrankedLayer {
+function fileLayer(files: SettingsFiles, ref: SettingsFileRef, definition: SettingDefinition): SettingLayer {
   const raw = readSettingsFile(files, ref)?.entries[definition.key];
   const set = raw !== undefined && failedEntryCheck(ref, definition.key, raw) === undefined;
   return {
@@ -161,7 +158,7 @@ function projectLayers(
   files: SettingsFiles,
   definition: SettingDefinition,
   projectId: string | null,
-): ReadonlyArray<UnrankedLayer> {
+): ReadonlyArray<SettingLayer> {
   if (projectId === null || !definition.projectCanOverride) return [];
   const appLayer = fileLayer(files, { kind: "project", projectId }, definition);
   const hasProjectFileLayer = !definition.projectFileCannotHold && files.projectFiles[projectId] != null;
@@ -173,45 +170,20 @@ export interface ResolvedSetting {
   readonly definition: SettingDefinition;
   readonly value: SettingValue;
   readonly source: SettingSource;
-  readonly chain: ReadonlyArray<SettingLayer>;
   readonly problems: ReadonlyArray<SettingsProblem>;
 }
 
 export function resolveSetting(files: SettingsFiles, key: string, projectId: string | null): ResolvedSetting {
   const definition = definitionOf(key);
-  const layers: ReadonlyArray<UnrankedLayer> = [
-    ...projectLayers(files, definition, projectId),
-    fileLayer(files, { kind: "machine" }, definition),
-    { source: "default", set: true, value: definition.default },
-  ];
-  const effectiveIndex = layers.findIndex((layer) => layer.set);
-  const chain = layers.map((layer, index) => ({ ...layer, effective: index === effectiveIndex }));
-  const effective = chain[effectiveIndex];
+  const defaultLayer: SettingLayer = { source: "default", set: true, value: definition.default };
+  const fileLayers = [...projectLayers(files, definition, projectId), fileLayer(files, { kind: "machine" }, definition)];
+  const effective = fileLayers.find((layer) => layer.set) ?? defaultLayer;
   return {
     definition,
     value: effective.value,
     source: effective.source,
-    chain,
     problems: levelProblems(files, projectId).filter((problem) => problem.key === key),
   };
-}
-
-export interface ProjectOverride {
-  readonly projectId: string;
-  readonly source: "project" | "projectFile";
-  readonly value: SettingValue;
-}
-
-export function projectOverridesOf(
-  files: SettingsFiles,
-  key: string,
-  projectIds: ReadonlyArray<string>,
-): ReadonlyArray<ProjectOverride> {
-  return projectIds.flatMap((projectId) => {
-    const resolved = resolveSetting(files, key, projectId);
-    if (resolved.source !== "project" && resolved.source !== "projectFile") return [];
-    return [{ projectId, source: resolved.source, value: resolved.value }];
-  });
 }
 
 export function writeSetting(

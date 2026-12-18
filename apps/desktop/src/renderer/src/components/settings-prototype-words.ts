@@ -1,7 +1,5 @@
 // PROTOTYPE — throwaway (#1739).
-import type { SettingsFileRef, SettingSource, SettingsProblemKind } from "./settings-prototype-resolve";
-
-export type SettingSummary = "project" | "projectFile" | "machineInherited" | "machineSet" | "default";
+import type { SettingsFileRef, SettingsProblemKind } from "./settings-prototype-resolve";
 
 export interface SettingsWords {
   readonly name: string;
@@ -9,17 +7,6 @@ export interface SettingsWords {
     readonly sentence: string;
     readonly allProjects: string;
     readonly ariaLabel: string;
-  };
-  readonly machineName: string;
-  readonly source: Readonly<Record<SettingSource, string>>;
-  readonly summary: Readonly<Record<SettingSummary, string>>;
-  readonly inherits: string;
-  readonly markAriaLabel: (summary: string) => string;
-  readonly overrides: {
-    readonly count: (count: number) => string;
-    readonly heading: string;
-    readonly resetOne: string;
-    readonly resetAll: string;
   };
   readonly reset: {
     readonly machine: string;
@@ -33,6 +20,7 @@ export interface SettingsWords {
   };
   readonly file: Readonly<Record<SettingsFileRef["kind"], string>>;
   readonly openFile: (path: string) => string;
+  readonly noFile: string;
   readonly openedFile: (path: string) => string;
   readonly problem: {
     readonly heading: string;
@@ -64,6 +52,7 @@ const sharedProblemWords: SettingsWords["problem"] = {
 
 const sharedFileWords = {
   openFile: (path: string) => `Open ${path}`,
+  noFile: "This file does not exist.",
   openedFile: (path: string) => `Opened ${path}`,
 };
 
@@ -74,23 +63,6 @@ export const settingsWords: Readonly<Record<"A" | "B" | "C", SettingsWords>> = {
       sentence: "Applying settings for",
       allProjects: "All projects",
       ariaLabel: "Project scope",
-    },
-    machineName: "This machine",
-    source: { project: "Project", projectFile: "Project file", machine: "Machine", default: "Default" },
-    summary: {
-      project: "Overridden for this project",
-      projectFile: "Inherited from the Project file",
-      machineInherited: "Inherited from machine",
-      machineSet: "Set on the machine",
-      default: "Built-in default",
-    },
-    inherits: "Inherits",
-    markAriaLabel: (summary) => `${summary}. Show where this value comes from`,
-    overrides: {
-      count: (count) => plural(count, "project override", "project overrides"),
-      heading: "Overridden by",
-      resetOne: "Reset it",
-      resetAll: "Reset all",
     },
     reset: {
       machine: "Reset to default",
@@ -112,23 +84,6 @@ export const settingsWords: Readonly<Record<"A" | "B" | "C", SettingsWords>> = {
       sentence: "Settings for",
       allProjects: "This machine",
       ariaLabel: "Level of the settings",
-    },
-    machineName: "This machine",
-    source: { project: "This Project", projectFile: "Project file", machine: "This machine", default: "Default" },
-    summary: {
-      project: "Set for this Project",
-      projectFile: "From the Project file",
-      machineInherited: "From this machine",
-      machineSet: "Set for this machine",
-      default: "Default",
-    },
-    inherits: "Not set",
-    markAriaLabel: (summary) => `${summary}. Show the sources of this value`,
-    overrides: {
-      count: (count) => plural(count, "Project has its own value", "Projects have their own value"),
-      heading: "Projects with their own value",
-      resetOne: "Reset it",
-      resetAll: "Reset all",
     },
     reset: {
       machine: "Reset to default",
@@ -155,28 +110,6 @@ export const settingsWords: Readonly<Record<"A" | "B" | "C", SettingsWords>> = {
       allProjects: "Every Project",
       ariaLabel: "Project",
     },
-    machineName: "Every Project",
-    source: {
-      project: "Your value for this Project",
-      projectFile: "Project file",
-      machine: "Your Settings file",
-      default: "Default",
-    },
-    summary: {
-      project: "You set this for this Project",
-      projectFile: "The Project file sets this",
-      machineInherited: "Your Settings file sets this",
-      machineSet: "Your Settings file sets this",
-      default: "No source sets this. The default applies.",
-    },
-    inherits: "—",
-    markAriaLabel: (summary) => `${summary} Show the sources of this value`,
-    overrides: {
-      count: (count) => plural(count, "Project uses a different value", "Projects use a different value"),
-      heading: "Projects that use a different value",
-      resetOne: "Remove it",
-      resetAll: "Remove all",
-    },
     reset: {
       machine: "Remove from your Settings file",
       project: "Remove your value for this Project",
@@ -192,13 +125,3 @@ export const settingsWords: Readonly<Record<"A" | "B" | "C", SettingsWords>> = {
     problem: sharedProblemWords,
   },
 };
-
-const summaryBySource: Readonly<Record<SettingSource, SettingSummary>> = {
-  project: "project",
-  projectFile: "projectFile",
-  machine: "machineInherited",
-  default: "default",
-};
-
-export const summaryOf = (source: SettingSource, projectId: string | null): SettingSummary =>
-  source === "machine" && projectId === null ? "machineSet" : summaryBySource[source];

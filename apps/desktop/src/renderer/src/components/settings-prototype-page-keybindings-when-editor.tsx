@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -122,12 +123,14 @@ function WhenVariableSelect({ value, onChange }: { value: string; onChange: (val
           focusable={false}
         />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false} className="max-h-72">
-        {options.map((option) => (
-          <SelectItem key={option} value={option} className="w-full">
-            <span className="truncate">{option}</span>
-          </SelectItem>
-        ))}
+      <SelectContent alignItemWithTrigger={false} align="start" className="max-h-72 w-auto min-w-(--anchor-width)">
+        <SelectGroup>
+          {options.map((option) => (
+            <SelectItem key={option} value={option}>
+              {option}
+            </SelectItem>
+          ))}
+        </SelectGroup>
       </SelectContent>
     </Select>
   );
@@ -151,13 +154,13 @@ function WhenExpressionRemoveButton({
             type="button"
             variant="ghost"
             size="icon-sm"
-            className={cn("size-7", className)}
+            className={className}
             aria-label={label}
             onClick={onRemove}
           />
         }
       >
-        <RiSubtractLine aria-hidden className="size-3.5" />
+        <RiSubtractLine aria-hidden />
       </TooltipTrigger>
       <TooltipContent side="top">{label}</TooltipContent>
     </Tooltip>
@@ -184,11 +187,11 @@ function AddConditionButtons({
         disabled={disabled}
         onClick={onAddCondition}
       >
-        <RiAddLine className="size-3.5" />
+        <RiAddLine data-icon="inline-start" />
         Condition
       </Button>
       <Button type="button" variant="outline" size="sm" disabled={disabled} onClick={onAddGroup}>
-        <RiAddLine className="size-3.5" />
+        <RiAddLine data-icon="inline-start" />
         Group
       </Button>
     </>
@@ -261,7 +264,7 @@ function NegatedGroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorP
   return (
     <div
       className={cn(
-        "space-y-2 rounded-lg border border-border/70 bg-muted/20 p-2",
+        "flex flex-col gap-2 rounded-lg border border-border/70 bg-muted/20 p-2",
         depth > 0 && "border-border/50 bg-background/50",
       )}
     >
@@ -303,7 +306,7 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
   return (
     <div
       className={cn(
-        "space-y-2 rounded-lg border border-border/60 bg-muted/10 p-2",
+        "flex flex-col gap-2 rounded-lg border border-border/60 bg-muted/10 p-2",
         depth > 0 && "border-border/70 bg-background/55",
       )}
     >
@@ -317,9 +320,11 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
           <SelectTrigger size="sm" className="w-24">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false}>
-            <SelectItem value="and">and</SelectItem>
-            <SelectItem value="or">or</SelectItem>
+          <SelectContent alignItemWithTrigger={false} align="start">
+            <SelectGroup>
+              <SelectItem value="and">and</SelectItem>
+              <SelectItem value="or">or</SelectItem>
+            </SelectGroup>
           </SelectContent>
         </Select>
         <AddConditionButtons
@@ -334,7 +339,7 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
           />
         ) : null}
       </div>
-      <div className="space-y-2">
+      <div className="flex flex-col gap-2">
         {children.map((child, index) => (
           <div key={childKeys[index]} className="relative pl-4">
             <TreeLines depth={depth} />
@@ -389,7 +394,7 @@ function WhenExpressionBuilder({
   const addRootGroup = () => addToRoot(defaultWhenGroup("or"));
 
   return (
-    <div className="w-[min(34rem,calc(100vw-2rem))] space-y-3">
+    <div className="flex w-[min(34rem,calc(100vw-2rem))] flex-col gap-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-medium text-foreground">When</div>
@@ -403,7 +408,7 @@ function WhenExpressionBuilder({
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="flex flex-col gap-1.5">
         <InputGroup className="h-7">
           <InputGroupInput
             value={expressionDraft}
@@ -484,7 +489,7 @@ export function WhenClauseControl({
         aria-label={editLabel}
       >
         <span className="truncate font-mono">{expression || "Always"}</span>
-        <RiArrowDownSLine className="size-3.5 shrink-0 opacity-60" />
+        <RiArrowDownSLine data-icon="inline-end" className="opacity-60" />
       </PopoverTrigger>
       <PopoverContent align="start" sideOffset={6} className="w-auto">
         <WhenExpressionBuilder

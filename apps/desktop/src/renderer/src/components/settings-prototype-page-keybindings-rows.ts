@@ -1,5 +1,13 @@
 // PROTOTYPE — throwaway (#1739).
 import {
+  areHotkeysEqual,
+  formatForDisplay,
+  type HotkeyChord,
+  normalizeHotkey,
+  validateHotkey,
+} from "@tanstack/hotkeys";
+
+import {
   commandLabel,
   coreWhenVariables,
   defaultKeybindings,
@@ -8,12 +16,6 @@ import {
   staticKeybindingCommands,
   usageCommandOrder,
 } from "./settings-prototype-page-keybindings-data";
-import {
-  formatShortcutLabel,
-  type KeybindingShortcut,
-  parseKeybindingShortcut,
-  shortcutConflictKey,
-} from "./settings-prototype-page-keybindings-keys";
 import {
   normalizeWhen,
   parseKeybindingWhenExpression,
@@ -31,7 +33,7 @@ export interface KeybindingRow {
   readonly isUnassigned: boolean;
   readonly defaultKey: string | null;
   readonly defaultWhen: string;
-  readonly shortcut: KeybindingShortcut | null;
+  readonly chord: HotkeyChord | null;
   readonly ruleIndex: number | null;
 }
 
@@ -41,26 +43,14 @@ interface Binding {
   readonly when: string;
 }
 
-const storedKeyTokens: Readonly<Record<string, string>> = { " ": "space", escape: "esc" };
+export function keybindingChordOf(keyText: string): HotkeyChord | null {
+  const text = keyText.trim();
+  const result = validateHotkey(text);
+  const isKnownChord = result.valid && result.warnings.length === 0;
+  return isKnownChord ? normalizeHotkey(text) : null;
+}
 
-const shortcutToKeybindingInput = (shortcut: KeybindingShortcut) =>
-  [
-    ...[
-      { pressed: shortcut.modKey, token: "mod" },
-      { pressed: shortcut.metaKey, token: "meta" },
-      { pressed: shortcut.ctrlKey, token: "ctrl" },
-      { pressed: shortcut.altKey, token: "alt" },
-      { pressed: shortcut.shiftKey, token: "shift" },
-    ]
-      .filter((modifier) => modifier.pressed)
-      .map((modifier) => modifier.token),
-    storedKeyTokens[shortcut.key] ?? shortcut.key,
-  ].join("+");
-
-const canonicalKey = (key: string) => {
-  const shortcut = parseKeybindingShortcut(key);
-  return shortcut ? shortcutToKeybindingInput(shortcut) : key.trim().toLowerCase();
-};
+const canonicalKey = (key: string) => keybindingChordOf(key) ?? key.trim();
 
 const bindingOf = (rule: KeybindingRule): Binding => ({
   command: rule.command,
@@ -117,7 +107,7 @@ export function buildKeybindingRows(personRules: ReadonlyArray<KeybindingRule>):
         isUnassigned: false,
         defaultKey: entry.key,
         defaultWhen: entry.when,
-        shortcut: parseKeybindingShortcut(entry.key),
+        chord: keybindingChordOf(entry.key),
         ruleIndex: null,
       }),
     );
@@ -133,7 +123,7 @@ export function buildKeybindingRows(personRules: ReadonlyArray<KeybindingRule>):
         isUnassigned: removedDefault !== undefined,
         defaultKey: ownDefault?.key ?? null,
         defaultWhen: ownDefault?.when ?? "",
-        shortcut: parseKeybindingShortcut(binding.key),
+        chord: keybindingChordOf(binding.key),
         ruleIndex,
       };
     });
@@ -145,7 +135,7 @@ export function buildKeybindingRows(personRules: ReadonlyArray<KeybindingRule>):
 }
 
 const ruleOf = (command: string, key: string, when: string): KeybindingRule => ({
-  key: key.trim(),
+  key: canonicalKey(key),
   command,
   ...(when.trim().length > 0 ? { when: when.trim() } : {}),
 });
@@ -221,15 +211,14 @@ export function keybindingConflictLabels(
   rows: ReadonlyArray<KeybindingRow>,
   input: { readonly rowId: string; readonly key: string; readonly when: string },
 ): ReadonlyArray<string> {
-  const shortcut = parseKeybindingShortcut(input.key);
-  if (!shortcut) return [];
-  const conflictKey = shortcutConflictKey(shortcut);
+  const chord = keybindingChordOf(input.key);
+  if (!chord) return [];
   const labels = rows
     .filter(
       (candidate) =>
         candidate.id !== input.rowId &&
-        candidate.shortcut !== null &&
-        shortcutConflictKey(candidate.shortcut) === conflictKey &&
+        candidate.chord !== null &&
+        areHotkeysEqual(candidate.chord, chord) &&
         conflictsWithWhen(candidate.when, input.when),
     )
     .map((candidate) => commandLabel(candidate.command));
@@ -254,7 +243,7 @@ export function filterKeybindingRows(rows: ReadonlyArray<KeybindingRow>, query: 
       row.command,
       commandLabel(row.command),
       row.key,
-      row.shortcut ? formatShortcutLabel(row.shortcut) : "",
+      row.chord ? formatForDisplay(row.chord) : "",
       row.when,
       row.source,
     ].some((text) => matchesSearchQuery(text, query)),

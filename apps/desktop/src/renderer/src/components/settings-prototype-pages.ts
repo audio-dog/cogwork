@@ -56,7 +56,7 @@ export const settingsPages: Readonly<Record<SettingsPageId, SettingsPageLayout>>
   appearance: { label: "Appearance", icon: RiPaletteLine, hasProjectSelector: false, sections: appearanceSections },
   chat: { label: "Chat", icon: RiMessage2Line, hasProjectSelector: false, sections: chatSections },
   diffs: { label: "Diffs & pull requests", icon: RiFileEditLine, hasProjectSelector: false, sections: diffsSections },
-  keybindings: { label: "Keybindings", icon: RiKeyboardLine, hasProjectSelector: false, sections: keybindingsSections },
+  keybindings: { label: "Keybindings", icon: RiKeyboardLine, hasProjectSelector: true, sections: keybindingsSections },
   harnesses: { label: "Harnesses", icon: RiRobot2Line, hasProjectSelector: true, sections: harnessesSections },
   tools: { label: "Tools", icon: RiPlugLine, hasProjectSelector: true, sections: toolsSections },
   threads: { label: "Threads", icon: RiQuestionAnswerLine, hasProjectSelector: true, sections: threadsSections },

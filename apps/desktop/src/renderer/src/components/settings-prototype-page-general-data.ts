@@ -8,6 +8,13 @@ export const generalSections: ReadonlyArray<SettingsSectionLayout> = [
   { id: "confirmations", title: "Confirmations" },
   { id: "display", title: "Display" },
   { id: "background", title: "Background activity" },
+  {
+    id: "files",
+    title: "Files",
+    customTargets: [
+      { id: "settings-file-machine", title: "Settings file", searchTerms: "settings.jsonc json open edit file" },
+    ],
+  },
 ];
 
 const machineOnly = { projectCanOverride: false, page: "general" } as const;

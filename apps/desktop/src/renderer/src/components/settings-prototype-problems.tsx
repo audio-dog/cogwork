@@ -1,7 +1,13 @@
 // PROTOTYPE — throwaway (#1739).
 import { Alert, AlertDescription, AlertTitle } from "@cogwork/ui/components/alert";
 import { Button } from "@cogwork/ui/components/button";
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@cogwork/ui/components/sidebar";
+import {
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@cogwork/ui/components/sidebar";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { RiAlertLine, RiBracesLine, RiErrorWarningLine } from "@remixicon/react";
 
@@ -48,7 +54,7 @@ export function OpenSettingsFileButton({ file }: { file: SettingsFileRef }) {
           />
         }
       >
-        <RiBracesLine aria-hidden className="size-4" />
+        <RiBracesLine aria-hidden />
       </TooltipTrigger>
       <TooltipContent side="bottom">{label}</TooltipContent>
     </Tooltip>
@@ -95,14 +101,14 @@ export function ProblemFileGroups({ problems }: { problems: ReadonlyArray<Settin
     <div className="flex flex-col gap-3">
       {groupByFile(problems).map((group) => (
         <div key={group.fileId} className="flex items-start justify-between gap-3">
-          <div className="min-w-0 space-y-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <p className="text-sm font-medium text-foreground">
               {meta.words.file[group.file.kind]}{" "}
               <span className="font-mono text-xs font-normal text-muted-foreground">
                 {settingsFilePath(group.file)}
               </span>
             </p>
-            <ul className="space-y-1 text-xs text-muted-foreground">
+            <ul className="flex flex-col gap-1 text-xs text-muted-foreground">
               {group.problems.map((problem) =>
                 problem.kind === "parse" ? (
                   <ParseProblemLine key={problem.id} problem={problem} />
@@ -137,7 +143,7 @@ export function RowProblemStatus({ problems }: { problems: ReadonlyArray<Setting
   const { state } = useSettingsPrototype();
   if (state.problemVariant === "B" || problems.length === 0) return null;
   return (
-    <ul className="space-y-0.5 text-warning">
+    <ul className="flex flex-col gap-0.5 text-warning">
       {problems.map((problem) => (
         <li key={problem.id}>
           <span className="font-mono">{settingsFilePath(problem.file)}</span> {problem.message}
@@ -158,7 +164,7 @@ export function RowProblemMark({ problems }: { problems: ReadonlyArray<SettingsP
             tabIndex={0}
             role="img"
             aria-label={meta.words.problem.count(problems.length)}
-            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-warning outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex size-5 shrink-0 items-center justify-center rounded-md text-warning outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
         }
       >
@@ -186,12 +192,9 @@ export function NavProblemCount({ page }: { page: SettingsPageId }) {
   ).size;
   if (count === 0) return null;
   return (
-    <span
-      aria-label={meta.words.problem.count(count)}
-      className="ms-auto shrink-0 text-xs text-warning tabular-nums max-md:hidden"
-    >
+    <SidebarMenuBadge aria-label={meta.words.problem.count(count)} className="text-warning">
       {count}
-    </span>
+    </SidebarMenuBadge>
   );
 }
 
@@ -237,19 +240,21 @@ export function NavProblemsEntry() {
   const count = useSelectionProblems().length;
   if (state.problemVariant !== "C" || count === 0) return null;
   return (
-    <SidebarMenu>
-      <SidebarMenuItem>
-        <SidebarMenuButton
-          aria-current={state.showsProblemsPage ? "page" : undefined}
-          isActive={state.showsProblemsPage}
-          className="text-warning"
-          onClick={actions.openProblemsPage}
-        >
-          <RiErrorWarningLine />
-          <span className="truncate max-md:sr-only">{meta.words.problem.heading}</span>
-          <span className="ms-auto shrink-0 text-xs tabular-nums max-md:hidden">{count}</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    </SidebarMenu>
+    <SidebarGroup>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            aria-current={state.showsProblemsPage ? "page" : undefined}
+            isActive={state.showsProblemsPage}
+            className="text-warning"
+            onClick={actions.openProblemsPage}
+          >
+            <RiErrorWarningLine />
+            <span className="truncate">{meta.words.problem.heading}</span>
+          </SidebarMenuButton>
+          <SidebarMenuBadge className="text-warning">{count}</SidebarMenuBadge>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }

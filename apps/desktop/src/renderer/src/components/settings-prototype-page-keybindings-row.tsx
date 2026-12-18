@@ -4,6 +4,7 @@ import { Button } from "@cogwork/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
@@ -12,18 +13,18 @@ import { Kbd, KbdGroup } from "@cogwork/ui/components/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiMoreLine } from "@remixicon/react";
-import { type KeyboardEvent, useReducer, useRef } from "react";
+import {
+  type HotkeyChord,
+  matchesKeyboardEvent,
+  type ReactHotkeyRecorder,
+  useFormatForDisplay,
+  useHotkeyRecorder,
+} from "@tanstack/react-hotkeys";
+import { type Ref, useReducer, useRef } from "react";
 import { flushSync } from "react-dom";
 
 import { SettingsRow } from "./settings-prototype-layout";
 import { commandLabel } from "./settings-prototype-page-keybindings-data";
-import {
-  formatShortcutKeyParts,
-  formatShortcutLabel,
-  isBareEscape,
-  keybindingFromKeyboardEvent,
-  type KeybindingShortcut,
-} from "./settings-prototype-page-keybindings-keys";
 import { keybindingConflictLabels, type KeybindingRow } from "./settings-prototype-page-keybindings-rows";
 import {
   type KeybindingWhenNode,
@@ -32,8 +33,9 @@ import {
 } from "./settings-prototype-page-keybindings-when";
 import { WarningTooltipIcon, WhenClauseControl } from "./settings-prototype-page-keybindings-when-editor";
 
-export function KeybindingPill({ shortcut }: { shortcut: KeybindingShortcut }) {
-  const parts = formatShortcutKeyParts(shortcut);
+function KeybindingPill({ chord }: { chord: HotkeyChord }) {
+  const formatForDisplay = useFormatForDisplay();
+  const parts = formatForDisplay(chord, { parts: true });
   return (
     <KbdGroup>
       {parts.map((part, index) => (
@@ -66,7 +68,6 @@ export function KeybindingConflictWarning({ labels }: { labels: ReadonlyArray<st
 export interface KeybindingDraftState {
   readonly keyDraft: string;
   readonly whenDraft: KeybindingWhenNode | undefined;
-  readonly isRecording: boolean;
   readonly isWhenDraftValid: boolean;
 }
 
@@ -80,7 +81,6 @@ const whenNodeOf = (when: string) => parseKeybindingWhenExpression(when) ?? unde
 const createKeybindingRowDraft = (row: KeybindingRow): KeybindingDraftState => ({
   keyDraft: row.key,
   whenDraft: whenNodeOf(row.when),
-  isRecording: false,
   isWhenDraftValid: true,
 });
 
@@ -92,10 +92,56 @@ export interface KeybindingRowActions {
   readonly onRemove: (row: KeybindingRow) => void;
 }
 
+export function useKeybindingRecorder(handlers: { onRecord: (chord: HotkeyChord) => void; onCancel: () => void }) {
+  return useHotkeyRecorder({ ignoreInputs: false, recordTab: true, cancelOnBlur: false, ...handlers });
+}
+
+export function KeybindingCaptureField({
+  label,
+  keyDraft,
+  recorder,
+  ref,
+  onChange,
+  onCancel,
+}: {
+  label: string;
+  keyDraft: string;
+  recorder: ReactHotkeyRecorder<HotkeyChord>;
+  ref?: Ref<HTMLInputElement>;
+  onChange: (keyDraft: string) => void;
+  onCancel: () => void;
+}) {
+  return (
+    <Input
+      ref={ref}
+      data-keybinding-capture=""
+      autoFocus={recorder.isRecording}
+      aria-label={`Keybinding for ${label}`}
+      value={recorder.isRecording ? "" : keyDraft}
+      placeholder={recorder.isRecording ? "Press shortcut" : "Unassigned"}
+      className="h-7 w-44 font-mono text-xs md:text-xs"
+      onFocus={recorder.startRecording}
+      onBlur={recorder.stopRecording}
+      onChange={(event) => onChange(event.currentTarget.value)}
+      onKeyDown={(event) => {
+        if (event.key === "Tab") return;
+        event.preventDefault();
+        if (event.key === "Escape") event.stopPropagation();
+        if (matchesKeyboardEvent(event.nativeEvent, "Escape")) {
+          onCancel();
+          return;
+        }
+        recorder.startRecording();
+      }}
+    />
+  );
+}
+
 function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: KeybindingRowActions) {
   const [draft, setDraft] = useReducer(keybindingDraftReducer, row, createKeybindingRowDraft);
   const pillRef = useRef<HTMLButtonElement>(null);
-  const { keyDraft, whenDraft, isRecording, isWhenDraftValid } = draft;
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const { keyDraft, whenDraft, isWhenDraftValid } = draft;
   const whenDraftExpression = whenAstToExpression(whenDraft);
   const isDirty = keyDraft !== row.key || whenDraftExpression !== row.when;
   const conflictLabels = keybindingConflictLabels(allRows, {
@@ -106,59 +152,45 @@ function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: Keybind
   const restoresDefaultWhen = row.isUnassigned && whenDraftExpression === "false";
   const dropsDefaultWhen = row.isUnassigned && whenDraftExpression === row.defaultWhen;
 
-  const setKeyDraft = (next: string, patch: Partial<KeybindingDraftState> = {}) =>
-    setDraft({
-      ...patch,
-      keyDraft: next,
-      ...(restoresDefaultWhen ? { whenDraft: whenNodeOf(row.defaultWhen) } : {}),
-    });
+  const setKeyDraft = (next: string) =>
+    setDraft({ keyDraft: next, ...(restoresDefaultWhen ? { whenDraft: whenNodeOf(row.defaultWhen) } : {}) });
 
-  const captureKeybinding = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Tab" && !isRecording) return;
-    event.preventDefault();
-    if (event.key === "Escape") event.stopPropagation();
-    if (isBareEscape(event)) {
-      const field = event.currentTarget;
-      flushSync(() =>
-        setDraft({
-          keyDraft: row.key,
-          isRecording: false,
-          ...(dropsDefaultWhen ? { whenDraft: whenNodeOf(row.when) } : {}),
-        }),
-      );
-      const focusTarget = pillRef.current;
-      if (focusTarget) focusTarget.focus();
-      else field.blur();
-      return;
-    }
-    const next = keybindingFromKeyboardEvent(event.nativeEvent);
-    if (next) setKeyDraft(next, { isRecording: false });
+  const cancelKeyDraft = () => {
+    flushSync(() =>
+      setDraft({ keyDraft: row.key, ...(dropsDefaultWhen ? { whenDraft: whenNodeOf(row.when) } : {}) }),
+    );
+    const pill = pillRef.current;
+    if (pill) pill.focus();
+    else fieldRef.current?.blur();
   };
+
+  const recorder = useKeybindingRecorder({ onRecord: setKeyDraft, onCancel: cancelKeyDraft });
 
   return {
     keyDraft,
     whenDraft,
-    isRecording,
     isWhenDraftValid,
     whenDraftExpression,
     isDirty,
     conflictLabels,
     setDraft,
     setKeyDraft,
+    cancelKeyDraft,
     save: () => onSave(row, keyDraft, whenDraftExpression),
-    captureKeybinding,
+    recorder,
     pillRef,
+    fieldRef,
   };
 }
 
 type KeybindingRowEditor = ReturnType<typeof useKeybindingRowEditor>;
 
 function KeybindingKeyControl({ row, editor }: { row: KeybindingRow; editor: KeybindingRowEditor }) {
-  const { keyDraft, isRecording, isDirty, isWhenDraftValid, setDraft, setKeyDraft, save, captureKeybinding } =
-    editor;
+  const { keyDraft, isDirty, isWhenDraftValid, setKeyDraft, cancelKeyDraft, save, recorder } = editor;
+  const formatForDisplay = useFormatForDisplay();
   const label = commandLabel(row.command);
-  const showPill = !isRecording && keyDraft === row.key && row.key.length > 0 && !isDirty;
-  const shortcutLabel = row.isUnassigned || !row.shortcut ? "Unassigned" : formatShortcutLabel(row.shortcut);
+  const shownChord = row.isUnassigned ? null : row.chord;
+  const showPill = !recorder.isRecording && keyDraft === row.key && row.key.length > 0 && !isDirty;
   return (
     <>
       {isDirty ? (
@@ -167,31 +199,29 @@ function KeybindingKeyControl({ row, editor }: { row: KeybindingRow; editor: Key
         </Button>
       ) : null}
       {showPill ? (
-        <button
+        <Button
           ref={editor.pillRef}
           type="button"
-          onClick={() => setDraft({ isRecording: true })}
-          aria-label={`Edit shortcut for ${label}: ${shortcutLabel}`}
-          className="-mr-1.5 inline-flex h-8 cursor-pointer items-center rounded-md border border-transparent px-1.5 transition-colors outline-none hover:border-border/70 hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/24 focus-visible:ring-inset sm:h-7"
+          variant="ghost"
+          size="sm"
+          className="-mr-1.5 px-1.5"
+          onClick={recorder.startRecording}
+          aria-label={`Edit shortcut for ${label}: ${shownChord ? formatForDisplay(shownChord) : "Unassigned"}`}
         >
-          {row.isUnassigned || !row.shortcut ? (
-            <span className="text-sm text-muted-foreground">Unassigned</span>
+          {shownChord ? (
+            <KeybindingPill chord={shownChord} />
           ) : (
-            <KeybindingPill shortcut={row.shortcut} />
+            <span className="text-muted-foreground">Unassigned</span>
           )}
-        </button>
+        </Button>
       ) : (
-        <Input
-          data-keybinding-capture=""
-          autoFocus={isRecording}
-          aria-label={`Keybinding for ${label}`}
-          value={isRecording ? "" : keyDraft}
-          placeholder={isRecording ? "Press shortcut" : "Unassigned"}
-          className="h-7 w-44 font-mono text-xs md:text-xs"
-          onFocus={() => setDraft({ isRecording: true })}
-          onBlur={() => setDraft({ isRecording: false })}
-          onChange={(event) => setKeyDraft(event.currentTarget.value)}
-          onKeyDown={captureKeybinding}
+        <KeybindingCaptureField
+          ref={editor.fieldRef}
+          label={label}
+          keyDraft={keyDraft}
+          recorder={recorder}
+          onChange={setKeyDraft}
+          onCancel={cancelKeyDraft}
         />
       )}
     </>
@@ -215,22 +245,24 @@ function KeybindingRowMenu({ row, actions }: { row: KeybindingRow; actions: Keyb
           />
         }
       >
-        <RiMoreLine className="size-3.5" />
+        <RiMoreLine />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-auto min-w-36">
-        {canReset ? (
-          <DropdownMenuItem onClick={() => actions.onReset(row)}>Reset to default</DropdownMenuItem>
-        ) : null}
-        {canUnassign ? (
-          <DropdownMenuItem variant="destructive" onClick={() => actions.onUnassign(row)}>
-            Unassign
-          </DropdownMenuItem>
-        ) : null}
-        {canRemove ? (
-          <DropdownMenuItem variant="destructive" onClick={() => actions.onRemove(row)}>
-            Remove
-          </DropdownMenuItem>
-        ) : null}
+        <DropdownMenuGroup>
+          {canReset ? (
+            <DropdownMenuItem onClick={() => actions.onReset(row)}>Reset to default</DropdownMenuItem>
+          ) : null}
+          {canUnassign ? (
+            <DropdownMenuItem variant="destructive" onClick={() => actions.onUnassign(row)}>
+              Unassign
+            </DropdownMenuItem>
+          ) : null}
+          {canRemove ? (
+            <DropdownMenuItem variant="destructive" onClick={() => actions.onRemove(row)}>
+              Remove
+            </DropdownMenuItem>
+          ) : null}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

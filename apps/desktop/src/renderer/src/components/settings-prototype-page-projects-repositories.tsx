@@ -39,7 +39,6 @@ import {
   type SettingsFiles,
 } from "./settings-prototype-resolve";
 import { SettingsLayoutSection, useSettingReadOnlyReason } from "./settings-prototype-row";
-import { SettingSourceMark } from "./settings-prototype-source";
 
 const stateLabels: Readonly<Record<RepositoryState, string>> = {
   git: "Git repository",
@@ -50,7 +49,6 @@ const stateLabels: Readonly<Record<RepositoryState, string>> = {
 interface IgnoreControl {
   readonly checked: boolean;
   readonly onChange: (ignored: boolean) => void;
-  readonly sourceMark?: ReactNode;
   readonly reset?: ReactNode;
   readonly readOnlyReason: string | null;
 }
@@ -85,7 +83,6 @@ function RepositoryRow({
         </span>
       }
       description={<code className="block max-w-full truncate font-mono">{folder.path}</code>}
-      sourceMark={ignore.sourceMark}
       reset={ignore.reset}
       control={
         <>
@@ -124,7 +121,6 @@ function RepositoryRowWithSetting({ folder, onRemove }: { folder: PrototypeRepos
         checked: setting.value === true,
         onChange: setting.set,
         readOnlyReason,
-        sourceMark: <SettingSourceMark settingKey={settingKey} />,
         reset: canReset ? (
           <SettingResetButton
             ariaLabel={meta.words.reset.ariaLabel(setting.definition.title)}
@@ -208,9 +204,6 @@ const parentPathOf = (path: string) => (path.includes("/") ? path.slice(0, path.
 const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 const withoutTrailingSlash = (path: string) => (path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path);
 
-const folderRowClass =
-  "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm outline-none hover:bg-muted/50 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring";
-
 function AddFolderDialog({
   project,
   onAdd,
@@ -267,16 +260,25 @@ function AddFolderDialog({
           </DialogHeader>
           <div className="-mx-2 flex min-h-40 flex-col">
             {parentPath !== null && parentPath.length > 0 ? (
-              <button type="button" className={folderRowClass} onClick={() => setQuery(`${parentPath}/`)}>
-                <RiFolderLine className="size-4 shrink-0 text-muted-foreground" />
+              <Button
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => setQuery(`${parentPath}/`)}
+              >
+                <RiFolderLine data-icon="inline-start" />
                 ..
-              </button>
+              </Button>
             ) : null}
             {visibleEntries.map((entry) => (
-              <button key={entry} type="button" className={folderRowClass} onClick={() => setQuery(entry)}>
-                <RiFolderLine className="size-4 shrink-0 text-muted-foreground" />
+              <Button
+                key={entry}
+                variant="ghost"
+                className="w-full justify-start"
+                onClick={() => setQuery(entry)}
+              >
+                <RiFolderLine data-icon="inline-start" />
                 <span className="min-w-0 truncate">{nameOf(entry)}</span>
-              </button>
+              </Button>
             ))}
             {isInsideProjectFolder ? (
               <p role="alert" className="px-2 py-1.5 text-sm text-muted-foreground">
