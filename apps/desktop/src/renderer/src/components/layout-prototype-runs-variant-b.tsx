@@ -36,9 +36,9 @@ import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 
-const needsThePerson = (thread: Thread) => needsYou(thread) || chatNeedsYou(thread);
+export const needsThePerson = (thread: Thread) => needsYou(thread) || chatNeedsYou(thread);
 
-const filters: ReadonlyArray<{ readonly key: ListFilter; readonly label: string }> = [
+export const listFilters: ReadonlyArray<{ readonly key: ListFilter; readonly label: string }> = [
   { key: "all", label: "All" },
   { key: "chats", label: "Chats" },
   { key: "runs", label: "Runs" },
@@ -51,7 +51,7 @@ function FilterChips() {
   const waiting = meta.threads.filter(needsThePerson).length;
   return (
     <div className="flex flex-wrap items-center gap-1 px-2 pb-1">
-      {filters.map((filter) => (
+      {listFilters.map((filter) => (
         <Button
           key={filter.key}
           size="xs"
@@ -93,7 +93,7 @@ function NeedsYouList() {
   );
 }
 
-function FilteredList() {
+export function FilteredList() {
   const { listFilter } = useRunFilters();
   if (listFilter === "runs") return <GroupedRunList activeOn="chat" />;
   if (listFilter === "needs-you") return <NeedsYouList />;

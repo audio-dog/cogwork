@@ -84,10 +84,12 @@ function PanelRegion() {
 
 function IconLink({
   label,
+  pressed = false,
   onClick,
   children,
 }: {
   label: string;
+  pressed?: boolean;
   onClick?: () => void;
   children: ReactNode;
 }) {
@@ -97,9 +99,10 @@ function IconLink({
         render={
           <Button
             aria-label={label}
+            aria-pressed={pressed}
             size="icon"
-            variant="ghost"
-            className="text-muted-foreground"
+            variant={pressed ? "secondary" : "ghost"}
+            className={cn(!pressed && "text-muted-foreground")}
             onClick={onClick}
           />
         }
@@ -154,14 +157,19 @@ function UndoNotice() {
   return <UndoNoticeShown key={state.undoId} summary={state.undoSummary} />;
 }
 
-/** The footer of the sidebar. A variant that lists the Workflows in the sidebar has no Workflows button. */
+/** The footer of the sidebar. The Workflows button turns the Workflows on and off; it shows pressed while they are open. */
 export function FooterRow({ workflowsButton }: { workflowsButton: boolean }) {
-  const { actions } = usePrototype();
+  const { state, actions } = usePrototype();
+  const onWorkflows = state.surface === "workflows";
   return (
     <SidebarFooter className="flex-row items-center gap-1 pt-1">
       <SettingsIconLink />
       {workflowsButton && (
-        <IconLink label="Workflows" onClick={() => actions.showSurface("workflows")}>
+        <IconLink
+          label="Workflows"
+          pressed={onWorkflows}
+          onClick={() => actions.showSurface(onWorkflows ? "chat" : "workflows")}
+        >
           <RiNodeTree />
         </IconLink>
       )}

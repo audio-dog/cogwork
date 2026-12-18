@@ -28,6 +28,11 @@ const placeVariants: ReadonlyArray<CyclerOption<PlaceVariant> & { readonly note:
     name: "Runs page",
     note: "Three entries above the thread list: Needs you, Runs, Workflows. Runs opens a table with filters in the main view.",
   },
+  {
+    key: "D",
+    name: "Combined",
+    note: "The one list of B, with its filters on one row; a narrow sidebar turns them into one menu. The Workflows button at the bottom of the sidebar opens the Workflows as in A.",
+  },
 ];
 
 export function LayoutCycler() {

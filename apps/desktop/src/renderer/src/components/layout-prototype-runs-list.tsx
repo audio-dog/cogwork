@@ -20,6 +20,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@cogwork/ui/components/sidebar";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiFilter3Line } from "@remixicon/react";
 
@@ -33,24 +34,48 @@ import { ProjectMonogram } from "./layout-prototype-sidebar";
 
 const allWorkflows = "all";
 
-export function WorkflowFilterMenu() {
+function FilterTriggerLabel({ workflow, iconOnly }: { workflow: string | null; iconOnly: boolean }) {
+  if (iconOnly) {
+    return (
+      <>
+        <RiFilter3Line />
+        {workflow !== null && <span className="absolute top-1 right-1 size-1.5 rounded-full bg-primary" />}
+      </>
+    );
+  }
+  return (
+    <>
+      <RiFilter3Line data-icon="inline-start" />
+      {workflow ?? "Workflow"}
+    </>
+  );
+}
+
+/** `iconOnly`: the trigger is a filter icon, with a dot while a Workflow is chosen. Its tooltip names it. */
+export function WorkflowFilterMenu({ iconOnly = false }: { iconOnly?: boolean }) {
   const { meta } = usePrototype();
   const { workflow, setWorkflow } = useRunFilters();
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            size="xs"
-            variant={workflow === null ? "ghost" : "secondary"}
-            className="text-muted-foreground"
-            aria-label="Filter by Workflow"
-          />
-        }
-      >
-        <RiFilter3Line data-icon="inline-start" />
-        {workflow ?? "Workflow"}
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  size={iconOnly ? "icon-xs" : "xs"}
+                  variant={workflow === null ? "ghost" : "secondary"}
+                  className="relative text-muted-foreground"
+                  aria-label={workflow === null ? "Filter by Workflow" : `Workflow: ${workflow}`}
+                />
+              }
+            />
+          }
+        >
+          <FilterTriggerLabel workflow={workflow} iconOnly={iconOnly} />
+        </TooltipTrigger>
+        <TooltipContent side="bottom">{workflow ?? "Filter by Workflow"}</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="end" className="min-w-44">
         <DropdownMenuGroup>
           <DropdownMenuLabel>Workflow</DropdownMenuLabel>

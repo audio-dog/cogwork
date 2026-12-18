@@ -12,8 +12,14 @@ import { usePlaceVariant } from "./layout-prototype-runs-state";
 import { VariantSidebarModes } from "./layout-prototype-runs-variant-a";
 import { VariantOneList } from "./layout-prototype-runs-variant-b";
 import { VariantRunsPage } from "./layout-prototype-runs-variant-c";
+import { VariantCombined } from "./layout-prototype-runs-variant-d";
 
-const variants = { A: VariantSidebarModes, B: VariantOneList, C: VariantRunsPage } as const;
+const variants = {
+  A: VariantSidebarModes,
+  B: VariantOneList,
+  C: VariantRunsPage,
+  D: VariantCombined,
+} as const;
 
 function ShellVariant() {
   const { variant } = usePlaceVariant();

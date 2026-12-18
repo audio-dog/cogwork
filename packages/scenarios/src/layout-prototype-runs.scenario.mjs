@@ -63,5 +63,26 @@ test("Each layout variant shows the threads, the Runs and the Workflows with no 
   await settle(window);
   await capture("C-workflows");
 
+  await open(window, "/layout-prototype?layout=D");
+  await window.getByRole("button", { name: "Runs", exact: true }).click();
+  await settle(window);
+  await capture("D-runs");
+  await window.getByRole("button", { name: "Filter by Workflow" }).click();
+  await window.getByRole("menuitemradio", { name: "Implement" }).click();
+  await settle(window);
+  await capture("D-runs-implement");
+  await window.getByRole("button", { name: "Workflows", exact: true }).click();
+  await settle(window);
+  await capture("D-workflows");
+  await window.getByRole("button", { name: "Workflows", exact: true }).click();
+  await window.evaluate(() => {
+    document.querySelector('[data-slot="sidebar-wrapper"]')?.style.setProperty("--sidebar-width", "13rem");
+  });
+  await settle(window);
+  await capture("D-narrow");
+  await window.getByRole("button", { name: /^Runs/ }).click();
+  await settle(window);
+  await capture("D-narrow-menu");
+
   expect(errors).toEqual([]);
 });
