@@ -28,11 +28,7 @@ import {
   EnvironmentVariablesRow,
   InstallRow,
 } from "./settings-prototype-page-harnesses-runtime";
-import {
-  AccountSignInRow,
-  CursorSignInRows,
-  RedactedEmail,
-} from "./settings-prototype-page-harnesses-sign-in";
+import { AccountSignInRow, CursorSignInRows } from "./settings-prototype-page-harnesses-sign-in";
 import { useAccountEnabled, useHarnessAccounts } from "./settings-prototype-page-harnesses-state";
 
 function EditorSection({
@@ -110,9 +106,7 @@ function EditorHeaderActions({ account }: { account: HarnessAccount }) {
 function AuthenticatedAs({ account }: { account: HarnessAccount }) {
   return (
     <>
-      <span className="max-w-full min-w-0">
-        Authenticated as <RedactedEmail key={account.email} email={account.email ?? ""} />
-      </span>
+      <span className="max-w-full min-w-0">Authenticated as {account.email}</span>
       <span>· {harnessOf(account.harness).signedInMethod}</span>
     </>
   );

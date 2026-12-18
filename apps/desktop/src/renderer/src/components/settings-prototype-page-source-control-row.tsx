@@ -1,7 +1,6 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent } from "@cogwork/ui/components/collapsible";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine, RiExternalLinkLine } from "@remixicon/react";
 import { type ComponentType, type ReactNode, useState } from "react";
@@ -29,46 +28,8 @@ export function ExternalInlineLink({ href, children }: { href: string; children:
   );
 }
 
-export function RedactedAccount({
-  account,
-  revealed,
-  onToggle,
-  hiddenLabel = "Hidden account",
-}: {
-  account: string;
-  revealed: boolean;
-  onToggle?: () => void;
-  hiddenLabel?: string;
-}) {
-  const content = revealed ? (
-    <span className="min-w-0 truncate font-mono text-[0.625rem]">{account}</span>
-  ) : (
-    <span className="min-w-0 truncate font-mono text-[0.625rem]">
-      <span className="blur-xs select-none" aria-hidden>
-        {"•".repeat(account.length)}
-      </span>
-      <span className="sr-only">{hiddenLabel}</span>
-    </span>
-  );
-  if (!onToggle) return content;
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            className="min-w-0 cursor-pointer rounded-sm text-left outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-            aria-label="Toggle source control account visibility"
-            aria-pressed={revealed}
-            onClick={onToggle}
-          />
-        }
-      >
-        {content}
-      </TooltipTrigger>
-      <TooltipContent side="top">{revealed ? "Click to hide account" : "Click to reveal account"}</TooltipContent>
-    </Tooltip>
-  );
+export function AccountName({ account }: { account: string }) {
+  return <span className="min-w-0 truncate font-mono text-[0.625rem]">{account}</span>;
 }
 
 export function DiscoveryRow({
@@ -140,7 +101,9 @@ export function DiscoveryRow({
                 aria-expanded={isExpanded}
                 aria-label={`Toggle ${label} details`}
               >
-                <RiArrowDownSLine className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")} />
+                <RiArrowDownSLine
+                  className={cn("size-3.5 transition-transform", isExpanded && "rotate-180")}
+                />
               </Button>
             ) : null}
             {control}

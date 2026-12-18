@@ -14,15 +14,15 @@ import {
 } from "@cogwork/ui/components/select";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
-import { RiEyeLine, RiEyeOffLine, RiGitBranchLine, RiRefreshLine } from "@remixicon/react";
+import { RiGitBranchLine, RiRefreshLine } from "@remixicon/react";
 import { useState } from "react";
 
 import { githubHostTargetId } from "./settings-prototype-page-source-control-data";
 import {
+  AccountName,
   DiscoveryRow,
   ExternalInlineLink,
   InlineCode,
-  RedactedAccount,
 } from "./settings-prototype-page-source-control-row";
 
 interface GithubHostLogins {
@@ -102,9 +102,9 @@ function TokenSettings({
       }}
     >
       <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
-        A token saved here is used before <InlineCode>GH_TOKEN</InlineCode> and the <InlineCode>gh</InlineCode>{" "}
-        login, so GitHub works without the GitHub CLI. Give it read and write access to pull requests and
-        contents.{" "}
+        A token saved here is used before <InlineCode>GH_TOKEN</InlineCode> and the{" "}
+        <InlineCode>gh</InlineCode> login, so GitHub works without the GitHub CLI. Give it read and write
+        access to pull requests and contents.{" "}
         <ExternalInlineLink
           href={`https://${normalizedHost || publicHost}/settings/personal-access-tokens/new`}
         >
@@ -158,10 +158,10 @@ function TokenSettings({
   );
 }
 
-function ActiveAccountLabel({ account, revealed }: { account: string; revealed: boolean }) {
+function ActiveAccountLabel({ account }: { account: string }) {
   return (
     <span className="flex min-w-0 items-center gap-1">
-      Active gh account (<RedactedAccount account={account} revealed={revealed} />)
+      Active gh account (<AccountName account={account} />)
     </span>
   );
 }
@@ -169,14 +169,10 @@ function ActiveAccountLabel({ account, revealed }: { account: string; revealed: 
 function HostAccounts({
   group,
   choice,
-  revealed,
-  onToggleRevealed,
   onChange,
 }: {
   group: GithubHostLogins;
   choice: HostChoice;
-  revealed: boolean;
-  onToggleRevealed: () => void;
   onChange: (choice: HostChoice) => void;
 }) {
   const pinned = choice.account ?? activeAccountValue;
@@ -189,7 +185,7 @@ function HostAccounts({
           {onlyAccount ? (
             <p className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
               <span>Signed in as</span>
-              <RedactedAccount account={onlyAccount} revealed={revealed} onToggle={onToggleRevealed} />
+              <AccountName account={onlyAccount} />
             </p>
           ) : null}
         </div>
@@ -214,24 +210,24 @@ function HostAccounts({
               <SelectTrigger size="sm" className="w-full" aria-label={`GitHub account for ${group.host}`}>
                 <SelectValue>
                   {pinned === activeAccountValue ? (
-                    <ActiveAccountLabel account={group.activeAccount} revealed={revealed} />
+                    <ActiveAccountLabel account={group.activeAccount} />
                   ) : (
-                    <RedactedAccount account={pinned} revealed={revealed} />
+                    <AccountName account={pinned} />
                   )}
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent align="end" alignItemWithTrigger={false} className="w-auto min-w-(--anchor-width)">
+              <SelectContent
+                align="end"
+                alignItemWithTrigger={false}
+                className="w-auto min-w-(--anchor-width)"
+              >
                 <SelectGroup>
                   <SelectItem value={activeAccountValue}>
-                    <ActiveAccountLabel account={group.activeAccount} revealed={revealed} />
+                    <ActiveAccountLabel account={group.activeAccount} />
                   </SelectItem>
-                  {group.accounts.map((account, index) => (
+                  {group.accounts.map((account) => (
                     <SelectItem key={account} value={account}>
-                      <RedactedAccount
-                        account={account}
-                        revealed={revealed}
-                        hiddenLabel={`Account ${index + 1}`}
-                      />
+                      <AccountName account={account} />
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -251,32 +247,16 @@ function AccountSettings({
   choices: Readonly<Record<string, HostChoice>>;
   onChange: (choices: Readonly<Record<string, HostChoice>>) => void;
 }) {
-  const [revealed, setRevealed] = useState(false);
-  const RevealIcon = revealed ? RiEyeOffLine : RiEyeLine;
   return (
     <div className="grid gap-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          Choose which <InlineCode>gh</InlineCode> login each GitHub host uses, or turn a host off.
-        </p>
-        <Button
-          size="icon-xs"
-          variant="ghost"
-          className="text-muted-foreground"
-          onClick={() => setRevealed(!revealed)}
-          aria-label={revealed ? "Hide GitHub accounts" : "Reveal GitHub accounts"}
-          aria-pressed={revealed}
-        >
-          <RevealIcon />
-        </Button>
-      </div>
+      <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
+        Choose which <InlineCode>gh</InlineCode> login each GitHub host uses, or turn a host off.
+      </p>
       {githubHosts.map((group) => (
         <HostAccounts
           key={group.host}
           group={group}
           choice={choices[group.host] ?? defaultChoice}
-          revealed={revealed}
-          onToggleRevealed={() => setRevealed(!revealed)}
           onChange={(choice) => onChange({ ...choices, [group.host]: choice })}
         />
       ))}
@@ -284,20 +264,13 @@ function AccountSettings({
   );
 }
 
-function GithubSummary({
-  account,
-  authenticated,
-}: {
-  account: string | null;
-  authenticated: boolean;
-}) {
-  const [revealed, setRevealed] = useState(false);
+function GithubSummary({ account, authenticated }: { account: string | null; authenticated: boolean }) {
   if (!authenticated) return <span>Every GitHub host is turned off.</span>;
   if (account === null) return <span>Authenticated</span>;
   return (
     <span className="flex min-w-0 items-center gap-1">
       Authenticated as
-      <RedactedAccount account={account} revealed={revealed} onToggle={() => setRevealed(!revealed)} />
+      <AccountName account={account} />
     </span>
   );
 }

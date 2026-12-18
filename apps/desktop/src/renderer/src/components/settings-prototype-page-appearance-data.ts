@@ -54,8 +54,26 @@ const fontSizeControl = (minimum: number, maximum: number) =>
     options: fontSizes(minimum, maximum),
   }) as const;
 
-export const defaultSansFamily = "System default";
+export const defaultSansFamily = "SF Pro";
 export const defaultCodeFamily = "SF Mono";
+
+export const installedFonts: ReadonlyArray<{ readonly family: string; readonly monospace: boolean }> = [
+  { family: "Avenir Next", monospace: false },
+  { family: "Berkeley Mono", monospace: true },
+  { family: "Fira Code", monospace: true },
+  { family: "Geist", monospace: false },
+  { family: "Geist Mono", monospace: true },
+  { family: "Helvetica Neue", monospace: false },
+  { family: "IBM Plex Mono", monospace: true },
+  { family: "IBM Plex Sans", monospace: false },
+  { family: "Inter", monospace: false },
+  { family: "JetBrains Mono", monospace: true },
+  { family: "Menlo", monospace: true },
+  { family: "Monaco", monospace: true },
+  { family: "New York", monospace: false },
+  { family: "SF Mono", monospace: true },
+  { family: "SF Pro", monospace: false },
+];
 
 export const appearanceDefinitions: ReadonlyArray<SettingDefinition> = [
   {
@@ -237,10 +255,10 @@ export const appearanceDefinitions: ReadonlyArray<SettingDefinition> = [
     ...typographyRow,
     key: "typography.separateFonts",
     title: "Separate fonts",
-    description: "Set the prompt, code, and terminal fonts separately instead of one monospace font.",
+    description: "Set the code and terminal fonts separately instead of one monospace font.",
     control: { kind: "switch" },
     default: false,
-    searchTerms: "typography advanced prompt code terminal font family size individually",
+    searchTerms: "typography advanced code terminal font family size individually",
   },
   {
     ...typographyRow,

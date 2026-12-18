@@ -3,19 +3,19 @@ import type { ComponentType } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import type { SettingsPageId } from "./settings-prototype-definitions";
-import { SettingsPageContainer, SettingsSection } from "./settings-prototype-layout";
+import { SettingsGroup, SettingsPageContainer } from "./settings-prototype-layout";
+import { AboutSettingsPage } from "./settings-prototype-page-about";
 import { AppearanceSettingsPage } from "./settings-prototype-page-appearance";
+import { ArchiveSettingsPage } from "./settings-prototype-page-archive";
 import { ChatSettingsPage } from "./settings-prototype-page-chat";
 import { DiffsSettingsPage } from "./settings-prototype-page-diffs";
-import { KeybindingsSettingsPage } from "./settings-prototype-page-keybindings";
+import { GeneralSettingsPage } from "./settings-prototype-page-general";
 import { HarnessesSettingsPage } from "./settings-prototype-page-harnesses";
-import { ToolsSettingsPage } from "./settings-prototype-page-tools";
-import { ThreadsSettingsPage } from "./settings-prototype-page-threads";
+import { KeybindingsSettingsPage } from "./settings-prototype-page-keybindings";
 import { ProjectsSettingsPage } from "./settings-prototype-page-projects";
 import { SourceControlSettingsPage } from "./settings-prototype-page-source-control";
-import { AboutSettingsPage } from "./settings-prototype-page-about";
-import { ArchiveSettingsPage } from "./settings-prototype-page-archive";
-import { GeneralSettingsPage } from "./settings-prototype-page-general";
+import { ThreadsSettingsPage } from "./settings-prototype-page-threads";
+import { ToolsSettingsPage } from "./settings-prototype-page-tools";
 import { WorktreesSettingsPage } from "./settings-prototype-page-worktrees";
 import { ProblemFileGroups, useSelectionProblems } from "./settings-prototype-problems";
 import { DefinitionsPage } from "./settings-prototype-row";
@@ -41,7 +41,7 @@ function ProblemsPage() {
   const problems = useSelectionProblems();
   return (
     <SettingsPageContainer>
-      <SettingsSection title={meta.words.problem.heading}>
+      <SettingsGroup>
         <div className="px-3 py-3 sm:px-4">
           {problems.length > 0 ? (
             <ProblemFileGroups problems={problems} />
@@ -49,7 +49,7 @@ function ProblemsPage() {
             <p className="text-xs text-muted-foreground">{meta.words.problem.none}</p>
           )}
         </div>
-      </SettingsSection>
+      </SettingsGroup>
     </SettingsPageContainer>
   );
 }

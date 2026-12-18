@@ -18,28 +18,6 @@ import { accountDisplayName, type HarnessAccount } from "./settings-prototype-pa
 import { harnessOf } from "./settings-prototype-page-harnesses-data";
 import { useAccountEnabled, useHarnessAccounts } from "./settings-prototype-page-harnesses-state";
 
-export function RedactedEmail({ email }: { email: string }) {
-  const [revealed, setRevealed] = useState(false);
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <button
-            type="button"
-            className="max-w-full cursor-pointer truncate rounded-sm align-bottom outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Toggle account email visibility"
-            aria-pressed={revealed}
-            onClick={() => setRevealed(!revealed)}
-          />
-        }
-      >
-        {revealed ? email : <span className="blur-xs select-none">{email}</span>}
-      </TooltipTrigger>
-      <TooltipContent side="top">{revealed ? "Click to hide email" : "Click to reveal email"}</TooltipContent>
-    </Tooltip>
-  );
-}
-
 const defaultMethod = "Harness default";
 
 function SignInMethodSelect({ account }: { account: HarnessAccount }) {
@@ -191,11 +169,7 @@ const descriptions: ReadonlyArray<{
   },
   {
     applies: (account) => account.signedIn && Boolean(account.email),
-    content: (account) => (
-      <span>
-        Signed in as <RedactedEmail key={account.email} email={account.email ?? ""} />
-      </span>
-    ),
+    content: (account) => <span>Signed in as {account.email}</span>,
   },
   { applies: (account) => account.signedIn, content: () => <span role="status">Signed in.</span> },
   { applies: () => true, content: () => <span role="status">Sign in.</span> },

@@ -3,10 +3,12 @@ import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
-import { RiArrowGoBackLine, RiArrowRightSLine } from "@remixicon/react";
+import { useTimeoutEffect } from "@react-hookz/web";
+import { RiArrowGoBackLine, RiArrowRightSLine, RiResetLeftLine } from "@remixicon/react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
+import { settingsPages } from "./settings-prototype-pages";
 import { ProblemsBanner } from "./settings-prototype-problems";
 import { ProjectSelectorSentence } from "./settings-prototype-project-selector";
 
@@ -136,7 +138,9 @@ export function SettingsRow({
             {problemMark}
           </div>
           {description ? (
-            <p className="max-w-2xl text-xs leading-normal text-pretty text-muted-foreground">{description}</p>
+            <p className="max-w-2xl text-xs leading-normal text-pretty text-muted-foreground">
+              {description}
+            </p>
           ) : null}
           {status ? <div className="pt-0.5 text-xs text-muted-foreground">{status}</div> : null}
         </div>
@@ -238,12 +242,62 @@ export function AdvancedSettings({
   );
 }
 
+function NoticeShown({ text }: { text: string }) {
+  const { actions } = useSettingsPrototype();
+  useTimeoutEffect(actions.dismissNotice, 4000);
+  return (
+    <output className="min-w-0 truncate text-xs text-muted-foreground transition-opacity duration-200 ease-out starting:opacity-0">
+      {text}
+    </output>
+  );
+}
+
+function Notice() {
+  const { state } = useSettingsPrototype();
+  if (state.notice === null) return null;
+  return <NoticeShown key={state.notice.id} text={state.notice.text} />;
+}
+
+function RestoreDefaultsButton() {
+  const { actions, meta, state } = useSettingsPrototype();
+  if (state.page !== "general" || state.showsProblemsPage) return null;
+  return (
+    <Button
+      size="sm"
+      variant="outline"
+      disabled={meta.pageSettingKeysSetOnMachine.length === 0 || meta.files.machine.parseError !== null}
+      onClick={actions.restorePageDefaults}
+    >
+      <RiResetLeftLine data-icon="inline-start" />
+      {meta.words.restoreDefaults}
+    </Button>
+  );
+}
+
+function PageHeader() {
+  const { meta, state } = useSettingsPrototype();
+  return (
+    <header className="flex flex-col gap-3">
+      <div className="flex min-h-9 flex-wrap items-center gap-x-4 gap-y-2 px-3 sm:px-4">
+        <h1 className="min-w-0 truncate text-2xl font-semibold tracking-tight text-foreground">
+          {state.showsProblemsPage ? meta.words.problem.heading : settingsPages[state.page].label}
+        </h1>
+        <Notice />
+        <div className="ms-auto flex shrink-0 items-center gap-1">
+          <RestoreDefaultsButton />
+        </div>
+      </div>
+      <ProjectSelectorSentence />
+    </header>
+  );
+}
+
 export function SettingsPageContainer({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className="flex-1 overflow-y-auto" data-settings-page-scroll>
-      <div className={cn("mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 pt-6 pb-12 sm:px-6", className)}>
+      <div className={cn("mx-auto flex w-full max-w-4xl flex-col gap-8 px-5 pt-2 pb-12 sm:px-6", className)}>
+        <PageHeader />
         <ProblemsBanner />
-        <ProjectSelectorSentence />
         {children}
       </div>
     </div>
