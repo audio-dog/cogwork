@@ -151,7 +151,7 @@ export const cursorCases = {
     yield* Console.error(`[cursor] the agent of key A is ${first.agentId}`);
     const second = yield* Effect.gen(function* () {
       const agent = yield* callSdk("Agent.resume", () =>
-        Agent.resume(first.agentId, { apiKey: keyB.apiKey, local }),
+        Agent.resume(first.agentId, { apiKey: keyB.apiKey, model: { id: "default" }, local }),
       );
       yield* Effect.addFinalizer(() => Effect.sync(() => agent.close()));
       return {

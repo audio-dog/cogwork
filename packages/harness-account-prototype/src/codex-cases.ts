@@ -3,6 +3,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Predicate from "effect/Predicate";
+import { ChildProcessSpawner } from "effect/process/ChildProcessSpawner";
+import * as Ref from "effect/Ref";
+import * as Stream from "effect/Stream";
 
 import {
   codexAccountFolderLayout,
@@ -11,7 +14,7 @@ import {
   readEntryState,
 } from "./account-folder";
 import { type CodexAppServer, openCodexAppServer, runCodexTurn, startCodexThread } from "./codex-app-server";
-import { runHarnessCommand } from "./harness-command";
+import { makeHarnessProcess, runHarnessCommand } from "./harness-command";
 import { scratchPaths, setUpScratch } from "./scratch";
 
 const signInDeadline = "20 minutes";
@@ -140,6 +143,20 @@ const keyringSignOut = Effect.fnUntraced(function* (codexHome: string) {
   return { account: yield* readAccount(server), keychain: yield* keychainEntryExists(codexHome) };
 }, Effect.scoped);
 
+const signInSecond = (type: SignInType) =>
+  Effect.gen(function* () {
+    const paths = yield* scratchPaths;
+    yield* makeSecondFolder(paths.codexFirst, paths.codexSecond);
+    const authFileFirstBefore = yield* readAuthFile(paths.codexFirst);
+    const signedIn = yield* signInToCodex(paths.codexSecond, type, "complete");
+    return {
+      ...signedIn,
+      authFileFirstBefore,
+      authFileFirst: yield* readAuthFile(paths.codexFirst),
+      secondFolder: yield* readAccountFolder(paths.codexSecond),
+    };
+  });
+
 export const codexCases = {
   "codex-sign-in-first": Effect.gen(function* () {
     const paths = yield* setUpScratch();
@@ -164,36 +181,61 @@ export const codexCases = {
     return yield* signInToCodex(paths.codexSecond, "chatgptDeviceCode", "cancel");
   }),
 
-  "codex-9-sign-in-second": Effect.gen(function* () {
+  "codex-9-sign-in-second": signInSecond("chatgpt"),
+  "codex-9-sign-in-second-device-code": signInSecond("chatgptDeviceCode"),
+
+  "codex-9-cli-login-second": Effect.gen(function* () {
+    const spawner = yield* ChildProcessSpawner;
     const paths = yield* scratchPaths;
     yield* makeSecondFolder(paths.codexFirst, paths.codexSecond);
-    const signedIn = yield* signInToCodex(paths.codexSecond, "chatgpt", "complete");
+    const authFileFirstBefore = yield* readAuthFile(paths.codexFirst);
+    const child = yield* spawner.spawn(
+      makeHarnessProcess(
+        {
+          command: "codex",
+          args: ["login"],
+          env: { CODEX_HOME: paths.codexSecond },
+          cwd: paths.project,
+          deadline: signInDeadline,
+        },
+        "ignore",
+      ),
+    );
+    const printed = yield* Ref.make<ReadonlyArray<string>>([]);
+    const forward = (stream: typeof child.stdout, label: string) =>
+      stream.pipe(
+        Stream.decodeText(),
+        Stream.splitLines,
+        Stream.runForEach((line) =>
+          Effect.gen(function* () {
+            const address = line.trim();
+            const isLink = address.startsWith("https://");
+            yield* Ref.update(printed, (lines) => [
+              ...lines,
+              isLink ? `${label}: <link>` : `${label}: ${line}`,
+            ]);
+            yield* Console.error(isLink ? `[link for the browser] ${address}` : `[codex ${label}] ${line}`);
+          }),
+        ),
+        Effect.ignore,
+        Effect.forkScoped,
+      );
+    yield* forward(child.stdout, "stdout");
+    yield* forward(child.stderr, "stderr");
+    const exitCode = yield* child.exitCode.pipe(
+      Effect.map(Number),
+      Effect.timeoutOrElse({ duration: signInDeadline, orElse: () => Effect.succeed(-1) }),
+    );
     return {
-      ...signedIn,
+      exitCode,
+      printed: yield* Ref.get(printed),
+      account: yield* readAccountOf(paths.codexSecond),
+      authFile: yield* readAuthFile(paths.codexSecond),
+      authFileFirstBefore,
       authFileFirst: yield* readAuthFile(paths.codexFirst),
       secondFolder: yield* readAccountFolder(paths.codexSecond),
     };
-  }),
-
-  "codex-9-cli-login": Effect.gen(function* () {
-    const path = yield* Path.Path;
-    const paths = yield* scratchPaths;
-    const folder = path.join(paths.root, "codex", "cli-login");
-    yield* makeSecondFolder(paths.codexFirst, folder);
-    const output = yield* runHarnessCommand({
-      command: "codex",
-      args: ["login"],
-      env: { CODEX_HOME: folder, BROWSER: "true" },
-      cwd: paths.project,
-      deadline: "8 seconds",
-    }).pipe(
-      Effect.map((result) => ({ ended: true, ...result })),
-      Effect.catchTag("HarnessCommandError", (error) =>
-        Effect.succeed({ ended: false, reason: error.reason }),
-      ),
-    );
-    return { output, authFile: yield* readAuthFile(folder) };
-  }),
+  }).pipe(Effect.scoped),
 
   "codex-10-resume-on-second": Effect.gen(function* () {
     const paths = yield* scratchPaths;

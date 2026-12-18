@@ -196,6 +196,13 @@ export const codexAccountFolderLayout = (input: {
   replaceableEntries: ["mcp-oauth-locks", "thread-writer-locks", ".sqlite-maintenance.lock"],
 });
 
+// Claude Code makes `backups` at its first command in a folder. `mcp-needs-auth-cache.json` lists the
+// claude.ai connectors of the account.
+const claudeLocalEntries = new Set([".DS_Store", "backups", "mcp-needs-auth-cache.json"]);
+// The policy of the organization of the sign-in. A sign-in deletes these entries from its folder and
+// writes them again, so a link to the first folder does not stay a link.
+const claudeOrganizationFiles = ["policy-limits.json", "remote-settings.json"];
+
 /**
  * Claude Code keeps `.claude.json` in the folder only when `CLAUDE_CONFIG_DIR` is set. The first
  * account uses Host login with no `CLAUDE_CONFIG_DIR`, so its file is `~/.claude.json`, outside the
@@ -205,15 +212,20 @@ export const claudeAccountFolderLayout = (input: {
   readonly firstFolder: string;
   readonly accountFolder: string;
   readonly firstAccountStateFile: string | undefined;
+  /** `own`: `.claude.json` holds the details of the account, so the account folder keeps its own file. */
+  readonly stateFile: "link" | "own";
 }): AccountFolderLayout => ({
   firstFolder: input.firstFolder,
   accountFolder: input.accountFolder,
-  isPrivate: (entryName) => entryName.startsWith(".credentials.json") || entryName === ".oauth_refresh.lock",
-  // Claude Code makes `backups` in a folder at its first command there, for copies of `.claude.json`.
-  isLocal: (entryName) => entryName === ".DS_Store" || entryName === "backups",
+  isPrivate: (entryName) =>
+    entryName.startsWith(".credentials.json") ||
+    entryName === ".oauth_refresh.lock" ||
+    (input.stateFile === "own" && entryName === ".claude.json"),
+  isLocal: (entryName) =>
+    claudeLocalEntries.has(entryName) || claudeOrganizationFiles.some((name) => entryName.startsWith(name)),
   sharedDirectories: ["projects"],
   outsideLinks:
-    input.firstAccountStateFile === undefined
+    input.firstAccountStateFile === undefined || input.stateFile === "own"
       ? []
       : [{ entryName: ".claude.json", target: input.firstAccountStateFile }],
   replaceableEntries: [],

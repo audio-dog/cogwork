@@ -56,9 +56,11 @@ export const readClaudeStatus = Effect.fn("readClaudeStatus")(function* (configD
   return { exitCode: result.exitCode, status: withoutIdentity(parseJson(result.stdout)) };
 });
 
+const stateFile = process.env.COGWORK_1747_STATE_FILE === "own" ? "own" : "link";
+
 const makeSecondFolder = Effect.fnUntraced(function* (firstFolder: string, accountFolder: string) {
   return yield* makeAccountFolder(
-    claudeAccountFolderLayout({ firstFolder, accountFolder, firstAccountStateFile: undefined }),
+    claudeAccountFolderLayout({ firstFolder, accountFolder, firstAccountStateFile: undefined, stateFile }),
   );
 });
 
@@ -264,6 +266,7 @@ export const claudeCases = {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const paths = yield* scratchPaths;
+    yield* makeSecondFolder(paths.claudeFirst, paths.claudeSecond);
     const hookLog = path.join(paths.out, "claude-session-start.log");
     yield* fileSystem.remove(hookLog, { force: true });
     const turn = yield* runClaudeTurn({
