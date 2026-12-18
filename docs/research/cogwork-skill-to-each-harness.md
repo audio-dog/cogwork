@@ -145,9 +145,9 @@ Each part has its full list.
 
 The turns of 2026-12-18:
 
-- Cursor: 34 new folders in `~/.cursor/projects/`, each with one transcript: one for each of the 33
-  runs, and one for a last check of the probe script. Their
-  names start with `tmp-cursor-skill-`, `tmp-cursor-clean-` or `Users-<name>-cogwork-probe-`.
+- Cursor: 33 new folders in `~/.cursor/projects/`, each with one transcript. Their names start with
+  `tmp-cursor-skill-`, `tmp-cursor-clean-` or `Users-<name>-cogwork-probe-`. The maintainer asked for
+  their removal on 2026-12-18, and the probe session removed them.
 - One Cursor turn (the case `mcp-prompt-resource`) read files that are not in its folders: the scratch
   folder of the probe in `/tmp`, the log of a different run, and the fixture `SKILL.md` in the
   repository. No request came to the probe (SK-18). The tool calls show no read of a different file of
