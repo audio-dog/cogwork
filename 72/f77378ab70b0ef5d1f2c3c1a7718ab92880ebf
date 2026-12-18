@@ -1,0 +1,50 @@
+docs/research/cogwork-skill-to-each-harness-probes/cursor/turn-results-permission-modes.jsonl
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 1-11
+docs/research/cogwork-skill-to-each-harness-probes/cursor/turn-results-native-option.jsonl
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 1-12
+docs/research/cogwork-skill-to-each-harness-probes/cursor/summarize-turns.mjs
+  s_d0cdeef7c1c5bf::t_321bca7237d780 5,8,10-15,26-27,49
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 6,18-19
+  s_d0cdeef7c1c5bf::t_4ee7788f3b0c15 63
+  s_d0cdeef7c1c5bf::t_fbeb86855f1777 1-4,7,9,16-17,20-25,38-48,50-62,64-71
+  s_d0cdeef7c1c5bf::t_1654c0212bfb7a 28-37
+docs/research/cogwork-skill-to-each-harness-cursor.md
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 21,122-123,160
+  s_d0cdeef7c1c5bf::t_23b9acc9d7c570 17-20,34,52-57,95-97,120-121,125-126
+  s_d0cdeef7c1c5bf::t_79b5feae68ea80 68-79
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 165
+docs/research/cogwork-skill-to-each-harness-cursor-findings.md
+  s_d0cdeef7c1c5bf::t_3e6e5fc0fca25a 12,128-129,132,182-190,208-210,214-215
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 204-205
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 13,71-72,130-131,157-158
+docs/research/cogwork-skill-to-each-harness-probes/cursor/cases.mjs
+  s_d0cdeef7c1c5bf::t_4ee7788f3b0c15 40-44,46
+  s_d0cdeef7c1c5bf::t_bb7a2cf7520fa7 6-7,23-38,45,47-57,59-61,199-227
+  s_d0cdeef7c1c5bf::t_299913e4d0c19c 58
+  s_d0cdeef7c1c5bf::t_cce9ade2ee4b37 39
+docs/research/cogwork-skill-to-each-harness-cursor-turns.md
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 12-15
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 1-11,16-115
+docs/research/cogwork-skill-to-each-harness-probes/cursor/skill-turn.mjs
+  s_d0cdeef7c1c5bf::t_bb7a2cf7520fa7 2-10,15,19,23-24,29,66-71,151,160,173,184-186,188,193,203,206-208,227,229,262,361-363
+  s_d0cdeef7c1c5bf::t_299913e4d0c19c 237-238
+  s_d0cdeef7c1c5bf::t_4ee7788f3b0c15 46,144-147,149-150,379
+docs/research/cogwork-skill-to-each-harness-probes/cursor/turn-results-second-paths.jsonl
+  s_d0cdeef7c1c5bf::t_812a79badde5e5 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "72f77378ab70b0ef5d1f2c3c1a7718ab92880ebf",
+  "prompts": {},
+  "sessions": {
+    "s_d0cdeef7c1c5bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa6c8b5-f5e2-4d03-8112-191c8c96ebdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
