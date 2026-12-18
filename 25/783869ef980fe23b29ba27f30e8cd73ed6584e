@@ -1,0 +1,21 @@
+docs/research/portable-handoff-prototype/harnesses.mjs
+  s_11fb0317dbeae0::t_2cbacd1e6c4071 61-68
+  s_11fb0317dbeae0::t_8901b362e8dab3 56-58
+  s_11fb0317dbeae0::t_dd07413487daf4 16,43-55,59-60,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25783869ef980fe23b29ba27f30e8cd73ed6584e",
+  "prompts": {},
+  "sessions": {
+    "s_11fb0317dbeae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "88f1dab8-3f6e-4d5b-88e2-d1170dcd2cb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
