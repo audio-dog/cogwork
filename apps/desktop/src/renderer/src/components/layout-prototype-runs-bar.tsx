@@ -60,8 +60,8 @@ export function PlaceNotes() {
         <div className="grid grid-cols-[1.5rem_1fr] gap-2">
           <dt className="text-muted-foreground">All</dt>
           <dd>
-            A Run opens in the main view: its thread, with a strip of the Run above it. The Workflow editor
-            opens in the main view, with the chat agent at the right.
+            A Run opens in the main view: its thread, below the Run banner. The Workflow editor opens in the
+            main view, with the chat agent at the right.
           </dd>
         </div>
       </dl>

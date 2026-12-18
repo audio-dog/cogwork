@@ -64,7 +64,17 @@ test("Each layout variant shows the threads, the Runs and the Workflows with no 
   await capture("C-workflows");
 
   await open(window, "/layout-prototype?layout=D");
+  await window.getByRole("button", { name: /Open Instance Command/ }).first().click();
+  await settle(window);
+  await capture("D-needs-you-run-open");
+  await window.getByRole("button", { name: /Needs you/ }).click();
+  await window.mouse.move(1000, 600);
+  await settle(window);
+  await capture("D-all");
   await window.getByRole("button", { name: "Runs", exact: true }).click();
+  await window.getByRole("button", { name: /Completion Card/ }).click();
+  await settle(window);
+  await capture("D-queued-run");
   await settle(window);
   await capture("D-runs");
   await window.getByRole("button", { name: "Filter by Workflow" }).click();
