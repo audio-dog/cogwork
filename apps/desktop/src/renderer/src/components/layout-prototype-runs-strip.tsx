@@ -4,9 +4,13 @@
 
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@cogwork/ui/components/empty";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtomValue } from "@effect/atom-react";
 
-import type { RunRecord, Thread } from "./layout-prototype-data";
-import { runStatusOf } from "./layout-prototype-runs-data";
+import { layoutPrototypeNeedsYouAtoms } from "../store/layout-prototype-needs-you";
+import { usePrototype } from "./layout-prototype-context";
+import type { Thread } from "./layout-prototype-data";
+import { waitReasonOf } from "./layout-prototype-needs-you-data";
+import { runStatusOf, toneClassName } from "./layout-prototype-runs-data";
 
 export function RunStatusLabel({ thread, className }: { thread: Thread; className?: string }) {
   const status = runStatusOf(thread);
@@ -15,7 +19,7 @@ export function RunStatusLabel({ thread, className }: { thread: Thread; classNam
     <span
       className={cn(
         "inline-flex shrink-0 items-center gap-1 text-xs font-medium",
-        status.className,
+        toneClassName(status.tone),
         className,
       )}
     >
@@ -25,14 +29,15 @@ export function RunStatusLabel({ thread, className }: { thread: Thread; classNam
   );
 }
 
-/** NW-06: a Run starts its thread when it starts. A queued Run has no thread yet. */
-export function QueuedRunBody({ run }: { run: RunRecord }) {
+export function QueuedRunBody() {
+  const { meta } = usePrototype();
+  const fixedProblems = useAtomValue(layoutPrototypeNeedsYouAtoms.fixedProblems);
   return (
     <Empty className="min-h-0 flex-1">
       <EmptyHeader>
-        <EmptyTitle>Queued: {run.outcome}</EmptyTitle>
+        <EmptyTitle>Queued: {waitReasonOf(meta.thread, fixedProblems)}</EmptyTitle>
         <EmptyDescription>
-          This Run has no thread yet. Its thread starts when a slot is free. {run.trigger}.
+          This Work item has no thread yet. Its thread starts when its Run starts. {meta.thread.run?.trigger}.
         </EmptyDescription>
       </EmptyHeader>
     </Empty>

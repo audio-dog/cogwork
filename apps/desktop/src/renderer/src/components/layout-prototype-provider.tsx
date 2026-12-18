@@ -6,11 +6,19 @@ import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { firstThreadId, layoutPrototypeAtoms, type Surface, surfaceOf } from "../store/layout-prototype";
+import {
+  firstThreadId,
+  layoutPrototypeAtoms,
+  type Surface,
+  surfaceOf,
+  threadsAtStart,
+} from "../store/layout-prototype";
+import { needsYouVariantOf } from "../store/layout-prototype-needs-you";
 import { toolCallVisibilityAtom, toolCallVisibilityOf } from "../store/layout-prototype-work-log";
 import { PrototypeContext, type PrototypeContextValue } from "./layout-prototype-context";
-import { conversationOf, threadById, threads as threadsAtStart } from "./layout-prototype-data";
+import { conversationOf, type Thread, threadById } from "./layout-prototype-data";
 import { withListMotion } from "./layout-prototype-motion";
+import { isNeedsYouThread } from "./layout-prototype-needs-you-data";
 import {
   applyThreadAction,
   closesThread,
@@ -23,7 +31,10 @@ const toggled = (list: ReadonlyArray<string>, item: string) =>
 
 export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const search = useSearch({ from: "/layout-prototype" });
-  const threadAtStart = threadsAtStart.find((candidate) => candidate.id === search.thread);
+  const showsNeedsYouThreads = needsYouVariantOf(search) !== "off";
+  const shown = (list: ReadonlyArray<Thread>) =>
+    showsNeedsYouThreads ? list : list.filter((candidate) => !isNeedsYouThread(candidate));
+  const threadAtStart = shown(threadsAtStart).find((candidate) => candidate.id === search.thread);
   useAtomInitialValues([
     [layoutPrototypeAtoms.home, threadAtStart === undefined],
     [layoutPrototypeAtoms.threadId, threadAtStart?.id ?? firstThreadId],
@@ -44,6 +55,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const thread = threads.find((candidate) => candidate.id === threadId) ?? threadById(threadId);
   const undoId = undo?.id ?? 0;
   const surface = surfaceOf(search.surface);
+  const leavesForChat = surface === "workflows" || surface === "needs-you";
   const navigate = useNavigate({ from: "/layout-prototype" });
 
   // The chat surface has no search param, so the prototype opens on it with a plain URL.
@@ -87,7 +99,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       openThread: (id) => {
         setHome(false);
         setThreadId(id);
-        if (surface === "workflows") return showSurface("chat");
+        if (leavesForChat) return showSurface("chat");
       },
       showSurface,
       togglePanel: () => setPanelOpen((open) => !open),
@@ -112,7 +124,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       toggleTwoLineRows: () => setTwoLineRows(!twoLineRows),
     },
     meta: {
-      threads,
+      threads: shown(threads),
       thread,
       conversation: conversationOf(thread),
     },

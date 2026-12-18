@@ -22,6 +22,7 @@ Files are in `packages/scenarios/src/`. Each file is **Deleted** with its screen
 | `prototype-states-chat-thread-notices.scenario.mjs`              | 190   | 20     | The open thread                                      |
 | `prototype-states-chat-thread-requests.scenario.mjs`             | 179   | 16     | The open thread                                      |
 | `prototype-states-chat-thread-timeline.scenario.mjs`             | 334   | 30     | The open thread                                      |
+| `prototype-states-needs-you.scenario.mjs`                        | 136   | 11     | The Runs in the main layout                          |
 | `prototype-states-settings-about.scenario.mjs`                   | 60    | 6      | Settings: About                                      |
 | `prototype-states-settings-appearance-interface.scenario.mjs`    | 160   | 13     | Settings: Appearance                                 |
 | `prototype-states-settings-appearance-sidebar-rows.scenario.mjs` | 238   | 19     | Settings: Appearance                                 |

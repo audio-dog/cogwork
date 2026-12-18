@@ -3,6 +3,7 @@
 // person judges. Delete this file with the other layout-prototype files.
 
 import type { PlaceVariant } from "../store/layout-prototype-runs";
+import { NeedsYouCycler, NeedsYouNotes } from "./layout-prototype-needs-you-bar";
 import { usePlaceVariant } from "./layout-prototype-runs-state";
 import {
   type CyclerOption,
@@ -35,12 +36,20 @@ const placeVariants: ReadonlyArray<CyclerOption<PlaceVariant> & { readonly note:
   },
 ];
 
+function LayoutArrowKeys() {
+  const { variant, setVariant } = usePlaceVariant();
+  return (
+    <PrototypeArrowKeys label="Layout" options={placeVariants} current={variant} onSelect={setVariant} />
+  );
+}
+
+// One cycler has the arrow keys. In layout D, which has the prototype of "Needs you", it is that one.
 export function LayoutCycler() {
   const { variant, setVariant } = usePlaceVariant();
   return (
     <>
       <PrototypeCycler label="Layout" options={placeVariants} current={variant} onSelect={setVariant} />
-      <PrototypeArrowKeys label="Layout" options={placeVariants} current={variant} onSelect={setVariant} />
+      {variant === "D" ? <NeedsYouCycler /> : <LayoutArrowKeys />}
     </>
   );
 }
@@ -69,12 +78,17 @@ export function PlaceNotes() {
   );
 }
 
+export function LayoutNotes() {
+  const { variant } = usePlaceVariant();
+  return variant === "D" ? <NeedsYouNotes /> : <PlaceNotes />;
+}
+
 /** The bar of a main view that has no thread and no Workflow. */
 export function PlacePrototypeBar() {
   return (
     <PrototypeSwitcher>
       <LayoutCycler />
-      <PlaceNotes />
+      <LayoutNotes />
     </PrototypeSwitcher>
   );
 }
