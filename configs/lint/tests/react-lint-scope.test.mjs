@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import oxlintConfig from "../../oxlint.config.ts";
+import oxlintConfig from "../oxlint/root.ts";
 import { repoRoot } from "./rule-test-harness.mjs";
 
 test("the useEffect restriction's scope covers every file that imports React", () => {

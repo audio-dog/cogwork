@@ -3,14 +3,14 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import cogworkPlugin from "../../configs/lint/oxlint-plugin/index.ts";
-import antiSlopConfig from "../../configs/lint/oxlint/anti-slop.ts";
+import cogworkPlugin from "../oxlint-plugin/index.ts";
+import antiSlopConfig from "../oxlint/anti-slop.ts";
 import {
   moduleImportOverrides,
   sourceImportOverride,
   unlistedFolderOverride,
-} from "../../configs/lint/oxlint/module-table.ts";
-import oxlintConfig from "../../oxlint.config.ts";
+} from "../oxlint/module-table.ts";
+import oxlintConfig from "../oxlint/root.ts";
 import { fixtureRoot, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
 
 const oxlintRuleCases = [

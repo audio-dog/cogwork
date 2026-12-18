@@ -15,7 +15,7 @@
       "project": ["src/**/*.{css,ts,tsx}", "scripts/**/*.mjs"]
     },
     "configs/lint": {
-      "entry": ["../../tests/lint/*.test.mjs"],
+      "entry": ["tests/*.test.mjs"],
       "project": ["**/*.{mjs,ts,tsx}"],
       "ignore": ["tests/fixtures/**", "anti-slop/**"],
       "ignoreDependencies": ["react"]
