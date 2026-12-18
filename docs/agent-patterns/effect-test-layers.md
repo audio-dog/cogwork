@@ -83,7 +83,7 @@ When a whole describe block shares the stub, lift the provide into `layer(testLa
 
 ## Build the suite layer in one place
 
-A per-file helper that re-derives the production wiring (`bus → runLedger → runRecorder → sessionStore → harness`) drifts from the real graph one service at a time. Keep one composed test-layer builder per package, mirroring the production composition (`engineLayer` in `packages/engine/src/daemon.ts` is the reference wiring), and let each suite pass in only the doubles it varies. Tests then state what is different about them, not how the engine is wired.
+A per-file helper that re-derives the production wiring (`bus → runLedger → runRecorder → sessionStore → harness`) drifts from the real graph one service at a time. Keep one composed test-layer builder per package, mirroring the production composition (`engineLayer` in `packages/engine/src/daemon-engine.ts` is the reference wiring), and let each suite pass in only the doubles it varies. Tests then state what is different about them, not how the engine is wired.
 
 ## Do not leak test needs into production interfaces
 

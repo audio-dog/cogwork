@@ -181,8 +181,6 @@ const bindServer =
       );
   };
 
-export const ownedToolNames = ["read", "write", "edit", "bash", "glob", "grep", "webfetch"] as const;
-
 export const ownedToolSetOf = (
   sandbox: WorktreeSandbox,
   runPromise: ToolRunPromise,

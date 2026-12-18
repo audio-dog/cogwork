@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing/git-invocation-counting": "./src/testing/git-invocation-counting.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -16,7 +17,6 @@
     "@noble/hashes": "2.4.0",
     "@tanstack/ai": "catalog:",
     "@tanstack/ai-anthropic": "catalog:",
-    "@tanstack/ai-effect": "catalog:",
     "@tanstack/ai-gemini": "catalog:",
     "@tanstack/ai-harness": "catalog:",
     "@tanstack/ai-openai": "catalog:",

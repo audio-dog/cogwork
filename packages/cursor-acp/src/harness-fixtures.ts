@@ -16,7 +16,7 @@ import {
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
-import { ContextAssembler, CredentialStore, type Harness, SessionStore, Tools } from "@cogwork/engine";
+import { ContextAssembler, CredentialStore, type Harness, SessionStore, ToolPolicy } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import type { AcpJsonRpcStream } from "@tanstack/ai-acp";
 import { memoryPersistence } from "@tanstack/ai-persistence";
@@ -255,7 +255,7 @@ export const request = (checkoutPath: string, operation = "operate") => {
       }),
     }),
     session: freshSessionId,
-    access: { policy: Tools.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
+    access: { policy: ToolPolicy.policyForProfile(profile), secrets: new Map(), allowedDomains: [] },
     mcpCredentials: new Map(),
   } satisfies Harness.HarnessRequest;
 };

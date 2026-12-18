@@ -1,4 +1,6 @@
 import { WorkspaceConfig } from "@cogwork/contracts";
+import { type Projector, Worktree } from "@cogwork/engine";
+import { countingLayer, GitInvocationCounter } from "@cogwork/engine/testing/git-invocation-counting";
 import * as NodeChildProcessSpawner from "@effect/platform-node/NodeChildProcessSpawner";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -12,16 +14,10 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
-import { dataFolder } from "../../apps/cli/src/data-folder";
-import { gitLayer } from "../../apps/cli/src/platform";
-import { seatbeltSetupSandboxLayer } from "../../apps/cli/src/platform-setup-sandbox";
-import { worktreeFsLayer } from "../../apps/cli/src/platform-worktree-fs";
-import type { RegisteredWorkspace } from "../../packages/engine/src/projector";
-import {
-  countingLayer,
-  GitInvocationCounter,
-} from "../../packages/engine/src/testing/git-invocation-counting";
-import { managerLayer, WorktreeManager } from "../../packages/engine/src/worktree";
+import { dataFolder } from "../src/data-folder";
+import { gitLayer } from "../src/platform";
+import { seatbeltSetupSandboxLayer } from "../src/platform-setup-sandbox";
+import { worktreeFsLayer } from "../src/platform-worktree-fs";
 
 const gitEnvironment = {
   GIT_CONFIG_GLOBAL: "/dev/null",
@@ -54,7 +50,7 @@ const setupSandboxLayer = Layer.unwrap(
   Effect.map(dataFolder, (folder) => seatbeltSetupSandboxLayer(folder.socket)),
 );
 const countedGitLayer = countingLayer.pipe(Layer.provide(gitLayer));
-const measurementLayer = managerLayer.pipe(
+const measurementLayer = Worktree.managerLayer.pipe(
   Layer.provideMerge(countedGitLayer),
   Layer.provide(worktreeFsLayer),
   Layer.provide(setupSandboxLayer),
@@ -106,7 +102,7 @@ const makeFixture = Effect.fn("GitInvocationMeasurement.makeFixture")(function* 
     source: "count-worktree-git-invocations.ts",
     contributions: [],
     config,
-  } satisfies RegisteredWorkspace;
+  } satisfies Projector.RegisteredWorkspace;
 
   return workspace;
 });
@@ -114,7 +110,7 @@ const makeFixture = Effect.fn("GitInvocationMeasurement.makeFixture")(function* 
 NodeRuntime.runMain(
   Effect.gen(function* () {
     const workspace = yield* makeFixture();
-    const manager = yield* WorktreeManager;
+    const manager = yield* Worktree.WorktreeManager;
     const counter = yield* GitInvocationCounter;
     const item = { id: "#568", title: "Count worktree git invocations" };
 

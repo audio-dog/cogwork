@@ -9,7 +9,8 @@
   "scripts": {
     "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "worktree:git-invocations": "tsx scripts/count-worktree-git-invocations.ts"
   },
   "dependencies": {
     "@cogwork/claude-code": "workspace:*",

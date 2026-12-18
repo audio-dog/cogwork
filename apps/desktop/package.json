@@ -4,12 +4,6 @@
   "description": "An Electron application with React and TypeScript",
   "author": "Taylor Steele",
   "main": "./out/main/index.js",
-  "imports": {
-    "#components/*": "./src/components/*.tsx",
-    "#hooks/*": "./src/hooks/*.ts",
-    "#lib/*": "./src/lib/*.ts",
-    "#renderer/*": "./src/renderer/*.tsx"
-  },
   "scripts": {
     "build:linux": "electron-vite build && electron-builder --linux",
     "build:mac": "electron-vite build && electron-builder --mac",
@@ -52,7 +46,6 @@
     "@cogwork/test-config": "workspace:*",
     "@cogwork/types-config": "workspace:*",
     "@effect/vitest": "catalog:effect",
-    "@electron/fuses": "^1.8.0",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/devtools-vite": "^0.8.5",

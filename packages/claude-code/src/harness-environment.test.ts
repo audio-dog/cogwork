@@ -1,5 +1,5 @@
 import { FILE_DIFF_EVENT } from "@cogwork/contracts";
-import { Tools } from "@cogwork/engine";
+import { ToolPolicy } from "@cogwork/engine";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
@@ -164,7 +164,7 @@ describe("Claude Code inherited environment", { timeout: 30_000 }, () => {
     it.effect("renders a github grant's Run access into the Claude process and its native settings", () =>
       Effect.gen(function* () {
         const { handle, harness } = yield* makeLiveHarness();
-        const preset = Tools.policyForProfile("full");
+        const preset = ToolPolicy.policyForProfile("full");
         const access = {
           policy: { ...preset, commands: { deny: [...(preset.commands?.deny ?? []), "*gh pr merge*"] } },
           secrets: new Map([["GH_TOKEN", Redacted.make("granted-gh-token")]]),

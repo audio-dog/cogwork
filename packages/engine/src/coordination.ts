@@ -20,7 +20,6 @@ import * as Context from "effect/Context";
 import * as Data from "effect/Data";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
@@ -504,5 +503,3 @@ export const coordinationFromAuthority = <R>(
 export class Coordination extends Context.Service<Coordination, CoordinationService>()(
   "@cogwork/engine/coordination",
 ) {}
-
-export const layer = (service: CoordinationService) => Layer.succeed(Coordination, service);

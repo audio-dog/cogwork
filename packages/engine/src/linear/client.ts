@@ -74,11 +74,6 @@ interface RawTeam {
   readonly name: string;
 }
 
-export interface RawLabel {
-  readonly id: string;
-  readonly name: string;
-}
-
 const labelCreateRefused = (ref: LinearTeamRef, name: string) => (error: IssueTrackerError) =>
   new IssueTrackerError({
     reason: error.reason,

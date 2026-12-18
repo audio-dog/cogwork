@@ -71,13 +71,6 @@ export const cancelRunAtom = DaemonAtomRpc.mutation("CancelRun");
 
 export const handBackAtom = Atom.keepAlive(DaemonAtomRpc.mutation("HandBack"));
 
-export const handBackTargetAtom = Atom.keepAlive(
-  Atom.make<{
-    readonly workspace: WorkspaceId;
-    readonly workItem: WorkItemId;
-  } | null>(null),
-);
-
 export const previewStartOverAtom = Atom.family((_workItem: WorkItemId) =>
   DaemonAtomRpc.mutation("PreviewStartOver"),
 );

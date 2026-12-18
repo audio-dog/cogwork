@@ -8,6 +8,13 @@
     "test:rules": "node --test --test-reporter=spec tests/rules.test.mjs tests/node-builtin-edges.test.mjs"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.96.0"
+    "@effect/platform-node": "catalog:effect",
+    "@effect/tsgo": "catalog:",
+    "@effect/vitest": "catalog:effect",
+    "@oxlint/plugins": "1.96.0",
+    "effect": "catalog:effect",
+    "oxlint": "1.96.0",
+    "react": "catalog:",
+    "vitest": "catalog:"
   }
 }

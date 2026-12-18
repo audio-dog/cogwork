@@ -7,10 +7,8 @@ import {
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
 
 import type { RegisteredWorkspace, RegisteredWorkspaceFailure } from "./projector";
-import { workspaceManagementFailure } from "./registry-errors";
 
 export interface WorkspaceManagementService {
   readonly register: (
@@ -34,17 +32,3 @@ export type WorkspaceRegistrationChange =
 export class WorkspaceManagement extends Context.Service<WorkspaceManagement, WorkspaceManagementService>()(
   "@cogwork/engine/registry-management/WorkspaceManagement",
 ) {}
-
-export const managementReadOnlyLayer = Layer.succeed(WorkspaceManagement, {
-  register: () => Effect.fail(new WorkspaceRegistrationError({ message: "Workspace registry is read-only" })),
-  deregister: (workspace) =>
-    Effect.fail(
-      workspaceManagementFailure(workspace, "deregister workspace", "Workspace registry is read-only"),
-    ),
-  update: (workspace) =>
-    Effect.fail(workspaceManagementFailure(workspace, "update workspace", "Workspace registry is read-only")),
-  rebind: (workspace) =>
-    Effect.fail(
-      workspaceManagementFailure(workspace, "re-bind workspace", "Workspace registry is read-only"),
-    ),
-});

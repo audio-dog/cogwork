@@ -1,6 +1,6 @@
 # Worktree Git invocation budget
 
-Measured with `pnpm worktree:git-invocations` at commit
+Measured with `pnpm --filter @cogwork/cli worktree:git-invocations` at commit
 `24a154842cb94f20e1aed481906444053d63d6f0`. Three runs produced the same counts.
 
 | Path             | Measured | Target | Measured operations                                                       |

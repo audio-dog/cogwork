@@ -15,7 +15,6 @@ import {
   type OperationSettingRow,
   OperationSettingScope,
   OperationSettingUpdate,
-  type RunPlanPolicyProfile,
   resolveOperationSetting,
   type WorkspaceId,
 } from "@cogwork/contracts";
@@ -143,12 +142,6 @@ export const harnessIsDisabled = (controlStore: ControlStore | null, harness: st
   return controlStore.harnessSettings.some((setting) => setting.harness === harness && !setting.enabled);
 };
 
-export const unavailableHarnessLabel = (harness: string | null, disabled: boolean) => {
-  if (!harness) return "No Harness enabled";
-  if (disabled) return `${harness} · disabled`;
-  return `${harness} · no longer offered`;
-};
-
 export const catalogChoiceLabel = (choices: ReadonlyArray<HarnessCatalogChoice>, value: string | null) =>
   value === null ? "Not set" : (choices.find((choice) => choice.value === value)?.label ?? value);
 
@@ -156,26 +149,6 @@ export const catalogChoiceMatches = (choice: HarnessCatalogChoice, query: string
   const needle = query.trim().toLowerCase();
   return choice.label.toLowerCase().includes(needle) || choice.value.toLowerCase().includes(needle);
 };
-
-const policyProfileLabels: Record<RunPlanPolicyProfile, string> = {
-  "read-only": "Read only",
-  full: "Full",
-};
-
-export const policyProfileChoices = (catalog: AvailableHarnessCatalog | null) =>
-  catalog?.policyProfiles.map((value) => ({ value, label: policyProfileLabels[value] })) ?? [];
-
-/**
- * One setting of one operation. `own` is what this page has set; `inherited` is what would
- * win without it. Kept apart so a control can show the inherited value without pretending
- * a person chose it — and so picking the same value as the default is still an override.
- */
-export interface SettingCell {
-  readonly own: string | null;
-  readonly inherited: string | null;
-  readonly effective: string | null;
-  readonly stale: boolean;
-}
 
 export type DisplayedOperationSettingName = Exclude<OperationSettingName, "model-options">;
 

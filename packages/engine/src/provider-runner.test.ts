@@ -32,7 +32,7 @@ import {
   toAsyncIterable,
 } from "./provider-runner-fixtures";
 import { resolveRunAccess } from "./run-access";
-import { isPolicyDenied } from "./tools";
+import { isPolicyDenied } from "./tools/policy";
 
 interface ToolInput {
   readonly command?: string;

@@ -49,8 +49,6 @@ import {
   sourceControlTargetFor,
 } from "./source-control-target";
 
-export { baseDivergenceOf } from "./source-control-target";
-
 export const githubSourceControlActionEntries = sourceControlActionEntries.map(({ row }) => row);
 
 interface GitHubTarget extends GitHubTargetConfig {
@@ -499,5 +497,3 @@ export const layer = Layer.effect(
     return make(client, registry.state);
   }),
 );
-
-export { make as makeProvider };

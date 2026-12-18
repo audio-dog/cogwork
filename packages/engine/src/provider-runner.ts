@@ -52,13 +52,10 @@ import {
   modelLevelRunner,
   subagentProjection,
 } from "./subagent-runner";
-import {
-  ownedToolSetOf,
-  mergeFileDiffFeed,
-  openWorktreeSandbox,
-  resolveBaseSha,
-  watchWorktreeDiffs,
-} from "./tools";
+import { watchWorktreeDiffs } from "./tools/file-diff-feed";
+import { mergeFileDiffFeed } from "./tools/file-diff-feed-merge";
+import { ownedToolSetOf } from "./tools/owned-tools";
+import { openWorktreeSandbox, resolveBaseSha } from "./tools/sandbox";
 
 export interface RunChatOptions {
   readonly adapter: AnyTextAdapter;

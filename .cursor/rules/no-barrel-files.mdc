@@ -17,6 +17,8 @@ typically an `index.ts` that is a list of `export ... from "./x"`. Do not create
   (`../provider-runner`), never from an intermediate re-export hub (`../provider`).
 - Prefer flat, prefixed file names over a folder with a re-export index: use
   `provider-runner.ts` and `provider-adapter.ts`, not `provider/index.ts`.
+- A module folder of the engine (`packages/engine/src/<module>/`) holds flat files and no
+  `index.ts` (ADR 0070). Its imports of other modules name the file: `../threads/thread`.
 
 Intermediate barrels hide where code lives, invite import cycles, and defeat
 tree-shaking and dead-code detection.

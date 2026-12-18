@@ -92,16 +92,13 @@ export type WorktreeConfig = typeof WorktreeConfig.Type;
 export const WorkspaceConcurrency = Schema.Int.check(Schema.isGreaterThan(0));
 export type WorkspaceConcurrency = typeof WorkspaceConcurrency.Type;
 
-export const WorkspaceBindingWorktreeConfig = WorktreeConfig;
-export type WorkspaceBindingWorktreeConfig = typeof WorkspaceBindingWorktreeConfig.Type;
-
 const workspaceUpdateFields = {
   displayName: TrimmedNonEmptyString,
   issueTracker: IssueTrackerConfig,
   sourceControl: Schema.optional(SourceControlConfig),
   mcpSkills: Schema.optional(Schema.Array(McpSkill)),
   linearHistory: Schema.Boolean.pipe(Schema.withDecodingDefaultKey(Effect.succeed(false))),
-  worktrees: Schema.optional(WorkspaceBindingWorktreeConfig),
+  worktrees: Schema.optional(WorktreeConfig),
   concurrency: Schema.optional(WorkspaceConcurrency),
 } as const;
 

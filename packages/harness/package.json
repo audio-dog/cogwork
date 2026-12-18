@@ -1,0 +1,19 @@
+{
+  "name": "@cogwork/harness",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cogwork/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@cogwork/types-config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

@@ -30,14 +30,16 @@ import { layer as daemonEventBusLayer } from "./daemon-event-bus";
 import { daemonInfoLayer } from "./daemon-handlers";
 import { layer as eventPublisherLayer } from "./event-publisher";
 import type { Git } from "./git";
-import * as GitHub from "./github";
+import { layer as githubClientLayer } from "./github/client";
+import { layer as performanceIssueFilerLayer } from "./github/performance-issue-filer";
+import { layer as githubProviderLayer } from "./github/provider";
 import { granolaSourceOf } from "./granola-source";
 import { granolaSourceAdaptersOf } from "./granola-source-adapters";
 import * as Harness from "./harness";
 import { layer as harnessReadinessLayer } from "./harness-readiness";
 import { IssueTracker } from "./issue-tracker";
 import { routedLayer as issueTrackerRoutedLayer } from "./issue-tracker-router";
-import * as Linear from "./linear";
+import { layer as linearClientLayer } from "./linear/client";
 import * as McpSkill from "./mcp-skill";
 import { withParkNotices } from "./park-notice";
 import type { PerformanceHealthSource } from "./performance-health-source";
@@ -139,9 +141,9 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
   const workflowArtifacts = workflowArtifactStoreLayer.pipe(Layer.provide(controlStore));
   // One GitHub client, built once: the issue tracker and the establish-time credential check must
   // share it, or the second instance resolves its own credentials and drifts from the first.
-  const githubClient = GitHub.clientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
-  const linearClient = Linear.clientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
-  const issueTrackerAdapters = Layer.mergeAll(issueTrackerRoutedLayer, GitHub.providerLayer).pipe(
+  const githubClient = githubClientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
+  const linearClient = linearClientLayer.pipe(Layer.provide(credentials), Layer.provide(requestBudgetLayer));
+  const issueTrackerAdapters = Layer.mergeAll(issueTrackerRoutedLayer, githubProviderLayer).pipe(
     Layer.provide(githubClient),
     Layer.provide(linearClient),
     Layer.provide(credentials),
@@ -161,7 +163,7 @@ export function engineLayer<E, R>(adapters: HostAdapters<E, R>) {
     Layer.provideMerge(controlStore),
   );
   const issueTracker = issueTrackerAdapters.pipe(Layer.provide(registry));
-  const performanceIssueFiler = GitHub.performanceIssueFilerLayer(adapters.performanceIssueWorkspace).pipe(
+  const performanceIssueFiler = performanceIssueFilerLayer(adapters.performanceIssueWorkspace).pipe(
     Layer.provide(githubClient),
     Layer.provide(registry),
   );

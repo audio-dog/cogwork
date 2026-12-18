@@ -57,12 +57,6 @@ export function toggleFunnelKey(selected: ReadonlySet<string>, key: string) {
   return next;
 }
 
-export interface FunnelSelection {
-  selected: ReadonlySet<string>;
-  toggle: (key: string) => void;
-  clear: () => void;
-}
-
 const funnelSelectionAtom = Atom.family((_instance: string) =>
   Atom.make<ReadonlySet<string>>(new Set<string>()),
 );

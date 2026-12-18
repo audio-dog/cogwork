@@ -15,5 +15,4 @@ export const wireCodec: WireCodec = {
     })),
 };
 
-export const hasLedgerMarker = (body: string) => wireCodec.scan(body).some(({ name }) => name === "ledger");
 export const hasCogworkMarker = (body: string) => wireCodec.scan(body).length > 0;

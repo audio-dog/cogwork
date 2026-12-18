@@ -3,9 +3,14 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-import oxlintConfig from "../../../oxlint.config.ts";
 import cogworkPlugin from "../oxlint-plugin/index.ts";
 import antiSlopConfig from "../oxlint/anti-slop.ts";
+import {
+  moduleImportOverrides,
+  sourceImportOverride,
+  unlistedFolderOverride,
+} from "../oxlint/module-table.ts";
+import oxlintConfig from "../oxlint/root.ts";
 import { fixtureRoot, lintFixturesWithOxlint, repoRoot } from "./rule-test-harness.mjs";
 
 const oxlintRuleCases = [
@@ -52,6 +57,13 @@ const oxlintRuleCases = [
       code: "cogwork(no-effect-sync-throw)",
       message:
         "Rule: do not throw inside Effect.sync. Why: Effect.sync is documented as not throwing, so a thrown value becomes a defect rather than a typed failure and escapes the error channel. Fix: use Effect.try with a catch that builds a typed error, or return Effect.fail for an expected failure.",
+    },
+  },
+  {
+    extension: "ts",
+    name: "import-cycle",
+    reports: {
+      code: "import(no-cycle)",
     },
   },
   {
@@ -166,10 +178,12 @@ const oxlintRun = lintFixturesWithOxlint({
     ...oxlintConfig.jsPlugins.map((plugin) => path.resolve(repoRoot, plugin)),
     antiSlopConfig.jsPlugins.find((plugin) => plugin.name === "anti-slop-effect"),
   ],
+  plugins: ["import"],
   rules: {
     ...enabledRules,
     ...restrictedRules,
     ...useEffectScope.rules,
+    "import/no-cycle": oxlintConfig.rules["import/no-cycle"],
     [tagComparisonRule]: antiSlopConfig.rules[tagComparisonRule],
   },
 });
@@ -234,5 +248,27 @@ for (const ruleCase of oxlintRuleCases) {
       [],
       oxlintRun.output,
     );
+  });
+}
+
+const restrictedImportCases = [
+  { folder: "module-imports", refused: 5, rules: moduleImportOverrides(["chat-queue"])[0].rules },
+  { folder: "unlisted-folder", refused: 1, rules: unlistedFolderOverride.rules },
+  { folder: "source-fixtures-import", refused: 1, rules: sourceImportOverride.rules },
+];
+
+for (const { folder, refused, rules } of restrictedImportCases) {
+  const run = lintFixturesWithOxlint({ rules });
+  const restrictedImportsIn = (example) =>
+    (run.diagnosticsByFile.get(path.join(fixtureRoot, folder, `${example}.ts`)) ?? []).filter(
+      (diagnostic) => diagnostic.code === "eslint(no-restricted-imports)",
+    );
+
+  test(`${folder} refuses each restricted import`, () => {
+    assert.equal(restrictedImportsIn("invalid-example").length, refused, run.output);
+  });
+
+  test(`${folder} allows its supported alternative`, () => {
+    assert.deepEqual(restrictedImportsIn("valid-example"), [], run.output);
   });
 }
