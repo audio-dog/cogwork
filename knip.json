@@ -54,7 +54,12 @@
       "project": ["src/**/*.{ts,tsx}"]
     },
     "packages/scenarios": {
-      "entry": ["src/**/*.test.{ts,tsx}", "src/**/*.scenario.mjs", "src/prove-reporter.mjs"],
+      "entry": [
+        "src/**/*.test.{ts,tsx}",
+        "src/**/*.scenario.mjs",
+        "src/prove-reporter.mjs",
+        "playwright.live.config.mjs"
+      ],
       "project": ["src/**/*.{mjs,ts,tsx}", "*.mjs"]
     },
     "packages/ui": {

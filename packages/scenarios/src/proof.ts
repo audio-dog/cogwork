@@ -14,7 +14,7 @@ export interface SideResult {
   readonly captures: ReadonlyArray<Capture>;
 }
 
-interface ReportTest {
+export interface ReportTest {
   readonly title: string;
   readonly status?: string;
   /** True when a step of the Playwright category `expect` has an error. */

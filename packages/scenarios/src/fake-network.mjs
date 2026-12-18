@@ -2,8 +2,11 @@ import { execFile } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import http from "node:http";
 import https from "node:https";
+import { connect } from "node:net";
 import path from "node:path";
 import { promisify } from "node:util";
+
+import { reachesHost } from "./live-run.ts";
 
 const run = promisify(execFile);
 
@@ -75,8 +78,9 @@ const makeCertificates = async (folder, hostnames) => {
 /**
  * @param {string} folder
  * @param {Record<string, http.RequestListener>} hosts
+ * @param {ReadonlyArray<string>} realHosts The hosts that the instance reaches on the real network.
  */
-export const startFakeNetwork = async (folder, hosts) => {
+export const startFakeNetwork = async (folder, hosts, realHosts = []) => {
   const { authority, key, cert } = await makeCertificates(folder, Object.keys(hosts));
   const refused = [];
   const tunnels = new Set();
@@ -92,10 +96,27 @@ export const startFakeNetwork = async (folder, hosts) => {
   const proxy = http.createServer((request, response) => {
     forbid(response, `${request.method} ${request.url}`);
   });
-  proxy.on("connect", (request, socket) => {
+  const openRealHost = (socket, hostname, head) => {
+    const upstream = connect(443, hostname);
+    tunnels.add(upstream);
+    upstream.on("close", () => {
+      tunnels.delete(upstream);
+      socket.destroy();
+    });
+    upstream.on("error", () => socket.destroy());
+    socket.on("error", () => upstream.destroy());
+    socket.on("close", () => upstream.destroy());
+    upstream.write(head);
+    socket.pipe(upstream).pipe(socket);
+  };
+  const routes = [
+    { holds: (hostname) => hostname in hosts, open: (socket) => fakeHosts.emit("connection", socket) },
+    { holds: (hostname) => realHosts.some((host) => reachesHost(host, hostname)), open: openRealHost },
+  ];
+  proxy.on("connect", (request, socket, head) => {
     const [hostname, port] = (request.url ?? "").split(":");
-    const isFakeHost = port === "443" && hostname in hosts;
-    if (!isFakeHost) {
+    const route = port === "443" ? routes.find(({ holds }) => holds(hostname)) : undefined;
+    if (route === undefined) {
       refused.push(`CONNECT ${request.url}`);
       socket.end("HTTP/1.1 403 Forbidden\r\n\r\n");
       return;
@@ -103,7 +124,7 @@ export const startFakeNetwork = async (folder, hosts) => {
     tunnels.add(socket);
     socket.on("close", () => tunnels.delete(socket));
     socket.write("HTTP/1.1 200 Connection Established\r\n\r\n");
-    fakeHosts.emit("connection", socket);
+    route.open(socket, hostname, head);
   });
   await new Promise((resolve) => proxy.listen(0, "127.0.0.1", resolve));
   const { port } = /** @type {import("node:net").AddressInfo} */ (proxy.address());
