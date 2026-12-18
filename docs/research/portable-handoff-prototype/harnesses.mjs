@@ -13,7 +13,7 @@
 // A driver has no retry and no deadline of its own: `withDeadline` of
 // `lib.mjs` bounds each call of a case script.
 import { spawn } from "node:child_process";
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
@@ -40,7 +40,32 @@ function wireLog(file) {
 // Claude Code, on the Claude Agent SDK. One `query` for each turn.
 // ---------------------------------------------------------------------------
 
-export async function openClaude({ cwd, model = "sonnet", native, mcpServers, log, options = {} }) {
+const GATEWAY_KEYS = [
+  "ANTHROPIC_BASE_URL",
+  "ANTHROPIC_AUTH_TOKEN",
+  "ANTHROPIC_CUSTOM_HEADERS",
+  "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY",
+  "CLAUDE_CODE_GATEWAY_HINT_HEADERS",
+];
+
+// With PROTOTYPE_CLAUDE_GATEWAY=1, the gateway of the user settings carries the model calls.
+// The setting sources stay empty, so no other setting of the person applies.
+function gatewayEnvironment() {
+  if (process.env.PROTOTYPE_CLAUDE_GATEWAY !== "1") return {};
+  const settings = JSON.parse(readFileSync(join(homedir(), ".claude", "settings.json"), "utf8"));
+  return Object.fromEntries(
+    GATEWAY_KEYS.flatMap((key) => (settings.env?.[key] === undefined ? [] : [[key, settings.env[key]]])),
+  );
+}
+
+export async function openClaude({
+  cwd,
+  model = process.env.PROTOTYPE_CLAUDE_MODEL ?? "sonnet",
+  native,
+  mcpServers,
+  log,
+  options = {},
+}) {
   const sdk = await import("@anthropic-ai/claude-agent-sdk");
   const wire = wireLog(log);
   let sessionId = native;
@@ -91,6 +116,7 @@ export async function openClaude({ cwd, model = "sonnet", native, mcpServers, lo
             allowDangerouslySkipPermissions: true,
             // No settings of the person, no CLAUDE.md, no MCP server of the person.
             settingSources: [],
+            env: { ...process.env, ...gatewayEnvironment() },
             ...(sessionId === undefined ? {} : { resume: sessionId }),
             ...(mcpServers === undefined ? {} : { mcpServers }),
             ...options,
