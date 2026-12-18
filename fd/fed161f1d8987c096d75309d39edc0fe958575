@@ -1,0 +1,28 @@
+docs/research/cogwork-skill-to-each-harness-probes/claude/one-folder-turn.mjs
+  s_d0cdeef7c1c5bf::t_ab141d46c7599e 1-28,34-58,60-76,78-108
+  s_d0cdeef7c1c5bf::t_5997f843aaae8a 29-33,59,77
+docs/research/cogwork-skill-to-each-harness-claude-disk-and-t3code.md
+  s_d0cdeef7c1c5bf::t_a11c394f5e3b7d 97-98,126-127
+docs/research/cogwork-skill-to-each-harness-probes/claude/one-folder-turn-results.jsonl
+  s_d0cdeef7c1c5bf::t_4aaad0cd1152fe 1-5
+docs/research/cogwork-skill-to-each-harness-claude-findings.md
+  s_d0cdeef7c1c5bf::t_a11c394f5e3b7d 170-201
+docs/research/cogwork-skill-to-each-harness-claude.md
+  s_d0cdeef7c1c5bf::t_a11c394f5e3b7d 28-29,98-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdfed161f1d8987c096d75309d39edc0fe958575",
+  "prompts": {},
+  "sessions": {
+    "s_d0cdeef7c1c5bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa6c8b5-f5e2-4d03-8112-191c8c96ebdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
