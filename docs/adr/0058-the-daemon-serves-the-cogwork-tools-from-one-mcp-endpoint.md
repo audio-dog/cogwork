@@ -14,13 +14,17 @@
 - **Amended by:** ADR [0061](./0061-the-harness-interaction-module-owns-the-harness-process-of-a-thread.md)
   (2026-12-15). The Harness interaction module owns the Harness process: it makes the token when
   the process starts and revokes it when the process ends.
-- **Not verified:** the endpoint did not run against a real Harness.
-  [#1730](https://github.com/audio-dog/cogwork/issues/1730) runs it before the build depends on it.
+- **Verified:** 2026-12-17 — the endpoint ran against Claude Code, Codex and Cursor with agent
+  calls, in [#1730](https://github.com/audio-dog/cogwork/issues/1730) and
+  [#1759](https://github.com/audio-dog/cogwork/issues/1759).
 - **Amended by:** ADR
   [0071](./0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
   (2026-12-16). The Tool gate goes, so the `cogwork` entry is the only Engine-owned MCP endpoint
   that a Harness gets. The provider runner goes now, and the converter from a Cogwork Tool to a
   TanStack tool comes with the owned runtime.
+- **Amended:** 2026-12-17 — a result is text and images only, a Cogwork Tool on Cursor is a custom
+  tool, and a number input is a finite number, see
+  [Amendment](#amendment-2026-12-17--what-the-runs-on-each-harness-change).
 
 ## Context
 
@@ -133,3 +137,69 @@ question Tool, the secret request, and the push that asks about local Git hooks 
 - **No patch changes.** The two patches of the live turn do not touch the tool bridge.
 - **Deletion is part of the build:** `projectedTools`, the bridge entry of each Harness package, and
   the two ways to run an Effect in a Tool.
+
+## Amendment (2026-12-17) — what the runs on each Harness change
+
+Decided in [#1730](https://github.com/audio-dog/cogwork/issues/1730) and
+[#1759](https://github.com/audio-dog/cogwork/issues/1759). An agent made the three decisions from
+runs on each real Harness, and the maintainer reviews them. The dated comments have the changes by
+ID: [TO-21, TO-31, TO-A4 and TO-40](https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900),
+and [the exception for Cursor of the process owner ticket](https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556).
+The result note is
+[The Cogwork Tool endpoint on each Harness](https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md),
+on a research branch.
+
+The prototype built the endpoint, the Tool host and nine small Tools, and it ran each case with
+agent calls: Claude Code 2.1.351, `codex-cli` 0.178.0 and `@cursor/sdk` 1.6.0, on Effect 4.2.1.
+The decision holds: one endpoint in one process gave each Harness process the Cogwork Tools of its
+thread, the token named the thread, and the Tool host dropped a second call with the same call id.
+The three Harnesses used one endpoint at the same time. No case needs a patch. Three cases failed
+with the first design, and each has one change. An **agent call** is a Tool call that the model
+makes in a turn. A **custom tool** is a callback that the Cursor program gives to `@cursor/sdk`.
+
+- **A result has one text part and one image part for each image (TE-01).** The text is the JSON
+  of the value or of the Tool failure. The result has no structured content, and the Tool list has
+  no output schema. This changes "A Tool failure is data". With structured content, the MCP client
+  of `@cursor/sdk` replaced each Tool failure with its own schema error, and Codex gave the model
+  the structured content only, so an image did not reach the agent (ran). The MCP specification
+  says that a server with an output schema must give a structured result that conforms to it, and
+  a Tool failure cannot (read in docs).
+- **On Cursor, each Cogwork Tool is a custom tool in the Cursor program, in each Permission mode
+  (TE-02).** The callback sends the call to the Cursor adapter, and the adapter calls the Tool
+  host. The Cursor adapter writes no MCP server entry, and the Cursor program holds no token. This
+  changes "Each Harness adapter writes one MCP server entry". An MCP call of `@cursor/sdk` has no
+  call id, and the SDK ends it after 120 seconds with no key to change that; with its sandbox on
+  and Auto-review off, the SDK refuses the call if no handler approves it (ran). A custom tool has
+  a call id, it waited 330 seconds, and it ran in each mode, after a resume, and through a stop of
+  the daemon (ran).
+- **Each Harness gives a call id.** This changes "A second call": the sentence about a second
+  thread on Cursor goes. No Harness sent one call id two times, and the next call of an agent after
+  a time limit had a new id (ran). So the time key of the entry stops the usual duplicate, and the
+  drop of a repeated id stays as the guard for a Harness that sends a call again.
+- **A number input of a Cogwork Tool is a finite number in its schema (TE-03).** The JSON Schema of
+  `Schema.Number` has a string form. With it, the Claude Code agent sent each number as a string,
+  and the Tool host refused the input (ran, 10 of 10 calls). A sentence in the prompt did not
+  change that. **Enforce at the mechanism, not by instructing the agent.**
+- **The entry has keys that fail with no error when they are absent.** Claude Code ends a call
+  after 60 seconds with no `timeout` key. Codex ends it after 300 seconds with no
+  `tool_timeout_sec`, and a Codex agent does not see the Tools with no
+  `omit_tools_from: ["deferred"]`. The Codex entry gives the token in `http_headers`: with
+  `bearer_token_env_var`, a shell command of the agent read it. No Harness keeps the entry, so the
+  adapter writes it at each start and each resume (ran).
+- **On Cursor, the Permission mode check of the Tool host is the only guard.** The SDK asks nobody
+  about a custom tool, in each mode (ran).
+- **When a Harness ends a call, the endpoint interrupts the handler** (ran). A Tool that waits for
+  a person must end its request in that interrupt.
+- **The cost of an Effect update is known:** the one file names 10 exports of `effect/ai` in 11
+  lines, from `McpServer`, `McpSchema` and `McpProtocol` (read in source).
+
+**Not decided:** in plan mode, Claude Code sends an approval request for each Cogwork Tool that
+does not only read, and no allow rule stops it (ran). The chat spec decides if the person answers
+it or the adapter does.
+
+**Not verified:**
+
+- The Cursor adapter that calls the Tool host in its own process. The probe has no Tool host in
+  its driver, so each custom tool call went to the endpoint over HTTP.
+- A Harness that sends one call id two times. A scripted client sent each repeated id.
+- A wait longer than 330 seconds, and a model other than the three of the runs.
