@@ -1,0 +1,23 @@
+docs/research/cogwork-skill-to-each-harness-probes/one-folder.mjs
+  s_d0cdeef7c1c5bf::t_883d6004c681f1 1-42
+docs/research/cogwork-skill-to-each-harness-probes/skill-with-file/cogwork-probe-relations/SKILL.md
+  s_d0cdeef7c1c5bf::t_883d6004c681f1 1-15
+docs/research/cogwork-skill-to-each-harness-probes/skill-with-file/cogwork-probe-relations/reference.md
+  s_d0cdeef7c1c5bf::t_883d6004c681f1 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "520eb4dac3100ddca4e68e30d410bb3f221ed129",
+  "prompts": {},
+  "sessions": {
+    "s_d0cdeef7c1c5bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa6c8b5-f5e2-4d03-8112-191c8c96ebdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
