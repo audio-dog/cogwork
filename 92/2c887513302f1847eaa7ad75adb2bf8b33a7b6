@@ -1,0 +1,1008 @@
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-accounts.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-283
+apps/desktop/src/renderer/src/components/layout-prototype-chat-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-155
+docs/research/settings-pages-prototype-survey-projects-could-not-confirm.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-15
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-script.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-252
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-c.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-menu.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-65
+docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-48
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-200
+apps/desktop/src/renderer/src/components/layout-prototype-timeline.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-337
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-state-a-project-is-selected.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-4
+apps/desktop/src/renderer/src/store/layout-prototype-notices.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-52
+docs/research/settings-pages-catalog-archive-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-62
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-worktree-layout-the-two-custom-worktree-co.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-26
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-minimap.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-320
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-header.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-178
+docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+docs/research/settings-pages-catalog-harnesses-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-81
+docs/research/settings-pages-prototype-survey-core-page-3-chat.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-65
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-15
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-79
+apps/desktop/src/renderer/src/components/settings-prototype-bar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-72
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-top-bar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-210
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-marks.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-85
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-suggestions.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-64
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-diff.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-80
+docs/research/settings-pages-catalog-projects-repositories.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+docs/research/settings-pages-prototype-survey-projects-page-1-threads-settings-threads.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-86
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-interface.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-278
+apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-406
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-danger.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-11
+apps/desktop/src/renderer/src/components/layout-prototype-composer-model.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-568
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-235
+docs/research/settings-pages-catalog-chat-diffs.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-116
+docs/research/settings-pages-catalog-keybindings-new-row.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-64
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-snooze-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-197
+apps/desktop/src/renderer/src/components/layout-prototype-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-617
+apps/desktop/src/renderer/src/components/settings-prototype-page-about.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-92
+apps/desktop/src/renderer/src/components/settings-prototype-page-model-picker-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-23
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-198
+docs/research/settings-pages-catalog-tools-found-in-your-agents.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-servers.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-281
+apps/desktop/src/renderer/src/components/layout-prototype-messages-row-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-122
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-review.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-121
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-paint.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-77
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-cogwork-changes-that-apply-to-the-full-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-13
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-primary-actions.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-216
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-instructions.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-259
+docs/research/settings-pages-catalog-frame-rows.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-56
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-result.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-214
+docs/research/settings-pages-catalog-projects-actions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-60
+docs/research/settings-pages-prototype-survey-core-page-4-diffs-pull-requests.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-31
+apps/desktop/src/renderer/src/components/layout-prototype-work-log-visual-system.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-135
+apps/desktop/src/renderer/src/components/settings-prototype-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-58
+apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-html-render.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-146
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-list.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-117
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-text.css
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-391
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-related-settings-that-are-not-on-the-tools-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+apps/desktop/src/renderer/src/components/settings-prototype-pages.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-96
+apps/desktop/src/renderer/src/components/settings-prototype-project-selector.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-70
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-13
+apps/desktop/src/renderer/src/components/layout-prototype-thread-actions.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-58
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-17
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-ui.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-146
+docs/research/settings-pages-catalog-projects.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-79
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-rows.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-270
+apps/desktop/src/renderer/src/components/layout-prototype-chat-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-459
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-file-icon.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-69
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-33
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-conflict-shows-and-resolves.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-11
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-when-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+docs/research/settings-pages-catalog-appearance-themes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+docs/research/settings-pages-prototype-survey-projects.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-16
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-sections.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-186
+apps/desktop/src/renderer/src/components/layout-prototype-requests-question-drawer.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-288
+docs/research/chat-home-layout-prototype-catalog-decisions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-96
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-132
+docs/research/settings-pages-catalog-archive.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-66
+apps/desktop/src/renderer/src/components/settings-prototype-definitions.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-145
+apps/desktop/src/renderer/src/components/settings-prototype-page-diffs.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-93
+apps/desktop/src/renderer/src/components/layout-prototype-chat-tools.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-310
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-bar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-99
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-prompt.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-197
+apps/desktop/src/renderer/src/components/layout-prototype-motion.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-27
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-import.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+docs/research/settings-pages-catalog-source-control-issue-trackers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-42
+packages/ui/src/components/questionnaire.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-310
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-problems.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-127
+docs/research/settings-pages-catalog-worktrees-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+apps/desktop/src/renderer/src/components/settings-prototype-page-general-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-167
+docs/research/settings-pages-catalog-harnesses.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-78
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-43
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-parse.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-503
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-71
+docs/research/settings-pages-catalog-threads-snooze.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-37
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-mermaid.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-179
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-185
+apps/desktop/src/renderer/src/components/layout-prototype-work-log-subagents.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-271
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-words.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-51
+docs/research/settings-pages-catalog-projects-build-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-40
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-agent.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-186
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-settings-rows-the-list-and-the-editor-of-one-insta.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-78
+docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+docs/research/workflow-editor-prototype-catalog-open.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+docs/research/settings-pages-catalog-keybindings-file-rules.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-65
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-the-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-16
+apps/desktop/src/renderer/src/components/layout-prototype-messages-context-chips.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-62
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-hosts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-315
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-color.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-104
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-history.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-42
+apps/desktop/src/renderer/src/components/layout-prototype-notices-inline.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-49
+apps/desktop/src/renderer/src/components/settings-prototype-layout.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-306
+apps/desktop/src/renderer/src/components/layout-prototype-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-114
+docs/research/settings-pages-catalog-harnesses-runtime.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-52
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-272
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-169
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-steps.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-30
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-actions.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-264
+apps/desktop/src/renderer/src/components/settings-prototype-page-model-picker.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-138
+apps/desktop/src/renderer/src/store/layout-prototype-chat.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-116
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-when.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-237
+apps/desktop/src/renderer/src/components/settings-prototype-resolve.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-213
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-352
+apps/desktop/src/renderer/src/components/workflow-editor-prototype.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-40
+apps/desktop/src/renderer/src/components/prototype-switcher.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-113
+docs/research/settings-pages-prototype-tanstack-hotkeys.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-262
+docs/research/settings-pages-catalog-threads.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-79
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-26
+docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-33
+docs/research/settings-pages-catalog-appearance-decisions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-58
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-could-not-confirm.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-45
+apps/desktop/src/renderer/src/components/layout-prototype-work-log-tool-calls.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-449
+docs/research/settings-pages-catalog-general.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-90
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-typography.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-335
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-repositories.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-414
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-mention-menu.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-125
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-242
+docs/research/settings-pages-catalog-frame-search.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-52
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-advanced.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips-place.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-221
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-pattern-commands.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-8
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-remove-confirmation-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-8
+apps/desktop/src/renderer/src/components/layout-prototype-notices-composer-banners.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-283
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-instructions.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-142
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-math.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-35
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-sections.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-133
+docs/research/settings-pages-catalog-harnesses-add-dialog.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-85
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-new-threads-for-the-project.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-12
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-state.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-150
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-location.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-44
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-d.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-12
+docs/research/settings-pages-catalog-frame-words.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+docs/research/settings-pages-catalog-tools-server-dialog-validation.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-33
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-setting.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-44
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-sign-in-dialog-the-sign-in-that-t3-code-holds-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-17
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-224
+docs/research/settings-pages-catalog-keybindings-build.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-56
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-sign-in-row-account.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-63
+packages/scenarios/src/workflow-editor-prototype.scenario.mjs
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-44
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-dialog-add-provider.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-65
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-empty-loading-and-error-states-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-7
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-document.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-258
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-new-row.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-182
+docs/research/settings-pages-catalog-tools-server-dialog.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-47
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows-preview.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-184
+apps/desktop/src/renderer/src/components/settings-prototype-page-registry.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-41
+apps/desktop/src/renderer/src/components/settings-prototype-page-chat-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-123
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-148
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-models.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-452
+apps/desktop/src/renderer/src/components/layout-prototype-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-58
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-blocks.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-510
+apps/desktop/src/renderer/src/components/settings-prototype-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-158
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-99
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-text.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-167
+docs/research/chat-home-layout-prototype-catalog-open-thread.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+apps/desktop/src/renderer/src/components/layout-prototype-messages-person.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-296
+docs/research/settings-pages-catalog-keybindings-rows.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-90
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-70
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-counts-keybindings.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-9
+packages/scenarios/src/settings-prototype.scenario.mjs
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-250
+apps/desktop/src/renderer/src/components/layout-prototype-shell.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-303
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-page-frame.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-themes.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-394
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-conversation-turn.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-148
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-state-no-project-is-selected.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-6
+packages/ui/src/components/slider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-48
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-135
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-when-editor.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-504
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-129
+docs/research/settings-pages-catalog-source-control.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-67
+apps/desktop/src/renderer/src/components/layout-prototype-requests.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-218
+docs/research/settings-pages-catalog-frame-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-36
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-273
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-134
+apps/desktop/src/renderer/src/components/settings-prototype-words.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-45
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-253
+apps/desktop/src/renderer/src/components/layout-prototype-work-log-dividers.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-129
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-list.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-253
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-send-shortcut-changes-three-bindings.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-4
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-rows.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-180
+apps/desktop/src/renderer/src/routes/settings-prototype.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-28
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-completion.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-283
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-icon.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-432
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-code.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-245
+docs/research/workflow-editor-prototype-catalog-chat-and-import.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-40
+docs/research/settings-pages-prototype-survey-core-page-1-general.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-63
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-section.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-88
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-read.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-427
+docs/research/settings-pages-catalog-appearance-sidebar-rows.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-70
+docs/research/settings-pages-catalog-source-control-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-51
+docs/research/settings-pages-prototype-survey-projects-page-3-source-control-issues-settings-source-contr.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-86
+apps/desktop/src/renderer/src/components/layout-prototype-messages-selection-toolbar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-76
+docs/research/settings-pages-prototype-survey-projects-maintenance-and-environments-this-app-rows-that-se.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-24
+apps/desktop/src/renderer/src/components/layout-prototype-messages-attachments.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-161
+apps/desktop/src/renderer/src/components/settings-prototype-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-80
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-lines.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-202
+docs/research/settings-pages-catalog-harnesses-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-82
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-duration.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-text.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-97
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-210
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-settings.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-210
+docs/research/settings-pages-catalog-keybindings-decisions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-101
+apps/desktop/src/renderer/src/components/layout-prototype-composer-menu.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-414
+apps/desktop/src/renderer/src/store/settings-prototype.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-15
+docs/research/settings-pages-prototype-survey-projects-page-7-archive-settings-archived.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-requires.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-197
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-chips.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-273
+docs/research/settings-pages-catalog-threads-auto-settle-text-generation.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-41
+apps/desktop/src/renderer/src/store/layout-prototype-requests.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+apps/desktop/package.json
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 36-38,40,43,47-50
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-diagnostic.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-52
+docs/research/settings-pages-catalog-appearance.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+apps/desktop/src/renderer/src/store/workflow-editor-prototype.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-66
+docs/research/settings-pages-prototype-survey-core.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-16
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-2-found-in-your-agents.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-43
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-lineage.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-348
+docs/research/settings-pages-catalog-projects-action-editor.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-49
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-one-row.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-28
+apps/desktop/src/renderer/src/components/layout-prototype-composer-home.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-186
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-261
+apps/desktop/src/renderer/src/components/layout-prototype-project-scope.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-229
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-models-section-models.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-28
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-copy.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-27
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-instructions-editor.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-238
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-125
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-a-server-row-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-42
+apps/desktop/src/renderer/src/store/layout-prototype-composer.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-36
+docs/research/settings-pages-catalog-appearance-typography.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-51
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-326
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-186
+docs/research/settings-pages-catalog-frame-problems.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-57
+apps/desktop/src/renderer/src/components/layout-prototype-bar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-120
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-text.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-65
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-find.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-331
+docs/research/settings-pages-catalog-general-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-samples.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-77
+apps/desktop/src/renderer/src/components/layout-prototype-requests-row.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-when-condition-shows-and-changes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-18
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-cogwork-changes-that-apply-to-the-full-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-11
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-chips.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-88
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-93
+apps/desktop/src/renderer/src/components/layout-prototype-work-log.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-365
+docs/research/settings-pages-catalog-projects-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-83
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-additions.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-86
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-61
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-317
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-project-the-title-is-hidden.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-16
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-checkouts.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-9
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-triggers.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-201
+docs/research/settings-pages-catalog-worktrees-build-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-70
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-agent.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-236
+apps/desktop/src/renderer/src/components/settings-prototype-page-worktrees-cleanup.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-190
+apps/desktop/src/renderer/src/components/layout-prototype-notices-status-lines.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-302
+apps/desktop/src/renderer/src/components/layout-prototype-composer-queue.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-111
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-when-chain.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-231
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-295
+apps/desktop/src/renderer/src/store/layout-prototype-work-log.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+docs/research/workflow-editor-prototype-catalog-composer.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+docs/research/workflow-editor-prototype-catalog-decisions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-49
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-other-threads.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-423
+apps/desktop/src/renderer/src/components/layout-prototype-composer-ui.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-63
+apps/desktop/src/renderer/src/components/layout-prototype-pending.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-90
+apps/desktop/src/renderer/src/components/settings-prototype-search.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-87
+apps/desktop/src/renderer/src/components/layout-prototype-chrome.css
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-288
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-184
+docs/research/settings-pages-catalog-frame-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-123
+docs/research/settings-pages-catalog-model-picker-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-60
+docs/research/settings-pages-prototype-survey-core-could-not-confirm.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-20
+docs/research/settings-pages-catalog-open-questions-answers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-57
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-values.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-157
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-272
+docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-158
+apps/desktop/src/renderer/src/store/layout-prototype-tool-cards.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-22
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-159
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-chips.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-159
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-composer-mentions.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-110
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-203
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-match.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-267
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-most-uncertain-proposals-tools.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-10
+docs/research/settings-pages-catalog-appearance-custom-themes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-60
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-rows-of-this-area-that-are-on-other-t3code-pages.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-22
+docs/research/settings-pages-prototype-survey-core-page-2-appearance.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-125
+apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-283
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-row.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-331
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-183
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-inspector-triggers.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-373
+docs/research/settings-pages-catalog-projects-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-72
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-260
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-showcase.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-194
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-a.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-61
+docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-30
+docs/research/settings-pages-prototype-survey-projects-page-5-secrets-settings-secrets.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-20
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-compare.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-109
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-counts-settings-rows-1-to-38.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-10
+docs/research/settings-pages-catalog-tools.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-75
+docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-23
+docs/research/settings-pages-prototype-survey-core-facts-for-all-four-pages.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-14
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-266
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-add-dialog.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-413
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-36
+apps/desktop/src/renderer/src/components/settings-prototype-page-archive.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-255
+docs/research/settings-pages-catalog-tools-server-row-actions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-46
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-row.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-122
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-how-a-person-records-a-key.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-35
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-edits.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-96
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-worktree-layout.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-207
+docs/research/settings-pages-prototype-survey-core-sources-and-labels.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-14
+docs/research/workflow-editor-prototype-catalog.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-63
+apps/desktop/src/renderer/src/components/layout-prototype.css
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-usage-providers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-18
+docs/research/settings-pages-catalog-threads-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-98
+apps/desktop/src/renderer/src/routeTree.gen.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 13,15,39-43,49-53,151-152,172-173,196-197,222-223,243-244,266-267,291-292,304-310,318-324,522-523
+docs/research/settings-pages-catalog-tools-build-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-106
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-hotkeys.test.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-197
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-agents.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-216
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-more.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-176
+docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-48
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-dialog.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-458
+docs/research/settings-pages-catalog-projects-icon-dialogs.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-49
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-groups-and-their-order.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+apps/desktop/src/renderer/src/components/settings-prototype-page-diffs-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-87
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-document.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-181
+apps/desktop/src/renderer/src/components/layout-prototype-work-log.css
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-68
+docs/research/settings-pages-catalog-keybindings-commands.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-140
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-32
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-47
+apps/desktop/src/renderer/src/components/layout-prototype-tool-cards.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-268
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-tool.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-51
+docs/research/settings-pages-prototype-survey-projects-page-6-about-settings-about.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-30
+packages/ui/src/components/kbd.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+docs/research/settings-pages-catalog-harnesses-decisions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-100
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-43
+apps/desktop/src/renderer/src/components/layout-prototype-markdown.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-41
+apps/desktop/src/renderer/src/components/settings-prototype-page-archive-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-73
+apps/desktop/src/renderer/src/components/settings-prototype-shell.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-submit.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-74
+apps/desktop/src/renderer/src/components/layout-prototype-composer-model-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-35
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-notices.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-81
+apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-142
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-details.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-85
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-conversation.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-148
+docs/research/settings-pages-catalog-keybindings.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-104
+docs/research/settings-pages-catalog-definitions-2.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-91
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-259
+docs/research/settings-pages-catalog-keybindings-when.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-44
+apps/desktop/src/renderer/src/components/layout-prototype-notices-banner-lane.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-93
+apps/desktop/src/renderer/src/router.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 6-9,13,18
+  s_a45bf6de1e677e::t_b5c4a9c93ea38d 19
+docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-36
+apps/desktop/src/renderer/src/components/layout-prototype-notices.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-192
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-theme-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-197
+apps/desktop/src/renderer/src/components/settings-prototype-row.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-334
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-outline.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-88
+apps/desktop/src/renderer/src/components/layout-prototype-project-scope-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-31
+apps/desktop/src/renderer/src/components/layout-prototype-thread-menu.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-427
+apps/desktop/src/renderer/src/components/settings-prototype-problems.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-134
+apps/desktop/src/renderer/src/store/layout-prototype-messages.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-21
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-media.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-195
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-result-fields.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-128
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-443
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control-trackers.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-182
+docs/research/settings-pages-prototype-survey-projects-page-4-worktrees-settings-worktrees.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+docs/research/settings-pages-prototype-survey-projects-how-to-read-this-file.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-16
+docs/research/settings-pages-catalog-projects-files-danger.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-38
+docs/research/settings-pages-catalog-open-questions-answers-2.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-56
+apps/desktop/src/renderer/src/components/layout-prototype-timeline-rows.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-308
+apps/desktop/src/renderer/src/components/layout-prototype-notices-background-work.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-156
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-install-row-runtime-in-the-section-setup.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-20
+docs/research/workflow-editor-prototype-catalog-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-42
+apps/desktop/src/renderer/src/components/layout-prototype-requests-secret.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-119
+docs/research/settings-pages-catalog-appearance-interface.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-63
+docs/research/settings-pages-catalog-harnesses-models.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-68
+docs/research/chat-home-layout-prototype-catalog-thread-list.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-59
+apps/desktop/src/renderer/src/components/settings-prototype-page-chat.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-60
+docs/research/settings-pages-catalog-source-control-build-notes.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-95
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-103
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-editor.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-240
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-33
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-important-facts-about-the-vendored-copy.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-8
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-40
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-changes.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-151
+docs/research/chat-home-layout-prototype-catalog-row-controls.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-48
+docs/research/settings-pages-catalog-source-control-github-host.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-provider.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-136
+docs/research/chat-home-layout-prototype-catalog.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-50
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-model.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-342
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-agent.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-389
+apps/desktop/src/renderer/src/components/settings-prototype-page-appearance-sidebar-rows-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-218
+docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-31
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-d.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-159
+apps/desktop/src/renderer/src/components/settings-prototype-page-general.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-22
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-result.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-180
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-search.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-10
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-page-bars.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-148
+docs/research/workflow-editor-prototype-catalog-triggers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-41
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-386
+apps/desktop/src/renderer/src/store/workflow-editor-prototype-variant-b.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+apps/desktop/src/renderer/src/components/settings-prototype-sidebar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-280
+apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-worktree-setup.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-139
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-46
+docs/research/settings-pages-catalog-harnesses-editor.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-87
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-context.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-form.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-211
+apps/desktop/src/renderer/src/components/settings-prototype-page-projects-action-editor.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-319
+apps/desktop/src/renderer/src/components/layout-prototype-work-log-summaries.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-176
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-state.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-116
+apps/desktop/src/renderer/src/components/settings-prototype.css
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-25
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-settings-rows.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-23
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-diff.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-179
+apps/desktop/src/renderer/src/store/layout-prototype-markdown.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-28
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-repositories.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-rows.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-111
+apps/desktop/src/renderer/src/store/layout-prototype-chrome.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-26
+docs/research/settings-pages-catalog-worktrees-cleanup.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-46
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-text-generators.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+docs/research/workflow-editor-prototype-catalog-text-and-agent.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-34
+docs/research/settings-pages-catalog-frame-reset.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-47
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads-snooze.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-314
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-section-actions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-41
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-parts.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-126
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-sentence.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-97
+docs/research/settings-pages-catalog-frame.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-78
+docs/research/settings-pages-catalog-keybindings-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-64
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-match.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-237
+apps/desktop/src/renderer/src/components/layout-prototype-composer.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-378
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings-when.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-135
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-section-providers-the-list-of-instances-left-column.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-37
+apps/desktop/src/renderer/src/components/layout-prototype-composer-parts-attachments.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-105
+docs/research/settings-pages-catalog.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-82
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-add-keybinding.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-14
+apps/desktop/src/renderer/src/components/settings-prototype-page-tools-enabled.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-102
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-import-choose.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-105
+docs/research/settings-pages-catalog-harnesses-list.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-56
+docs/research/settings-pages-catalog-projects-worktree-layout.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-66
+apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-164
+docs/research/settings-pages-catalog-worktrees.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-104
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-b-syntax.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-118
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-triggers.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-306
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-the-approval-prompt.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-17
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-19
+apps/desktop/src/renderer/src/components/settings-prototype-page-keybindings.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-234
+apps/desktop/src/renderer/src/components/settings-prototype-page-threads.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-54
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-request.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-153
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-rows.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-426
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-layout-markdown.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-111
+docs/research/settings-pages-catalog-threads-audit-additions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-53
+docs/research/settings-pages-catalog-about.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-92
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-unassign-reset-to-default-and-remove.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-11
+apps/desktop/src/renderer/src/components/layout-prototype-chat-scripts-layout.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-376
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-conditional-rows-and-their-condition-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-13
+docs/research/settings-pages-catalog-definitions.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-113
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-18
+apps/desktop/src/renderer/src/components/layout-prototype-chrome.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-426
+apps/desktop/src/renderer/src/components/settings-prototype-page-source-control.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-92
+apps/desktop/src/renderer/src/components/layout-prototype-messages.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-134
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-effects.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-98
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-sign-in.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-249
+apps/desktop/src/renderer/src/components/nav-sidebar.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 31,64-65
+docs/research/settings-pages-catalog-harnesses-sign-in.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-58
+docs/research/settings-pages-catalog-model-picker.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-126
+docs/research/settings-pages-prototype-survey-projects-page-2-projects-settings-projects-top-strip-above-the-page.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-8
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent-diagnostics.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-133
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-words.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-159
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-commands.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-139
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-providers-page-frame.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-22
+apps/desktop/src/renderer/src/components/settings-prototype-page-about-data.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-29
+apps/desktop/src/renderer/src/components/settings-prototype-page-harnesses-runtime.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-289
+apps/desktop/src/renderer/src/components/layout-prototype-markdown-table.tsx
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-134
+docs/research/settings-pages-prototype-survey-core-row-counts.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-13
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-d-view.ts
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-12
+docs/research/settings-pages-prototype-survey-harnesses-tools-keybindings-tools-section-1-mcp-servers-add-edit-and-import-dialog-s.md
+  s_a45bf6de1e677e::t_a81f42c4f4b26e 1-49
+pnpm-lock.yaml
+  s_a45bf6de1e677e::t_616f8ac55b8620 441-449,453-455,462-464,477-485,2873-2886,3078-3080,3125-3138,3274-3277,3289-3299,3332-3338,4069-4072,5073-5076,5697-5700,8050-8054,8236-8245,8299-8312,8466-8467,8472-8475,8525-8530,9233-9234,10170-10173,10662-10663
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "922c887513302f1847eaa7ad75adb2bf8b33a7b6",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
