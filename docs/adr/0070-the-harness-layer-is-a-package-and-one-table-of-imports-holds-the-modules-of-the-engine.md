@@ -20,6 +20,12 @@
 - **Not verified:** each check ran only on a small probe folder.
   [#1751](https://github.com/audio-dog/cogwork/issues/1751) builds the checks on the real
   configuration. The rule "the adapter contract does not require a child process" is an inference.
+- **Amended by:** ADR
+  [0072](./0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md)
+  (2026-12-18). One more package, `harness-testing`, holds the cases of the Harness test set, the
+  replay, the command that records and the fake Harness CLIs. It imports `harness` and `contracts`,
+  and each adapter package and `scenarios` use it for tests only. The recordings of a Harness are
+  files in its adapter package.
 
 ## Context
 
