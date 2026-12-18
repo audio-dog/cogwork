@@ -167,3 +167,35 @@ not of the probe. A Skill that the agent cannot find is thus not a quiet failure
 **SK-C-18. The Harness sends `server/discover` before `initialize`** to an MCP endpoint [R, server
 log]. The probe server has no handler for it, so it answers "Method not found" [S]. The connection
 continued [R].
+
+## The one folder of SK-02, in a turn (2026-12-18)
+
+These runs are for
+[Run the turns of the Skill research that the Cursor usage limit stopped](https://github.com/audio-dog/cogwork/issues/1761).
+The folder is the one of SK-02 in [the index](./cogwork-skill-to-each-harness.md):
+`.claude-plugin/plugin.json` with `{ "name": "cogwork", "skills": "./.agents/skills" }`, and
+`.agents/skills/<name>/SKILL.md`. It holds two Skills. `cogwork-probe-stack` is one file.
+`cogwork-probe-relations` has a second file, `reference.md`, and only that file holds its code word.
+The script is `claude/one-folder-turn.mjs`. The rows are in `claude/one-folder-turn-results.jsonl`.
+Each run: SDK 0.3.352, CLI 2.1.351, the model alias `haiku`, 5 model runs.
+
+**SK-C-19. A real turn loads a Skill from the one folder [R].** The option is
+`plugins: [{ type: "local", path: <folder> }]`. `system/init` had `cogwork:cogwork-probe-stack` and
+`cogwork:cogwork-probe-relations`. The agent called `Skill` with `cogwork:cogwork-probe-stack`, and
+the reply had the code word. There was no permission request. 1 of 1 turn. The message
+`/cogwork:cogwork-probe-stack <question>` gave the code word in one model call, with no tool call
+[R, 1 of 1].
+
+**SK-C-20. The agent reads a second file of a Skill with `Read` [R].** The text of the Skill names
+`reference.md`. The agent called `Skill`, then `Read` with the absolute path of the file, and the
+reply had the code word of that file. 3 of 3 turns: with no help, with `/cogwork:<name>`, and with
+the rule of SK-C-21.
+
+**SK-C-21. The read of the second file makes a permission request, and one rule stops it [R].** The
+file is not in the working folder. So `canUseTool` got a request for the `Read` in 2 of 2 turns.
+With `allowedTools: ["Read(/<folder>/**)"]`, where `<folder>` is the absolute path of the plugin
+folder, there was no request, and the reply had the code word [R, 1 of 1]. The `Skill` call made no
+request in any turn. A thread in `bypassPermissions` makes no request [I].
+
+**The writes are those of SK-C-06 [R].** Each turn added `pluginUsage["cogwork@inline"]` and
+`skillUsage["cogwork:<name>"]` to `~/.claude.json`. No file went in the working folder.

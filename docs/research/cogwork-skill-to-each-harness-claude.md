@@ -25,7 +25,8 @@ Labels: **[R]** ran, **[S]** read in source, **[D]** read in docs, **[I]** infer
 
 ## Parts
 
-- [Findings](./cogwork-skill-to-each-harness-claude-findings.md): `SK-C-01` to `SK-C-18`.
+- [Findings](./cogwork-skill-to-each-harness-claude-findings.md): `SK-C-01` to `SK-C-21`. `SK-C-19`
+  to `SK-C-21` are the turns of 2026-12-18 with the one folder of SK-02.
 - [Disk, t3code and how to run](./cogwork-skill-to-each-harness-claude-disk-and-t3code.md): what
   each option writes, what t3code does, what is not proven, and the commands.
 
@@ -94,7 +95,11 @@ What the adapter needs from Cogwork:
 
 - For the Skills that Cogwork ships: one absolute folder in the engine package. The folder holds
   `.claude-plugin/plugin.json` with `"name": "cogwork"`, and `skills/<skill name>/SKILL.md` for each
-  Skill. The probe copy is in `cogwork-skill-to-each-harness-probes/claude/plugin/cogwork/`.
+  Skill. The probe copy is in `cogwork-skill-to-each-harness-probes/claude/plugin/cogwork/`. The
+  one folder of SK-02 has `"skills": "./.agents/skills"` in the manifest and the Skills below
+  `.agents/skills/`. A real turn loaded a Skill from it (SK-C-19).
+- For a Skill that has more files than `SKILL.md`: the rule `Read(/<folder>/**)` in `allowedTools`,
+  for each folder. With no rule, the read of such a file asks the person (SK-C-21).
 - For each Plugin with skills: the absolute folder that holds its `skills/` folder, and the name to
   use as the prefix. The adapter sets `skipMcpDiscovery: true`, because Cogwork owns the MCP
   connections of the Plugin.

@@ -94,8 +94,8 @@ t3code is the reference app, at `.repos/t3code` (commit `61ee644f`). All claims 
 - The effect of the `skills` option on what the model sees was not measured.
 - The probe did not find a setting that stops the `pluginUsage` and `skillUsage` records. It did not
   prove that there is none.
-- A Skill that reads a file beside its `SKILL.md` was not run. Only the "Base directory" line is
-  proven.
+- A Skill that reads a file beside its `SKILL.md` ran on 2026-12-18: the agent reads the file, and
+  the read makes a permission request (SK-C-20, SK-C-21).
 - The CLI inside the sandbox of Cogwork was not run. The earlier adapter research starts one CLI
   process for each model call, so the adapter gives the plugin folder at each start [I].
 - The `commands_changed` message, a `.zip` plugin, `--plugin-url`, `reloadPlugins`, Windows, and the
@@ -123,5 +123,7 @@ PROBE_SCRATCH=$S node turn.mjs plugin mcp-tools # one real turn for each name
   permission requests, the requests that the MCP server got, and the writes. It allows only `Skill`,
   `Read`, `ToolSearch`, the two MCP resource tools and the tools of the probe server.
 - `plugin/cogwork/`: the plugin shape, a manifest and `skills/cogwork-probe-stack/SKILL.md`.
+- `one-folder-turn.mjs`: 5 variants, with the folder of SK-02 and two Skills. It allows only `Skill`,
+  and `Read` of a file in that folder. `PROBE_SCRATCH=$S node one-folder-turn.mjs stack relations`.
 - `PROBE_CLAUDE` sets the CLI path. `PROBE_PERSON_SKILL` names one skill in `~/.claude/skills`
   (default `grilling`). `PROBE_DEBUG=1` prints the stderr of the CLI.
