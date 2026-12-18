@@ -53,10 +53,19 @@ tokens. What the first turn used for it [R]:
 - Not verified: text that is not English or TypeScript, and the rate with the sign-in and no
   gateway. A gateway does not count the tokens: the model provider does [I].
 
-The rule of PH-32 does not change here. The open question is what the setting promises to the
-person (PH-30, which the maintainer decided): a size of text, as now, or a limit of tokens that
-holds on each model. A limit that holds needs a rate of 2.5 bytes for each token, and then a
-handoff on Codex and Cursor holds 38 % less text for the same setting.
+**The maintainer decided on 2026-12-18, as in t3code: the setting of PH-30 is a size of text.** The
+rule of PH-32 stays: 4 bytes for each token of the setting, for each Harness and each model. Cogwork
+has no rate for a model. The description of the setting says "about", because the count is 1.5
+times the setting on a Claude model. The range of PH-30 does not change.
+
+What t3code does [S, `handoffBudget.ts` at `61ee644f`, not run]: one rate for each provider,
+`min(64_000, tokenCap * 4)` bytes, with the comment "about four UTF-8 bytes per token". It calls no
+tokenizer. The cap is an environment variable, not a setting that a person sees. Its safe bound is
+on the side of the context window: 1 byte for each token of the free room.
+
+The option that the maintainer did not take: a limit of tokens that holds on each model. It needs a
+rate of 2.5 bytes for each token, and then a handoff on Codex and Cursor holds 38 % less text for
+the same setting.
 
 ## PH-A3: the model of t3code
 
