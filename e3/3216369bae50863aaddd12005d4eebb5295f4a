@@ -1,0 +1,70 @@
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-c.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-297
+docs/research/workflows-runs-layout-prototype-catalog-decisions.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-78
+apps/desktop/src/renderer/src/components/layout-prototype-runs-data.ts
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-113
+apps/desktop/src/renderer/src/store/layout-prototype-runs.ts
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-23
+apps/desktop/src/renderer/src/components/layout-prototype-runs-list.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-157
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 71,80-81,83,85
+apps/desktop/src/renderer/src/components/layout-prototype-shell.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 2-5,9,11-15,17-22,24-27,39
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-a.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-111
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_a45bf6de1e677e::t_2f272b2282cc22 10,12
+docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-55
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-rows.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 52,292,296-299
+apps/desktop/src/renderer/src/components/layout-prototype-data.ts
+  s_a45bf6de1e677e::t_2f272b2282cc22 398-437
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-b.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-165
+docs/research/workflows-runs-layout-prototype-catalog-sidebar.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-42
+apps/desktop/src/renderer/src/components/layout-prototype-frame.tsx
+  s_a45bf6de1e677e::t_11da55815e2109 128
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-127,129-270
+apps/desktop/src/renderer/src/components/layout-prototype-runs-bar.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-80
+packages/scenarios/src/layout-prototype-runs.scenario.mjs
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-98
+apps/desktop/src/renderer/src/components/layout-prototype-runs-state.ts
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-28
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-d.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-191
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 8-9,28-31
+apps/desktop/src/renderer/src/components/workflow-editor-prototype-bar.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-5,18-19,44,46
+apps/desktop/src/renderer/src/components/layout-prototype-bar.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 20,22,83,87
+docs/research/workflows-runs-layout-prototype-catalog-main.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-40
+docs/research/workflows-runs-layout-prototype-catalog.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-81
+apps/desktop/src/renderer/src/components/layout-prototype-runs-strip.tsx
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-40
+docs/research/workflows-runs-layout-prototype-catalog-open.md
+  s_a45bf6de1e677e::t_2f272b2282cc22 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e33216369bae50863aaddd12005d4eebb5295f4a",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
