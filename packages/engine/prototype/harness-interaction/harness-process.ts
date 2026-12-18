@@ -16,6 +16,8 @@ import * as Queue from "effect/Queue";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
+import { recorderFor } from "./record";
+
 export interface ProcessSpec {
   readonly command: string;
   readonly args: ReadonlyArray<string>;
@@ -61,6 +63,10 @@ export const spawnHarness = (
         forceKillAfter: "2 seconds",
       }),
     );
+    const recorder = recorderFor(spec);
+    const stdout = handle.stdout.pipe(
+      Stream.tap((chunk) => Effect.sync(() => recorder?.inBytes(chunk))),
+    );
     const input = yield* Queue.unbounded<Uint8Array, Cause.Done>();
     yield* Stream.fromQueue(input).pipe(Stream.run(handle.stdin), Effect.ignore, Effect.forkScoped);
     const exit = yield* Deferred.make<ProcessExit>();
@@ -71,6 +77,7 @@ export const spawnHarness = (
           : { _tag: "Signaled", signal: status.signal },
       ),
       Effect.catch(() => Effect.succeed<ProcessExit>({ _tag: "Exited", code: -1 })),
+      Effect.tap((value) => Effect.sync(() => recorder?.exit(value))),
       Effect.flatMap((value) => Deferred.succeed(exit, value)),
       Effect.forkScoped,
     );
@@ -79,10 +86,12 @@ export const spawnHarness = (
     return {
       pid: handle.pid,
       startedAt: Date.now(),
-      stdout: handle.stdout,
-      lines: handle.stdout.pipe(Stream.decodeText(), Stream.splitLines),
+      stdout,
+      lines: stdout.pipe(Stream.decodeText(), Stream.splitLines),
       write: (chunk) => {
-        Queue.offerUnsafe(input, typeof chunk === "string" ? encoder.encode(chunk) : chunk);
+        const bytes = typeof chunk === "string" ? encoder.encode(chunk) : chunk;
+        recorder?.outBytes(bytes);
+        Queue.offerUnsafe(input, bytes);
       },
       endInput: Effect.asVoid(Queue.end(input)),
       exit,

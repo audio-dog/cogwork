@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 import { CaseLog, cogworkEvents, Daemon, newDataFolder, newWorkFolder, sleep } from "./client";
+import { recordingFor } from "./recordings";
 
 export type Harness = "codex" | "claude";
 export type Mode = "default" | "plan" | "bypassPermissions";
@@ -87,8 +88,10 @@ export const runCase = async (
   harness: Harness,
   name: string,
   body: CaseBody,
-  env: Record<string, string> = {},
+  caseEnv: Record<string, string> = {},
 ) => {
+  const recording = recordingFor(harness, name);
+  const env = { ...caseEnv, ...recording.env };
   const log = new CaseLog(join(import.meta.dirname, "out", `${harness}-${name}.log`));
   appendFileSync(log.path, `\n===== ${new Date().toISOString()} ${harness} ${name}\n`);
   const data = newDataFolder(`${harness}-${name}`);
@@ -132,6 +135,8 @@ export const runCase = async (
   }
   await context.daemon.stop().catch(() => undefined);
   await sleep(500);
+  const recorded = recording.finish();
+  log.note("recording", recorded);
   const result: Result = error
     ? "failed"
     : checks.every((check) => check.ok)

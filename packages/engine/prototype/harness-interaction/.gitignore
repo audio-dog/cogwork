@@ -1,3 +1,6 @@
 node_modules/
 package-lock.json
 data/
+recordings/raw/
+recordings/replay/
+recordings/codex-home/

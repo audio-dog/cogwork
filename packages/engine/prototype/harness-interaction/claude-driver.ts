@@ -27,6 +27,7 @@ import {
   type TurnInput,
 } from "./driver";
 import { type HarnessProcess, nodeShapedProcess } from "./harness-process";
+import { liveSettingSources } from "./recordings";
 
 /** An input that stays open until `end()`. */
 const openInput = () => {
@@ -147,7 +148,7 @@ export const claudeDriver: HarnessDriver = {
           cwd: inputs.cwd,
           ...(resume ? { resume } : {}),
           pathToClaudeCodeExecutable: "claude",
-          settingSources: ["user"],
+          settingSources: liveSettingSources(),
           permissionMode: inputs.permissionMode,
           // So that `setPermissionMode("bypassPermissions")` works in the live process.
           allowDangerouslySkipPermissions: true,
