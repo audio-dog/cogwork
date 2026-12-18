@@ -1,0 +1,78 @@
+packages/scenarios/src/prove-reporter.mjs
+  s_5cd2bf336ae18c::t_da8d9624440a69 3,12-18
+  s_5cd2bf336ae18c::t_7c1436f82bd6de 19
+packages/scenarios/src/instance.mjs
+  s_5cd2bf336ae18c::t_7e9e58327f817a 42,45,57-62,65-70,80-84,98
+.gitignore
+  s_5cd2bf336ae18c::t_da8d9624440a69 26,29
+packages/scenarios/playwright.live.config.mjs
+  s_5cd2bf336ae18c::t_da8d9624440a69 1-17
+packages/scenarios/src/live-run.test.ts
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 3,17,24,26,29-30,36-37,40,49-54,58,62,70,76,95-106
+  s_5cd2bf336ae18c::t_a802bf3e6e82d6 1-2,4-16,18-23,25,27-28,31-35,38-39,41-48,55-57,59-61,63-69,71-75,77-94,107-108
+packages/scenarios/src/cogwork.mjs
+  s_5cd2bf336ae18c::t_b175d976caf138 1,29
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 7,25-28,57-60,68,72-73,87-96
+  s_5cd2bf336ae18c::t_da8d9624440a69 18-22,30-35,37-39,41-43
+packages/scenarios/AGENTS.md
+  s_5cd2bf336ae18c::t_be0b0a001596ad 134,139-141,162-166
+  s_5cd2bf336ae18c::t_d9fb4b5ea5f386 132-133,135-137,153-156,158
+  s_5cd2bf336ae18c::t_e0f7837cad17e0 11,103-127,131,138,142-152,157,159-161,167-188
+  s_5cd2bf336ae18c::t_0b4709a55ea332 128-130
+  s_5cd2bf336ae18c::t_709c1c7bebfa7b 189
+packages/scenarios/package.json
+  s_5cd2bf336ae18c::t_da8d9624440a69 8
+package.json
+  s_5cd2bf336ae18c::t_da8d9624440a69 19
+packages/scenarios/src/live-harness.mjs
+  s_5cd2bf336ae18c::t_fcd0d5d3c9309c 161,172-176
+  s_5cd2bf336ae18c::t_5a196662b90e18 2,88-90,94,97,99-104
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 13-15,23,71,91-93,95-96,98
+  s_5cd2bf336ae18c::t_7aa9214d98689d 22
+  s_5cd2bf336ae18c::t_7e9e58327f817a 58-61,64-66,129,131,133,135-140,143-146,148
+  s_5cd2bf336ae18c::t_3c8a4564956fc6 1,3-12,16-21,24-43,45-57,62-63,67-68,70,74-77,82-87,105-128,130,132,134,141-142,147,149-160,162-171,177-179
+  s_5cd2bf336ae18c::t_d9fb4b5ea5f386 78-81
+  s_5cd2bf336ae18c::t_097650ed6d29e3 69,72-73
+  s_5cd2bf336ae18c::t_c507492f19ac29 44
+packages/scenarios/src/prove.mjs
+  s_5cd2bf336ae18c::t_da8d9624440a69 4,9
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_5cd2bf336ae18c::t_54c3f329ab2f71 20-24
+  s_5cd2bf336ae18c::t_de322a346db5cc 10-11,61-65
+  s_5cd2bf336ae18c::t_f462a523e51f39 6
+  s_5cd2bf336ae18c::t_12a95920ad7abc 3-5,7-9,18,52
+  s_5cd2bf336ae18c::t_d9fb4b5ea5f386 53
+knip.json
+  s_5cd2bf336ae18c::t_cddc22d8d6c212 57-62
+packages/scenarios/src/fake-network.mjs
+  s_5cd2bf336ae18c::t_fc12ac1de5282f 107
+  s_5cd2bf336ae18c::t_cf0b59fd7b48c4 5,81,83,99-106,108-113,115-116,118-119,127
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 9-10,114
+packages/scenarios/src/proof.ts
+  s_5cd2bf336ae18c::t_5a196662b90e18 17
+packages/scenarios/src/live.mjs
+  s_5cd2bf336ae18c::t_da8d9624440a69 1,3-5,7-15,17,19-30,32-38,43-58,60-73,94
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 2,6,16,18,31,39-42,59,74-93,95
+packages/contracts/GLOSSARY-harness-contract.md
+  s_5cd2bf336ae18c::t_be0b0a001596ad 81
+packages/scenarios/src/live-run.ts
+  s_5cd2bf336ae18c::t_5a196662b90e18 66,94-95
+  s_5cd2bf336ae18c::t_da8d9624440a69 1-14,20,27-45,93,97-102,104-112
+  s_5cd2bf336ae18c::t_d89ee2ad2f6af3 15-19,21-26,46-65,67-92,96,103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "80c90a211351fbd17f7bc118012430e7209652d2",
+  "prompts": {},
+  "sessions": {
+    "s_5cd2bf336ae18c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "79a5e5cc-5c8b-4a0b-ad98-f56d1097eb30",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
