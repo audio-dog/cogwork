@@ -172,7 +172,7 @@ continued [R].
 
 These runs are for
 [Run the turns of the Skill research that the Cursor usage limit stopped](https://github.com/audio-dog/cogwork/issues/1761).
-The folder is the one of SK-02 in [the index](./cogwork-skill-to-each-harness.md):
+The folder is the one of SK-02 in [the findings for the three together](./cogwork-skill-to-each-harness-findings.md):
 `.claude-plugin/plugin.json` with `{ "name": "cogwork", "skills": "./.agents/skills" }`, and
 `.agents/skills/<name>/SKILL.md`. It holds two Skills. `cogwork-probe-stack` is one file.
 `cogwork-probe-relations` has a second file, `reference.md`, and only that file holds its code word.

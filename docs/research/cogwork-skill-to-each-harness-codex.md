@@ -140,6 +140,13 @@ An empty cell is "not applicable". A Skill from MCP is in `mcpServerStatus/list`
 - **SK-CX-21 [R]** A line in `developerInstructions` with the name of the Skill, its task and the
   absolute path of its file: 1 of 1 turn, with one `cat`. The Skill is not in `skills/list`.
 
+### The one folder of SK-02, in a turn (2026-12-18)
+
+SK-CX-22 to SK-CX-25 are in
+[the turns with the one folder](./cogwork-skill-to-each-harness-codex-one-folder-turns.md): a real
+turn loads a Skill from the folder, the `skill` item takes the name with the prefix, and the agent
+reads a second file of a Skill.
+
 ## What t3code does
 
 - It fills its `skills` list from `skills/list` with `{ cwds: [cwd] }`, and with `forceReload: true`
@@ -180,7 +187,7 @@ Measured with a marker file and `find <cwd> ~/.codex ~/.agents -newer <marker>` 
 - The list of the model has a limit: 2% of the context window [D]. Above it, Codex leaves skills out
   and gives a warning [D]. Not run with a list that large.
 - A permission profile of the person that limits read access. Not run.
-- A Skill with more files than `SKILL.md`. Not run.
+- A Skill with more files than `SKILL.md` ran on 2026-12-18, in the `read-only` sandbox (SK-CX-24).
 - The oldest CLI that has `skills/extraRoots/set`. Not found: the vendored source has one commit.
 - `skills/config/write` and `plugin/install` on the real home. Not run, because they write the
   configuration of the person.
@@ -191,7 +198,8 @@ Measured with a marker file and `find <cwd> ~/.codex ~/.agents -newer <marker>` 
   entry [R]. The turns here gave the trust in the `config` of the thread.
 - The turns ran with the MCP servers of the person. One turn called a tool of the person
   (`ramp-connectors`, tool `github`, status `failed`). `turn.mjs` now disables those servers for the
-  thread. No turn ran again after that change.
+  thread. The 4 turns of 2026-12-18 ran after that change, and no turn called a tool of the person
+  (SK-CX-25).
 
 ## The path this research recommends
 
@@ -228,7 +236,8 @@ entry in `extraRoots` [R, two folders in one call]. Its MCP servers go in the `c
 **A later check changes the last sentence.** When a folder above the extra root holds a Plugin
 manifest, Codex gives each Skill of the root the name `<plugin name>:<skill name>` [R, listing].
 `.claude-plugin/plugin.json` counts as such a manifest [S, `utils/plugins/src/plugin_namespace.rs`].
-See SK-02 in [the index](./cogwork-skill-to-each-harness.md).
+See SK-02 in [the findings for the three together](./cogwork-skill-to-each-harness-findings.md). A real turn with such a folder loaded
+the Skill, and the `skill` item takes the name with the prefix (SK-CX-22, SK-CX-23).
 
 ## How to run the probes
 
