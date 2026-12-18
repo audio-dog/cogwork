@@ -1,0 +1,21 @@
+packages/contracts/GLOSSARY.md
+  s_7defa1a48b41ab::t_590dcb32f3249f 25
+packages/contracts/GLOSSARY-harness-contract.md
+  s_7defa1a48b41ab::t_590dcb32f3249f 62-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dab2f39690813fdd1cac0a883e08de6406b2f946",
+  "prompts": {},
+  "sessions": {
+    "s_7defa1a48b41ab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffdf2d52-5d93-4ad1-be62-ebb9c3ad6977",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
