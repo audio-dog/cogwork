@@ -17,6 +17,10 @@ The change that removes it removes these things together:
 - the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
 - the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script.
 
+The data files of `docs/decisions` and the spec folders `docs/spec/chat` and `docs/spec/workflows` stay.
+They are the record of what was decided. The maintainer decided this. The marks in the spec files
+stay as they are: with no script, the text between them does not change again.
+
 Before that change, a person with the admin role takes `decisions` out of the required checks of the
 ruleset `main`. A required check that no job reports blocks each pull request.
 
