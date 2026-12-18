@@ -1,0 +1,19 @@
+docs/research/portable-handoff-prototype-decisions-that-must-change.md
+  s_11fb0317dbeae0::t_740d851a21a89a 56-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39466d494090bbdd3a29e8255153a646cad14651",
+  "prompts": {},
+  "sessions": {
+    "s_11fb0317dbeae0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "88f1dab8-3f6e-4d5b-88e2-d1170dcd2cb3",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
