@@ -1,0 +1,23 @@
+packages/scenarios/src/spike-settings-name-scheduling-limits.scenario.mjs
+  s_46ebc51f12b6ba::t_c5202fadd83a07 1-9
+apps/desktop/src/renderer/src/features/settings-catalog.ts
+  s_46ebc51f12b6ba::t_c5202fadd83a07 17
+.github/workflows/pull-request.yml
+  s_46ebc51f12b6ba::t_9dfb14b62a8ee3 155-188
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2ada072a08f657ae003ca2ee915ce74b400eecd8",
+  "prompts": {},
+  "sessions": {
+    "s_46ebc51f12b6ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf907398-78a9-4040-bf6e-027fba062873",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
