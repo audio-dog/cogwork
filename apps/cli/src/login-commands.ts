@@ -6,7 +6,7 @@ import {
   type ConnectionPerson,
   ConnectionSource,
 } from "@cogwork/contracts";
-import { Linear, Providers } from "@cogwork/engine";
+import { LinearOAuth, Providers } from "@cogwork/engine";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
@@ -23,7 +23,7 @@ const clientIdFlag = Flag.String("client-id").pipe(Flag.withDescription("Linear 
 
 const redirectPortFlag = Flag.Int("redirect-port").pipe(
   Flag.withDescription("Loopback OAuth callback port"),
-  Flag.withDefault(Linear.OAuth.defaultRedirectPort),
+  Flag.withDefault(LinearOAuth.defaultRedirectPort),
 );
 
 const linearLoginLayer = (options: { readonly socket: string; readonly credentials: string }) =>

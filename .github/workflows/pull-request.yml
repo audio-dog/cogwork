@@ -64,6 +64,26 @@ jobs:
       - name: Format and lint
         run: pnpm format-and-lint
 
+  structure:
+    needs: install
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          cache: true
+
+      - name: Find unused files, exports, and dependencies
+        run: pnpm knip
+
+      - name: Check the package boundaries
+        run: pnpm boundaries
+
   typecheck:
     needs: install
     runs-on: ubuntu-latest

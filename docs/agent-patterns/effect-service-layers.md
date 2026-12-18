@@ -46,9 +46,10 @@ export const layer = (config: ContextAssemblerConfig) =>
 
 Naming rules:
 
-- The tag string is `"@cogwork/<package>/<module-path>/<ClassName>"`. The short form
+- The tag string is `"@cogwork/<package>/<module-path>/<ClassName>"`. The module path is the file's
+  path under `src/` without `.ts`: `src/runs/run-control.ts` gives `runs/run-control`. The short form
   `"@cogwork/engine/scheduler"` (module path only) is accepted only when the module defines exactly
-  one service.
+  one service. A file move changes its tag.
 - The shape is either an explicit `XService` interface or inferred with
   `Effect.Success<typeof make>` when `make` is the top-level effect.
 - `make` and `layer` are module-level exports, not `static` members on the class. Effect's
@@ -85,13 +86,9 @@ export const layer = Layer.effect(Executor, make).pipe(Layer.provide(Availabilit
 The `Effect.fn` variant names the construction span and keeps arguments:
 
 ```ts
-export const makeService = Effect.fn("ModelCatalog.make")(function* (
-  source: CatalogSource,
-  ttl: Duration.Input = defaultTtl,
-) {
-  const stale = yield* Ref.make<CatalogApi | null>(null);
+export const make = Effect.fn("PluginManager.make")(function* (config: PluginManagerConfig) {
+  const store = yield* ControlStore;
   // ...
-  return { models } satisfies ModelCatalogService;
 });
 ```
 
@@ -191,7 +188,7 @@ then `yield*` the service directly.
 - [`strict-effect-provide`](https://github.com/Effect-TS/tsgo/blob/main/docs/rules/strict-effect-provide.md):
   the provide-at-edges rule (`configs/lint/oxlint/effect.ts`).
 - `packages/engine/src/context-assembler.ts`, `packages/engine/src/workflow-run.ts`,
-  `packages/engine/src/model-catalog.ts`: the three `make` variants.
+  `packages/engine/src/plugin.ts`: the three `make` variants.
 - `packages/engine/src/daemon.ts`: the `engineLayer`/`serverLayer` composition graph.
 - `packages/engine/src/harness.ts`: `Layer.succeed` as a primary production layer.
 - opencode pins `effect@4.0.0-beta.83` and t3code `4.0.0-beta.103` — use them for style comparison

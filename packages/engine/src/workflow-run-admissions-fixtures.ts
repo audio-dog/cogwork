@@ -9,13 +9,7 @@ import {
 
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { TriggerEventPayload } from "./trigger-source";
-import {
-  operation,
-  scheduleEntry,
-  siblingTrigger,
-  trigger,
-  workflow,
-} from "./workflow-run-documents-fixtures";
+import { operation, scheduleEntry, trigger, workflow } from "./workflow-run-documents-fixtures";
 
 export const admission: TriggerAdmission = {
   event: {
@@ -73,9 +67,4 @@ export const granolaAdmission: TriggerAdmission = {
       transcript: "Taylor: Ship the smaller change.\nAri: Agreed.",
     }),
   },
-};
-
-export const siblingGranolaAdmission: TriggerAdmission = {
-  ...granolaAdmission,
-  subscription: { ...granolaAdmission.subscription, trigger: siblingTrigger },
 };

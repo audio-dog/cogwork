@@ -10,7 +10,6 @@ import type {
 } from "@cogwork/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
 
 import { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
@@ -251,5 +250,3 @@ export const emptyService: SourceControlProviderService = {
   closePullRequest: unavailable,
   deleteRemoteBranch: unavailable,
 };
-
-export const emptyLayer = Layer.succeed(SourceControlProvider, emptyService);

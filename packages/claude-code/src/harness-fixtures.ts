@@ -22,7 +22,7 @@ import {
   SessionId,
   WorkItemId,
 } from "@cogwork/contracts";
-import { ContextAssembler, Harness, SessionStore, Tools } from "@cogwork/engine";
+import { ContextAssembler, Harness, SessionStore, ToolPolicy } from "@cogwork/engine";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeFileSystem from "@effect/platform-node/NodeFileSystem";
 import * as NodePath from "@effect/platform-node/NodePath";
@@ -268,7 +268,7 @@ const makeRequest = (checkoutPath: string, overrides: RequestOverrides = {}) => 
     session: overrides.session === undefined ? freshSession : overrides.session,
     engineTools: overrides.engineTools,
     access: overrides.access ?? {
-      policy: Tools.policyForProfile(profile),
+      policy: ToolPolicy.policyForProfile(profile),
       secrets: new Map(),
       allowedDomains: [],
     },

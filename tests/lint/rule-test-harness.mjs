@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 
-const lintRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const lintRoot = path.join(repoRoot, "configs", "lint");
 export const fixtureRoot = path.join(lintRoot, "tests", "fixtures");
-export const repoRoot = path.resolve(lintRoot, "../..");
 
 const resolveOxlintBin = () =>
   path.resolve(path.dirname(require.resolve("oxlint/package.json")), "bin", "oxlint");

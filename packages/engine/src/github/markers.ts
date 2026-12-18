@@ -12,7 +12,6 @@ export interface WireCodec {
 }
 
 export const ledgerMarker = "<!-- cogwork:ledger -->";
-export const agentNoteMarker = "<!-- cogwork:agent-note -->";
 
 const scanPattern = /<!--\s*cogwork:([^>]*)-->/g;
 
@@ -37,5 +36,4 @@ export const wireCodec: WireCodec = {
   scan: (body) => [...body.matchAll(scanPattern)].flatMap(markerSpans),
 };
 
-export const hasLedgerMarker = (body: string) => body.includes(ledgerMarker);
 export const hasCogworkMarker = (body: string) => wireCodec.scan(body).length > 0;

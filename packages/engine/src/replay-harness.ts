@@ -91,7 +91,6 @@ export const decodeReplayFixture = Effect.fn("Replay.decodeFixture")(function* (
   });
   return fixture;
 });
-export const encodeReplayReport = Schema.encodeEffect(ReplayReportJson);
 export const decodeReplayReport = Schema.decodeUnknownEffect(ReplayReportJson);
 
 const replayDelayMillis = (fixture: ReplayFixture, index: number, speed: number) => {

@@ -49,25 +49,9 @@ export const enablementScopes: Record<ContributionKind, readonly ScopeKind[]> = 
   "mcp-server": ["settings-profile", "private-overlay"],
 };
 
-export function hasToggle(kind: ContributionKind): boolean {
-  return enablementScopes[kind].length > 0;
-}
-
 export const authoringTrees = ["user", "repo", "private"] as const;
 
 export type AuthoringTree = (typeof authoringTrees)[number];
-
-export const treeScope: Record<AuthoringTree, ScopeKind> = {
-  user: "settings-profile",
-  repo: "workspace-input",
-  private: "private-overlay",
-};
-
-export const treePath: Record<AuthoringTree, string> = {
-  user: "~/.agents/",
-  repo: "<repo>/.agents/",
-  private: "~/.cogwork/workspaces/<WorkspaceId>/",
-};
 
 declare const emptyVariant: unique symbol;
 type EmptyVariant = { readonly [emptyVariant]?: never };

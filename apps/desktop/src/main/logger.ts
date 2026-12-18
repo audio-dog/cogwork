@@ -10,8 +10,6 @@ export const startMainLogging = (logFile: string) => {
   log.errorHandler.startCatching({ showDialog: false });
 };
 
-export const logger = log;
-
 const engineScope = log.scope("engine");
 
 const writeEngineLog = (entry: ReturnType<typeof Logger.formatStructured.log>) => {

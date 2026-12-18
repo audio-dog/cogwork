@@ -123,6 +123,3 @@ export function settingEntry(id: string) {
   if (!found) throw new Error(`Unknown setting: ${id}`);
   return found;
 }
-
-/** Kept so a section's icon can be looked up by id without narrowing on the literal union. */
-export const sectionIcon = (id: SettingsSectionId) => findSection(id)?.icon;

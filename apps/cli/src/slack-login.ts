@@ -1,5 +1,5 @@
 import { ConnectionFailure } from "@cogwork/contracts";
-import { CredentialStore, Linear, Slack } from "@cogwork/engine";
+import { CredentialStore, LinearOAuth, Slack } from "@cogwork/engine";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -226,10 +226,10 @@ const makeLogin = Effect.fn("slack.login")(function* (
   config: SlackLoginConfig,
   serverLayer: CallbackServerLayer,
 ) {
-  const pkce = yield* Linear.OAuth.makePkce().pipe(
+  const pkce = yield* LinearOAuth.makePkce().pipe(
     Effect.mapError(() => failure("Could not create secure Slack PKCE values")),
   );
-  const state = yield* Linear.OAuth.makeState().pipe(
+  const state = yield* LinearOAuth.makeState().pipe(
     Effect.mapError(() => failure("Could not create a secure Slack OAuth state")),
   );
   const code = yield* authorizationCode(config, serverLayer, state, pkce.challenge);

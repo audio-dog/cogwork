@@ -1,5 +1,11 @@
 import { type ConnectionId, connectionAccountOf, connectionSystemOf } from "@cogwork/contracts";
-import { CredentialStore, CredentialStoreFile, GitHub, Linear } from "@cogwork/engine";
+import {
+  CredentialStore,
+  CredentialStoreFile,
+  GitHubCliCredential,
+  LinearClientCredentials,
+  LinearOAuth,
+} from "@cogwork/engine";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as HttpClient from "effect/http/HttpClient";
@@ -202,10 +208,10 @@ export const layer = (filePath: string) =>
       const stored = yield* makeFileStore(filePath);
       const client = yield* HttpClient.HttpClient;
       const spawner = yield* ChildProcessSpawner;
-      const clientCredentials = yield* Linear.ClientCredentials.make();
-      const githubCli = yield* GitHub.makeCliCredentialSource(spawner);
+      const clientCredentials = yield* LinearClientCredentials.make();
+      const githubCli = yield* GitHubCliCredential.makeCliCredentialSource(spawner);
       const refreshers = new Map([
-        ["linear", Linear.OAuth.makeTokenRefresh(client)],
+        ["linear", LinearOAuth.makeTokenRefresh(client)],
         ["granola", yield* granolaTokenRefresh],
         ["slack", yield* slackTokenRefresh],
         ["notion", yield* notionTokenRefresh],

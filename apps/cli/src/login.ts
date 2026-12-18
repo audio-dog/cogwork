@@ -1,4 +1,4 @@
-import { CredentialStore, Linear, Providers } from "@cogwork/engine";
+import { CredentialStore, LinearOAuth, Providers } from "@cogwork/engine";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -14,7 +14,7 @@ import * as Redacted from "effect/Redacted";
 
 import { oauthCallbackServerLayer } from "./node-http";
 
-const { LinearOAuthError } = Linear.OAuth;
+const { LinearOAuthError } = LinearOAuth;
 
 const browserOpenDeadline = "30 seconds";
 const callbackDeadline = "5 minutes";
@@ -31,7 +31,7 @@ export interface LinearLoginResult {
 }
 
 export interface BrowserOpenerService {
-  readonly open: (url: string) => Effect.Effect<void, Linear.OAuth.LinearOAuthError>;
+  readonly open: (url: string) => Effect.Effect<void, LinearOAuth.LinearOAuthError>;
 }
 
 export class BrowserOpener extends Context.Service<BrowserOpener, BrowserOpenerService>()(
@@ -153,7 +153,7 @@ export const awaitLoopbackAuthorization = Effect.fn("cli.login.awaitLoopbackAuth
   return callback.code;
 });
 
-const redirectUriFor = (redirectPort: number) => Linear.OAuth.redirectUri(redirectPort);
+const redirectUriFor = (redirectPort: number) => LinearOAuth.redirectUri(redirectPort);
 
 const awaitAuthorization = Effect.fn("cli.login.awaitAuthorization")(
   function* (config: LinearLoginConfig, authorizeUrl: string, expectedState: string, verifier: string) {
@@ -162,7 +162,7 @@ const awaitAuthorization = Effect.fn("cli.login.awaitAuthorization")(
       expectedState,
       loginName: "Linear",
     }).pipe(Effect.mapError((error) => new LinearOAuthError({ message: error.message })));
-    return yield* Linear.OAuth.exchangeToken({
+    return yield* LinearOAuth.exchangeToken({
       clientId: config.clientId,
       redirectUri: redirectUriFor(config.redirectPort),
       code,
@@ -213,9 +213,9 @@ export const loginKey = Effect.fn("cli.login.key")(function* (input: {
 });
 
 export const loginLinear = Effect.fn("cli.login.linear")(function* (config: LinearLoginConfig) {
-  const pkce = yield* Linear.OAuth.makePkce();
-  const state = yield* Linear.OAuth.makeState();
-  const authorizeUrl = Linear.OAuth.authorizeUrl({
+  const pkce = yield* LinearOAuth.makePkce();
+  const state = yield* LinearOAuth.makeState();
+  const authorizeUrl = LinearOAuth.authorizeUrl({
     clientId: config.clientId,
     redirectUri: redirectUriFor(config.redirectPort),
     state,
@@ -224,8 +224,8 @@ export const loginLinear = Effect.fn("cli.login.linear")(function* (config: Line
   yield* Effect.logInfo("opening Linear authorization in the browser", { redirectPort: config.redirectPort });
   const tokenResponse = yield* awaitAuthorization(config, authorizeUrl, state, pkce.verifier);
   const now = yield* Clock.currentTimeMillis;
-  const token = Linear.OAuth.storedTokenFrom(tokenResponse, now);
-  const identity = yield* Linear.OAuth.discoverIdentity(tokenResponse.access_token);
+  const token = LinearOAuth.storedTokenFrom(tokenResponse, now);
+  const identity = yield* LinearOAuth.discoverIdentity(tokenResponse.access_token);
   if (config.expectedOrganization !== undefined && config.expectedOrganization !== identity.organization) {
     return yield* new LinearOAuthError({
       message: `The Linear Connection is established for "${config.expectedOrganization}". Remove it before logging in to "${identity.organization}".`,

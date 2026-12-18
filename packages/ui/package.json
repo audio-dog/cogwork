@@ -30,7 +30,6 @@
   },
   "devDependencies": {
     "@cogwork/types-config": "workspace:*",
-    "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

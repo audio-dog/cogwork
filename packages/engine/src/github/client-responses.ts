@@ -296,8 +296,3 @@ export const parseIssueComments = Effect.fn("github.parseIssueComments")(functio
   const comments = yield* Effect.mapError(decodeIssueComments(json), toUnavailable);
   return comments.map(toRawIssueComment);
 });
-
-export const parseReviewComments = Effect.fn("github.parseReviewComments")(function* (json: Schema.Json) {
-  const comments = yield* Effect.mapError(decodeReviewComments(json), toUnavailable);
-  return comments.flatMap(toRawReviewComment);
-});

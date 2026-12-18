@@ -2,6 +2,12 @@ import { defineConfig } from "oxlint";
 
 import antiSlop from "./configs/lint/oxlint/anti-slop.ts";
 import effect from "./configs/lint/oxlint/effect.ts";
+import {
+  moduleImportOverrides,
+  modulesUnderRule,
+  sourceImportOverride,
+  unlistedFolderOverride,
+} from "./configs/lint/oxlint/module-table.ts";
 import shekohex from "./configs/lint/oxlint/shekohex.ts";
 
 const useEffectMessage =
@@ -9,7 +15,7 @@ const useEffectMessage =
 
 export default defineConfig({
   extends: [effect, antiSlop, shekohex],
-  plugins: ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
+  plugins: ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest", "import"],
   jsPlugins: ["./configs/lint/oxlint-plugin/index.ts"],
   categories: {
     correctness: "error",
@@ -30,6 +36,9 @@ export default defineConfig({
     "cogwork/no-side-effect-in-state-updater": "error",
     "cogwork/no-ternary-in-ternary-branch-function": "error",
     "eslint/no-nested-ternary": "error",
+    "import/default": "off",
+    "import/namespace": "off",
+    "import/no-cycle": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -75,5 +84,8 @@ export default defineConfig({
         "unicorn/filename-case": "off",
       },
     },
+    sourceImportOverride,
+    unlistedFolderOverride,
+    ...moduleImportOverrides(modulesUnderRule),
   ],
 });

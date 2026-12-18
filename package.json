@@ -8,6 +8,8 @@
     "format-and-lint:fix": "oxfmt && oxlint --fix",
     "format-and-lint:unsafe": "oxfmt && oxlint --fix --fix-suggestions --fix-dangerously",
     "format-and-lint": "oxfmt --check && oxlint",
+    "knip": "knip",
+    "boundaries": "turbo boundaries",
     "prepare": "effect-tsgo patch --oxlint && node scripts/install-commit-hook.mjs",
     "dev": "turbo dev",
     "build": "turbo build",
@@ -20,13 +22,12 @@
     "setup-worktree": "node scripts/setup-worktree.mjs"
   },
   "devDependencies": {
-    "@cogwork/contracts": "workspace:*",
-    "@effect/platform-node": "catalog:effect",
     "@effect/tsgo": "catalog:",
     "@j178/prek": "0.5.3",
     "@shekohex/oxc-effect": "0.2.1",
     "@types/node": "catalog:",
     "effect": "catalog:effect",
+    "knip": "6.56.2",
     "oxfmt": "0.79.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",

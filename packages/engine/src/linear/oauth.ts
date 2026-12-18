@@ -1,4 +1,3 @@
-import type { OAuthAppConfig } from "@cogwork/contracts";
 import { LinearClient as LinearSdk } from "@linear/sdk";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
@@ -37,9 +36,6 @@ export const defaultScopes = ["read", "write", "app:assignable", "app:mentionabl
 // Linear only accepts redirect URLs pre-registered on the OAuth app, so the configurable port has to
 // match one the app was registered with rather than being a free choice.
 export const redirectUri = (port: number) => `http://localhost:${port}/oauth/callback`;
-
-export const redirectUriFor = (oauth: OAuthAppConfig) =>
-  redirectUri(oauth.redirectPort ?? defaultRedirectPort);
 
 const utf8 = new TextEncoder();
 

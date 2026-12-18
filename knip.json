@@ -1,0 +1,69 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs"],
+      "project": ["scripts/**/*.mjs"]
+    },
+    "apps/cli": {
+      "entry": ["src/**/*.test.{ts,tsx}", "scripts/*.ts"],
+      "project": ["src/**/*.{ts,tsx}", "scripts/**/*.ts"]
+    },
+    "apps/desktop": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{css,ts,tsx}", "scripts/**/*.mjs"]
+    },
+    "configs/lint": {
+      "entry": ["../../tests/lint/*.test.mjs"],
+      "project": ["**/*.{mjs,ts,tsx}"],
+      "ignore": ["tests/fixtures/**", "anti-slop/**"],
+      "ignoreDependencies": ["react"]
+    },
+    "configs/sensor": {
+      "entry": ["perf-campaign.mjs", "process-pressure-sampler.mjs"],
+      "project": ["*.mjs"],
+      "ignoreBinaries": ["sqlite3"]
+    },
+    "configs/test": {
+      "project": ["**/*.{ts,tsx}"]
+    },
+    "packages/claude-code": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{mjs,ts,tsx}"]
+    },
+    "packages/codex-cli": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{mjs,ts,tsx}"]
+    },
+    "packages/contracts": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}"]
+    },
+    "packages/cursor-acp": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["**/*.{mjs,ts,tsx}"]
+    },
+    "packages/engine": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}"],
+      "includeEntryExports": true
+    },
+    "packages/process-diagnostics": {
+      "entry": ["src/**/*.test.{ts,tsx}"],
+      "project": ["src/**/*.{ts,tsx}"]
+    },
+    "packages/scenarios": {
+      "entry": ["src/**/*.test.{ts,tsx}", "src/**/*.scenario.mjs", "src/prove-reporter.mjs"],
+      "project": ["src/**/*.{mjs,ts,tsx}", "*.mjs"]
+    },
+    "packages/ui": {
+      "entry": ["src/components/*.tsx", "src/hooks/*.ts", "src/lib/*.ts"],
+      "project": ["src/**/*.{css,ts,tsx}"]
+    },
+    "packages/harness": {
+      "ignoreDependencies": ["@cogwork/contracts"]
+    }
+  },
+  "ignoreDependencies": ["@effect/language-service"]
+}
