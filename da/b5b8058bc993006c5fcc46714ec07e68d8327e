@@ -1,0 +1,19 @@
+packages/decisions/AGENTS.md
+  s_46ebc51f12b6ba::t_b2375d753e0c52 20-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dab5b8058bc993006c5fcc46714ec07e68d8327e",
+  "prompts": {},
+  "sessions": {
+    "s_46ebc51f12b6ba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf907398-78a9-4040-bf6e-027fba062873",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
