@@ -49,7 +49,7 @@ const statusClassName = "inline-flex shrink-0 items-center gap-1 text-xs font-me
 function RowStatus({ thread, zone }: { thread: Thread; zone: Zone }) {
   if (zone === "snoozed") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 text-xs text-info-foreground tabular-nums">
+      <span className="text-info-foreground inline-flex shrink-0 items-center gap-1 text-xs tabular-nums">
         <RiAlarmLine />
         {thread.time}
       </span>
@@ -289,12 +289,14 @@ function RowButton({
   );
 }
 
-/** The last line of a row: where the thread works, then the Harness. */
+/** The last line of a row: where the thread works, then the Harness. A Run names its Workflow (#1755). */
 function WorkLine({ thread }: { thread: Thread }) {
   return (
     <span className="mt-0.5 flex min-h-4 min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-      <RiGitBranchLine />
-      <span className="min-w-0 flex-1 truncate">{thread.worktree ?? "main"}</span>
+      {thread.run ? <RiFlashlightLine /> : <RiGitBranchLine />}
+      <span className="min-w-0 flex-1 truncate">
+        {thread.run ? `${thread.run.workflow} · ${thread.run.item}` : (thread.worktree ?? "main")}
+      </span>
       <ProviderGlyphIcon glyph={harnessGlyph[thread.harness]} className="opacity-60" />
     </span>
   );
