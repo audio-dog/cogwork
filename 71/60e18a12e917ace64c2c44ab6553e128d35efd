@@ -1,0 +1,28 @@
+docs/research/cogwork-skill-to-each-harness-probes/codex/one-folder-turn.mjs
+  s_d0cdeef7c1c5bf::t_e16cb3f1e74d5d 1-97
+docs/research/cogwork-skill-to-each-harness-probes/codex/one-folder-turn-results.jsonl
+  s_d0cdeef7c1c5bf::t_4aaad0cd1152fe 1-4
+docs/research/cogwork-skill-to-each-harness-claude-findings.md
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 175
+docs/research/cogwork-skill-to-each-harness-codex-one-folder-turns.md
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 1-32
+docs/research/cogwork-skill-to-each-harness-codex.md
+  s_d0cdeef7c1c5bf::t_a11c394f5e3b7d 143-144,149,190,201-202,240
+  s_d0cdeef7c1c5bf::t_06c6570c4592bb 145-148,239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7160e18a12e917ace64c2c44ab6553e128d35efd",
+  "prompts": {},
+  "sessions": {
+    "s_d0cdeef7c1c5bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2aa6c8b5-f5e2-4d03-8112-191c8c96ebdb",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
