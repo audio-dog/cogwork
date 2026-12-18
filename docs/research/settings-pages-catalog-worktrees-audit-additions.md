@@ -47,7 +47,9 @@ Part of [Worktrees](./settings-pages-catalog-worktrees.md). An independent audit
 | SP-D15 | Which words name the two levels on this page? | Set A (the t3code words). |
 | SP-D16 | How does a problem of a Settings file show on this page? | Display A: the banner at the top of the page and the warning line at the row (SP-WT-24, SP-WT-27, SP-WT-87). |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

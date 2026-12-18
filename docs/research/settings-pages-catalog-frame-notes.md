@@ -110,7 +110,9 @@ The audit of 2026-12-18 added more rows to each table of this file: they are in 
 | SP-Q2 | Which display of a problem: A, B or C? | SP-D16: display A, a banner at the top of the page and warning text at the row. |
 | SP-FR-255 | The file names: `.json` or `.jsonc`? | `.jsonc`. The maintainer decided it on 2026-12-17 (#1738): `settings.jsonc`, `keybindings.jsonc`, `projects/<ProjectId>/settings.jsonc`, `.cogwork/settings.jsonc`. This changes the table "A file for each Scope" of ADR 0062. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 The prototype shows no single answer for these.
 

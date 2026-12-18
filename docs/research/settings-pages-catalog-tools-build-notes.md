@@ -94,7 +94,9 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is th
 | SP-D15 | Which words name the two levels on this page? | Set A: "Applying settings for", "All projects", "Reset to default", "Reset to inherited value". |
 | SP-D16 | How does a problem of a Settings file show on this page? | Display A: the banner at the top of the page. SP-TO-149 is what the build must add for a server row. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

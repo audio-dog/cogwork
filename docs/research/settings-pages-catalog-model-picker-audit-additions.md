@@ -51,7 +51,9 @@ This part has no rejected variant: the control has no word of the word sets B an
 | The empty states "Connect an environment to choose its text generation model." and "Connect an environment to choose its source control writer model." | Reject | Cogwork has one machine. |
 | The effort column, the Permissions footer and the Permission chip of the composer picker, in Settings | Reject | SP-D6: the Settings form is the rail and the list only (SP-MP-50). |
 
-## Still open: more rows
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

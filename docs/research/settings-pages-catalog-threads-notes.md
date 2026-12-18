@@ -91,6 +91,8 @@ The item rows of the page are in `settings-pages-catalog-threads.md`, `settings-
 | SP-D16 | How does the page show a problem of a Settings file? | A banner at the top of the page and warning text at the row (SP-TH-5). |
 | SP-Q209 | Which text shows for an empty snooze list? | "Menus offer only Custom…". The "Menu now" line of a list with options always ends with "Indefinitely". The two texts do not agree: see SP-TH-99. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 No question of this page is open. SP-TH-118 is settled (see "Accepted with the prototype").

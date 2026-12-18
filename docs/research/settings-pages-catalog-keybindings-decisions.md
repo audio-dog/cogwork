@@ -81,7 +81,9 @@ Questions of the assessment that the prototype answers:
 | Assessment 1 | Does the file hold the library text or the t3code text? | The library text (`Mod+Shift+K`). SP-D3. |
 | Assessment 5 | Must a person be able to bind bare Backspace? | No. Bare Backspace and bare Delete cannot be recorded (SP-KB-48). |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 The prototype shows no answer to these questions.
 

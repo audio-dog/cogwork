@@ -117,7 +117,9 @@ How to read the tables:
 | SP-Q204 | Do the words "provider" and "Providers" become "Harness" or "Harness account"? | The t3code words stay: the aria label "Providers" of the rail, and "provider" in the texts of the rows. The glossary of Cogwork does not have the word. |
 | SP-Q207 | Is effort a part of the model value, or its own setting? | SP-D6: its own setting, shown as a button with a menu beside the model picker. It has no reset of its own. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

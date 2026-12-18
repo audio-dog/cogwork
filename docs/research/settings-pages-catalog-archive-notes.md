@@ -52,7 +52,9 @@ The item rows are in `settings-pages-catalog-archive.md`. `S/` = `.repos/t3code/
 |---|---|---|
 | SP-Q235 | "Delete the worktree too?" (GC-30): a checkbox in the delete confirmation, or a second prompt? What shows when "Delete confirmation" on the General page is off? | A checkbox in the delete confirmation, not checked at first. On this page the confirmation always shows: it does not read the setting "Delete confirmation". |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

@@ -102,6 +102,7 @@ export function SettingsRow({
   title,
   description,
   status,
+  source,
   reset,
   control,
   children,
@@ -111,6 +112,7 @@ export function SettingsRow({
   title: ReactNode;
   description?: ReactNode;
   status?: ReactNode;
+  source?: ReactNode;
   reset?: ReactNode;
   control?: ReactNode;
 }) {
@@ -131,6 +133,7 @@ export function SettingsRow({
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-h-5 items-center gap-1.5">
             <h3 className="min-w-0 text-sm font-medium text-foreground">{title}</h3>
+            {source ? <span className="shrink-0 text-xs text-muted-foreground">{source}</span> : null}
             {reset ? (
               <span className="inline-flex size-5 shrink-0 items-center justify-center">{reset}</span>
             ) : null}

@@ -61,7 +61,9 @@ An independent check of the Projects files made these rows on 2026-12-18. `setti
 | "Turn into Project" of a thread with no Project, and the Scratch folder | — | PM-13, PM-14: not on a Settings page. |
 | The concurrency limit of a Project | — | PM-34: no Settings page of the prototype has it. It belongs to the AFK system, not to this ticket. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

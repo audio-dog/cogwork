@@ -71,7 +71,9 @@ The item rows of the Projects page are in `settings-pages-catalog-projects.md` a
 | — | Which words does the page use for the two levels and for the reset? | SP-D15: "Applying settings for", "All projects", "Reset to default", "Reset to inherited value". The page has no other word set. |
 | — | How does the page show a problem of a Settings file? | SP-D16: the banner (SP-FR-144) and the warning text at a definition row (SP-FR-146), plus the two kinds of row in "Actions" (SP-PR-86, SP-PR-88). |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

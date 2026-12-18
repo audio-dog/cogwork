@@ -73,7 +73,9 @@ This file has the rows that the audit of 2026-12-18 added. The words and short f
 | HA-A1 | An account with its own API address | SP-HA-144, 316 |
 | HA-10, HA-21, HA-23 to HA-33, HA-A2 | Not on this page: the chat, the AFK system, the Usage page, and the page Threads | "Left out" in this file and in the decisions file |
 
-## Still open (added by the audit)
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

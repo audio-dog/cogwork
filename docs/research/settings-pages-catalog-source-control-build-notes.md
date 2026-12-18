@@ -85,7 +85,9 @@ A t3code path starts at `.repos/t3code/apps/web/src/components/`. "Survey" is `s
 | SP-Q305 | Does GitHub Issues need a row in "Issue trackers"? | No row. Linear is the only row. |
 | SP-Q306 | Do the custom writing instructions need a source mark and a reset of their own? | The source mark is gone: SP-D1. They have no reset of their own. SP-SC-95 is what the build must still decide for the removal. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

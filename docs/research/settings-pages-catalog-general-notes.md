@@ -64,7 +64,9 @@ The item rows SP-GE-1 to SP-GE-34 are in `settings-pages-catalog-general.md`. Th
 | SP-Q15 | When does the reset of a row show? | When the file holds the key, also with the default value (SP-FR-110). |
 | File extension | `.json` or `.jsonc`? | `.jsonc` (the maintainer, 2026-12-17, #1738). The row shows "settings.jsonc". |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

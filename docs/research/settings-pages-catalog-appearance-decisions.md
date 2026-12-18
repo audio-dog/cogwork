@@ -46,7 +46,9 @@ This file has the last four tables of the Appearance page. The index of the page
 | SP-D16 (SP-Q2) | How does Settings show a problem of a Settings file? | Display A: the banner SP-FR-144 and the row text SP-FR-146. |
 | SP-Q4 | Does this page hide the Project picker? | Yes (SP-FR-69). |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|

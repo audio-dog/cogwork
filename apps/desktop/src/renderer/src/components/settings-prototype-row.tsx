@@ -260,6 +260,7 @@ export function SettingRow({
           </>
         ) : null
       }
+      source={setting.source === "projectFile" ? "Project file" : null}
       reset={canReset ? <SettingReset settingKey={settingKey} /> : null}
       control={
         readOnlyReason === null || !shownControl ? (

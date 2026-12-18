@@ -70,11 +70,9 @@ interface StateControlProps {
   readonly onRecheck: (server: McpServer) => void;
 }
 
-function DisabledSignIn({ server }: StateControlProps) {
+function SignInFromThread() {
   return (
-    <Button variant="outline" size="sm" disabled aria-label={`Sign in to ${server.name}`}>
-      Sign in
-    </Button>
+    <span className="text-xs text-muted-foreground">Sign in from a thread when an agent uses this server.</span>
   );
 }
 
@@ -87,7 +85,7 @@ function CheckAgain({ server, onRecheck }: StateControlProps) {
 }
 
 const stateControlsByGroup: Readonly<Partial<Record<McpServerGroup, ComponentType<StateControlProps>>>> = {
-  "needs-sign-in": DisabledSignIn,
+  "needs-sign-in": SignInFromThread,
 };
 
 const stateControlsByNote: Readonly<Partial<Record<McpServerNoteKind, ComponentType<StateControlProps>>>> = {

@@ -38,7 +38,7 @@ Date: 2026-12-18. Wayfinder ticket [#1739](https://github.com/audio-dog/cogwork/
 | SP-D16 | A problem of a Settings file shows as a banner at the top of the page, with warning text at the row. |
 | SP-D17 | A custom worktree command of the Project file has a badge ("Approved", "Needs approval") and a button ("Approve", "Revoke"), as in t3code. It has no switch. |
 
-Each other question of the first pass has the answer "as the prototype does". It is in the table "Accepted with the prototype" of its part.
+SP-D19 to SP-D21 are below, in "The questions that were open". Each other question of the first pass has the answer "as the prototype does". It is in the table "Accepted with the prototype" of its part.
 
 ## Parts
 
@@ -62,9 +62,17 @@ Each other question of the first pass has the answer "as the prototype does". It
 | `SP-WT-` | Worktrees | 101 | [worktrees-audit-additions](./settings-pages-catalog-worktrees-audit-additions.md), [worktrees-build-notes](./settings-pages-catalog-worktrees-build-notes.md), [worktrees-cleanup](./settings-pages-catalog-worktrees-cleanup.md), [worktrees](./settings-pages-catalog-worktrees.md) |
 | `SP-AB-` | About | 34 | [about](./settings-pages-catalog-about.md) |
 
-## What is still open
+## The questions that were open
 
-44 questions have no answer in the prototype. Each is in a table "Still open" of its part, with what the prototype does. A build ticket must not guess one of them. They are the subject of a grilling ticket on the map.
+44 questions had no answer in the prototype. [Grill: the open questions of the Settings pages catalog](https://github.com/audio-dog/cogwork/issues/1764) answered each one: [the answers, part 1](./settings-pages-catalog-open-questions-answers.md) and [part 2](./settings-pages-catalog-open-questions-answers-2.md). An answer there has priority over the row of its question in a part. Two answers are "deferred": the search of community themes (the prototype of custom themes), and the import of Projects and threads.
+
+Three more decisions of the maintainer came from that grill:
+
+| ID | Decision |
+| --- | --- |
+| SP-D19 | With a Project selected, a row whose value comes from the Project file shows the small text "Project file" after its title. This changes SP-D1 for this one source. |
+| SP-D20 | An MCP server that needs an OAuth sign-in has no "Sign in" button on the Tools page. Its row says "Sign in from a thread when an agent uses this server." |
+| SP-D21 | The texts of the Worktrees page are those of t3code ("worktrees"). "Worktree folder" stays the term of the glossary. |
 
 ## Other files of this prototype
 

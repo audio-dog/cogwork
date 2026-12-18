@@ -86,7 +86,9 @@ Items that are In and that the prototype left out for cost are not in this table
 | SP-D16 | How does this page show a problem in a Settings file? | A banner at the top of the page (SP-FR-144), and warning text at the row. The list row of an account has no place for that text: see SP-HA-322. |
 | SP-492 (old row) | When do the source mark and the reset button of the switch show? | Gone: SP-D1 for the mark. The reset button shows only when the selected level has its own value. |
 
-## Still open
+## Answered: the questions that were open
+
+Each question of this table has an answer in [the answers to the open questions](./settings-pages-catalog-open-questions-answers.md) ([part 2](./settings-pages-catalog-open-questions-answers-2.md)). That answer has priority over the last column of the row.
 
 | ID | Question | What the prototype shows |
 |---|---|---|
