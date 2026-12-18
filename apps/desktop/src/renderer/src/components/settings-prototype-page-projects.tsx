@@ -254,6 +254,7 @@ function ProjectDetail({ project }: ProjectProps) {
   if (prototype.recordOf(project.id).removed) return <RemovedProject project={project} />;
   return (
     <SettingsPageContainer className="gap-6">
+      <ImportProjectsGroup />
       <Alert>
         <RiInformationLine aria-hidden />
         <AlertDescription>
@@ -285,6 +286,7 @@ function ProjectDetail({ project }: ProjectProps) {
 function AllProjects() {
   return (
     <SettingsPageContainer className="gap-6">
+      <ImportProjectsGroup />
       <ProjectActionsSection />
       <p className="px-3 text-sm text-muted-foreground sm:px-4">
         Choose a project to manage its name, icon, repositories and actions.
@@ -293,22 +295,23 @@ function AllProjects() {
   );
 }
 
+function ImportProjectsGroup() {
+  return (
+    <SettingsGroup>
+      <SettingsRow
+        id={projectsTargets.importProjects}
+        title="Import projects and their threads"
+        control={
+          <Button size="sm" variant="outline">
+            Open
+          </Button>
+        }
+      />
+    </SettingsGroup>
+  );
+}
+
 export function ProjectsSettingsPage() {
   const { meta } = useSettingsPrototype();
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="shrink-0 border-b border-border/60 px-6 py-3">
-        <SettingsRow
-          id={projectsTargets.importProjects}
-          title="Import projects and their threads"
-          control={
-            <Button size="sm" variant="outline">
-              Open
-            </Button>
-          }
-        />
-      </div>
-      {meta.selectedProject ? <ProjectDetail project={meta.selectedProject} /> : <AllProjects />}
-    </div>
-  );
+  return meta.selectedProject ? <ProjectDetail project={meta.selectedProject} /> : <AllProjects />;
 }
