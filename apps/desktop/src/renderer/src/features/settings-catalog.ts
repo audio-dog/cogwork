@@ -14,7 +14,7 @@ const sectionLinks = linkOptions([
 
 export const settingsSections = [
   { id: "general", label: "General", icon: RiSettings3Line, link: sectionLinks[0] },
-  { id: "scheduling", label: "Scheduling", icon: RiSpeedUpLine, link: sectionLinks[1] },
+  { id: "scheduling", label: "Scheduling limits", icon: RiSpeedUpLine, link: sectionLinks[1] },
   { id: "appearance", label: "Appearance", icon: RiPaletteLine, link: sectionLinks[2] },
   { id: "providers", label: "Providers", icon: RiRobot2Line, link: sectionLinks[3] },
 ] as const;
