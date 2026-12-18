@@ -76,6 +76,12 @@ test("The Providers settings list the fake CLIs of the instance as ready", async
   Scenario does not find is "the Scenario is wrong".
 - Each Scenario gets a picture with the label `end` when it stops. `cogwork.capture("label")` saves
   one more picture at a moment that you choose.
+- A Scenario that proves a row of the decisions names the row. See `packages/decisions/AGENTS.md`.
+  - A tag names a row for the whole Scenario: `{ tag: ["@TH-27"] }`.
+  - `cogwork.step("TH-27.1", async () => { ... })` shows one acceptance line. The step saves a picture
+    with the ID as its label.
+  - Declare each step in the details of the test: `annotation: [{ type: "step", description: "TH-27.1" }]`.
+  - The Scenario fails when the declared steps and the steps that ran are not the same.
 - `cogwork.dataFolder` is the path of the Data folder of the instance. Use it for a change to the
   files that the app writes.
 - A Scenario file is `.mjs`, because the Playwright API uses promises and the Effect lint rules apply
@@ -98,6 +104,9 @@ from your checkout on both sides.
 
 The proof is `packages/scenarios/.prove/proof.md`: the verdict and the pictures of the two sides. Put the
 verdict in the Verification section of the pull request.
+
+The CI job `decisions` runs `prove` on each Scenario file that a pull request adds. The base commit
+is the base of the pull request. The proofs are in the artifact `scenario-proofs` of the run.
 
 ## What a Scenario cannot do yet
 

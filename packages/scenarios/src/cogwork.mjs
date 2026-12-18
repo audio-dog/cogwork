@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { test as base } from "@playwright/test";
 
+import { namedRowsProblem } from "./declared-steps.ts";
 import { prepareInstance } from "./instance.mjs";
 
 /**
@@ -11,6 +12,8 @@ import { prepareInstance } from "./instance.mjs";
  *   new Data folder.
  * @property {(label: string) => Promise<void>} capture Saves a picture of the window. Each scenario
  *   gets a picture with the label `end` when it stops.
+ * @property {(rowId: string, body: () => Promise<void>) => Promise<void>} step Runs the part of the
+ *   Scenario that shows one row, and saves a picture with the ID of the row as its label.
  * @property {string} dataFolder The Data folder of the instance.
  * @property {import("./fake-github.mjs").FakeGitHub} github
  * @property {(folder: string) => Promise<void>} chooseFolder Playwright cannot operate a native dialog.
@@ -18,8 +21,26 @@ import { prepareInstance } from "./instance.mjs";
  */
 
 export const test = base.extend({
+  // An automatic fixture, so that the check also runs for a Scenario that does not use `cogwork`.
+  // Playwright refuses a first parameter that is not a destructuring pattern, and the lint rules
+  // refuse an empty one. `playwright` exists one time for each worker, so it costs nothing here.
+  ranSteps: [
+    async ({ playwright: _playwright }, provide, testInfo) => {
+      const ranSteps = [];
+      await provide(ranSteps);
+      const isDeclaredStep = ({ type, description }) => type === "step" && description !== undefined;
+      const problem = namedRowsProblem({
+        status: testInfo.status,
+        tags: testInfo.tags,
+        declaredSteps: testInfo.annotations.filter(isDeclaredStep).map(({ description }) => description),
+        ranSteps,
+      });
+      if (problem !== undefined) throw new Error(problem);
+    },
+    { auto: true },
+  ],
   /** @type {import("@playwright/test").TestFixture<Cogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
-  cogwork: async ({ playwright }, provide, testInfo) => {
+  cogwork: async ({ playwright, ranSteps }, provide, testInfo) => {
     const instance = await prepareInstance();
     const app = await playwright._electron.launch(instance.launch);
     const window = await app.firstWindow();
@@ -28,6 +49,12 @@ export const test = base.extend({
       await window.screenshot({ path: file });
       await testInfo.attach(label, { path: file, contentType: "image/png" });
     };
+    const step = (rowId, body) =>
+      base.step(rowId, async () => {
+        await body();
+        await capture(rowId);
+        ranSteps.push(rowId);
+      });
     const { dataFolder } = instance;
     const chooseFolder = (folder) =>
       app.evaluate(({ dialog }, chosen) => {
@@ -37,6 +64,7 @@ export const test = base.extend({
     await provide({
       window,
       capture,
+      step,
       dataFolder,
       github: instance.github,
       chooseFolder,
