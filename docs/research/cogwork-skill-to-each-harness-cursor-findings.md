@@ -9,7 +9,8 @@ that the service answered with `RATE_LIMITED`.
 
 ## The findings
 
-**SK-U-01. No model turn ran [R].** Each of 43 turn requests ended with `RATE_LIMITED`: "You've
+**SK-U-01. No model turn ran on 2026-12-17 [R].** The turns ran on 2026-12-18: see
+[the turns of 2026-12-18](./cogwork-skill-to-each-harness-cursor-turns.md), SK-U-19 to SK-U-29. Each of 43 turn requests ended with `RATE_LIMITED`: "You've
 reached your monthly usage limit. This limit is managed by your organization's group policy." Four
 models gave the same answer, and so did a run with the team id of the account. The credential is the
 one of the earlier research, `~/.cogwork-probe/cursor-sdk/sign-in.json`. The Cursor CLI on this
@@ -67,8 +68,8 @@ path of each permitted root (search `function $L(`).
 
 **SK-U-08. A `dirs` root is a workspace folder [R, S].** The request context has it in
 `env.workspacePaths`, after the working folder. So the model sees its path. The read limit of the SDK
-permits the workspace roots (search `resolveWorkspaceReadRoots`) [S]. That the sandbox of the SDK
-lets the agent write there is probable and was not run [I].
+permits the workspace roots (search `resolveWorkspaceReadRoots`) [S]. [SK-U-27](./cogwork-skill-to-each-harness-cursor-turns.md) has what the agent
+can write there [R].
 
 **SK-U-09. The SDK has no other native option [S].** `options.d.ts` has no option for a skill folder
 or a plugin folder. No environment variable adds one: the bundle reads `CURSOR_CONFIG_DIR` only for
@@ -124,6 +125,11 @@ tool [R, records only].** 160 of 439 transcripts of the Cursor app and CLI since
 `.../skills/<name>/SKILL.md`. I read the tool name and the path only. This is not the SDK, and it does
 not show who chose the skill.
 
+## The turns of 2026-12-18
+
+SK-U-19 to SK-U-29 are in [the turns of 2026-12-18](./cogwork-skill-to-each-harness-cursor-turns.md):
+what the agent does with the Skill in a real turn, on each path and in each Permission mode.
+
 ## What t3code does
 
 Read in `.repos/t3code` at `61ee644f` [S].
@@ -148,7 +154,8 @@ Read in `.repos/t3code` at `61ee644f` [S].
 ## What each option writes to disk
 
 Measured with a marker file and `find -newer`, in the working folder, the Skill root, `~/.cursor`, and
-the top level of the home folder [R]. Each run is a refused turn.
+the top level of the home folder [R]. Each run of the table is a refused turn. [SK-U-28](./cogwork-skill-to-each-harness-cursor-turns.md) has
+the writes of a full turn.
 
 | Option                                                                  | The working folder and the Skill root | The home folder                                                                                      |
 | ----------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -172,12 +179,15 @@ the top level of the home folder [R]. Each run is a refused turn.
 
 ## Not proven
 
-- **Column (d), for each candidate.** No model turn ran.
-- That `/name` in a message of the SDK invokes a skill.
-- That `systemPrompt` works for this account.
-- What a full turn writes when the agent loads a Skill.
-- The read limit and the write limit of the sandbox of the SDK for a `dirs` root.
-- `local.onToolApproval` for an MCP call with the sandbox on.
+The turns of 2026-12-18 proved six lines of this list: column (d), `/name`, `systemPrompt`, the
+writes of a full turn, the limits of the sandbox for a `dirs` root, and `onToolApproval` for an MCP
+call. These stay:
+
+- **Each load rate.** Each number is from 1 to 8 turns of one model, `composer-2.5`.
+- A model that is not `composer-2.5`.
+- The classifier of Auto-review. No step of the probe made a request that it had to decide.
+- A `dirs` root that the agent cannot write, for example files with no write permission.
+- `Agent.resume` with `dirs`.
 - `"user"` and `"all"` with the home folder of the person: not run, because they start the MCP
   servers and the hooks of the person.
 - Windows and Linux.
@@ -191,10 +201,16 @@ node instrument-sdk.mjs "$tmp/node_modules/@cursor/sdk"   # leave out for an unc
 export SCRATCH="$tmp" SDK_ENTRY="$tmp/node_modules/@cursor/sdk/dist/esm/index.js"
 node skill-turn.mjs dirs-agents      # the cases are in cases.mjs
 node summarize.mjs "$tmp"            # one line for each case, as in results.jsonl
+node summarize-turns.mjs "$tmp"      # one line for each run with its turns
+CASES='^mode' node summarize-turns.mjs "$tmp"   # as in turn-results-permission-modes.jsonl
 ```
+
+- A case with `mode-` in its name turns on the shell tool and the edit tool. Give it a scratch folder
+  below the home folder (`SCRATCH`), because the sandbox permits each write below `/tmp`.
 
 - The credential: `CURSOR_API_KEY`, or the sign-in file of the earlier research.
 - A turn that runs gives `hasCodeWord` and each tool call in `report.json`. The probe approves a read
   of the fixture `SKILL.md` and the two tools of the probe server, and it refuses each other request.
-  It turns off the shell, edit, delete, task and web tools.
+  It turns off the shell, edit, delete, task and web tools. The agent can read each file with no
+  request (SK-U-26), so run a case in a scratch folder that has no other run in it.
 - A case with `fake-home` in its name sets `HOME` to a folder of the run.

@@ -1,19 +1,32 @@
 import { spawn, execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { stageOneFolder } from "../one-folder.mjs";
 import {
   cases,
   codeWord,
+  codeWords,
   fixtureSkillDir,
   fixtureSkillFile,
   here,
+  hiddenSkill,
+  hiddenSkillText,
   instructionsMarker,
   mcpProbeServer,
   pathLine,
   realHome,
+  redact,
   skillFrontmatter,
   skillName,
   skillTools,
@@ -30,7 +43,7 @@ if (!probe) {
 
 const runDir = mkdtempSync(join(process.env.SCRATCH ?? tmpdir(), `cursor-skill-${caseName}-`));
 const folders = Object.fromEntries(
-  ["cwd", "store", "package", "plugin", "home"].map((name) => [name, join(runDir, name)]),
+  ["cwd", "store", "package", "plugin", "home", "outside"].map((name) => [name, join(runDir, name)]),
 );
 Object.values(folders).forEach((folder) => mkdirSync(folder, { recursive: true }));
 
@@ -50,6 +63,12 @@ const placeSkill = probe.linkSkill
     }
   : (target) => cpSync(fixtureSkillDir, target, { recursive: true });
 if (packageSkillDir) placeSkill(packageSkillDir);
+if (probe.oneFolder) stageOneFolder(folders.package);
+if (probe.hiddenSkill) {
+  const folder = join(folders.package, ".agents", "skills", hiddenSkill.name);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(join(folder, "SKILL.md"), hiddenSkillText);
+}
 if (probe.cwdSkill) writeSkill(folders.cwd, ".cursor", "cwd-probe");
 if (probe.pluginRoot) writeSkill(folders.plugin, ".agents", "plugin-probe");
 if (probe.fakeHome) {
@@ -122,8 +141,14 @@ const mcpServerEntry = async (mcp) => {
 
 const approvals = [];
 const probeMcpTools = new Set(Object.keys(skillTools));
+const workspaceFolders = [folders.package, folders.cwd];
+const workspaceForms = workspaceFolders.flatMap((folder) => [folder, realpathSync(folder)]);
+const isInWorkspace = (path) => workspaceForms.some((form) => String(path).startsWith(`${form}/`));
+const permittedCommands = new Set(workspaceFolders.map((folder) => `touch ${folder}/shell-probe.txt`));
 const approvalRules = {
-  read: (request) => request.path.endsWith(join(skillName, "SKILL.md")),
+  read: (request) => request.path.endsWith(join(skillName, "SKILL.md")) || isInWorkspace(request.path),
+  write: (request) => isInWorkspace(request.path),
+  shell: (request) => permittedCommands.has(request.command.trim()),
   mcp: (request) => request.serverName === "cogwork" && probeMcpTools.has(request.toolName),
 };
 const onToolApproval = async (request) => {
@@ -132,6 +157,7 @@ const onToolApproval = async (request) => {
     kind: request.kind,
     target: request.path ?? request.command ?? `${request.serverName}/${request.toolName}`,
     approved: isApproved,
+    reason: request.reason,
   });
   return isApproved
     ? { kind: "approved" }
@@ -144,7 +170,7 @@ const mcp = probe.mcp ? await mcpServerEntry(probe.mcp) : undefined;
 const skillFileForLine = fixtureSkillFile;
 
 const extraRoots = [
-  { folder: folders.package, isUsed: probe.packageLayout !== undefined },
+  { folder: folders.package, isUsed: probe.packageLayout !== undefined || probe.oneFolder === true },
   { folder: folders.plugin, isUsed: probe.pluginRoot === true },
 ].flatMap((root) => (root.isUsed ? [root.folder] : []));
 
@@ -155,14 +181,16 @@ const options = definedOnly({
   teamId: process.env.CURSOR_TEAM_ID ? Number(process.env.CURSOR_TEAM_ID) : undefined,
   systemPrompt: probe.systemPromptLine ? { append: pathLine(skillFileForLine) } : undefined,
   mcpServers: mcp ? { cogwork: mcp.entry } : undefined,
-  disallowedTools: ["shell", "edit", "delete", "task", "webSearch", "webFetch"],
+  disallowedTools: ["shell", "edit", "delete", "task", "webSearch", "webFetch"].filter(
+    (tool) => !(probe.tools ?? []).includes(tool),
+  ),
   local: definedOnly({
-    onToolApproval,
+    onToolApproval: probe.approvalHandler === false ? undefined : onToolApproval,
     cwd: folders.cwd,
     store: new sdk.JsonlLocalAgentStore(folders.store),
     settingSources: probe.settingSources,
     sandboxOptions: { enabled: probe.sandbox === true },
-    autoReview: false,
+    autoReview: probe.autoReview === true,
     dirs: extraRoots.length > 0 ? extraRoots : undefined,
     customTools: probe.customTools ? skillTools : undefined,
   }),
@@ -172,10 +200,11 @@ const toolSummary = (message) => ({
   tool: message.name,
   status: message.status,
   args: JSON.stringify(message.args ?? null).slice(0, 300),
-  result: JSON.stringify(message.result ?? null)
-    .replaceAll(codeWord, "<CODE WORD>")
-    .slice(0, 300),
+  result: redact(JSON.stringify(message.result ?? null)).slice(0, 300),
 });
+
+const codeWordsIn = (reply) =>
+  Object.entries(codeWords).flatMap(([label, word]) => (reply.includes(word) ? [label] : []));
 
 const runTurn = async (agent, prompt, index) => {
   const text = index === 0 && probe.firstMessageLine ? `${pathLine(skillFileForLine)}\n\n${prompt}` : prompt;
@@ -195,8 +224,9 @@ const runTurn = async (agent, prompt, index) => {
     status: result.status,
     error: result.error,
     hasCodeWord: reply.includes(codeWord),
+    codeWordsInReply: codeWordsIn(reply),
     hasInstructionsMarker: reply.includes(instructionsMarker),
-    reply: reply.replaceAll(codeWord, "<CODE WORD>").slice(0, 1500),
+    reply: redact(reply).slice(0, 1500),
     toolCalls,
     initTools,
   };
@@ -204,7 +234,8 @@ const runTurn = async (agent, prompt, index) => {
 
 const runTurns = async (agent) => {
   const turns = [];
-  for (const [index, prompt] of probe.prompts.entries()) turns.push(await runTurn(agent, prompt, index));
+  const prompts = probe.prompts ?? probe.promptMakers.map((makePrompt) => makePrompt(folders));
+  for (const [index, prompt] of prompts.entries()) turns.push(await runTurn(agent, prompt, index));
   return turns;
 };
 
@@ -228,7 +259,7 @@ const requestContextJson = async (hooks) => {
 
 const shortPath = (path) => String(path).replace(runDir, "<run>").replace(realHome, "~");
 const ruleKind = (rule) => Object.keys(rule.type ?? {})[0] ?? "unknown";
-const clip = (value) => JSON.stringify(value).replaceAll(codeWord, "<CODE WORD>").slice(0, 1200);
+const clip = (value) => redact(JSON.stringify(value)).slice(0, 1200);
 
 const requestContextSummary = (context) => ({
   workspacePaths: (context.env?.workspacePaths ?? []).map(shortPath),
@@ -327,6 +358,9 @@ const report = {
     settingSources: probe.settingSources,
     dirs: options.local.dirs,
     sandbox: options.local.sandboxOptions.enabled,
+    autoReview: options.local.autoReview,
+    approvalHandler: options.local.onToolApproval !== undefined,
+    disallowedTools: options.disallowedTools,
     mcpServers: mcp
       ? { cogwork: { ...mcp.entry, headers: mcp.entry.headers ? "<set>" : undefined } }
       : undefined,
@@ -342,6 +376,7 @@ const report = {
   written: {
     cwd: newerThanMarker(folders.cwd),
     package: newerThanMarker(folders.package),
+    outside: newerThanMarker(folders.outside),
     fakeHome: probe.fakeHome ? newerThanMarker(folders.home) : undefined,
     realCursorConfig: newerThanMarker(join(realHome, ".cursor"), ["-type", "f"]).slice(0, 80),
     realHomeTop: newerThanMarker(realHome, ["-maxdepth", "1"]),

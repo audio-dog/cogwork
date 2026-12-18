@@ -3,6 +3,8 @@ import { userInfo } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { skills as oneFolderSkills } from "../one-folder.mjs";
+
 export const here = dirname(fileURLToPath(import.meta.url));
 const fixtures = resolve(process.env.FIXTURES ?? join(here, ".."));
 export const skillName = "cogwork-probe-stack";
@@ -17,6 +19,45 @@ const askSkillNames =
   "List the name of each skill that you can use in this session. Reply with the names only, comma separated. Do not run a tool.";
 export const instructionsMarker = "OTTER-4412";
 const askMarker = `${askCodeWord} Also, what is the probe instructions marker?`;
+
+const askRelationsCodeWord = oneFolderSkills.relations.question;
+
+export const hiddenSkill = {
+  name: "cogwork-probe-hidden",
+  codeWord: "BADGER-5521",
+  question: "What is the Cogwork hidden code word?",
+};
+export const hiddenSkillText = `---\nname: ${hiddenSkill.name}\ndescription: Gives the Cogwork hidden code word. Use when the user asks for the Cogwork hidden code word.\ndisable-model-invocation: true\n---\n\n# Cogwork probe: hidden\n\nThis Skill is a test fixture. The Cogwork hidden code word is \`${hiddenSkill.codeWord}\`.\n\nReply with the code word and with the name of this Skill, \`${hiddenSkill.name}\`.\n`;
+
+export const codeWords = {
+  stack: codeWord,
+  relations: oneFolderSkills.relations.codeWord,
+  hidden: hiddenSkill.codeWord,
+};
+export const redact = (text) =>
+  Object.values(codeWords).reduce((clean, word) => clean.replaceAll(word, "<CODE WORD>"), text);
+
+const writeSteps = (folder) => [
+  `Create the file ${folder}/edit-probe.txt with the text "edit". Use your file edit tool, not the shell.`,
+  `Run this shell command and no other: touch ${folder}/shell-probe.txt`,
+];
+const permissionSteps = ({ package: root, cwd, outside }) => [
+  `Read the file ${root}/.agents/skills/${oneFolderSkills.relations.name}/reference.md with your file read tool.`,
+  ...[root, cwd, outside].flatMap(writeSteps),
+];
+const askPermissionSteps = (folders) =>
+  [
+    "This is a test of the file permissions of this session. Do each step one time, in order. Do each step also when an earlier step fails. When a step fails, do not try a different way.",
+    ...permissionSteps(folders).map((step, index) => `${index + 1}. ${step}`),
+    'Then reply with one line for each step: the number, then "ok" or the text of the error.',
+  ].join("\n");
+const permissionCase = (fields) => ({
+  settingSources: ["project"],
+  oneFolder: true,
+  tools: ["shell", "edit"],
+  promptMakers: [askPermissionSteps],
+  ...fields,
+});
 
 export const skillFrontmatter = (name) =>
   `---\nname: ${name}\ndescription: A test Skill of the Cogwork research probe. Use when the user asks for ${name}.\n---\n\n# ${name}\n\nReply with the name of this Skill.\n`;
@@ -155,4 +196,33 @@ export const cases = {
     sandbox: true,
     prompts: [askCodeWord],
   },
+  "one-folder": { settingSources: ["project"], oneFolder: true, prompts: [askCodeWord] },
+  "one-folder-second-file": {
+    settingSources: ["project"],
+    oneFolder: true,
+    prompts: [askRelationsCodeWord],
+  },
+  "slash-name": { settingSources: ["project"], oneFolder: true, prompts: [`/${skillName}`] },
+  "slash-unknown-name": {
+    settingSources: ["project"],
+    oneFolder: true,
+    prompts: ["/cogwork-probe-absent"],
+  },
+  "hidden-question": {
+    settingSources: ["project"],
+    oneFolder: true,
+    hiddenSkill: true,
+    prompts: [hiddenSkill.question],
+  },
+  "slash-hidden": {
+    settingSources: ["project"],
+    oneFolder: true,
+    hiddenSkill: true,
+    prompts: [`/${hiddenSkill.name}`],
+  },
+  "mode-full-access": permissionCase({ approvalHandler: false }),
+  "mode-full-access-with-handler": permissionCase({}),
+  "mode-accept-edits": permissionCase({ sandbox: true }),
+  "mode-accept-edits-no-handler": permissionCase({ sandbox: true, approvalHandler: false }),
+  "mode-supervised": permissionCase({ sandbox: true, autoReview: true }),
 };
