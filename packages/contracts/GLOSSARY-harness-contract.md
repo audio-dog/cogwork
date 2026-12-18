@@ -59,6 +59,26 @@ The one command that establishes a Harness's own login — `codex login`, `claud
 _Avoid_: Login flow, credential prompt, authenticate action
 _Note (2026-12-16)_: ADR [0069](../../docs/adr/0069-a-harness-has-one-or-more-accounts-and-a-usage-limit-is-a-state-of-an-account.md) changes the target: Cogwork starts the sign-in of the CLI itself, with the folder of the **Harness account**. It still stores nothing that the sign-in makes. This entry describes the code on `main` and changes with the build.
 
+**Harness test set**:
+The cases that each Harness adapter must pass. One list serves the three adapters, and each capability that an adapter declares has a case in it. A test that needs no Harness is not in the set: it is a test of its module. See ADR [0072](../../docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md).
+_Avoid_: Conformance suite, contract tests, Scenario (that is a test that drives the built app)
+
+**Case**:
+One member of the **Harness test set**. It has one definition and two ways to run: a **Live run**, and a replay of its **Recording**. Its check reads a fact of the Harness, not the text of the agent.
+_Avoid_: Scenario, live probe, measurement (a rate that a live run reports; it cannot fail)
+
+**Recording**:
+A file that holds each message between Cogwork and one Harness in a **Live run**, in the two directions, with the time of each message. It is written only when the **Case** passes, so it is the proof of that pass. Its first line names the Harness, the case, the date, the version of the thing that the replay replaces, and its origin: `recorded`, or `written` by a person for a state that nobody can cause on request.
+_Avoid_: Fixture, transcript (that is the conversation of a thread), cassette, replay (a verb only)
+
+**Fake Harness CLI**:
+The program that replays a **Recording** in place of a real Harness. For Claude Code and Codex it is a program with the name of the CLI. For Cursor it is the program of Cogwork that imports the SDK, with the replay in place of the SDK. A test and a Scenario use the same one.
+_Avoid_: Mock, stub, Replay runner (a measurement tool of the performance glossary, which goes with the rework)
+
+**Live run**:
+A run of **Cases** on the real Harness, with a real sign-in and real model calls. It happens only when a feature is built or changed. No test suite, no Scenario and no CI job makes one.
+_Avoid_: Live probe, live test, end-to-end test
+
 **Operation result**:
 The tagged, Effect-Schema-defined value an operation returns through the harness stream. For a Workflow Operation the engine derives the schema from the published Operation, with no unions and no optional fields: a summary, the `stuck` flag, and one element — or, for a **fan-out**, a list of elements — each holding its answers, its agent inputs, and, when an action takes its Workspace from the agent (see **Question**), a Workspace. One engine module accepts the result from the final `structured-output.complete` Harness event, or gives a **Refused result**. For a Harness whose structured output is prompt-and-parse, the module reads the agent's text (`raw`) and accepts exactly one JSON object, with a markdown fence or prose around it; it never decodes the object that the adapter repaired. For a native Harness, it decodes the event's `object`. After a refusal that the result is not JSON or does not match the schema, the next attempt resumes the refused attempt's **Session**, and its work request is the refusal's agent text: send the result again and do no other work unless an issue needs it. That resumed Run is a usual attempt, so the attempt limit still applies. A refusal of another kind does not resume the Session.
 _Avoid_: Footer, sentinel, disposition line, text protocol
