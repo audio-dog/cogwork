@@ -189,7 +189,7 @@ function OpenThreadSession({ children }: { children: ReactNode }) {
 
 function OpenThreadBody() {
   const { state, meta } = usePrototype();
-  if (!state.home && meta.thread.run?.state === "queued") return <QueuedRunBody run={meta.thread.run} />;
+  if (!state.home && meta.thread.run?.state === "queued") return <QueuedRunBody />;
   return <ThreadBody />;
 }
 

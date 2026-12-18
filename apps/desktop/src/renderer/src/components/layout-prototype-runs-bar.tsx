@@ -3,6 +3,7 @@
 // person judges. Delete this file with the other layout-prototype files.
 
 import type { PlaceVariant } from "../store/layout-prototype-runs";
+import { NeedsYouCycler, NeedsYouNotes } from "./layout-prototype-needs-you-bar";
 import { usePlaceVariant } from "./layout-prototype-runs-state";
 import {
   type CyclerOption,
@@ -35,8 +36,20 @@ const placeVariants: ReadonlyArray<CyclerOption<PlaceVariant> & { readonly note:
   },
 ];
 
+/**
+ * Layout D is the decided layout, and it has the prototype of "Needs you": its cycler takes the arrow
+ * keys there. In layouts A, B and C the arrow keys step through the layouts.
+ */
 export function LayoutCycler() {
   const { variant, setVariant } = usePlaceVariant();
+  if (variant === "D") {
+    return (
+      <>
+        <PrototypeCycler label="Layout" options={placeVariants} current={variant} onSelect={setVariant} />
+        <NeedsYouCycler />
+      </>
+    );
+  }
   return (
     <>
       <PrototypeCycler label="Layout" options={placeVariants} current={variant} onSelect={setVariant} />
@@ -74,7 +87,7 @@ export function PlacePrototypeBar() {
   return (
     <PrototypeSwitcher>
       <LayoutCycler />
-      <PlaceNotes />
+      <NeedsYouNotes />
     </PrototypeSwitcher>
   );
 }

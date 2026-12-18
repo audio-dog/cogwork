@@ -17,7 +17,8 @@ import { RiAlarmWarningLine, RiPlayLine } from "@remixicon/react";
 import { useChatSession } from "./layout-prototype-chat-context";
 import { useAddedNotices } from "./layout-prototype-chat-provider";
 import type { NoticeKind } from "./layout-prototype-chat-scripts";
-import { LayoutCycler, PlaceNotes } from "./layout-prototype-runs-bar";
+import { NeedsYouNotes } from "./layout-prototype-needs-you-bar";
+import { LayoutCycler } from "./layout-prototype-runs-bar";
 import { ToolCallVisibilityMenu } from "./layout-prototype-work-log";
 import { PrototypeSwitcher } from "./prototype-switcher";
 
@@ -84,7 +85,7 @@ export function ChatPrototypeBar() {
       <PlayNextTurn />
       <NoticesMenu />
       <ToolCallVisibilityMenu />
-      <PlaceNotes />
+      <NeedsYouNotes />
     </PrototypeSwitcher>
   );
 }

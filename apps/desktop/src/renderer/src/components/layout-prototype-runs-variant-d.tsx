@@ -27,9 +27,12 @@ import {
   ThreadMain,
   WorkflowMain,
 } from "./layout-prototype-frame";
+import { NeedsYouList, RunsList } from "./layout-prototype-needs-you";
+import { useNeedsYou } from "./layout-prototype-needs-you-state";
+import { NeedsYouPage } from "./layout-prototype-needs-you-variant-c";
 import { WorkflowFilterMenu } from "./layout-prototype-runs-list";
 import { useRunFilters } from "./layout-prototype-runs-state";
-import { FilteredList, listFilters, needsThePerson } from "./layout-prototype-runs-variant-b";
+import { FilteredList, listFilters } from "./layout-prototype-runs-variant-b";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { WorkflowList } from "./workflow-editor-prototype-list";
 
@@ -113,9 +116,9 @@ function FilterMenu({ waiting }: { waiting: number }) {
  * one menu (a container query on the row, so it follows the width of the sidebar, not the window).
  */
 function FilterRow() {
-  const { meta } = usePrototype();
+  const { meta } = useNeedsYou();
   const { listFilter } = useRunFilters();
-  const waiting = meta.threads.filter(needsThePerson).length;
+  const waiting = meta.count;
   return (
     <div className="@container px-2 pb-1">
       <div className="flex h-7 items-center gap-1">
@@ -148,6 +151,14 @@ function BackToThreads() {
   );
 }
 
+/** The list of the filter. "Runs" and "Needs you" are those of the prototype of a Park and a shared problem. */
+function ListOfFilter() {
+  const { listFilter } = useRunFilters();
+  if (listFilter === "runs") return <RunsList />;
+  if (listFilter === "needs-you") return <NeedsYouList />;
+  return <FilteredList />;
+}
+
 function SidebarList() {
   const { state } = usePrototype();
   if (state.surface === "workflows") {
@@ -164,7 +175,7 @@ function SidebarList() {
     <>
       <ListHeader />
       <FilterRow />
-      <FilteredList />
+      <ListOfFilter />
     </>
   );
 }
@@ -172,6 +183,7 @@ function SidebarList() {
 function MainView() {
   const { state } = usePrototype();
   if (state.surface === "workflows") return <WorkflowMain />;
+  if (state.surface === "needs-you") return <NeedsYouPage />;
   return <ThreadMain />;
 }
 

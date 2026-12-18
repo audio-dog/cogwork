@@ -7,6 +7,8 @@
 // id), for example `/layout-prototype?surface=workflows&editor=B&workflow=review`.
 // Wayfinder ticket #1755 adds `layout`: the variant of the place of the Workflows and the Runs in
 // the main layout (A to D; D is the default), and the surface `runs`.
+// The prototype of a Park and a shared problem in "Needs you" adds `needsYou` (its variant, A to C),
+// the surface `needs-you`, and `cause` (the cause or the shared problem that the main view shows).
 // Delete this route with components/layout-prototype*.{ts,tsx,css}, store/layout-prototype*.ts,
 // components/workflow-editor-prototype*.{ts,tsx}, store/workflow-editor-prototype*.ts,
 // components/prototype-switcher.tsx, and the dependencies `@shadcn/helpers`, `@tanstack/ai-client`,
@@ -25,8 +27,14 @@ import { WorkflowEditorProvider } from "../components/workflow-editor-prototype-
 // the default for a value that it does not know (`surfaceOf`, `editorVariantOf`).
 const PrototypeSearch = Schema.Struct({
   surface: Schema.optionalKey(
-    Schema.Literals(["chat", "workflows", "runs"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+    Schema.Literals(["chat", "workflows", "runs", "needs-you"]).pipe(
+      Schema.catchDecoding(() => Effect.succeedNone),
+    ),
   ),
+  needsYou: Schema.optionalKey(
+    Schema.Literals(["A", "B", "C"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+  ),
+  cause: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
   layout: Schema.optionalKey(
     Schema.Literals(["A", "B", "C", "D"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
   ),

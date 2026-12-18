@@ -13,13 +13,32 @@ export type ThreadAction =
   | { readonly kind: "snooze"; readonly wakesIn: string }
   | { readonly kind: "wake" }
   | { readonly kind: "markUnread" }
+  | { readonly kind: "retry" }
   | { readonly kind: "archive" }
   | { readonly kind: "delete" };
 
 const change = (threads: ReadonlyArray<Thread>, id: string, patch: Partial<Thread>) =>
   threads.map((thread) => (thread.id === id ? { ...thread, ...patch } : thread));
 
+/** WM-07: "Try again" starts a new Run in the thread of the Run that ended. The Park goes. */
+export const retried = (thread: Thread): Thread => ({
+  ...thread,
+  activity: "working",
+  shelf: "active",
+  time: "now",
+  unread: false,
+  run: thread.run && {
+    workflow: thread.run.workflow,
+    trigger: "Try again",
+    item: thread.run.item,
+    state: "working",
+    outcome: "Trying again",
+    personTookPart: thread.run.personTookPart,
+  },
+});
+
 export const applyThreadAction = (threads: ReadonlyArray<Thread>, id: string, action: ThreadAction) => {
+  if (action.kind === "retry") return threads.map((thread) => (thread.id === id ? retried(thread) : thread));
   if (action.kind === "pin") return change(threads, id, { shelf: "pinned" });
   if (action.kind === "settle") return change(threads, id, { shelf: "settled", unread: false });
   if (action.kind === "snooze") return change(threads, id, { shelf: "snoozed", time: action.wakesIn });

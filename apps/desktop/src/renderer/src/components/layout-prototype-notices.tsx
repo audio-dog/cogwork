@@ -33,6 +33,7 @@ import {
   UnresponsiveStopLine,
 } from "./layout-prototype-notices-status-lines";
 import { pendingQuestions } from "./layout-prototype-pending";
+import { isPark, runStatusOf } from "./layout-prototype-runs-data";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 
 // ---------------------------------------------------------------------------------------------
@@ -70,6 +71,22 @@ const runIsActive = (state: RunState) => state === "working" || state === "waiti
  * a status line of t3code. An active Run has a Stop. The banner of an ended Run has no text about a
  * later message: the maintainer cut helper text.
  */
+/** WM-46: the banner of a Park has its cause and "Try again". Settle of the thread is the dismiss (WR-Q6). */
+function ParkActions() {
+  const { actions, meta } = usePrototype();
+  if (!isPark(meta.thread)) return null;
+  return (
+    <>
+      <span aria-hidden>·</span>
+      <span>{meta.thread.run?.parkCause}</span>
+      <span aria-hidden>·</span>
+      <InlineButton onClick={() => actions.actOnThread(meta.thread.id, { kind: "retry" })}>
+        Try again
+      </InlineButton>
+    </>
+  );
+}
+
 export function RunBanner() {
   const { meta } = usePrototype();
   const editor = useWorkflowEditor();
@@ -94,10 +111,8 @@ export function RunBanner() {
             <span className="ms-0.5 text-muted-foreground/80">{run.trigger}</span>
           </span>
           <span className="ms-1.5 flex shrink-0 items-baseline gap-2.5">
-            <span className="flex items-center gap-1 self-center">
-              {run.state === "working" && <Spinner />}
-              {runStateLabel[run.state]}
-            </span>
+            <span>{runStatusOf(meta.thread).bannerLabel}</span>
+            <ParkActions />
             {runIsActive(run.state) && (
               <>
                 <span aria-hidden>·</span>

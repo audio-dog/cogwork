@@ -44,7 +44,7 @@ test("Each layout variant shows the threads, the Runs and the Workflows with no 
   await window.getByRole("button", { name: /Needs you/ }).click();
   await settle(window);
   await capture("B-needs-you");
-  await window.getByRole("button", { name: "Triage" }).click();
+  await window.getByRole("button", { name: "Triage", exact: true }).click();
   await settle(window);
   await capture("B-workflows");
 

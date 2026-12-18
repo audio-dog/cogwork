@@ -79,7 +79,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
       openThread: (id) => {
         setHome(false);
         setThreadId(id);
-        if (surface === "workflows") return showSurface("chat");
+        if (surface === "workflows" || surface === "needs-you") return showSurface("chat");
       },
       showSurface,
       togglePanel: () => setPanelOpen((open) => !open),

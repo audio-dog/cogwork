@@ -19,6 +19,14 @@ export interface RunRecord {
   readonly outcome: string;
   /** CM-A3: a person sent a message in the thread of the Run, or pinned it. */
   readonly personTookPart: boolean;
+  /** WM-41: the Run ended with a failed result of the agent. Its `state` is "failed". */
+  readonly notDone?: true;
+  /** WM-06: a plan waits for the person. Its `state` is "waiting". */
+  readonly planReady?: true;
+  /** WM-46: the cause of the Park. A Run that ended and has no cause is not a Park. */
+  readonly parkCause?: string;
+  /** NW-22: why the Work item waits in the queue. */
+  readonly waitReason?: string;
 }
 
 export interface ThreadParent {
@@ -333,6 +341,7 @@ export const threads: ReadonlyArray<Thread> = [
       state: "cancelled",
       outcome: "Stopped by you",
       personTookPart: false,
+      parkCause: "You stopped the Run",
     },
   },
   {
@@ -353,6 +362,7 @@ export const threads: ReadonlyArray<Thread> = [
       state: "queued",
       outcome: "1st in queue",
       personTookPart: false,
+      waitReason: "Claude is signed out",
     },
   },
   {
@@ -373,6 +383,7 @@ export const threads: ReadonlyArray<Thread> = [
       state: "queued",
       outcome: "2nd in queue",
       personTookPart: false,
+      waitReason: "Claude is signed out",
     },
   },
   {
@@ -393,6 +404,7 @@ export const threads: ReadonlyArray<Thread> = [
       state: "failed",
       outcome: "Failed after 3 restarts",
       personTookPart: false,
+      parkCause: "The Harness stopped 3 times",
     },
   },
   {

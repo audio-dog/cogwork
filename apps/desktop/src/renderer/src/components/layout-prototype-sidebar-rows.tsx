@@ -11,7 +11,9 @@ import {
   RiAlarmLine,
   RiArrowLeftRightLine,
   RiCheckboxCircleLine,
+  RiCloseCircleLine,
   RiErrorWarningLine,
+  RiFileListLine,
   RiFlashlightLine,
   RiGitBranchLine,
   RiLoader2Line,
@@ -60,6 +62,22 @@ function RowStatus({ thread, zone }: { thread: Thread; zone: Zone }) {
       <span className={cn(statusClassName, "text-warning-foreground")}>
         <RiStopCircleLine />
         Stopped
+      </span>
+    );
+  }
+  if (thread.run?.notDone) {
+    return (
+      <span className={cn(statusClassName, "text-warning-foreground")}>
+        <RiCloseCircleLine />
+        Not done
+      </span>
+    );
+  }
+  if (thread.run?.planReady) {
+    return (
+      <span className={cn(statusClassName, "text-warning-foreground")}>
+        <RiFileListLine />
+        Plan
       </span>
     );
   }
