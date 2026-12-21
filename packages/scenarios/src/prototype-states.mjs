@@ -78,6 +78,13 @@ export const prototypeStatesScenario = ({ title, viewport, ready, states }) =>
     // second window takes that focus at any moment.
     const devtools = await window.context().newCDPSession(window);
     await devtools.send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    // A prototype reads the platform: a row for font smoothing and the ⌘ key show only on macOS.
+    // The maintainer accepted the prototypes on macOS, so a picture shows that form on each machine.
+    const userAgent = await window.evaluate(() => navigator.userAgent);
+    await devtools.send("Emulation.setUserAgentOverride", {
+      userAgent: userAgent.replace(/\([^)]*\)/, "(Macintosh; Intel Mac OS X 10_15_7)"),
+      platform: "MacIntel",
+    });
     const errors = [];
     window.on("pageerror", (error) => errors.push(error.message));
     window.on("console", (message) => {
