@@ -72,7 +72,8 @@ the base, and places it in the stack of the pull request below. Its input:
   force pushes the Workspace base branch.
 
 The tool refuses another person's pull request, and a pull request that is already in a different
-stack, and changes nothing. It returns a value, also on a failure:
+stack, and changes nothing. Move such a pull request with `restack-pull-request`. It returns a value,
+also on a failure:
 
 - `status: "published"` gives the pull request `number`, `url`, `base`, `stack`, and `created`.
 - `status: "failed"` gives the `step` that failed, the `reason`, and the steps that it `reached`.
@@ -96,14 +97,27 @@ the step and the reason in your summary and return your result.
 
 ## Move a pull request with `restack-pull-request`
 
-The tool moves one open pull request of the connected account. It changes the base to the base that
-you name, and places the pull request on the top of the stack of the pull request below. It takes the
-Branch lease of the pull request's branch while it acts. It writes a comment on the pull request that
-says what moved, with your `reason`. Its input is `pullRequest`, `base`, and `reason`.
+The tool moves one open pull request of the connected account, and its **line**: the open pull
+requests above it, each with the head branch of the one below as its base. It changes the base of the
+pull request to the base that you name, and places the line on the top of the stack of the pull
+request below, in the same order. It takes the Branch lease of each branch of the line while it acts.
+It writes a comment on each pull request that it moves, with your `reason`. Its input is
+`pullRequest`, `base`, and `reason`.
 
-The tool refuses another person's pull request, a base whose line holds another person's pull
-request, and a pull request that is already in a different stack. GitHub takes a pull request out of
-a stack only when it unstacks the whole stack.
+When the pull request is in a stack, name the bottom pull request of that stack. GitHub does not change
+the base of a pull request in a stack, and it takes a pull request out of a stack only when it
+unstacks the whole stack. So the tool unstacks that stack, changes the base, and adds the line again
+on the new top.
+
+The tool refuses, and changes nothing, for another person's pull request, a line or a base whose line
+holds another person's pull request, a pull request that is not the bottom of its stack, a base in the
+line itself, and a branch that is the base of two open pull requests.
+
+When the tool fails at step `unstack` with a `409` status, a different request changes the stack:
+call the tool again. When it fails after it unstacks, the line is out of every stack. Call the tool
+again with the same input: it finishes the line from what GitHub shows. When it fails at step
+`comment` or `record`, the line is in place: put the pull requests that have no comment in your
+summary.
 
 You can move your pull request at any time, also after review has started.
 
@@ -117,12 +131,10 @@ When the pull requests of the blockers are in two lines, you can join the lines 
    [Another person's pull request](#another-persons-pull-request).
 2. Choose the lower line and the upper line. The lower line stays in place.
 3. Call `restack-pull-request` for the bottom pull request of the upper line. Its base is the
-   `headBranch` of the top of the lower line.
+   `headBranch` of the top of the lower line. The tool moves the whole upper line.
 4. Read `stack-state` again. Then choose the base of your pull request.
 
-When the upper line is a GitHub stack (its `stack` is not `null`), the tool refuses at step `stack`:
-GitHub takes a pull request out of a stack only when it unstacks the whole stack. Never unstack from
-the shell. Stop, and report `stuck` with the two stacks and their tops in your summary.
+Never unstack from the shell.
 
 A moved pull request can conflict with its new base. Do not change its branch in this Run: its own
 follow-up Run integrates the base.
