@@ -12,6 +12,12 @@ import { type OpenPullRequest, type PullRequestStack, SourceControlProvider } fr
 import { WorkflowArtifactStore } from "./workflow-artifact-store";
 import { baseBranchOf } from "./worktree-settings";
 
+export const openedByAnotherPerson = (pull: OpenPullRequest, action: string) =>
+  new PublicationFailed({
+    step: "author",
+    reason: `pull request #${pull.number} was opened by ${pull.author}, not by the connected account, so the tool ${action}`,
+  });
+
 export const ownedOpenPullRequest = Effect.fn("PullRequestPublication.ownedOpenPullRequest")(function* (
   open: ReadonlyArray<OpenPullRequest>,
   number: number,
@@ -20,12 +26,7 @@ export const ownedOpenPullRequest = Effect.fn("PullRequestPublication.ownedOpenP
   if (pull === undefined) {
     return yield* new PublicationFailed({ step: "find", reason: `pull request #${number} is not open` });
   }
-  if (!pull.byConnectedAccount) {
-    return yield* new PublicationFailed({
-      step: "author",
-      reason: `pull request #${number} was opened by ${pull.author}, not by the connected account, so the tool changes nothing on it`,
-    });
-  }
+  if (!pull.byConnectedAccount) return yield* openedByAnotherPerson(pull, "changes nothing on it");
   return pull;
 });
 
@@ -54,7 +55,7 @@ export const refuseStackedRetarget = (pull: OpenPullRequest, base: string) =>
     : Effect.fail(
         new PublicationFailed({
           step: "stack",
-          reason: `pull request #${pull.number} is in stack ${pull.stack.number} on base ${pull.baseBranch}, and GitHub takes a pull request out of a stack only when it unstacks the whole stack`,
+          reason: `pull request #${pull.number} is in stack ${pull.stack.number} on base ${pull.baseBranch}, and GitHub changes the base of a pull request only outside a stack: call restack-pull-request to move it`,
         }),
       );
 
@@ -71,33 +72,48 @@ export const retarget = Effect.fn("PullRequestPublication.retarget")(function* (
   yield* reach(reached, "retarget");
 });
 
-const stackAbove = Effect.fn("PullRequestPublication.stackAbove")(function* (
+export const unstack = Effect.fn("PullRequestPublication.unstack")(function* (
   workspace: RegisteredWorkspace,
-  below: OpenPullRequest,
-  pullRequest: number,
+  stack: PullRequestStack | null,
+  reached: Reached,
+) {
+  if (stack === null) return;
+  yield* (yield* SourceControlProvider)
+    .unstack(workspace, stack.number)
+    .pipe(Effect.mapError(failedAt("unstack")));
+  yield* reach(reached, "unstack");
+});
+
+const stackLine = Effect.fn("PullRequestPublication.stackLine")(function* (
+  workspace: RegisteredWorkspace,
+  below: OpenPullRequest | undefined,
+  line: ReadonlyArray<number>,
   reached: Reached,
 ) {
   const stack = yield* (yield* SourceControlProvider)
-    .stackPullRequest(workspace, below.number, pullRequest)
+    .placeInStack(workspace, below?.number ?? null, line)
     .pipe(Effect.mapError(failedAt("stack")));
   yield* reach(reached, "stack");
   return stack;
 });
 
-export const placeAbove = (
+const standsAlone = (below: OpenPullRequest | undefined, line: ReadonlyArray<number>) =>
+  below === undefined && line.length < 2;
+
+export const placeLine = (
   workspace: RegisteredWorkspace,
   below: OpenPullRequest | undefined,
-  pullRequest: number,
+  line: ReadonlyArray<number>,
   reached: Reached,
-) => (below === undefined ? Effect.succeed(null) : stackAbove(workspace, below, pullRequest, reached));
+) => (standsAlone(below, line) ? Effect.succeed(null) : stackLine(workspace, below, line, reached));
 
-export const withWriteKey = (origin: WorkflowActionOrigin, writeKey: string) =>
+export const withWriteKey = (origin: WorkflowActionOrigin, suffix: string) =>
   WorkflowActionOrigin.make({
     item: origin.item,
     workflow: origin.workflow,
     attempt: origin.attempt,
     lineage: origin.lineage,
-    writeKey,
+    writeKey: `${origin.writeKey}:${suffix}`,
   });
 
 export const recordPublication = Effect.fn("PullRequestPublication.recordPublication")(function* (
@@ -113,7 +129,7 @@ export const recordPublication = Effect.fn("PullRequestPublication.recordPublica
         workspace: request.workspace.config.id,
         issue: WorkItemId.make(`#${pullRequest.number}`),
         url: pullRequest.url,
-        origin: withWriteKey(request.origin, `${request.origin.writeKey}:publication`),
+        origin: withWriteKey(request.origin, "publication"),
         publication,
       }),
     )

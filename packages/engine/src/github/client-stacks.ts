@@ -1,5 +1,7 @@
 import * as Effect from "effect/Effect";
+import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
+import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Schema from "effect/Schema";
 
 import { IssueTrackerError } from "../issue-tracker";
@@ -11,21 +13,71 @@ const decodeStackPullRequests = Schema.decodeUnknownEffect(
   Schema.Struct({ pull_requests: Schema.Array(Schema.Struct({ number: Schema.Finite })) }),
 );
 
-const stackRefusals = new Map([
-  [409, { retryable: true, reason: "a different request is changing the stack" }],
-  [
-    422,
-    {
-      retryable: false,
-      reason:
-        "the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
-    },
-  ],
-]);
+const concurrentChange = { retryable: true, reason: "a different request is changing the stack" };
 
-const refusedStatuses = [...stackRefusals.keys()];
+const refusals = {
+  "stack write": new Map([
+    [409, concurrentChange],
+    [
+      422,
+      {
+        retryable: false,
+        reason:
+          "the pull requests cannot form a stack, for example because the base of the upper one is not the head branch of the lower one",
+      },
+    ],
+  ]),
+  unstack: new Map([
+    [
+      200,
+      {
+        retryable: false,
+        reason: "some pull requests stay in the stack, for example because one is queued to merge",
+      },
+    ],
+    [409, concurrentChange],
+    [
+      422,
+      {
+        retryable: false,
+        reason: "no pull request of the stack can leave it, for example because each one is queued to merge",
+      },
+    ],
+  ]),
+};
+
+const refusedBy = (operation: keyof typeof refusals, status: number) => {
+  const refusal = refusals[operation].get(status);
+  if (refusal === undefined) return Effect.void;
+  return Effect.fail(
+    new IssueTrackerError({
+      reason: "unavailable",
+      retryable: refusal.retryable,
+      writeMayHaveCommitted: status < 300,
+      message: `GitHub refused the ${operation} (${status}): ${refusal.reason}`,
+    }),
+  );
+};
 
 export const make = ({ send, fetchJson }: GitHubTransport) => {
+  const sendStackRequest = Effect.fn("github.sendStackRequest")(function* <A>(
+    repo: GitHubRepoRef,
+    operation: keyof typeof refusals,
+    request: HttpClientRequest.HttpClientRequest,
+    consume: (
+      response: HttpClientResponse.HttpClientResponse,
+    ) => Effect.Effect<A, HttpClientError.HttpClientError>,
+  ) {
+    const { status, value } = yield* send(
+      repo,
+      request,
+      (response) => Effect.map(consume(response), (value) => ({ status: response.status, value })),
+      [...refusals[operation].keys()],
+    ).pipe(Effect.mapError((error) => error.error));
+    yield* refusedBy(operation, status);
+    return value;
+  });
+
   const writeStack = Effect.fn("github.writeStack")(function* (
     repo: GitHubRepoRef,
     path: string,
@@ -37,25 +89,18 @@ export const make = ({ send, fetchJson }: GitHubTransport) => {
       }),
       (error) => unavailable(error.message, false),
     );
-    const response = yield* send(
-      repo,
-      request,
-      (response) => Effect.map(response.json, (body) => ({ status: response.status, body })),
-      refusedStatuses,
-    ).pipe(Effect.mapError((error) => error.error));
-    const refusal = stackRefusals.get(response.status);
-    if (refusal) {
-      return yield* new IssueTrackerError({
-        reason: "unavailable",
-        retryable: refusal.retryable,
-        writeMayHaveCommitted: false,
-        message: `GitHub refused the stack write (${response.status}): ${refusal.reason}`,
-      });
-    }
-    const stack = yield* Effect.mapError(decodeStack(response.body), (error) =>
-      unavailable(error.message, true),
-    );
+    const body = yield* sendStackRequest(repo, "stack write", request, (response) => response.json);
+    const stack = yield* Effect.mapError(decodeStack(body), (error) => unavailable(error.message, true));
     return stack.number;
+  });
+
+  const unstack = Effect.fn("github.unstack")(function* (repo: GitHubRepoRef, stack: number) {
+    return yield* sendStackRequest(
+      repo,
+      "unstack",
+      HttpClientRequest.post(repoPath(repo, `/stacks/${stack}/unstack`)),
+      () => Effect.undefined,
+    );
   });
 
   const stackPullRequests = Effect.fn("github.stackPullRequests")(function* (
@@ -73,5 +118,6 @@ export const make = ({ send, fetchJson }: GitHubTransport) => {
       writeStack(repo, "/stacks", pullRequests),
     addToStack: (repo: GitHubRepoRef, stack: number, pullRequests: ReadonlyArray<number>) =>
       writeStack(repo, `/stacks/${stack}/add`, pullRequests),
+    unstack,
   };
 };

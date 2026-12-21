@@ -146,9 +146,9 @@ const runPublishing = Effect.fn("test.runPublishing")(
             origin,
           }),
         ),
-      stackPullRequest: (_selected, below, pullRequest) =>
-        recordWrite(`stack ${pullRequest} on ${below}`).pipe(
-          Effect.andThen(Ref.update(stacked, (current) => [...current, pullRequest])),
+      placeInStack: (_selected, below, pullRequests) =>
+        recordWrite(`stack ${pullRequests.join(",")} on ${below}`).pipe(
+          Effect.andThen(Ref.update(stacked, (current) => [...current, ...pullRequests])),
           Effect.as(7),
         ),
       openPullRequests: () =>

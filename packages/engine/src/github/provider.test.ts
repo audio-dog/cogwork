@@ -298,16 +298,30 @@ it.effect.each([
     outcome: Result.succeed(3),
   },
   {
+    case: "adds a line to the stack in one write, bottom to top",
+    below: 1441,
+    pullRequests: [1444, 1446],
+    writes: ["add 3 1444,1446"],
+    outcome: Result.succeed(3),
+  },
+  {
+    case: "creates a stack of the line when no pull request is below it",
+    below: null,
+    pullRequests: [1444, 1446],
+    writes: ["create 1444,1446"],
+    outcome: Result.succeed(7),
+  },
+  {
     case: "sends no write when the pull request is already directly above",
     below: 1440,
-    pullRequest: 1441,
+    pullRequests: [1441],
     writes: [],
     outcome: Result.succeed(3),
   },
   {
     case: "fails with the reason when the pull request is already in a different place in a stack",
     below: 1442,
-    pullRequest: 1441,
+    pullRequests: [1441],
     writes: [],
     outcome: Result.fail("Pull request #1441 is already in stack 3"),
   },
@@ -319,12 +333,12 @@ it.effect.each([
       "Pull request #1440 is not the top of its stack, and GitHub adds only above the top",
     ),
   },
-])("$case", ({ below, pullRequest = 1444, writes, outcome }) =>
+])("$case", ({ below, pullRequests = [1444], writes, outcome }) =>
   Effect.gen(function* () {
     const provider = yield* SourceControlProvider;
     const probe = yield* GitHubWriteProbe;
 
-    const result = yield* Effect.result(provider.stackPullRequest(workspace, below, pullRequest));
+    const result = yield* Effect.result(provider.placeInStack(workspace, below, pullRequests));
 
     assert.deepStrictEqual(yield* Ref.get(probe.stackWrites), writes);
     assert.deepStrictEqual(

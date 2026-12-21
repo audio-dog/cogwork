@@ -190,3 +190,27 @@ rate limit, ends the attempt with that time, and the Engine resumes the item aft
 - When "one Run at a time on a stack" can go, after the conflicts are measured.
 - How a Run that joins stacks reports the move to a person who reviews a moved pull request.
 - The time limit of an MCP Tool call in Cursor and Codex, from ADR 0044, applies to each new Tool.
+
+## Measured: how GitHub moves a stacked pull request
+
+[#1665](https://github.com/audio-dog/cogwork/issues/1665) measured these facts on 2026-12-21 with
+temporary pull requests on `audio-dog/cogwork` (#1790 to #1794, API version `2026-03-10`). They decide
+how `restack-pull-request` joins two stacks.
+
+- `PATCH /pulls/{n}` with a new `base` fails with `422` while the pull request is in a stack, at each
+  position: "Cannot change the base branch because the pull request is part of a stack."
+- No request takes one pull request out of a stack. `POST /stacks/{n}/remove` is `404`.
+  `POST /stacks/{n}/unstack` ignores a body and removes each unmerged pull request.
+- When no pull request stays, the unstack returns `204` and the stack is gone: a read of it is
+  `404`.
+- After the unstack, each pull request keeps its base. The line order stays on GitHub, in the bases.
+- `POST /stacks/{n}/add` takes several pull requests in one request and appends them in order on the
+  top. It refuses a pull request that is in a stack (`422`, "already part of a stack"). It accepted
+  a first pull request whose base was not the head of the top, so the Tool sets the base before it
+  adds, and does not rely on GitHub to check it.
+- `POST /stacks` needs two pull requests or more (`422`).
+
+So the Tool joins in this order: it unstacks the stack of the line, changes the base of the bottom
+pull request, and adds the line on the new top in one request. When a step fails, the line is out of
+every stack but keeps its bases, so a retry reads the line from GitHub and finishes it. The Tool needs
+no record of the line.

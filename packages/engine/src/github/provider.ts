@@ -39,7 +39,7 @@ import {
 } from "./client";
 import { wireCodec } from "./markers";
 import { slackReviewTemplate } from "./provider-slack-review-template";
-import { baseBranchOf, openPullRequestsOf, sameRepositoryHead, stackPullRequestOf } from "./provider-stacks";
+import { baseBranchOf, openPullRequestsOf, sameRepositoryHead, placeInStackOf } from "./provider-stacks";
 import { pullRequestBelowOf } from "./pull-request-behind-merged";
 import { githubPullRequestTriggerSourceOf } from "./pull-request-trigger-source";
 import {
@@ -418,7 +418,10 @@ const make = (
     requestBudget: Effect.fn("github.requestBudget")(function* (workspace) {
       return yield* client.requestBudget(yield* sourceControlTarget(workspace));
     }),
-    stackPullRequest: stackPullRequestOf(client),
+    placeInStack: placeInStackOf(client),
+    unstack: Effect.fn("github.unstack")(function* (workspace, stack) {
+      yield* client.unstack(yield* sourceControlTarget(workspace), stack);
+    }),
     changePullRequestBase: Effect.fn("github.changePullRequestBase")(function* (workspace, number, base) {
       yield* client.updatePullBase(yield* sourceControlTarget(workspace), number, base);
     }),
