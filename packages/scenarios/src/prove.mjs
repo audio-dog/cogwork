@@ -1,11 +1,12 @@
 // Runs one scenario on a base commit and on a head commit. It exits with 0 only when the scenario
 // fails on the base and passes on the head. See packages/scenarios/AGENTS.md.
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { buildProof, readSide } from "./proof.ts";
+import { readReport } from "./prove-reporter.mjs";
 
 const scenarios = path.resolve(import.meta.dirname, "..");
 const repository = path.resolve(scenarios, "../..");
@@ -39,14 +40,6 @@ const withCheckout = (sha, runIn) => {
     return runIn(worktree);
   } finally {
     removeWorktree(worktree);
-  }
-};
-
-const readReport = (file) => {
-  try {
-    return JSON.parse(readFileSync(file, "utf8"));
-  } catch {
-    return undefined;
   }
 };
 

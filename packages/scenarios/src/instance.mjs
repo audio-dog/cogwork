@@ -39,9 +39,10 @@ const electronBinary = () => createRequire(path.join(desktop, "package.json"))("
 /**
  * Makes the folders of one instance: a new Data folder, an empty home, and the fake Harness CLIs.
  *
+ * @param {import("./live-harness.mjs").LiveHarness} [live]
  * @returns {Promise<Instance>}
  */
-export const prepareInstance = async () => {
+export const prepareInstance = async (live) => {
   // A socket path has a limit of 103 bytes, and the temp folder of macOS uses 49 of them.
   const root = await mkdtemp("/tmp/cogwork-scenario-");
   const bin = path.join(root, "bin");
@@ -53,11 +54,19 @@ export const prepareInstance = async () => {
   // The Engine passes a Harness CLI only the variables that it allows, so the wrapper sets this one.
   await Promise.all(
     Object.entries(fakeClis).map(([name, cli]) =>
-      writeExecutable(
-        path.join(bin, name),
-        `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
-      ),
+      name === live?.cli
+        ? symlink(live.cliPath, path.join(bin, name))
+        : writeExecutable(
+            path.join(bin, name),
+            `#!/bin/sh\nFAKE_HARNESS_TURN='${turn}' exec '${process.execPath}' '${path.join(repository, cli)}' "$@"\n`,
+          ),
     ),
+  );
+  await Promise.all(
+    (live?.signIn ?? []).map(async (entry) => {
+      await mkdir(path.dirname(path.join(home, entry)), { recursive: true });
+      await symlink(path.join(live.home, entry), path.join(home, entry));
+    }),
   );
   // The Claude Code adapter of TanStack AI starts each turn with `node`.
   await symlink(process.execPath, path.join(bin, "node"));
@@ -68,7 +77,11 @@ export const prepareInstance = async () => {
     }),
   );
   const github = await makeFakeGitHub(root, home);
-  const network = await startFakeNetwork(path.join(root, "network"), { "api.github.com": github.handle });
+  const network = await startFakeNetwork(
+    path.join(root, "network"),
+    { "api.github.com": github.handle },
+    live?.hosts,
+  );
   return {
     dataFolder,
     turn,
@@ -84,6 +97,7 @@ export const prepareInstance = async () => {
       env: {
         ...display,
         ...network.environment,
+        ...live?.variables,
         GITHUB_TOKEN: github.token,
         COGWORK_HOME: dataFolder,
         COGWORK_NODE: process.execPath,
