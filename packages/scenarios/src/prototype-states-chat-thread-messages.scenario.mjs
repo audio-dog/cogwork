@@ -33,10 +33,16 @@ const click = (window, name) => button(window, name).click();
 const htmlRender = (window) => window.getByTitle("Fold states").first();
 const htmlRenderPage = (frame) => frame.contentFrame().getByText("You stopped after 41s");
 
+// `scrollIntoViewIfNeeded` does nothing when the target shows already, so the place of the target
+// in the picture depended on the moment of the call. This puts the target in the middle each time.
+const toMiddle = (target) => target.evaluate((element) => element.scrollIntoView({ block: "center" }));
+
 const showAttachments = async (window) => {
   await loadEarlierTurns(window);
-  await button(window, "Preview Image").scrollIntoViewIfNeeded();
+  const preview = button(window, "Preview Image");
+  await scrollTo(window, preview);
   await loaded(window.getByRole("img", { name: "Image", exact: true }));
+  await toMiddle(preview);
 };
 
 const openPlanActions = async (window) => {
