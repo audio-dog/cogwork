@@ -35,7 +35,7 @@
     "ticket": 1519,
     "kind": "decision",
     "system": "shared",
-    "words": "**The probes.** Three prototype commits on `patch/live-turn-cogwork-1519` (`de80b3f94`, `1176125c3`, `423fe1d0d`) hold them: the driver for the real `claude` CLI in `packages/ai-claude-code/prototype-live-turn/`, and the Codex and Cursor probe adapters with their drivers in `packages/ai-acp/prototype-live-turn/`. Drop those commits before a pull request.",
+    "words": "**The probes.** Three prototype commits on `patch/live-turn-cogwork-1519` (`de80b3f94`, `1176125c3`, `423fe1d0d`) hold them: the driver for the real `claude` CLI in `packages/ai-claude-code/prototype-live-turn/`, and the Codex and Cursor probe adapters with their drivers in `packages/ai-acp/prototype-live-turn/`. Drop those commits before a pull request. Drop also the later probe commits `12fcb07c4`, `cb08114e7` (#1520) and `f67f93739` (#1521).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875"],
     "proof": {
       "none": "a step in the TanStack AI clone, outside Cogwork"

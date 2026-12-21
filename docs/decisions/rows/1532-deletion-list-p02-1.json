@@ -358,5 +358,15 @@
     "reason": "The host adapters that `rpc.ts` builds",
     "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
     "proof": "structure-check"
+  },
+  {
+    "id": "RD-237",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credentials.ts` imports `tokenRefresh` from `granola-login.ts`, `slack-login.ts`, `notion-login.ts` and `magic-patterns-login.ts`. An engine module cannot import a CLI file. Each `tokenRefresh` uses only `HttpClient`. Thus the host gives the four functions to the layer of the Credential store through a port, as for each vendor (CS-12).",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
   }
 ]

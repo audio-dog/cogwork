@@ -265,9 +265,12 @@
       "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
       "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
     ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["AM-12", "AM-14", "DL-08", "SP-TO-144", "SP-Q328"]
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["AM-12", "AM-14", "DL-08", "SP-TO-144", "SP-Q328"],
+    "reason": "Change (2026-12-21): DL-08 removes the scan that this feature reads; Later until a decision gives it a source."
   },
   {
     "id": "MS-09",

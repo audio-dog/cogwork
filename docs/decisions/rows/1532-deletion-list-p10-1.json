@@ -302,50 +302,58 @@
   {
     "id": "RD-1026",
     "ticket": 1532,
-    "kind": "decision",
+    "kind": "finding",
     "system": "shared",
     "words": "The desktop menu | SET-11 | `main/window.ts:99` sets `autoHideMenuBar: true`, and only `main/tray.ts` builds a `Menu`. The menu is new. It reads the App commands of `packages/contracts`.",
     "reason": "Not in these folders today",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
     ],
-    "proof": "structure-check"
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
   },
   {
     "id": "RD-1027",
     "ticket": 1532,
-    "kind": "decision",
+    "kind": "finding",
     "system": "shared",
     "words": "\"Start Cogwork at login\" | NW-09 | A new setting. The main process applies it.",
     "reason": "Not in these folders today",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
     ],
-    "proof": "structure-check"
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
   },
   {
     "id": "RD-1028",
     "ticket": 1532,
-    "kind": "decision",
+    "kind": "finding",
     "system": "shared",
     "words": "The copy of the theme for the first paint | SET-23 | New. The daemon holds the theme.",
     "reason": "Not in these folders today",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
     ],
-    "proof": "structure-check"
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
   },
   {
     "id": "RD-1029",
     "ticket": 1532,
-    "kind": "decision",
+    "kind": "finding",
     "system": "shared",
     "words": "The Data folder | DF-01 to DF-07 | Built: `main/data-folder.ts` reads `DataFolder` with its `cache` group. The new locations (SS-11, SET-02, SET-12) belong to the daemon, and this file needs no change for them.",
     "reason": "Not in these folders today",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
     ],
-    "proof": "structure-check"
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
   },
   {
     "id": "RD-1030",
