@@ -1,0 +1,50 @@
+packages/decisions/src/row.ts
+  s_ac01e7c04a104e::t_60389b46e4bd94 78-80
+packages/scenarios/src/live-run.ts
+  s_ac01e7c04a104e::t_40018e7be79377 126,154
+  s_ac01e7c04a104e::t_a182d02abe6ce8 113-115,122,127-149,151-153,157-164,166-167
+  s_ac01e7c04a104e::t_7c8ec8a5277075 123,155-156,168-169,172
+  s_ac01e7c04a104e::t_b7e44d7d52c605 170-171
+  s_ac01e7c04a104e::t_f4f05777f08056 116-121,124-125,150,165
+packages/decisions/src/report-fixtures.ts
+  s_ac01e7c04a104e::t_f4f05777f08056 201,205,212-214
+  s_ac01e7c04a104e::t_c2851a807dc2d6 202-204,206-210
+packages/scenarios/src/proof.test.ts
+  s_ac01e7c04a104e::t_024826add1415b 10
+packages/decisions/src/report.test.ts
+  s_ac01e7c04a104e::t_f4f05777f08056 45
+  s_ac01e7c04a104e::t_3a0c08e96b7577 9,152
+packages/scenarios/src/proof.ts
+  s_ac01e7c04a104e::t_26190bd15c72b2 20
+packages/scenarios/src/live-run.test.ts
+  s_ac01e7c04a104e::t_995d92b8a159ae 3-11,27,118-166,169-182,184-185,193-195
+  s_ac01e7c04a104e::t_7c8ec8a5277075 167-168,183,186-192
+packages/scenarios/src/live.mjs
+  s_ac01e7c04a104e::t_2fa6954dddc594 48,50-57,59-62,82-83,90,92
+  s_ac01e7c04a104e::t_674dc01ae05a09 3,8,14-15
+  s_ac01e7c04a104e::t_7c8ec8a5277075 49,58,74-75,91
+packages/scenarios/AGENTS.md
+  s_ac01e7c04a104e::t_7c8ec8a5277075 199-210
+  s_ac01e7c04a104e::t_f614e7c54a7c2b 198,211
+packages/decisions/AGENTS.md
+  s_ac01e7c04a104e::t_7c8ec8a5277075 20-21,99
+  s_ac01e7c04a104e::t_6460d829665a15 18-19,100
+packages/scenarios/src/prove-reporter.mjs
+  s_ac01e7c04a104e::t_26190bd15c72b2 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "05aa96980f2f7d99a084631d0320b0c7cb3d5730",
+  "prompts": {},
+  "sessions": {
+    "s_ac01e7c04a104e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "093ad024-274d-4c74-a54c-d80f7de2e976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
