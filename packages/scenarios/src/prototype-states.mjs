@@ -41,6 +41,22 @@ const timeOfEachPicture = new Date(Date.UTC(2026, 11, 16, 10, 0));
 export const clockAfter = (window, seconds) =>
   window.clock.setFixedTime(new Date(timeOfEachPicture.getTime() + seconds * 1000));
 
+/**
+ * Does the acts while no timer of the window fires. A prototype starts a scripted reply with a
+ * timer, so acts that must come before the reply do not depend on the speed of the machine.
+ *
+ * @param {Window} window
+ * @param {() => Promise<void>} acts
+ */
+export const whileTimersWait = async (window, acts) => {
+  await window.clock.pauseAt(timeOfEachPicture);
+  try {
+    await acts();
+  } finally {
+    await window.clock.resume();
+  }
+};
+
 // The clock of Playwright adds a script to each frame. A prototype shows HTML of an agent in a frame
 // that permits no script, and that frame refuses the script of the clock with this console error.
 const clockScriptRefused = "Blocked script execution in 'about:srcdoc'";
