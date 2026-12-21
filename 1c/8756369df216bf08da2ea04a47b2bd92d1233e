@@ -1,0 +1,82 @@
+packages/decisions/src/proof-names.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-102
+knip.json
+  s_a45bf6de1e677e::t_d2c945e418d9d2 47-50
+packages/decisions/src/row.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-52
+package.json
+  s_a45bf6de1e677e::t_d2c945e418d9d2 23
+packages/decisions/src/github.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-161
+packages/decisions/src/commands.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-123
+packages/decisions/src/subprocess.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-38
+packages/decisions/AGENTS.md
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-208
+packages/decisions/src/row-index.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-132
+packages/decisions/src/row.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-83
+packages/decisions/package.json
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-24
+packages/decisions/vitest.config.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1
+packages/decisions/src/main.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-18
+AGENTS.md
+  s_a45bf6de1e677e::t_d2c945e418d9d2 30-44
+packages/scenarios/src/cogwork.mjs
+  s_a45bf6de1e677e::t_d2c945e418d9d2 6,16-17,40-57,62,72-77,91
+packages/decisions/src/proof-names.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-89
+packages/scenarios/src/declared-steps.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-27
+packages/decisions/src/report.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-312
+packages/scenarios/AGENTS.md
+  s_a45bf6de1e677e::t_d2c945e418d9d2 80-85
+  s_a45bf6de1e677e::t_605427c78bf930 109-111
+packages/decisions/src/commands.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-125
+packages/decisions/src/printed-view.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-105
+packages/decisions/src/report-fixtures.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-233
+packages/decisions/src/decisions-error.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-19
+packages/decisions/tsconfig.json
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-10
+packages/decisions/src/report.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-294
+packages/decisions/src/github.test.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-40
+.github/workflows/pull-request.yml
+  s_a45bf6de1e677e::t_d2c945e418d9d2 155-213
+packages/scenarios/src/declared-steps.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-24
+packages/decisions/src/finding.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-50
+packages/decisions/src/checkout.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-151
+packages/decisions/src/printed-view.ts
+  s_a45bf6de1e677e::t_d2c945e418d9d2 1-121
+pnpm-lock.yaml
+  s_a45bf6de1e677e::t_d9e6c03ece5c7a 792-819
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1c8756369df216bf08da2ea04a47b2bd92d1233e",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
