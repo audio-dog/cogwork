@@ -61,9 +61,11 @@ const placementsOf = (specFiles: ReadonlyArray<SpecFile>) => {
   );
   const inPart = new Set(placed.map(({ spec, part, id }) => `${spec} ${part} ${id}`));
   const anywhere = new Set(placed.map(({ id }) => id));
+  const inRowsPart = new Set(placed.flatMap(({ part, id }) => (part === "rows" ? [id] : [])));
   return {
     has: (spec: SpecName, part: string, id: string) => inPart.has(`${spec} ${part} ${id}`),
     hasAnywhere: (id: string) => anywhere.has(id),
+    hasInRowsPart: (id: string) => inRowsPart.has(id),
   };
 };
 
@@ -176,23 +178,26 @@ const isWordsOrLayout = (row: Row) => Row.guards["prototype-item"](row) && !isBe
 
 const needsListing = Row.isAnyOf(["decision", "inference", "finding", "prototype-item", "assumption"]);
 
-const specStageFlags = (index: RowIndex) => [
-  flag(
-    "unlisted",
-    (row) => needsListing(row) && index.listedBy(row.id).length === 0,
-    "no feature has it in `bears`",
-  ),
-  flag(
-    "prototype-line",
-    (row) => isBehaviourOrState(row) && !index.isCited(row.id),
-    "no acceptance line has it in `cites`",
-  ),
-  flag(
-    "assumption",
-    (row) => Row.guards.assumption(row) && row.state === "open",
-    "the maintainer did not accept or reject it",
-  ),
-];
+const specStageFlags = ({ index, specFiles }: Evidence) => {
+  const placements = placementsOf(specFiles);
+  return [
+    flag(
+      "unlisted",
+      (row) => needsListing(row) && index.listedBy(row.id).length === 0 && !placements.hasInRowsPart(row.id),
+      "no feature has it in `bears`, and no `rows` part names it",
+    ),
+    flag(
+      "prototype-line",
+      (row) => isBehaviourOrState(row) && !index.isCited(row.id),
+      "no acceptance line has it in `cites`",
+    ),
+    flag(
+      "assumption",
+      (row) => Row.guards.assumption(row) && row.state === "open",
+      "the maintainer did not accept or reject it",
+    ),
+  ];
+};
 
 const pictureFlag = (results: ReadonlyArray<Result>) => {
   const agreed = new Set(
@@ -290,7 +295,7 @@ export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) 
   const chain = makeChain(evidence);
   const finders = [
     chain.gapToProof,
-    ...specStageFlags(index),
+    ...specStageFlags(evidence),
     pictureFlag(results),
     liveRunFlag(evidence, chain, liveRunEvidence),
   ];
@@ -304,7 +309,7 @@ export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) 
 
 export const reportSpec = (evidence: Evidence, spec: SpecName) => {
   const { index, specFiles } = evidence;
-  const finders = [makeChain(evidence).gapToSpec, ...specStageFlags(index)];
+  const finders = [makeChain(evidence).gapToSpec, ...specStageFlags(evidence)];
   return [
     ...checkRows(index),
     ...index.rows

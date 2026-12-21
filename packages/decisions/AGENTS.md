@@ -199,7 +199,7 @@ The report also shows these flags:
 
 - the data: a link to a row that does not exist, two rows with one ID, a proof that the kind does not permit;
 - a `Serves:` line with no ID, or with an ID that no row has;
-- a row that no feature has in `bears`, and that is not a `rule`;
+- a row that no feature has in `bears`, that no `rows` part names, and that is not a `rule`;
 - a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
 - an assumption that is open;

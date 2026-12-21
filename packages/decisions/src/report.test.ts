@@ -322,6 +322,17 @@ describe("the report of one spec", () => {
     expect(groupsFor(reportSpec(noAutomation, "workflows"), "AU-03")).toEqual(["spec"]);
   });
 
+  it("accepts a row that no feature lists when a `rows` part names it", () => {
+    const unlisted = completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows }));
+    const named = printChatSpec(unlisted.index, chatSpecTemplate.replace("rows JO-01", "rows CM-12, JO-01"));
+    const placed = withChange(unlisted, {
+      specFiles: unlisted.specFiles.map((file) => (file.spec === "chat" ? { ...file, text: named } : file)),
+    });
+
+    expect(groupsFor(reportSpec(placed, "chat"), "CM-12")).toEqual([]);
+    expect(groupsFor(reportSpec(placed, "workflows"), "CM-12")).toEqual([]);
+  });
+
   it("shows a row that no feature lists in the report of each spec", () => {
     const unlisted = completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows }));
 
