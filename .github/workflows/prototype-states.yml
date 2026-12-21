@@ -1,0 +1,56 @@
+name: Prototype States
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "apps/desktop/**"
+      - "packages/scenarios/**"
+      - "packages/ui/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/prototype-states.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  prototype-states:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          cache: true
+
+      # Ubuntu 24.04 does not let an unprivileged process make a user namespace, and the Chromium
+      # sandbox of Electron needs one.
+      - name: Permit the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Build the desktop app
+        run: pnpm --filter @cogwork/desktop build
+
+      - name: Run the prototype Scenarios
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1200x24" pnpm --filter @cogwork/scenarios prototype-states --shard=${{ matrix.shard }}/4
+
+      - name: Upload the pictures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: prototype-state-pictures-${{ matrix.shard }}
+          path: packages/scenarios/test-results
+          retention-days: 7

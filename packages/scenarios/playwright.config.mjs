@@ -1,5 +1,7 @@
 import { defineConfig } from "@playwright/test";
 
+const stateScenarios = "prototype-states-*.scenario.mjs";
+
 export default defineConfig({
   testDir: "src",
   testMatch: "*.scenario.mjs",
@@ -9,4 +11,8 @@ export default defineConfig({
   reporter: "list",
   timeout: 60_000,
   expect: { timeout: 15_000 },
+  projects: [
+    { name: "scenarios", testIgnore: stateScenarios },
+    { name: "prototype-states", testMatch: stateScenarios },
+  ],
 });

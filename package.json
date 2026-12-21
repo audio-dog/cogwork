@@ -18,6 +18,7 @@
     "scenarios": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios scenarios",
     "scenarios:open": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios open",
     "scenarios:prove": "pnpm --filter @cogwork/scenarios prove",
+    "scenarios:states": "pnpm --filter @cogwork/desktop build && pnpm --filter @cogwork/scenarios prototype-states",
     "vendor": "node scripts/vendor.mjs",
     "setup-worktree": "node scripts/setup-worktree.mjs"
   },

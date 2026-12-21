@@ -77,7 +77,9 @@ export const prepareInstance = async () => {
     launch: {
       executablePath: electronBinary(),
       // An empty home has no login keychain on macOS. Playwright gives its own Chromium this switch.
-      args: [desktop, "--use-mock-keychain"],
+      // With a trackpad, macOS draws a scroll bar over the content, and the content is then wider
+      // than with a mouse and than on Linux. `-AppleShowScrollBars Always` gives one width.
+      args: [desktop, "--use-mock-keychain", "-AppleShowScrollBars", "Always"],
       cwd: desktop,
       env: {
         ...display,
@@ -91,6 +93,8 @@ export const prepareInstance = async () => {
         // `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the
         // Data folder. The test suites of Git and Cargo give each test its own `HOME` for the same reason.
         HOME: home,
+        // The app shows a time in the time zone of the machine, and a picture must not depend on it.
+        TZ: "UTC",
         PATH: [bin, "/usr/bin", "/bin", "/usr/sbin", "/sbin"].join(":"),
       },
     },
