@@ -1,0 +1,63 @@
+[
+  {
+    "id": "MO-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model favourites (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-284",
+      "SP-HA-312",
+      "SP-HA-149",
+      "SP-HA-152",
+      "SP-HA-153",
+      "SP-HA-157",
+      "SP-HA-158",
+      "SP-HA-300"
+    ]
+  },
+  {
+    "id": "MO-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A mode that is not available shows the cause (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-01", "SP-15", "SP-16", "PO-04"]
+  },
+  {
+    "id": "MO-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Effort as a label or as bars (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["MO-03", "CA-08", "LP-280", "SP-AP-56", "SP-AP-237"]
+  },
+  {
+    "id": "MO-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"New\" badge; a group for older models (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  }
+]

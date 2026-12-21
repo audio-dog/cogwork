@@ -1,0 +1,248 @@
+[
+  {
+    "id": "CO-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Rich text composer (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-CH-1", "SP-CH-2"]
+  },
+  {
+    "id": "CO-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Message limit; a large paste becomes a text file",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-33"]
+  },
+  {
+    "id": "CO-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Attach files and images",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-21", "LP-232", "LP-286"]
+  },
+  {
+    "id": "CO-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Attach a folder by its path",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "File mention (`@` path)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-289"]
+  },
+  {
+    "id": "CO-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread reference (`@` thread)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-A5", "LP-252", "LP-291"]
+  },
+  {
+    "id": "CO-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Project reference (`@` Project)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model mention (`@opus`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["HA-03"]
+  },
+  {
+    "id": "CO-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull request reference (`#`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Slash commands",
+    "reason": "`/model`, `/side`, `/btw`, `/clear`, and Harness commands",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-A1", "PH-42", "SK-04", "LP-289", "HI-55"]
+  },
+  {
+    "id": "CO-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Skills menu (`$`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DL-08", "SK-04", "LP-253", "LP-289", "SK-07"]
+  },
+  {
+    "id": "CO-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Context chips",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-233", "LP-290", "SP-D10"]
+  },
+  {
+    "id": "CO-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Quote selected text of a reply (Cite)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-239", "LP-290"]
+  },
+  {
+    "id": "CO-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Recall sent prompts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-289"]
+  },
+  {
+    "id": "CO-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Suggested next prompt",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Prompt stash",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Dictation",
+    "reason": "Voice",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Preview of an attached file",
+    "reason": "File kinds as DI-07a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DI-07a"]
+  }
+]

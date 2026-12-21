@@ -1,0 +1,268 @@
+[
+  {
+    "id": "MO-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model picker",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "HA-03",
+      "HA-14",
+      "PH-05",
+      "LP-280",
+      "LP-284",
+      "SP-PR-22",
+      "SP-PR-23",
+      "SP-TH-124",
+      "SP-TH-12",
+      "SP-TH-13",
+      "SP-TH-14",
+      "SP-TH-15",
+      "SP-Q409"
+    ]
+  },
+  {
+    "id": "MO-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Change the Harness in a thread",
+    "reason": "Portable handoff. ADR to write",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-01", "PH-05", "PH-10", "PH-11", "PH-60", "PH-61", "FS-D3", "HA-10", "PH-70"]
+  },
+  {
+    "id": "MO-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reasoning effort",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CA-08", "MO-15", "LP-280", "LP-284", "SP-KB-111", "SP-MP-43", "SP-MP-29"]
+  },
+  {
+    "id": "MO-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Speed and the other options of a model",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-03", "SP-MP-42"]
+  },
+  {
+    "id": "MO-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Permission mode for a thread",
+    "reason": "#1689 decides how the four modes work",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SP-02",
+      "SP-03",
+      "SP-04",
+      "SP-14",
+      "SP-15",
+      "SP-16",
+      "SP-A1",
+      "AM-03",
+      "LP-285",
+      "SP-A4",
+      "SP-A5",
+      "AM-12",
+      "PO-04",
+      "PO-22"
+    ]
+  },
+  {
+    "id": "MO-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default permission mode (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SP-03",
+      "AM-03",
+      "SET-21",
+      "SP-TH-16",
+      "SP-TH-17",
+      "SP-TH-19",
+      "SP-TH-20",
+      "SP-TH-21",
+      "SP-TH-22",
+      "AM-12"
+    ]
+  },
+  {
+    "id": "MO-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Remembered defaults",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-PR-23", "SP-TH-119", "SP-TH-13", "SP-TH-14"]
+  },
+  {
+    "id": "MO-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom models",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-06",
+      "HA-04",
+      "PH-34",
+      "SP-HA-312",
+      "SP-HA-150",
+      "SP-HA-161",
+      "SP-HA-169",
+      "SP-HA-170",
+      "SP-HA-171",
+      "SP-HA-172",
+      "SP-HA-173",
+      "SP-HA-174",
+      "SP-HA-175",
+      "SP-HA-176",
+      "SP-HA-177",
+      "SP-HA-178",
+      "SP-HA-179",
+      "SP-HA-180",
+      "SP-HA-181",
+      "SP-HA-182",
+      "SP-HA-300",
+      "SP-MP-62"
+    ]
+  },
+  {
+    "id": "MO-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Hide and order models (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-06",
+      "HA-04",
+      "SP-HA-312",
+      "SP-HA-145",
+      "SP-HA-146",
+      "SP-HA-147",
+      "SP-HA-148",
+      "SP-HA-149",
+      "SP-HA-151",
+      "SP-HA-152",
+      "SP-HA-154",
+      "SP-HA-155",
+      "SP-HA-156",
+      "SP-HA-159",
+      "SP-HA-160",
+      "SP-HA-162",
+      "SP-HA-163",
+      "SP-HA-164",
+      "SP-HA-165",
+      "SP-HA-166",
+      "SP-HA-167",
+      "SP-HA-168",
+      "SP-HA-300",
+      "SP-MP-62"
+    ]
+  },
+  {
+    "id": "MO-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Context window meter",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-10", "PH-34", "LP-293"]
+  },
+  {
+    "id": "MO-11a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Harness writes titles, branch names, commit and pull request text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "DL-01",
+      "GC-14",
+      "GC-61",
+      "SP-SC-61",
+      "SP-SC-62",
+      "SP-SC-63",
+      "SP-SC-67",
+      "SP-SC-70",
+      "SP-SC-72",
+      "SP-SC-73",
+      "SP-SC-74",
+      "SP-TH-121",
+      "SP-TH-67",
+      "SP-TH-68",
+      "SP-TH-69"
+    ]
+  },
+  {
+    "id": "MO-11b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A \"text generator\" API writes them",
+    "reason": "Model provider API",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": ["DL-01"]
+  }
+]

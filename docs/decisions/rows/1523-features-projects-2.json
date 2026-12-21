@@ -1,0 +1,194 @@
+[
+  {
+    "id": "PJ-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings for the machine and for one Project",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-02",
+      "SET-04",
+      "SET-06",
+      "SP-FR-67",
+      "SP-FR-68",
+      "SP-FR-69",
+      "SP-FR-70",
+      "SP-FR-71",
+      "SP-FR-72",
+      "SP-FR-73",
+      "SP-FR-74",
+      "SP-FR-75",
+      "SP-FR-111",
+      "SP-FR-197",
+      "SP-PR-21",
+      "SP-PR-22",
+      "SP-PR-24",
+      "SP-SC-2",
+      "SP-WT-2",
+      "SP-TH-123",
+      "SP-TH-13",
+      "SP-TH-23",
+      "SET-19",
+      "SET-20"
+    ]
+  },
+  {
+    "id": "PJ-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Harness on or off for one Project (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-06", "HA-04", "SP-HA-277"]
+  },
+  {
+    "id": "PJ-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Import Projects and conversations",
+    "reason": "From Claude Code and Codex history",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-A4", "FS-A4", "SP-PR-3", "SP-PR-4"]
+  },
+  {
+    "id": "PJ-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Remove a Project (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PM-12",
+      "SP-PR-26",
+      "SP-PR-190",
+      "SP-PR-191",
+      "SP-PR-192",
+      "SP-PR-193",
+      "SP-PR-194",
+      "SP-PR-195",
+      "SP-PR-196",
+      "SP-PR-197",
+      "SP-PR-198",
+      "SP-PR-279"
+    ]
+  },
+  {
+    "id": "PJ-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Rename a Project (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-11", "SP-PR-2", "SP-PR-8", "SP-PR-9", "SP-PR-257"]
+  },
+  {
+    "id": "PJ-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Group equal Repositories from different machines (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "PJ-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Project order (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-GE-17", "SP-GE-18"]
+  },
+  {
+    "id": "PJ-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Fallback model (N) (+)",
+    "reason": "See the index, \"Fallback model\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "HA-03",
+      "HA-22",
+      "HA-23",
+      "HA-25",
+      "HA-29",
+      "HA-30",
+      "PH-04",
+      "FS-D4",
+      "LP-268",
+      "SP-TH-120",
+      "SP-TH-26",
+      "SP-TH-27",
+      "SP-TH-28",
+      "SL-17",
+      "HA-26"
+    ]
+  },
+  {
+    "id": "PJ-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings for new and cloned Projects (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-TH-7", "SP-TH-8", "SP-TH-9", "SP-TH-10", "SP-TH-11"]
+  },
+  {
+    "id": "PJ-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Add a Project to a second machine (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  }
+]

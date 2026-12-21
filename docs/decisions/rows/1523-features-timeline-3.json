@@ -1,0 +1,62 @@
+[
+  {
+    "id": "BR-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New-tab page with local servers and recent URLs (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Page dialogs, HTTP sign-in, file chooser, downloads (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Agent cursor on the page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More browser Tools for the agent (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["TO-11"]
+  }
+]

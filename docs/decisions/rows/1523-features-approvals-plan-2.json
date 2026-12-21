@@ -1,0 +1,70 @@
+[
+  {
+    "id": "PL-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Plan mode: the agent makes a plan and does not edit",
+    "reason": "Only an agent Tool or a Workflow step sets it",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-50", "HI-51", "FS-D6"]
+  },
+  {
+    "id": "PL-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Plan card: expand, copy, download, save, quote",
+    "reason": "Also shows when Claude calls its exit-plan tool",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-52", "LP-240"]
+  },
+  {
+    "id": "PL-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Plan Ready\" status on the thread row",
+    "reason": "Only for a thread in plan mode",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-52"]
+  },
+  {
+    "id": "PL-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Task list of the agent in the thread details",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-70", "TH-24", "LP-293"]
+  },
+  {
+    "id": "PL-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "An agent or a Workflow step starts a thread in plan mode (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-50", "SP-14", "WM-06", "TO-11", "FS-D6", "SL-16"]
+  }
+]

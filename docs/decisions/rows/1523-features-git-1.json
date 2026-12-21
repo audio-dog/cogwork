@@ -1,0 +1,257 @@
+[
+  {
+    "id": "GI-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Workspace mode for each thread: Local or New worktree",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PM-28",
+      "GC-01",
+      "GC-06",
+      "GC-19",
+      "PF-05",
+      "SP-PR-24",
+      "SP-PR-25",
+      "SP-TH-23",
+      "SP-TH-24",
+      "GC-13",
+      "GC-02"
+    ]
+  },
+  {
+    "id": "GI-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Branch picker and base branch picker",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-13", "GC-60", "GC-A1"]
+  },
+  {
+    "id": "GI-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"New thread on (branch)\"; previous worktree shortcut",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-03", "GC-05"]
+  },
+  {
+    "id": "GI-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Branch naming rules (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-R1",
+      "GC-14",
+      "SP-WT-11",
+      "SP-WT-12",
+      "SP-WT-13",
+      "SP-WT-14",
+      "SP-WT-15",
+      "SP-WT-16",
+      "SP-WT-18",
+      "SP-WT-19",
+      "SP-WT-83",
+      "SP-WT-101"
+    ]
+  },
+  {
+    "id": "GI-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Git actions: commit, push, open a pull request",
+    "reason": "For each Repository",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-D1",
+      "GC-60",
+      "GC-61",
+      "GC-62",
+      "GC-63",
+      "SP-SC-12",
+      "SP-SC-13",
+      "SP-SC-14",
+      "SP-SC-15",
+      "SP-SC-16",
+      "PM-24"
+    ]
+  },
+  {
+    "id": "GI-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Initialize Git",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-60", "GC-A1", "SP-SC-12", "SP-SC-13", "SP-SC-14"]
+  },
+  {
+    "id": "GI-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Worktree setup card",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-06", "GC-17", "NW-06", "LP-242", "SP-07"]
+  },
+  {
+    "id": "GI-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Worktree settings",
+    "reason": "Fast checkout is Labs: Later",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-R3",
+      "GC-10",
+      "GC-31",
+      "PF-05",
+      "SP-WT-3",
+      "SP-WT-4",
+      "SP-WT-5",
+      "SP-WT-8",
+      "SP-WT-9",
+      "SP-WT-10",
+      "SP-WT-82",
+      "SP-WT-80"
+    ]
+  },
+  {
+    "id": "GI-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Worktree cleanup",
+    "reason": "Change (2026-12-16): **The cleanup override of a Project (GC-31) is in the app only (PF-06).** A pull must not delete worktree folders.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7784809753"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "GC-30",
+      "GC-31",
+      "GC-32",
+      "GC-34",
+      "PF-06",
+      "SP-WT-86",
+      "SP-WT-88",
+      "SP-WT-25",
+      "SP-WT-26",
+      "SP-WT-28",
+      "SP-WT-29",
+      "SP-WT-30",
+      "SP-WT-31",
+      "SP-WT-32",
+      "SP-WT-33",
+      "SP-WT-34",
+      "SP-WT-35",
+      "SP-WT-36",
+      "SP-WT-37",
+      "SP-WT-38",
+      "SP-WT-39",
+      "SP-WT-40",
+      "SP-WT-41",
+      "SP-WT-42",
+      "SP-WT-43",
+      "SP-WT-44",
+      "SP-WT-45",
+      "SP-WT-46",
+      "SP-WT-47",
+      "SP-WT-48",
+      "SP-WT-49",
+      "SP-WT-50",
+      "SP-WT-51",
+      "SP-WT-52",
+      "SP-WT-53",
+      "GC-33"
+    ]
+  },
+  {
+    "id": "GI-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom worktree commands in the settings file",
+    "reason": "Changed to In. Uses the offer rule of PJ-09 Change (2026-12-16): A custom worktree command is off until a person turns it on, and the \"on\" state is for its exact text. Only a `create` command that is off stops the worktree folder. A `remove` command that is off is left out, and Cogwork removes the worktrees itself, as t3code does (read in source, `TaskFolders.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7784809753"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PJ-09",
+      "FS-D2",
+      "AM-07",
+      "WM-53",
+      "GC-06",
+      "GC-17",
+      "NW-06",
+      "PF-05",
+      "PF-11",
+      "PF-12",
+      "PF-13",
+      "PF-14",
+      "PF-15",
+      "PF-18",
+      "SP-PR-151",
+      "SP-PR-152",
+      "SP-PR-155",
+      "SP-PR-157",
+      "SP-PR-158",
+      "SP-PR-159",
+      "SP-PR-160",
+      "SP-PR-161",
+      "SP-PR-162",
+      "SP-PR-163",
+      "SP-PR-170",
+      "SP-PR-171",
+      "SP-PR-172",
+      "SP-PR-173",
+      "SP-D17"
+    ]
+  }
+]

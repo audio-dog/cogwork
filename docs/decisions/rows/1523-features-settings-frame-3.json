@@ -1,0 +1,52 @@
+[
+  {
+    "id": "XX-5",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Move threads from version 1 of t3code (N)",
+    "reason": "Only t3code has a version 1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Never"
+    },
+    "answer": "Never",
+    "bears": []
+  },
+  {
+    "id": "XX-6",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open source licences page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "XX-7",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Star us on GitHub\" prompt (N)",
+    "reason": "Marketing",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Never"
+    },
+    "answer": "Never",
+    "bears": []
+  }
+]

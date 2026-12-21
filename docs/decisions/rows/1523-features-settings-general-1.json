@@ -1,0 +1,158 @@
+[
+  {
+    "id": "ST-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Display options (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-01",
+      "SP-AP-34",
+      "SP-AP-35",
+      "SP-AP-36",
+      "SP-AP-51",
+      "SP-AP-52",
+      "SP-AP-57",
+      "SP-AP-58",
+      "SP-AP-59",
+      "SP-AP-60",
+      "SP-AP-61",
+      "SP-AP-62",
+      "SP-AP-63",
+      "SP-CH-4",
+      "SP-GE-12"
+    ]
+  },
+  {
+    "id": "ST-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Chat options (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01", "SP-CH-9", "SP-CH-10", "SP-CH-11"]
+  },
+  {
+    "id": "ST-14a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Update button for the Harness CLIs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-HA-45", "SP-HA-69", "SP-HA-212", "SP-HA-213", "SP-HA-13", "SP-HA-301"]
+  },
+  {
+    "id": "ST-26",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Interface options (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-01",
+      "SP-AP-25",
+      "SP-AP-26",
+      "SP-AP-27",
+      "SP-AP-28",
+      "SP-AP-29",
+      "SP-AP-30",
+      "SP-AP-31",
+      "SP-AP-33",
+      "SP-AP-155"
+    ]
+  },
+  {
+    "id": "ST-28",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Response streaming mode (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-53", "SP-TH-76", "SP-TH-77"]
+  },
+  {
+    "id": "NO-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "System notifications",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-12", "TO-A6", "WM-51", "SP-GE-14", "SP-GE-15", "SL-37", "SL-24"]
+  },
+  {
+    "id": "NO-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Count on the app icon",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "NO-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mobile push",
+    "reason": "Mobile",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "NO-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Toast in the app for a different thread (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01", "SP-GE-16"]
+  }
+]

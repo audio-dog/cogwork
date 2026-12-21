@@ -1,0 +1,156 @@
+[
+  {
+    "id": "PS-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "ACP Registry; local ACP command",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["CU-02", "CS-02", "FS-R4"]
+  },
+  {
+    "id": "PS-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Other providers",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["DL-01", "FS-R4"]
+  },
+  {
+    "id": "PS-10a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Claude Code: auto-compact threshold, idle compaction",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "HI-55",
+      "HE-14",
+      "SP-HA-199",
+      "SP-HA-209",
+      "SP-HA-210",
+      "SP-HA-211",
+      "SP-HA-311",
+      "SP-HA-126",
+      "SP-HA-127",
+      "SP-HA-128",
+      "SP-HA-129",
+      "SP-HA-293",
+      "SP-Q410"
+    ]
+  },
+  {
+    "id": "PS-10b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Claude Code: `--chrome`, OpenRouter",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["HA-A1", "DL-17"]
+  },
+  {
+    "id": "PS-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Codex options",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["CX-03"]
+  },
+  {
+    "id": "PS-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Cursor: MCP servers and plugins from `~/.cursor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DA-09", "MS-05", "SP-05", "AM-14"]
+  },
+  {
+    "id": "PS-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Add provider\" from the model picker (N)",
+    "reason": "With PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-01"]
+  },
+  {
+    "id": "PS-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Version notice (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PS-07",
+      "ST-14a",
+      "SP-HA-23",
+      "SP-HA-24",
+      "SP-HA-41",
+      "SP-HA-42",
+      "SP-HA-43",
+      "SP-HA-55",
+      "SP-HA-56",
+      "SP-HA-301",
+      "SP-HA-286"
+    ]
+  },
+  {
+    "id": "PS-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Controls of the other providers (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["DL-01", "FS-R4"]
+  }
+]

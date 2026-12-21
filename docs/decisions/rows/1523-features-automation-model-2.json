@@ -1,0 +1,121 @@
+[
+  {
+    "id": "AU-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Daemon and Project commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CS-06"]
+  },
+  {
+    "id": "AU-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Tools that control the app (T)",
+    "reason": "The Tool rule",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-01", "TO-03", "TO-09", "TO-11", "WM-35", "FS-R2", "AM-03"]
+  },
+  {
+    "id": "AU-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "An agent drafts a bug report (+)",
+    "reason": "For Cogwork, not for t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A5"]
+  },
+  {
+    "id": "AU-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Daemon with no window; keep awake (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CS-06", "SP-GE-28", "SP-GE-29", "SP-Q107"]
+  },
+  {
+    "id": "AU-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Structured output from a thread (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-05", "TO-08", "TO-11", "TO-50", "WM-34", "TO-A1"]
+  },
+  {
+    "id": "AU-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Force stop from an outside client (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Other CLI commands (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Days that Cogwork keeps the conversation of the thread of a Run (S) (+)",
+    "reason": "SS-02, SET-22 of #1709. For the machine only. The default is 30, and \"never\" is a value",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-22", "SS-02", "SS-22"]
+  }
+]

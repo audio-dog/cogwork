@@ -1,0 +1,214 @@
+[
+  {
+    "id": "TH-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-2", "LP-16", "LP-56", "LP-114", "LP-115", "LP-116", "LP-117", "PM-28", "SP-03"]
+  },
+  {
+    "id": "TH-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread without a Project (scratch folder)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-41", "PM-13", "LP-117", "LP-118", "LP-119", "GC-01", "PM-16"]
+  },
+  {
+    "id": "TH-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Turn a scratch thread into a Project",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-41", "PM-14", "LP-83", "PM-05"]
+  },
+  {
+    "id": "TH-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send, then open a new draft with the same settings",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TH-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Same prompt to many models, one thread each",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["HA-03"]
+  },
+  {
+    "id": "TH-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Move a thread to a different Project",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["LP-89", "PM-04"]
+  },
+  {
+    "id": "TH-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Recovery when the folder of a thread is gone",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-09", "GC-12", "GC-16"]
+  },
+  {
+    "id": "TH-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sidebar sections: Pinned, Active, Working, Snoozed, Settled",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "CM-40",
+      "CM-21",
+      "LP-31",
+      "LP-32",
+      "LP-34",
+      "LP-35",
+      "LP-36",
+      "LP-47",
+      "LP-55",
+      "LP-D5",
+      "HI-04"
+    ]
+  },
+  {
+    "id": "TH-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Resize or hide the sidebar",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-07", "LP-4", "LP-5", "LP-7"]
+  },
+  {
+    "id": "TH-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pin and reorder threads",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-40", "CM-21", "LP-32", "LP-48", "LP-73", "LP-76", "SS-40"]
+  },
+  {
+    "id": "TH-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Undo for 5 seconds after a sidebar action",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["WM-46", "NW-05", "LP-91", "LP-92", "LP-93", "LP-94", "LP-95", "WR-47", "WR-70", "SS-A5"]
+  },
+  {
+    "id": "TH-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Rename a thread; make a new title with a model",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-21", "SS-40", "LP-57", "LP-79", "LP-80", "LP-292", "SP-KB-111", "SP-TH-68", "SP-TH-73"]
+  },
+  {
+    "id": "TH-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Working section",
+    "reason": "Not beta in t3code now",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-40", "LP-33", "LP-34", "LP-37", "SP-GE-19", "HI-04"]
+  },
+  {
+    "id": "TH-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Group threads in folders for each Project",
+    "reason": "A choice of the person, not a Labs setting (#1535 LP-165).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-17",
+      "LP-38",
+      "LP-40",
+      "LP-41",
+      "LP-42",
+      "LP-43",
+      "LP-46",
+      "LP-50",
+      "LP-51",
+      "LP-165",
+      "LP-Q1"
+    ]
+  }
+]

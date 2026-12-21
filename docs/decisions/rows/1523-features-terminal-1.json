@@ -1,0 +1,173 @@
+[
+  {
+    "id": "TE-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal drawer for each thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-A3", "GC-06", "TH-25", "TH-27"]
+  },
+  {
+    "id": "TE-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Scrollback that stays",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A terminal as a panel tab",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TH-25", "LP-148", "LP-153"]
+  },
+  {
+    "id": "TE-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal text as context",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Links in the terminal",
+    "reason": "A URL opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "TE-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running dev servers",
+    "reason": "A click opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A2", "PO-31"]
+  },
+  {
+    "id": "TE-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Shell selection",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Run in terminal\" on a code block (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-A3", "TL-4", "LP-245"]
+  },
+  {
+    "id": "TE-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Confirmation before a terminal closes (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R1", "SP-GE-24"]
+  },
+  {
+    "id": "TE-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running process indicator (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["BG-16"]
+  },
+  {
+    "id": "TE-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminals and settlement (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PO-02", "PO-03"]
+  },
+  {
+    "id": "TE-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal menu and keys (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-11", "SET-12", "SP-KB-Q4"]
+  },
+  {
+    "id": "TE-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal environment variables (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DA-02"]
+  }
+]

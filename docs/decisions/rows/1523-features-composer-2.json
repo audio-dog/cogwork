@@ -1,0 +1,201 @@
+[
+  {
+    "id": "CO-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Preview of an image or a video",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-232", "LP-249"]
+  },
+  {
+    "id": "CO-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Drafts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Controls bar",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-278", "LP-D10", "SP-AP-237"]
+  },
+  {
+    "id": "CO-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send key (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-CH-3", "SP-CH-8"]
+  },
+  {
+    "id": "CO-23",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sent message: Edit from here",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-82", "PH-04", "LP-230", "GC-52", "GC-A6"]
+  },
+  {
+    "id": "CO-23b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sent message: copy a prompt link",
+    "reason": "Hosted site",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "CO-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Voice settings",
+    "reason": "Voice",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-25",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Read replies aloud (N)",
+    "reason": "Voice",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-27",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send, then start a new thread (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-28",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reply to one response (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-236", "LP-271"]
+  },
+  {
+    "id": "CO-29",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Machine mention (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "CO-30",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Draw on an attached image (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CO-31",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Type or paste outside a field goes to the composer (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "CO-32",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Artifact template cards (N)",
+    "reason": "Codex only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  }
+]

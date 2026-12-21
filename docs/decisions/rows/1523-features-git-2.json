@@ -1,0 +1,212 @@
+[
+  {
+    "id": "GI-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Select the Repositories that get a worktree",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-D1", "GC-02", "GC-11", "GC-22", "PM-28", "PM-32", "PF-08", "PM-31", "PM-20"]
+  },
+  {
+    "id": "GI-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent moves its thread into a new worktree (T)",
+    "reason": "Changed to In. `t3_worktree_handoff` Change (2026-12-15): `thread-move` moves a Local thread into a new worktree folder. It refuses a thread that is in a worktree folder or a Scratch folder, and a branch name that exists. Changes that are not committed are not copied. The call ends the Harness process, and the next process starts in the new folder and resumes the Session (PO-23).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R2", "TO-11", "GC-21", "GC-A5", "PO-23"]
+  },
+  {
+    "id": "GI-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Keep the default branch current (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R1", "GC-15", "GC-A1", "SP-SC-3", "SP-SC-4"]
+  },
+  {
+    "id": "GI-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Branch switch guard",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-18"]
+  },
+  {
+    "id": "GI-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open in an editor",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1", "SP-Q511"]
+  },
+  {
+    "id": "GI-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Start a worktree from the remote branch (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-13", "SP-WT-3", "SP-WT-7"]
+  },
+  {
+    "id": "GI-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Create a branch or check out a pull request in the picker (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-60", "GC-A1"]
+  },
+  {
+    "id": "GI-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Commit dialog (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-60", "GC-61"]
+  },
+  {
+    "id": "GI-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull when the branch is behind (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-60", "GC-A1"]
+  },
+  {
+    "id": "GI-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default branch guard (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-62"]
+  },
+  {
+    "id": "GI-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Branch changed\" banner (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-18", "LP-269"]
+  },
+  {
+    "id": "GI-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Resolve\" conflicts of a linked pull request with the agent (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1", "GC-15"]
+  },
+  {
+    "id": "GI-23",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A worktree that cleanup removed comes back (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-16"]
+  },
+  {
+    "id": "GI-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent reads its worktree and lists branches (N)",
+    "reason": "Change (2026-12-14): The agent does them with `gh` and `git`. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17"]
+  },
+  {
+    "id": "GI-25",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Interval for the background Git fetch (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-R1",
+      "GC-44",
+      "GC-A1",
+      "SP-SC-3",
+      "SP-SC-5",
+      "SP-SC-6",
+      "SP-SC-7",
+      "SP-SC-8",
+      "SP-SC-9",
+      "SP-Q301"
+    ]
+  }
+]

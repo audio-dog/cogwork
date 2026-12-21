@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ST-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Themes and appearance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-23",
+      "SP-AP-1",
+      "SP-AP-2",
+      "SP-AP-3",
+      "SP-AP-4",
+      "SP-AP-5",
+      "SP-AP-6",
+      "SP-AP-7",
+      "SP-AP-8",
+      "SP-AP-9",
+      "SP-AP-12",
+      "SP-AP-13",
+      "SP-AP-14",
+      "SP-AP-15",
+      "SP-AP-16",
+      "SP-AP-17",
+      "SP-AP-18",
+      "SP-AP-19",
+      "SP-AP-20",
+      "SP-AP-21",
+      "SP-Q106"
+    ]
+  },
+  {
+    "id": "ST-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom theme editor",
+    "reason": "Changed to In. A UI rework is in scope",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["ST-08", "SP-AP-11", "SP-AP-12", "SP-AP-24", "SP-AP-194"]
+  },
+  {
+    "id": "ST-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Themes from the daemon; the agent restyles the app (T)",
+    "reason": "Changed to In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-23", "TO-11", "SP-AP-10", "SP-AP-22", "SP-AP-23", "SP-Q106", "AM-02"]
+  },
+  {
+    "id": "ST-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Fonts (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-01",
+      "SP-AP-123",
+      "SP-AP-124",
+      "SP-AP-125",
+      "SP-AP-126",
+      "SP-AP-127",
+      "SP-AP-128",
+      "SP-AP-129",
+      "SP-AP-130",
+      "SP-AP-131",
+      "SP-AP-132",
+      "SP-AP-136",
+      "SP-AP-137",
+      "SP-AP-138",
+      "SP-AP-139",
+      "SP-AP-140",
+      "SP-AP-141",
+      "SP-AP-142",
+      "SP-AP-143",
+      "SP-AP-144",
+      "SP-AP-145",
+      "SP-AP-146",
+      "SP-AP-147",
+      "SP-AP-148",
+      "SP-AP-149",
+      "SP-AP-150",
+      "SP-AP-151",
+      "SP-AP-153",
+      "SP-AP-154",
+      "SP-D11",
+      "SP-AP-197"
+    ]
+  }
+]

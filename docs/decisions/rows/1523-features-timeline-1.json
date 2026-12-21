@@ -1,0 +1,212 @@
+[
+  {
+    "id": "TL-1",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The work of a completed turn folds below one line (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-201", "LP-217", "LP-218", "HE-18"]
+  },
+  {
+    "id": "TL-2",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Load earlier turns (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-51", "LP-205"]
+  },
+  {
+    "id": "TL-3",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Follow new output; \"Scroll to end\"; restore the position (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-50", "SS-51", "SS-55", "LP-202", "LP-203", "LP-204"]
+  },
+  {
+    "id": "TL-4",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Code block: language, wrap, copy, Run in terminal (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-245", "SP-A3"]
+  },
+  {
+    "id": "TL-5",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Links in replies (N)",
+    "reason": "A web link opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A2", "LP-250", "LP-251", "LP-252"]
+  },
+  {
+    "id": "TL-6",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Callouts, sections that collapse, tables with copy (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-243", "LP-244", "LP-246", "LP-247"]
+  },
+  {
+    "id": "TL-7",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Lifecycle lines (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-32", "PH-61", "LP-222", "PH-A1", "PH-A2"]
+  },
+  {
+    "id": "TL-8",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Tool results by type (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-08", "LP-210", "LP-212", "LP-213", "LP-215", "LP-216", "HE-07", "SS-21"]
+  },
+  {
+    "id": "TL-9",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sent message display (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-227", "LP-228", "CM-11"]
+  },
+  {
+    "id": "TL-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent shows a message before the turn ends (N) (T)",
+    "reason": "`send_to_user`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-11", "FS-R2", "LP-238"]
+  },
+  {
+    "id": "TL-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Error row; usage limit row (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PO-06", "LP-265", "HA-19"]
+  },
+  {
+    "id": "TL-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Chat width, time format, word wrap (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-231", "SP-AP-32", "SP-AP-152", "SP-GE-27"]
+  },
+  {
+    "id": "SH-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Activity log, with live command output",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-21", "LP-210", "LP-211", "HE-06", "SS-A4"]
+  },
+  {
+    "id": "SH-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Tool calls in chat: show all, hide successful, hide all, Zen (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-224", "SP-CH-12", "SP-CH-13"]
+  },
+  {
+    "id": "SH-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reasoning text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-12", "LP-209"]
+  },
+  {
+    "id": "SH-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Copy a message; export a table; copy a formula",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-231", "LP-236", "LP-246"]
+  }
+]

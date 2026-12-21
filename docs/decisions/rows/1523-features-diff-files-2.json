@@ -1,0 +1,43 @@
+[
+  {
+    "id": "DI-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "File actions (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Find in a rendered Markdown file and a PDF (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More file kinds: media, SQLite, TAR, disk images, protected files (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "TH-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settle and un-settle",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "PO-43",
+      "WM-46",
+      "HI-07",
+      "LP-34",
+      "LP-52",
+      "LP-68",
+      "LP-69",
+      "LP-70",
+      "LP-71",
+      "LP-77",
+      "LP-276",
+      "PO-02"
+    ]
+  },
+  {
+    "id": "TH-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Snooze, with early wake",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "PO-43",
+      "LP-34",
+      "LP-52",
+      "LP-68",
+      "LP-69",
+      "LP-70",
+      "LP-71",
+      "LP-72",
+      "LP-78",
+      "LP-276",
+      "SP-TH-32"
+    ]
+  },
+  {
+    "id": "TH-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Archive, with an Archive list",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "CM-40",
+      "SS-01",
+      "PO-03",
+      "WM-60",
+      "CS-11",
+      "PO-43",
+      "LP-86",
+      "LP-90",
+      "SP-AR-1",
+      "SP-AR-2",
+      "SP-AR-3",
+      "SP-AR-4",
+      "SP-AR-5",
+      "SP-AR-6",
+      "SP-AR-7",
+      "SP-AR-8",
+      "SP-AR-10",
+      "SP-AR-11",
+      "SP-AR-41",
+      "SP-AR-42",
+      "SP-AR-43",
+      "SP-AR-47",
+      "SP-AR-21",
+      "SP-AR-22",
+      "SP-AR-23",
+      "SP-AR-24",
+      "SP-AR-35",
+      "SP-AR-40"
+    ]
+  },
+  {
+    "id": "TH-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Delete a thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SS-03",
+      "SS-A5",
+      "PO-03",
+      "GC-30",
+      "GC-32",
+      "GC-34",
+      "LP-87",
+      "LP-90",
+      "SP-AR-6",
+      "SP-AR-9",
+      "SP-AR-10",
+      "SP-AR-12",
+      "SP-AR-13",
+      "SP-AR-14",
+      "SP-AR-15",
+      "SP-AR-18",
+      "SP-AR-19",
+      "SP-AR-42",
+      "SP-AR-43",
+      "SP-AR-44",
+      "SP-AR-45",
+      "SP-AR-47"
+    ]
+  },
+  {
+    "id": "TH-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Automatic settlement (7 days; pull request merged or closed)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "SP-TH-122",
+      "SP-TH-58",
+      "SP-TH-59",
+      "SP-TH-60",
+      "SP-TH-61",
+      "SP-TH-62",
+      "SP-TH-63",
+      "SP-TH-64",
+      "SP-TH-65",
+      "SP-TH-66",
+      "GC-71",
+      "GC-72"
+    ]
+  },
+  {
+    "id": "TH-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Drag across Settle buttons",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mark unread, with a line for new content",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37"]
+  }
+]

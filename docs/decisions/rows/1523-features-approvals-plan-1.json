@@ -1,0 +1,200 @@
+[
+  {
+    "id": "AQ-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Approval request: Approve, Always allow this session, Decline, Cancel",
+    "reason": "Claude, Codex. Cursor: not in the first build (#1521)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-41", "HI-43", "HI-49", "CU-04", "HI-42", "LP-219", "LP-255", "HI-40", "HI-44", "SP-A5"]
+  },
+  {
+    "id": "AQ-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Decline with feedback",
+    "reason": "Claude",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-41", "HI-45", "LP-259"]
+  },
+  {
+    "id": "AQ-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "An approval of a subagent shows in the parent thread",
+    "reason": "Codex",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-40", "LP-260", "PO-12"]
+  },
+  {
+    "id": "AQ-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Question from the agent",
+    "reason": "Claude, Codex. Cursor through a custom tool (+) (#1521)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-46", "HI-48", "CU-03", "TO-11", "LP-219", "LP-261", "HI-40", "HI-44", "PO-60", "TO-21"]
+  },
+  {
+    "id": "AQ-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Files and images in an answer",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "AQ-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A question while the agent continues to work",
+    "reason": "Codex",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-46", "HE-15", "LP-261", "HI-48"]
+  },
+  {
+    "id": "AQ-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A push that runs local Git hooks asks first",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["AM-04", "GC-63", "TO-11", "LP-257"]
+  },
+  {
+    "id": "AQ-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "An agent asks to use an external app",
+    "reason": "Claude, Codex. Claude also shows an MCP elicitation as an approval.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-40", "AM-04"]
+  },
+  {
+    "id": "AQ-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sign-in notice for an MCP server",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-40", "LP-264", "SP-D20"]
+  },
+  {
+    "id": "AQ-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A message typed while an approval waits declines it (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-45", "LP-259", "LP-262"]
+  },
+  {
+    "id": "AQ-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Why am I being asked this?\" (N)",
+    "reason": "Claude",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-256"]
+  },
+  {
+    "id": "AQ-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A request whose agent process is gone says so (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-47", "PO-40", "LP-258", "PO-41", "PO-63"]
+  },
+  {
+    "id": "AQ-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "An agent answers the pending question of a second thread (N) (T)",
+    "reason": "`t3_pending_request`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["AM-13", "TO-11", "TO-61", "AM-03", "TO-10"]
+  },
+  {
+    "id": "AQ-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "An agent answers the pending approval of a second thread (N) (T)",
+    "reason": "#1524, AM-05: the person chose a mode that asks the person",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7602704771"
+    ],
+    "proof": {
+      "none": "the answer is Never"
+    },
+    "answer": "Never",
+    "bears": ["AM-03", "AM-05"]
+  }
+]

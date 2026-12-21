@@ -1,0 +1,222 @@
+[
+  {
+    "id": "SC-01a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "GitHub as the source control host",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-A3",
+      "FS-A6",
+      "PM-A1",
+      "GC-70",
+      "SP-SC-17",
+      "SP-SC-18",
+      "SP-SC-19",
+      "SP-SC-20",
+      "SP-SC-21",
+      "SP-SC-22",
+      "SP-SC-23",
+      "SP-SC-24",
+      "SP-SC-26",
+      "SP-SC-27",
+      "SP-SC-28",
+      "SP-SC-29",
+      "SP-SC-30",
+      "SP-SC-31",
+      "SP-SC-32",
+      "SP-SC-33",
+      "SP-SC-34",
+      "SP-SC-35",
+      "SP-SC-36",
+      "SP-SC-37",
+      "SP-SC-38",
+      "SP-SC-39",
+      "SP-SC-42"
+    ]
+  },
+  {
+    "id": "SC-01b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The other hosts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["FS-A3"]
+  },
+  {
+    "id": "SC-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Open a pull request from a thread (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-R1",
+      "GC-60",
+      "SP-SC-61",
+      "SP-SC-62",
+      "SP-SC-63",
+      "SP-SC-64",
+      "SP-SC-65",
+      "SP-SC-66",
+      "SP-SC-67",
+      "SP-SC-70",
+      "SP-SC-71",
+      "GC-61",
+      "GC-71"
+    ]
+  },
+  {
+    "id": "SC-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull requests page",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pull request detail and review",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Merge, auto-merge, revert pull request",
+    "reason": "Merge in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mark files viewed",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Review guides",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "GitHub stacks on the pull requests page",
+    "reason": "Review in the app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SC-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Link a pull request to a thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-07", "CM-42", "GC-71", "TO-11"]
+  },
+  {
+    "id": "SC-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Watch a pull request and wake the agent",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-72", "GC-73", "TO-11"]
+  },
+  {
+    "id": "SC-11a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent reads, opens, updates pull requests; replies; reads CI logs; runs checks again",
+    "reason": "Change (2026-12-14): The agent does them with `gh` and `git`. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R2", "TO-01", "TO-03", "NW-52", "SP-17"]
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "id": "ST-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screen reader options",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Desktop menu bar and app zoom (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-11", "SP-KB-Q5"]
+  },
+  {
+    "id": "ST-29",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Install the `cogwork` command from Settings (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-AB-3", "SP-AB-8", "SP-AB-9", "SP-AB-10", "SP-AB-11", "CS-06"]
+  },
+  {
+    "id": "ST-30",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Recovery window when the app cannot start (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-31",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent reads and changes preferences (N) (T)",
+    "reason": "SET-21 of #1709. The Tool has the name `settings`. It cannot change the default Permission mode. A change needs Full access outside plan mode (AM-02).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-13", "SET-21", "TO-11", "SP-TH-16", "AM-02", "AM-03", "SET-01", "AM-07"]
+  },
+  {
+    "id": "ST-32",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings files and a keybindings file that a person edits by hand",
+    "reason": "SET-02 and SET-12 of #1709. As in t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-02",
+      "SET-08",
+      "SET-12",
+      "SET-14",
+      "SET-15",
+      "SET-16",
+      "SET-24",
+      "SF-02",
+      "SP-FR-65",
+      "SP-FR-124",
+      "SP-FR-125",
+      "SP-FR-126",
+      "SP-FR-127",
+      "SP-FR-128",
+      "SP-FR-129",
+      "SP-FR-143",
+      "SP-KB-12",
+      "SP-KB-13",
+      "SP-KB-14",
+      "SP-D4",
+      "SET-20"
+    ]
+  },
+  {
+    "id": "CF-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom frontend: the desktop app loads a different web UI (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CF-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Restore the bundled frontend; recovery (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CF-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Procedures for a fork of the UI (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "CF-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom frontend from a dev server on a second machine (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "CF-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Remote sign-in stays with a custom frontend (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "XX-3",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Error screen (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  }
+]

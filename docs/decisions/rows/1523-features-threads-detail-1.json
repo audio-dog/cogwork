@@ -1,0 +1,257 @@
+[
+  {
+    "id": "TH-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Select many threads",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-23",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Status on the thread row",
+    "reason": "Also \"needs the person\" for background work",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "HI-04",
+      "AM-10",
+      "SS-56",
+      "LP-11",
+      "LP-41",
+      "LP-48",
+      "LP-49",
+      "LP-53",
+      "LP-54",
+      "LP-59",
+      "LP-60",
+      "LP-61",
+      "LP-62",
+      "LP-63",
+      "LP-66",
+      "LP-96",
+      "LP-97",
+      "LP-98",
+      "WR-46",
+      "SL-24"
+    ]
+  },
+  {
+    "id": "TH-24",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread details card",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-129",
+      "LP-139",
+      "LP-293",
+      "SP-AP-34",
+      "SP-AP-37",
+      "SP-AP-38",
+      "SP-AP-39",
+      "SP-AP-40",
+      "SP-AP-41",
+      "SP-AP-42",
+      "SP-AP-43",
+      "SP-AP-44",
+      "SP-AP-45",
+      "SP-AP-46",
+      "SP-AP-47",
+      "SP-AP-48",
+      "SP-AP-49",
+      "SP-AP-50"
+    ]
+  },
+  {
+    "id": "TH-25",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Right panel with tabs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-1", "LP-129", "LP-147", "LP-148", "WR-67", "LP-D9"]
+  },
+  {
+    "id": "TH-26",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A second thread as a tab beside the thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-149"]
+  },
+  {
+    "id": "TH-27",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Side chat (`/side`, `/btw`)",
+    "reason": "On Cursor through portable handoff",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-30", "PH-81", "TO-11", "FS-D3", "LP-149", "LP-D9", "PH-80"]
+  },
+  {
+    "id": "TH-28",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Fork from a response",
+    "reason": "On Cursor through portable handoff",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-30", "PH-80", "PH-A3", "TO-11", "FS-D3", "LP-236"]
+  },
+  {
+    "id": "TH-29",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread navigation shortcuts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-KB-311"]
+  },
+  {
+    "id": "TH-30",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Drop files on a thread row",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-31",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Warning for low memory, disk or CPU; force stop",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["PO-32"]
+  },
+  {
+    "id": "TH-32",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Timeline minimap",
+    "reason": "Changed to In by the maintainer",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-138", "LP-225"]
+  },
+  {
+    "id": "TH-33",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread groups (N)",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["LP-89"]
+  },
+  {
+    "id": "TH-34",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Groups that an agent makes (N) (T)",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-34a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent pins, snoozes, settles, archives, renames threads (T)",
+    "reason": "`t3_thread_organize`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-11", "FS-R2", "TO-10", "AM-03"]
+  },
+  {
+    "id": "TH-35",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread window that pops out (N)",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  }
+]

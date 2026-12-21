@@ -1,0 +1,123 @@
+[
+  {
+    "id": "IS-03a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "GitHub Issues",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-22", "PM-23", "FS-A6", "PM-A1", "SP-Q305"]
+  },
+  {
+    "id": "IS-03b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Issues on the other hosts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["PM-22"]
+  },
+  {
+    "id": "IS-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Linear",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PM-22",
+      "PM-23",
+      "TO-02",
+      "WI-01",
+      "SP-SC-43",
+      "SP-SC-44",
+      "SP-SC-45",
+      "SP-SC-46",
+      "SP-SC-47",
+      "SP-SC-48",
+      "SP-SC-49",
+      "SP-SC-50",
+      "SP-SC-51",
+      "SP-SC-52",
+      "SP-SC-53",
+      "SP-SC-54",
+      "SP-SC-55",
+      "SP-SC-56",
+      "SP-SC-57",
+      "SP-SC-58",
+      "SP-SC-59",
+      "SP-SC-60"
+    ]
+  },
+  {
+    "id": "IS-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Jira Cloud",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "IS-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Link a Work item to a thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-07", "CM-42", "TO-11", "SP-SC-47", "SP-SC-57", "SP-SC-58", "SP-SC-59", "SP-SC-60"]
+  },
+  {
+    "id": "IS-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Work item Tools for the agent (T)",
+    "reason": "Change (2026-12-14): **IS-07** stays In. The Tool `work-items` reads Work items as Cogwork knows them. The agent writes to the tracker with `gh` or with the MCP server of the tracker. Change (2026-12-16): The `work-items` Tool gets one action that writes: **Start over**, for a thread in Full access outside plan mode (DL-06).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R2", "TO-01", "TO-02", "TO-03", "TO-11", "GC-32"]
+  },
+  {
+    "id": "SH-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Linked items panel",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-07", "CM-42", "LP-148", "LP-152"]
+  }
+]
