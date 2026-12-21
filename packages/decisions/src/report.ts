@@ -1,7 +1,14 @@
 import * as DateTime from "effect/DateTime";
 
 import type { Finding, FindingGroup } from "./finding.ts";
-import { blocksOf, marksWithNoEnd, printSpecFile, printTicketBody, servedIds } from "./printed-view.ts";
+import {
+  blocksOf,
+  marksWithNoEnd,
+  printSpecFiles,
+  printTicketBody,
+  servedIds,
+  type SpecFile,
+} from "./printed-view.ts";
 import { checkRows, type RowIndex, rowsOf, type SpecName, specOfFeature, specsOf } from "./row-index.ts";
 import {
   type AcceptanceLine,
@@ -12,12 +19,6 @@ import {
   Result,
   Row,
 } from "./row.ts";
-
-export interface SpecFile {
-  readonly spec: SpecName;
-  readonly path: string;
-  readonly text: string;
-}
 
 export interface Ticket {
   readonly number: number;
@@ -267,18 +268,19 @@ const ticketFindings = (index: RowIndex) => (ticket: Ticket) => [
   ...ticketViewFindings(index, ticket),
 ];
 
-const specFileFindings =
-  (index: RowIndex) =>
-  ({ path, text }: SpecFile) => {
-    const unknownIds = blocksOf(text)
-      .flatMap(({ ids }) => ids)
-      .filter((id) => !index.byId.has(id));
-    return [
-      ...unknownIds.map(unknownIdMessage(index)),
+const unknownIdsIn = (index: RowIndex, text: string) =>
+  blocksOf(text)
+    .flatMap(({ ids }) => ids)
+    .filter((id) => !index.byId.has(id));
+
+const specFileFindings = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) =>
+  printSpecFiles(index, specFiles).flatMap(({ path, text, printed }) =>
+    [
+      ...unknownIdsIn(index, text).map(unknownIdMessage(index)),
       ...(marksWithNoEnd(text) > 0 ? ["a mark has no `<!-- decisions:end -->`"] : []),
-      ...(printSpecFile(index, text) === text ? [] : ["run `pnpm decisions print`"]),
-    ].flatMap((message) => found("view", path, message));
-  };
+      ...(printed === text ? [] : ["run `pnpm decisions print`"]),
+    ].flatMap((message) => found("view", path, message)),
+  );
 
 const buildTickets = (tickets: ReadonlyArray<Ticket>) =>
   tickets.filter((ticket) => servedIds(ticket.body) !== undefined);
@@ -296,7 +298,7 @@ export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) 
     ...checkRows(index),
     ...index.rows.flatMap((row) => finders.flatMap((find) => find(row))),
     ...buildTickets(evidence.tickets).flatMap(ticketFindings(index)),
-    ...specFiles.flatMap(specFileFindings(index)),
+    ...specFileFindings(index, specFiles),
   ];
 };
 
@@ -308,7 +310,10 @@ export const reportSpec = (evidence: Evidence, spec: SpecName) => {
     ...index.rows
       .filter((row) => specsOf(index, row).includes(spec))
       .flatMap((row) => finders.flatMap((find) => find(row))),
-    ...specFiles.filter((file) => file.spec === spec).flatMap(specFileFindings(index)),
+    ...specFileFindings(
+      index,
+      specFiles.filter((file) => file.spec === spec),
+    ),
   ];
 };
 
@@ -320,6 +325,6 @@ export const reportPullRequest = (evidence: Evidence, closedTickets: ReadonlyArr
     ...checkRows(index),
     ...rowsOf(index, servedIdsOfTickets).flatMap(makeChain(evidence).unproven),
     ...tickets.flatMap(ticketFindings(index)),
-    ...specFiles.flatMap(specFileFindings(index)),
+    ...specFileFindings(index, specFiles),
   ];
 };

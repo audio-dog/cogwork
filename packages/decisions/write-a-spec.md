@@ -26,6 +26,12 @@ The commit hook refuses a file of more than 20,000 bytes, and `print` writes the
 row. Split a large file: `<area>-2.md`, `<spec>-<area>-2.json`. The script reads each file that is
 directly in the folder.
 
+A feature can be too large for one file. `print` writes each acceptance line and each row of its
+`bears`. Keep the feature in its `features` part. Name its lines and rows in `rows` parts of the next
+files (`<area>-2.md`). AGENTS.md, "A spec file", gives what `print` then writes. A row that two
+features list can go into one `rows` part. The spec then holds its words one time. A deletion row in
+`deletion-list.md` follows the same rule: its words are there, and its feature shows its ID.
+
 The build order is not a file of the spec. The blocking edges of the ticket split give it, and the
 maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 

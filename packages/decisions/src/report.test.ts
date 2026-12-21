@@ -1,7 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 
-import { printSpecFile } from "./printed-view.ts";
 import {
   chatSpecPath,
   chatSpecTemplate,
@@ -13,6 +12,8 @@ import {
   nameDecision,
   pictureAgrees,
   pinFeature,
+  printChatSpec,
+  printedSpecFiles,
   rampRouterPass,
   proofNames,
   renameFeature,
@@ -33,7 +34,7 @@ const withChange = (evidence: Evidence, change: Partial<Evidence>): Evidence => 
 const withChatSpec = (template: string) =>
   withChange(complete, {
     specFiles: complete.specFiles.map((file) =>
-      file.spec === "chat" ? { ...file, text: printSpecFile(complete.index, template) } : file,
+      file.spec === "chat" ? { ...file, text: printChatSpec(complete.index, template) } : file,
     ),
   });
 
@@ -48,6 +49,33 @@ const groupsFor = (findings: ReturnType<typeof reportAll>, subject: string) =>
 const failedRun = liveRunOn("claude-code", false);
 
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
+
+describe("a `rows` part in a second file of a spec", () => {
+  const withRowsFile = withChange(complete, {
+    specFiles: [
+      ...complete.specFiles,
+      {
+        spec: "chat",
+        path: "docs/spec/chat/threads-2.md",
+        text: "<!-- decisions:rows CM-12 -->\n<!-- decisions:end -->\n",
+      },
+    ],
+  });
+
+  it("makes the file of the feature that lists the row stale, in the report of its spec only", () => {
+    expect(groupsFor(reportAll(withRowsFile, liveRunEvidence), chatSpecPath)).toEqual(["view"]);
+    expect(groupsFor(reportSpec(withRowsFile, "chat"), chatSpecPath)).toEqual(["view"]);
+    expect(groupsFor(reportSpec(withRowsFile, "workflows"), chatSpecPath)).toEqual([]);
+  });
+
+  it("has no gap after a print of each file", () => {
+    const printed = withChange(withRowsFile, {
+      specFiles: printedSpecFiles(withRowsFile.index, withRowsFile.specFiles),
+    });
+
+    expect(reportAll(printed, liveRunEvidence)).toEqual([]);
+  });
+});
 
 describe("the report of all rows", () => {
   it("has no gap when each row is at the end of its chain", () => {

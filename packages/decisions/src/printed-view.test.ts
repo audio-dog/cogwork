@@ -1,22 +1,31 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { printSpecFile, printTicketBody, servedIds } from "./printed-view.ts";
-import { chatSpecTemplate, nameDecision, pinFeature, rows, rowsWith } from "./report-fixtures.ts";
+import { printTicketBody, servedIds } from "./printed-view.ts";
+import {
+  chatSpecPath,
+  chatSpecTemplate,
+  nameDecision,
+  pinFeature,
+  printChatSpec,
+  printedSpecFiles,
+  rows,
+  rowsWith,
+} from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
 
 const index = indexRows(rows);
 
 describe("the printed view of a spec file", () => {
   it("changes nothing in a second run", () => {
-    const printed = printSpecFile(index, chatSpecTemplate);
+    const printed = printChatSpec(index, chatSpecTemplate);
 
-    expect(printSpecFile(index, printed)).toBe(printed);
+    expect(printChatSpec(index, printed)).toBe(printed);
   });
 
   it("keeps the text outside the marks and replaces the text between them", () => {
-    const printed = printSpecFile(index, chatSpecTemplate);
+    const printed = printChatSpec(index, chatSpecTemplate);
     const changed = indexRows(rowsWith({ ...pinFeature, words: "A person pins a thread to the top." }));
-    const after = printSpecFile(changed, printed);
+    const after = printChatSpec(changed, printed);
 
     expect(after).toContain("# Threads\n");
     expect(after).toContain("## Journeys and rules\n");
@@ -25,7 +34,7 @@ describe("the printed view of a spec file", () => {
   });
 
   it("prints a feature with its acceptance lines and the rows that bear on it", () => {
-    const [, features] = printSpecFile(index, chatSpecTemplate).split("<!-- decisions:");
+    const [, features] = printChatSpec(index, chatSpecTemplate).split("<!-- decisions:");
 
     expect(features).toContain("**TH-27.1** (acceptance line, chat only, proof: scenario)");
     expect(features).toContain("**CM-12** (decision, shared, proof: module-test)");
@@ -33,11 +42,41 @@ describe("the printed view of a spec file", () => {
   });
 });
 
+describe("a row that a `rows` part of the spec names", () => {
+  const rowsFile = "docs/spec/chat/threads-2.md";
+  const rowsPart = "<!-- decisions:rows CM-12, TH-27.1 -->\n<!-- decisions:end -->\n";
+  const textOf = (files: ReturnType<typeof printedSpecFiles>, path: string) =>
+    files.find((file) => file.path === path)?.text;
+
+  it("has its words in that part, and under a feature one line for the file with each ID", () => {
+    const printed = printedSpecFiles(index, [
+      { spec: "chat", path: chatSpecPath, text: chatSpecTemplate },
+      { spec: "chat", path: rowsFile, text: rowsPart },
+    ]);
+
+    expect(textOf(printed, chatSpecPath)).toContain("    - In [threads-2.md](threads-2.md): TH-27.1\n");
+    expect(textOf(printed, chatSpecPath)).toContain("    - In [threads-2.md](threads-2.md): CM-12\n");
+    expect(textOf(printed, chatSpecPath)).not.toContain("Reason: The name belongs to the thread.");
+    expect(textOf(printed, rowsFile)).toContain("Reason: The name belongs to the thread.");
+    expect(textOf(printed, rowsFile)).toContain("**TH-27.1** (acceptance line,");
+    expect(printedSpecFiles(index, printed)).toEqual(printed);
+  });
+
+  it("keeps its words under a feature of a different spec", () => {
+    const printed = printedSpecFiles(index, [
+      { spec: "chat", path: chatSpecPath, text: chatSpecTemplate },
+      { spec: "workflows", path: "docs/spec/workflows/rows.md", text: rowsPart },
+    ]);
+
+    expect(textOf(printed, chatSpecPath)).toContain("Reason: The name belongs to the thread.");
+  });
+});
+
 describe("a mark that is not correct", () => {
   it("keeps the prose after a mark with no end mark", () => {
     const text =
       "<!-- decisions:features TH-27 -->\n\nProse.\n\n<!-- decisions:rows R-01 -->\n<!-- decisions:end -->\n";
-    const printed = printSpecFile(index, text);
+    const printed = printChatSpec(index, text);
 
     expect(printed).toContain("<!-- decisions:features TH-27 -->\n\nProse.\n");
     expect(printed).toContain("**R-01** (rule,");
@@ -47,9 +86,9 @@ describe("a mark that is not correct", () => {
     const withMark = indexRows(
       rowsWith({ ...nameDecision, words: "Use <!-- decisions:end --> as the end." }),
     );
-    const printed = printSpecFile(withMark, chatSpecTemplate);
+    const printed = printChatSpec(withMark, chatSpecTemplate);
 
-    expect(printSpecFile(withMark, printed)).toBe(printed);
+    expect(printChatSpec(withMark, printed)).toBe(printed);
   });
 
   it("changes nothing in a second run for a ticket with a `serves` mark and no end mark", () => {

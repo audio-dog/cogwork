@@ -1,7 +1,13 @@
 import * as Predicate from "effect/Predicate";
 
-import type { RowIndex } from "./row-index.ts";
+import type { RowIndex, SpecName } from "./row-index.ts";
 import { Row } from "./row.ts";
+
+export interface SpecFile {
+  readonly spec: SpecName;
+  readonly path: string;
+  readonly text: string;
+}
 
 const blockPattern =
   /<!-- decisions:(features|out-of-scope|rows|serves)([^>]*)-->\r?\n((?:(?!<!-- decisions:)[\s\S])*?)<!-- decisions:end -->/g;
@@ -78,15 +84,26 @@ const renderId = (index: RowIndex, id: string) => {
   return row === undefined ? `**${id}** No row has this ID.` : renderRow(row);
 };
 
-const renderWithChildren = (index: RowIndex, id: string) => {
+type RowsFiles = ReadonlyMap<string, string>;
+
+const noRowsFiles: RowsFiles = new Map();
+
+const renderChildren = (index: RowIndex, rowsFiles: RowsFiles, ids: ReadonlyArray<string>) => [
+  ...ids
+    .values()
+    .filter((id) => !rowsFiles.has(id))
+    .map((id) => `    - ${renderId(index, id)}`),
+  ...[...new Set(ids.flatMap((id) => rowsFiles.get(id) ?? []))].map(
+    (file) => `    - In [${file}](${file}): ${ids.filter((id) => rowsFiles.get(id) === file).join(", ")}`,
+  ),
+];
+
+const renderWithChildren = (index: RowIndex, rowsFiles: RowsFiles, id: string) => {
   const row = index.byId.get(id);
   const groups = row === undefined ? [] : childGroups(index, row).filter(({ ids }) => ids.length > 0);
   return [
     `- ${renderId(index, id)}`,
-    ...groups.flatMap(({ title, ids }) => [
-      `  - ${title}`,
-      ...ids.map((child) => `    - ${renderId(index, child)}`),
-    ]),
+    ...groups.flatMap(({ title, ids }) => [`  - ${title}`, ...renderChildren(index, rowsFiles, ids)]),
   ];
 };
 
@@ -96,19 +113,45 @@ const renderRules = (index: RowIndex) => {
   return ["", "Rules for each ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
 };
 
-const renderBlock = (index: RowIndex, part: string, mark: string, ids: ReadonlyArray<string>) =>
+const renderBlock = (
+  index: RowIndex,
+  part: string,
+  mark: string,
+  ids: ReadonlyArray<string>,
+  rowsFiles = noRowsFiles,
+) =>
   [
     `<!-- decisions:${part}${mark}-->`,
     notice,
-    ...ids.flatMap((id) => renderWithChildren(index, id)),
+    ...ids.flatMap((id) => renderWithChildren(index, rowsFiles, id)),
     ...(part === "serves" ? renderRules(index) : []),
     "<!-- decisions:end -->",
   ].join("\n");
 
-export const printSpecFile = (index: RowIndex, text: string) =>
-  text.replaceAll(blockPattern, (_block, part: string, mark: string) =>
-    renderBlock(index, part, mark, idsIn(mark)),
+const fileNameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
+const rowsPartFiles = (specFiles: ReadonlyArray<SpecFile>) =>
+  new Map(
+    specFiles.flatMap(({ path, text }) =>
+      blocksOf(text)
+        .filter(({ part }) => part === "rows")
+        .flatMap(({ ids }) => ids.map((id) => [id, fileNameOf(path)] as const)),
+    ),
   );
+
+export const printSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) => {
+  const rowsFilesOf = new Map(
+    Map.groupBy(specFiles, ({ spec }) => spec)
+      .entries()
+      .map(([spec, files]) => [spec, rowsPartFiles(files)] as const),
+  );
+  return specFiles.map((file) => ({
+    ...file,
+    printed: file.text.replaceAll(blockPattern, (_block, part: string, mark: string) =>
+      renderBlock(index, part, mark, idsIn(mark), rowsFilesOf.get(file.spec)),
+    ),
+  }));
+};
 
 export const printTicketBody = (index: RowIndex, body: string) => {
   const ids = servedIds(body);
