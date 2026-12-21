@@ -66,8 +66,9 @@ import {
   keptAfterRead,
   mergeabilityComputed,
   type ObservationReads,
+  type PriorRead,
   reusableReadsOf,
-  rollingFullReadOf,
+  rollingReadOf,
   type WorkspaceReads,
 } from "./pull-request-read-plan";
 import {
@@ -174,8 +175,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   actorLogin: string,
   readPort: TriggerReadPort | undefined,
   stackReads: PollStackReads,
-  kept?: KeptRead,
-  baseTip?: string,
+  prior?: PriorRead,
 ) {
   const unobserved = { reports: [], read: undefined };
   const ref = itemRef(workspace, pull);
@@ -190,7 +190,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
   );
   if (!canPass) return unobserved;
   if (!(yield* trust(pull))) return unobserved;
-  const reusable = reusableReadsOf(kept, pull, baseTip);
+  const reusable = reusableReadsOf(prior, pull);
   const checks = reusable.checks ?? checkFactsOf(yield* client.listCheckRuns(target, pull.headSha));
   const mergeableState =
     reusable.mergeableState ?? (yield* client.getPull(target, pull.number)).mergeableState;
@@ -210,8 +210,9 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     number: pull.number,
     headSha: pull.headSha,
     baseSha: pull.baseSha,
-    baseTip,
+    baseTip: prior?.baseTip,
     updatedAtMillis: pull.updatedAtMillis,
+    readAtMillis: now,
     checks,
     mergeableState,
   };
@@ -323,7 +324,7 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
       : openPulls.filter(({ updatedAtMillis }) => updatedAtMillis >= since);
   const emptyReads: WorkspaceReads = { kept: new Map(), rollingAfter: null };
   const { kept, rollingAfter } = (yield* Ref.get(reads)).get(workspaceId) ?? emptyReads;
-  const rolling = rollingFullReadOf(pulls, rollingAfter);
+  const rolling = rollingReadOf(openPulls, rollingAfter);
   const baseTips = new Map<string | undefined, string>(
     yield* Effect.forEach(
       baseTipReadsOf(pulls),
@@ -350,8 +351,11 @@ const readWorkspace = Effect.fn("GitHubPullRequestTriggerSource.readWorkspace")(
             actorLogin,
             readPort,
             stackReads,
-            rolling.numbers.has(pull.number) ? undefined : kept.get(pull.number),
-            baseTips.get(pull.baseRef),
+            {
+              kept: kept.get(pull.number),
+              inRollingRead: rolling.numbers.has(pull.number),
+              baseTip: baseTips.get(pull.baseRef),
+            },
           ),
         ),
       { concurrency: 1 },
