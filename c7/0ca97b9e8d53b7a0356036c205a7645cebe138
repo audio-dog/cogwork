@@ -1,0 +1,44 @@
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_991885a26f9b0a 271-275,277-279,282-283
+  s_c8d82926218d7d::t_77c542bfd912f7 4-11,276,281,301,313-316,328
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_6e5224112d54ae 3-13,20,22,26,28,37,45-46,48,50,52-56,59-60,62-64,66-74,79,89,91
+  s_c8d82926218d7d::t_0bd890fcfd515b 47,49,51,57-58,61,65
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_c7b9f5d808c31a 123,127
+  s_c8d82926218d7d::t_0bd890fcfd515b 124-126,128-129
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_77c542bfd912f7 8
+packages/decisions/src/report-fixtures.ts
+  s_c8d82926218d7d::t_6e5224112d54ae 3,5,181-188,263-266
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_0bd890fcfd515b 29-33
+  s_c8d82926218d7d::t_c7b9f5d808c31a 34
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_0bd890fcfd515b 16,53-78
+  s_c8d82926218d7d::t_6e5224112d54ae 15,37
+  s_c8d82926218d7d::t_90a93d9b313a27 79
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_77c542bfd912f7 20,88
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_d9073e5058466d 92-95
+  s_c8d82926218d7d::t_0bd890fcfd515b 87,89,91,96-101,106,121,126,135-139,143-146,150-152
+  s_c8d82926218d7d::t_77c542bfd912f7 3,6-11,88,90,116-120,122,131-134,141-142,148-149,153-154
+  s_c8d82926218d7d::t_ca493baf9f867d 140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c70ca97b9e8d53b7a0356036c205a7645cebe138",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
