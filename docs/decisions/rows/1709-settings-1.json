@@ -1,0 +1,137 @@
+[
+  {
+    "id": "SET-01",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One table of **Setting definitions** in `packages/contracts`. Each definition has a key, a value schema, a default, the Scopes that can hold the setting, a title, a description, a mark for \"file only\", and a mark for \"the Tool cannot change it\".",
+    "reason": "\"Name the authority; derive the rest.\" t3code keeps its search titles apart from its schema.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SET-02",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A person can edit the settings by hand (M). Each Scope that holds settings has one **Settings file**, and the three files have one form: a flat object of setting keys, with only the values that a person set (T). The machine: `settings.jsonc` at the root of the Data folder. A Project value from the app: `projects/<ProjectId>/settings.jsonc` in the Data folder. The third is the settings file in the Project folder (ADR 0050). The **Project file** is `.cogwork/settings.jsonc` in the Project folder. The daemon never writes it (PF-17). The Control store holds no setting.",
+    "reason": "The maintainer wants the files of t3code. One form for three files fits the Scopes of the glossary. t3code puts the project overrides in the machine file, keyed by an id. Change (2026-12-17): in a `.json` file, an editor shows an error for a comment unless a `$schema` key loads the schema of Cogwork. A list, such as the keybindings, cannot hold that key, and the Project file is in Git, so its key cannot be a path on one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7784808408",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7821174293",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7823691724"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-03",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One function gives the value of a setting and its source. It always gives a value, because the default is in the definition. The daemon and the window use the same function.",
+    "reason": "On `main`, resolution gives `null` and each caller supplies a default.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-04",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A higher source replaces the full value. Nothing merges by field.",
+    "reason": "The glossary: nothing merges by field across Scopes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-05",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A chat setting lives in the Settings profile and in the Private project overlay. The Runtime host holds only a machine fact. The machine file holds the Settings profile and the Runtime host, and a person sees them as one level: the machine.",
+    "reason": "One machine and one person: the split shows only when settings move between machines. The definition keeps the Scope for that time.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-06",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A switch for a thing that a person adds (an MCP server, a Harness account) is a setting whose key has the identity of the thing as its second part. A thread with no Project uses the machine level. A Run uses the settings of the Project of its thread.",
+    "reason": "Three cases exist, PJ-11 included. SET-04 stays true.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-07",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Not a setting: what the app remembers from use (the size of a panel, the choice in the View menu), a field of the Project record (name, icon), and a secret. The Project actions are a setting: one list, for the machine and for one Project, and the list of the Project replaces the list of the machine. They are not a field of the Project record. The name and the icon of a Project stay fields of the Project record.",
+    "reason": "A setting has a default and a reset. These do not. Change (2026-12-16): t3code holds the actions as the setting `defaultProjectScripts` (read in source), and AM-07 says that an agent saves an action with the `settings` Tool.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7784808408"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SET-08",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork never deletes what a person wrote. A key that the table does not have, or a value that fails its schema, is ignored: the next source applies, and Settings shows the problem at that row. No schema version and no migration.",
+    "reason": "The file is the person's. Nothing is released.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-09",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The search index comes from the Setting definitions and from the layout of the pages. A check fails when a setting has no place on a page and no \"file only\" mark. A result shows \"Page › Section\", opens the page, and scrolls to the row.",
+    "reason": "\"Fix the class, not the instance\": no setting can be absent from the search.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "scenario"
+  },
+  {
+    "id": "SET-10",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**A row shows no source** (SP-D1), with one exception: a row whose value comes from the Project file shows the text \"Project file\" (SP-D19, added on 2026-12-18 by [#1764](https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052)). A row shows that a Project has its own value with its reset button. The reset words are \"Reset to default\" and \"Reset to inherited value\" (SP-D15). The reset itself does not change: it removes the key from the file.",
+    "reason": "The behaviour of t3code, with the Project file as a source. Change (2026-12-18): The maintainer, on the mark and its view of the chain: \"I have no idea what these do or what they're for, which means that we should remove it.\" The words are those of t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7849227072"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "SET-11",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "chat",
+    "words": "An **App command** is an action of the app window that has an id. One list of ids is in `packages/contracts`, with the ids of t3code for the features that are In. The Keybindings page, the command palette (ST-04) and the desktop menu (ST-24) read it.",
+    "reason": "One list, three surfaces. \"Command\" with no qualifier is a shell command in ADR 0050.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SET-12",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The keybindings are in `keybindings.jsonc` at the root of the Data folder (M), for the machine only (I). The file holds only the rules of the person, and the defaults stay in the code (M). **TanStack Hotkeys is the library for keybindings** (SP-D3). A **Keybinding rule** is `{ key, command, when }`. The key text of the file is the form of the library (`Mod+Shift+K`). A later rule has priority, and a rule can remove a default. A rule that removes a default has the key and the command of the default with `when: \"false\"`, as in t3code (SP-D18: accepted with the prototype). `when` takes the grammar of t3code: a context key, `!`, `&&`, `||`, parentheses (T).",
+    "reason": "t3code writes its defaults into the file at startup. In Cogwork a person sees only their own rules, and a new default needs no change to the file. Change (2026-12-17): in a `.json` file, an editor shows an error for a comment unless a `$schema` key loads the schema of Cogwork. A list, such as the keybindings, cannot hold that key, and the Project file is in Git, so its key cannot be a path on one machine. Change (2026-12-18): The maintainer. The prototype ran the library: its lower layer fits, and Cogwork still owns the list of App commands, the merge, and the `when` conditions.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7821174293",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7849227072"
+    ],
+    "proof": "module-test"
+  }
+]

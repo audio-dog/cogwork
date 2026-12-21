@@ -1,0 +1,97 @@
+[
+  {
+    "id": "DA-01",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The setting is `COGWORK_HOME`.** It must be an absolute path. When it is not set (or empty), the Data folder is `~/.cogwork`, as before.\n\nEverything Cogwork writes for itself comes from that one folder:\n\nRecords stay at the root of the Data folder: `control.db`, `control.db.plugins/`, `credentials.json`, `desktop/`. The root of the Data folder gets the file that lists the Harness processes that Cogwork started (CS-18, PO-35). Files that the person writes stay in `workspaces/<WorkspaceId>/`. Data that is safe to delete is in `cache/`: `backups/`, `crash-dumps/`, `desktop/`, `diagnostics/`, `logs/main.log`, `perf/`, `run-plans/`, `telemetry.db`. `cache/run-plans/` goes from the Data folder and from `DataFolder` (DL-10). The desktop app sets `sessionData` to `cache/desktop/` and `crashDumps` to `cache/crash-dumps/`, and `disk-cache-size` limits the HTTP cache to 128 MiB. `userData` stays at `desktop/`.",
+    "reason": "Change (2026-12-10): One rule for one folder. Change (2026-12-16): the stored Run plan goes (WM-52), so nothing writes the folder. The next boot reads it, so it is a record and not cache.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7786209102"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-02",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One environment variable, no flag.** It reaches every process in the tree (desktop main, the daemon, a CLI command in a terminal) without a relay at each hop.",
+    "reason": "This is the `<TOOL>_HOME` convergence: `T3CODE_HOME`, `CARGO_HOME`, `GNUPGHOME`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`. _Heuristic: Name the authority; derive the rest._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-03",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The per-path flags `--socket`, `--control-store`, `--credentials` are removed.**",
+    "reason": "A per-path flag splits one instance across two folders, and this already occurred: the telemetry store ignored `--control-store` (read in source). _Heuristic: Fix the class, not the instance._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DA-04",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Electron's `userData` moves into the Data folder for every instance, also the default one.**",
+    "reason": "t3code does not do this: it keeps `userData` in the platform folder, named by dev or packaged build (read in source, `DesktopUserData.ts`), so two t3code instances of one build share a lock. VS Code's `--user-data-dir` moves `userData`. One rule for the default and the override also means a scenario test runs the same code path as a person's app.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-05",
+    "ticket": 1513,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Electron facts (ran, Electron 43.3.0, throwaway scripts):** `setPath(\"userData\")` before `requestSingleInstanceLock()` gives one lock per folder: two processes on two folders both got the lock, a third on a shared folder did not. `sessionData` and `crashDumps` follow `userData`. `setPath` accepts a folder that does not exist yet.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-06",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A relative or `~` path stops the start. A socket path longer than 103 bytes stops the start: Node on macOS listens and connects on a 115-byte path without an error, but makes the socket at a truncated path (ran), so two folders could share one socket. An empty value means the default (XDG Base Directory spec; Effect's environment `ConfigProvider` does the same, read in source).",
+    "reason": "Change (2026-12-09): the reason to refuse a relative `COGWORK_HOME` is not the desktop app and the daemon, because the desktop app passes an absolute folder to the daemon. The reason is that two CLI commands run from two working folders would reach two instances. t3code resolves a relative path and expands `~` (read in source, `apps/server/src/os-jank.ts`); Cogwork refuses both.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578",
+      "https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559870017"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-07",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Credential store** is a plain `0600` JSON file, `credentials.json`, with no OS keychain and no Electron `safeStorage` (read in source, `apps/cli/src/credentials.ts`). It follows the setting.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-08",
+    "ticket": 1513,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A test or an agent starts an isolated instance with `COGWORK_HOME=<short absolute temp path>`. The desktop app passes the folder to the daemon as `COGWORK_HOME`. A Harness does not get it, because the Harness environment is an allowlist without it, so an agent that runs Cogwork's own tests cannot reach the parent instance.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DA-09",
+    "ticket": 1513,
+    "kind": "decision",
+    "system": "shared",
+    "words": "### Not in the Data folder, and not solved here\n\n`~/.agents/` and each Harness CLI's own home (`~/.claude`, `~/.codex`, `~/.cursor`): the person's logins and authoring tree, shared on purpose.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1513#issuecomment-7559843578"],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  }
+]

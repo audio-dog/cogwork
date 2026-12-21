@@ -1,0 +1,122 @@
+[
+  {
+    "id": "CS-01",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A new package, `harness`, holds the Harness interaction module (PO-10, PO-11), the contract that an adapter implements, the capabilities that an adapter declares (HI-12), the function that calculates the activity (HI-11), and the process record (PO-35). Of the workspace packages, it imports only `contracts`. If a review fails, `contracts` gets a second entry that exports only the schemas of the shared layer, and the Harness packages import only that entry. **The adapter contract (CS-01)** gets a list of folders: for each entry, one absolute path and a name that is the prefix (inference). The skills of a Plugin (DL-09) use the same field (SK-14).",
+    "reason": "The code of a Run, of a Claim, of a result and of the queue is in the engine, and `harness` cannot import the engine. **Enforce at the mechanism, not by instructing the agent.** A borrow from t3code (`packages/provider-core`) [source]. See \"One correction\" below. Change (2026-12-16): `contracts` holds the wire schemas of a Run and of a Claim, and `harness` imports `contracts`. A review holds that part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822350913"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-02",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The adapter packages are `harness-claude`, `harness-codex` and `harness-cursor`. Each imports only `harness` and `contracts`. Each is made new, and the old package (`claude-code`, `codex-cli`, `cursor-acp`) goes when its Harness moves.",
+    "reason": "Each old package imports the engine today: the Run budget, the Credential store, the subagent runner [ran]. **Name the kind.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-03",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The adapter contract does not require a child process.",
+    "reason": "The owned runtime comes back as one more adapter (DL-01). [inference]; no test.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-04",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The engine stays one package. A layer becomes a package when a second consumer outside the engine needs it, when the time of the engine tests is a problem again after the deletions, or when lint cannot hold a rule.",
+    "reason": "The maintainer, after the pros and the cons. t3code and opencode keep one package for the server [source]: a convergence. The table of modules is the dependency list of a later package.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-05",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contracts` keeps its job and gets the folder rule. New in it: the fold of a thread (SS-52), the four read calls (SS-51), the Setting definitions (SET-01), the App commands (SET-11), the schema of the usage state and of a window. `contracts` gets a dependency on `@tanstack/ai`, because the fold uses `StreamProcessor` and `UIMessage`. The follow of a client (items in, state out, and which start a new call uses after a failure) is a pure module. It goes into `contracts` next to the fold, so the window, the CLI and the Tools share it. **The read calls are four,** with the call for the bytes of an attachment.",
+    "reason": "The window, the CLI and the engine import it [ran].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822989818"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-06",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`apps/cli` stays the `cogwork` command and the daemon host: the entry, the platform layers, the Node edge modules, the RPC transport, the commands. An implementation there that uses only Effect services moves to its engine module: the `Git` implementation and the worktree code (`platform.ts`, `platform-worktree-fs.ts`), and the Credential store file (`credentials.ts`).",
+    "reason": "One host exists, and the desktop app starts it as a child process [source]. Those files import no Node built-in and no platform package [ran]. The Effect guide: the entry gives the platform layers only [docs].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-07",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The renderer has one folder for each feature, `renderer/src/features/<feature>/`, and a route composes features. It is built new from the layout catalog (LP-1 to LP-294). An old flat file goes with its replacement.",
+    "reason": "`components/` has 116 flat files and `features/` has 89 [ran]. t3code mobile and the Effect guide for a UI [source, docs].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-08",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The selection of a portable handoff is a pure function in `harness`, and its delivery is one call of the adapter contract (PH-40). The rule that selects a Session when the Harness of a thread changes (PH-11) is there too. **The files of the selection** are in the `harness` package, in one module folder (CS-10): `handoff-selection.ts`, `handoff-budget.ts` and `handoff-text.ts`. They import only the item type of the fold. **On the text path, no adapter has code for the delivery.** `harness` makes the prompt, and the adapter gets it in its turn call.",
+    "reason": "The input of 2026-12-16 from the portable handoff grill. The selection reads only the items of a conversation, so it needs no engine code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7820973252"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-10",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A module is one folder: `src/<module>/<file>.ts`. No deeper folder, and no `index.ts` in a module. A file name says its kind. A test is next to its source.",
+    "reason": "The import rule reads the text of an import, so a flat folder makes the pattern exact [ran]. The rule against barrel files stays.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-11",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The engine has five layers, and an import goes down only: base, chat, AFK, vendors, top. The modules are in the table below. One table of modules is the authority, and a build ticket that adds or divides a module changes it in the same pull request.\n\n| Layer | Module | Holds |\n|---|---|---|\n| top | `daemon` | RPC handlers, read models, command functions, the one composition root |\n| top | `cogwork-tools` | The Tool host, the MCP endpoint, each Cogwork Tool |\n| top | `performance` | The performance sensor |\n| vendors | `github`, `linear`, `slack`, `granola` | The clients, and their adapters for the ports |\n| AFK | `triggers` | The Trigger source port, the Trigger observation, the clock |\n| AFK | `work-item-state` | The one function for the state of a Work item (NW-21) |\n| AFK | `coordination` | Claims |\n| AFK | `scheduler` | Dispatch under the limits |\n| AFK | `runs` | The life of a Run, and the Run record |\n| AFK | `workflows` | The Workflow document and the templates |\n| AFK | `stacks` | The stack record, and the publication behind the three stack Tools |\n| AFK | `start-over` | Start over |\n| chat | `chat-queue` | The queue of a thread |\n| base | `sqlite`, `control-store`, `thread-store` | The schema convergence; the two stores |\n| base | `threads` | The thread record, the working folder, archive and delete, the checkpoint at each turn |\n| base | `events`, `settings`, `projects` | The daemon event bus; the Settings files; Projects and Repositories |\n| base | `harness-accounts` | The record of each Harness account, and the checks of an account (HA-04, HA-13) |\n| base | `git` | The `Git` service, worktree folders, checkpoints, the Branch lease |\n| base | `connections`, `plugins`, `mcp` | Connections and the Credential store; the Plugin catalog; the MCP servers of a thread and their readiness |\n| base | `issue-tracker`, `source-control`, `request-budget` | The two ports; the request budget |",
+    "reason": "27 of the 36 systems of today are one group in which each system reaches each other [ran].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-12",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A vendor module (`github`, `linear`, `slack`, `granola`) implements ports. No lower module imports it, and the composition root connects them.",
+    "reason": "It removes the cycles between the tracker port, Connections, and the GitHub and Linear code [ran].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  }
+]

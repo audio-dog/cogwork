@@ -1,0 +1,107 @@
+[
+  {
+    "id": "SP-TH-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Resume after usage limits\"\nTitle: \"Resume after usage limits\". Description: \"Automatically resume threads when their usage limits reset. You can cancel auto-resume in each thread.\"\nRead-only with a Project selected.",
+    "reason": "`threads.autoResumeLimited`, default off, `machine` | `S/SettingsPanels.tsx:2083-2098` (threads-data) | W | Serves: TC-14, HA-24, HA-28",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of SP-TH-30\nAria label: \"Resume after usage limits\"\nOff by default.",
+    "reason": "as SP-TH-30 | same | W | Serves: TC-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Snooze until limits reset\"\nTitle: \"Snooze until limits reset\". Description: \"Snooze threads until their usage limits reset. Enable auto-resume to continue the agent after the reset.\"\nRead-only with a Project selected.",
+    "reason": "`threads.snoozeLimited`, default off, `machine` | `S/SettingsPanels.tsx:2099-2114` (threads-data) | W | Serves: TC-14, TH-16, HA-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of SP-TH-32\nAria label: \"Snooze until limits reset\"\nOff by default. It does not turn SP-TH-31 on, and it is not disabled when SP-TH-31 is off.",
+    "reason": "as SP-TH-32 | same | W | Serves: TC-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Restarts\"\nOne row. The section is between \"Usage limits\" and \"Auto-settle\".",
+    "reason": "not a setting | Cogwork (threads-data) | W | Serves: TC-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-35",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Continue threads after restarts\"\nTitle: \"Continue threads after restarts\". Description: \"Automatically resume interrupted threads after an update, crash, or machine restart.\"\nA Project can override it.",
+    "reason": "`threads.continueAfterRestart`, default on, `machine+Project` | `S/SettingsPanels.tsx:2387-2526` (the Maintenance page of t3code) (threads-data) | W | Serves: TC-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-36",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of SP-TH-35\nAria label: \"Continue threads after restarts\"\nOn by default.",
+    "reason": "as SP-TH-35 | same | W | Serves: TC-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

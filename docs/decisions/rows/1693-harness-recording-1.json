@@ -1,0 +1,134 @@
+[
+  {
+    "id": "RC-01",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Format: a first line `{harness, case, date, version, origin}`, then `start` (the arguments), `out` and `in` (one line of stdio each, with `at` in ms from the start), and `exit`. The names follow the t3code format (`expect_outbound`, `emit_inbound`).",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-02",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The recorder replaces the work folder, the home folder, the host name, the user name and the Codex `installationId` with fixed values. On macOS the folder has two forms (`/var/…` and `/private/var/…`); both must be replaced, longest first. A scan for the gateway token and the Codex key found neither.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-03",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The strict replay holds for Claude Code.** Between two live runs of HT-1, what the adapter sends changes only in `request_id` (the SDK's initialize) and `uuid` (the user message). The fake ignores these keys in the compare, and it puts the new value into each later message of the Harness that holds the old one.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-04",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Codex needs no field list.** Between two live runs, only the thread id changes in what the adapter sends, and the Harness made that id. The fake sends the recorded id, so the adapter sends it back unchanged.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-05",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The replay is strict in practice. The first Codex replay failed on the work folder path, and the first Claude replay failed on the arguments (`--setting-sources=user` against `--setting-sources=`). A changed method name fails with exit 3.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-06",
+    "ticket": 1693,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A recording holds the arguments of the Harness process, so the configuration of a live run is part of what Cogwork sends. A live run starts no MCP server and no hook of the person (TS-27), and the app loads the configuration of the person (ADR 0071). So a recording does not replay the app configuration.",
+    "reason": "R, then I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-07",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Live runs with no hook or MCP server of the person (TS-27): Codex gets a scratch `CODEX_HOME` that holds only the model provider of the person; Claude Code gets `settingSources: []` and the five gateway keys of the user settings (TS-26, approved by the maintainer for this ticket). The process environment is scrubbed (`env -i`).",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-08",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Claude Code's first reply holds the model list of the account. That list comes from the gateway, so it is in the recording. It holds no secret.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-09",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Time and usage of HT-1. Claude Code 2.1.351, `haiku` → `claude-haiku-5-5`: turn 634 ms, $0.0024, 2 input + 17,221 cache-write + 5 output tokens, case about 4 s. Codex 0.179.0, `gpt-6-luna`: turn about 1.5 s, 9,913 tokens (9,905 cache-write, 5 output), case 4 to 6 s.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-10",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**One fake for a test on the test clock and a Scenario: not proven.** The fake does not wait for the recorded times, so it needs no clock. The adapter has its own time limits, and no test ran on the test clock. No Scenario ran, because the app on `main` does not use these drivers.",
+    "reason": "I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  },
+  {
+    "id": "RC-11",
+    "ticket": 1693,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex has no mapping for the Model level `light` (ADR 0028). The case names `gpt-6-luna`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "proof": {
+      "none": "prototype finding"
+    }
+  }
+]

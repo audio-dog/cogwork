@@ -1,0 +1,63 @@
+[
+  {
+    "id": "TM-01",
+    "ticket": 1729,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`log.saveSnapshotAfter` keeps the default of the package: 1 MB or 5 minutes.** Cogwork sets no value. This is item 3 of the ticket.",
+    "reason": "For a Cogwork thread the snapshot is 2.4 to 2.8 % of the log (1.39 MB at 50 MB), and one write takes 1.6 ms [R]. The default costs 0.70 snapshot bytes for each byte of the log; the appends cost about 10 bytes of WAL file [R]. 8 MB and 24 hours save little (0.07 bytes) and make the open slower (43 ms against 19 ms) [R]. A larger value also makes the snapshot more rare where it is already too rare (see \"New\"). **Weigh the cost at scale, the benefit at the margin.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TM-02",
+    "ticket": 1729,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Thread store has no worker thread in the first build.** Each call runs on the event loop of the daemon, through the `SqlClient` of the engine. This is item 5 of the ticket.",
+    "reason": "Eight threads: 0.74 ms. Sixteen threads: 0.57 ms and 7 % of the time. No run of 13 has a block of more than 50 ms [R]. A writer worker makes no call faster; it moves the wait. The one case that a worker corrects is the busy drive, and there a checkpoint worker of about 20 lines lowers the 95th percentile from 4.9 to 0.86 ms [R]. The SQLite client of t3code with its reader worker and writer worker has 1,153 lines [S]. The `LogStore` is a Promise interface, so a worker can go behind it later. **Complexity is earned by depth.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TM-03",
+    "ticket": 1729,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`synchronous=NORMAL`.** `journal_mode=WAL` is SS-13, and the numbers agree: 0.75 ms with WAL against 1.71 ms with `delete` [R].",
+    "reason": "With NORMAL in WAL mode, a commit does no sync and a checkpoint does [D]. FULL adds a sync to each commit, and on macOS that sync does not make the drive write its cache [D, `man 2 fsync`]. The pragma that does, `fullfsync`, costs 4.0 ms for the median `append` and 29 blocks of more than 50 ms in five runs [R]. t3code uses NORMAL [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TM-04",
+    "ticket": 1729,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`checkpoint_fullfsync=ON`:** at each checkpoint, SQLite asks the drive to write its cache.",
+    "reason": "Without it, macOS can report a sync as done before the drive has the data [D], and the file holds each conversation. The price: a checkpoint takes about 8 ms and not 0.6 ms [R]. t3code sets it [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TM-05",
+    "ticket": 1729,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`auto_vacuum=INCREMENTAL`, and each vacuum call has a page count** of about 2,000 pages. `wal_autocheckpoint` keeps its default.",
+    "reason": "After `deleteLog`, the file keeps its 74.4 MB as free pages until a vacuum [R]. The call of the Control store, `incremental_vacuum(4096)`, blocks for 33 to 49 ms in the Thread store [R]. **Bound the resource, not the axis.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TM-A1",
+    "ticket": 1729,
+    "kind": "inference",
+    "system": "shared",
+    "words": "With TM-03, a crash of the daemon loses nothing. A power loss or a crash of the operating system can lose the last records of the threads that were active: at most the WAL file since the last checkpoint, about 0.4 MB of log for all threads together. The file stays correct [D], and the Harness keeps its own session file.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457"],
+    "proof": {
+      "none": "an inference, not a build"
+    }
+  }
+]

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "SP-AP-204",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch \"Advanced\" (aria label \"Use advanced theme colors\"). On: the editor shows each color family in five groups. \"Foundation\": \"Background\", \"Surface\", \"Raised surface\", \"Overlay\", \"Text\", \"Muted text\", \"Border\", \"Input\". \"Brand & content\": \"Subtle surface\", \"Highlight surface\", \"Accent\", \"Action\", \"Message surface\", \"Code surface\". \"Search\": \"Search matches\", \"Current match\". \"Context\": \"Sidebar background\", \"Sidebar controls\", \"Sidebar selection\", \"Terminal background\". \"Status\": \"Error\", \"Warning\".",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:65-256` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-205",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Filter colors\" (advanced form only; placeholder and aria label \"Filter colors\"). It shows only the families that match. Escape clears it. Empty text: \"No matches.\"",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:685-700`, `764` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-206",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A color field: a swatch button (aria label \"Choose {color} color\") and a hex text field (aria label \"{color} hex value\"). The swatch opens a color picker: heading \"{color}\" with \"Choose a color\", a color area, a hue slider (\"{color} hue\"), a hex field (\"{color} picker hex value\") and an RGB field (\"{color} picker RGB value\").",
+    "reason": "Placeholder dialog. | `ThemeColorPicker.tsx:160-410` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-207",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Show where a color is used\". Each color field has a button (aria labels \"Show {color} usage\", \"Hide {color} usage\"; tooltips \"Show where {color} is used\", \"Hide where {color} is used\"). On: the app marks each element that uses the color, and the header of the editor shows \"{color} · 1 use\" or \"{color} · {n} uses\". With no color selected the header shows \"Select a color below\".",
+    "reason": "Placeholder dialog. | `ThemeColorPicker.tsx:379-388`, `ThemeEditorPanel.tsx:905-925`, `themeInspector.ts` (`highlightThemeRoleUsage`) | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-208",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Pick a color from the app\". Button \"Inspect\" (aria label \"Inspect app colors\", tooltip \"Pick a color from the app\"). While it is on, the header shows \"Select an element · Esc to cancel\", the button shows \"Cancel\" (aria label \"Cancel inspecting app colors\", tooltip \"Cancel and clear the selection\"), a hover on an element of the app shows the name of its color, and a click selects that color in the editor.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:925-950`, `themeInspector.ts` (`inspectThemeRoleAtElement`, `showThemeInspectorHover`) | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-209",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold \"Custom CSS\". Text: \"Saved with this theme and included when you export it. Web and desktop only. Rules that load remote files are ignored.\" A CSS editor (aria label \"Custom CSS\") with a foot line \"CSS\" and \"Ln {line}, Col {column}\", a hint (\"Tab indents. Shift+Tab unindents. Press Escape, then Tab to leave.\" or \"Tab moves to the next control.\"), and the button \"Clear CSS\" (disabled when empty). The fold is open at the start when the theme has CSS.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:985-1005`, `ThemeCssEditor.tsx` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-210",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Foot buttons. \"Cancel\". The primary button is disabled while the name is empty. Its text: \"Create theme\" (new); \"Save changes\" (edit); \"Add light palette\" or \"Add dark palette\" (a new theme whose name is the name of a custom theme that does not have that mode: the palette goes into that theme); \"Merge into “{name}”\" (an edit whose new name is the name of a different custom theme).",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:1009-1030` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-211",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error texts, in the editor, below the name: \"Name your theme first.\" \"“{name}” already has light and dark palettes. Pick another name.\" \"“{name}” has different custom CSS. Use the same CSS or pick another name.\" \"Theme saved, but it could not be made active. Try again.\" \"Could not save the theme.\" \"Could not create the theme.\" A change of the name removes the error.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:796-812`, `602-615` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-212",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After a save: a new theme becomes the active theme at once. An edit of a theme that is active shows at once. Toast when the app cannot keep the result: \"Could not save your theme\" / \"Browser storage is unavailable, so the change was not kept.\" (Cogwork must write its own second sentence: it does not use browser storage.)",
+    "reason": "Placeholder dialog. | `ThemeEditorHost.tsx:34-70` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-213",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Escape. It first stops \"Inspect\". If not, it closes the editor when the focus is in the editor. A popup of the editor (the color picker) takes its own Escape.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:396`, `878-885` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-214",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Where a custom theme is stored, and its file form. t3code keeps custom themes in the storage of the browser and writes a JSON file on export (`version`, `name`, `appearance`, `colors`, `variants`, `css`, `syntax`). Cogwork must decide the place (the Data folder) and the form.",
+    "reason": "Not shown. See SP-Q106 (second part). | `themePalette.ts` (`parseThemeFile`, `serializeThemeFile`) | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-215",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog title: \"Add a theme\". Two ways to add: a file, or JSON text. A line \"or import a file\" divides the parts.",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:209`, `470` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-216",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drop area \"Theme file\", with the text \"Drop T3 Code or VS Code .json files\" (Cogwork: \"Drop Cogwork or VS Code .json files\"), or the name of the file after a choice. The area shows a mark while a file is over it. Button \"Choose files\" (a download icon; \"Reading…\" and disabled while it reads). The person can choose or drop more than one file. Accepted type: `.json`. A VS Code color theme file is accepted and changed to a theme.",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:477-565` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-217",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Theme JSON\": a text area with JSON colors (plain text above 20,000 characters). Placeholder: an example theme with `\"version\": 1`, `\"name\": \"Rosewood\"`, `\"appearance\": \"light\"`, `\"colors\": { ... }`. One file that the person chooses goes into this field, so the person can read it before the add.",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:40`, `125-146`, `510-516` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-218",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Foot buttons: \"Cancel\", and \"Add theme\" (plus icon; disabled while the field is empty or while a file is read).",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:567-575` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-219",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A theme that is installed already. The dialog shows \"Already installed\" with the names, and four buttons: \"Update existing\", \"Keep both\" (a copy with a new name), \"Back\", \"Cancel\".",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:519-542` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-220",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Limit: 256 KB for one file or one text. Text: \"That file is {size}. Theme files are only a few KB, so this one was not read (limit {limit}).\"",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:38-48` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-221",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error texts, in an alert at the foot of the dialog: \"Could not read that file. Paste the JSON below instead.\" \"That theme file is invalid.\" \"Theme added, but it could not be selected. Try again.\" For more than one file, one part for each failure, with \"; \" between: \"{file name}: not a theme file\", \"{theme name}: could not install\", \"{theme name}: failed\", or the reason. The good files of the same choice are added.",
+    "reason": "Placeholder dialog. | `ThemeImportDialog.tsx:262`, `297`, `313`, `410`, `444-452` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-222",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After an add. One theme with one mode becomes the theme of that mode: toast \"{name} added\" / \"It’s now your light theme.\" or \"It’s now your dark theme.\" One theme with the two modes becomes active: \"{name} added\" / \"It’s now active.\" More than one: \"{n} themes added\", with the names of the themes as the second line. After \"Update existing\": \"{name} updated\" or \"{n} themes updated\". The dialog closes when no file failed.",
+    "reason": "Placeholder dialog. | `ThemeSettings.tsx:908-957` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-223",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search of community themes, at the top of the dialog. Heading \"Search community themes\", text \"Find open-source themes from Open VSX.\" Search field (aria label \"Search Open VSX themes\", placeholder \"Search themes...\"; the search starts 350 ms after the last key). Line \"Popular\" with four buttons: \"Dracula\", \"Catppuccin\", \"Nord\", \"Tokyo Night\". Select \"Sort\" (aria label \"Sort themes\"): \"Most downloaded\" (default), \"Best rated\", \"Newest\", \"Most relevant\".",
+    "reason": "Placeholder dialog. It calls an outside service (Open VSX): SP-AP-196 is still open. | `ThemeSearchSection.tsx:37-44`, `312-400` | Feature: ST-07, only if SP-AP-196 is \"yes\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-224",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Results of the search. Status: \"Searching themes...\" (with a spinner), \"1 supported theme found.\" or \"{n} supported themes found.\" Empty: \"No supported open-source themes found\" / \"Try a broader search.\" Each result: the name, \"{n} download\" or \"{n} downloads\", the description (or \"A community color theme for your editor.\"), a link to the source (aria label \"View source for {name}\"), and a button \"Install\" or, for an installed one, \"Update\" (\"Installing...\", \"Updating...\" while it works; aria labels \"Install {name}\", \"Update {name}\", \"Installing {name}\", \"Updating {name}\").",
+    "reason": "Same as SP-AP-223. | `ThemeSearchSection.tsx:400-510` | Feature: ST-07, only if SP-AP-196 is \"yes\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

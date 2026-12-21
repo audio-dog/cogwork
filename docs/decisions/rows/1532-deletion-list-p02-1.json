@@ -1,0 +1,372 @@
+[
+  {
+    "id": "RD-201",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform.ts` | no | no | — | Moves to `git`.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-202",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-worktree-fs.ts` | no | no | — | Moves to `git`.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-203",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-subprocess.ts`, `platform-failure.ts`, `git-output.ts` | no | no | — | Move with `platform.ts`.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-204",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-setup-sandbox.ts`, `git-operation-record.ts` | no | no | — | Deleted.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-205",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credentials.ts` | no | no | It imports the four `*-login.ts` files | Moves to `connections`.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-206",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ledger.ts` | no | no | `@effect/sql-sqlite-node`, `drizzle-orm` | Deleted.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-207",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ledger-rows.ts` | no | no | `drizzle-orm` | Deleted.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-208",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`telemetry.ts` | no | no | `@effect/opentelemetry/NodeSdk`, six `@opentelemetry/*` packages | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-209",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`telemetry-store.ts` | no | no | `@effect/sql-sqlite-node`, `drizzle-orm` | Stays. The engine `control-store.ts` imports `@effect/sql-sqlite-node` also.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-210",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-health.ts` | `node:sqlite` | no | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-211",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`login.ts` | no | no | `./node-http`; it reads `process.platform` | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-212",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-oauth-login.ts` | no | no | `@modelcontextprotocol/sdk`, `./node-http` | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-213",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`granola-login.ts`, `magic-patterns-login.ts` | no | no | `./login`, `./mcp-oauth-login` | Stay.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-214",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`notion-login.ts` | no | no | `@modelcontextprotocol/sdk`, `./login`, `./mcp-oauth-login` | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-215",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`slack-login.ts` | no | no | `./login`, `./node-http` | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-216",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`node-fs.ts` | `node:fs` | `NodeSink`, `NodeStream` | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-217",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`node-http.ts` | `node:http` | `NodeHttpServer` | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-218",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rpc.ts` | `node:os` | `NodeSocket`, `NodeSocketServer` | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-219",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main.ts` | no | `NodeCrypto`, `NodeRuntime`, `NodeServices` | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-220",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`data-folder.ts` | `node:os` | no | — | Stays.",
+    "reason": "The imports that decide CS-06",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-221",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`transport` | The Unix socket server; folder mode 0700, socket mode 0600 | Kept | SS-57",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-222",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`toolGateServer` | `loopbackServerLayer` on `127.0.0.1` | Deleted | DL-04 | The one MCP endpoint of `cogwork-tools` needs a loopback server (TO-20).",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-223",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contextAssembler` | The engine layer on `contextFsLayer`, with `runPlansDir` and `operatingInstructionsDir` | Deleted | DL-08, DL-10, WM-23 | The `ContextFs` port goes.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-224",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`userAgentsDir` | `~/.agents` | Deleted | DL-08 | The scan of `.agents/` goes.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-225",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`runLedger` | `ledger.ts` | Deleted | SS-58",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-226",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harnessRunners`: the provider runner | `Provider.providerRunner` | Deleted | DL-01",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-227",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harnessRunners`: the replay runner | `Replay.replayRunner`, `COGWORK_REPLAY_FIXTURE` | Deleted | DL-14",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-228",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harnessRunners`: Cursor, Claude Code, Codex | `cursorRunner`, `claudeCodeRunner` (`host`), `codexRunner` | Deleted | CS-02, DL-02 | The adapters of the three new `harness-*` packages replace them.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-229",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harnessRunners`: Claude Code on Ramp Router | `claudeCodeRunner` (`ramp-router`) | Deleted | DL-17, HA-04 | A Harness account with environment variables replaces it.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-230",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktrees` | `worktreeManagerLayer(socket)` | Reworked | CS-06, GC-04, SP-07 | The engine makes it in `git`. The setup sandbox and its socket path go.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-231",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`gitLayer` | Given around the server layer | Reworked | CS-06, GC-60 | It moves to `git`.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-232",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credentials` | `credentials.ts` on `dataFolder.credentials` | Reworked | CS-06 | The layer moves. The host gives the path.",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-233",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The four sign-in layers | `granolaLogin`, `slackLogin`, `notionLogin`, `magicPatternsLogin` | Kept | DL-15, DL-07",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-234",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performanceHealth`, the evidence root, the issue Workspace | `performance-health.ts` | Kept | DL-15 | The option names a Project (PM-39).",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-235",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Control store path and its backup folder | From `DataFolder` | Kept | DF-01, DF-05 | The paths of `threads.db` and of the process record come (SS-11, CS-18).",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-236",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`clientLayer`, the deadline layer, `DaemonClient` | The RPC client of each command | Kept | CS-06",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-237",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credentials.ts` imports `tokenRefresh` from `granola-login.ts`, `slack-login.ts`, `notion-login.ts` and `magic-patterns-login.ts`. An engine module cannot import a CLI file. Each `tokenRefresh` uses only `HttpClient`. Thus the host gives the four functions to the layer of the Credential store through a port, as for each vendor (CS-12).",
+    "reason": "The host adapters that `rpc.ts` builds",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md"],
+    "proof": "structure-check"
+  }
+]

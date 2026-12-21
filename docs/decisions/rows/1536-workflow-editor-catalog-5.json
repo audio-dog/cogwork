@@ -1,0 +1,152 @@
+[
+  {
+    "id": "WE-110",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Step 1, \"Choose the text\": an area \"Drop a Workflow file, or choose one\", and a field to paste the text. The three sample buttons are for the prototype only.",
+    "reason": "`import-choose.tsx` | W | Serves: WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-111",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Step 2, \"Review\". Its header: the name, the form (\"Starts a Run\" or \"Sends a message\"), the file name, and \"Change the text\".",
+    "reason": "`import-review.tsx` | W | Serves: WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-112",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"Name\": when a Workflow with the name exists, a warning with two choices: \"Import as a copy\", with a field for the new name, and \"Replace {name}\".",
+    "reason": "`import-sections.tsx` | Copy W, Replace S | Serves: WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-113",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"What starts it\": the sentence of each Trigger, and who can start a Run for a GitHub Trigger.",
+    "reason": "`import-sections.tsx` | W | Serves: WM-30, SP-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-114",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"What the agent can do\": the Harness; the Permission mode in plain words; where it works; the Projects. Full access has one more line: \"The agent can do what you can do on this machine.\"",
+    "reason": "`import-agent.tsx` | W | Serves: SP-01, WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-115",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A Project of the file that this machine does not have is a warning: \"This machine has no Project {name}.\", with a picker of the Projects of the machine. The picker writes `projects`.",
+    "reason": "`import-agent.tsx` | W | Serves: PM-27",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-116",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"What it needs\": each required MCP server with its state on this machine.",
+    "reason": "`import-sections.tsx` | W | Serves: AM-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-117",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"What it tells the agent\" (or \"What it sends\"): the instructions in full, read only, with the chip of each Cogwork Tool, Skill and MCP server. Then each Diagnostic, by class.",
+    "reason": "`import-sections.tsx` | W | Serves: WM-22, WE-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-118",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A text that does not decode: \"This text does not decode\", the reason, and the text with the line of the refusal marked. \"Import\" is disabled.",
+    "reason": "`import-review.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-119",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The footer: \"It stays off until you turn it on.\", \"Cancel\" and \"Import\". The import makes the Workflow, off, and opens it in the editor.",
+    "reason": "`import.tsx` | W | Serves: WM-05, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

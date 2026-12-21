@@ -1,0 +1,357 @@
+[
+  {
+    "id": "SP-SC-113",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The GitHub details have no \"Sign in with GitHub\" block and no divider \"Or use your own credentials\".",
+    "reason": "SC-17 is Later.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-114",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Issue trackers\" has no row \"Another account\" and no row for extra fields of a tracker.",
+    "reason": "Linear has one key and no extra field. No feature has many accounts for one tracker.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q300",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does \"Git fetch interval\" stay in \"Repositories\"?\nYes. It is the second row of \"Repositories\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q301",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What are the minimum and the off value of \"Git fetch interval\"?\nMinimum 5 seconds, maximum 3600. A switch turns it off (`null`). A turn on gives 30.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q302",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the GitHub row keep the switch \"Offer when adding or publishing a project\"?\nYes. The switch shows, on by default. SP-SC-86 makes it real.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q303",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is the summary word \"Authenticated as\" or \"Signed in as\"?\n\"Authenticated as\" in the summary of the row. \"Signed in as\" in the accounts block for a host with one login.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q304",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is \"Stored in the Credential store.\" the right text for a saved key?\nYes. The Linear key row uses it.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q305",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does GitHub Issues need a row in \"Issue trackers\"?\nNo row. Linear is the only row.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q306",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Do the custom writing instructions need a source mark and a reset of their own?\nThe source mark is gone: SP-D1. They have no reset of their own. SP-SC-95 is what the build must still decide for the removal.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-115",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Can the Project file hold the settings of this page (`sourceControl.autoPull`, the writing style, the instructions, the template switch, the writer model)?\nNo. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. Each other setting that a Project can override has the scope `machine+Project`. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16).",
+    "reason": "PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\" The prototype accepts more keys, and its fixtures for \"Start from remote\" and the branch naming in a Project file are wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-116",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where does Cogwork keep the switch of SP-SC-22, the on or off value of a host and the picked login: in the Settings file as settings, or with the credentials?\nThey are settings for the machine. The two of a host have the host in the key (for example `sourceControl.hosts.<host>.enabled`, `sourceControl.hosts.<host>.login`). The token is in the Credential store.",
+    "reason": "ADR 0062: a secret is not a setting, and these three are not secrets. Each has a default and a reset.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-117",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The detail after the summary of the GitHub row: \"Authenticated as ${account} · ${detail}\" and \"Authenticated · ${detail}\", when the scan gives a detail text.",
+    "reason": "`settings/SourceControlSettings.tsx:191-211`\nThe fixture has no detail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-118",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The credential order of GC-70, for each GitHub host: the token saved here, then `GH_TOKEN` in the environment of the daemon, then the `gh` token of the picked login or of the active login. The page has no control that selects a GitHub credential for one Project, and the build must not add one. Cogwork shows no warning when the shell of the agent uses a different account.",
+    "reason": "GC-70\nThe prototype has no credential.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The fetch interval is also the interval at which the daemon reads the Git status again for the diff pane. \"Off\" stops the two.",
+    "reason": "GC-44, GI-25\nThe prototype keeps only the value.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The writing settings apply when a person leaves the commit message or the pull request text empty: then a Harness writes it. The author of a commit comes from the Git configuration of the person, and Cogwork adds no trailer. So the page has no setting for agent credits (see \"Left out\": SC-15).",
+    "reason": "GC-61, MO-11a\nNot a UI fact of this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The writer model also writes the branch name of a chat thread after its first message, with the settings of Worktrees › \"Branches\". A Run does not use it for its branch: that name comes from the link key of the Work item.",
+    "reason": "GC-14\nNot a UI fact of this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state \"Custom instructions\" with an empty text. The build must decide what the model gets (the repository conventions, or no style) and whether the row says so.",
+    "reason": "Cogwork (`source-control.tsx` `WritingInstructions`)\nThe prototype saves the empty text and shows nothing.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The text area of the custom instructions keeps a draft only until the cursor leaves it. The build must keep a text that a person typed when the page closes or the level changes before that, or it must save on each pause. The same for the key field of Linear and the token fields.",
+    "reason": "Cogwork\nThe prototype saves on blur only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A way to pick the team where an agent files a new issue, when a Project has two teams or more. Today it is the first team that a person clicked, and the button text shows the teams in that order with no mark for the first.",
+    "reason": "Cogwork (`source-control-trackers.tsx`); IS-06\nThe select with many values has no order control.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The problem display A for the keys of this page: the banner (SP-FR-144) and the warning line of the row (SP-FR-146). The custom instructions have no row of their own, so a problem of `sourceControl.writingInstructions` needs a place: the row \"Commit and pull request writing\".",
+    "reason": "SP-D16; Cogwork\nThe shared row shows the problems of its own key only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The focus after an action: after \"Save\" or \"Remove\" of a token the focus stays in the token block; after \"Disconnect Linear\" the button goes, and the focus must go to the key field.",
+    "reason": "Cogwork\nThe prototype does not move the focus.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-127",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The row \"Git\" has no arrow button and no details. In t3code each row of \"Version Control\" has an arrow button (\"Toggle ${label} details\").",
+    "reason": "The Git row of the prototype has no content for the details.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-128",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The aria label of the reset of \"Automatically pull\" is \"Reset Automatically pull to default\". t3code: \"Reset automatic pull to off\".",
+    "reason": "The frame makes one aria label from the title of the row (SP-FR-166).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-129",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The token status says \"No token saved; Cogwork uses GH_TOKEN or the gh login.\" t3code: \"No token saved; the server uses ${envVar} or the ${cliName} login.\"",
+    "reason": "Cogwork has one machine and one host kind.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

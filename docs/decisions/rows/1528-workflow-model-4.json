@@ -1,0 +1,146 @@
+[
+  {
+    "id": "WM-A1",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "Save replaces Publish (WM-21).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "scenario"
+  },
+  {
+    "id": "WM-A2",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The instructions are text that the person owns; an update of Cogwork changes a Skill, not that text (WM-23).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A3",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The default is a worktree, and an author can select the Project folder (WM-26).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A4",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The time limit of 2 hours (WM-44).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A5",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The retry only after a failure outside the agent (WM-42). Changed after the accept in one detail: 3 continuations, to use the count of PO-06.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A6",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "One automatic Run at a retry time (WM-43).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A7",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The limit of 5 Runs (WM-45).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A8",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "\"Try again\", and the Settle or Archive of the thread of the Run as the dismiss, and the hold after a Stop (WM-46).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "scenario"
+  },
+  {
+    "id": "WM-A9",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "One group in \"Needs you\" for the Parks with the same cause. The UI prototype decides how it looks.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "scenario"
+  },
+  {
+    "id": "WM-A10",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The notifications (WM-51).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A11",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "\"Run now\", also for an item that does not match (WM-35).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "scenario"
+  },
+  {
+    "id": "WM-A12",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "One Run for the last missed schedule time (WM-36).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A13",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "chat",
+    "words": "An agent makes a scheduled message only in Full access (WM-60).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A14",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A worktree command that is off is a shared problem (WM-53).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-A15",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The agent mark (WM-38).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "WM-A16",
+    "ticket": 1528,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The name **Work item state** and its four values (WM-55).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "document"
+  }
+]

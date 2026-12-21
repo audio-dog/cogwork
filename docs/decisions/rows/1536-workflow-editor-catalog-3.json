@@ -1,0 +1,422 @@
+[
+  {
+    "id": "WE-37",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The sentence: \"A Run of {Workflow} ended\", or \"… failed\". The name is a value: its menu has each Workflow that starts a Run. \"ended\" is a value: with a result that has a value, or with a failed result.",
+    "reason": "`variant-a-trigger-parts.tsx` | W | Serves: WM-33",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-38",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The match follows the sentence as chips: \"with [verdict is changes-requested]\". Each chip has a remove control.",
+    "reason": "`variant-a-trigger-match.tsx` | W | Serves: WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-39",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"+ match\" opens the list of the fields that a match can read: the top-level fields of the result that hold a text, a number, a yes-or-no value, or one of a list.",
+    "reason": "`variant-a-trigger-match.tsx`, `document-check.ts` | W | Serves: WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-40",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The value of a match. A field with a list of values, and a yes-or-no field, open a menu of their values. A text field and a number field are an input in the chip.",
+    "reason": "`variant-a-trigger-match.tsx` | W | Serves: WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-41",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "When the Workflow that the Trigger names declares no result, the menu of \"+ match\" says that in one line.",
+    "reason": "`variant-a-trigger-match.tsx` | W | Serves: WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-42",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A match that a Diagnostic refuses is a red chip with a mark, and the banner of WE-19 points at it. Example: \"verdict is rejected\", when the result has only \"approved\" and \"changes-requested\".",
+    "reason": "`variant-a-trigger-match.tsx` | W | Serves: WM-22, WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-50",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The instructions are the largest part of the card. The placeholder is \"Tell the agent what to do\". The field writes the body of the document.",
+    "reason": "`variant-a-composer.tsx` | W | Serves: WM-20, WM-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-51",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Each Cogwork Tool, Skill and MCP server in the instructions is a chip in the text: the icon of its kind, and its name. The chip is on the baseline of the line (LP-251). The document keeps the code span.",
+    "reason": "`variant-a-prompt.ts`; `t3code: ComposerPromptEditorTiptap.tsx` | W | Serves: WE-D4, WM-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-52",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A chip is one unit. Backspace removes it, and the caret does not go into it.",
+    "reason": "`variant-a-prompt.ts` | W | Serves: WE-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-53",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A code span that a person types or pastes becomes a chip when it is the name of a Cogwork Tool, a Skill or an MCP server. A different code span, such as `` `gh issue create` ``, stays text.",
+    "reason": "`variant-a-prompt.ts` | W | Serves: WE-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-54",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The chip of an MCP server that is not ready has the warning colour.",
+    "reason": "`variant-a-prompt.ts` | W | Serves: AM-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-55",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "`@` opens a menu at the caret, in three groups: \"Cogwork Tools\", \"Skills\", \"MCP servers\". The text after `@` filters it. The arrow keys move, Enter or Tab chooses, Escape closes. The menu opens above the line when the window has no room below.",
+    "reason": "`variant-a-mention-menu.tsx`, `variant-a-composer-context.ts` | W | Serves: WE-D4, LP-289",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-56",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A menu row: the icon of the kind, the name, and one line of description. An MCP server that is not ready has its state at the right: \"Not connected\", \"Needs sign-in\".",
+    "reason": "`variant-a-mention-menu.tsx` | W | Serves: AM-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-57",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A choice puts the chip in place of the `@` text, with a space after it. An MCP server also goes into `requires`.",
+    "reason": "`variant-a-composer-context.ts` | W | Serves: WM-25, AM-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-58",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The first control of the footer is \"@\" (\"Add a Tool, a Skill or an MCP server\"). It types the `@` for a person who does not know the key.",
+    "reason": "`variant-a-mention-menu.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-59",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Below the instructions, in the card, the quiet row \"Uses\": one entry for each Cogwork Tool, Skill and MCP server that the instructions name. A hover card gives the description; for an MCP server it gives the state and the names of its tools.",
+    "reason": "`variant-a-uses.tsx` | W | Serves: WM-25, AM-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-60",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A required MCP server that is not ready is a warning entry: \"linear not connected\", with \"Connect\" and a remove control. A server that is in `requires` and not in the text also shows. Each required server has a remove control.",
+    "reason": "`variant-a-uses.tsx` | W, Connect S | Serves: AM-09, WM-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-61",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The model and the effort are the picker of the chat composer (LP-280). The button: the Harness icon, the model, the effort as a word. The popup: a rail with Favorites and each Harness, a search field, the models with a star, the column \"Effort\", and the Permissions in its footer.",
+    "reason": "`layout-prototype-composer-model.tsx`, `variant-a-chips.tsx` | W | Serves: WE-D6, WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-62",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A choice of a model writes `harness` and `model`. A choice of an effort writes `model-options`. With no value in the document, the picker shows the default.",
+    "reason": "`variant-a-chips.tsx` | W | Serves: WM-20, WM-28",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-63",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Permission mode is the chip of the chat composer: its icon and its name. The popover has the four modes as one toggle, with the name and the description of the selected mode. In the Workflow composer the chip always shows.",
+    "reason": "`layout-prototype-composer-model.tsx` | W | Serves: WE-D6, SP-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-64",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Permission mode that the Harness does not have stays in the toggle, disabled, with the cause.",
+    "reason": "`layout-prototype-composer-model.tsx` | W | Serves: HI-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-65",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Where a Run works: \"Worktree\" or \"Project folder\". The chip is quiet when the document has no value. Its menu has \"Use the default\", which removes the key.",
+    "reason": "`variant-a-chips-place.tsx` | W | Serves: WM-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-66",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Projects are the Projects menu of the thread list (TH-39): a search field, \"Add project\", the row for all Projects, and a row for each Project with its mark, a pin and a settings button. A click selects only that Project. Shift and a click adds a Project or removes it.",
+    "reason": "`layout-prototype-project-scope.tsx`, `variant-a-chips-place.tsx` | W | Serves: WE-D6, PM-27",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-67",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Projects chip shows the marks of the first two Projects and their names, or \"Each Project\". Each Project is `projects: each`.",
+    "reason": "`variant-a-chips-place.tsx` | W | Serves: PM-27, WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-68",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The chip \"More\" shows how many of its settings the document has. It is quiet with none. A Diagnostic about one of its settings shows on the chip (WE-25, WE-26).",
+    "reason": "`variant-a-more.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-69",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The switch \"Wait for approval of a plan\" is plan mode: the agent writes a plan, and the Run waits until a person accepts it. The cause of a Diagnostic is below the switch: \"Cursor has no plan mode\".",
+    "reason": "`variant-a-more.tsx` | W | Serves: WE-D7, WM-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-70",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"Time limit\" is a number and a unit. \"Runs for one item\" is a number. Each has \"Use the default\", which removes the key.",
+    "reason": "`variant-a-more.tsx`, `variant-a-duration.tsx` | W | Serves: WM-44, WM-45",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-71",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"Result\" is the list of the fields of the result: a name, a kind (text, number, yes or no, one of a list with its values), and \"Required\". \"+ Field\" adds one. With no field: \"This Workflow declares no result.\" It writes the JSON Schema of `result`.",
+    "reason": "`variant-a-result.tsx` | W | Serves: WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R-01",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "The Control store does not keep the reason of a wait. The queue shows \"Queued\" or \"Waiting\" with a reason only while the item waits, from memory. After that, \"why did this get no Run?\" has no answer in Cogwork.",
+    "reason": "**[S]** **[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-02",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "194 of 396 pull request Trigger events waited more than 5 minutes for their Run. 54 waited for a Run slot. 130 waited with a slot free and no Park. For a failed check: median 4 minutes, 90th percentile 58 minutes.",
+    "reason": "**[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-03",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "A Park is the only record that tells a person to act, and an agent decides if one exists. For a failed check with a cause outside the pull request, the agent set `stuck: true` 2 times and `stuck: false` 14 times in 9 days.",
+    "reason": "**[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-04",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "18 of 41 Runs that a failed check started made no commit and ended as `succeeded`. The revision is processed, the gate is `Quiet`, and the check stays red. ADR 0034 defines this.",
+    "reason": "**[R]** **[D]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-05",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "67 of 167 follow-up Runs that succeeded made no commit. Most came from one comment each, in groups of 4 to 6 Runs in 5 minutes on one pull request.",
+    "reason": "**[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-06",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "Three classes have no row at all: a gate that drops the item before the engine observes it, a daemon that did not run, and a check that failed inside the engine.",
+    "reason": "**[R]** **[S]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-07",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "A live case of the first: on 2026-12-14, Colony pull requests 33326 and 33327 were open, approved, and in conflict with their base for 10 and 11 days. The store has no row for them. The assignee gate is the probable cause.",
+    "reason": "**[R]** **[I]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-08",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "A live case of a processed revision that hides an event: two bot comments on Colony pull request 33694 are pending from 2026-12-11. The one Run read all three comments, so no work was lost.",
+    "reason": "**[R]** **[I]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-09",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "The desktop log has 1,012 warnings in 3 days: \"stacked-on pull request not checked\", `Missing key at merge_commit_sha`. No ticket exists for it.",
+    "reason": "**[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-10",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "Two instances of the ticket are corrected on `main`: a Claim that no job holds (`e8e73aa15`, five Claims for 19 hours in the data) and a check that fails again after a re-run (`62cb5a624`).",
+    "reason": "**[S]** **[R]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-11",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "One cause parks many items, and a person hands back each one: pnpm in the setup sandbox 13 items, a Harness stop 4, a rebased stack 15, a Skills check 170.",
+    "reason": "**[R]** **[D]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-12",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "The classes come back after a fix. A Claim that no job holds: 4 times. A worktree left in a Git operation: 3. Slots or budget used by work that cannot start: 5. The cost of a poll: with each new reader. pnpm in the sandbox: 5.",
+    "reason": "**[D]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-13",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "In 116 ticket cases with a cause, the UI showed the real reason in 6 and nothing in 54. Only a person was able to correct 71. The four waits of 15 hours or more had no Park.",
+    "reason": "**[D]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "R-14",
+    "ticket": 1680,
+    "kind": "finding",
+    "system": "afk",
+    "words": "Prior art: only an objective on wait time finds each class, and it gives no cause. A reconcile loop and a lease that ends without its holder prevent three classes. No item finds a Run that succeeded with work left, without a record that the engine makes.",
+    "reason": "**[D]** **[I]**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785"],
+    "proof": {
+      "none": "research finding"
+    }
+  }
+]

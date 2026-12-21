@@ -1,0 +1,110 @@
+[
+  {
+    "id": "MC-01",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`chrome-devtools-mcp` stays as the tool of the agent check. Cogwork does not add `electron-debug-mcp`.**",
+    "reason": "**`chrome-devtools-mcp` stays.** It costs less context, and it does not need more calls. The Chrome DevTools team maintains it, with three npm maintainers and a release each one to three weeks **[R]**. `electron-debug-mcp` has one maintainer, agents made 82 of its 138 commits, and it got four minor versions on one day **[R]**. The two tools ran the same Scenario on the same instance. `chrome-devtools-mcp` needs 5 calls and `electron-debug-mcp` needs 6. The tool list of `electron-debug-mcp` is 2.3 times larger, its snapshot of one view is 15 times larger, and what only it can do gives little for Cogwork.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MC-02",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The version is pinned to 1.16.0.**",
+    "reason": "`.mcp.json` ran `@latest`. Version 1.8.0 made `pageId` necessary on each page tool **[D]**, and nothing in the repository changed. _Heuristic: Explicit over ambient._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MC-03",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`--no-page-id-routing` is set.**",
+    "reason": "35 of the 37 tools needed `pageId`; 2 need it now **[R]**. The app has one window **[S]**.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MC-04",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No tool category is removed.**",
+    "reason": "Without four categories the list is 5,292 tokens **[R]**, but a Harness that loads a tool on demand removes the same cost with no loss **[I]**. _Heuristic: Relieve crowding with a loading mechanism, never a scoping gate._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "MC-05",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`start_app` is not a way to start an instance.**",
+    "reason": "It has no parameter for the environment: the app gets the environment of the MCP server **[S]**. Without `COGWORK_HOME` there, the app starts on `~/.cogwork`. It uses Electron 29 unless `ELECTRON_PATH` is set **[S]**, and it adds `--disable-gpu` **[R]**. With the two variables set, the start on a new Data folder passed, and `stop_app` stopped the app and its daemon **[R]**. _Heuristic: Enforce at the mechanism, not by instructing the agent._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": {
+      "none": "a rejected option; nothing to build"
+    }
+  },
+  {
+    "id": "MC-06",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The main-process and IPC tools give little for Cogwork.**",
+    "reason": "They passed **[R]**. The main process is a relay to the engine daemon, which the tool cannot reach **[S]**. In the IPC log, a request is readable JSON, and an answer of the daemon is an array of byte values **[R]**. `<Data folder>/desktop/logs/main.log` holds the output of the main process and of the daemon **[R]**.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": {
+      "none": "a rejected option; nothing to build"
+    }
+  },
+  {
+    "id": "MC-07",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`run_script` is a Scenario without a proof.**",
+    "reason": "It ran the six steps in 100 ms **[R]**, but the agent must know each name first, and `pnpm scenarios:prove` does the same work with a verdict.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": {
+      "none": "a rejected option; nothing to build"
+    }
+  },
+  {
+    "id": "MC-08",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`chrome-devtools-mcp` sends usage statistics to Google unless `--no-usage-statistics` is set **[D]**, **[R]**. The pull request does not change that: it is not a part of the question. It is a decision for the maintainer.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": {
+      "none": "deferred to the maintainer"
+    }
+  },
+  {
+    "id": "MC-09",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The pull request corrects the sentence and does not add the file.",
+    "reason": "`apps/desktop/AGENTS.md` named `.codex/config.toml` as the place of the `cogwork-app` server for Codex. That file was never in the repository **[R]**.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": "document"
+  },
+  {
+    "id": "MC-10",
+    "ticket": 1534,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An agent has no command that starts an instance and keeps it open with a debug port. A throwaway script did that work here. The new ticket [Build the command that starts an instance and keeps it open for an agent to look at](https://github.com/audio-dog/cogwork/issues/1720) holds it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1534#issuecomment-7602051819"],
+    "proof": {
+      "none": "deferred to #1720"
+    }
+  }
+]

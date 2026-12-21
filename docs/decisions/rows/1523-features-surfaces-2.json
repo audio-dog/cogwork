@@ -1,0 +1,595 @@
+[
+  {
+    "id": "DI-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Checkpoint of the files at each turn",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-34", "GC-40", "GC-41", "GC-42"]
+  },
+  {
+    "id": "DI-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Edit from here (rewind); \"Revert files too\"",
+    "reason": "Files: only a worktree thread that no thread shares Change (2026-12-15): **\"Revert files too\" keeps the rule of t3code:** the thread works in a worktree folder, and no other thread that is not deleted points at the folder or has a live Session there. Two exceptions stay: an idle side chat that changed no file, and a Subagent thread that ended. It is never available in Local mode.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "GC-50",
+      "GC-51",
+      "GC-52",
+      "GC-53",
+      "GC-A6",
+      "PH-01",
+      "PH-10",
+      "PH-40",
+      "PH-41",
+      "PH-51",
+      "PH-82",
+      "PH-A2",
+      "LP-230"
+    ]
+  },
+  {
+    "id": "DI-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Rewind across Repositories",
+    "reason": "Change (2026-12-15): A rewind restores each Repository that has a checkpoint, and it names those that it skipped. When a restore fails after it started, Cogwork puts the files back.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-D1", "GC-54", "PH-41", "GC-41"]
+  },
+  {
+    "id": "DI-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Open diff\" from the activity log",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1", "HE-04", "HE-07", "LP-214"]
+  },
+  {
+    "id": "DI-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Counts of added and removed lines",
+    "reason": "Not confirmed for each turn in t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-43", "LP-214"]
+  },
+  {
+    "id": "DI-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Picker for the ref to compare with (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Diff toolbar and file header (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "File actions (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Find in a rendered Markdown file and a PDF (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More file kinds: media, SQLite, TAR, disk images, protected files (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TE-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal drawer for each thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-A3", "GC-06", "TH-25", "TH-27"]
+  },
+  {
+    "id": "TE-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Scrollback that stays",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A terminal as a panel tab",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TH-25", "LP-148", "LP-153"]
+  },
+  {
+    "id": "TE-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal text as context",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Links in the terminal",
+    "reason": "A URL opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "TE-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running dev servers",
+    "reason": "A click opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A2", "PO-31"]
+  },
+  {
+    "id": "TE-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Shell selection",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TE-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Run in terminal\" on a code block (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-A3", "TL-4", "LP-245"]
+  },
+  {
+    "id": "TE-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Confirmation before a terminal closes (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-R1", "SP-GE-24"]
+  },
+  {
+    "id": "TE-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Running process indicator (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["BG-16"]
+  },
+  {
+    "id": "TE-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminals and settlement (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PO-02", "PO-03"]
+  },
+  {
+    "id": "TE-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal menu and keys (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-11", "SET-12", "SP-KB-Q4"]
+  },
+  {
+    "id": "TE-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Terminal environment variables (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DA-02"]
+  },
+  {
+    "id": "BR-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Built-in browser tab: address bar, find, zoom",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser profiles and cookie import",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Viewport sizes and appearance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Element picker and annotations",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screen recording",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent controls the browser (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["TO-11"]
+  },
+  {
+    "id": "BR-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Floating preview",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser on a remote machine",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "BR-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default browser on macOS",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screenshot of a browser tab (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Style editor on a picked element (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Annotation tools: select, region, draw, erase (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser tools menu: reload, DevTools, clear cookies and cache (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Separate preview window (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New-tab page with local servers and recent URLs (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Page dialogs, HTTP sign-in, file chooser, downloads (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Agent cursor on the page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More browser Tools for the agent (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["TO-11"]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RD-1846",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@vscode/ripgrep` | `tools/owned-tools-search.ts` | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1847",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ignore` | `tools/owned-tools-search.ts` | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1848",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@noble/hashes` | `tools/file-diff-git.ts`, its only importer | Goes | GC-45 (inferred)",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1849",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`yaml` | `subagent-file.ts`, which goes | Stays if `workflows` reads the YAML front matter of a Workflow document with it (WM-20). The Knip check decides. | DL-08, WM-20, CS-24",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

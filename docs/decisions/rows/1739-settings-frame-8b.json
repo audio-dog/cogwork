@@ -1,0 +1,244 @@
+[
+  {
+    "id": "SP-FR-235",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Nothing to make. This row asked for one display of a problem and one word set. The maintainer picked them, and the branch has only these now.",
+    "reason": "Done on the branch. | SP-D15, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-236",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The removal of the prototype parts: the prototype bar, the fixtures, the hash helper for the place.",
+    "reason": "Tools of the prototype. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-237",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Settings takes the full window, with the settings sidebar in the place of the thread sidebar. In t3code it is a dialog on a dim background.",
+    "reason": "SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-238",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No header bar, no breadcrumb \"Settings › &lt;page&gt;\", no X button with \"Close (Esc)\". A page starts with its title. \"Back to app\" is in the sidebar.",
+    "reason": "SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-239",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sidebar of Settings has a resize handle, and its width is the width of the chat sidebar.",
+    "reason": "SP-D9",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-240",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sidebar is always open, with no toggle and no icon rail. No right panel.",
+    "reason": "SP-D14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-241",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row has no mark for the source of its value, and no view of the chain of sources. t3code has an icon with a tooltip and a popover (`S/SettingInheritance.tsx`). The reset button is the only sign of a value of the Project. One exception (SP-D19): with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title.",
+    "reason": "SP-D1 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-242",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The order of the sources is Project, Project file, machine, default. In t3code a machine value has priority over the file of the project.",
+    "reason": "ADR 0062 (SET-20)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-243",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A search result shows \"Page › Section\" below its title. t3code shows only the page.",
+    "reason": "ADR 0062 (SET-09)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-244",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The search index is made from the Setting definitions and the page layout. t3code has a list written by hand.",
+    "reason": "ADR 0062 (SET-09)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-245",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The picker has one menu. t3code also has a menu for the environment and a menu for the checkout.",
+    "reason": "Cogwork has one machine, and a Project is one folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-246",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The menu of the picker has no second line, no pin, and no search field.",
+    "reason": "A second line is for more than one environment. The others are not built.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-247",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A setting that a Project cannot override stays in the Project view, read-only, with a tooltip. t3code hides some of these rows.",
+    "reason": "ADR 0062 (SET-19)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-248",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The reset at the machine level shows when the key is in the file. t3code shows it when the value is different from the default.",
+    "reason": "A reset removes the key (SET-10). A key with the default value is still in the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-249",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Open\" of a Settings file is a row in a section \"Files\": one on General, two on Projects. t3code has only \"Open keybindings.json\" on Keybindings.",
+    "reason": "SP-D4, SET-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-250",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Settings shows the problems of a Settings file: four kinds, with the file, the key and the reason. t3code has no model of a problem.",
+    "reason": "ADR 0062 (SET-08, SET-24)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-FR-251",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A file that does not parse keeps its last good values and makes the controls of its level read-only. t3code uses the defaults.",
+    "reason": "ADR 0062 (SET-24)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

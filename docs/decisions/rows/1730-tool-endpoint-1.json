@@ -1,0 +1,229 @@
+[
+  {
+    "id": "EN-01",
+    "ticket": 1730,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A result has one text part, which is the JSON of the value or of the Tool failure, and one image part for each image. It has no `structuredContent`, and the Tool list has no `outputSchema`.**",
+    "reason": "With structured content, the MCP client of `@cursor/sdk` checked a Tool failure against the output schema and gave the agent its own error [R]. Codex gave the model the structured content only, so an image did not reach the agent [R]. With text only, the Codex agent named the colours of the image [R]. **Fix the class, not the instance.** The MCP specification says the same for a server with an output schema [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": "module-test",
+    "formerId": "TE-01"
+  },
+  {
+    "id": "EN-02",
+    "ticket": 1730,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**On Cursor, each Cogwork Tool is a custom tool in the Cursor program, in each Permission mode.** The callback sends the call to the adapter, and the adapter calls the Tool host. The Cursor adapter writes no `mcpServers` entry for `cogwork`, and it needs no token.",
+    "reason": "The custom tool is necessary below Full access. The `mcpServers` entry sends no call id (two equal calls of `thread-start` started two threads), and the SDK ends a call after 120 seconds with no key to change that [R]. A custom tool has `toolCallId`, and it waited 330 seconds [R]. **Complexity is earned by depth:** one route in the place of two. It did not run with the sandbox of the SDK off; the follow-up ticket runs that before the build depends on it. Change (2026-12-17): It ran in Full access, with `Agent.resume`, and through a stop of the daemon. TE-02 has no open run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": "harness-case",
+    "formerId": "TE-02"
+  },
+  {
+    "id": "EN-03",
+    "ticket": 1759,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A number input of a Cogwork Tool is a finite number in its schema** (`Schema.Finite` or an integer), never `Schema.Number`.",
+    "reason": "The JSON Schema of `Schema.Number` has a string form for `Infinity` and `NaN`. With it, the Claude Code agent sent `{\"seconds\":\"10\"}` in 10 of 10 calls, and the Tool host refused the input; a sentence in the prompt did not change that [R]. With a plain `{\"type\":\"number\"}`, 18 of 18 calls had a number [R]. Codex and Cursor sent a number with the two schemas. **Enforce at the mechanism, not by instructing the agent.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": "module-test",
+    "formerId": "TE-03"
+  },
+  {
+    "id": "EN-10",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "One endpoint served a Claude Code process (host calls) and a Codex process (agent calls) at the same time, and each call got the thread of its own token [R]. The three ran together.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-10"
+  },
+  {
+    "id": "EN-11",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A handler gets the thread of the caller as an Effect service. A request with no token, or with a revoked token, gets the HTTP status 401, and the Tool does not run [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-11"
+  },
+  {
+    "id": "EN-13",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A Codex agent does not see the Tools by default:** Codex puts them behind its tool search, and a search gave 0, 4 or 5 of 8 Tools. The entry needs `omit_tools_from: [\"deferred\"]` [R]. Claude Code also puts the Tools behind its tool search, and the agent finds each one with `ToolSearch`. `alwaysLoad` is not necessary.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-13"
+  },
+  {
+    "id": "EN-14",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The address stays, and no Harness keeps the entry: the adapter writes it at each start and each resume [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-14"
+  },
+  {
+    "id": "EN-15",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Protocol versions: Claude Code `2025-11-25`, Codex `2025-06-18`, `@cursor/sdk` `2025-11-25`. Wrong input is a result with `isError: true` on each version, because the Tool host checks the input [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-15"
+  },
+  {
+    "id": "EN-17",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Codex asks by the annotations, as this ticket says, and in Full access also. The adapter accepts that request (BG-18), or the entry has `default_tools_approval_mode: \"approve\"` [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-17"
+  },
+  {
+    "id": "EN-18",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Claude Code, the allow rule `mcp__cogwork` stops the request in the four Permission modes. **In plan mode, Claude Code sends an approval request for each Tool with `readOnlyHint: false`** (`mark`, `tell-person`, `thread-start`), with the allow rule also (TE-18).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-18"
+  },
+  {
+    "id": "EN-19",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Cursor asks nobody about a custom tool, in each mode.** A handler that rejects each request got no request, and a destructive Tool ran [R]. The Permission mode check of the Tool host is the only guard for a Cogwork Tool on Cursor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900"
+    ],
+    "proof": {
+      "none": "a finding that a decision cites (#1527)"
+    },
+    "formerId": "TE-19"
+  },
+  {
+    "id": "EN-20",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The call id: Codex `_meta.callId` [R, agent call]; Claude Code `_meta[\"claudecode/toolUseId\"]` [R, host call only]; Cursor `toolCallId` of a custom tool [R]. `_meta[\"claudecode/toolUseId\"]` is the id of the `tool_use` part of the model, on each agent call. A second call with the same id got the first result, and the Tool ran one time [R, the second call was scripted].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-20"
+  },
+  {
+    "id": "EN-21",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "No Harness sent one call id two times, and the next call of the Codex agent after a time limit had a new id [R]. The time key stops the usual duplicate, not the drop.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-21"
+  },
+  {
+    "id": "EN-22",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The time limits: Claude Code **60 seconds** with no `timeout` key in the entry, not 300 [R, host calls]; Codex 300 seconds with no `tool_timeout_sec` [R]. With the key, 330 seconds ran on each [R]. **60 seconds** with no `timeout` key; the agent gets `The operation timed out.`, and its next call has a new id. With `timeout: 600000`, 330 seconds ran in the turn. **No move to the background** [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493"
+    ],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-22"
+  },
+  {
+    "id": "EN-23",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When a Harness ends a call, the endpoint interrupts the handler. A Tool that waits for a person must remove its question then (PO-60) [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-23"
+  },
+  {
+    "id": "EN-24",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The daemon stops during a call: the call fails in less than 1 second, and the Harness process lives. After the daemon starts again, each old token is unknown, and Codex does not connect again [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-24"
+  },
+  {
+    "id": "EN-25",
+    "ticket": 1730,
+    "kind": "finding",
+    "system": "shared",
+    "words": "An image reaches the agent (PH-24): Codex [R], Cursor on the two routes [R], Claude Code as an image part for the model [R, host call]. A custom tool of Cursor gives `thread-read` below Full access (PH-92).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
+    "proof": {
+      "none": "a finding of the prototype"
+    },
+    "formerId": "TE-25"
+  }
+]

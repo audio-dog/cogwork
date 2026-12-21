@@ -1,0 +1,228 @@
+[
+  {
+    "id": "SP-FR-188",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `default`\nA boolean, a number, a text, or `null`. Each setting always has a value, because the default is in the definition.",
+    "reason": "Cogwork: ADR 0062 (definitions) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-189",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `projectCanOverride`\n`false`: the scope is `machine`. Only the machine file can hold the key, and the row is read-only for a Project. `true`: a Project can have its own value.",
+    "reason": "Cogwork: ADR 0062 (definitions) | W | Serves: SET-19, SET-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-190",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `projectFileCannotHold`\nOptional, only with `projectCanOverride: true`. With the mark the scope is `machine+Project`: the Project file cannot hold the key. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. Each other setting that a Project can override has the scope `machine+Project`.",
+    "reason": "Cogwork (definitions) | W | Serves: PF-16, SET-20 Change (2026-12-18): PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\" The prototype accepts more keys, and its fixtures for \"Start from remote\" and the branch naming in a Project file are wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-191",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `page`, `section`\nThe place of the row: the id of a page and the id of a section of its layout.",
+    "reason": "Cogwork (definitions) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-192",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `searchTerms`, `searchTargetId`\nOptional. Hidden words for the search, in one text with spaces. The id of a different row for the jump.",
+    "reason": "Cogwork (definitions) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-193",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A key with an identity\nA switch for a thing that a person adds is a setting whose key has the identity of the thing as a part. The prototype makes these definitions from its lists: `harnesses.accounts.<accountId>.enabled` and `repository.<path>.ignored`.",
+    "reason": "Cogwork: ADR 0062 (page-harnesses-data, page-projects-data) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-194",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page layout\nFor each page: the label, the icon, a mark for the Project picker, and the list of its sections. For each section: an id, a title, and the optional list of rows with no definition for the search.",
+    "reason": "Cogwork (pages) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-195",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Machine Settings file\nPath: \"settings.jsonc\"\nA flat object of setting keys, with only the values that a person set. It always exists. A set and a reset at the machine level write it.",
+    "reason": "Cogwork: ADR 0062 (resolve, data) | W in memory. The build must make the file in the Data folder. | Serves: SET-18, SET-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-196",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project file\nPath: \".cogwork/settings.jsonc\"\nThe same form, in the Project folder. A Project can have none. Cogwork never writes it.",
+    "reason": "Cogwork: ADR 0050, ADR 0062 (resolve, data) | W in memory | Serves: PF-16, PF-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-197",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Settings file of a Project in the Data folder\nPath: \"projects/&lt;ProjectId&gt;/settings.jsonc\"\nThe same form. It holds the values that a person set for the Project in the app. A Project with no value has an empty one. A set and a reset for a Project write it.",
+    "reason": "Cogwork: ADR 0062 (resolve, data) | W in memory | Serves: SET-18, PJ-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-198",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fixture values of the three files\nMachine: `notifications.threads: \"notifications\"`, `worktrees.submodules: \"recursive\"`, `worktrees.branchPrefix: \"ts\"`, `worktrees.cleanup.onMerge: false`. Project file of \"cogwork\": `worktrees.startFromRemote: false`, `worktrees.submodules: \"none\"`, `worktrees.branchNaming: \"semantic\"`. Project file of \"billing-api\": `worktrees.branchNaming: \"custom\"` and the bad entries. \"docs-site\" has no Project file. The ids of the Projects are in SP-FR-262. Values set in the app: \"cogwork\" `worktrees.submodules: \"top-level\"`; \"docs-site\" `worktrees.cleanup.afterDays: 14`, `harnesses.accounts.cursor.enabled: false`.",
+    "reason": "Cogwork (data) | W, not product | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "not a product row: a prototype tool or fixture (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-199",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the sources, for a Project\nFrom high to low: the value in the Settings file of the Project in the Data folder; the value in the Project file (only when the Project has the file and the file can hold the key); the value in the machine file; the default. The first source that has the key with no problem gives the full value. Nothing merges by field.",
+    "reason": "Cogwork: ADR 0062 (resolve: `resolveSetting`) | W | Serves: SET-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-200",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the sources, for the machine\nThe machine file, then the default. The same order applies for a Project to a setting that a Project cannot override: the files of the Project are not read for it.",
+    "reason": "Cogwork (resolve) | W | Serves: SET-20, SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-201",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The source of a value is not shown\nThe code still knows the source of each value (`project`, `projectFile`, `machine`, `default`), but no row shows it. A value from the Project file looks the same as a default.",
+    "reason": "Cogwork (resolve: `SettingSource`) | W | Serves: SP-D1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-202",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What a set writes\nThe key and the value go into the writable file of the level: the machine file, or the Settings file of the Project. The other keys stay. The value is written also when it is equal to the default or to the inherited value. Nothing is written when the file does not parse.",
+    "reason": "Cogwork (resolve: `writeSetting`) | W in memory | Serves: SET-18, SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

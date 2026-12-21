@@ -1,0 +1,125 @@
+[
+  {
+    "id": "GC-40",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork takes each checkpoint itself, with Git, in the same way for each Harness.** A checkpoint is a commit on a hidden ref in the Repository (`refs/cogwork/checkpoints/…`). It holds untracked files, and no ignored files. **The capture keeps the index of its last capture,** and the next capture starts from it. If there is none, it starts from a copy of the index of the person, then from `HEAD`. The build copies the check of t3code that a kept index is not stale.",
+    "reason": "No Harness has a file restore that records the changes of shell commands: Claude tracks only its edit tools [D], Codex has none [S, `codex-rs/app-server-protocol`], the Cursor SDK has no rewind [S, `@cursor/sdk` 1.5.5]. The `snapshots()` plugin of `@tanstack/ai-harness` records nothing for an external Harness [I]. t3code does it this way [S, `vcs/GitVcsDriver.ts:1493-2175`]. ADR 0051. Change (2026-12-17): In a Repository of 100,000 files, a capture whose index is not current took about 5 to 9 s, and 10 to 51 s on a loaded machine. A later capture from the kept index took 254 to 452 ms [R]. A capture does not write to the index of the person, so without the kept index each turn pays that time again [R]. t3code keeps such an index [S, `vcs/checkpointCaptureIndex.ts`]. With no stale check, a file that becomes ignored after a capture stays in the next checkpoint [R]. The `snapshots()` plugin of `@tanstack/ai-harness` records no step for an external Harness adapter [R]. The cause is the missing tool phase of `chat()`. `@cursor/sdk` 1.6.0 also has no rewind [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-41",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork takes a checkpoint before the first turn of a thread in a folder, and at the end of each turn, in the chat and in a Run. Each Repository of the working folder gets one. A folder that is not a Repository gets none, so a Scratch thread has no diff pane and no file restore.",
+    "reason": "t3code [S, `orchestration-v2/CheckpointService.ts`, `RunExecutionService.ts:1098-1119`] [D, `thread-sidebar.md:16`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-42",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The first checkpoint has 5 seconds. The capture at the end of a turn does not have the limit of 5 seconds. It runs to its end, and it writes the kept index. In a large Repository the capture before the first turn can pass the limit, and the first turn then shows no diff. A checkpoint that fails or that is too slow never blocks a turn; that turn shows no diff.",
+    "reason": "t3code [S, `CheckpointService.ts:41-42`]. Change (2026-12-17): A capture that stops at the limit keeps no index [S, R]. In t3code only the capture before a turn has the limit [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-43",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The turn diff is the difference of two checkpoints. Cogwork stores the list of files and the line counts (DI-12) with the turn in the Thread store, and it makes the diff text on demand. Files that a pull, a merge or a rebase brought are not in it. In a shared folder it can hold the changes of a different thread, and the turn says so.",
+    "reason": "t3code [S, `checkpointing/Diffs.ts:37-45`, `CheckpointDiffQuery.ts:135-170`]. SS-43.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-44",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The daemon computes the other sources of the diff pane on demand: the changes that are not committed, the branch against the merge base with its base (DI-13), and the last 100 commits. It reads the Git status again after a turn, after a Git action, when the Git directory of an open folder changes, and at the fetch interval (GI-25).",
+    "reason": "t3code [S, `vcs/GitVcsDriverCore.ts:6075-6389`, `vcs/VcsStatusBroadcaster.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-45",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The File-diff feed of the Engine goes.",
+    "reason": "GC-41 and GC-43 replace it. It compares only with the base commit of the Run [S, `tools/file-diff-feed.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "GC-50",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**\"Revert files too\" keeps the rule of t3code:** the thread works in a worktree folder, and no other thread that is not deleted points at the folder or has a live Session there. Two exceptions stay: an idle side chat that changed no file, and a Subagent thread that ended. It is never available in Local mode.",
+    "reason": "The maintainer. DI-09. [S, `orchestration-v2/CheckpointRestoreSafety.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-51",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A person can rewind the thread of a Run after the Run ended, also to the first message that the Trigger sent. While the Run is active, the person stops it first, and the Stop ends the Run as cancelled. The Run record and its result do not change.",
+    "reason": "The maintainer. CM-02.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-52",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A rewind changes the conversation first, then the files. **Each Harness has its own way, and each way has a condition.** Claude Code: Cogwork ends the idle process, and the next turn starts a process with `resume` and `resumeSessionAt`. It is a launch option, not a call. The CLI stores the rewind only when a turn ends in that process, so Cogwork keeps the rewind point until then. Codex: `thread/revert` on the live Session, for a Codex thread that is loaded, paginated and not ephemeral; if not, a new Session with a portable handoff. Cursor: a new Session with a portable handoff (PH-82). **On Claude Code and on Cursor, Cogwork must prevent a resume of the conversation as it was before the rewind.** Cogwork does not read the private store of the Cursor SDK, which t3code does. **New: a Cogwork session plugin hides the later messages in the log. Cogwork does not use `session.revert`.** The plugin writes one public event, then it calls `replaceTranscript` with the kept messages. The client gets one new rule in its fold (SS-52). No record is deleted, and `keepLogRecords` stays `'all'` (SS-20).",
+    "reason": "t3code [S, `CheckpointRollbackService.ts:455-465`, `packages/provider-cursor/src/server/CursorAgentSdk.ts:1062-1113`]. **Declared is not reachable.** HI-01. Change (2026-12-17): Case 12 (28 of 28 checks), case 13 (21 of 21), case 14 [R]. On Claude Code a plain resume has the removed turns until a turn ends in the rewound process [R]. On Cursor a resume of the earlier agent answered with the removed fact [R]. No adapter of TanStack AI can do the rewind on Claude Code or Codex today [S]. Change (2026-12-17): The cut passed 19 of 19 checks [R]. `session.revert` writes its record first and does not wait for its public event: a crash between the two gives a rewound transcript that no client knows [R, S]. It has a redo until the next turn, against GC-53 [R]. It cannot remove the first message, which GC-51 needs [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "GC-53",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A restore sets the files to the checkpoint, and it sets the index to `HEAD`.** Nothing is staged after it: a change that the person staged does not stay staged, and the dialog says this. The branch does not move, so commits and pushes after the checkpoint stay, and the dialog says this. There is no redo. Cogwork refuses a rewind while a turn runs. **Cogwork makes the check \"no turn runs\" itself,** in one sequence with the send of a message.",
+    "reason": "t3code [S, `GitVcsDriver.ts:2476-2633`]. Change (2026-12-17): A checkpoint is a tree and holds no index [R]. t3code ends its restore with `git reset` [S]. Codex does not refuse `thread/revert` while a turn runs: it stops the turn [R]. `@tanstack/ai-harness` accepts a revert immediately after a send [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7822631340"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-54",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A rewind restores each Repository that has a checkpoint, and it names those that it skipped. When a restore fails after it started, Cogwork puts the files back.",
+    "reason": "DI-10. t3code [S, `CheckpointService.ts:908-979`, `CheckpointRollbackService.ts:354-401`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  }
+]

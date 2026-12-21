@@ -1,0 +1,408 @@
+[
+  {
+    "id": "SP-HA-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Sidebar entry of the page, in the group \"Agents\", first entry (SP-FR-26)\n\"Harnesses\"\nRobot icon. The order in the group is Harnesses, Tools, Threads.",
+    "reason": "t3code \"Providers\" (`settings-prototype-pages.ts`) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page heading (h1) (SP-FR-64)\n\"Harnesses\"\nThe page has no header bar (SP-D8). The button \"Restore machine defaults\" does not show on this page.",
+    "reason": "Cogwork (frame) | W | Serves: SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Sentence with the Project picker, below the heading (SP-FR-67, SP-FR-70 to SP-FR-75)\n\"Applying settings for\" + the picker (\"All projects\", then each Project)\nThe selection changes three things on this page: the value that each account switch shows and writes; the reset button of each switch; the two rows of \"Advanced\" become read-only. Nothing else changes: the record of an account is for the machine.",
+    "reason": "`PSP` (`settings-prototype-project-selector.tsx`) | W | Serves: SET-06, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the sections\n\"Accounts\", \"Advanced\"\nNo section has a description line.",
+    "reason": "`PSP` (data) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entries of the page (SP-FR-54, SP-FR-58 to SP-FR-61)\nTitles: the name of each account; \"Compact idle threads\"; \"Harness update checks\". Path: \"Harnesses › Accounts\" or \"Harnesses › Advanced\"\nThe search also matches the key and the terms \"account harness enable disable on off sign in\", \"compact idle claude tokens cache\", \"installed cli versions newer available codex claude cursor update\". A result opens the page, scrolls to the list row or the setting row, gives it focus, and shows a pulse (2 times, 650ms, none with reduced motion). A result for an account does not select the account.",
+    "reason": "Cogwork (data, `settings-prototype-search.ts`) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section card\nOne card with a border and round corners (0.75rem). It holds the list and the editor. The page content has a maximum width of 56rem.",
+    "reason": "`PSP` (page) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Two-column layout\nFrom a width of 48rem of the page content (a container query, not the window width): a grid with the list (17rem) and the editor (the rest). The height is the smaller of 44rem and the window height minus 11rem, and not less than 32rem. Each column scrolls on its own. The list has a border on its right side.",
+    "reason": "`PSP` (page) | W | Serves: PS-01, PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One-column layout\nBelow 48rem: the list is above the editor, with a border below the list. The card has no fixed height, and the page scrolls. A selection does not scroll to the editor.",
+    "reason": "`PSP` (page) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Background of the list column\nA light muted tint (10 %). Lines divide the rows.",
+    "reason": "`PSP` (page) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Selection of an account\nOne account is always selected. On open it is the first row (Codex). A new account becomes the selection. When the selected account is removed, the first row becomes the selection. The selection is not in the URL and it is lost when the page closes.",
+    "reason": "`PSP` (state) | W | Serves: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading (h2) (SP-FR-76, SP-FR-78, SP-FR-79)\n\"Accounts\"\nThe section is a search target with the id `harness-accounts`.",
+    "reason": "`PSP` (\"Providers\") (page) | W | Serves: HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Icon button next to the heading\naria-label \"Add account\"; tooltip \"Add account\"\nA small ghost button with a plus icon. It opens the dialog \"Add account\". The tooltip is above the button.",
+    "reason": "`PSP` (page) | W | Serves: PS-05, HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Update all\", right side of the header\n\"Update all\"\nA small ghost text button. It shows only when one or more accounts have an update. A click updates each of them, and the button goes.",
+    "reason": "`ProviderUpdatesAction.tsx` (page) | S: the version changes at once. The build must run the update of each Harness CLI, show progress, and show a failure. | Serves: PS-07, ST-14a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of \"Update all\"\nThe labels of the Harnesses that have an update, each one time, with \", \" between. Fixture: \"Codex\"\nAbove the button.",
+    "reason": "`ProviderUpdatesAction.tsx` (page) | W | Serves: PS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Refresh button, right of \"Update all\"\nIcon; text \"Checked 2m ago\", then \"Checked just now\" after a click; text for screen readers \"Refresh account status\"\nA small ghost button with a refresh icon. The time is in a monospace font with fixed-width digits. The text \"Checked …\" hides below a window width of 40rem, and the icon stays. A click starts a check of each account.",
+    "reason": "`PSP` (page, state) | S: only the text changes, and it does not age. The build must run the check of HA-13, show that it runs, and show a time that stays correct. | Serves: PS-01, HA-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of the refresh button\n\"Refresh account status\"\nAbove the button.",
+    "reason": "`PSP` (page) | W | Serves: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-92",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Setup\"",
+    "reason": "`PIC` (editor) | W | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-93",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title and description\n\"Runtime\" / \"Install and manage {Harness label}.\" Example: \"Install and manage Codex.\"\nCursor has no such row: Cogwork uses the Cursor SDK, not a CLI.",
+    "reason": "`PSS` (runtime) | W | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-94",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Install status, at the right\n\"Installed.\" or \"Not installed.\"\n0.75rem, muted, `role=\"status\"`. The right block is 14rem wide and its text is at the right when the row is 32rem wide or more.",
+    "reason": "`PSS` (runtime) | S: each fixture account is installed. | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-95",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Install {Harness label}\"\n\"Install Codex\", \"Install Claude\"\nOutline, small, below the status. It shows only when the CLI is not installed and the account has no custom binary path. A click installs the CLI.",
+    "reason": "`PSS` (runtime) | S: the state changes at once. The build must run the install, show progress, and show a failure. | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-96",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Note for a custom binary path\n\"Uses the custom binary path below. Installation keeps that path.\"\nShows below the description when the field \"Binary path\" of the account is not empty.",
+    "reason": "`PSS` (runtime) | W | Serves: PS-03, PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-97",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title\n\"Account\"\nThe controls are at the right, in one line that can wrap, with 0.375rem between them.",
+    "reason": "`PAS` (sign-in) | W | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-98",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description: signed out\n\"Sign in.\"\n`role=\"status\"`. Also shows after \"Cancel\" when the account is signed out.",
+    "reason": "`PAS` (\"Sign in on {environment}.\") (sign-in) | W | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-99",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description: signed in, with an email\n\"Signed in as {email}\"\nThe email is plain text (SP-D12).",
+    "reason": "`PAS` (sign-in) | W | Serves: PS-03, SP-D12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-100",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description: signed in, no email known\n\"Signed in.\"\n`role=\"status\"`.",
+    "reason": "`PAS` (sign-in) | S: no fixture has this state. | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-101",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description: a sign-in waits\n\"Finish signing in in your browser.\"\n`role=\"status\"`. It has priority over the other three descriptions.",
+    "reason": "`PAS` (sign-in) | W | Serves: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-102",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select \"Sign-in method\"\naria-label \"Sign-in method\"\nThe methods that the sign-in of the CLI offers for that Harness, given by its adapter. Cogwork keeps no list of its own. A Harness with one method has no select.\nShows only when no sign-in waits and the Harness has two or more methods. Small, 11rem wide. The menu opens with its right edge at the right edge of the select, and it is as wide as the select or wider. The choice is page state: it starts again when the account changes.",
+    "reason": "`PAS` (\"Provider default\") (sign-in, data) | S: the methods are fixture text and the choice has no effect. The build must list the real methods and start the sign-in with the one selected. | Serves: PS-03 Change (2026-12-18): HA-08: Cogwork starts the sign-in of the CLI itself. **Name the authority; derive the rest.** The words in the prototype are fixture text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-92-to-sp-ha-112.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

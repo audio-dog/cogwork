@@ -1,0 +1,340 @@
+[
+  {
+    "id": "SP-KB-318",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each control is a component of `@cogwork/ui`, used as the shadcn docs say: `InputGroup` (search, expression field), `Select` with `SelectGroup`, `DropdownMenu` with `DropdownMenuGroup`, `Combobox`, `Popover`, `Toggle`, `Kbd` with `KbdGroup`, `Badge`, `Tooltip`, `Empty`, `Skeleton`, `Button`, `Input`.",
+    "reason": "SP-D5.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-319",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has 80 fixed App commands. t3code has 92.",
+    "reason": "9 are Defer and 3 are Reject: see \"Left out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-320",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The fold \"Prototype: the file\" and the status line \"Opened keybindings.jsonc\" exist only in the prototype.",
+    "reason": "They show a person what an action writes. They are not part of the product.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q500",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the form of the rule that removes a default?\nThe key and the command of the default, with `when: \"false\"`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q501",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "How many rules does a new key on a default row write?\nTwo: the remove rule for the old key, then the rule for the new key. The other defaults of the command stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q502",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When does a remove rule show as an \"Unassigned\" row?\nAlways, but not when the next rule in the file is a binding for the same command. That pair is one changed default.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q503",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does \"Reset to default\" remove each rule of the command, or only the rule of the row?\nEach rule of the command. A second key that the person added to the command goes too.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q504",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What are the title of the group \"Project scripts\", the label \"Run Script: {name}\" and the badge \"Project\"?\nThe three t3code texts stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q505",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the title of the group \"Preview & diff\", which holds only \"Diff: Toggle\"?\n\"Preview & diff\" stays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q506",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What are the labels \"Model Picker: Next Provider\" and \"Model Picker: Previous Provider\"?\nThe t3code labels stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q507",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What are the labels \"Focus Next Workspace Area\", \"Focus Previous Workspace Area\" and \"Composer: Workspace\"?\nThe t3code labels stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q508",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the label of `thread.copyReference`?\n\"Pull Request: Copy Link or Thread\" stays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q509",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does a desktop app need the second default of \"Focus Next Workspace Area\" (`Mod+F6`) and of \"Focus Previous Workspace Area\" (`Mod+Shift+F6`)?\nThe two defaults stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q510",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the \"Command\" menu list a Project action that has no binding?\nYes, at all times. The \"Command\" menu of \"Add keybinding\" lists each action id of the machine list and of each Project.",
+    "reason": "Change (2026-12-18): t3code `projectScripts.ts:88-99`, `KeybindingsSettings.logic.ts:476-486`. This replaces the fixed fixture commands.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q512",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is the file name `keybindings.jsonc` or `keybindings.json`?\n`keybindings.jsonc`. Settled: the maintainer decided it on 2026-12-17 (#1738).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-D4",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Open settings file\" is a row inside Settings (section \"Files\" on General and on Projects), not a button in a header.",
+    "reason": "The maintainer. Review 1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d1-to-sp-d17.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q511",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which editor opens `keybindings.jsonc`? t3code uses the preferred editor of the person. What does the button do when the file does not exist?\nThe preferred editor of the person: the editor that the person used last, else the first editor that the machine has. When the file does not exist, the daemon makes it with an empty list, then opens it. A failure shows \"Unable to open keybindings file\". The same rule applies to each \"Open\" row of the \"Files\" sections.",
+    "reason": "Change (2026-12-18): t3code `settings/KeybindingsSettings.tsx:1563-1583`, `editorPreferences.ts:54-72`. In Cogwork the file holds only the rules of the person, so the new file is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q1",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which Project actions does the page list? A keybinding is for the machine, and the Project picker changes nothing (SP-D2). The Project actions are a setting, a list, with a value for the machine and a value for one Project, and the list of a Project replaces the list of the machine (ADR 0069). Two Projects can each have an action \"test\": is `script.test.run` one command for the two?\nOne command for each action id, for the machine. The id of an action is unique on the machine: a new action whose id is in use gets a suffix (`test-2`). Two Projects that have an action with the same id share the command and its row, and the key runs the action of the Project of the active thread. A `script.*` command has a row only when it has a binding. The \"Command\" menu of \"Add keybinding\" lists each action id of the machine list and of each Project.",
+    "reason": "Change (2026-12-18): t3code `projectScripts.ts:88-99`, `KeybindingsSettings.logic.ts:476-486`. This replaces the fixed fixture commands.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q2",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "On macOS four default rows show a conflict warning at rest (SP-KB-70). Does the build change the defaults or the conflict rule, or does the warning stay? t3code has the same two defaults for each of the two keys.\nNo default shows a warning. Two rules whose `when` conditions cannot be true at the same time (`terminalFocus` and `!terminalFocus`) are not a conflict. A check in the tests fails when two defaults conflict on a platform.",
+    "reason": "Change (2026-12-18): **Fix the class, not the instance.** A default that warns teaches a person to ignore the warning.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q3",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does Cogwork want a sequence of two chords, and how does the file write one? (Assessment 2)\nNo. One chord for each rule.",
+    "reason": "Change (2026-12-18): t3code has none. **The ask bounds the design.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q4",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "At dispatch, does Cogwork keep `ignoreInputs: 'auto'` of the library, or set `false` and let `when` (`editableFocus`, `terminalFocus`) decide alone? (Assessment 3)\nSet to `false`. The `when` condition decides alone, with `editableFocus` and `terminalFocus`.",
+    "reason": "Change (2026-12-18): Two rules for one thing give two answers. **Name the authority; derive the rest.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q5",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which key does a desktop menu item show when a command has two rules with different conditions? (Assessment 4)\nThe key of the last rule of that command that has no condition. With none, the key of its last rule.",
+    "reason": "Change (2026-12-18): The menu is not in a context, so a rule that always applies is the true one. This is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q6",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Do the context keys go into a store that sets `enabled` for each chord, or does Cogwork use the scopes of the library for the large areas and `when` for the rest? (Assessment 6)\nInto one store of Cogwork. It gives `enabled` for each chord from the `when` of its rules. Cogwork does not use the scopes of the library.",
+    "reason": "Change (2026-12-18): One place evaluates `when`. **Name the authority; derive the rest.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q7",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "pnpm reports \"Agent skills awaiting approval\" for the two packages of the library. Does the maintainer approve them in `pnpm-workspace.yaml`? (Assessment 7)\nThe build ticket that adds the dependency to `main` asks the maintainer, as `docs/agents/dependency-updates.md` says. The prototype branch does not change the permission.",
+    "reason": "Change (2026-12-18): A permission of the workspace is the maintainer's to give.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

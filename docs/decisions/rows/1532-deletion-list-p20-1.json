@@ -1,0 +1,315 @@
+[
+  {
+    "id": "RD-2001",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 2 | Kept | same | DL-15 (inferred) | The package entry.",
+    "reason": "`packages/process-diagnostics/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2002",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`process-profile-protocol.ts` | 33 | Kept | same | DL-15 (inferred) | The request and response schemas of a process profile.",
+    "reason": "`packages/process-diagnostics/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2003",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`process-profiler.ts` | 230 | Kept | same | DL-15 (inferred) | The CPU and heap profile capture. The CLI and the desktop app use it.",
+    "reason": "`packages/process-diagnostics/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2004",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`synchronous-file-writer.ts` | 10 | Kept | same | DL-15 (inferred)",
+    "reason": "`packages/process-diagnostics/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2005",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`playwright.config.mjs` | 12 | Kept | same | —",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2006",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`vitest.config.ts` | 1 | Kept | same | —",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2007",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/cogwork.mjs` | 39 | Kept | same | — | The Playwright fixture that starts one instance.",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2008",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/instance.mjs` | 82 | Reworked | same | CS-02 (inferred) | It holds the paths of the three fake Harness CLIs in the old packages. The paths change.",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2009",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/open.mjs` | 86 | Kept | same | — | It keeps one instance open with a debug port.",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2010",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/proof.ts` | 156 | Kept | same | —",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2011",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/prove-reporter.mjs` | 37 | Kept | same | —",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2012",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/prove.mjs` | 107 | Kept | same | —",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2013",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/desktop-writes-cache-data-to-cache-folder.scenario.mjs` | 21 | Kept | same | DF-03 (inferred) | The three cache locations that it reads stay.",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2014",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`src/providers-list-fake-clis.scenario.mjs` | 15 | Reworked | same | CS-07 (inferred), CS-02 (inferred) | It reads the Providers page of the old renderer and the version text of each fake CLI.",
+    "reason": "`packages/scenarios`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2015",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`count-worktree-git-invocations.ts` | 131 | Reworked | `apps/cli/scripts/` | CS-06, CS-20, SP-07, GC-15 | It imports four CLI files and three engine files by path. Three CLI files move, and one goes.",
+    "reason": "`configs/sensor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md",
+      "https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2016",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`perf-campaign-context.mjs` | 21 | Kept | same | DL-15 (inferred)",
+    "reason": "`configs/sensor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2017",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`perf-campaign-readout.mjs` | 311 | Reworked | same | SS-58 (inferred), GC-45 (inferred) | Its query on the table `run_events` and the share of `sandbox.file.diff` go.",
+    "reason": "`configs/sensor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2018",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`perf-campaign.mjs` | 285 | Kept | same | DL-15 (inferred) | It calls `cogwork limits` and `cogwork scheduling`, which stay (WM-50).",
+    "reason": "`configs/sensor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2019",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`process-pressure-sampler.mjs` | 196 | Kept | same | DL-15 (inferred) | It finds the daemon by the text `apps/cli/src/main.ts daemon`.",
+    "reason": "`configs/sensor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2020",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`check-file-tokens.mjs` | 56 | Kept | same | — | The commit hook for the size of a file.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2021",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`claude-worktree-setup.mjs` | 69 | Kept | same | — | A Claude Code hook of this repository.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2022",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`format-edited-files.mjs` | 90 | Kept | same | — | A format hook for Codex and Cursor.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2023",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`install-commit-hook.mjs` | 34 | Kept | same | —",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2024",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`refuse-pull-request-creation.mjs` | 80 | Deleted | — | TO-02 (inferred) | A Codex hook. It refuses `gh pr create` with the text \"The engine opens the pull request\". The agent opens it after TO-02.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2025",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`setup-worktree.mjs` | 83 | Kept | same | — | The Worktree setup command of this repository.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2026",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`vendor.mjs` | 55 | Kept | same | — | It gets the reference repositories into `.repos/`.",
+    "reason": "`scripts/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

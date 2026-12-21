@@ -1,0 +1,381 @@
+[
+  {
+    "id": "WR-D1",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The layout is D, \"Combined\": the one list of B and the Workflows mode of A.",
+    "reason": "The maintainer, after A, B and C: \"I actually quite like the layout of option B of them being in one list\", and \"we kind of have that idea already in Layout A where if I click 'Workflows' … the workflows take over the main page\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D2",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One list in the left sidebar holds the chat threads and the threads of the Runs. Filters find a Run: Chats, Runs, Needs you. No filter on shows all.",
+    "reason": "The maintainer chose B: \"them being in one list and you can toggle between chats, runs, and needs you\". This applies WE-D5: \"the Runs are in the main view, and a person finds them with filters\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D3",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The filter row is one line. The Workflow filter is an icon with no word.",
+    "reason": "The maintainer: \"this filtering dropdown needs to be all on the same line, we can probably drop the text 'Workflow' and just have an icon\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D4",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A narrow sidebar changes the filter chips to one menu that names the filter that is on. The row stays one line at each width.",
+    "reason": "The maintainer asked for a solution for a narrow sidebar. The agent proposed this; the maintainer accepted it (\"this is looking really good\").",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D5",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No chip for \"All\". No chip on is All; a click on the chip that is on turns it off.",
+    "reason": "Agent decision for WR-D3: without an \"All\" chip the row fits the sidebar: 217 px of 228 px at the width that the maintainer set, and about 239 px at the default width of 16rem. The maintainer accepted the result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D6",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A button at the bottom of the left sidebar opens the Workflows: the sidebar lists the Workflows, the main view is the editor, the chat agent is at the right. The same button, and \"Threads\" at the top, close them.",
+    "reason": "The maintainer: \"I liked how workflows had its own page before … where you would click a button on the bottom left sidebar\", \"I think it should be a button, I liked placing this button at the bottom of the left sidebar\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D7",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Run opens its thread in the main view, below the Run banner. No page, no table and no tab of Runs.",
+    "reason": "WE-D5. The maintainer rejected the Runs page of C and the Runs tab of A by the choice of D.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-D8",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "With no filter on, the list has the thread of each Run that has a thread. The rule \"the thread of a Run goes into the sidebar when a person sends a message in it or pins it\" (CM-A3, LP-45, LP-Q2) goes.",
+    "reason": "The maintainer confirmed it on 2026-12-18: \"this should overwrite the old rule. I quite like this experience of being able to see runs in the sidebar much more, it's much more intuitive.\" This answers LP-Q2, which the Workflow editor prototype opened again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-A1",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A Run that ended is in \"Needs you\" only while it is a Park (WM-46): it ended as not done, failed or cancelled, the item still matches, no new input arrived, and the person did not dismiss it. A Run that ended and is not a Park is in \"Finished\".",
+    "reason": "\"Failed\" is in the group \"Needs you\" and in the \"Needs you\" list",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A2",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "\"Chats\" shows no thread of a Run, also when a person sent a message in it.",
+    "reason": "Chats = each thread that no Run points at",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A3",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A queued entry is not a Run: Cogwork writes the Run record at the start (WM-40). It is one Work item that waits in the queue for one Workflow (WM-55). Its row and its notice show the reason of the wait (NW-22), for example \"No free slot\", \"Retry at 14:05\" or \"Claude is signed out\", and no position in the queue. When the wait is for a retry time (WM-43), the thread of the earlier Run exists, and its row shows \"Queued\" with that reason.",
+    "reason": "As stated",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A4",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "\"Needs you\" holds the chat threads that wait for an approval or an answer, and the Runs that need the person. Its count adds the two.",
+    "reason": "Count 6: two chat threads and four Runs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A5",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The Workflow filter shows only while \"Runs\" is on.",
+    "reason": "As stated",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A6",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "The filters stay as the person left them while the Workflows are open. They also stay after a visit to Settings. They go back to \"All\" when the app starts or reloads.",
+    "reason": "They live in memory only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A7",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "The filter chips change to the menu below 14rem (224 px) of row content, that is a sidebar narrower than about 15rem. With the default sidebar width of 16rem the chips fit.",
+    "reason": "A container query on the filter row",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A8",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The Workflows button shows no mark when a Run needs the person. The \"Needs you\" chip has the count. LP-11 goes.",
+    "reason": "No dot on the button",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A9",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "In the Workflows mode, the search row (search, Projects, View, new thread) and the filter row are not shown.",
+    "reason": "As stated",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-A10",
+    "ticket": 1755,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The Project scope of the Projects menu (TH-39) also filters the Runs in \"Runs\".",
+    "reason": "As stated. \"Needs you\" does not follow it: see WR-Q1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an accepted assumption: the build tickets that serve it prove it"
+    },
+    "state": "accepted"
+  },
+  {
+    "id": "WR-1",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "From top to bottom: the header (wordmark and history buttons), the search row, the filter row, the list, the footer. This is the layout of the chat sidebar, with the filter row added.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D2",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-2",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The search row is that of the layout prototype: the search field, the Projects menu, the View menu, and \"New thread\" (LP-13 to LP-29). The thread of a Run matches by the fields of a chat thread (the title, the branch, the Project, the pull request), and by the Workflow and the Work item. It does not match by the Trigger. The search narrows the list of the filter that is on, so a queued entry matches only while \"Runs\" is on. The View menu does not change Runs or Needs you. While one of them is on, the View button is disabled.",
+    "reason": "Inherited: `sidebar-header.tsx` | W; the search field: S | Serves: TH-38, TH-39 Change (2026-12-18): A row shows the Workflow and the item, so a person looks for them. The fields are those of t3code [S]. The rule for the filter is an inference [I]. Change (2026-12-18): The Workflow filter does that job. A control with no effect is an error. **The ask bounds the design.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-3",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The search row and the filter row do not scroll. Only the list scrolls. All and Chats have the fade of LP-12 at their edges; the lists of Runs, Needs you and the Workflows have no fade in the prototype. The build gives each list the same fade.",
+    "reason": "`runs-variant-d.tsx` | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-4",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The sidebar keeps its resize handle its default width of 16rem (256 px), which the person can change and which is stored, and its minimum width of 13rem (208 px). The toggle at the top left closes it (inherited). The filter row follows the width (WR-16).",
+    "reason": "Inherited: `sidebar-resize.tsx` | W | Serves: WR-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-5",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The sidebar has two states: the list (this file) and the Workflows mode ([main view, part 3](./workflows-runs-layout-prototype-catalog-main.md)). The Workflows button in the footer changes between them.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-10",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One row, 28 px high, 8 px from each side, 4 px above the list. The filter chips (or the menu button) at the left, the Workflow filter at the right end. It is always one line.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-11",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Three chips, in this order: \"Chats\", \"Runs\", \"Needs you\". Each is a small button (24 px high, 6 px side padding, 12 px medium text), 2 px apart. 4 px between the chips and the Workflow filter. No chip for \"All\" (WR-D5).",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D2, WR-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

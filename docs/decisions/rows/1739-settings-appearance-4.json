@@ -1,0 +1,452 @@
+[
+  {
+    "id": "SP-AP-83",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Label of the layout block\n\"Layout · drag items to move them\"\n12px, muted, at the left. The button SP-AP-84 is on the same line at the right.",
+    "reason": "`SR:404` (`P:rows` `LayoutLanes`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-84",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Spacer\"\n\"Spacer\" (plus icon before the text)\nGhost button, size `xs`, muted. A click adds a new spacer chip at the end of the Bottom lane. There is no limit on the number of spacers.",
+    "reason": "`SR:389` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-85",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lane \"Top\"\n\"Top\". Aria label of the group: \"Top\"\nA line with a muted background, round corners, 44px high or more. The lane name is at the left (12px, muted, 56px wide). The chips follow, gap 6px, and wrap to more lines when they do not fit. The four lanes are one below the other, gap 6px. An empty lane shows no text.",
+    "reason": "`SR:442` (`P:rows` `Lane`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-86",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lane \"Middle\"\n\"Middle\"\nAs SP-AP-85.",
+    "reason": "`SR:442` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-87",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lane \"Bottom\"\n\"Bottom\"\nAs SP-AP-85.",
+    "reason": "`SR:442` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-88",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lane \"Hidden\"\n\"Hidden\"\nAs SP-AP-85, but with a dashed border and no background. A chip in this lane does not show in a thread row.",
+    "reason": "`SR:442` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-89",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text of the empty Hidden lane\n\"Drop an item here to hide it.\"\nShows in the Hidden lane when it has no chip. 12px, muted.",
+    "reason": "`SR:442` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-90",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip, general\nAria label: \"Move {chip name}\"\nA box 28px high with a border and the background color: a grip icon (six dots), the icon of the item, the name (maximum chip width 14rem, with truncation). `role=\"button\"`, in the tab sequence. The pointer is a grab hand, and a closed hand while pressed. Keyboard focus: a ring.",
+    "reason": "`SR:404` (`P:rows` `DraggableChip`, `ItemFace`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-91",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Thread title\"\nText icon. It has a form menu (SP-AP-110): after the name the chip shows the form in fainter text (\"One line\" or \"Wrap to two lines\"), and a chevron button. It cannot go to \"Hidden\" (SP-AP-106).",
+    "reason": "`threadRowLayout.ts:7-30` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-92",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Project icon\"\nSquare icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-93",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Project name\"\nFolder icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-94",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Branch and worktree\"\nBranch icon. It has a form menu: the chip shows \"Icon and name\" or \"Icon only\", and a chevron button.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-95",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Running terminals\"\nTerminal icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-96",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Pull request\"\nPull request icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-97",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Linked issues\"\nIssue icon (a circle with a dot).",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-98",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Harness\"\nCPU icon. t3code calls it \"Provider\".",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-99",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Running subagents\"\nRobot icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-100",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chip\n\"Time and status\"\nClock icon.",
+    "reason": "same | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-101",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Spacer chip\n\"space\". Aria label: \"Move Spacer\"\nA box with a dashed border and the faint word \"space\" in its centre, 28px high. It takes the free width of its lane (64px or more). It has no icon, no tooltip and no menu. A layout can have more than one.",
+    "reason": "`SR:389` (`P:rows` `SpacerFace`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-102",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of a chip\nThe chip name, for example \"Pull request\"\nShows above the chip on hover and on keyboard focus. Not on a spacer. It lets a person read a name that is cut.",
+    "reason": "`SR:404` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-103",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drag of a chip with the pointer\nThe chip that the person drags shows at 40% opacity in its old place until the drop. A drag that ends outside a lane changes nothing.",
+    "reason": "`SR:404` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-104",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drop on a lane (not on a chip)\nThe chip goes to the end of that lane.",
+    "reason": "`SR:442` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-105",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drop on a chip\nThe chip goes immediately before that chip, in the lane of that chip. A drop of a chip on itself changes nothing.",
+    "reason": "`SR:404` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-106",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: the title always shows\n\"Thread title\" cannot go to \"Hidden\". While the person drags it, the Hidden lane shows at 50% opacity and does not accept the drop. Arrow Down from the Bottom lane does nothing for it.",
+    "reason": "`SR:413` (`P:rows-data` `canPlaceSidebarRowItem`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-107",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: a hidden spacer is removed\nA spacer that a person moves to \"Hidden\" (drop or Arrow Down) is deleted. The Hidden lane never holds a spacer.",
+    "reason": "`SR:389` (`P:rows-data` `moveSidebarRowToken`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-108",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Keyboard: Arrow Left, Arrow Right on a chip with focus\nThe chip moves one place to the start or to the end of its lane. At the first or the last place the key does nothing. The key does not scroll the dialog.",
+    "reason": "`SR:404` (`P:rows` `keyMoveTargets`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-109",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Keyboard: Arrow Up, Arrow Down on a chip with focus\nThe chip moves to the lane above or below (sequence: Top, Middle, Bottom, Hidden). It keeps its place number, or goes to the end when the new lane is shorter. At the Top lane Arrow Up does nothing. At the Hidden lane Arrow Down does nothing.",
+    "reason": "`SR:404` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-110",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Form menu button of a chip (chevron), on \"Thread title\" and \"Branch and worktree\" only\nAria label: \"Show Thread title as\", \"Show Branch and worktree as\"\nA ghost icon button, size `icon-xs`, in the same box as the chip, after the form text. A click opens the menu. The menu aligns with the start of the button.",
+    "reason": "`SR:561` (`P:rows` `ItemFormMenu`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-111",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Heading of the form menu\n\"Show Thread title as\", \"Show Branch and worktree as\"\nThe heading and the radio items are in one `DropdownMenuGroup` (SP-D5). One item is always selected.",
+    "reason": "`SR:548-557` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-112",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio item of \"Thread title\"\n\"One line\"\nDefault. The title shows on one line with an ellipsis.",
+    "reason": "`SR:548` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

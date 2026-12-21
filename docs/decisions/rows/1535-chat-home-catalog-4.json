@@ -1,0 +1,482 @@
+[
+  {
+    "id": "LP-69",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row is hot when the pointer is on it, when the keyboard focus is in it (`:focus-visible`, not `:focus-within`), or when its Snooze menu is open.",
+    "reason": "same | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-70",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "An open thread (in the list, in a folder, in Working): a clock icon button \"Snooze thread\", then a button with a check icon and the text \"Settle\".",
+    "reason": "same | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-71",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A snoozed thread: a button \"Wake\" (\"Wake thread now\"). A settled thread: a button \"Un-settle\" (\"Un-settle thread\").",
+    "reason": "same | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-72",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The Snooze button opens a menu below it, aligned to its right: \"In 1 hour\", \"In 3 hours\", \"This evening\", \"Tomorrow\", \"Next week\", each with its wake time at the right (\"10:51 AM\", \"Mon 9:00 AM\"). Below a line: \"Custom…\".",
+    "reason": "`Sidebar.snooze.ts`, `threadSettled.ts`, `packages/contracts/src/settings.ts` (default presets) | presets W, Custom S | Serves: TH-16, TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-73",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A pinned thread shows a pin icon after its Project mark. On hover the icon becomes \"pin off\", and a click removes the pin (\"Unpin thread\").",
+    "reason": "`sidebar/SidebarThreadRow.tsx` | W | Serves: TH-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-74",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The controls are 20px high, 12px text, muted, with the text colour on hover. They are siblings of the row button, not children of it.",
+    "reason": "Cogwork (a button cannot contain a button) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-75",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"New thread on {branch}\"",
+    "reason": "The thread has a worktree | `threadActionMenu.logic.ts` | W (opens the home screen) | Serves: GI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-76",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Pin thread\" or \"Unpin thread\"",
+    "reason": "Always | same | W | Serves: TH-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-77",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Settle thread\" or \"Un-settle thread\"",
+    "reason": "Always | same | W | Serves: TH-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-78",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Snooze\" with the submenu of LP-72, or \"Wake thread\"",
+    "reason": "Always | same | W | Serves: TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-79",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Rename thread\"",
+    "reason": "Always | same | S | Serves: TH-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-80",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Regenerate title\"",
+    "reason": "Always | same | S | Serves: TH-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-81",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Mark unread\"",
+    "reason": "The thread does not work and is read | same | W | Serves: TH-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-82",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Filter by {project}\", or \"Show all projects\" when that Project is in the scope",
+    "reason": "The thread has a Project | same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-83",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Turn into project\" (disabled while the thread works)",
+    "reason": "The thread has no Project | same | S | Serves: TH-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-84",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Copy\" with a submenu: \"Path\", \"Branch\" (with a worktree), \"Thread\", \"Thread ID\"",
+    "reason": "Always | same | S | Serves: SH-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-85",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Project settings\"",
+    "reason": "The thread has a Project | same | S | Serves: PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-86",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Archive thread\" (disabled while the thread works)",
+    "reason": "Always | same | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-87",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Delete\", in the destructive colour",
+    "reason": "Always | same | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-88",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Each item has an icon at its left.",
+    "reason": "— | same | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-89",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Not in the menu, because the chat spec does not have them: pop out into a window, thread groups, share with a guest, move to a Project, continue on a different machine, the per-thread switch for automatic settlement.",
+    "reason": "— | same | — | Serves: TH-06, TH-33 (Later)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-90",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "When the open thread is archived or deleted, the home screen shows.",
+    "reason": "— | Cogwork | W | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-91",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "After Settle, Snooze, Unpin or Archive, a notice shows in the free space of the footer row, at the right: \"Settled,\" (or \"Snoozed,\", \"Unpinned,\", \"Archived,\") and a link button \"Undo\" with an undo icon. 12px muted.",
+    "reason": "`sidebar/SidebarThreadUndoNotice.tsx` | W | Serves: TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-92",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The notice goes after 5 seconds. A new action replaces it and starts the 5 seconds again.",
+    "reason": "`hooks/showThreadUndoNotice` | W | Serves: TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-93",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Undo\" puts the list back as it was before the action, with the list motion.",
+    "reason": "same | W | Serves: TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-94",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The notice does not move or cover the list. It fades in (200 ms, ease-out).",
+    "reason": "`sidebar/SidebarThreadUndoNotice.tsx` | W (fade out not built) | Serves: TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-95",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Pin, Un-settle, Wake, Mark unread and Delete have no notice.",
+    "reason": "same | W | Serves: TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-96",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A card shows at the right of a row on hover, aligned to the top of the row, 4px from it, at most 320px wide. It has the popover surface: fill, 1px ring, shadow, 8px corners.",
+    "reason": "`ThreadHoverCard.tsx` | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-97",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The card: the title (12px medium, truncated), then one line for each fact, 12px, each with a 12px icon. A line shows only when the thread has that fact.",
+    "reason": "`sidebar/SidebarThreadRow.tsx` (`SidebarThreadTooltip`) | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-98",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The lines, in order: the Project (mark and name); the Run (Workflow and item); the branch; \"You're currently checked out on another branch.\" in the warning colour, which wraps; the model with the Harness icon; \"Handed off from {Harness}\"; \"1 terminal process running\" or \"{n} terminal processes running\"; \"Error occurred\" in the destructive colour.",
+    "reason": "same. The Run line is Cogwork. | W | Serves: TH-23, SH-09, TE",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-99",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Not on the card: the machine (Cogwork has one), the worktree path, the pull requests, the host pressure, \"Usage limit reached\". The build must decide the last four.",
+    "reason": "same | — | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-100",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The card closes when the pointer goes to a control of the row, and the label of that control opens. One row shows one card or one label, never the two.",
+    "reason": "`ui/shared-tooltip.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

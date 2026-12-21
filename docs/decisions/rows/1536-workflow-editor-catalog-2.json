@@ -1,0 +1,448 @@
+[
+  {
+    "id": "WE-G6",
+    "ticket": 1536,
+    "kind": "finding",
+    "system": "afk",
+    "words": "**Theme tokens.** `text-warning-foreground`, `text-success-foreground` and `text-info-foreground` have no CSS variable on this branch, so warning text uses a mix of colours. The layout prototype has the same gap.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a fact of the prototype that a build ticket cites"
+    }
+  },
+  {
+    "id": "WE-G7",
+    "ticket": 1536,
+    "kind": "finding",
+    "system": "afk",
+    "words": "**Shown only:** \"Run now\", \"Export\", \"Connect\", \"Open as a thread\", \"Add project\" in the Projects menu, the settings button of a Project row, and \"Replace\" on the import page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a fact of the prototype that a build ticket cites"
+    }
+  },
+  {
+    "id": "WE-G8",
+    "ticket": 1536,
+    "kind": "finding",
+    "system": "afk",
+    "words": "**A new Trigger \"one time\"** starts with no date, so the save refuses the text until a person sets one.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a fact of the prototype that a build ticket cites"
+    }
+  },
+  {
+    "id": "WE-1",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-D6.",
+    "reason": "`layout-prototype-shell.tsx` | W | Serves: WE-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "replaced by WR-D6"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-2",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by WR-D6.",
+    "reason": "`layout-prototype-shell.tsx`, `variant-d.tsx` | W | Serves: WE-D1, WE-D3, WE-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "replaced by WR-D6"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-3",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The heading of the list: \"Workflows\" with their count, and the buttons \"New\" and \"Import\".",
+    "reason": "`list.tsx` | W | Serves: WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-4",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"New\" opens a menu of the two forms: \"Start a Run\", \"Send a message to a thread\". The new Workflow is off, has no save, and is open (WE-97).",
+    "reason": "`list.tsx` | W | Serves: WM-04, WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-5",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A row: the name, then the sentence of the first Trigger, with \"+2\" when the Workflow has more Triggers. One line.",
+    "reason": "`list.tsx` | W | Serves: WM-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-6",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A row has \"Off\" at its right when the Workflow is off, and a warning mark when a Diagnostic stops it.",
+    "reason": "`list.tsx` | W | Serves: WM-22, NW-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-10",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The name is text that a person edits in place. It writes `name`.",
+    "reason": "`variant-a-header.tsx` | W | Serves: WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-11",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The switch for on and off, with the word \"On\" or \"Off\". The on / off is not in the document, and a change of it makes no revision.",
+    "reason": "`variant-a-header.tsx` | W | Serves: WM-20, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-12",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"Last run {time}\", or \"No Run yet\".",
+    "reason": "`variant-a-header.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-13",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The save control is at the right. With no change: \"Revision {n}\" and \"Saved\", in quiet text. With a change: \"Discard\" and the button \"Save\". Cmd+S saves. Save replaces Publish.",
+    "reason": "`variant-a-header.tsx`, `variant-d.tsx` | W | Serves: WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-14",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A text that does not decode. Before a save, one quiet line below the save control: \"A save refuses this text. Line {n}: {reason}\". After a save that was refused, the line is red: \"The save refused this text. …\".",
+    "reason": "`variant-a-header.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-15",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A save when a newer revision exists: \"A newer revision exists\" and the button \"Reload\" replace the save control. \"Reload\" takes the newest text and drops the draft.",
+    "reason": "`variant-a-header.tsx` | W | Serves: WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-16",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The menu \"…\": \"Run now\", \"Export\", and \"Delete\".",
+    "reason": "`variant-a-header.tsx` | S, Delete W | Serves: WM-35, WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-17",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The switch \"Editor / Text\" is below the name row. The view stays from one Workflow to the next.",
+    "reason": "`variant-d.tsx` | W | Serves: WE-D2",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-18",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After a change of the chat agent, a notice below the switch: \"The chat agent changed this Workflow\" (or \"created\"), with \"See the change\" (opens the text view), \"Undo\" and \"Keep\".",
+    "reason": "`variant-d.tsx` | W | Serves: WM-70, WE-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-19",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A Diagnostic that stops the Workflow is one red banner at the top of the editor view: \"This Workflow does not run: {message}\". \"Show\" scrolls to the control of its path and marks it for a moment.",
+    "reason": "`variant-a-notices.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-20",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A front matter that does not parse: the editor view shows \"The settings of this Workflow do not parse\", the cause, and \"Open the text\". No chip shows.",
+    "reason": "`variant-d.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-25",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A Diagnostic has its mark at the control of its path: the chip of a match, or the chip \"More\". A Diagnostic that stops gives the control a red tint and a red mark.",
+    "reason": "`variant-a-diagnostic.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-26",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Advice shows only at its control, as a small mark with a hover card that has the message. It has no banner.",
+    "reason": "`variant-a-diagnostic.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-27",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Diagnostics that the prototype calculates. Stops: a chain Trigger names a Workflow that is not there, or one that sends a message; a match on a field or a value that the result cannot have; plan mode on a Harness with no plan mode. Advice: no `result`, and a different Workflow chains on this one; the instructions name an MCP server that `requires` does not list.",
+    "reason": "`document-check.ts` | W | Serves: WM-22, WM-34",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-30",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The label \"When\", then one row for each Trigger: the icon of its group, and its sentence. Examples: \"An issue has the label ready-for-agent\", \"Each weekday at 09:00\", \"A Run of Review ended\".",
+    "reason": "`variant-a-triggers.tsx`, `document-check.ts` | W | Serves: WM-30, WM-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-31",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A part of the sentence that is a value has a dotted line below it. A click opens a small menu or popover for that one value: the label, the interval, the time, the weekdays, the bot, the Workflow of a chain.",
+    "reason": "`variant-a-trigger-parts.tsx` | W | Serves: WM-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-32",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The filters follow the sentence in quiet text: \"not blocked, has no open pull request\", or \"no filter\". A click opens them as switches. Only an entry that accepts filters shows them.",
+    "reason": "`variant-a-trigger-extras.tsx` | W | Serves: WM-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-33",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A GitHub Trigger has \"who can start a Run\" at the end of its row. The default is an icon only; a different value shows its words. The popover: \"A person with write access\", \"Each person\", and a field for named people.",
+    "reason": "`variant-a-trigger-extras.tsx` | W | Serves: WM-30, SP-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-34",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A row has a remove control on hover: \"Remove this Trigger\".",
+    "reason": "`variant-a-triggers.tsx` | W | Serves: WM-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-35",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"+ Trigger\" opens the Trigger catalog as a menu, in the groups Schedule, Issue, Pull request, Granola and Cogwork. Each entry has the quiet word \"Condition\" or \"Occurrence\".",
+    "reason": "`variant-a-triggers.tsx`, `catalog.ts` | W | Serves: WM-32, NW-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-36",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "For a Workflow that sends a message, \"+ Trigger\" has only the schedule entries.",
+    "reason": "`variant-a-triggers.tsx` | W | Serves: WM-04, WM-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-triggers.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

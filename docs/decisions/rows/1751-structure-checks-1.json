@@ -1,0 +1,184 @@
+[
+  {
+    "id": "SX-01",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Package `packages/harness` | `package.json` with `exports`, one workspace dependency (`@cogwork/contracts`), `tsconfig.json`, and `src/index.ts` containing `export {};`.",
+    "reason": "[ran] typecheck, boundaries",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-01"
+  },
+  {
+    "id": "SX-02",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Table of modules | Five layers of ADR 0070, 31 modules. A module imports only its own folder and modules in lower layers.",
+    "reason": "[ran] fixtures",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-02"
+  },
+  {
+    "id": "SX-03",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Import rule per module | One `no-restricted-imports` override per module in `modulesUnderRule` (28 modules: the table minus the three folders below). Refuses files at the root of `src/`, same or higher layers, deeper paths, `..`, and fixtures.",
+    "reason": "[ran] fixtures `module-imports`; probe in `chat-queue/`",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-03"
+  },
+  {
+    "id": "SX-04",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Folder not in the table | Any folder under `packages/engine/src` not in the table refuses every import that leaves it.",
+    "reason": "[ran] fixture `unlisted-folder`",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-04"
+  },
+  {
+    "id": "SX-05",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Source files never import fixtures | Override on `packages/engine/src/**`, excluding tests, fixtures and `testing/`.",
+    "reason": "[ran] fixture `source-fixtures-import`",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-05"
+  },
+  {
+    "id": "SX-06",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`import/no-cycle` | On. The plugin's other default-on rules (`import/default`, `import/namespace`) are off, so only `no-cycle` comes on.",
+    "reason": "[ran] 0 reports on repo; fixture `import-cycle`",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-06"
+  },
+  {
+    "id": "SX-07",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`turbo boundaries` in CI | 0 issues, no ignores. The Oxlint config body moved to `configs/lint/oxlint/root.ts` and the root `oxlint.config.ts` re-exports it, so the rule tests import it inside the package; `configs/lint` declares what its config and fixtures import; the git-invocation measurement moved to `apps/cli/scripts/`, with engine export `./testing/git-invocation-counting`.",
+    "reason": "[ran]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-07"
+  },
+  {
+    "id": "SX-08",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Knip in CI | `knip.json`, `pnpm knip`, CI job `structure` (Knip, then boundaries). Engine entry uses `includeEntryExports`.",
+    "reason": "[ran] exit 0",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-08"
+  },
+  {
+    "id": "SX-09",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "DL-16 deletions | `cooldown.ts`, `session-choice.ts`, `resume-policy.ts`, `model-catalog.ts` (with tests), and `github/index.ts`, `linear/index.ts`, `tools/index.ts`. Confirmed by grep: only their own tests imported them. Knip did not flag them, because test files count as entries.",
+    "reason": "[ran] grep",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-09"
+  },
+  {
+    "id": "SX-10",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Knip findings beyond DL-16 | 26 unused exports, 6 unused dependencies (including `@electron/fuses` in the desktop app), the desktop `imports` map, and the alias `WorkspaceBindingWorktreeConfig`. 24 entry exports of the engine removed.",
+    "reason": "[ran]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-10"
+  },
+  {
+    "id": "SX-11",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Written rules | `.cursor/rules/no-barrel-files.mdc`, `docs/agent-patterns/effect-service-layers.md`, `docs/agent-patterns/effect-test-layers.md`, `configs/lint/AGENTS.md`. Two stale exemplar paths in agent-pattern docs repointed.",
+    "reason": "[read]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-11"
+  },
+  {
+    "id": "SX-20",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "CS-21, CS-30: the table refuses imports on real code | `github/`, `linear/` and `tools/` are exempt (`foldersThatImportTheRoot`). They import the root of `src/` 75 times in 31 source files [ran].",
+    "reason": "Under the rule each one fails CI. Each comes off the list in the PR that moves its code (ADR 0038, decision 11).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-20"
+  },
+  {
+    "id": "SX-21",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The table \"gives, for each module, the modules that it can import\" | The table gives layers; each module's allowed set is calculated from them. A module cannot import its own layer.",
+    "reason": "ADR 0070: \"an import goes down only\". A build ticket that needs a same-layer import changes the table and gives the reason.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-21"
+  },
+  {
+    "id": "SX-22",
+    "ticket": 1751,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Knip with no exception | `knip.json` has four: `@cogwork/contracts` in `harness` (no code yet); `react` in `configs/lint` (fixtures only); `@effect/language-service` (a TypeScript plugin name in `tsconfig.base.json`, which ADR 0038 decision 4 keeps); and the `sqlite3` binary in `configs/sensor` (a system program that `perf-campaign-readout.mjs` calls, not a package). Each is a false report. Also, `ignoreExportsUsedInFile` is on: an export that its own file uses is not reported.",
+    "reason": "Knip cannot see these uses. Turning off `ignoreExportsUsedInFile` reports 65 more exports; removing their `export` is churn in files that the rework moves.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1751#issuecomment-7849812776"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    },
+    "formerId": "SC-22"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "UP-01",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The branch stack | `prototype/1535-chat-home-layout` → `prototype/1536-workflow-editor` → two siblings: `prototype/1739-settings-pages` and `prototype/1755-workflows-runs-layout`. `1755` starts at the tip of `1536`, not of `1739`.",
+    "reason": "ran",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-02",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The merge | Two merge commits bring the four branches in. One conflict, in `layout-prototype-shell.tsx`: the Settings link of the chat home keeps the target `/settings-prototype`. The only link of the product to a prototype is \"Chat home (prototype)\" in the nav, as on the branches.",
+    "reason": "ran",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-03",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The structure checks | [Build the structure checks](https://github.com/audio-dog/cogwork/issues/1751) was closed and merged before this work, so the merge ran against the present checks.",
+    "reason": "ran",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-04",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The checks of `main` | Format, Oxlint, Knip, `turbo boundaries`, typecheck, the tests, the build, the file token limit, `pnpm scenarios` and the job `decisions` pass. `main` was merged in two times during the work; the last time brought the job `decisions`. The `1739` branch never ran the formatter or the linter: 182 files had no format and about 240 Oxlint errors. Knip found one file with no user and six exports that nothing used; they are gone.",
+    "reason": "ran, CI of the pull request",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-05",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The deletion list | `docs/spec/rework-deletion-list-prototypes-1.md` and `-2.md`: the rule, the 2 routes, the 19 fixture stores, the 297 component files by screen, the 54 prototype Scenario files, and each other thing that the prototypes added.",
+    "reason": "read in source",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-06",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "An address for each state | 1,019 states have an entry with an ID, the catalog rows that the state shows, and a place. 78 states are a place alone. 941 need acts after the place, such as the click that opens a menu; the entry holds them. Five new search params give an address to the states that only the prototype bar set, because the built app hides that bar: `problems`, `state`, `thread`, `notices`, `toolCalls`.",
+    "reason": "ran",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-07",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A picture of each state | 54 prototype Scenario files (`packages/scenarios/src/prototype-states-*.scenario.mjs`) save one picture for each state, with the ID of the state as its name. `pnpm scenarios:states` runs them. In CI the workflow \"Prototype States\" runs them in four shards and uploads the pictures as artifacts, kept 7 days. In the last run 54 of 54 files passed; one of them passed on its second run (see the window crash below).",
+    "reason": "ran, CI",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-08",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The states with no picture | `docs/spec/prototype-states-with-no-picture.md`: 102 rows of catalogued states that no prototype Scenario shows, with the catalog rows and the reason. 52 have no scripted data in the prototype, 11 are motion.",
+    "reason": "read in source",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-09",
+    "ticket": 1771,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The components that do not use a part of `packages/ui` | `docs/spec/prototype-ui-parts-list.md`: 264 rows in 115 files, each with the component, what it makes by hand, and the part that exists. No component was changed for it.",
+    "reason": "read in source (one full read, no second read)",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": {
+      "none": "a result of the work, no decision"
+    }
+  },
+  {
+    "id": "UP-10",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The search of the Settings sidebar uses the shadcn Command part (\"Use Command\"). `packages/ui` gets `command.tsx` from the shadcn CLI, and it exports no bare primitive for the desktop app to style by hand.",
+    "reason": "The prototype made the search by hand, as t3code does, with `role=\"combobox\"` and `role=\"option\"`, which the lint rule `jsx-a11y/prefer-tag-over-role` rejects. The shadcn Combobox shows its results in a popup; the Command part keeps them in the sidebar.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "UP-11",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No format option of its own for the catalogs. Oxfmt formats them as each other file, and a file that goes over the file token limit is split.",
+    "reason": "79 files went over the limit. Each is now a short file with its start and a table of its parts; 174 part files hold the rows. No row, text block or heading changed.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "UP-12",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The address of a state is its place. Acts that the place does not hold stay acts in the entry of the state (`reach`); they do not become search params.",
+    "reason": "The prototypes keep that state in atoms. A search param for each menu and dialog of code that is deleted screen by screen costs more than it gives. The five new params cover what no act of a person reaches.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "scenario"
+  },
+  {
+    "id": "UP-13",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The prototype Scenarios are a Playwright project of their own and a CI workflow of their own. `pnpm scenarios` does not run them, and the workflow is not a required check.",
+    "reason": "They take about 11 minutes, and the Scenario job of CI has 15. The workflow runs when the desktop app, `packages/scenarios`, `packages/ui` or the lockfile changes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "UP-14",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The harness makes a picture the same on each machine: the clock is 16 December 2026, 10:00 UTC, the time zone is UTC, the colour scheme is light, motion is reduced, the scroll bar is beside the content, and the platform is macOS. A Scenario presses `Meta` for the modifier key, not `ControlOrMeta`.",
+    "reason": "A prototype shows times, follows the system theme, and reads the platform: on Linux the first CI run had no \"Font smoothing\" row and other key conflicts. The Scenario of a built screen needs the same settings for a picture that is compared.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "scenario"
+  },
+  {
+    "id": "UP-15",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A prototype Scenario that fails runs again two times on the machine of a person, and one time in CI.",
+    "reason": "On the machine of a person a hover state fails when the person uses the mouse during the run (ran: 6 runs of 4 files; the maintainer confirmed the two runs that failed). CI has no person, but the window of the app crashed in one file in each of the last two CI runs. The second run of the file covers the crash, and the report marks the file as flaky.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "UP-16",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A fold that opens on a search jump derives that from a list of jumps that the handlers record.",
+    "reason": "The lint pass had left four state writes in a ref callback, which is an effect by another name.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "module-test"
+  },
+  {
+    "id": "UP-17",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The three Scenarios of the prototype branches are replaced by the prototype Scenarios.",
+    "reason": "The new files open each place that the three opened.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "UP-18",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The step \"Prove each new Scenario\" of the job `decisions` leaves the prototype Scenarios out (\"Exclude them in the job\").",
+    "reason": "The step runs `pnpm scenarios:prove` on each new Scenario file, on the base commit and on the head commit. For 54 new files that is hours, and the job has 30 minutes. A prototype Scenario is the proof of no row, and the workflow \"Prototype States\" runs each one.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7920237504"],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,443 @@
+[
+  {
+    "id": "LP-D1",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Replaced by WE-D5 and WE-D8.",
+    "reason": "The maintainer chose it from three. Rejected: one sidebar list for chat threads and Runs; a rail of modes with an icon strip for the panel. Change (2026-12-17): The maintainer, after the Workflow editor prototype: \"actual running workflows are going to live in the main view\", and \"this feels like being sent to a different page, but in reality it actually has the same structure of the main view\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by WE-D5 and WE-D8"
+    }
+  },
+  {
+    "id": "LP-D2",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The header of the thread list is one row: search, Projects, View, new thread.",
+    "reason": "The maintainer chose it from three. Rejected: a second line with the Projects in words; a row for \"New thread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D3",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "t3code is the baseline for layout, spacing, rules and words. An agent reads the t3code source and copies it.",
+    "reason": "Rule R5 of the feature decisions. A copy from a picture gave a cramped result.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D4",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The microcopy is that of t3code. No tagline, no helper text, no secondary label.",
+    "reason": "The maintainer: \"no mannered prose\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D5",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A shelf, a folder or a heading shows only when it has threads. This includes Settled.",
+    "reason": "The maintainer. t3code always shows Settled, because it is a drop target.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D6",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The motion of the sidebar is part of the design, not a later polish.",
+    "reason": "The maintainer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D7",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The tooltips and the cards on hover share one delay timer.",
+    "reason": "The maintainer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D8",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The prototype uses the primitives of `@cogwork/ui`.",
+    "reason": "The maintainer, and `apps/desktop/AGENTS.md`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D9",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "Each UI feature of the open thread in t3code is Add, with three exceptions that are deferred to their own work: screen reader announcements of the status; system notifications and the dock count (NO-01, NO-02); the right panel, side chat and the terminal drawer (TH-25, TH-27, TE-01).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D10",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "Corrections from the review of the chat window: the composer is a surface, not an input group (LP-278, LP-G9); the effort shows as a word (LP-280); \"Compact / Keep\" follows the t3code rule (LP-288); one dock above the composer, and an open question owns its space (LP-266, LP-267); chips sit on the text baseline (LP-251); the minimap stays in view and centres on the window (LP-225).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-D11",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The placeholder changes with the state of the thread (LP-287), as t3code does. This replaces the cut in part 16 of the catalog.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-Q1",
+    "ticket": 1535,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The default view of the sidebar (TH-14, TH-47). | The View menu has Status, Project and Worktree. The default is Status.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "LP-Q2",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "afk",
+    "words": "With no filter on, the list has the thread of each Run that has a thread.",
+    "reason": "Change (2026-12-18): this should overwrite the old rule. I quite like this experience of being able to see runs in the sidebar much more, it's much more intuitive.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "LP-Q3",
+    "ticket": 1535,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "CM-52: the Activity tab goes. | No Activity tab. The thread of a Run is the record of its work.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "LP-G2",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "An input with no border for a sidebar.",
+    "reason": "Used by: LP-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G3",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A text button for use in a sentence. `Button` has the variants `ghost` and `link`, so the gap is small: each size of `Button` sets a height, a padding and a text size, and `link` has the primary colour. A sentence needs a button that takes the text size of the sentence, with no height and no padding. Check `link` first.",
+    "reason": "Used by: LP-116, LP-118, LP-128",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G5",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A `ComboboxTrigger` with no arrow.",
+    "reason": "Used by: LP-27",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G1",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The thread row, with its open state (the page fill and a border).",
+    "reason": "It changes the colours of `SidebarMenuButton` with classes. | Used by: LP-55",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a composite of the desktop app: its item row carries the proof (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G4",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The card on hover.",
+    "reason": "It changes the colours of `TooltipContent` with classes. | Used by: LP-96",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a composite of the desktop app: its item row carries the proof (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G6",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The Project mark, with the colour of the Project.",
+    "reason": "It derives a colour from a hue in the mock data. | Used by: LP-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a composite of the desktop app: its item row carries the proof (LP-G)"
+    }
+  },
+  {
+    "id": "LP-G8",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "chat",
+    "words": "One `TooltipProvider` at the root of the app (`routes/__root.tsx`), in place of the five that it has now.",
+    "reason": "It has one provider for the prototype shell. | Used by: LP-101",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a composite of the desktop app: its item row carries the proof (LP-G)"
+    }
+  },
+  {
+    "id": "LP-1",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Two regions at rest: the thread sidebar at the left, the chat column at the right. The right panel is a third region when it is open.",
+    "reason": "`AppSidebarLayout.tsx`, `ChatView.tsx` | W | Serves: TH-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-2",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The chat is the home screen. The app opens on it, with no thread open.",
+    "reason": "`routes/_chat.index.tsx` | W | Serves: TH-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-3",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The top row of the sidebar and of the chat column is 52px high. It has no line below it in the chat column.",
+    "reason": "`index.css` (`--workspace-topbar-height`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-4",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The sidebar closes off the canvas and opens again with the toggle, which stays at the left of the top row beside the window controls.",
+    "reason": "`AppSidebarLayout.tsx` | W | Serves: TH-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-5",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A person changes the width of the sidebar with a drag of its edge.",
+    "reason": "`AppSidebarLayout.tsx`, `threadSidebarWidth.ts` | W | Serves: TH-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-6",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The top row of the chat column moves the window. Only a control in it is \"no-drag\". Measured: 93% of the row moves the window on the home screen.",
+    "reason": "`index.css` (`.drag-region`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-7",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "When the sidebar is closed, the top row of the chat column leaves room for the window controls and the toggle.",
+    "reason": "`ChatView.tsx` | W | Serves: TH-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-8",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Top row: the wordmark (\"cog\" in the text colour, \"work\" muted, 14px medium), then Back and Forward. The row moves the window.",
+    "reason": "`sidebar/SidebarChrome.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-9",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Footer: one row of icon buttons, 32px each, muted: Settings, Workflows, Usage. Each has a tooltip with its name. No text labels.",
+    "reason": "`sidebar/SidebarChrome.tsx` | Settings W, others S | Serves: ST-04, US-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-10",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The footer has no Pull requests button and no Issues button.",
+    "reason": "Cogwork (not in the spec) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

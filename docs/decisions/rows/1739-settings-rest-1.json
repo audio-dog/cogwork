@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-AB-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"About\"\nThe entry is in the last sidebar group (its heading \"More\" is hidden), before \"Archive\". Its icon is an \"i\" in a circle. The heading is the first line of the page (SP-D8). The page has one section. Shared rows: SP-FR-32 (the entry), SP-FR-64 (the heading).",
+    "reason": "`settings/SettingsPanels.tsx:2528-2617` (`AboutSettingsPanel`) (`settings-prototype-pages.ts`, `about.tsx`) | W | Serves: ST-01, SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No Project picker sentence\nThe sentence \"Applying settings for\" does not show on this page. A Project that is selected on a different page changes nothing here. Shared row: SP-FR-69.",
+    "reason": "`settings/SettingsScopeSentence.tsx` (`settings-prototype-pages.ts` `hasProjectSelector: false`) | W | Serves: SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"App\"\nAn h2, 16 px, semibold. Section id `about`. The three rows are in one card with a border and a line between rows.",
+    "reason": "`settings/SettingsPanels.tsx` (`about-data.ts`) | W | Serves: ST-29, PS-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AB-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Version\"\nTitle: \"Version\", then the version number (SP-AB-5). Description: \"Current version of the application.\"\nThe first row. It has no control at the right. The title is 14 px, medium; the word and the number are on one baseline with a gap of 8 px. The description is 12 px, muted.",
+    "reason": "`settings/SettingsPanels.tsx:182-376`, `settings/AboutVersionTitle.tsx` (`about.tsx` `AboutVersionTitle`) | W | Serves: none (an About page needs it)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AB-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Version number, a button in the title of the row\nThe number, such as \"0.1.0\" (fixture). Aria label: \"Copy version ${version}\".\nA text button in a code font, 10 px, medium weight, muted. On hover it has the normal text colour and an underline, and the pointer is a hand. With the keyboard focus it shows a focus ring. A click, or Enter or Space with the focus on it, copies the number to the clipboard. Nothing on the page changes after the copy.",
+    "reason": "`settings/AboutVersionTitle.tsx` (`about.tsx`) | W (the number is a fixture) | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of the version number\n\"Copy version\"\nShows above the number on hover and on keyboard focus.",
+    "reason": "`settings/AboutVersionTitle.tsx` (`about.tsx`) | W | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry \"Version\"\nTitle: \"Version\". Hidden words: \"about release\".\nThe result opens the page, scrolls to the row \"Version\", gives it the focus and shows a ring.",
+    "reason": "`settings/settingsSearch.ts` (`about-data.ts`) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"cogwork command\"\nTitle: \"cogwork command\" (lower case). The description and the button follow the state (SP-AB-9, SP-AB-10).\nThe second row. \"cogwork command\" is the command line tool of Cogwork: a person types `cogwork` in a terminal. The row installs or removes a link to it in a folder of the system (fixture: `/usr/local/bin/cogwork`). The row has two states in the prototype: not installed (the start state) and installed.",
+    "reason": "`settings/CliCommandSettingsRow.tsx:56-110` (`about.tsx` `CliCommandRow`) | W (page state only: nothing is installed) | Serves: ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "State \"not installed\" of the row\nDescription: \"Run Cogwork's CLI as \\`cogwork\\` from any terminal.\" Button: \"Install\".\nThe back-ticks show as plain characters in the description, as in t3code. A click on \"Install\" goes to the state \"installed\" at once.",
+    "reason": "`settings/CliCommandSettingsRow.tsx:66` (`about.tsx` `cliCommandStates`) | S: the build must install the command. | Serves: ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AB-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "State \"installed\" of the row\nDescription: \"Installed at ${path}. Open a new terminal to use it.\" Fixture path: \"/usr/local/bin/cogwork\". Button: \"Remove\".\nA click on \"Remove\" goes to the state \"not installed\" at once, with no confirmation.",
+    "reason": "`settings/CliCommandSettingsRow.tsx:68-70` (`about.tsx`) | S: the build must remove the command. | Serves: ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AB-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button of the row \"cogwork command\"\n\"Install\" or \"Remove\"\nA small outline button at the right of the row. One button shows at a time. The button is in a line with a gap of 8 px, which is the place of the second button of SP-AB-22.",
+    "reason": "`settings/CliCommandSettingsRow.tsx:97-107` (`about.tsx`) | W (fake) | Serves: ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AB-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry \"cogwork command\"\nTitle: \"cogwork command\". Hidden words: \"cli terminal shell path install command line\".\nThe result goes to the row SP-AB-8.",
+    "reason": "`settings/settingsSearch.ts` (`about-data.ts`) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Welcome page\"\nTitle: \"Welcome page\". Description: \"See your agents and import projects.\"\nThe third and last row.",
+    "reason": "`settings/SettingsPanels.tsx:2570-2580` (`about.tsx`) | W | Serves: PS-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button of the row \"Welcome page\"\n\"Open\"\nA small outline button at the right. In the prototype a click does nothing. The build must make it leave Settings and open the Welcome page of the app (in t3code: the route `/welcome`).",
+    "reason": "`settings/SettingsPanels.tsx:2570-2580` (`about.tsx`) | S | Serves: PS-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry \"Welcome page\"\nTitle: \"Welcome page\". Hidden words: \"onboarding setup first run getting started agents import projects\".\nThe result goes to the row SP-AB-13.",
+    "reason": "`settings/settingsSearch.ts` (`about-data.ts`) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AB-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem banner at the top of the page\nTitle: \"1 problem\" or \"${n} problems\", then the file \"settings.jsonc\" and its problems\nThe banner of the frame (SP-FR-144, SP-FR-145) shows on each page, also on About, below the heading and above \"App\". This page has no Project picker, so the banner has only the problems of the machine Settings file. No row of this page has a warning line, because no row is a setting. In the prototype it shows when a \"Files\" item of the prototype bar breaks `settings.jsonc`.",
+    "reason": "Cogwork (`settings-prototype-layout.tsx` `SettingsPageContainer`, `settings-prototype-problems.tsx`) | W | Serves: SET-08, SET-24, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AB-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real version of the app in SP-AB-5.",
+    "reason": "The fixture is \"0.1.0\". | `settings/AboutVersionTitle.tsx` (`APP_VERSION`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The error toast when the copy of the version fails: title \"Could not copy version\", with the error text. t3code shows no sign of a copy that works; the prototype shows none.",
+    "reason": "The prototype frame has no toast. The prototype ignores a failed copy. | `settings/AboutVersionTitle.tsx:17-25`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real install and a real remove of the `cogwork` command, through the desktop shell. The state of the row comes from the machine when the page opens: installed or not, and the path.",
+    "reason": "Page state only. | `settings/CliCommandSettingsRow.tsx`; ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The busy state of the row: each button is disabled while an install, a remove or the first read of the state runs.",
+    "reason": "No step that takes time. | `settings/CliCommandSettingsRow.tsx:50-52`, `:92-100`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state \"a different command runs first\": \"Another cogwork at ${path} runs first in a new terminal. Remove it to use Cogwork's.\" The button \"Install\" is disabled in this state when the command is not installed.",
+    "reason": "No fixture. In (ST-29). | `settings/CliCommandSettingsRow.tsx:62-65`, `:100`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state \"installed and added to PATH\": \"Installed at ${path} and added to PATH in ${file}. Open a new terminal to use it.\" (PATH: the list of folders where a terminal looks for a command.)",
+    "reason": "No fixture. In (ST-29). | `settings/CliCommandSettingsRow.tsx:71-74`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state \"installed, not on PATH, Cogwork can add it\": \"Installed at ${path}, which is not on your PATH yet.\" with a second button \"Add to PATH\" before \"Remove\".",
+    "reason": "No fixture. In (ST-29). | `settings/CliCommandSettingsRow.tsx:75-78`, `:92-96`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state \"installed, not on PATH, Cogwork cannot add it\": \"Installed at ${path}, which is not on your PATH yet. Add its folder to your PATH to run \\`cogwork\\`.\"",
+    "reason": "No fixture. In (ST-29). | `settings/CliCommandSettingsRow.tsx:79-81`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The error toasts of the command row: titles \"Could not install cogwork\", \"Could not remove cogwork\", \"Could not add cogwork to PATH\", with the error text or \"Something went wrong.\"",
+    "reason": "The prototype frame has no toast. | `settings/CliCommandSettingsRow.tsx:20-46`; survey page 6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,408 @@
+[
+  {
+    "id": "SP-Q11a",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D1.",
+    "reason": "Questions about the source mark.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-51-to-sp-q107.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    },
+    "formerId": "SP-Q11"
+  },
+  {
+    "id": "SP-Q107",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The daemon reads it and keeps the machine awake. It is a machine setting (Sys S).",
+    "reason": "Is \"Keep awake while agents work\" a setting that the engine reads, or a thing of the app window? Change (2026-12-18): AU-16 is \"Daemon with no window; keep awake\": the behaviour must work with no window, so the window cannot own it. **Put the decision where the information is.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-51-to-sp-q107.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-GE-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page heading\n\"General\"\nPointer. The full row is SP-FR-64. These four pages do not show the sentence \"Applying settings for\": SP-FR-69.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page column and scroll area\nPointer. The full row is SP-FR-16.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-GE-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section and its box of rows\nThe section title\nPointer. The full rows are SP-FR-76 and SP-FR-77.",
+    "reason": "not a setting | frame catalog | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-GE-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row: title, description, status, control, layout\nPointer. The full rows are SP-FR-84 to SP-FR-93.",
+    "reason": "not a setting | frame catalog | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-GE-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of a row\nTooltip: \"Reset to default\". Aria label: \"Reset {row title} to default\"\nPointer. The full rows are SP-FR-109, SP-FR-110, SP-FR-112 and SP-FR-113. The words are those of SP-D15.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D1, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No source mark\nPointer. The full row is SP-FR-201.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only row: `settings.jsonc` does not parse\nTooltip: \"settings.jsonc does not parse. Repair the file to change this setting.\"\nPointer. The full rows are SP-FR-116 and SP-FR-117. The other read-only reason (SP-FR-115, a Project is selected) cannot occur on these four pages: they always show the machine level (SP-FR-69).",
+    "reason": "not a setting | frame catalog | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem of the Settings file: banner on the page, and warning text at the row\nBanner title: \"1 problem\" or \"{n} problems\". Row text: \"{file path} {message}\"\nPointer. The banner is SP-FR-144 and SP-FR-145 (with SP-FR-139 to SP-FR-143). The row text is SP-FR-146. The kinds of problem are SP-FR-131 to SP-FR-138. This is display A, the one that SP-D16 selected.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D16, ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search jump to a row or a section\nPointer. The full rows are SP-FR-58 to SP-FR-63.",
+    "reason": "not a setting | frame catalog | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch control\nAria label: the row title, or the aria label that the row gives\nPointer. The full rows are SP-FR-97 and SP-FR-96. A change writes at once: SP-FR-108.",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select control\nAria label: the row title, or the aria label that the row gives\nPointer. The full rows are SP-FR-98 to SP-FR-100. A check mark shows the selected item (SP-FR-99).",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Advanced\" fold, the last line of a section\n\"Advanced\"\nPointer. The full rows are SP-FR-120 to SP-FR-123, and SP-FR-62 for a search jump. General has no fold.",
+    "reason": "not a setting | frame catalog | W | Serves: ST-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Restore machine defaults\", at the right of the page heading. On General only.\n\"Restore machine defaults\" (reset icon before the text)\nPointer. The full rows are SP-FR-66 and SP-FR-204. The build needs are SP-FR-217 (a confirmation) and SP-FR-218 (the scope).",
+    "reason": "not a setting | frame catalog | W | Serves: SP-D15, ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Notifications\"\nNo description. No action.",
+    "reason": "not a setting | `SP:886` (`P:page-general-data.ts`) | W | Serves: NO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Thread notifications\". Description: \"System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Cogwork is open.\" Options: \"Off\", \"Notifications only\", \"Sound only\", \"Notifications with sound\"\nDefault \"Off\". Trigger width 14rem (full width on a narrow window). The fixture file starts with \"Notifications only\", so the select shows it and the reset button shows at the start. Search words: \"notification sound alert completion input approval desktop\".",
+    "reason": "`notifications.threads`: `off` | `notifications` | `sound` | `notifications-and-sound`. Default `off`. machine | `settings/NotificationSettings.tsx:26` (`P:page-general-data.ts`) | W | Serves: NO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"In-app notifications\". Description: \"Show a toast when another thread finishes, fails, or needs input or approval while this app has focus.\"\nDefault off. Search words: \"notification toast popup completion input approval failure\".",
+    "reason": "`notifications.inApp`: boolean. Default `false`. machine | `SP:888` (`P:page-general-data.ts`) | W | Serves: NO-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Sidebar\"\nNo description. No action.",
+    "reason": "not a setting | `SP:906` | W | Serves: PJ-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Project order\". Description: \"Order of projects in the sidebar project picker and command palette.\" Options: \"Last user message\", \"Created at\", \"Manual\"\nDefault \"Last user message\". Trigger width 11rem. Search words: \"sort projects sidebar manual created recent\".",
+    "reason": "`sidebar.projectOrder`: `updated_at` | `created_at` | `manual`. Default `updated_at`. machine | `SP:943` (`P:page-general-data.ts`) | W | Serves: PJ-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Working section\". Description: \"Fold working and monitoring threads into a Working section. They return to the top of the inbox when they need you.\"\nDefault on. Search words: \"hide fold running monitoring threads inbox sidebar shelf\".",
+    "reason": "`sidebar.workingSection`: boolean. Default `true`. machine | `SP:983` (`P:page-general-data.ts`) | W | Serves: TH-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Confirmations\"\nNo description. No action.",
+    "reason": "not a setting | `SP:1016` | W | Serves: TH-44",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Unpin confirmation\". Description: \"Ask before unpinning a thread from the pinned section.\" Aria label of the switch: \"Confirm thread unpinning\"\nDefault off. Search words: \"ask before thread pinned section\".",
+    "reason": "`confirmations.threadUnpin`: boolean. Default `false`. machine | `SP:1017` | W | Serves: TH-44",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Archive confirmation\". Description: \"Require a second click on the inline archive action before a thread is archived.\" Aria label: \"Confirm thread archiving\"\nDefault off. Search words: \"ask before thread second click inline action\".",
+    "reason": "`confirmations.threadArchive`: boolean. Default `false`. machine | `SP:1042` | W | Serves: TH-44",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Delete confirmation\". Description: \"Ask before deleting a thread and its chat history.\" Aria label: \"Confirm thread deletion\"\nDefault on. Search words: \"ask before thread chat history\".",
+    "reason": "`confirmations.threadDelete`: boolean. Default `true`. machine | `SP:1069` | W | Serves: TH-44",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Terminal close confirmation\". Description: \"Ask before closing terminals and stopping their running processes.\" Aria label: \"Confirm terminal closing\"\nDefault on. Search words: \"ask before delete stop process shell console history\".",
+    "reason": "`confirmations.terminalClose`: boolean. Default `true`. machine | `SP:1094` | W | Serves: TE-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Display\"\nNo description. No action.",
+    "reason": "not a setting | `SP:1164` | W | Serves: US-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

@@ -1,0 +1,353 @@
+[
+  {
+    "id": "SP-TO-53",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The kind in edit and import mode\nThe toggle does not show. The kind is the kind of the saved server or of the server of the agent, and it cannot change.",
+    "reason": "`settings/McpServerDialog.tsx:205` (`tools-dialog.tsx`)\nW\nMS-07, MS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-54",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"URL\"\nLabel: \"URL\". Placeholder: \"https://\".\nShows for a URL server. A text field with the URL keyboard hint, no autocomplete, no spell check. Rules: SP-TO-79, SP-TO-80. The text can start with a reference such as `${NAME}`.",
+    "reason": "`settings/McpServerDialog.tsx:222-233` (`tools-dialog.tsx` `AddressFields`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-55",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Command\"\nLabel: \"Command\". Placeholder: \"npx\".\nShows for a command server. A text field, no autocomplete, no spell check. Rule: SP-TO-78.",
+    "reason": "`settings/McpServerDialog.tsx:236-248` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-56",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Arguments, one per line\"\nLabel: \"Arguments, one per line\". No placeholder.\nShows for a command server, below \"Command\". A text area of 3 lines, no spell check. Each line is one argument. An empty line is ignored at the save. The field has no rule and no message. In edit and import mode it starts with one saved argument on each line.",
+    "reason": "`settings/McpServerDialog.tsx:249-256` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-57",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Heading of the variables list\nCommand server: \"Environment variables\". URL server: \"Headers\".\n14 px, medium, at the left; the button SP-TO-58 is at the right of the same line. The list is empty in add mode. In edit and import mode it has one row for each variable of the server.",
+    "reason": "`settings/McpServerDialog.tsx:259-294` (`tools-dialog.tsx` `variableWords`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-58",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button that adds a row to the list\nCommand server: \"Add variable\". URL server: \"Add header\".\nA small outline button with a plus icon. It adds an empty row at the end of the list, with \"Secret\" on. No limit of rows. It does not submit the form.",
+    "reason": "`settings/McpServerDialog.tsx:259-294` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-59",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Variable row\nOne line with four parts, 8 px apart: the name field, the value field, the checkbox \"Secret\", the remove button. Below 640 px the parts wrap. A message for the row shows below it (SP-TO-84 to SP-TO-86).",
+    "reason": "`settings/McpServerDialog.tsx:486-554` (`tools-dialog.tsx` `VariableRow`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TO-60",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Name field of a variable row\nAria label: \"Variable name\" or \"Header name\". Placeholder: \"API_KEY\" or \"Authorization\".\nHeight 28 px, width 11rem from 640 px. No autocomplete, no spell check. It gets the invalid look for the messages SP-TO-84 and SP-TO-85.",
+    "reason": "`settings/McpServerDialog.tsx:504-515` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TO-61",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Value field of a variable row\nAria label: \"Value of ${name}\" or \"Value of header ${name}\". Placeholder: \"Value\"; for a saved secret that is not replaced: \"Saved. Type to replace it.\"\nHeight 28 px, the rest of the line. A password field while \"Secret\" is on; a text field while it is off. A saved secret never shows: the field is empty. A text in the field replaces the saved value at the save. A value can be a reference such as `${NAME}`. It gets the invalid look for the message SP-TO-86.",
+    "reason": "`settings/McpServerDialog.tsx:516-531` (`tools-dialog.tsx`)\nW\nMS-07, SE-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-62",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Checkbox of a variable row\n\"Secret\"\nOn for a new row. Off shows the value as text and saves it with the server. On hides the value. Disabled while the row keeps a saved secret (the value field is empty): a person must type a new value before a turn off. In import mode a row that the agent had as a written value starts with \"Secret\" on and no value.",
+    "reason": "`settings/McpServerDialog.tsx:532-540`; `settings/mcpServerForm.logic.ts:90-91` (`tools-dialog.tsx`, `tools-form.ts` `keepsSavedValue`)\nW\nMS-07, SE-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-63",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Remove button of a variable row\nAria label: \"Remove variable\" or \"Remove header\"\nA small ghost icon button with an X in the destructive colour. It removes the row at once, with no confirmation. It does not submit the form.",
+    "reason": "`settings/McpServerDialog.tsx:541-549` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-64",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Helper text below the list\n\"Write `${NAME}` to read a value from this machine's environment variables instead of saving it here.\"\n12 px, muted. `${NAME}` shows as code. Always shows, also with an empty list.",
+    "reason": "`settings/McpServerDialog.tsx:259-294` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-65",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Client registration\": heading and toggle\nHeading: \"Client registration\". Aria label of the toggle: \"Client registration\". Buttons: \"Automatic\", \"Manual\".\nShows for each URL server, in each mode. Hidden for a command server. The heading is at the left and the toggle at the right of one line. Default: \"Automatic\"; \"Manual\" when the saved server has a client. A click on the picked button changes nothing. \"Manual\" shows the four fields SP-TO-68 to SP-TO-71. Their texts stay when a person goes to \"Automatic\" and back before a save.",
+    "reason": "`settings/McpServerDialog.tsx:295-331` (`tools-dialog.tsx` `ClientRegistration`)\nW for the form. S for the effect (no sign-in works).\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-66",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text below the toggle, \"Automatic\"\n\"Cogwork registers a client itself when the server signs in with OAuth and allows it.\"\n12 px, muted.",
+    "reason": "`settings/McpServerDialog.tsx:295-331` (`tools-dialog.tsx` `registrationWords`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-67",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text below the toggle, \"Manual\"\n\"Use a client you registered with the server, for servers such as Google's that don't let Cogwork register one.\"\n12 px, muted.",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-68",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Client ID\"\nLabel: \"Client ID\". No placeholder.\nManual only. A text field, no autocomplete, no spell check. Required: SP-TO-81.",
+    "reason": "`settings/McpServerDialog.tsx:334-347` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-69",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Client secret\"\nLabel: \"Client secret\". Placeholder: \"Only if the client has one\"; when a secret is saved: \"Saved. Type to replace it.\"\nManual only. A password field. Optional: it has no rule and no message. A saved secret never shows. A text replaces it at the save.",
+    "reason": "`settings/McpServerDialog.tsx:348-363` (`tools-dialog.tsx`)\nW\nMS-07, SE-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-70",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Issuer, if not the server's own\"\nLabel: \"Issuer, if not the server's own\". Placeholder: \"https://\".\nManual only. Optional. A text field with the URL keyboard hint. Rule: SP-TO-82.",
+    "reason": "`settings/McpServerDialog.tsx:364-379` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-71",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Token endpoint, if not on the issuer's address\"\nLabel: \"Token endpoint, if not on the issuer's address\". Placeholder: \"https://\".\nManual only. Optional. A text field with the URL keyboard hint. Rule: SP-TO-83.",
+    "reason": "`settings/McpServerDialog.tsx:380-395` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-72",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Line at the end of the form, import mode\n\"Cogwork doesn't keep these settings: ${settings}.\"\nShows only in import mode, and only when the config of the agent has settings that Cogwork does not keep. The names are joined with \", \". 12 px, muted. Fixture (\"filesystem\" from Codex): \"Cogwork doesn't keep these settings: startup_timeout_sec, cwd.\"",
+    "reason": "`settings/McpServerDialog.tsx:400-404` (`tools-dialog.tsx`)\nS (fixture names)\nMS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-73",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer button\n\"Cancel\"\nAn outline button. Closes the dialog with no save.",
+    "reason": "`settings/McpServerDialog.tsx:418-420` (`tools-dialog.tsx`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-74",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer button, the submit button\nAdd and import: \"Add server\". Edit: \"Save\".\nA primary button, after \"Cancel\". It checks the form (SP-TO-75). With no problem it saves (SP-TO-87, SP-TO-88) and closes the dialog. It is never disabled in the prototype.",
+    "reason": "`settings/McpServerDialog.tsx:421-423` (`tools-dialog.tsx`)\nW (page state)\nMS-07, MS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-75",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "How a problem shows\nOne message of SP-TO-76 to SP-TO-86\nNo message shows before the first submit. After a submit with a problem, the dialog stays open and shows one message: the first problem in the order of the rows below. The message is 12 px, red, below its field (for a variable: below its row), and a screen reader reads it at once (role \"alert\"). The field has the invalid look. After the first submit the check runs at each change: the message goes when the problem goes, and the next problem then shows.",
+    "reason": "`settings/McpServerDialog.tsx:447-484`; `settings/mcpServerForm.logic.ts:122-162` (`tools-form.ts` `draftChecks`, `tools-dialog.tsx` `ProblemText`)\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-76",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"Name\"\n\"Use lowercase letters, digits, - and _, starting with a letter.\"\nThe name does not match `^[a-z][a-z0-9_-]*$`, or is empty, or is longer than 48 characters, or is a reserved name: `cogwork`, `cogwork-direct`. The reserved names are for the server of the own Tools of Cogwork (MS-04, SP-TO-147).",
+    "reason": "`settings/mcpServerForm.logic.ts` (`tools-form.ts`, `tools-model.ts` `reservedMcpServerNames`)\nW\nMS-07, MS-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-77",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"Name\"\n\"Cogwork already has a server with this name.\"\nA different server has the name. In edit mode the own name of the server is permitted.",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-78",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"Command\"\n\"Enter the command that starts the server.\"\nCommand server, and the field is empty or has only spaces.",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-79",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message, field \"URL\"\n\"Enter the server's URL.\"\nURL server, and the field is empty or has only spaces.",
+    "reason": "the same\nW\nMS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  }
+]

@@ -1,0 +1,393 @@
+[
+  {
+    "id": "SP-KB-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page title, heading level 1, at the top of the main view (SP-FR-64; sidebar entry SP-FR-25)\n\"Keybindings\"\nLarge semibold text, one line, truncated. The main view has no header bar and no breadcrumb (SP-D8). The page has no description line.",
+    "reason": "`SS:110` (`settings-prototype-layout.tsx:277-293`)\nW\nServes: ST-03, SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Sentence below the title (SP-FR-67)\n\"Applying settings for\"\nMuted small text. The Project picker (SP-KB-3) follows it on the same line. The line wraps when narrow.",
+    "reason": "`SSS:107` (`settings-prototype-project-selector.tsx:58-69`)\nW\nServes: SP-D2, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project picker: a small outline button after the sentence (SP-FR-70)\n\"All projects\", or the name of the Project. aria-label: \"Project scope: All projects\" or \"Project scope: {name}\"\nA folder icon shows before a Project name, not before \"All projects\". A chevron shows after the label. The label truncates; the button is at most 18 rem wide. Default: \"All projects\". The choice is the same choice that the other pages with a picker use (SP-FR-75).",
+    "reason": "`SSS` (`settings-prototype-project-selector.tsx:19-56`)\nW\nServes: SP-D2, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu of the picker (SP-FR-71, SP-FR-72): radio item for all Projects\n\"All projects\"\nFirst item. A separator follows it. The menu is 18 rem wide and opens at the start edge of the button.",
+    "reason": "`SSS` (same file)\nW\nServes: SP-D2, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-KB-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu of the picker (SP-FR-73): one radio item for each Project\nThe name of the Project. Fixtures: \"cogwork\", \"docs-site\", \"billing-api\"\nA folder icon before the name. The name truncates.",
+    "reason": "`SSS` (same file)\nW\nServes: SP-D2",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Effect of a Project choice on this page\n**The choice changes no value on this page** (SP-D2): keybindings are for the machine only. No Project has keybindings of its own: no file of a Project holds a Keybinding rule, and no row, badge or action on this page is for one Project. The same rules, rows, badges and `script.*` rows show for each choice. In the prototype the page is made again (a \"remount\") when the choice changes: the search text clears, the \"New keybinding\" row closes, each draft is lost, and the rules go back to the two fixture rules. **The build must not do this.** In the build a Project choice keeps the search text, each draft, the open \"New keybinding\" row and the scroll position, and the rules come from the file.",
+    "reason": "Cogwork (`settings-prototype-page-registry.tsx:61`)\nS\nServes: SP-D2, SET-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search field with a search icon at its start. Component: `InputGroup` of `@cogwork/ui` (SP-D5)\nPlaceholder and aria-label: \"Search keybindings\"\nRole `searchbox`. On a narrow page it takes the full line and the buttons go below it. On a wide page it takes the space that the buttons leave. It filters the rows while the person types; the list updates as a deferred value, so typing stays fast. The \"New keybinding\" row is not filtered.",
+    "reason": "`KS:120-158` (`P:36-63`)\nW\nServes: ST-03, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search: the matching rule\nA row matches when the query is in one of six texts of the row: the command id; the label; the key text (`Mod+K`); the key label of this system (\"⌘ K\" on macOS, \"Ctrl+K\" on other systems); the `when` text; the source word (\"Default\", \"Custom\" or \"Project\"). The full query must be in one text: the query is not split into words. The match ignores case and accents, and it ignores spaces at the two ends of the query. An \"Unassigned\" row has the `when` text `false` and the key text of its default. A group with no match does not show.",
+    "reason": "`KL:395-428` (`RS:228-251`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search: the Escape key, with text in the field\nEscape with no modifier clears the text. The key event stops there: no other handler of the app gets it, so Settings does not close.",
+    "reason": "`KS:143-151` (`P:48-57`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search: the Escape key, with no text in the field\nEscape with no modifier removes focus from the field. The event continues to the other handlers of the app. A held Escape (a repeat event) does not remove focus.",
+    "reason": "`KS:143-151` (`P:51-54`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add keybinding\", outline, with a plus icon\n\"Add keybinding\"\nIt shows the row \"New keybinding\" above the groups (see the file `-new-row`). It is disabled while that row is open.",
+    "reason": "`KS:1706-1714` (`P:177-185`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Icon button with a file icon, outline, last in the toolbar\naria-label \"Open keybindings.jsonc\"\nThe prototype opens no file. It shows the status line SP-KB-14. The build must open the file `keybindings.jsonc` of the Data folder in an editor. The preferred editor of the person: the editor that the person used last, else the first editor that the machine has. When the file does not exist, the daemon makes it with an empty list, then opens it. A failure shows \"Unable to open keybindings file\". The same rule applies to each \"Open\" row of the \"Files\" sections.",
+    "reason": "`KS:1715-1733` (`P:186-201`)\nS\nServes: ST-32, SET-12\nChange (2026-12-18): t3code `settings/KeybindingsSettings.tsx:1563-1583`, `editorPreferences.ts:54-72`. In Cogwork the file holds only the rules of the person, so the new file is empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of the file button, above the button\n\"Open keybindings.jsonc\"\nShows on hover and on keyboard focus.",
+    "reason": "`KS:1715-1733` (`P:200`)\nW\nServes: ST-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line below the toolbar card\n\"Opened keybindings.jsonc\"\nSmall muted text with the role `status`. It shows after the first click on the file button and stays. Each click makes the line again, so a screen reader says it again. It is a stand-in of the prototype: the build shows no such line when the file opens.",
+    "reason": "Cogwork (`P:204-208`)\nS\nServes: ST-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Loading state: two skeleton blocks in place of the groups\nNo words\nEach block is a short bar (the place of a group title) above a tall rounded block (24 rem, then 18 rem). The blocks are hidden from a screen reader. In the prototype they show for the first paint only, because the list renders as a deferred value. The toolbar and the \"New keybinding\" row show during this state.",
+    "reason": "`KS:1460-1473` (`P:65-78`, `:160`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty state of the search: one card in place of the groups\n\"No keybindings match your search.\"\nShows when the search gives no row. Component: `Empty` of `@cogwork/ui`.",
+    "reason": "`KS:1768-1772` (`P:99-109`)\nW\nServes: ST-03, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Layout of the page\nOne column, at most 56 rem wide, in the centre of the main view. The main view scrolls; the sidebar does not. Order: header, the problems banner of the frame (SP-FR-144, SP-D16; when a file has a problem), toolbar, status line, \"New keybinding\" row, groups.",
+    "reason": "Cogwork (`settings-prototype-layout.tsx:295-305`)\nW\nServes: SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-KB-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 1\n\"Navigation\"\nCommands whose id starts with `navigation.`, `sidebar.`, `rightPanel.`, `commandPalette.`, `filePicker.`, `projectSearch.` or `editor.`.",
+    "reason": "`KL:265-317` (`D:225-241`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 2\n\"Threads\"\nPrefixes `thread.`, `chat.`, `pullRequest.`.",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 3\n\"Composer\"\nPrefixes `composer.`, `modelPicker.`.",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 4\n\"Terminal\"\nPrefix `terminal.`.",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 5\n\"Preview & diff\"\nPrefixes `preview.`, `diff.`. It holds one row now (\"Diff: Toggle\").",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 6\n\"Appearance\"\nPrefixes `theme.`, `appearance.`, `themeEditor.`.",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 7\n\"Project scripts\"\nPrefix `script.`: the Project action commands.",
+    "reason": "same\nW\nServes: ST-03, PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group 8\n\"Other\"\nEach other prefix. Now: `threadPanel.`, `usage.`, `view.`, `workspace.`.",
+    "reason": "same\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: the group of a command\nThe group comes from the text before the first `.` of the command id. `threadPanel.toggle` is in \"Other\", and `rightPanel.*` is in \"Navigation\".",
+    "reason": "`KL:265-301` (`D:247-250`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

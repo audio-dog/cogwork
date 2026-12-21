@@ -1,0 +1,196 @@
+[
+  {
+    "id": "PF-01",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The **Project file** is `.cogwork/settings.jsonc` in the Project folder. When the `.cogwork` folder of a Project folder is the Data folder (a person added the home folder), that Project has no Project file.",
+    "reason": "The machine file is `settings.jsonc` in `.cogwork`, and the three files have one form (SET-02). A dot-folder is the more common place in other tools [D]: a convergence. The root file `t3.json` is a borrow. The folder also holds the sparse pattern file. Change (2026-12-17): in a `.json` file, an editor shows an error for a comment unless a `$schema` key loads the schema of Cogwork. A list, such as the keybindings, cannot hold that key, and the Project file is in Git, so its key cannot be a path on one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7821174706",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-02",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork reads the file only from the Project folder. The copy in a worktree folder has no effect, and a change on a branch applies when that branch is in the Project folder. One exception: Git reads the sparse pattern file from the branch that it checks out.",
+    "reason": "t3code [S, `T3ProjectFileLoader.ts`, `TaskFolders.ts`, `WorkspaceFolders.ts`, `GitVcsDriverCore.ts`]. A setting has one value for a Project. The worktree settings are necessary before the worktree exists. The sentence \"in worktree mode, the start is the working folder of the thread\" (PM-36) is the rule for files that a Harness reads, such as Skills.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-03",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The file has no form of its own and no version. Its keys are the Setting definitions that name the Project input Scope. A `$schema` key is permitted and ignored.",
+    "reason": "SET-02, SET-08, SET-16.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-04",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Setting definition names the Project input Scope only when four things are true. (1) The setting is about the code and about how the team works on it. (2) It selects no Harness and no model, and it causes no spending. (3) It gives an agent no more permission. (4) It removes no data.",
+    "reason": "An agent in Auto-accept edits can edit a file in the Project folder with no question, and a pull brings the text of other people. ADR 0050 has part 2. R6. The default Permission mode fails part 3 (SET-21).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-05",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The first build has the fields of `t3.json`: the default mode (Local or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. The key names are for the table of Setting definitions.",
+    "reason": "t3code [S, `packages/contracts/src/t3ProjectFile.ts`]. **The ask bounds the design.** A later setting needs only a change of the Scopes of its definition.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-06",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The cleanup override of a Project (GC-31) is in the app only.",
+    "reason": "PF-04, part 4: a pull must not delete worktree folders. The maintainer gave the same reason for SET-24.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-07",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The linked paths go. A setup action does that work.",
+    "reason": "The maintainer. t3code has no such field [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PF-08",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The ignore of a Repository is one switch for each Repository. The key holds the path of the Repository, relative to the Project folder. The file and the app use the same key, and the value of the app has priority.",
+    "reason": "SET-04: a list in the app would replace the full list of the file, so a later add in the file would not apply. SET-06. This changes the form of PM-20, which had a list.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-09",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An action of the file never runs because the file holds it. A person imports an action from a menu in Settings. The import copies the full action into the list of the person for that Project. The copy has no link to the file: a pull changes no action of the person and turns no action off. **This changes ADR 0050,** where each command is off again when its text changes.",
+    "reason": "The maintainer: copy t3code [S, `ProjectActionsSettings.tsx`, `projectScripts.ts`]. With a link, a pull can turn off the setup action of a Run that has no person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-10",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Project actions are one setting, a list, for the machine and for one Project. The list of the Project replaces the list of the machine. An action has the fields of t3code. Worktree setup is an action that starts when a worktree folder is made (GC-17). **This changes SET-07,** where the Project actions are a field of the Project record.",
+    "reason": "t3code holds them as the setting `defaultProjectScripts` [S, `settings.ts`, `resolveProjectScripts`]. AM-07 says that an agent saves an action with the `settings` Tool. SET-04.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-11",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The custom worktree commands (GI-10) are two keys, `create` and `remove`. Only the Project file can hold them. Each one is off until a person turns it on, and the app shows the exact text. The \"on\" state is for that text: a changed text is off. A command that is off does not run: without `create`, Cogwork makes no worktree folder for that Project, and without `remove`, Cogwork removes the worktrees itself.",
+    "reason": "t3code [S, `LayoutCommandApprovals.ts`, `TaskFolders.ts`]. ADR 0050. **Approval names what it approves.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-12",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The \"on\" state is a row in the Control store: the `ProjectId`, the command, and a SHA-256 of its text. Only the app window writes it: no Tool and no CLI command. A remove of the Project removes its rows.",
+    "reason": "t3code has the table `layout_command_approvals` [S]. It cannot be in a Settings file (ADR 0062). **Enforce at the mechanism.** A new add of a Project is a new trust act (PM-06).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-13",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A setup action and a custom worktree command do not run when an agent below Full access causes the worktree (SP-07). An agent in Full access can add an action to the list of the person with the `settings` Tool (AM-07). An agent cannot turn a custom worktree command on.",
+    "reason": "t3code [S, `TaskFolders.projectCommandsForAgent`, `LayoutCommandApprovalWrites.ts`: \"only a person may give one: nothing an agent can call imports this\"].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-14",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "chat",
+    "words": "After a pull, data applies with no notice, and its row in Settings shows \"Project file\" (SET-10). The import menu in Settings lists each action of the file that the person does not have. A prompt shows the custom worktree commands when a person starts a worktree thread that needs a command that is off, and Settings has a section for the two commands.",
+    "reason": "The maintainer: copy t3code [S, `ProjectActionsSettings.tsx`, `WorktreeLayoutApprovalDialogHost.tsx`, `ProjectWorktreeLayoutSettings.tsx`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PF-15",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Run with no person uses the setup action of the person. With none, no setup runs, and the agent installs by itself in Full access. When the `create` command is off, the Work item waits: the owner is the person, and the reason names the command. It shows in \"Needs you\", and it continues when the person turns the command on. A `remove` command that is off holds no Run back.",
+    "reason": "t3code stops the worktree of a scheduled task [D, `multi-repo-projects.md`], with the text \"nobody has approved as it is written now\" [S, `TaskFolders.ts`]. NW-01, and the rule that Cogwork holds a Run back only when no agent can do the step. This is the one case where this file holds a Run back.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-16",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A bad value, an unknown key, and a file that does not parse follow SET-08 and SET-24. A key that the file cannot hold is ignored, and Settings shows it.",
+    "reason": "One rule for three files. t3code drops the full file for one bad field [S, `T3ProjectFileLoader.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-17",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The daemon never writes the Project file. People and agents edit it as code.",
+    "reason": "ADR 0062: \"the people who commit to the Project\" write it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PF-18",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The limits copy t3code: 50 actions, 4,096 characters for a command, 512 for a path, 1 MiB for the file, and 10 minutes for `create`. A command gets the environment variables of t3code, with the prefix `COGWORK_`.",
+    "reason": "[S, `t3ProjectFile.ts`, `WorkspaceFileSystem.ts`, `TaskFolders.ts`, `projectScripts.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PF-19",
+    "ticket": 1710,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The icon of a Project is the icon that the person set in the app, then the icon path of the file, then an icon that Cogwork finds.",
+    "reason": "t3code [S, `ProjectFaviconResolver.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"],
+    "proof": "module-test"
+  }
+]

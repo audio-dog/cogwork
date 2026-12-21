@@ -1,0 +1,134 @@
+[
+  {
+    "id": "RD-843",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-import-review.ts` | 85 | Reworked | `features/workflows` | WM-05, WM-01 | The marks of the import review. WM-05 keeps the page, for the new fields.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-844",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-parks.ts` | 293 | Deleted | — | TO-06, TO-07, WM-46 | View types and labels of the Parks, the plan steps and the notifications. Replaced by `features/workflows`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-845",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-session-context.ts` | 11 | Reworked | `features/workflows` | WM-21 (inferred) | Context of the Workflow session.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-846",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-session-fixtures.tsx` | 322 | Deleted | — | WM-01, WM-21 (inferred) | Fixtures that mount the old Workflow editor. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-847",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-session.tsx` | 218 | Reworked | `features/workflows` | WM-20, WM-21, DL-08 (inferred) | The Workflow list, the catalog, and the create, switch and delete calls. `needChoices` reads contributions.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-848",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-transfer.ts` | 125 | Deleted | — | WM-05 | The JSON export and import of a Workflow. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-849",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/working-copy-context.ts` | 28 | Deleted | — | WM-21 (inferred) | Contexts of the working copy. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-850",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/working-copy-provider.tsx` | 186 | Deleted | — | WM-21 (inferred) | Provider of the working copy and its save state. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-851",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/working-copy.ts` | 354 | Deleted | — | WM-21 (inferred) | The working copy service: edit, save, publish. Replaced by `features/workflows`: a save sends the whole document.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-852",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workspace-record.ts` | 257 | Reworked | `features/projects` | PM-39, PM-24, GC-10 | The draft of the Workspace record and its update.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-853",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workspace-registration.ts` | 59 | Reworked | `features/projects` | PM-39, PM-05 | The registration draft. It needs a tracker Connection today.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

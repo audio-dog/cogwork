@@ -1,0 +1,239 @@
+[
+  {
+    "id": "SP-TO-141",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A server row has a terminal icon or a globe icon. t3code shows the icon that the server gives, or the icon of its site.",
+    "reason": "No icon source in the prototype. Accepted with the prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-142",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dot of the notes \"Local\", \"Uses headers\" and \"No sign-in\" is muted grey. t3code uses its \"ready\" colour.",
+    "reason": "The look of the prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-143",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dialog form scrolls in a box of 60 % of the window height.",
+    "reason": "`@cogwork/ui` has no dialog panel part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-144",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Add server\", the \"More\" menu and the section \"Found in your agents\" always show. In t3code they need a permission of the connection (`canManage`), and a locked control shows \"Managed by ${organization}.\"",
+    "reason": "Remote and multi-user are out of scope.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-145",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The words \"T3 Code\" are \"Cogwork\" in each text.",
+    "reason": "Product name.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q320",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Replaced by SP-D20.",
+    "reason": "What does a URL server with an OAuth sign-in show while the gateway is Later?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "proof": {
+      "none": "replaced by SP-D20"
+    }
+  },
+  {
+    "id": "SP-Q321",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes: a switch and a reset button (SP-TO-28, SP-TO-32). The source mark is gone: SP-D1.",
+    "reason": "Is a switch on each row the right form for a server that is on or off for a Project?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q322",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No. For a Project, only the switch and its reset work.",
+    "reason": "Can a Project add, edit or remove a server in Settings (MS-02)?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q323",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. The value resolves through the Project file, between the Project value and the machine value (SP-TO-33). A person cannot change it on the page.",
+    "reason": "Can the Project file turn a server on or off?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q325",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"MCP servers apply to all projects. Select All projects to add, edit or remove them.\"",
+    "reason": "Which words does the Project notice use?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q326",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`cogwork` and `cogwork-direct`.",
+    "reason": "Which server names are reserved?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q327",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. The toggle and the four fields show for each URL server (SP-TO-65 to SP-TO-71). SP-TO-127 is the check that stays.",
+    "reason": "Does \"Client registration\" (Manual) stay?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q328",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page lists Cursor as a source with that file. SP-TO-127 is the check that stays.",
+    "reason": "Does Cogwork read `~/.cursor/mcp.json` for the agent \"Cursor\"?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q329",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Other servers\", with the note \"Turned off\".",
+    "reason": "When a turned-off server needs a sign-in, which group holds it?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-153",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A server record is for the machine. \"For one Project\" (MS-02) is its switch: off for the machine, on for that Project. A server that an agent adds from a thread of a Project (MS-10b) is added this way. With \"All projects\" the row shows \"Turned off\"; with the Project selected its switch is on.",
+    "reason": "Can a server exist for one Project only (added by an agent from a thread, MS-10b with MS-02)? If yes, how does this page show it? Change (2026-12-18): SET-06: the record is not a setting, and the switch is a setting for the machine and for a Project. **Complexity is earned by depth:** a second list for each Project gives no new ability. This is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TO-154",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Nowhere in Cogwork. A plugin of a Harness loads from the configuration of that Harness, and its Skills show in the `/` menu. Settings has no row for plugins.",
+    "reason": "Where does a person see or change the plugins of a Harness (MS-05, In)? Change (2026-12-18): t3code: \"Claude plugins and Cursor plugins load from the config of the provider. t3code does not manage them\" (the feature inventory); no plugin UI and no plugin setting in the source. MS-05 In is this behaviour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

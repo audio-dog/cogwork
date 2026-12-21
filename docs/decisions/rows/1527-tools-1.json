@@ -1,0 +1,130 @@
+[
+  {
+    "id": "TO-01",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The test.** For each thing that an agent must do, take the first answer that works: (1) a general tool, which is the shell (`git`, `gh`) or the MCP server of the vendor; (2) a Skill, when the general tool can do it but the agent does not know how; (3) a Cogwork Tool, only when one of three rules is true. **Only Cogwork can do it:** the thing is Cogwork itself. **Only Cogwork knows it:** the Tool needs a fact that one agent cannot see. **Proven hard:** the agent fails from the shell, also with a Skill, and a recorded Run shows it; such a Tool names its evidence and goes when a newer model does not need it.",
+    "reason": "The maintainer: a year ago an agent did better work when the system limited it. Current models do not need that, so a constraint belongs in the system that owns the thing. The guidance of Anthropic says the same [D]. SP-17, SP-18.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "document"
+  },
+  {
+    "id": "TO-02",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Output actions, the Action plan and the Action entries go.** The agent does each write during the Run.\n\n`main` has 23 actions under 29 catalog keys, because the six issue actions exist for GitHub and for Linear [S].\n\n| Action on `main` | What replaces it |\n|---|---|\n| `create-issue`, `comment-issue`, `comment-this-item`, `add-label`, `remove-label`, `close-this-issue` | `gh` on GitHub; the Linear MCP server on Linear |\n| `github.open-pull-request`, `github.push-to-this-pull-request` | `git push` and `gh pr create` |\n| `github.agent-publishes-pull-request` | The stack Tools, with a Skill |\n| `github.comment-on-this-pull-request`, `github.comment-on-named-pull-request`, `github.request-review`, `github.post-review`, `github.draft-review` | `gh` |\n| `slack.send-message`, `slack.reply-in-thread`, `slack.add-reaction`, `slack.draft-reply-in-slack` | The Slack MCP server |\n| `cogwork.notify` | `tell-person` |\n| `cogwork.hand-to-me` | An agent question in the thread, and the Run waits |\n| `cogwork.wait-for-approval`, `cogwork.withdraw-pending-approval` | Nothing (TO-06) |\n| `cogwork.stop` | Nothing: the agent gives the result |\n\nA Workflow that writes to Linear or to Slack marks that MCP server as required (ADR 0054).",
+    "reason": "ADR 0048. The first answer of this grill made each one a Cogwork Tool, and the maintainer rejected it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-03",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**R2 gets a narrower meaning.** The agent must be able to do what the person can do. Where a general tool does it, Cogwork adds no Tool. This applies to SC-11a, SC-11b, GI-24 and the tracker part of IS-07.",
+    "reason": "The reason of R2 is that the chat agent must control the app. `gh` is not the app.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "document"
+  },
+  {
+    "id": "TO-04",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Four decided Tools go.** The relation Tool of ADR 0047 becomes a Skill. The filing Tool of ADR 0047, and the merge Tool and the review Tool of AM-06, go.",
+    "reason": "No Run shows a failure from the shell. The filing Tool existed because the Engine filed the ticket after the Run. `gh pr merge --match-head-commit` does the head check [R, the help text], and the Permission mode then applies to a merge on each Harness.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-05",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The instructions hold what `gh` cannot.** The bundled instructions become more specific: for example, an agent does not post a comment that repeats one that is there.",
+    "reason": "The maintainer. Cogwork cannot make a `gh` command run only once.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "document"
+  },
+  {
+    "id": "TO-06",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Approval of a Workflow goes.** Cogwork respects the Permission mode of an agent step with no exception, also when a Run then asks often. It adds no approval of its own.",
+    "reason": "SP-09, SP-10, SP-12, SP-13, SP-18. With TO-02 a write is a command, and the Harness asks about it. t3code has no step that approves one write [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-07",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Question of a Workflow goes.** The instructions of the Workflow, or the Work item, tell the agent what to decide and what to do; the person configures it. A value that the Workflow needs is a field of the result. The Transition, the Hand-off and the Fan-out go. A chain is the Trigger \"a Run of a Workflow ended\", with a match on fields of the result.",
+    "reason": "With TO-02 the agent does the write that an answer selected on `main`. Change (2026-12-15): The maintainer wants users to have the option to chain agents. This form adds one catalog entry and no rule inside a Run. Factory has a Trigger type for a chain of automations [D]: a **borrow**.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-08",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A thread of a Run is idle, and the agent gave no result:** Cogwork sends a reminder. After 2 reminders the Run ends as failed with the cause \"the agent gave no result\".",
+    "reason": "t3code: `CORRECTIONS = 2`, then the step fails [S]. The guidance of Anthropic: send the specific failure back, and limit the retries [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-09",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Tool that creates, changes, or turns on a Workflow** works only for a thread in Full access that is not in plan mode. Cogwork adds no confirmation.",
+    "reason": "AM-02, SP-01, SP-11. The workflow tool of t3code needs the broadest access [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-10",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An agent can use the thread Tools on each thread of the person,** not only on the threads that it started. The limits of AM-03 stay, and nobody sends to a thread that a Harness started for its own subagent.",
+    "reason": "R2. t3code has the same rule [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-11",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The catalog:** the 24 Tools of the table below.\n\nThe names are working names. The spec gives each Tool its exact input. Rule 1 is \"only Cogwork can do it\", and rule 2 is \"only Cogwork knows it\". No Tool needs rule 3 today.\n\n| Tool | What the agent does with it | | Rule | Feature |\n|---|---|---|---|---|\n| `thread-list` | Lists and searches threads | S | 1 | SH-15 |\n| `thread-read` | Reads a thread: its activity, its last messages, its result | S | 1 | CM-12 |\n| `thread-start` | Starts a thread for a second agent, also in plan mode or as a fork. The agent chooses if it waits for that thread. It refuses a mode broader than its own (AM-03). | S | 1 | SA-02, SA-05, PL-05, TH-27 |\n| `thread-send` | Sends a message to a thread, as a steer or to its queue | S | 1 | row 8 |\n| `thread-stop` | Stops the work of a thread | S | 1 | SA-04, row 13 |\n| `thread-update` | Renames, pins, snoozes, settles, archives; changes the model. Never the Permission mode (AM-03). | C | 1 | TH-34a |\n| `thread-queue` | Edits, removes, reorders, sends now, changes to a steer | C | 1 | TC-17 |\n| `thread-answer` | Answers the agent question of a second thread. Never an approval request (AM-05). | S | 1 | AQ-13 |\n| `thread-move` | Moves its thread into a new worktree | S | 1 | GI-12 |\n| `thread-link` | Links a Work item or a pull request to a thread; watches a pull request | S | 1 | IS-06, SC-09, SC-10 |\n| `mark` | Says \"I wait for this\" or \"this needs the person\", then the turn ends | S | 1 | SA-06b, SA-09, HI-62 |\n| `tell-person` | Shows a message before the turn ends. It replaces _Notify me_. | S | 1 | TL-10 |\n| `show-html` | Shows a page as a reply | S | 1 | BR-10 |\n| `ask-person` | Asks the person a question. Only on Codex and Cursor (HI-48). | S | 1 | AQ-04 |\n| `request-secret` | Asks the person for a secret in a card | S | 1 | SE-01 |\n| `settings` | find (a text gives the Setting definitions that match, each with its value and its source), set, and reset. The Tool also reads and changes the Keybinding rules of the person. Each setting, for the machine or for one Project, but not the default Permission mode. The selected theme is a setting, so this Tool changes it (ST-08). A change needs Full access outside plan mode (AM-02). | S | 1 | ST-31, ST-08 |\n| `mcp-servers` | Lists, adds, changes, removes an MCP server. A change needs Full access outside plan mode. | S | 1 | MS-10a, MS-10b |\n| `workflows` | Lists, reads, creates, changes, turns on or off a Workflow. A schedule is a Workflow. A change needs Full access outside plan mode (TO-09). | S | 1 | AU-14, AU-04 |\n| `runs` | Starts a Run now, lists, reads, stops | S | 1 | AU-14 |\n| `work-items` | Reads Work items as Cogwork knows them: who holds the Claim, why an item waits, its threads | S | 1 | IS-07 |\n| `result` | Gives a value or a failure, and the problems with the environment | A, and a child thread | 1 | AU-17, HI-05, AM-11 |\n| `stack-state` | Reads the stack, its top, who opened each pull request, who holds each branch | S | 2 | ADR 0045 |\n| `publish-pull-request` | Pushes, opens or updates the pull request, and places it in the stack. Below Full access, a push that runs local Git hooks asks first (AQ-07). | S | 2 | ADR 0045 |\n| `restack-pull-request` | Changes the base of a pull request in a stack | S | 2 | ADR 0045 |\n\n**Skills that Cogwork ships:** the procedure for a stack, and the procedure for relations.\n\n**Not in this ticket:** the Project Tools ([Grill: the Project model](https://github.com/audio-dog/cogwork/issues/1708)), the input of `workflows` and `runs` ([Grill: the Workflow model](https://github.com/audio-dog/cogwork/issues/1528)), and the browser Tools (BR-06, Later).\n\nThe `work-items` Tool gets one action that writes: **Start over**, for a thread in Full access outside plan mode (DL-06).",
+    "reason": "Each one passes TO-01. Change (2026-12-15): Rule R2: the agent must be able to control the app. One word for one thing. Change (2026-12-16): the thing is Cogwork itself (TO-01, rule 1), and the person has the same command.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7745841168",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-12",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Cogwork Tool is an Effect value, and the daemon serves all of them from one MCP endpoint on `effect/ai`. The Cursor adapter gives one custom tool for each Cogwork Tool, in each Permission mode (EN-02).** TanStack AI stays the machinery for chat, the adapters, the session, persistence and the client. This changes one line of the map Notes.",
+    "reason": "The tool bridge cannot be the path (facts below). The engine is all Effect. The Tool list can differ for each thread [R]. t3code runs 102 tools on this module [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  }
+]

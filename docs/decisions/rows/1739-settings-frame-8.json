@@ -1,0 +1,257 @@
+[
+  {
+    "id": "SP-FR-218",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The scope of \"Restore machine defaults\". In t3code it resets each machine setting of the app that is not the default, from each page. In the prototype it removes only the keys of General. The build must state which.",
+    "reason": "The prototype has the small form. | `S/SettingsPanels.tsx` (`useSettingsRestore`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-219",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A test that fails when a Setting definition has no place on a page and no mark \"file only\".",
+    "reason": "The prototype shows the list in the notes of the prototype bar. | ADR 0062, \"Search, reset, and the mark for the source\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-220",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Two more fields of a Setting definition: the mark \"no row on a Settings page\", and the mark \"the `settings` Tool cannot change it\".",
+    "reason": "The prototype table has no such field. | ADR 0062, \"One table of Setting definitions\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-221",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A schema for the value of each definition (a list setting: SP-FR-268). The prototype has only four control kinds (a boolean, one of a list, a whole number or `null`, a text). The pages hold lists and objects in local state (snooze presets, the layout of a sidebar row, the items of the thread details, the themes).",
+    "reason": "The four kinds were sufficient for the frame. | ADR 0062; `settings-pages-catalog-definitions-2.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-222",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Hidden search words for each definition. 75 of the 92 definitions have them.",
+    "reason": "Not complete. | `S/settingsSearch.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-223",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A jump to a target that the page does not show for the selected level (for example a row of one Project while the machine is selected). In the prototype nothing moves, and the `jump` param stays until a target with that id shows later. The build must remove the jump, or select what the target needs.",
+    "reason": "The prototype removes the jump only when the target shows. | `S/settingsLayout.tsx`, `S/SettingsScopeNotice.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-224",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A second scroll after an \"Advanced\" fold opened, so the row is in the middle when the fold has its full height.",
+    "reason": "Polish. | `S/AdvancedSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-225",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The text control: Enter writes the text. A limit on the length, and a rule for each text that has one.",
+    "reason": "The prototype writes on blur only and checks nothing. | Cogwork; `S/BranchNamingSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-226",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The number control: a visible error or a correction that the person sees, for a number outside the range or an empty field. The prototype clamps with no sign, and an empty field becomes the minimum.",
+    "reason": "Plain number field. | `S/StorageSettings.tsx` (`RetentionControl` holds a draft)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-227",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The unit of a number control in the singular for each unit. The prototype has the fixed word \"day\".",
+    "reason": "Only \"days\" exists. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-228",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The place that \"Back to app\" and Escape go to: the thread and the view that were open before Settings.",
+    "reason": "The prototype always goes to the chat home (`/layout-prototype`). | SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-229",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The other ways to open Settings: an App command with a keybinding, an item of the application menu, and a link from the app to one page or one row (the `page` and `jump` of the route).",
+    "reason": "The prototype has only the gear icon. | ADR 0062, \"App commands and keybindings\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-230",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The shared sidebar width without the space of the right panel. The width hook keeps space for the right panel of the chat when its store says \"open\". Settings has no right panel, so the limit must not use it.",
+    "reason": "The prototype uses the chat hook with no change. | `sidebar-resize.tsx` (`useSidebarWidth`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-231",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The scroll position and the local state of a page (an open \"Advanced\" fold) when the Project selection changes. The prototype makes the page content new, so the folds close.",
+    "reason": "A short way to reset fixture state. | page-registry (`key`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-232",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project picker with real Project records: no Project (only the machine item), many Projects (a menu that scrolls), a Project that is removed while it is selected.",
+    "reason": "Three fixture Projects. | `S/SettingsScopeSentence.tsx`, `S/useSettingsProjectGroups.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-233",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem states with no fixture: a Settings file of a Project in the Data folder that does not parse (the code path exists, no fixture uses it); a file that Cogwork cannot read; a parse error with no line.",
+    "reason": "The fixtures break only the machine file and one Project file. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-234",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The place of the focus when Settings opens and when it closes.",
+    "reason": "The prototype sets none. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

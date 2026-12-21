@@ -1,0 +1,148 @@
+[
+  {
+    "id": "HA-22",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One fallback model, as a setting for the machine only. It is usable when its account is on for the Project, is ready, and has usage.",
+    "reason": "The maintainer: copy t3code. In t3code a project cannot replace it [S, `ProjectSettingsOverrides`]; the audit said that it can, and that was wrong.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-23",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A new chat thread uses the fallback model when the default has no usage left and the person chose no model. The composer shows the banner of t3code, with \"Use (default model)\".",
+    "reason": "D4. t3code `resolveNewThreadModelSelection` and `ComposerUsageLimits.tsx` [S]. The person sees the model before the send (R6).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-24",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A chat thread that stops at a limit shows the banner of t3code with \"Resume at reset\" and \"Snooze until reset\". The settings \"Resume after usage limits\" and \"Snooze until limits reset\" are for the machine and are off by default.",
+    "reason": "TC-14, R1, R6. t3code [S, `UsageLimitRecoveryBanner.tsx`, `UsageLimitRecoveryWorker.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-25",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "chat",
+    "words": "\"Continue on (model)\" shows when the fallback model is usable, and it names the model and the account. It changes the model of the thread and sends a continuation message. The thread stays on that model: nothing changes it back at the reset. While background work runs and the change needs a new process, the action is disabled with the cause.",
+    "reason": "D4: more than t3code, which does not have it [S]. Row 17: in the chat the person chooses. PO-04. The row of PH-60 and the line of PH-61 apply when the Harness changes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-26",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A turn that starts with no action of the person (a wake turn, or the continuation after a restart) never changes the model. The thread shows the banner and waits.",
+    "reason": "Row 17, HI-06.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-27",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A usage limit is a problem of a shared thing, and the reset time is its end. A Run does not start on an account with no usage left: its item waits with the reason and the reset time, and the Run starts at the reset. No Park, no entry in \"Needs you\", no notification. This is a fifth case of NW-06.",
+    "reason": "NW-04. t3code starts the task and lets it fail [S]; in Cogwork that makes a Park for each Run, which is the case that NW-04 removed.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-28",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "afk",
+    "words": "For a Run that stops at a limit in the middle, \"Resume after usage limits\" decides. On: the Run waits and continues at the reset; the wait is not one of the 3 continuations (WM-42) and is not in the 2 hours (WM-44). Off, or no reset time: the Run ends as failed with the cause \"usage limit\", and the Park has \"Try again\". This adds a cause to WM-41. \"No reset time\" means \"no reset time after the check that follows the stop\". Cogwork does not read a reset time from the text of an error. \"The Run waits and continues at the reset\" is work of Cogwork: a time and a continuation message. Cogwork does not set `CLAUDE_CODE_RETRY_WATCHDOG`.",
+    "reason": "The maintainer: copy t3code, where one setting serves each thread [S]. An agent recommended a continuation with no setting; the maintainer selected the setting. A usage limit is not a result of the agent, so the retry time of WM-43 does not apply. Change (2026-12-17): A limit stop gives a reset time on Claude Code **[R]**, sometimes on Codex, and never on Cursor **[S]**. The read gives one for a window of Codex and of Cursor. With no change, a Run on Cursor always ends as failed. The Codex text is in the local time of the process **[S]**. Change (2026-12-17): **This answers the \"Not verified\" point: Claude Code does not hold a turn at a limit.** The turn fails in 0.4 s to 1.2 s with cost 0 **[R]**. Codex and the Cursor SDK do not retry a usage limit **[S]**. The user document of t3code is not correct for an SDK session.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-29",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "afk",
+    "words": "One switch, \"Runs use the fallback model\", off by default: a setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority. A Workflow names no fallback model of its own.",
+    "reason": "D4, PH-04, WM-28. t3code has no switch: a workflow step with no model uses the fallback model [S]. **The ask bounds the design.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-30",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "afk",
+    "words": "With the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread. HA-27 and HA-28 apply only when the fallback model is not usable. The Run stays on the fallback model to its end, and the next Run uses its own model again.",
+    "reason": "One switch for one choice of the person: \"spend on the second model with no person there\". This answers the open point of WM-42.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-31",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A thread that an agent starts follows the system of its first thread. Below a chat thread nothing changes the model, and the Tool gives the limit and the reset time as data. Below a Run, the switch of the Run applies.",
+    "reason": "AM-08: such work is the choice of the person who started the first agent. TO-40.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-32",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each thread that changes model gets one line in the timeline, with the cause and the reset time: \"Changed to GPT-5.2 on Codex. Claude · Work has no usage left until 14:05.\" The row of a Run shows the model that the Run used. No notification.",
+    "reason": "TL-7. PH-61 gives the line of the handoff when the Harness changes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-33",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The `fallbackModel` setting of Claude Code is a different thing. Cogwork does not set it.",
+    "reason": "It is for a model that the API rejects [D]. SP-05.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-A1",
+    "ticket": 1711,
+    "kind": "inference",
+    "system": "shared",
+    "words": "On `main`, Ramp Router is a second Harness runner, `claude-ramp-router`. A Harness account with environment variables can replace it, as t3code does for OpenRouter [D]. **The second Claude Code runner, `claude-ramp-router`, goes.** A Harness account with environment variables replaces it, so Claude Code through Ramp Router stays possible.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
+    ],
+    "proof": {
+      "none": "inference; DL-17 holds the answer"
+    }
+  },
+  {
+    "id": "HA-A2",
+    "ticket": 1711,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A Project cannot replace \"Resume after usage limits\" and \"Snooze until limits reset\", because a t3code project cannot (SET-19).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  }
+]

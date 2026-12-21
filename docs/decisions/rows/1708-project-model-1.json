@@ -1,0 +1,313 @@
+[
+  {
+    "id": "PM-01",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Project has a minted `ProjectId`** (UUID v7). The path of the Project folder finds the Project again; it is never the identity. `WorkspaceId` goes.",
+    "reason": "ADR 0013. `WorkspaceId` is a UUID v7 today [S, `packages/engine/src/registry.ts`]. t3code uses a random UUID [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-02",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Repository has no minted id.** In a Project its identity is its path: relative to the Project folder, or absolute for an External folder. On the host its identity is `owner/repository`, which Cogwork reads from the remote each time.",
+    "reason": "**Name the authority; derive the rest**: the disk is the authority. t3code uses the path [S, `ProjectTrackedFolder`, `repositoryPath`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-03",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork stores only what a person said:** the External folders and the ignored paths. It reads the Repositories from the disk on demand and at an interval. It has no file watcher.",
+    "reason": "t3code reads the disk on each list call, with a sync each 30 s [S, `WorkspaceFolders.ts`, `ProjectService.syncFolders`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-04",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A thread, a Run, a setting and a Workflow name a Project by its `ProjectId`. With no Project, they have no value there. The code that makes a `WorkspaceId` from a Workflow id goes.",
+    "reason": "CM-41. Today a Run with no Workspace gets a false id [S, `trigger-observation-admission.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-05",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An add needs only a folder** (PJ-01). A Project holds no GitHub Connection. The folder does not have to be a Repository. Cogwork refuses a folder that is a Project already, and a worktree folder that Cogwork made.",
+    "reason": "t3code [S, `ProjectService`]. Today `register` wants the tracker first [S]. Change (2026-12-15): the maintainer chose the system of t3code, because it is simpler. t3code has one credential for each host of the machine and no account for one project (read in source, `packages/source-control-github/src/server/GitHubCredentials.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7747674889"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-06",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The add is the only trust act, and Cogwork asks nothing more.** After it, an agent can work in the folder. Each command of the settings file and each MCP server of the folder stays an offer.",
+    "reason": "The maintainer. t3code has no trust prompt and no trust state [S]. ADR 0050, ADR 0013, SP-05.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-07",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Two Projects can hold the same Repository.** A person can add `~/sites` and also `~/sites/cogwork`.",
+    "reason": "The maintainer. t3code refuses only the same folder a second time [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-08",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "chat",
+    "words": "New, clone and publish (PJ-02 to PJ-04) each end with the add of PM-05.",
+    "reason": "One path to a Project.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PM-09",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When the folder of a Project is missing, the Project stays and shows the problem. The person selects the new folder, and the `ProjectId` does not change.",
+    "reason": "PM-01. ADR 0059 holds a Run back for a folder that is missing.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PM-10",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Project folder that is inside a Repository, and is not its root, gets no worktree. Cogwork names the root. In a Project with no Repository (PM-21), and in a Project folder that is inside a Repository (PM-10), a thread has Local mode only, and a Run works in the Project folder.",
+    "reason": "t3code [D, `project-settings.md`].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-11",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A rename (PJ-14) changes the name only.",
+    "reason": "t3code: the title is a field of the record [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-12",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A remove (PJ-13) deletes the Project record and its threads, after a confirmation. It takes the Project out of each Workflow that lists it. It never deletes files.",
+    "reason": "t3code [S, `ProjectService.delete`]. The Workflow part is PM-A2.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-13",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Such a thread has no `ProjectId`, and Cogwork has no hidden Project.** The thread works in a **Scratch folder**: `scratch/<date>-<words>-<id>` in the Data folder (TH-02).",
+    "reason": "CM-41. t3code uses one hidden project \"No project\" [S, `ManagedProjectFolders.ts`]; that puts a special case in each reader of a Project.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-14",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "chat",
+    "words": "\"Turn into Project\" (TH-03) registers the Scratch folder where it is, and the thread gets that Project.",
+    "reason": "t3code [D, `thread-sidebar.md`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PM-15",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Run with no Project works in a Scratch folder also.",
+    "reason": "Today such a Run gets a temporary checkout [S, `run-preparation.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-16",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A thread with no Project is not available when the Data folder is inside a Repository.",
+    "reason": "t3code [S, `ScratchUnavailableError`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-17",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Discovery copies t3code.** A Repository is: the Project folder when it has `.git`; each child folder that has its own Git history; and one level more inside a child that is not a Repository. Cogwork skips dot folders, `node_modules`, worktrees and submodules.",
+    "reason": "[S, `WorkspaceFolders.ts`, `scanFolders`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-18",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The limit is 128 Repositories. A submodule is not a Repository of its own: it comes with the worktree of its parent. A `.code-workspace` file gives suggestions for External folders.",
+    "reason": "[S, `PROJECT_TRACKED_FOLDERS_MAX`, `TaskFolders.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-19",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An External folder** is a Repository outside the Project folder that a person added. Cogwork stores it for the machine. It cannot be inside the Project folder. A remove never deletes files.",
+    "reason": "[S, `ProjectService.normalizeTrackedFolders`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-20",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The ignore of a Repository is one switch for each Repository, not a list. The key holds the path of the Repository, relative to the Project folder. The Project file and the app use the same key, and the value of the app has priority. So a person can also remove, for one machine, an ignore that the file sets. An ignored Repository is in no picker, gets no worktree, and starts no Run. Its files stay in the folder, so an agent can read them.",
+    "reason": "The maintainer. t3code has only the file field [S]. In Cogwork an ignored Repository starts no Run, so a person needs a switch for one machine. Change (2026-12-16): nothing merges across the sources of a setting (SET-04), so a list in the app would replace the full list of the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "PM-21",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "In a Project with no Repository, a thread works in the Project folder, with no worktree. In a Project with no Repository (PM-21), and in a Project folder that is inside a Repository (PM-10), a thread has Local mode only, and a Run works in the Project folder.",
+    "reason": "t3code [S, `ScheduledTaskService.ts`].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-22",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Project has zero or one Issue tracker.** A Project with none is for the chat only. A person with two trackers makes two Projects.",
+    "reason": "The maintainer. It confirms A6 of the feature decisions.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-23",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A GitHub tracker reads the issues of each Repository of the Project that is not ignored. A Linear tracker binds its teams to the Project.",
+    "reason": "The maintainer. t3code binds Linear teams to a project [D, `source-control.md`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-24",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Pull requests come from the remote of each Repository.** A Project holds no GitHub Connection. The GitHub credential is for the machine, as in t3code.",
+    "reason": "The maintainer. Today Cogwork reads one `owner/repository` from the remote [S, `registry-loading.ts`]. Change (2026-12-15): the maintainer chose the system of t3code, because it is simpler. t3code has one credential for each host of the machine and no account for one project (read in source, `packages/source-control-github/src/server/GitHubCredentials.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7747674889"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-25",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The nearest Project owns a Work item that names a Repository** (a GitHub issue or a pull request). Only the Projects that observe the Repository count. A Project that holds the Repository in its folder is nearer than one that has it as an External folder. Then the deepest folder wins, and then the Project that was added first.",
+    "reason": "The maintainer (the rule). The pattern of `.gitignore` and `AGENTS.md`. Without \"that observe\", a chat-only Project would hide the issues from the Project around it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-26",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Work item that names no Repository belongs to the Project whose tracker gave it, or to the Project that the agent chose. **A Work item that names no Repository, and that two Projects of the selection give** (two Projects with the same Linear team): the Project that was added first owns it. The other shows \"does not match: Project P owns this item\".",
+    "reason": "As today for a Granola or Slack item [D, **Workspace selection**]. Change (2026-12-15): The last rule of PM-25, used again. No second rule.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-27",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Workspace selection** becomes **Project selection**: each Project, or a list.",
+    "reason": "A rename.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "document"
+  },
+  {
+    "id": "PM-28",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The person chooses the mode of each thread: Local or New worktree (GI-01). In Local, the thread works in the Project folder, and there is no worktree. In New worktree, the person selects the Repositories that get a worktree, and can add one later (GI-11).",
+    "reason": "t3code [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PM-29",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Run works in a Project, not in one Repository. It makes a worktree by default.** No person chooses. `works-in: project` selects the Project folder: no worktree, and no Worktree setup.",
+    "reason": "The maintainer: the chat and the AFK system are two systems. Do not give a Run the default of the chat. Change (2026-12-15): Triage only reads, and each worktree has a setup cost.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  }
+]

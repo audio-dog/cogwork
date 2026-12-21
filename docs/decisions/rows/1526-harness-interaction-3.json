@@ -1,0 +1,148 @@
+[
+  {
+    "id": "HI-60",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Background work** is work that an agent starts in a turn and that continues after the turn. Kinds: Subagent, command, Monitor. Each adapter maps its events into one list: Claude `task_started` and `task_notification` [S, R for a Bash call]; Codex the items that still run at the end of a turn [R]; Cursor the background shell events [S]. **Claude: the list is the `task_*` frames and `background_tasks_changed`.** `backgroundTasks()` does not give the list: it moves the tool call that runs to the background. **Cursor: the events come only from a patch of `@cursor/sdk`**, which the maintainer accepted (BG-01).",
+    "reason": "A convergence: four adapters of t3code map into one contract [S]. Change (2026-12-16): The published `@cursor/sdk` stops each background shell at the end of the run and gives no event [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7812879369"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HI-61",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**What holds a session.** A Subagent always. A command or a Monitor only when the agent marks it.",
+    "reason": "t3code [S]. A dev server does not end.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HI-62",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The mark Tool does not block.** The agent marks an item as \"I wait for this\" or as \"this needs the person\" (SA-09), then it ends its turn. **Codex gets the mark Tool.** The id is the `session_id` of `exec_command`.",
+    "reason": "t3code [S]. A tool call that stays open meets the time limit of the Harness for a tool call. Change (2026-12-16): An id matched in each run, in Full access and in Supervised [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7812879369"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HI-63",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The wake turn.** Claude Code starts it itself, and the adapter gives it to the session. For Codex and Cursor, Cogwork sends the report as a message. A wake turn goes after a turn that runs. It does not start after a Stop. **The module starts the wake turn in the session with `session.send` as a follow-up, with an input id that the module makes.**",
+    "reason": "t3code [S]. Change (2026-12-16): No public event of `@tanstack/ai-harness` says that a turn is a wake turn; `note(text, { wake: true })` writes the report two times and returns no id [R, S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7812879369"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HI-64",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**A message of the person while only background work runs** starts a turn immediately. The background work continues.",
+    "reason": "t3code [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-65",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**\"The Harness process ended\" is one event in the log, with its reason.** Lost background work (HI-65), a request that cannot be answered (HI-47), and an \"Always allow this session\" answer that is gone are derived from it. The chat then follows HI-06. **Background work keeps its Harness process with no time limit from Cogwork.** It ends at its own end, at a Stop, at settle, archive or delete, and at a daemon stop. **\"Lost\" is true only when the owner of the process stops the OS processes.**",
+    "reason": "t3code [S]. Change (2026-12-15): t3code keeps a process with no limit while background work would end with it; the 4 hours apply only to a hold that the work would survive (read in source, `ProviderSessionManager.ts` 1891–1914). Change (2026-12-16): After `SIGKILL` of the Harness process, the commands of the agent continue on each Harness [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7745586351",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7812879369"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HI-A1",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "chat",
+    "words": "The default for a message during a turn is steer. The setting and the key for the opposite are in (TC-04). A slash command during a turn is queued.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-A2",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "chat",
+    "words": "HI-64: a message while only background work runs starts a turn immediately.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-A3",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "chat",
+    "words": "HI-45: a message typed while an approval request waits declines it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-A4",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "chat",
+    "words": "HI-51: a message of the person ends plan mode.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-A5",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A steer with a file on Cursor stops the turn and starts it again with the message.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HI-A6",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "chat",
+    "words": "HI-31: force stop after 10 seconds.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HI-A7",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "shared",
+    "words": "HI-43: no answer that writes a lasting rule.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HI-A8",
+    "ticket": 1526,
+    "kind": "inference",
+    "system": "shared",
+    "words": "HI-26 and HI-63: only the person releases a held queue, and no wake turn starts after a Stop.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008"],
+    "proof": "module-test"
+  }
+]

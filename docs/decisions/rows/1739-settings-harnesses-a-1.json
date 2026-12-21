@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-HA-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the rows\nFor each Harness in the order Codex, Claude, Cursor: the first account, then the other accounts of that Harness in the order in which a person added them.",
+    "reason": "`PSP` (accounts)\nW\nServes: PS-05, HA-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "List row\nMinimum height 4.5rem. From left to right: the icon, the text block, the reset button (when it applies), the switch. A selected row has a background of 6 % of the text colour. A row that is not selected gets a light muted background on hover.",
+    "reason": "`PIC` (list)\nW\nServes: PS-01, PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Click area of the row\naria-label \"Select {name}\"\nThe full row is one button below the other controls. It has `aria-pressed` for the selection. A click selects the account and shows it in the editor. Keyboard focus shows a ring inside the row. The advisory icon, the reset button and the switch stay their own click targets.",
+    "reason": "`PIC` (list)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Harness icon\nThe mark of the Harness (OpenAI for Codex, Claude, Cursor), 1rem in a box of 1.25rem.",
+    "reason": "`PIC` (list)\nW\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Accent colour dot on the icon\nShows when the account has an accent colour. A dot of 0.5rem at the bottom right of the icon, with a ring in the background colour.",
+    "reason": "`PIC` (list)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Name\n\"{name}\". Fixture: \"Codex\", \"Claude\", \"Claude · Work\", \"Cursor\"\nMedium weight, 0.875rem. One line, cut with \"…\".",
+    "reason": "`PIC`; the form with \" · \" is Cogwork (list, accounts)\nW\nServes: PS-05, HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Version, after the name\n\"v{version}\". Fixture: \"v0.178.0\", \"v2.1.347\"\nCode style, muted, maximum width 6rem, cut with \"…\". It does not show when no version is known (Cursor has none). A new account of Claude or Codex shows the version of the first account of the Harness.",
+    "reason": "`PIC` (list)\nW\nServes: PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Version advisory icon, after the version\nSee the section \"Version advisory\"\nShows only when an update is available.",
+    "reason": "`PIC` (list)\nW\nServes: PS-07, PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: the form\n\"{headline}\", or \"{headline} · {detail}\"\nBelow the name. 0.75rem, muted. At most two lines, and a long word can break. The region is `aria-live=\"polite\"`. A dot of 0.375rem shows before the text only for a warning (yellow) or an error (red). The detail shows only for a warning or an error. The first state that applies in the order of the next five rows is the one that shows.",
+    "reason": "`PIC`, `PST` (list, accounts)\nW\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: the account is off\n\"Disabled\"\nNo dot. It applies when the switch is off for the selected level, before each other state.",
+    "reason": "`PIC`, `PST` (accounts)\nW\nServes: PS-01, PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: the CLI is not installed\n\"Not installed · CLI not detected on PATH.\"\nRed dot.",
+    "reason": "`PST` (\"Not found\") (accounts)\nS: no fixture has this state.\nServes: PS-01, HA-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: no sign-in and no key\n\"Signed out\"\nYellow dot. No detail.",
+    "reason": "`PST` (\"Not authenticated\") (accounts)\nW\nServes: PS-01, HA-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: a pasted Cursor key and no browser sign-in\n\"Authenticated · API key\"\nNo dot.",
+    "reason": "`PST` (accounts)\nW\nServes: PS-01, HA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line: signed in\n\"Authenticated · {plan}\". Fixture plans: \"ChatGPT Pro\" (Codex), \"Claude Max\" (Claude), \"Cursor Pro\" (Cursor)\nNo dot. The plan is the name that the Harness reports for the sign-in.",
+    "reason": "`PST` (accounts, data)\nW; the plan names are fixture text.\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Expiry line (HA-14)\n\"Sign-in expires on {day} {month}\". Fixture: \"Sign-in expires on 22 Dec\"\nA third line, in the warning colour, with a yellow dot. It shows when the account is on, is signed in, and the end date of the sign-in is 7 days away or less. The date has the day number and the short month name. The list line has no button: \"Sign in again\" is in the row \"Status\" of the editor.",
+    "reason": "Cogwork (additions, accounts)\nW\nServes: HA-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Usage line (HA-18)\n\"No usage left until {time}\", or \"No usage left\" when no reset time is known. With more than one group of models: \"{models}: No usage left until {time}\". Fixture: \"No usage left until 14:05\"; \"Claude Opus 4.5: No usage left until Mon 09:00\"\nA line after the expiry line, muted. It shows only when the account is on and one or more groups of models have no usage left. One line for each such group. \"Has usage\" and \"Not known\" never show in the list. It does not show when \"Usage access\" is off or the account is signed out.",
+    "reason": "Cogwork (additions, accounts)\nS: fixture data. The build must read the limits (HA-16, HA-17).\nServes: HA-18, HA-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Opacity of a row that is off\nThe icon and the text block have 60 % opacity when the account is off and the row is not selected. On hover of the row they have 100 %. The switch and the reset button keep 100 %.",
+    "reason": "`PIC` (list)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Last entry of the list\n\"Add account\"\nA ghost button with a plus icon, full width, text at the left, in a box with 0.5rem padding. It is in the scroll area, after the last account. It opens the dialog \"Add account\".",
+    "reason": "`PSP` (\"Add provider\") (page)\nW\nServes: PS-05, HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-35",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch at the right of each list row\naria-label \"Enable {name}\"\nDefault on. With \"All projects\" selected, it shows and writes the value of the machine. With a Project selected, it shows the value that applies to that Project (the Project value, or else the machine value, or else the default), and a change writes the Project value of the person.",
+    "reason": "`PIC` (list, data)\nW\nServes: PS-05, SET-06, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-36",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What an account that is off changes on the page\nThe status line is \"Disabled\". The expiry line and the usage line of the list hide. The row \"Status\" of the editor shows \"Disabled\" and not the email. \"Sign in again\" and the start button of the sign-in are disabled. The row \"Usage\", the update button, \"Sign out\" and each record field stay usable.",
+    "reason": "`PIC` (list, editor, sign-in)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-37",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button, left of the switch (SP-FR-109 to SP-FR-113)\naria-label \"Reset {name} enablement to default\". Tooltip \"Reset to default\" (\"All projects\") or \"Reset to inherited value\" (a Project)\nA small ghost icon button (1.25rem, a \"go back\" arrow). It shows only when the selected level holds a value of its own for the key. A click removes that value, and the row gets focus.",
+    "reason": "`PIC` (list, frame)\nW\nServes: PS-05, SET-06, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-38",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What a Project shows, with no source mark (SP-D1, SP-FR-201)\nNo icon, no tooltip and no popover says where the value comes from. A person sees that a Project has its own value only because the reset button shows. A value that comes from the machine looks the same as the default. Fixture: with \"docs-site\" selected, Cursor is off and has the reset button.",
+    "reason": "Cogwork; t3code has a marker \"Overridden for this project\" (list)\nW\nServes: SP-D1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-39",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only switch (SP-FR-116, SP-FR-117, SP-FR-119)\nTooltip \"{path} does not parse. Repair the file to change this setting.\"\nWhen the settings file of the selected level does not parse: the switch has 50 % opacity and takes no input. A wrapper takes keyboard focus and shows the tooltip. The reset button hides.",
+    "reason": "Cogwork (frame, list)\nW\nServes: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-40",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of an account that a person added in the prototype\naria-label \"Enable {name}\"\nIt has page state only: no Project value, no reset button. This is a limit of the prototype. In the build, the switch of each account is the setting above.",
+    "reason": "Cogwork (list)\nS\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Advisory icon button\naria-label \"Update available, view details\"; tooltip \"Update available\"\nA small ghost icon button with an \"arrow up in a circle\" icon (0.875rem). In the list it is 1.25rem. A click opens the popover and does not select the row. The tooltip is above.",
+    "reason": "`PIC` (list)\nW\nServes: PS-07, PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

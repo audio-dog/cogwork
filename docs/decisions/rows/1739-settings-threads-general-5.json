@@ -1,0 +1,425 @@
+[
+  {
+    "id": "SP-TH-74",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text area of SP-TH-73\nPlaceholder: \"Keep titles to a few words. Lead with the main subject.\" Aria label: \"Thread title instructions\".\nFour rows high, 2xl wide at most. It saves when the focus leaves it, with the spaces at the two ends removed, and only when the text changed. Enter makes a new line and does not save. It has no limit of length (SP-TH-136).",
+    "reason": "as SP-TH-73 | same | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-auto-settle-text-generation-sp-th-74-to-sp-th-77.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-75",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text area of SP-TH-73 when the row is read-only (the file does not parse)\nThe text area does not react and has 50% opacity. It has no tooltip, because the row has no control at the right (SP-FR-118).",
+    "reason": "as SP-TH-73 | Cogwork (row) | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-auto-settle-text-generation-sp-th-74-to-sp-th-77.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-76",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Response streaming\" (in \"Advanced\")\nTitle: \"Response streaming\". Description, value \"Show finished paragraphs\": \"Each paragraph or code block appears as soon as it is complete.\" Value \"Wait for the full response\": \"Text appears once the agent finishes its turn.\"\nThe description changes with the value (SP-FR-94).",
+    "reason": "`threads.responseStreaming`, default `paragraph`, `machine+Project` | `S/SettingsPanels.tsx:2329-2380`, `:148-154` (threads-data) | W | Serves: ST-28",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-auto-settle-text-generation-sp-th-74-to-sp-th-77.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-77",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of SP-TH-76\nAria label: \"Response streaming\". Options: \"Wait for the full response\" (`turn`), \"Show finished paragraphs\" (`paragraph`).\nA small select, 224 px wide (full width when the window is narrow) (SP-FR-98, SP-FR-100). Plain one-line options.",
+    "reason": "as SP-TH-76 | same (row) | W | Serves: ST-28",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-auto-settle-text-generation-sp-th-74-to-sp-th-77.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-Q205",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The four t3code labels, each with its icon and description (SP-D7): \"Supervised\", \"Auto-accept edits\", \"Auto\", \"Full access\". #1689 decides how the modes work.",
+    "reason": "What are the labels of the four Permission modes?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q206",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Nothing shows on the row.",
+    "reason": "ST-31 says the agent cannot change \"Permissions\". Does the row show this?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q208",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes.",
+    "reason": "Does \"Workspace\" have a reset button at the Project level?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-118",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. Each other setting that a Project can override has the scope `machine+Project`. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16).",
+    "reason": "Which keys of this page can the Project file hold, other than \"Workspace\"? Change (2026-12-18): PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\" The prototype accepts more keys, and its fixtures for \"Start from remote\" and the branch naming in a Project file are wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q209",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Menus offer only Custom…\". The \"Menu now\" line of a list with options always ends with \"Indefinitely\". The two texts do not agree: see SP-TH-99.",
+    "reason": "Which text shows for an empty snooze list?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-102",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project file can hold only the keys that a decision permits. PF-05: the first build has the fields of `t3.json`, so of this page only \"Workspace\" (`threads.workspace`). PF-04 refuses a key that selects a model or a Harness, causes spending, or gives an agent more permission: the model keys, the effort keys and \"Permissions\". The prototype code accepts each key that a Project can override, but not \"Permissions\". The build must set the Scopes in each Setting definition: each other key of this page in a Project file gets the problem of SP-FR-134.",
+    "reason": "The prototype has one rule for all keys. | ADR 0062, \"One table of Setting definitions\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-103",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A loading state for the page while the settings and the Harness accounts load (SP-FR-216).",
+    "reason": "The prototype has all values at once.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-104",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Continue threads after restarts\" is on the Threads page, in a new section \"Restarts\". In t3code it is on the Maintenance page.",
+    "reason": "Cogwork has no Maintenance page. A Project can override the row, and its neighbours in \"Usage limits\" are for the machine only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-105",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The description of \"Continue threads after restarts\" does not end with \"on the selected environments\".",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-106",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Fallback model\" is in \"Usage limits\", as the first row. In t3code it is in \"New threads\".",
+    "reason": "The maintainer: the settings for usage limits are together.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-107",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row for the machine only stays visible and is read-only when a Project is selected, with a tooltip (SP-TH-3). t3code hides \"Fallback model\" in that case. The section \"Snooze\" still hides, as in t3code.",
+    "reason": "\"Runs use the fallback model\" is a Project setting and needs the fallback row as context.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-108",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Runs use the fallback model\" is a new row.",
+    "reason": "HA-29. t3code has no Runs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-109",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row shows no mark for the source of its value. With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title. No other source has a text: a default and a machine value show nothing, and a value of the Project in the app shows its reset button.",
+    "reason": "SP-D1 (SP-FR-201, SP-FR-241) Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-110",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The model rows use the model picker of the Cogwork chat composer, and the effort is a setting of its own.",
+    "reason": "SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-111",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The model picker has no item for \"Automatic\" or \"None\". The reset button of the row gives that value.",
+    "reason": "The picker lists real models only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-112",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Workspace\" has a reset button when a Project is selected. t3code has none there.",
+    "reason": "Each row of the frame has a reset button.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-113",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The text \"t3.json\" in \"Workspace\" is \"Project file\".",
+    "reason": "The Cogwork name.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-114",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Text generation model\" does not have the sentence \"Text generators from Providers also appear here.\"",
+    "reason": "MO-11b is Out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-115",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section \"Auto-settle\" always shows, and \"Keep threads with a PR\" has no server condition.",
+    "reason": "Cogwork has one machine and one daemon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-116",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Auto-settle inactive threads\" and \"Days of inactivity before auto-settle\" are two rows on one key, and the days row has no reset button of its own.",
+    "reason": "One key holds \"off\" or the number of days.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-TH-117",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No row shows \"Mixed\".",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q200",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A section \"Restarts\" between \"Usage limits\" and \"Auto-settle\".",
+    "reason": "Where is \"Continue threads after restarts\", and what is the title of its section?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q201",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Runs use the fallback model\" / \"Start a Run on the fallback model when the model of the Run is out of usage.\"",
+    "reason": "What are the title and the text of the HA-29 switch?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q202",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "It shows, read-only, with the tooltip \"Saved on this machine. Select All projects to change it.\" (the words of SP-D15)",
+    "reason": "Does \"Fallback model\" show or hide when a Project is selected?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q203",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Fallback model, Runs use the fallback model, Resume after usage limits, Snooze until limits reset.",
+    "reason": "Is the order in \"Usage limits\" correct?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-102-to-sp-q203.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "RD-1443",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`issue-tracker-router.ts` | 42 | Reworked | `issue-tracker` | CS-12, TO-02 (inferred) | `route` stays for the reads. The composition root builds the two vendor adapters.",
+    "reason": "`issue-tracker`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1444",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`source-control.ts` | 255 | Reworked | `source-control` | GC-74, TO-02, DL-11 | `resolvePullRequest` gives a list. The review and comment writes of Output actions go. The artifact type becomes the stack record.",
+    "reason": "`source-control`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1445",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ci.ts` | 41 | Kept | `source-control` | CS-11 | The state of a check run.",
+    "reason": "`source-control`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1446",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`request-budget.ts` | 196 | Kept | `request-budget` | GC-72 (inferred) | One budget for each credential, with the caller classes.",
+    "reason": "`request-budget`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

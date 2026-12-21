@@ -1,0 +1,359 @@
+[
+  {
+    "id": "SP-DI-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Default diff file state\". Description: \"Start with files expanded or collapsed when opening diffs.\" Options: \"Expanded\", \"Collapsed\"\nDefault \"Collapsed\". Trigger width 10rem. Search words: \"collapsed expanded collapse expand files\".",
+    "reason": "`SP:1796` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Diff colors\"\nTitle: \"Diff colors\". Description: \"Choose colors for additions and deletions, including change counts.\"\nA row with the select SP-DI-6. Search words: \"red green blue orange additions deletions changes counts palette colorblind\".",
+    "reason": "`SP:1674` (`P:page-diffs.tsx` `DiffColorsControl`) | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of \"Diff colors\", closed\nTwo color dots, then \"Red & green\" or \"Blue & orange\" (without \"(default)\"). Aria label: \"Diff colors\"\nTrigger width 10rem (full width on a narrow window). The list is as SP-FR-99: it aligns with the end of the trigger and is as wide as the trigger or wider. The dots in the trigger have the same sequence as in the list item of the value. With a value that is not one of the two, no dots show. The row obeys the read-only rule SP-FR-116. The dots are 8px circles with a gap of 4px, hidden from screen readers.",
+    "reason": "`SP:1674` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-DI-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "List item 1 of \"Diff colors\"\nTwo dots, then \"Red & green (default)\"\nDots from left to right: red (the deletion color), green (the addition color). The prototype uses fixed colors: Tailwind `red-500` and `green-500`.",
+    "reason": "`SP:1697-1707` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-DI-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "List item 2 of \"Diff colors\"\nTwo dots, then \"Blue & orange\"\nDots from left to right: blue (the addition color), orange (the deletion color). The sequence is the opposite of item 1, so that it agrees with the words. Fixed colors: `blue-500` and `orange-500`.",
+    "reason": "`SP:1697-1707` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-DI-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Pull requests\"\nNo description. No action. The section has one row.",
+    "reason": "`SP:1843` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Open subagents, pull requests, and changes panels proactively\". Description: \"Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.\"\nDefault off. The title is long: it wraps in the text column of the row. Search words: \"proactive automatically open subagents agents diff pull request pr right panel agent completion\".",
+    "reason": "`SP:1844` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of each Chat setting. `composer.richText`: the composer shows formatted Markdown, or plain text. `composer.sendShortcut`: which key sends a prompt and which key makes a new line. `composer.showSkillsInSlashMenu`: Skills in the \"/\" menu (they always show for \"$\"). `followUps.behavior`: a message that the person sends while the agent runs goes to the queue, or steers the run; the key of SP-CH-8 does the opposite for one message. `sideThreads.openTarget`: where a click opens a subagent or a side chat; {mod}-click and middle-click open it in the other place. `activity.toolCallVisibility`: which tool calls the timeline shows; approvals, questions and errors always show.",
+    "reason": "The prototype changes only its file model. | `SP:1285-1660`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Send shortcut\" changes three keybindings (send, new line, the opposite follow-up). The Keybindings page must show the result, and the two pages must not disagree.",
+    "reason": "The two pages do not talk to each other in the prototype. | `settings-pages-prototype-survey-harnesses-tools-keybindings-keybindings-the-send-shortcut-changes-three-bindings.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The read-only rule (SP-FR-116, SP-FR-117) and the warning text of a problem (SP-FR-146) for \"Follow-up behavior\". In the prototype this row stays active when `settings.jsonc` does not parse, its reset button still shows then, and it shows no warning text for a bad value (the banner shows the problem).",
+    "reason": "The builder made the row by hand, for the description that changes. | Cogwork (`P:page-chat.tsx`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A selected mark in the list of \"Send shortcut\". t3code shows a check icon in the item. The Select of `@cogwork/ui` has its own mark: confirm that it shows.",
+    "reason": "Not a difference in the code of the page. | `SP:1289-1296`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-DI-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of each Diffs setting. `diffs.layout`: stacked or split in each diff view, and the toggle in the diff toolbar writes the same key, so the row changes while the page is open. `diffs.ignoreWhitespace` and `diffs.fileState`: the start state of the diff panel. `diffs.colorScheme`: the colors of additions and deletions in diffs and in change counts, in each place of the app. `panels.proactive`: when a turn ends, open the panel of active subagents or of the linked pull request first; if there is none, open Changes when the edits are 3 files or more, or 50 lines or more.",
+    "reason": "The prototype changes only its file model. | `SP:1727-1870`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The key names in the description of \"Follow-up behavior\" (SP-CH-8) and in the options of \"Send shortcut\" are fixed text. The build must show them with the key formatter of the Keybindings page (TanStack Hotkeys `formatForDisplay`, SP-D3), and must say what the description shows after a person changed these keybindings by hand on the Keybindings page.",
+    "reason": "Fixed text in the prototype. | `SP:1288`, `/tmp/1739-r1.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The platform test for `{mod}`. The prototype reads `navigator.platform` (\"Mac\" at the start gives \"⌘\"). The build uses the platform fact of the app.",
+    "reason": "Throwaway code. | `P:page-chat-data.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-DI-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The feature row DI-03 names \"open panels when a turn ends\". The setting SP-DI-10 also opens the Subagents panel. No feature decision names that part: the spec must name it.",
+    "reason": "A gap of the feature list, from the survey (\"Could not confirm\"). | `settings-pages-prototype-survey-core-could-not-confirm.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-DI-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The option \"Red & green\" has \" (default)\" in the list only. The build takes the mark from the default of the definition, as the selects of Appearance do (SP-AP-32), not from fixed text.",
+    "reason": "Fixed text in `P:page-diffs.tsx`. | `SP:1674`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-DI-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Color tokens for the addition color and the deletion color of the two schemes. The dots of \"Diff colors\" must use these tokens, so that they show the colors that the diff view uses.",
+    "reason": "Cogwork has no such tokens. The prototype uses fixed Tailwind colors. | `SP:1697-1707`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-CH-18",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Open subagents and side chats in\" does not have the words \"or a thread on a linked environment\".",
+    "reason": "Linked environments are RM-06, Out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-CH-19",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Chat page has no section \"Screen reader\".",
+    "reason": "Its two rows are Later. See \"Left out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-DI-13",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Default diff file state\" does not have the words \"or a pull request's Code tab\".",
+    "reason": "The pull request review is SC-04, Out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-DI-14",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section \"Pull requests\" has one row.",
+    "reason": "\"Open pull requests in T3 Code\" is rejected. See \"Left out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-CH-20",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "On the two pages: the reset button of a row shows when the file holds the key; no source mark; no line \"Applying settings for\"; the page starts with its title as a heading.",
+    "reason": "SP-GE-51 to SP-GE-54.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q103",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the section \"Pull requests\" keep its title? It has one row, and that row is also about subagents and changes.\nYes. The title is \"Pull requests\".",
+    "reason": "The maintainer accepted the prototype as a whole. Each question is in the table \"Accepted with the prototype\" of its catalog part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-D1",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row shows no mark for the source of its value, and no view of the chain of sources. A row shows that a Project has its own value only with its reset button. This changes ADR 0062. **One exception (SP-D19):** with a Project selected, a row whose value comes from the Project file shows the small text \"Project file\" after its title. It is plain text, with no icon and no popover.",
+    "reason": "The maintainer: \"I have no idea what these do or what they're for.\" Review 1. Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d1-to-sp-d17.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

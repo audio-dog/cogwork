@@ -1,0 +1,17 @@
+[
+  {
+    "id": "SP-KB-340",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A message at the row for a rule that the page cannot save,** when the build has limits (SP-KB-210) or refuses a duplicate (SP-KB-330). The words are not decided.",
+    "reason": "`con/kb:4-8`\nNo limit and no check.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-339-to-sp-kb-340.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

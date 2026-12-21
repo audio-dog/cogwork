@@ -1,0 +1,442 @@
+[
+  {
+    "id": "RD-101",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`cancel-command.ts` | 97 | Kept | same | WM-41 (inferred) | It calls `CancelRun`, which stays. Its text shows a `RunStatus` value.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-102",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`cli.ts` | 47 | Reworked | same | CS-06, DL-08, SET-23, WM-46, DL-14, SS-58, PM-39 | Five subcommands go: `contribution-settings`, `operation-settings`, `hand-back`, `replay`, `run-events`. `workspace` becomes `project`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-103",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`commands.ts` | 58 | Kept | same | CS-06 | The shared helpers. `GetControlStore` and `readControlStore` stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-104",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connection-commands.ts` | 238 | Kept | same | GC-70 (inferred) | `EstablishConnection`, `ReconnectConnection`, `RemoveConnection` stay. The API key that it reads is a Connection key, not a provider key.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-105",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution-settings-commands.ts` | 144 | Deleted | — | DL-08, SET-23 | `SetContributionSetting` goes.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-106",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credentials.ts` | 229 | Reworked | `packages/engine/src/connections` | CS-06, DL-01 | The Credential store file. `saveProviderKey` and `loadProviderKeys` go. The host gives it the four `tokenRefresh` functions through a port (CS-12).",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-107",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-commands.ts` | 106 | Reworked | same | PO-42, PM-39 | The flag `--drain-grace` goes. `--performance-workspace` and `WorkspaceRegistry` name a Project.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-108",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`data-folder.ts` | 5 | Kept | same | CS-06 | It reads the home folder with `node:os`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-109",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`git-operation-record.ts` | 32 | Deleted | — | GC-15 | The Git operation record of the sync before a Run.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-110",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`git-output.ts` | 43 | Kept | `packages/engine/src/git` | CS-06, GC-60 | The parsers of Git output. They move with `gitLayer`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-111",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`granola-login.ts` | 64 | Kept | same | DL-15 | The Granola sign-in. `tokenRefresh` must be available to the Credential store.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-112",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`hand-back-command.ts` | 101 | Deleted | — | WM-46 (inferred) | `HandBack` goes with the Handback record.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-113",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness-commands.ts` | 72 | Reworked | same | SET-23 (inferred) | `harness enable` and `disable` call `SetHarnessEnabled`, which goes. `list` and `GetHarnessReadiness` stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-114",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ledger-rows.ts` | 224 | Deleted | — | SS-58, WM-52 | The row code of the Run ledger and of the stored Run plan.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-115",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ledger.ts` | 610 | Deleted | — | SS-58, WM-52 | The SQL of the Run ledger. The Run record SQL is new in `packages/engine/src/runs`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-116",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`limits-commands.ts` | 61 | Kept | same | WM-50 | `GetControlStore` and `SetDaemonLimit` stay. Ticket #1538 decides which limits stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-117",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`login-commands.ts` | 182 | Reworked | same | DL-01 | `login key --provider` goes. The four other sign-in commands and their RPCs stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-118",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`login.ts` | 250 | Reworked | same | DL-01 | `loginKey` and `ProviderKeyError` go. The Linear sign-in and the loopback authorization stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-119",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`magic-patterns-login.ts` | 74 | Kept | same | DL-15 | See `granola-login.ts`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-120",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main.ts` | 22 | Kept | same | CS-06 | The process entry.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-121",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-oauth-login.ts` | 221 | Kept | same | DL-15 | The OAuth flow of an MCP server. `makeTokenRefresh` uses only `HttpClient`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-122",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`node-fs.ts` | 31 | Kept | same | CS-06 | A Node edge module: the file descriptors of the process profile.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-123",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`node-http.ts` | 47 | Kept | same | CS-06 | A Node edge module. `loopbackServerLayer` can serve the one MCP endpoint of TO-20.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-124",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`notion-login.ts` | 127 | Kept | same | DL-15 | See `granola-login.ts`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-125",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-settings-commands.ts` | 223 | Deleted | — | SET-23 (inferred), WM-28 | `SetOperationSetting` goes. The three values become settings.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-126",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-health.ts` | 92 | Kept | same | DL-15 | It reads the telemetry store with `node:sqlite`.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-127",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-failure.ts` | 10 | Kept | `packages/engine/src/git` | CS-06 | Two helpers for a `PlatformError`. They move with their importers.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-128",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-setup-sandbox.ts` | 184 | Deleted | — | SP-07 | The Seatbelt sandbox of the Worktree setup.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-129",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-subprocess.ts` | 21 | Kept | `packages/engine/src/git` | CS-06 | `captureWith` on `ChildProcessSpawner`. It moves with its importers.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-130",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform-worktree-fs.ts` | 166 | Reworked | `packages/engine/src/git` | CS-06, SP-07 | The `SetupSandbox` part goes. A setup command runs as the person.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-131",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`platform.ts` | 399 | Reworked | `packages/engine/src/git` | CS-06, GC-60, SP-06, GC-15, DL-08 | `blockPush`, `allowPush`, the operation record, `fastForward`, `rebase` and `contextFsLayer` go.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-132",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin-commands.ts` | 44 | Kept | same | DL-09 | `InstallPlugin` and `UninstallPlugin` stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-133",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`process-profile-ipc.ts` | 144 | Kept | same | DL-15 (inferred) | The process profile requests of the desktop app.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-134",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`read-model-item.ts` | 9 | Reworked | same | GC-74 (inferred) | It prints one pull request for a Work item. GC-74 makes that a list.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-135",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`replay-commands.ts` | 147 | Deleted | — | DL-14, SS-58 | The Replay runner goes. `GetRunEvents` goes.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-136",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rpc.ts` | 412 | Reworked | same | CS-06, CS-02, DL-01, DL-02, DL-04, DL-08, DL-14, SS-58 | The Tool gate server, `ContextFs`, the Run ledger and each old Harness runner go. See the adapter table.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-137",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-commands.ts` | 77 | Reworked | same | SS-58, WM-70 | `run-events` goes. `runs` stays and loses `events=` and `session=`. `metrics` stays.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-138",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scheduling-commands.ts` | 44 | Kept | same | WM-50 | `SetScheduling` stays.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-139",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`slack-login.ts` | 334 | Kept | same | DL-07 | The Slack sign-in serves the Slack Trigger source.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-140",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`start-over-command.ts` | 110 | Reworked | same | DL-06, PM-39 | The two RPCs stay. The preview text names each Repository and the threads. `--workspace` names a Project.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-141",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`status-commands.ts` | 42 | Kept | same | CS-06 | `GetStatus`, `GetControlStore` and `readControlStore` stay.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-142",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`status.ts` | 112 | Reworked | same | PM-39 | The Workspace lines become Project lines. The three limits stay (WM-50, PM-34).",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-143",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stop-signal.ts` | 32 | Kept | same | PO-42 (inferred) | The second stop signal ends the wait of the Drain. PO-42 removes the grace window.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-144",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`telemetry-store.ts` | 460 | Reworked | same | SS-12, CS-17 | Its copy of the schema convergence loop moves to `packages/engine/src/sqlite`. The store stays.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  }
+]

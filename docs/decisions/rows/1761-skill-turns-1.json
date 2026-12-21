@@ -1,0 +1,41 @@
+[
+  {
+    "id": "SK-16",
+    "ticket": 1761,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Claude Code the second file of a Skill is not in the working folder, so its read makes a permission request. The rule `Read(/<folder>/**)` in `allowedTools` stops the request [R, 1 of 1]. The Claude Code adapter adds `Read(/<folder>/**)` to `allowedTools`, for each folder of Skills. With the rule, no request came",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-17",
+    "ticket": 1761,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor the agent can search the folder of Skills, and it can change a file there with a shell command, with no request, in each Permission mode. The adapter contract gets one condition: the folder is one that Cogwork can make again, and it holds the Skills and nothing else. It is not a folder of the engine package that other code reads",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-18",
+    "ticket": 1761,
+    "kind": "finding",
+    "system": "shared",
+    "words": "On Cursor a read makes no request, also for a file outside the workspace, with the sandbox on and off. A probe cannot limit what a Cursor agent reads. A design must not depend on such a limit",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"],
+    "proof": {
+      "none": "research finding"
+    }
+  }
+]

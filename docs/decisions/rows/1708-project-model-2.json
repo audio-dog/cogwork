@@ -1,0 +1,157 @@
+[
+  {
+    "id": "PM-30",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Run gets a worktree for the Repository that its Work item names. A Workflow names no Repository: when the item names none, the default of PM-31 applies, and the agent adds a Repository with `thread-add-repository` (PM-32).",
+    "reason": "The Work item names the Repository in most cases, and each worktree has a setup cost. Change (2026-12-15): **The ask bounds the design:** the Tool of PM-32 does what a list of Repositories would do.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-31",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When nobody named a Repository, one default applies: each Repository when the Project has 8 or fewer, and none when it has more. A Repository with no commit gets no worktree.",
+    "reason": "t3code: the server applies it for each caller that gives no list, also a scheduled task [S, `TaskFolders.plan`, `TASK_FOLDER_DEFAULT_REPOSITORIES_MAX`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-32",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An agent adds a Repository to its thread with a Cogwork Tool (working name `thread-add-repository`). `thread-add-repository` takes a Repository of the Project that is not ignored, and adds its worktree on the branch name of the folder. It works during a turn, and each thread on the folder gets the Repository. It refuses a Local thread, a Scratch thread and plan mode. Worktree setup follows SP-07. In a Run it takes the Branch lease of that Repository; when a different Run holds it, the call fails and names that Run.",
+    "reason": "TO-01, rule 1: only Cogwork can do it. The person has \"Other repositories…\" [D]. Change (2026-12-15): t3code has this for the person only, with no check for a turn [S, `TaskFolders.ts:1567-1610`]. **Report a normal failure as data.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-33",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The branch name is the same in each Repository of a thread. So one Work item can have one pull request in each Repository, and the link key finds each. A Work item has a list of pull requests, with one for each Repository at most. Each place that reads \"the pull request of a Work item\" reads the list.",
+    "reason": "t3code: each repository gets its worktree on the branch of the thread [D]. Change (2026-12-15): 11 places on `main` assume one [S, `github/provider.ts:141-148`, `:287-296`, and the list in the deletion list].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-34",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The concurrency limit stays on the Project. The rule \"write access to the Repository\" (SP-08) applies to the Repository of the event.",
+    "reason": "Today [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-35",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One Cogwork Tool, `projects`.** It lists and reads Projects in each Permission mode. An add, a clone, a change and a remove need Full access outside plan mode.",
+    "reason": "The maintainer. TO-01, rule 1. t3code: the four project tools that write need Full access [S, `McpToolAccess.writesEnvironment`]. AM-02.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PM-36",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where a Harness reads committed files of a Project, the start is the working folder of the thread. A Repository below it adds nothing of its own. Cogwork reads the Project file only from the Project folder, not from the working folder of a thread. The rule \"the start is the working folder of the thread\" is for the files that a Harness reads, such as Skills. Each Harness loads the skills, the rules and the subagents of the person itself.",
+    "reason": "The maintainer. t3code reads only `.agents/skills`, from the working folder, to show the skills of a provider [S]. Change (2026-12-16): t3code has no such scan [source, docs].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-37",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Workspace input** becomes **Project input**. **Private workspace overlay** becomes **Private project overlay**, in `~/.cogwork/projects/<ProjectId>/`.",
+    "reason": "A rename.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "document"
+  },
+  {
+    "id": "PM-38",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The move needs no code.** See \"The move\" below.",
+    "reason": "Nothing is released.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": {
+      "none": "a one-time procedure, not a feature"
+    }
+  },
+  {
+    "id": "PM-39",
+    "ticket": 1708,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The glossary changes are in \"The glossary\" below.",
+    "reason": "ADR 0049: the entries change with the build.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "document"
+  },
+  {
+    "id": "PM-A1",
+    "ticket": 1708,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A6 of the feature decisions: the issue tracker and the Workflow and Operation settings stay on the Project, and pull requests come from each Repository.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": {
+      "none": "restates PM-22 to PM-24"
+    }
+  },
+  {
+    "id": "PM-A2",
+    "ticket": 1708,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A remove of a Project takes it out of each Workflow that lists it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PM-A3",
+    "ticket": 1708,
+    "kind": "inference",
+    "system": "shared",
+    "words": "An agent can add a Repository to its thread, because a person can (R2). It was not found if t3code has a tool for this.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PM-A4",
+    "ticket": 1708,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The interval of the read from the disk is a detail of the build. t3code uses 30 s.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"],
+    "proof": {
+      "none": "a detail of the build"
+    }
+  }
+]

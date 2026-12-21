@@ -1,0 +1,143 @@
+[
+  {
+    "id": "SP-15",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A mode that cannot run shows disabled, with the cause (MO-14). When Claude settings turn bypass off, the thread runs with approval checks and shows a notice.",
+    "reason": "Exact copy.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "scenario"
+  },
+  {
+    "id": "SP-16",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "chat",
+    "words": "For Cursor below Full access, the mode picker says \"blocks, does not ask\", until the approval wait for Cursor is built.",
+    "reason": "More than t3code: no misleading guarantee.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "scenario"
+  },
+  {
+    "id": "SP-17",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The shell of the agent uses the person's own `gh` and Git sign-in. Cogwork puts no token in the environment of the agent. The `connections` grant and the term **Run access** go. For GitHub, Cogwork and its Tools use the GitHub credential of the machine, as in t3code: a token that the person saved in Settings, then a token in the environment of the daemon, then the token of `gh`. A Project selects no GitHub Connection. Two Git accounts stay possible: when the person saved a token or picked an account, Cogwork and the shell can be different accounts. Cogwork shows no warning, as t3code shows none.",
+    "reason": "Exact copy for the shell. Change (2026-12-15): the maintainer chose the system of t3code, because it is simpler.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7747675529"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SP-18",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork holds no rule about what an agent may do, except two pushes that it asks about (AQ-07, GC-62).** A person who wants a rule puts it in the settings of the Harness, in the instructions, or in the system that owns the thing (for a branch: the branch protection of GitHub). The heuristic **A rule lives in the system that owns the thing** records it.",
+    "reason": "t3code has no such rule [R][S]. A copy of a rule in the engine has gaps, differs for each Harness, and gets a new exception for each tool.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "document"
+  },
+  {
+    "id": "SP-19",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A check inside a Cogwork Tool stays (`publish-pull-request` and `restack-pull-request` refuse a pull request that the connected account did not open).",
+    "reason": "It is the behaviour of a Tool, not a rule on the agent. The merge tool of t3code has such a check [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SP-20",
+    "ticket": 1689,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork has no push rule of its own, except that it asks before a push that runs local Git hooks, below Full access (AQ-07), and before a push to the default branch from a Git action of the chat (GC-62). An agent pushes with the person's Git sign-in, inside what GitHub permits. This answers the option that ADR 0045 deferred.",
+    "reason": "SP-18. A push from the shell in t3code follows only the rules of the provider and of GitHub [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SP-A1",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A turn keeps the mode that it started with. A change applies to the next turn.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SP-A2",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "afk",
+    "words": "Worktree setup runs for a Run that a Trigger starts, in each mode.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SP-A3",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "chat",
+    "words": "The Permission mode does not apply to the person's own terminal.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SP-A4",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "shared",
+    "words": "On Codex, below Full access, the mode replaces the sandbox part of the person's `config.toml` (`network_access = true` does not apply). This is an exception to SP-05.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SP-A5",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "shared",
+    "words": "On Codex, an approval goes to the person. It goes to the reviewer agent of Codex only in Auto, also when the person's Codex configuration names the reviewer. In Full access, the adapter accepts each request for a Cogwork Tool that is not read-only, and no person sees it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7568645432"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SP-A6",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "afk",
+    "words": "The push rules of ADR 0045 (rules 1 to 4) lose their mechanism in the shell. They stay as text in the instructions of the stacked Workflow templates, and rule 2 stays in the Tools.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "document"
+  },
+  {
+    "id": "SP-A7",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The tools that Cogwork removes from Claude Code today come back (`Bash`, `Write`, the wakeup and cron tools), and the person's own MCP servers load.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SP-A8",
+    "ticket": 1689,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The Tool gate reads the `read-only` or `full` profile today. After SP-14 it has no profile to read. **The filter of the Tool gate and its six tool lists go.** An MCP server that is on gives all its tools.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,437 @@
+[
+  {
+    "id": "SP-HA-156",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model row\nColumns from left to right: the star, the name block, the capability labels, the action buttons (minimum width 5.5rem, at the right), the switch. A light muted background on hover.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-157",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Star button, not a favourite\naria-label \"Add {model name} to favorites\"; tooltip \"Add to favorites\"\nA ghost icon button (1.25rem) with an outline star. A click makes the model a favourite, and it moves to the group \"Favorites\".",
+    "reason": "`PMS` (models) | W | Serves: MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-158",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Star button, a favourite\naria-label \"Remove {model name} from favorites\"; tooltip \"Remove from favorites\"\nA filled star in the warning colour. A click removes the favourite.",
+    "reason": "`PMS` (models) | W | Serves: MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-159",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model name\nThe name. Example: \"GPT-5.2 Codex\"\n0.75rem. One line, cut with \"…\". Muted for a hidden model.",
+    "reason": "`PMS` (models, data) | S: fixture models. | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-160",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model slug\nThe slug in code style. Example: \"gpt-5.2-codex\"\nMonospace, 0.6875rem, muted, after the name, cut with \"…\". It does not show when the name is the same as the slug.",
+    "reason": "`PMS` (models) | S | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-161",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Mark of a custom model\n\"custom\"\n0.6875rem, muted, after the slug.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-162",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Capability labels\n\"Fast mode\"; \"No reasoning\"; both: \"Fast mode · No reasoning\"\n0.6875rem, muted. They hide below a window width of 40rem. A custom model has none.",
+    "reason": "`PMS` (models, data) | S: fixture text. | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-163",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Move up\"\naria-label \"Move {model name} up\"; tooltip \"Move up\"\nA ghost icon button (1.25rem) with an up arrow. It changes place with the model above. Disabled for the first model of its group. It does not show for a hidden model or while a filter is on.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-164",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Move down\"\naria-label \"Move {model name} down\"; tooltip \"Move down\"\nThe same, with a down arrow. Disabled for the last model of its group.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-165",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of a built-in model\naria-label \"Show {model name} in the model picker\"; tooltip \"Shown in picker\" (on) or \"Hidden from picker\" (off)\nA small switch. Default on. Off moves the model to the group \"Hidden from picker\".",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-166",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Hidden model row\nThe row has 50 % opacity, the name is muted, and the move buttons do not show. The star and the switch stay usable.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-167",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty text, filter with no result\n\"No models match.\"\n0.75rem, muted, in the list.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-168",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty text, no models\n\"No models reported for this account yet.\"\nShows when the account has no model and no filter.",
+    "reason": "`PMS` (\"for this provider yet\") (models) | S: each fixture Harness has models. | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-169",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Add form\nShows below the list after \"Add custom model\": a slug field, then \"Add\" and \"Cancel\". The field is above the buttons below a window width of 40rem, and in one line from 40rem.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-170",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Slug field\nPlaceholder: \"gpt-6.7-codex-ultra-preview\" (Codex), \"claude-sonnet-5\" (Claude), \"claude-sonnet-4-6\" (Cursor)\nHeight 1.75rem. No spell check. The text is trimmed on \"Add\". Enter adds. Escape cancels. The two key presses go no further. A change of the text removes the error text.",
+    "reason": "`PMS` (models, data) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-171",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add\"\n\"Add\"\nOutline, small. With a valid slug: the model is added with its slug as the name, at the end of the shown models, and the form closes.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-172",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\" of the add form\n\"Cancel\"\nGhost, small. It closes the form and drops the text.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-173",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error text: empty\n\"Enter a model slug.\"\nRed, 0.75rem, below the form. The checks run in the order of these four rows, and the first that fails shows.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-174",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error text: built-in\n\"That model is already built in.\"\nThe slug is the slug of a built-in model of the Harness.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-175",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error text: too long\n\"Model slugs must be 256 characters or less.\"\nThe slug has more than 256 characters.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-176",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error text: saved before\n\"That custom model is already saved.\"\nThe account has a custom model with that slug.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-177",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of a custom model\naria-label \"Show {model name} in the model picker\"; tooltip \"Custom models are always shown in the picker\"\nOn and disabled. A person cannot hide a custom model.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-178",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Edit button of a custom model\naria-label \"Edit {slug}\"; tooltip \"Edit name and options\"\nA ghost icon button (1.25rem) with a pencil icon, after the move buttons. It opens the editor below the row. A second click closes it. Only one editor is open at a time.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-179",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Editor of a custom model\nLabel \"Display name\"; placeholder: the slug\nA box with a border below the row. The field is empty when the name is the same as the slug. The editor has no part for options.",
+    "reason": "`CME` (models) | W for the name. The options are not in the prototype (see the notes file). | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-180",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Save\" of the editor\n\"Save\"\nOutline, small. It saves the trimmed name, or the slug when the field is empty, and closes the editor.",
+    "reason": "`CME` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-181",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\" of the editor\n\"Cancel\"\nGhost, small. It closes the editor with no change.",
+    "reason": "`CME` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-182",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Remove button of a custom model\naria-label \"Remove {slug}\"; tooltip \"Remove custom model\"\nA ghost icon button (1.25rem) with an \"x\" icon. It removes the model at once, with no confirm.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-169-to-sp-ha-182.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-217",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The check of HA-13 behind the refresh button and on its own schedule: at the start of the daemon, each 5 minutes, on a change of the account, on request, after a turn that ends with a sign-in error or a limit, and at a reset time.",
+    "reason": "No daemon. The text is fixed. | HA-13; `PSP`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-217-to-sp-ha-245.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-218",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A busy state of the refresh button while a check runs, and a \"Checked {time}\" text that stays correct as time passes.",
+    "reason": "For cost. | `PSP`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-217-to-sp-ha-245.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

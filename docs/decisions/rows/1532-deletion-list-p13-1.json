@@ -1,0 +1,242 @@
+[
+  {
+    "id": "RD-1301",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-action-entry.ts` | 144 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1302",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-action-plan.ts` | 471 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1303",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-action-plan-store.ts` | 254 | Deleted | — | TO-02 (inferred) | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1304",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-action-plan-written-items.ts` | 72 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1305",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-action-registry.ts` | 28 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1306",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-actions-cogwork.ts` | 149 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1307",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-actions-issue.ts` | 282 | Deleted | — | TO-02 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1308",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-actions-publication.ts` | 89 | Deleted | — | TO-02 | The check after the Run is a part of the `result` Tool.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1309",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-actions-slack.ts` | 134 | Deleted | — | TO-02, DL-07 | Nothing replaces it.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1310",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-actions-source-control.ts` | 464 | Deleted | — | TO-02 | Nothing replaces it. The two push functions stay in `stacks`.",
+    "reason": "Output actions and the Action plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1311",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-plan.ts` | 83 | Deleted | — | WM-52, DL-08 | The stored Run plan goes. `runs` writes the Work context as the first message of the thread.",
+    "reason": "The Run plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1312",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-plan-resolution.ts` | 401 | Deleted | — | WM-52, SP-06, GC-17 | Replaced by `runs`, which makes the Work context. The push rules and the setup readiness rule go.",
+    "reason": "The Run plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1313",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-access.ts` | 97 | Deleted | — | SP-17 | Nothing replaces it.",
+    "reason": "The Run plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1314",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-access.ts` | 21 | Deleted | — | SP-17 | Nothing replaces it.",
+    "reason": "The Run plan",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1315",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-ledger.ts` | 485 | Deleted | — | SS-58, CM-20 | The Run record of `runs` and the session log of `thread-store` replace it.",
+    "reason": "The Run ledger and the Run recorder",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1316",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-ledger-memory-events.ts` | 46 | Deleted | — | SS-58 (inferred) | Nothing replaces it.",
+    "reason": "The Run ledger and the Run recorder",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1317",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-recorder.ts` | 142 | Deleted | — | SS-58 | The session log of `thread-store` replaces it.",
+    "reason": "The Run ledger and the Run recorder",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1318",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-attention.ts` | 300 | Deleted | — | NW-21, NW-08 | Replaced by `work-item-state`. The \"Needs you\" tab reads the calculated state.",
+    "reason": "The attention board",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1319",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-notification.ts` | 124 | Deleted | — | TO-02, TO-11 | The `tell-person` Tool replaces it.",
+    "reason": "The attention board",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1320",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`park-notice.ts` | 101 | Deleted | — | WM-46, NW-08 | Nothing replaces it. Cogwork writes nothing on the tracker for a Park.",
+    "reason": "The attention board",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

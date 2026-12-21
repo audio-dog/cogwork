@@ -1,0 +1,181 @@
+[
+  {
+    "id": "GC-01",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A thread has one working folder.** It is the Project folder (Local mode), a Scratch folder (no Project), or a worktree folder.",
+    "reason": "Row 3 of the list of what the two systems share. PM-13, PM-28.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-02",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A worktree folder is for one branch name in one Project.** It has the layout of the Project, and it holds one worktree for each selected Repository, each on that branch name.",
+    "reason": "GI-11, PM-33. t3code [S, `workspace/TaskFolders.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-03",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The worktree folder belongs to the branch, not to one thread.** Any number of threads point at it: a chat thread in New worktree mode, \"New thread on (branch)\" (GI-03), a thread that starts on a pull request (SC-12), and the thread of each Run for the Work item of that branch.",
+    "reason": "The maintainer. Git permits a branch in one worktree of a Repository only [D, the `git-worktree` manual]. In t3code more than one thread holds one worktree path [S, `storageCleanup.ts:1596`]. On `main`, the Runs of one branch use one worktree [S, `worktree.ts`]. CM-02.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-04",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One module makes and removes worktree folders for the chat and for the AFK system.** Only the chooser is different: the person in the chat (the mode, the branch, the base, the Repositories), and the Engine for a Run (PM-29, PM-30). The `Git` service, the worktree folders, the checkpoints and the Branch lease are one engine module, `git`. The implementation moves in from the CLI (CS-06).",
+    "reason": "The maintainer. The thread of a Run stays and becomes a thread that a person drives, so two modules would manage one folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7786208596"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "GC-05",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A chat thread takes no Branch lease and does not wait for one.** The lease stays an AFK rule between Runs. A Run and a chat turn can work in one worktree folder at the same time, and Cogwork blocks neither. Each thread on the folder shows the other thread that works there, and Cogwork tells each agent at the start of its turn.",
+    "reason": "The maintainer, who accepted the risk that two agents change the same files. NW-06, CM-07. t3code has no lock on a branch [S, `git/sharedCheckoutGuard.ts`, `workspace/workspaceLease.ts`]. The hold of a Work item by a chat thread is a later feature (the map).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-06",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**When Cogwork cannot make the worktree, it never selects a different folder by itself.** The thread keeps the setup card with the failure, Retry, \"Work locally\" and \"Open terminal\". A message starts no turn while the card is open. \"Work locally\" changes the thread to Local mode. The same card serves a chat thread and the thread of a Run. When a custom worktree command is off, a prompt shows its text when a person starts a worktree thread. For a Run with no person, the Work item waits for the person when the `create` command is off, and the reason names the command. A `remove` command that is off is left out, and Cogwork removes the worktrees itself.",
+    "reason": "The maintainer. **Explicit over ambient.** The card of t3code has these controls [S, `web/components/chat/WorktreeSetupCard.tsx`]. It answers the open point of NW-06.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7784809753"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-07",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The terms.** **Working folder**: the folder in which the agent of a thread works. **Worktree folder**: the folder that Cogwork makes for one branch name of one Project. _Avoid_: thread folder, task folder, checkout.",
+    "reason": "The maintainer. t3code says \"thread folder\" [D] and `TaskFolder` [S]; the folder is not of one thread.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "document"
+  },
+  {
+    "id": "GC-10",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A worktree folder is in the Data folder by default: `worktrees/<name of the Project folder>/<name from the branch>`. A setting gives a different location (GI-08).",
+    "reason": "t3code [S, `config.ts:169`]. A Project with many Repositories has no single checkout for `<checkout>.worktrees/`, which `main` uses [S, `worktree-naming.ts:36`]. The stable build and the rework build stay apart, because each has its own Data folder.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-11",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The layout copies t3code. When the Project folder is a Repository, the worktree folder is its worktree. When it is not, each selected Repository has its worktree at its relative path, the files outside Repositories are links to the Project folder, and a Repository that is not selected is not in the folder.",
+    "reason": "[S, `TaskFolders.ts:820-866`]. The Project model grill left the layout to this ticket.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-12",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Control store has one record for each worktree folder: the Project, the branch name, the path, and the Repositories with their worktree paths. A thread record names its working folder. Git and the disk are the authority for the existence of the folder.",
+    "reason": "**Name the authority; derive the rest.** GC-16 needs the list of Repositories after a removal. t3code keeps the same record [S, `contracts/src/workspaceFolders.ts:68-84`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-13",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork makes the folder at the first message of a chat thread, and at the start of a Run. It fetches first and starts from the remote base branch by default (GI-16). In each Repository the base is the base branch of the thread when the Repository has it, and the default branch if not.",
+    "reason": "t3code [S, `ThreadLaunchService.ts:788-814`, `TaskFolders.ts:779-798`]. The Engine fetches today [S, `worktree.ts:286`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-14",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Chat:** the branch gets a temporary name. A Harness then writes a name from the first message (MO-11a, GI-04), and Cogwork renames the branch for each thread on the folder. A name that is in use gets a number. **Run:** the name comes from the link key of the Work item, as today, and Cogwork uses a branch that exists.",
+    "reason": "t3code [S, `ThreadLaunchService.ts:731-1112`]. PM-33.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-15",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork does not change a worktree folder that exists.** At the start of a turn or a Run it does no fast-forward and no rebase, and it keeps no record of a Git operation in progress. The Work context tells the agent of a Run that the branch is behind, diverged or in an operation, and the agent corrects it with `git`.",
+    "reason": "The folder is shared (GC-03, GC-05), so a change by the Engine can break the work of a different thread. The table of NW-06: \"The Run starts. The agent corrects it with `git`.\" **The engine computes; the agent decides; Tools act.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-16",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "After cleanup removed a worktree folder, the next turn of a thread makes it again from its local branch (GI-23). When the branch is gone, the card of GC-06 shows.",
+    "reason": "t3code [S, `workspace/restoreMissingWorktree.ts`]. CM-02.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-17",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Worktree setup follows SP-07 and is an action of the settings file (ADR 0050). The rule that holds a Run back when the setup is not declared goes. Worktree setup is a Project action that starts when a worktree folder is made. The Project file offers actions, and a person imports one: the import is a copy, so a pull changes no action of the person.",
+    "reason": "NW-06, NW-A5.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7784809753"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-18",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A Local thread records the branch of its first turn. On a different branch it shows the \"Branch changed\" banner (GI-21). Cogwork refuses its own branch switch in a folder while a turn runs in a thread on that folder (GI-14).",
+    "reason": "t3code [S, `sharedCheckoutGuard.ts:27-80`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-19",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "In a Project with no Repository (PM-21), and in a Project folder that is inside a Repository (PM-10), a thread has Local mode only, and a Run works in the Project folder.",
+    "reason": "PM-10, PM-21.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  }
+]

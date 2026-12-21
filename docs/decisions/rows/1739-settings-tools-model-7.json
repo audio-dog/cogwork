@@ -1,0 +1,227 @@
+[
+  {
+    "id": "SP-TO-155",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\" Decision SP-D20.",
+    "reason": "Does the disabled \"Sign in\" button (SP-TO-25) get a tooltip or a text with the cause? Change (2026-12-18): The maintainer accepted the proposal. The sign-in is in the thread: the Harness asks, and the thread shows the card \"Sign in to {server}\" (AQ-09, LP-264). The sign-in of t3code on this page needs the MCP gateway, which is Later (MS-09). This replaces the answer of SP-Q320.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q324",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`<family>.<identity>.<field>`: the first dot and the last dot give the three parts, so the identity can hold a dot or a slash. For a server: `mcp.servers.<name>.enabled`. One Setting definition describes the family, and the daemon gives one value for each thing that exists.",
+    "reason": "How does the table of Setting definitions hold a setting with an identity (one key for each server)? What is the key? Change (2026-12-18): The settings files prototype ran this form for `repository.<path>.ignored` ([#1738](https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432)). The Harness page uses `harnesses.accounts.<id>.enabled`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-MP-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The control group, at the right side of a setting row\nThe model trigger first, then the effort button. The two are in one line with a gap of 1.5. They align to the end and wrap when the row is narrow.",
+    "reason": "`settings/ProjectDefaultsSettings.tsx:139-221` (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The control group when the row is read-only\nThe tooltip of the row (see the page rows)\nThe full group does not react (inert), has 50% opacity, and one tooltip gives the reason. The popover and the menu cannot open.",
+    "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-MP-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Trigger button of the picker\nThe short name of the model: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\", \"GPT-5.6\", \"GPT-5.6 mini\", \"Composer 2.5\". For a value that is not a model of the picker, the label of the value: \"Automatic\", \"None\", \"OpenCode · big-pickle\".\nA small outline button. The name truncates at a width of 56. A click opens the popover.",
+    "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nMO-01, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-MP-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Harness icon at the start of the trigger\nThe glyph of the Harness of the model. It does not show for \"Automatic\", \"None\" and a model that the picker does not have.",
+    "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Chevron-down icon at the end of the trigger\nAlways shows. The trigger of the chat composer has no chevron and has the effort label in it: the Settings trigger does not.",
+    "reason": "Cogwork (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Aria label of the trigger\n\"{title of the setting}: {shown name}\", for example \"Model: Automatic\", \"Fallback model: None\", \"Text generation model: GPT-5.6 mini\"\nIt changes with the value.",
+    "reason": "Cogwork (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-MP-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Popover of the picker\nIt opens below the trigger, aligned to the end of the trigger. No padding. Height 86.5 (21.625rem). Two columns: the Harness rail (width 11) and the model list (width 79). It has no effort column and no Permissions footer: those are parts of the composer picker only.",
+    "reason": "`chat/ProviderModelPicker.tsx` (model-picker, composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The tab that shows when the popover opens\nThe tab of the Harness of the current model. For \"Automatic\", \"None\" or a model that the picker does not have: the tab \"Favorites\".",
+    "reason": "`chat/ProviderModelPicker.logic.ts` (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What closes the popover\n(1) A click on a model row, or Enter on the highlighted row: the value is saved and the popover closes. (2) A click outside. (3) Escape. A click on a star does not close it. A click on a rail button does not close it. On each close, the tab goes back to the tab of the current model and the search text is cleared.",
+    "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No item for \"Automatic\" or \"None\" in the list\nThe list has only real models. A person goes back to \"Automatic\" (Model) or \"None\" (Fallback model) with the reset button of the row.",
+    "reason": "Cogwork (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rail, the left column of the popover\nAria label of the navigation: \"Providers\"\nA column of square icon buttons with a gap of 1 and padding of 1, on a light muted background.",
+    "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rail button \"Favorites\"\nAria label and tooltip: \"Favorites\"\nA filled star icon. First in the rail. A click shows the favourite models and clears the search text. `aria-pressed` is true when it is the open tab. The tooltip shows at the left of the button, 8px away.",
+    "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Separator line in the rail\nA thin line below \"Favorites\".",
+    "reason": "`chat/ModelPickerSidebar.tsx` (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

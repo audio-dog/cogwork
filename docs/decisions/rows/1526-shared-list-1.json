@@ -1,0 +1,272 @@
+[
+  {
+    "id": "SL-01",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The first message**\nChat\nText and files from the person\nAFK\nThe instructions of the Workflow, and the context of the Work item\nThe first message is the Work context, and its sender is the Trigger.\nThe instructions are the instructions of the session.",
+    "reason": "A: Workflow model",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": {
+      "none": "deferred to the Workflow model (#1528)"
+    },
+    "formerId": "row 1"
+  },
+  {
+    "id": "SL-02",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Harness, model, permission mode, plan mode**\nChat\nThe composer and the defaults\nAFK\nStored on the Workflow. t3code stores them on the scheduled task [S].",
+    "reason": "A: Workflow model, permission modes",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": {
+      "none": "deferred to the Workflow model and the permission modes"
+    },
+    "formerId": "row 2"
+  },
+  {
+    "id": "SL-03",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The working folder**\nChat\nA thread has one working folder.\nIt is the Project folder (Local mode), a Scratch folder (no Project), or a worktree folder.\nAFK\nA worktree that the Engine prepares, with a branch lease\nThe default is a worktree for the Repository that the Work item names.\n`works-in: project` selects the Project folder: no worktree, and no Worktree setup.\nA Run with no Project works in a Scratch folder (PM-15).\nA Workflow names no Repository: when the item names none, the default of PM-31 applies, and the agent adds a Repository with `thread-add-repository` (PM-32).",
+    "reason": "A: Git in the chat, Workflow model Change (2026-12-15): Triage only reads, and each worktree has a setup cost.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test",
+    "formerId": "row 3"
+  },
+  {
+    "id": "SL-04",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Before the start**\nChat\nNothing\nAFK\nThe Claim, the blockers, a scheduler slot, the daily budget",
+    "reason": "A: stays in the Engine (ADR 0048)",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": {
+      "none": "stays in the Engine (ADR 0048)"
+    },
+    "formerId": "row 4"
+  },
+  {
+    "id": "SL-05",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A thread that an agent starts**\nChat\n—\nAFK\nIts only limit is AM-03. The child cannot have more than the parent [S, t3code `delegatedTaskModes.ts`].",
+    "reason": "A: Tools",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": {
+      "none": "deferred to Tools (#1527)"
+    },
+    "formerId": "row 5"
+  },
+  {
+    "id": "SL-06",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The turn, the stream, the events**\nChat\nSame\nAFK\nSame",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "harness-case",
+    "formerId": "row 6"
+  },
+  {
+    "id": "SL-07",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Steer: the mechanism**\nChat\nSame\nAFK\nSame",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "harness-case",
+    "formerId": "row 7"
+  },
+  {
+    "id": "SL-08",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Steer: who sends it**\nChat\nThe person\nAFK\nNo person. A second agent can, with a Tool.",
+    "reason": "C; A: Tools",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "scenario",
+    "formerId": "row 8"
+  },
+  {
+    "id": "SL-09",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**The queue**\nChat\nThe person, and the queue Tool of the agent (TC-17)\nAFK\nNone",
+    "reason": "C",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "scenario",
+    "formerId": "row 9"
+  },
+  {
+    "id": "SL-10",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Trigger sends a message to an existing thread (AU-03)**\nChat\nThe message goes to the queue of the thread. It does not release a held queue [S, t3code].\nAFK\n—",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "module-test",
+    "formerId": "row 10"
+  },
+  {
+    "id": "SL-11",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A new Trigger event for work that already has a session**\nChat\n—\nAFK\n\"Try again\" continues the thread of the Run that ended.\nA new Trigger event gets a new thread.\nThe first message of the new Run lists the earlier Runs for the item, so the agent can read their threads.\nA new occurrence for an item that has an active Run waits in the queue with \"a Run is active\". It starts a Run after that Run ends. Nothing sends it into the active thread.",
+    "reason": "A: Workflow model Change (2026-12-15): The thread of the first Run has the conversation in which the person and the agent found the cause. A new thread keeps the context small. One Claim for each Work item.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "module-test",
+    "formerId": "row 11"
+  },
+  {
+    "id": "SL-12",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Stop and force stop: the mechanism**\nChat\nSame\nAFK\nSame",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "harness-case",
+    "formerId": "row 12"
+  },
+  {
+    "id": "SL-13",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Stop: who, and what follows**\nChat\nThe person. The thread is idle, and the queue is held.\nAFK\nWhat stops a Run (row 13): a person, the chat agent for the person, and the time limit.\nA Workflow that goes off or changes, and an item that no longer matches, do not stop an active Run.\nAt the limit, Cogwork stops all work of the threads, and the Run ends as failed.\nCancelled: a person stopped it.\nA daemon stop is not an end.",
+    "reason": "C; A: Workflow model Change (2026-12-15): Decline, don't unwind. Symphony stops such a Run [S]; Cogwork does not, because the agent can be in the middle of a push. A Run that continues holds its Claim.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "scenario",
+    "formerId": "row 13"
+  },
+  {
+    "id": "SL-14",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Compaction**\nChat\n`/compact`, and the automatic compaction of the Harness\nAFK\nOnly the automatic compaction",
+    "reason": "C",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "scenario",
+    "formerId": "row 14"
+  },
+  {
+    "id": "SL-15",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Goals, `/clear`, restart the session**\nChat\nThe person\nAFK\nNone",
+    "reason": "C",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "scenario",
+    "formerId": "row 15"
+  },
+  {
+    "id": "SL-16",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Plan mode**\nChat\nA message of the person ends plan mode\nAFK\nA Workflow step or an agent sets it (PL-05). A plan goes to the one who started the thread.\nA Workflow in plan mode: the Run waits, and \"Needs you\" shows \"a plan is ready\".\nThe message of the person accepts or changes the plan, and the agent does the work in the same Run.\nA thread that an agent started in plan mode gives its plan to the parent agent.",
+    "reason": "S (the mechanism); A: Workflow model Change (2026-12-15): A Workflow in plan mode is then the way to have a plan that a person approves.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "harness-case",
+    "formerId": "row 16"
+  },
+  {
+    "id": "SL-17",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A change of the model or the Harness**\nChat\nThe person chooses\nAFK\nAn automatic change is off by default (PJ-17)\nOne switch, \"Runs use the fallback model\", off by default: a setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority.\nWith the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread.\nA continuation or a \"Try again\" on a different Harness gets a handoff.",
+    "reason": "A: Harness instances Change (2026-12-16): t3code has no switch: a workflow step with no model uses the fallback model [S]. One switch for one choice of the person: \"spend on the second model with no person there\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"
+    ],
+    "proof": "module-test",
+    "formerId": "row 17"
+  },
+  {
+    "id": "SL-18",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An approval request and an agent question: the mechanism**\nChat\nSame\nAFK\nSame",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": "harness-case",
+    "formerId": "row 18"
+  },
+  {
+    "id": "SL-19",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Who answers**\nChat\nThe person, with no timer\nAFK\nNo person. Decided for an approval request in [Grill: the sandbox and the permission modes, as t3code has them](https://github.com/audio-dog/cogwork/issues/1689) (SP-12, SP-13): it waits with no timer and no automatic answer, the Run shows that it needs the person, and the Run does not show success while it waits. During a Run, the agent needs a person: an agent question, a secret request, a Git hooks request, or the mark \"needs the person\".\nThe Run waits, as for an approval request (SP-12, SP-13), and it shows that it needs the person.\nNo setting for \"fail and do not wait\".",
+    "reason": "C; A: no Work item waits, Workflow model Change (2026-12-10): t3code waits, and no code path gives an automatic answer [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7602677704"
+    ],
+    "proof": "scenario",
+    "formerId": "row 19"
+  },
+  {
+    "id": "SL-20",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**An agent answers for a second thread**\nChat\nQuestions: In (AQ-13). AQ-14 is Never.\nAn agent cannot answer the approval request of a second thread.\nAFK\nSame",
+    "reason": "A: what an agent may do Change (2026-12-10): The person chose a mode that asks the person; with an agent answer, the mode means nothing.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
+    "proof": "module-test",
+    "formerId": "row 20"
+  },
+  {
+    "id": "SL-21",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A sign-in for an MCP server; background work that needs the person**\nChat\nThe thread asks the person\nAFK\nDuring a Run, the agent needs a person: an agent question, a secret request, a Git hooks request, or the mark \"needs the person\".\nThe Run waits, as for an approval request (SP-12, SP-13), and it shows that it needs the person.",
+    "reason": "A: what an agent may do Change (2026-12-10): t3code waits, and no code path gives an automatic answer [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
+    "proof": "scenario",
+    "formerId": "row 21"
+  }
+]
