@@ -1,0 +1,24 @@
+packages/scenarios/src/instance.mjs
+  s_a45bf6de1e677e::t_bdfcddf8f2e424 115
+  s_a45bf6de1e677e::t_0df92e170ef980 79-81
+.github/workflows/debug-window-crash.yml
+  s_a45bf6de1e677e::t_bdfcddf8f2e424 19,37-38,53
+packages/scenarios/src/cogwork.mjs
+  s_a45bf6de1e677e::t_bdfcddf8f2e424 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f33e1a7cd2f9343452d83777dafa6c6988ef0e36",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
