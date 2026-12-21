@@ -5,11 +5,12 @@
 import * as Atom from "effect/reactivity/Atom";
 
 import { type Thread, threads } from "../components/layout-prototype-data";
+import { needsYouThreads } from "../components/layout-prototype-needs-you-data";
 import type { GroupBy } from "../components/layout-prototype-sidebar-views";
 
-export type Surface = "chat" | "workflows" | "runs";
+export type Surface = "chat" | "workflows" | "runs" | "needs-you";
 
-const surfaces: ReadonlyArray<Surface> = ["chat", "workflows", "runs"];
+const surfaces: ReadonlyArray<Surface> = ["chat", "workflows", "runs", "needs-you"];
 
 /** The surface that the search param of the route names. A value that is not a surface is the chat. */
 export const surfaceOf = (value: string | undefined): Surface =>
@@ -27,6 +28,10 @@ export interface UndoRecord {
 
 export const firstThreadId = "t-layout";
 
+// The list holds the threads of the prototype of "Needs you" also. The provider shows them only
+// while a variant of that prototype is on.
+export const threadsAtStart: ReadonlyArray<Thread> = [...threads, ...needsYouThreads];
+
 export const layoutPrototypeAtoms = {
   /** The home screen: no thread is open, and the composer starts a new thread. */
   home: Atom.make(true),
@@ -35,7 +40,7 @@ export const layoutPrototypeAtoms = {
   panelOpen: Atom.make(false),
   panelTab: Atom.make<PanelTab>("diff"),
   detailsOpen: Atom.make(false),
-  threads: Atom.make<ReadonlyArray<Thread>>(threads),
+  threads: Atom.make<ReadonlyArray<Thread>>(threadsAtStart),
   /** TH-39: the Projects whose threads the sidebar shows. Empty is all Projects. */
   projectScope: Atom.make<ReadonlyArray<string>>([]),
   pinnedProjects: Atom.make<ReadonlyArray<string>>([]),

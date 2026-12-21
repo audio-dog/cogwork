@@ -23,6 +23,7 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiFilter3Line } from "@remixicon/react";
+import type { ReactNode } from "react";
 
 import type { Surface } from "../store/layout-prototype";
 import { usePrototype } from "./layout-prototype-context";
@@ -96,8 +97,28 @@ export function WorkflowFilterMenu({ iconOnly = false }: { iconOnly?: boolean })
   );
 }
 
-/** A Run, or a thread that waits for the person: the title and the status, then the Workflow and the item. */
-export function RunRow({ thread, activeOn }: { thread: Thread; activeOn: Surface }) {
+export const runLabel = (thread: Thread) =>
+  thread.run ? `${thread.run.workflow} · ${thread.run.item}` : "Chat";
+
+export const runRowClassName =
+  "h-auto flex-col items-stretch gap-0.5 rounded-md py-1.5 group-has-data-[sidebar=menu-action]/menu-item:pr-2 data-active:bg-background data-active:ring-1 data-active:ring-sidebar-border data-active:ring-inset";
+
+/**
+ * A Run, or a thread that waits for the person: the title and the status, then a line of detail
+ * (the Workflow and the item when no detail is given). LP-68: `children` are the controls of the
+ * row, and they take the place of the time while the row is hot.
+ */
+export function RunRow({
+  thread,
+  activeOn,
+  detail,
+  children,
+}: {
+  thread: Thread;
+  activeOn: Surface;
+  detail?: string;
+  children?: ReactNode;
+}) {
   const { state, actions } = usePrototype();
   const active = !state.home && state.surface === activeOn && state.threadId === thread.id;
   return (
@@ -105,7 +126,7 @@ export function RunRow({ thread, activeOn }: { thread: Thread; activeOn: Surface
       <SidebarMenuButton
         isActive={active}
         onClick={() => actions.openThread(thread.id)}
-        className="h-auto flex-col items-stretch gap-0.5 rounded-md py-1.5 data-active:bg-background data-active:ring-1 data-active:ring-sidebar-border data-active:ring-inset"
+        className={runRowClassName}
       >
         <span className="flex min-w-0 items-center gap-2">
           <span className={cn("min-w-0 flex-1 truncate text-sm", thread.unread && "font-medium")}>
@@ -115,12 +136,19 @@ export function RunRow({ thread, activeOn }: { thread: Thread; activeOn: Surface
         </span>
         <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           {thread.project && <ProjectMonogram project={thread.project} />}
-          <span className="min-w-0 truncate">
-            {thread.run ? `${thread.run.workflow} · ${thread.run.item}` : "Chat"}
+          <span className="min-w-0 truncate">{detail ?? runLabel(thread)}</span>
+          <span
+            className={cn(
+              "ml-auto shrink-0 tabular-nums",
+              children !== undefined &&
+                "group-focus-within/menu-item:invisible group-hover/menu-item:invisible",
+            )}
+          >
+            {thread.time}
           </span>
-          <span className="ml-auto shrink-0 tabular-nums">{thread.time}</span>
         </span>
       </SidebarMenuButton>
+      {children}
     </SidebarMenuItem>
   );
 }
@@ -136,21 +164,33 @@ export function FlatRunList({ threads, activeOn }: { threads: ReadonlyArray<Thre
 }
 
 /** The Runs that the filters find, in the groups of the earlier "All runs" tab (LP-158). */
-export function GroupedRunList({ activeOn }: { activeOn: Surface }) {
+export function useRunGroups() {
   const { allGroups } = useRunFilters();
-  const groups = runGroups
+  return runGroups
     .map((group) => ({ ...group, runs: runsInGroup(allGroups, group.id) }))
     .filter((group) => group.runs.length > 0);
+}
+
+export function RunGroup({ label, count, children }: { label: string; count: number; children: ReactNode }) {
+  return (
+    <SidebarGroup className="px-2 py-1">
+      <SidebarGroupLabel className="gap-2">
+        <span className="min-w-0 flex-1">{label}</span>
+        <span className="font-normal tabular-nums">{count}</span>
+      </SidebarGroupLabel>
+      {children}
+    </SidebarGroup>
+  );
+}
+
+export function GroupedRunList({ activeOn }: { activeOn: Surface }) {
+  const groups = useRunGroups();
   return (
     <SidebarContent>
       {groups.map((group) => (
-        <SidebarGroup key={group.id} className="px-2 py-1">
-          <SidebarGroupLabel className="gap-2">
-            <span className="min-w-0 flex-1">{group.label}</span>
-            <span className="font-normal tabular-nums">{group.runs.length}</span>
-          </SidebarGroupLabel>
+        <RunGroup key={group.id} label={group.label} count={group.runs.length}>
           <FlatRunList threads={group.runs} activeOn={activeOn} />
-        </SidebarGroup>
+        </RunGroup>
       ))}
     </SidebarContent>
   );

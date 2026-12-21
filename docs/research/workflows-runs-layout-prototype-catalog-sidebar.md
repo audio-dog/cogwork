@@ -2,6 +2,15 @@
 
 Part of the [catalog of the Workflows and the Runs in the main layout](./workflows-runs-layout-prototype-catalog.md). Read "How to read a row" there first.
 
+The item rows say what the prototype does. An answer of
+[the questions and the gaps](./workflows-runs-layout-prototype-catalog-open.md) wins. The rows that
+an answer changes:
+
+- WR-2: WR-Q4 (what the search matches), WR-Q5 (the View button is disabled in Runs and in Needs you).
+- WR-14, WR-16: WR-G6 ("99+", and the test of the breakpoint).
+- WR-19, WR-23: WR-G9 (a menu closes on a choice), WR-Q8 (the order of the Workflows).
+- WR-25: WR-Q10 (the choice goes back to "All Workflows" when the app starts).
+
 ## 1. The structure of the sidebar
 
 | ID   | Item                                                                                                                                                                                                                                                           | Sys | Serves       | Source                          | State                  |

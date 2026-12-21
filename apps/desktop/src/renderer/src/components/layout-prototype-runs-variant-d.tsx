@@ -16,7 +16,9 @@ import {
 import { Sidebar, SidebarContent } from "@cogwork/ui/components/sidebar";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine, RiArrowLeftSLine } from "@remixicon/react";
+import type { ComponentType } from "react";
 
+import type { Surface } from "../store/layout-prototype";
 import type { ListFilter } from "../store/layout-prototype-runs";
 import { usePrototype } from "./layout-prototype-context";
 import {
@@ -27,6 +29,9 @@ import {
   ThreadMain,
   WorkflowMain,
 } from "./layout-prototype-frame";
+import { NeedsYouList, RunsList } from "./layout-prototype-needs-you";
+import { useNeedsYou, useNeedsYouVariant } from "./layout-prototype-needs-you-state";
+import { NeedsYouPage } from "./layout-prototype-needs-you-variant-c";
 import { WorkflowFilterMenu } from "./layout-prototype-runs-list";
 import { useRunFilters } from "./layout-prototype-runs-state";
 import { FilteredList, listFilters, needsThePerson } from "./layout-prototype-runs-variant-b";
@@ -113,9 +118,11 @@ function FilterMenu({ waiting }: { waiting: number }) {
  * one menu (a container query on the row, so it follows the width of the sidebar, not the window).
  */
 function FilterRow() {
-  const { meta } = usePrototype();
+  const prototype = usePrototype();
+  const { variant } = useNeedsYouVariant();
+  const { meta } = useNeedsYou();
   const { listFilter } = useRunFilters();
-  const waiting = meta.threads.filter(needsThePerson).length;
+  const waiting = variant === "off" ? prototype.meta.threads.filter(needsThePerson).length : meta.count;
   return (
     <div className="@container px-2 pb-1">
       <div className="flex h-7 items-center gap-1">
@@ -148,6 +155,18 @@ function BackToThreads() {
   );
 }
 
+const listsOfNeedsYou: Partial<Record<ListFilter, ComponentType>> = {
+  runs: RunsList,
+  "needs-you": NeedsYouList,
+};
+
+function ListOfFilter() {
+  const { variant } = useNeedsYouVariant();
+  const { listFilter } = useRunFilters();
+  const List = (variant === "off" ? undefined : listsOfNeedsYou[listFilter]) ?? FilteredList;
+  return <List />;
+}
+
 function SidebarList() {
   const { state } = usePrototype();
   if (state.surface === "workflows") {
@@ -164,15 +183,20 @@ function SidebarList() {
     <>
       <ListHeader />
       <FilterRow />
-      <FilteredList />
+      <ListOfFilter />
     </>
   );
 }
 
+const mainViews: Partial<Record<Surface, ComponentType>> = {
+  workflows: WorkflowMain,
+  "needs-you": NeedsYouPage,
+};
+
 function MainView() {
   const { state } = usePrototype();
-  if (state.surface === "workflows") return <WorkflowMain />;
-  return <ThreadMain />;
+  const Main = mainViews[state.surface] ?? ThreadMain;
+  return <Main />;
 }
 
 export function VariantCombined() {

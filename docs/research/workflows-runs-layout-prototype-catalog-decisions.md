@@ -1,6 +1,8 @@
-# Decisions, assumptions, and what they replace
+# Decisions, and what they replace
 
 Part of the [catalog of the Workflows and the Runs in the main layout](./workflows-runs-layout-prototype-catalog.md). Read "How to read a row" there first.
+
+The assumptions of the agent, with the result of each one, are in [the assumptions](./workflows-runs-layout-prototype-catalog-assumptions.md).
 
 ## Decisions of the maintainer
 
@@ -15,37 +17,37 @@ Part of the [catalog of the Workflows and the Runs in the main layout](./workflo
 | WR-D7 | A   | **A Run opens its thread in the main view, below the Run banner.** No page, no table and no tab of Runs.                                                                                                    | WE-D5. The maintainer rejected the Runs page of C and the Runs tab of A by the choice of D.                                                                                                                                                                       |
 | WR-D8 | A   | **The list shows the thread of each Run that has a thread, when no filter is on.** The rule "the thread of a Run goes into the sidebar when a person sends a message in it or pins it" (CM-A3, LP-45) goes. | The maintainer confirmed it on 2026-12-18: "this should overwrite the old rule. I quite like this experience of being able to see runs in the sidebar much more, it's much more intuitive." This answers LP-Q2, which the Workflow editor prototype opened again. |
 
-## Assumptions
-
-Each item is an inference of the agent from the prototype that the maintainer accepted. The
-maintainer accepts or rejects each one.
-
-| ID     | Sys | Assumption                                                                                                                                                                   | What the prototype does                                          |
-| ------ | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| WR-A1  | A   | A failed Run waits for the person, as a stopped Run does (NW-05: a Run ended and work is left).                                                                              | "Failed" is in the group "Needs you" and in the "Needs you" list |
-| WR-A2  | S   | "Chats" shows no thread of a Run, also when a person sent a message in it.                                                                                                   | Chats = each thread that no Run points at                        |
-| WR-A3  | A   | A queued Run is not in the list with no filter on, and not in "Chats". It shows only with "Runs", in the group "Queued", because it has no thread yet (NW-06).               | As stated                                                        |
-| WR-A4  | S   | "Needs you" holds the chat threads that wait for an approval or an answer, and the Runs that need the person. Its count adds the two.                                        | Count 6: two chat threads and four Runs                          |
-| WR-A5  | A   | The Workflow filter shows only while "Runs" is on.                                                                                                                           | As stated                                                        |
-| WR-A6  | S   | The filters stay as the person left them while the Workflows are open. They also stay after a visit to Settings. They go back to "All" when the app starts or reloads.       | They live in memory only                                         |
-| WR-A7  | S   | The filter chips change to the menu below 14rem (224 px) of row content, that is a sidebar narrower than about 15rem. With the default sidebar width of 16rem the chips fit. | A container query on the filter row                              |
-| WR-A8  | A   | The Workflows button shows no mark when a Run needs the person. The "Needs you" chip has the count. LP-11 goes.                                                              | No dot on the button                                             |
-| WR-A9  | S   | In the Workflows mode, the search row (search, Projects, View, new thread) and the filter row are not shown.                                                                 | As stated                                                        |
-| WR-A10 | A   | The Project scope of the Projects menu (TH-39) also filters the Runs in "Runs".                                                                                              | As stated. "Needs you" does not follow it: see WR-Q1             |
-
 ## Earlier decisions that change
 
-| Decision                                                                                                                                 | Change                                                                                                                                            |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| LP-45, CM-A3, LP-Q2: the thread of a Run is in the sidebar only when a person took part in it.                                           | WR-D8 replaces it. With no filter on, the list has each Run that has a thread.                                                                    |
-| LP-11: the Workflows button has a dot in the warning colour when a Run needs the person.                                                 | WR-A8: the dot goes. The Runs are not under the Workflows button. The "Needs you" chip has the count.                                             |
-| LP-157, LP-158, LP-159 (the lists "Needs you" and "All runs", and the thread of a Run beside the list). WE-D5 left their new place open. | The filter "Needs you" replaces LP-157. The filter "Runs" with its four groups replaces LP-158. The main view replaces the thread pane of LP-159. |
-| LP-58: line 3 of a card shows the branch.                                                                                                | For the thread of a Run, line 3 shows the Workflow and the Work item, with a flash icon (WR-44). A chat thread keeps the branch.                  |
-| WE-1: the Workflows page has one top row with "Back" and the title.                                                                      | The Workflows are not a page with "Back". The Workflows button and the link "Threads" at the top of the sidebar close them (WR-71, WR-73).        |
-| WE-2: three columns, the list of Workflows (16rem), the editor, the conversation.                                                        | The list of Workflows is in the left sidebar, at the width of the sidebar (WR-75). The editor and the conversation stay.                          |
-| CM-06: "a person opens the thread of a Run from the Run".                                                                                | A Run row is the thread of the Run. The row opens it (WR-42).                                                                                     |
+| Decision                                                                                                                                 | Change                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| LP-45, CM-A3, LP-Q2: the thread of a Run is in the sidebar only when a person took part in it.                                           | WR-D8 replaces it. With no filter on, the list has each Run that has a thread.                                                                                                                              |
+| LP-11: the Workflows button has a dot in the warning colour when a Run needs the person.                                                 | WR-A8: the dot goes. The Runs are not under the Workflows button. The "Needs you" chip has the count.                                                                                                       |
+| LP-157, LP-158, LP-159 (the lists "Needs you" and "All runs", and the thread of a Run beside the list). WE-D5 left their new place open. | The filter "Needs you" replaces LP-157. The filter "Runs" with its four groups replaces LP-158. The main view replaces the thread pane of LP-159.                                                           |
+| LP-58: line 3 of a card shows the branch.                                                                                                | For the thread of a Run, line 3 shows the Workflow and the Work item, with a flash icon (WR-44). A chat thread keeps the branch.                                                                            |
+| WE-1: the Workflows page has one top row with "Back" and the title.                                                                      | The Workflows are not a page with "Back". The Workflows button and the link "Threads" at the top of the sidebar close them (WR-71, WR-73).                                                                  |
+| WE-2: three columns, the list of Workflows (16rem), the editor, the conversation.                                                        | The list of Workflows is in the left sidebar, at the width of the sidebar (WR-75). The editor and the conversation stay.                                                                                    |
+| CM-06: "a person opens the thread of a Run from the Run".                                                                                | A Run row is the thread of the Run. The row opens it (WR-42).                                                                                                                                               |
+| WM-46: a Park has two actions, "Try again" and "Dismiss".                                                                                | WR-Q6: the dismiss stays, and its control is Settle, or Archive, of the thread of the Run. No separate "Dismiss" control.                                                                                   |
+| TH-19: automatic settlement after 7 days, or when the pull request is merged or closed.                                                  | WR-Q12 adds one rule for the AFK system: the thread of a Run that ended as done settles when the person read it.                                                                                            |
+| LP-59 to LP-66: the words of the status on a card.                                                                                       | WR-Q2 adds "Plan" and "Not done" for the thread of a Run.                                                                                                                                                   |
+| LP-277: the state words of the Run banner.                                                                                               | WR-Q2: the long words of [the status table](./workflows-runs-layout-prototype-catalog-sidebar-lists.md#8-the-status-of-a-run-as-the-build-makes-it). The state "Needs you" goes. The spinner goes (WR-Q18). |
 
-No decision of the Workflow model changes.
+The Workflow model changes in one detail: the control of the dismiss of WM-46.
+
+## Decisions of the maintainer in the grill of the open questions
+
+On 2026-12-18. The full answers are in
+[the questions and the gaps](./workflows-runs-layout-prototype-catalog-open.md).
+
+| ID              | Sys | Decision                                                                                       |
+| --------------- | --- | ---------------------------------------------------------------------------------------------- |
+| WR-Q1           | S   | "Needs you" and its count do not follow the Project scope.                                     |
+| WR-Q2           | S   | One table of status words, with a short word for each list row and a long word for the banner. |
+| WR-Q6           | S   | Settle of the thread of a Park is its "Dismiss".                                               |
+| WR-Q12          | A   | The thread of a Run that ended as done settles when the person read it.                        |
+| WR-Q15          | S   | The group "Needs you" of Runs and the chip "Needs you" keep their two counts.                  |
+| WR-A1 to WR-A10 |     | Accepted. WR-A1 and WR-A3 have a change. WR-A6 answers WR-Q10.                                 |
 
 ## Rejected
 
