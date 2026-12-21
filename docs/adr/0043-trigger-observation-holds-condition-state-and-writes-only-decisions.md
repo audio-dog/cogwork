@@ -214,3 +214,52 @@ Considered options:
   items, and every request draws on one rate limit.
 - **A shorter poll interval.** Rejected. The read caused the delay, not the interval, and the
   maintainer keeps the 60-second interval to protect the rate limit.
+
+## Amendment (2026-12-21) — one pass of the rolling read takes 15 polls
+
+The rolling full read read 14 pull requests in full on each poll, the design target of about 200 for
+each Workspace in 15 polls. colonylabs/colony has 466 open pull requests, so a check that ran again
+on an unchanged head waited about 34 polls. A stacked pull request whose pull request below had
+merged read that pull request and its merge commit on every poll.
+([#1630](https://github.com/audio-dog/cogwork/issues/1630))
+
+**The rolling read is sized by the open pull requests of a Workspace.** It reads one fifteenth of
+them on each poll, so one pass takes 15 polls. It reads at least 14, so a small Workspace keeps a
+short pass, and at most 34, so the time of a poll stays bounded above 500 open pull requests.
+
+**The rolling read reads only what nothing else sees.** It reads the check runs, because a check
+that runs again does not change the pull request, and the detail, because GitHub can compute the
+mergeability of an unchanged head and base again. It does not read the comments, the review
+comments, or the reviews: the update time shows them (observed in #1587). At 466 open pull
+requests, a poll makes 64 rolling reads, where it made 70 before.
+
+**Feedback is settled 30 seconds after its update time.** The update time has a precision of one
+second, so a second comment in the same second does not move it, and the list of comments can lag
+the update time. The source therefore reads the feedback again until one read came at least 30
+seconds (the grace of the modified-since read) after the update time. A change costs one more
+feedback read, not a read on each poll.
+
+**A fact that cannot change is read once.** A merged pull request below stays merged, and a head
+holds a merge commit or not for good. The source keeps both, so a stacked pull request costs no read
+on a poll where its head did not change.
+
+Facts behind it, observed on 2026-12-21: a conditional read of check runs gives a `304` that does
+not move `x-ratelimit-used`, also for an empty list. GitHub does not document whether a `304` counts
+toward its secondary limit of 900 points a minute for each endpoint. The rolling read stays below
+the request count it had before, so it adds no exposure to that limit.
+
+Considered options:
+
+- **A conditional read of the checks of every open head on each poll.** Rejected. The time of a poll
+  grows with open items, which the amendment of 2026-12-05 rejects, and the secondary limit for a
+  `304` is not documented.
+- **Keep the rolling read at 14.** Rejected. The wait for a check that runs again grows with open
+  pull requests.
+- **Start the poll interval when the read starts.** Rejected. The amendment of 2026-12-05 starts the
+  interval of a Workspace when its admission ends, so that one Workspace cannot poll again while its
+  reports wait. A pass of 15 polls takes 15 minutes plus the time of 15 reads.
+- **Keep the comments, the review comments, and the reviews in the rolling read.** Rejected. They cost
+  three reads of each pull request in the read, and a pass would still miss a comment for up to 15
+  polls. The settle time above sees it in the next poll.
+- **A time bound on an empty list of checks.** Rejected. It would count "no checks yet" as "no
+  checks", and it saves no budget, because an unchanged empty list gives a `304`.
