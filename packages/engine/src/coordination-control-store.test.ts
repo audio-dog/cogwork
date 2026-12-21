@@ -84,6 +84,7 @@ const recordAfterLaterClaims = Effect.fn("coordination-control-store.test.record
   yield* coordination.release(issue, afterRestart.claim);
   yield* TestClock.setTime(1);
   yield* coordination.recordStackedOnClosed(issue, 4);
+  yield* coordination.recordStackedOnMerged(issue, 4, 7);
   const afterClose = yield* coordination.stackedOnIn(WorkspaceId.make("workspace"));
   yield* TestClock.setTime(2);
   const same = yield* coordination.claim(issue, {
@@ -271,11 +272,11 @@ layer(NodeServices.layer)((it) => {
         const later = yield* withCoordination(storePath, recordAfterLaterClaims);
 
         assert.deepStrictEqual(later, [
-          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1 }],
-          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1 }],
-          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
-          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
-          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null }],
+          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1, mergedAtMillis: 7 }],
+          [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: 1, mergedAtMillis: 7 }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null, mergedAtMillis: null }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null, mergedAtMillis: null }],
+          [{ item: issue, stackedOn: stackedOn(5), closedAtMillis: null, mergedAtMillis: null }],
           [],
         ]);
       }),
@@ -301,7 +302,9 @@ layer(NodeServices.layer)((it) => {
           Effect.andThen(coordination.stackedOnIn(WorkspaceId.make("workspace"))),
         ),
       );
-      assert.deepStrictEqual(records, [{ item: issue, stackedOn: stackedOn(4), closedAtMillis: null }]);
+      assert.deepStrictEqual(records, [
+        { item: issue, stackedOn: stackedOn(4), closedAtMillis: null, mergedAtMillis: null },
+      ]);
     }),
   );
 

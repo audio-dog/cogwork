@@ -119,6 +119,7 @@ export interface StackedOnRecord {
   readonly item: TrackerItem;
   readonly stackedOn: StackedOn;
   readonly closedAtMillis: number | null;
+  readonly mergedAtMillis: number | null;
 }
 
 export interface SourceControlProviderService {

@@ -40,6 +40,7 @@ class Probe extends Context.Service<
   {
     readonly notices: Queue.Queue<string>;
     readonly closeCalls: Ref.Ref<number>;
+    readonly reads: Ref.Ref<number>;
     readonly below: Ref.Ref<Effect.Effect<PullRequestState, IssueTrackerError>>;
   }
 >()("@cogwork/engine/coordination-stacked-on.test/Probe") {}
@@ -83,9 +84,10 @@ const tracker = Layer.effect(
 
 const sourceControl = Layer.effect(
   SourceControlProvider,
-  Effect.map(Probe, ({ closeCalls, below }) => ({
+  Effect.map(Probe, ({ closeCalls, reads, below }) => ({
     ...emptyService,
-    pullRequestState: () => Effect.flatten(Ref.get(below)),
+    pullRequestState: () =>
+      Ref.update(reads, (count) => count + 1).pipe(Effect.andThen(Ref.get(below)), Effect.flatten),
     closePullRequest: () => Ref.update(closeCalls, (calls) => calls + 1),
   })),
 );
@@ -94,7 +96,12 @@ const probe = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
   Layer.effect(
     Probe,
     Effect.all(
-      { notices: Queue.unbounded<string>(), closeCalls: Ref.make(0), below: Ref.make(state) },
+      {
+        notices: Queue.unbounded<string>(),
+        closeCalls: Ref.make(0),
+        reads: Ref.make(0),
+        below: Ref.make(state),
+      },
       { concurrency: 1 },
     ),
   );
@@ -117,6 +124,12 @@ const environment = (state: Effect.Effect<PullRequestState, IssueTrackerError>) 
 
 const closed = Effect.succeed<PullRequestState>({ ...branches, state: "closed" });
 const open = Effect.succeed<PullRequestState>({ ...branches, state: "open" });
+const merged = Effect.succeed<PullRequestState>({
+  ...branches,
+  state: "merged",
+  mergeCommit: "abc",
+  mergedAtMillis: 1,
+});
 
 const claimStackedItem = () =>
   Effect.gen(function* () {
@@ -185,15 +198,7 @@ it.effect("posts one Park notice with the closed pull request and the two ways t
 );
 
 const noParkCases = [
-  {
-    name: "a merged pull request",
-    state: Effect.succeed<PullRequestState>({
-      ...branches,
-      state: "merged",
-      mergeCommit: "abc",
-      mergedAtMillis: 1,
-    }),
-  },
+  { name: "a merged pull request", state: merged },
   { name: "an open pull request", state: open },
   {
     name: "a failed read",
@@ -296,5 +301,19 @@ it.effect("keeps the park state across a daemon restart", () =>
       (yield* (yield* makeControlStoreCoordination).read(issue)).gate(operation)._tag,
       "Open",
     );
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("clears the park when the pull request below merges, and reads it no more", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* checkStackedOnPullRequests();
+
+    yield* setBelow(merged);
+    yield* checkStackedOnPullRequests();
+    yield* checkStackedOnPullRequests();
+
+    assert.strictEqual(yield* Ref.get((yield* Probe).reads), 2);
+    assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
   }).pipe(Effect.provide(environment(closed))),
 );

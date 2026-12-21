@@ -333,6 +333,11 @@ interface CoordinationAuthority {
     ref: WorkItemRef,
     pullRequest: number,
   ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
+  readonly recordStackedOnMerged: (
+    ref: WorkItemRef,
+    pullRequest: number,
+    mergedAtMillis: number,
+  ) => Effect.Effect<void, CoordinationError>;
 }
 
 export type StackedOnClosedOutcome = "changed" | "unchanged";
@@ -380,6 +385,11 @@ export interface CoordinationService {
     ref: WorkItemRef,
     pullRequest: number,
   ) => Effect.Effect<StackedOnClosedOutcome, CoordinationError>;
+  readonly recordStackedOnMerged: (
+    ref: WorkItemRef,
+    pullRequest: number,
+    mergedAtMillis: number,
+  ) => Effect.Effect<void, CoordinationError>;
 }
 
 type AuthorityByTag = { [Tag in WorkItemRef["_tag"]]: CoordinationAuthority };
@@ -471,6 +481,8 @@ export const makeCoordination = (
         authority(ref).recordStackedOnClosed(ref, pullRequest, atMillis),
       ),
     clearStackedOnClosed: (ref, pullRequest) => authority(ref).clearStackedOnClosed(ref, pullRequest),
+    recordStackedOnMerged: (ref, pullRequest, mergedAtMillis) =>
+      authority(ref).recordStackedOnMerged(ref, pullRequest, mergedAtMillis),
   };
 };
 
@@ -487,6 +499,7 @@ const unavailableAuthority = (error: CoordinationError): CoordinationAuthority =
   startOver: () => Effect.fail(error),
   recordStackedOnClosed: () => Effect.fail(error),
   clearStackedOnClosed: () => Effect.fail(error),
+  recordStackedOnMerged: () => Effect.fail(error),
 });
 
 export const coordinationFromAuthority = <R>(

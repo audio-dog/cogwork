@@ -68,6 +68,7 @@ export const StoredStackedOn = Schema.Struct({
   workItem: Schema.String,
   stackedOn: StackedOn,
   closedAtMillis: Schema.NullOr(Schema.Finite),
+  mergedAtMillis: Schema.NullOr(Schema.Finite),
 });
 export const StoredStackedOnRow = Schema.Struct({
   ...StackedOn.fields,
@@ -76,11 +77,11 @@ export const StoredStackedOnRow = Schema.Struct({
 
 export const stackedOnRecordIn =
   (workspace: WorkspaceId) =>
-  ({ workItem, stackedOn, closedAtMillis }: typeof StoredStackedOn.Type) =>
+  ({ workItem, stackedOn, closedAtMillis, mergedAtMillis }: typeof StoredStackedOn.Type) =>
     Option.fromNullOr(refOfKey(workItem)).pipe(
       Option.filter(isTrackerItem),
       Option.filter((item) => item.workspace === workspace),
-      Option.map((item): StackedOnRecord => ({ item, stackedOn, closedAtMillis })),
+      Option.map((item): StackedOnRecord => ({ item, stackedOn, closedAtMillis, mergedAtMillis })),
     );
 
 export const storedParkInput = (row: typeof StoredPark.Type, reason: ParkReason) =>

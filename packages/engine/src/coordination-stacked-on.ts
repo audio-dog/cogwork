@@ -20,6 +20,13 @@ const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
       concurrency: 1,
       discard: true,
     });
+    if (below.state !== "merged") return;
+    const { mergedAtMillis } = below;
+    yield* Effect.forEach(
+      records,
+      ({ item }) => coordination.recordStackedOnMerged(item, pullRequest, mergedAtMillis),
+      { concurrency: 1, discard: true },
+    );
   },
   (effect, _workspace, pullRequest) =>
     effect.pipe(
@@ -31,7 +38,8 @@ const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
 const checkWorkspaceItems = Effect.fn("CoordinationStackedOn.checkWorkspaceItems")(
   function* (workspace: RegisteredWorkspace) {
     const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
-    const byPullRequest = Map.groupBy(records, ({ stackedOn }) => stackedOn.pullRequest);
+    const unmerged = records.filter(({ mergedAtMillis }) => mergedAtMillis === null);
+    const byPullRequest = Map.groupBy(unmerged, ({ stackedOn }) => stackedOn.pullRequest);
     yield* Effect.forEach(
       byPullRequest,
       ([pullRequest, stacked]) => checkPullRequest(workspace, pullRequest, stacked),
