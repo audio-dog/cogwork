@@ -1,10 +1,11 @@
-import { writeFile } from "node:fs/promises";
+import { cp, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { test as base } from "@playwright/test";
 
 import { namedRowsProblem } from "./declared-steps.ts";
 import { prepareInstance } from "./instance.mjs";
+import { fakeHarness, findLiveHarness } from "./live-harness.mjs";
 
 /**
  * @typedef {object} Cogwork
@@ -17,8 +18,23 @@ import { prepareInstance } from "./instance.mjs";
  * @property {string} dataFolder The Data folder of the instance.
  * @property {import("./fake-github.mjs").FakeGitHub} github
  * @property {(folder: string) => Promise<void>} chooseFolder Playwright cannot operate a native dialog.
- * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn
+ * @property {(turn: { result: object | null }) => Promise<void>} scriptTurn In a live run, the real
+ *   model gives the result, and this does nothing.
+ * @property {{ name: string, label: string }} harness The Harness that the Scenario drives: its name in
+ *   the app, and its label in the window.
+ * @property {number} turnTimeout The time in milliseconds that a step can wait for a turn of the Harness.
  */
+
+// A crash dump of the app holds its environment, and that can hold a key. So a failed live run keeps
+// only the Control store.
+const isControlStore = (dataFolder) => (file) =>
+  file === dataFolder || /^control\.db(-wal|-shm)?$/.test(path.basename(file));
+
+const liveHarnessOf = async (name) => {
+  const found = await findLiveHarness(name);
+  if ("notRun" in found) throw new Error(found.notRun);
+  return found.harness;
+};
 
 export const test = base.extend({
   // An automatic fixture, so that the check also runs for a Scenario that does not use `cogwork`.
@@ -39,9 +55,13 @@ export const test = base.extend({
     },
     { auto: true },
   ],
+  // The name of a real Harness. Only `playwright.live.config.mjs` sets it, so `pnpm scenarios` has
+  // no path to a real model call.
+  liveHarness: [undefined, { option: true }],
   /** @type {import("@playwright/test").TestFixture<Cogwork, import("@playwright/test").PlaywrightWorkerArgs>} */
-  cogwork: async ({ playwright, ranSteps }, provide, testInfo) => {
-    const instance = await prepareInstance();
+  cogwork: async ({ playwright, liveHarness, ranSteps }, provide, testInfo) => {
+    const live = liveHarness === undefined ? undefined : await liveHarnessOf(liveHarness);
+    const instance = await prepareInstance(live);
     const app = await playwright._electron.launch(instance.launch);
     const window = await app.firstWindow();
     const capture = async (label) => {
@@ -61,6 +81,10 @@ export const test = base.extend({
         dialog.showOpenDialog = () => Promise.resolve({ canceled: false, filePaths: [chosen] });
       }, folder);
     const scriptTurn = (turn) => writeFile(instance.turn, JSON.stringify(turn));
+    const settings =
+      live === undefined
+        ? { harness: fakeHarness, turnTimeout: 60_000 }
+        : { harness: { name: live.name, label: live.label }, turnTimeout: 600_000 };
     await provide({
       window,
       capture,
@@ -69,10 +93,12 @@ export const test = base.extend({
       github: instance.github,
       chooseFolder,
       scriptTurn,
+      ...settings,
     });
     // `prove` puts the pictures of the base and of the change with the same label in one row.
     await capture("end");
-    if (testInfo.status !== testInfo.expectedStatus) {
+    const failed = testInfo.status !== testInfo.expectedStatus;
+    if (failed) {
       await testInfo.attach("desktop log", { path: path.join(dataFolder, "cache/logs/main.log") });
       const network = testInfo.outputPath("network.json");
       await writeFile(
@@ -86,7 +112,16 @@ export const test = base.extend({
       await testInfo.attach("network", { path: network, contentType: "application/json" });
     }
     await app.close();
-    await instance.remove();
+    try {
+      if (failed && live !== undefined) {
+        await cp(dataFolder, testInfo.outputPath("data"), {
+          recursive: true,
+          filter: isControlStore(dataFolder),
+        });
+      }
+    } finally {
+      await instance.remove();
+    }
   },
 });
 
