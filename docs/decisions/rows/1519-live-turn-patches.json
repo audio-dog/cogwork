@@ -1,0 +1,94 @@
+[
+  {
+    "id": "PT-01",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Yes to both.** Cogwork can carry the live-turn change with `pnpm patch`, and a `@tanstack/ai-harness` session on the patched packages gets steer, an approval wait, and a question on Claude Code. Pull request: [#1695](https://github.com/audio-dog/cogwork/pull/1695).\n\nOne limit: a Run of today's engine gets none of this. The engine calls `chat()` directly, and no Cogwork code provides the capability. The patched packages give the live turn to the layer that provides it, such as a `@tanstack/ai-harness` session.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PT-02",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Four patches in `patches/`, named in `patchedDependencies`: `@tanstack/ai@1.12.0`, `@tanstack/ai-sandbox@1.7.2`, `@tanstack/ai-claude-code@1.2.0`, `@tanstack/ai-harness@0.8.0`. Each one changes `src/` and the built `.js` and `.d.ts` files in `dist/esm/`. The `.js.map` files stay as published. The build of `f7f57ee30` is the same as the published packages for each file that the change does not touch [R: `diff -rq`]. So a patch holds only the files of the change.\n\nWhat Cogwork needs from TanStack AI drops from 518 source lines to 194. The two patches go away in the build ticket that adds the Cogwork adapter, not before: `live-turn-patch.test.ts` runs the patched TanStack adapter now, and it is the only guard of the patches.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PT-03",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`docs/agents/dependency-updates.md`, step 4, has the files of each patch and the procedure to make the patches again.",
+    "reason": "The install stops with `ERR_PNPM_UNUSED_PATCH` when a patched package changes version [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875"],
+    "proof": "document"
+  },
+  {
+    "id": "PT-04",
+    "ticket": 1519,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The probes.** Three prototype commits on `patch/live-turn-cogwork-1519` (`de80b3f94`, `1176125c3`, `423fe1d0d`) hold them: the driver for the real `claude` CLI in `packages/ai-claude-code/prototype-live-turn/`, and the Codex and Cursor probe adapters with their drivers in `packages/ai-acp/prototype-live-turn/`. Drop those commits before a pull request. Drop also the later probe commits `12fcb07c4`, `cb08114e7` (#1520) and `f67f93739` (#1521).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7562501875"],
+    "proof": {
+      "none": "a step in the TanStack AI clone, outside Cogwork"
+    }
+  },
+  {
+    "id": "PT-05",
+    "ticket": 1519,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**A patch change is the last choice.** The two patches contain the live turn and nothing else. They are not the place for a change that is easier to make in TanStack AI than in Cogwork. Before you change a patch, apply the test below, and record the result.\n\n**The preference of the maintainer, 2026-12-09.** No patch to TanStack AI is the best result. A smaller patch, and thus a smaller pull request to TanStack AI, is also a win. Use this when a later ticket decides a transport or a change to the patches.",
+    "reason": "Each cost below occurred in this work.\n\n- **Each change is expensive to make.** You build it in a clone of `TanStack/ai` at the exact release commit, and write it into `src/` and `dist/esm/`. An update of one of the four packages stops the install until all four patches are made again [R].\n- **CI does not test a patch change.** The tests of the change are on a local branch of `TanStack/ai`. In Cogwork, only `live-turn-patch.test.ts` guards the patches [R].\n- **No maintainer of TanStack AI reviews the code that Cogwork runs.** The review of [#1695](https://github.com/audio-dog/cogwork/pull/1695) found two security corrections in patched code [R].\n- **Each change makes the pull request to TanStack AI larger.** A change that the maintainers refuse stays with Cogwork until Cogwork owns that layer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7563858615",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "PT-06",
+    "ticket": 1519,
+    "kind": "rule",
+    "system": "shared",
+    "words": "A change goes into a patch only when each answer is \"yes\". One \"no\" means that the change belongs in Cogwork.\n\n1. **Is it general?** Each app that drives a coding CLI through TanStack AI needs it. It has no Cogwork term, no Cogwork default, and no product decision.\n2. **Is there no seam?** Cogwork cannot get the behaviour from outside the package. Try each seam in this sequence, and give the evidence with its label:\n   1. the config of the adapter (`claudeExecutable`, `env`, `settingSources`, `disallowedTools`), which `packages/claude-code/src/harness.ts` uses now [S];\n   2. middleware, or a capability that Cogwork supplies with `provideLiveTurn` from `@tanstack/ai/adapter-internals` [S];\n   3. an adapter or a transport that Cogwork owns. An adapter is an object, not a part of the package: the Codex probe was one file outside TanStack AI, on `BaseTextAdapter`, `getLiveTurn` and `spawnNdjson`, and it needed no new patch [R];\n   4. the layer of Cogwork above the adapter.\n3. **Can the maintainers accept it?** It is additive and optional on the two sides. It follows the style of their repository. It has a test in their repository that failed first.\n4. **Is it the smallest change that gives the behaviour?**",
+    "reason": "The heuristics of `docs/agents/technical-disposition.md` that apply: **The ask bounds the design** (questions 1 and 4), **Put the decision where the information is** (a decision that needs Run access, an Operation policy or the Control store has its information in Cogwork), and **Weigh the cost at scale, the benefit at the margin** (the costs above).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7563858615"],
+    "proof": "document"
+  },
+  {
+    "id": "PT-07",
+    "ticket": 1519,
+    "kind": "rule",
+    "system": "shared",
+    "words": "| The change | Where |\n| --- | --- |\n| The contract between the layer above and an adapter (the shape of `LiveTurn`) | TanStack AI |\n| A hook that no outside code can add (the `onStdin` option was one) | TanStack AI |\n| A correction of a defect in code that a patch added | TanStack AI |\n| What the agent must ask, and when: permission modes, sandbox settings, policy | Cogwork |\n| The text and the UI of a wait; what a person sees | Cogwork |\n| Where a wait, a steer or a session id is stored | Cogwork |\n| CLI flags, environment and settings of a Harness | Cogwork, through the adapter config |\n| A new adapter or transport (`codex app-server`, `@cursor/sdk`) | Cogwork by default. [Prototype the Codex adapter on codex app-server with the live turn](https://github.com/audio-dog/cogwork/issues/1520) and [Test steer and questions through @cursor/sdk, then decide the Cursor move](https://github.com/audio-dog/cogwork/issues/1521) decide. A later contribution of the adapter to TanStack AI is a new file there, not a patch here. |\n| A defect in TanStack AI that is not a part of the live turn | An issue in `TanStack/ai`. If Cogwork cannot wait, it gets its own commit and its own pull request there. It does not go into the live-turn change. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7563858615"],
+    "proof": "document"
+  },
+  {
+    "id": "PT-08",
+    "ticket": 1519,
+    "kind": "rule",
+    "system": "shared",
+    "words": "Two candidates are known now, and each is a change to the contract, so each can pass question 1: an approval wait shows as a wait of the kind `question`, and a steer counts as delivered when the adapter writes it to the stdin. Make them only when a build ticket needs them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7563858615"],
+    "proof": "document"
+  },
+  {
+    "id": "PT-09",
+    "ticket": 1519,
+    "kind": "rule",
+    "system": "shared",
+    "words": "1. Make the change on the branch `patch/live-turn-cogwork-1519` of the `TanStack/ai` clone. Write a test there that fails first. Use one commit for each concern, in the commit style of that repository.\n2. Make the patches again with step 4 of `docs/agents/dependency-updates.md`. Do not edit a patch file or `node_modules` by hand: the patch then differs from the branch, and the next update loses the change.\n3. If a caller in Cogwork depends on the behaviour, add a case to `live-turn-patch.test.ts`.\n4. Add one line to [Open the pull request for the live turn against TanStack AI](https://github.com/audio-dog/cogwork/issues/1696): the change, the seam that failed, and the commit.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1519#issuecomment-7563858615"],
+    "proof": "document"
+  }
+]

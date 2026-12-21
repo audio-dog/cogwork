@@ -1,0 +1,95 @@
+[
+  {
+    "id": "GC-60",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The daemon runs `git` as the person, through one Git module. The actions are those of t3code: commit (with a selection of files), push, open a pull request, the combined actions, pull when the branch is behind, init, publish, create or switch a branch, and check out a pull request. There is no force push, no stash and no discard. The `Git` service, the worktree folders, the checkpoints and the Branch lease are one engine module, `git`. The implementation moves in from the CLI (CS-06).",
+    "reason": "t3code [S, `git/GitManager.ts`, `packages/contracts/src/git.ts:20-26`].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7786208596"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-61",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A Harness writes the commit message and the text of the pull request when the person leaves them empty (MO-11a). The author of a commit comes from the Git configuration of the person, and Cogwork adds no trailer.",
+    "reason": "MO-11a. t3code [S, `GitManager.ts:2903-2917`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-62",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A push or a pull request on the default branch asks first, with the option to make a branch (GI-20). A commit alone does not ask.",
+    "reason": "t3code [S, `client-runtime/src/state/gitActions.ts:436-447`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-63",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Git hooks question (AQ-07) is only in the `publish-pull-request` Tool, below Full access. The live Session holds its request. A push from a Git action and a push from the shell do not ask.",
+    "reason": "The Tool catalog of the Tools grill, PO-60. In t3code only the agent tool `pull_request_create` asks [S, `GitManager.ts:3274`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-70",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The GitHub credential is for the machine, as in t3code.** For each GitHub host, Cogwork uses a token that the person saved in Settings, then a token in the environment of the daemon, then the token of `gh` for the account that the person picked in Settings, or for the active account. A Project selects no GitHub Connection. Cogwork and the shell of the agent can be different accounts, and Cogwork shows no warning.",
+    "reason": "The maintainer: this system is simpler. t3code [S, `packages/source-control-github/src/server/GitHubCredentials.ts:296-371`]. `gh auth token` returns the value of `GH_TOKEN` when it is set [R, `gh` 2.101.0]. The source `github-cli` exists on `main` [S, `github/cli-credential.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-71",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A link from a thread to a pull request is a record (CM-42). A person, the `thread-link` Tool or a Git action makes it. Cogwork also makes it when the branch of the folder has an open pull request in a Repository. A `gh pr create`, a merge, a close or a push in the shell only makes Cogwork read again.",
+    "reason": "t3code [S, `orchestration-v2/ThreadPullRequestService.ts:187-210`, `PullRequestSyncReactor.ts:285-314`, `:996-1017`]. GitHub is the authority.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-72",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One module reads the state of pull requests for the links, the status (SC-13), the watch and the Triggers, with one request budget for each credential (ADR 0046).",
+    "reason": "Two readers use the budget two times.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-73",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A watch (SC-10) is a chat feature and makes no Run. Cogwork reads the pull request every 2 minutes and wakes the agent of the thread. The watch stops at a merge or a close, a Stop, a settle or an archive, 10 wakes in a row for comments only, or 8 failed reads. A Subagent thread cannot watch. **When a Workflow matches the same pull request, the two act,** and Cogwork tells the person when the watch is turned on.",
+    "reason": "The maintainer. t3code [S, `PullRequestWatchReactor.ts:57-59`, `pullRequestWatch.ts:11`]. GC-05.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-74",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Work item has a list of pull requests, with one for each Repository at most. The link key finds each one. Each place that reads \"the pull request of a Work item\" reads the list.",
+    "reason": "PM-33. 11 places on `main` assume one [S, `github/provider.ts:141-148`, `:287-296`, and the list in the deletion list].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  }
+]

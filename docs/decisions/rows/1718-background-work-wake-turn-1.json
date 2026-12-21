@@ -1,0 +1,138 @@
+[
+  {
+    "id": "BG-01",
+    "ticket": 1718,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork patches `@cursor/sdk`, as t3code does,** so that a Cursor agent has background work that continues after a turn. The build pins the SDK version, and one case of the Harness test set fails when the three edits do not apply to a new version.",
+    "reason": "Without the patch, a background shell of the agent stops with the turn, with no event and no error, and the agent replies as if it runs [R]. A Cogwork Tool that starts the command itself ran also, but the agent used its own shell in 3 of 5 runs with one prompt, and that command was lost [R]. t3code has the feature, so Cogwork keeps it. No TanStack AI patch changes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "BG-10",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The activity is one pure function of recorded facts** ([`shared/background-work.mjs`](https://github.com/audio-dog/cogwork/blob/research/background-work-wake-turn/docs/research/background-work-probes/shared/background-work.mjs), 20 tests). The three probes use it and assert the activity at each step [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-11",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A report that waits must hold the thread.** Between the end of an item and its wake turn the thread was *idle* for a moment, and a Run could end there. The facts `wake.queued` and `wake.ended` close that moment [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-12",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The mark Tool works on each Harness.** The id that the agent gives is an item of the list: the `task_id` on Claude Code, the `session_id` of `exec_command` on Codex, the shell id on Cursor [R]. Codex gets the mark Tool (HI-03).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-13",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The wake turn.** Claude Code starts it itself with a `system/init` frame, and the adapter gives its frames to a turn of the session. Codex and Cursor start no turn: Cogwork sends the report as a message [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-14",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The module starts the wake turn with `session.send` as a follow-up, with an input id that the module makes.** No public event of `@tanstack/ai-harness` says that a turn is a wake turn, and `note(text, { wake: true })` writes the report two times and returns no id [R, S]. With its own id, the module knows the wake turn in each event, the queue of Cogwork does not release at its end, and a Stop cancels a wake that waits [R, the three probes].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-15",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Stop with a steer in delivery is four steps in the module:** the adapter gives up the steer, `cancelInput`, `cancel`, then the stop of each item. The steer settles `aborted`, it does not run, and the transcript does not have it [R, each Harness]. A `signal` on the steer of `deliver` is not necessary.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-16",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The stop of a turn does not stop a command.** Claude: `interrupt` stops a Subagent only; each command needs `stopTask`. Codex: `turn/interrupt` stops no command, also not the command that the turn waits for; the Stop needs `thread/backgroundTerminals/clean` (experimental). Cursor: one call for each kept shell [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-17",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The Cogwork question Tool on Codex waited 330 seconds** in a thread that is not in plan mode, with `tool_timeout_sec` on the MCP server entry. With the default, Codex ends the call after 300 seconds [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-18",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A Cogwork Tool on Codex below Full access (AM-04):** a read-only Tool causes no request; a Tool that is not read-only asks the person in Supervised and in Auto-accept edits; in Auto the reviewer agent of Codex answers; **in Full access Codex also sends the request, and the adapter must accept it** [R]. A Tool with no MCP annotation counts as destructive [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-19",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A request of a background Subagent when no turn runs** arrives, and the answer of the host reaches it [R, Claude Code and Codex] (PO-05).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-20",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**When the Harness process ends by `SIGKILL`, the commands of the agent continue as OS processes on each Harness.** The end of the input and `SIGTERM` end them [R]. So \"lost\" (HI-65, PO-41) is true only when the owner of the process stops them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-21",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**`setPermissionMode` of the Claude Agent SDK changes each mode in the live process** (PO-22) [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-22",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**`backgroundTasks()` of the Claude Agent SDK does not give the list.** It moves the tool call that runs to the background. The list is the `task_*` frames and `background_tasks_changed` [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  },
+  {
+    "id": "BG-23",
+    "ticket": 1718,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A Subagent of the Cursor SDK is not background work:** it runs in the turn of its parent [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1718#issuecomment-7812841176"],
+    "proof": { "none": "a finding of the prototype" }
+  }
+]

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "RD-1201",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-source.ts` | 281 | Reworked | `triggers` | WM-08, DL-06 | `SweepCandidate` and the `sweep` call of the read port go. The Trigger source port and `startOver` stay.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1202",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-trigger-source.ts` | 228 | Kept | `triggers` | DL-01 | The base of a provider Trigger source. It is not provider-runner code.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1203",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-polling-stream.ts` | 437 | Kept | `triggers` | DL-01 | The poll loop of a provider Trigger source.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1204",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tracker-trigger-source.ts` | 459 | Reworked | `triggers` | WM-39 | The origin read of the artifact store and the Cogwork cause go.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1205",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tracker-trigger-source-poll-state.ts` | 58 | Kept | `triggers` | CS-11 | The poll state of the tracker Trigger source.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1206",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`clock-source.ts` | 423 | Reworked | `triggers` | WM-08 | `schedule.sweep` and its read of idle items go. The schedule entries stay.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1207",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-options.ts` | 60 | Kept | `triggers` | WM-28 (inferred) | The option readers of the Trigger catalog. Each Trigger source uses its types.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1208",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation.ts` | 148 | Reworked | `triggers` | NW-21 | `eligible`, `queue` and `recordRejection` go: `work-item-state` replaces them. The other calls stay.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1209",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-admission.ts` | 109 | Reworked | `triggers` | WM-39, PM-04, WM-01 | The lineage, the false `WorkspaceId` and the Operation of the queue entry go.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1210",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-admit.ts` | 239 | Reworked | `triggers` | WM-39, WM-21, DL-13 | Reads the Workflow document, not a published copy. The `PlanRejected` Park record goes.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1211",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-assignees.ts` | 166 | Kept | `triggers` | NW-23 | The Assignee allowlist is a Trigger filter.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1212",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-condition-state.ts` | 247 | Reworked | `triggers` | NW-21, WM-39 | The call of the Coordination gate and the lineage test go.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1213",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-source-fibers.ts` | 203 | Reworked | `triggers` | WM-08, NW-42 (inferred) | The read port has no sweep call. The end of a poll must make a Scheduler pass.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1214",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-store.ts` | 321 | Reworked | `triggers` | WM-39 | The lineage test goes. The admissions and the checkpoints stay.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1215",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-subscriptions.ts` | 150 | Reworked | `triggers` | WM-21, WM-01 | A subscription comes from the Workflow document. The Operation field goes.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1216",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-sweep.ts` | 255 | Reworked | `triggers` | WM-08, NW-23 | The sweep reads go. The read port stays with `canPassAssigneeGate`, which the GitHub pull request Trigger source calls.",
+    "reason": "`triggers`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1217",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-verdict.ts` | 63 | Deleted | — | NW-21 | Replaced by `work-item-state`.",
+    "reason": "`work-item-state` (the files that it replaces)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1218",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger-observation-eligibility.ts` | 481 | Deleted | — | NW-21 | Replaced by `work-item-state`. The refusals in memory go.",
+    "reason": "`work-item-state` (the files that it replaces)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1219",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination.ts` | 508 | Reworked | `coordination` | NW-21, WM-39, WM-41, WM-42, WM-46, CM-43 | Claims only. The gate, the lineage, the attempts, the retry delays, the parks and the handbacks go.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1220",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-control-store.ts` | 432 | Reworked | `coordination` | WM-41, WM-46, WM-39 | The SQL of attempts, handbacks, parks and lineage goes. The Claim events stay.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1221",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-control-store-claims.ts` | 92 | Reworked | `coordination` | WM-39, WM-01 | A Claim row has no lineage and no Operation.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1222",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-control-store-rows.ts` | 118 | Reworked | `coordination` | WM-41, WM-46 | The stored forms of an attempt, a handback and a park go.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1223",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-writes.ts` | 58 | Reworked | `coordination` | WM-41, WM-46 | The signal stays for `claim` and `release`. The other wrapped writes go.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1224",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-stacked-on.ts` | 49 | Reworked | `stacks` | DL-11, DL-13 (inferred) | The stacked-on record moves with the stack selection. The closed fact makes no Park record.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1225",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination-contract.ts` | 67 | Reworked | `coordination` | NW-21, WM-41 | A shared test. It gets a `-fixtures` name. Its checks of the gate and the attempts go.",
+    "reason": "`coordination`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1226",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scheduler.ts` | 503 | Reworked | `scheduler` | WM-50, NW-42, PO-42 | The limits stay. The end of a poll makes a pass. The grace window of the Drain goes.",
+    "reason": "`scheduler`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1227",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run.ts` | 464 | Reworked | `runs` | CM-04, WM-41, TO-02, WM-52, DL-04 | A Run continues in its thread and has four ends. The Action plan, the Run plan, the Tool gate and the touchpoints go.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1228",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-preparation.ts` | 422 | Reworked | `runs` | CM-22, PM-15, GC-74, WM-52, AM-09 | The Session mint and the Run plan go. The temporary checkout becomes a Scratch folder. The Branch lease stays.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1229",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-completion.ts` | 113 | Deleted | — | WM-41, WM-01, TO-02 | Replaced by `runs`. Each route of today goes: hand-off, fan-out, replan, exhausted, stuck.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1230",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-control.ts` | 103 | Reworked | `runs` | CM-15, PO-14 (inferred) | The cancel of a Run stays. An interruption alone does not mean cancel.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1231",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-cancel.ts` | 45 | Reworked | `runs` | WM-41, DL-13 | `cancelled` is an end of the Run. The `Cancelled` Park record goes.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1232",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-items-in-flight.ts` | 16 | Kept | `runs` | NW-24 (inferred) | The sweep of Claims reads it.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1233",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`crash-recovery.ts` | 100 | Reworked | `runs` | CM-04, PO-43, NW-24 | `recoverCrashedRuns` goes. The sweep of a Claim with no active Run stays.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1234",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-admission.ts` | 107 | Deleted | — | WM-01 | Nothing replaces it. The Operation key, the hand-off and the fan-out go.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1235",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-attempts.ts` | 506 | Deleted | — | WM-41, WM-42, NW-21 | Replaced by `runs`. The continuation is the retry.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1236",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-execution-context.ts` | 59 | Deleted | — | TO-02 (inferred) | It builds the context of the Action plan and of the engine tools. Nothing replaces it.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1237",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-pending-plan.ts` | 201 | Deleted | — | TO-02 (inferred) | Nothing replaces it.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1238",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-touchpoints.ts` | 260 | Deleted | — | TO-06, TO-07, WM-46 | The plan approval, the answer choice and the hand back go. A request of the thread replaces them.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1239",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-result.ts` | 169 | Deleted | — | TO-50, TO-52 | The `result` Tool replaces it.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1240",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`resume-policy.ts` | 55 | Deleted | — | DL-16, CM-22 | Nothing replaces it. It has no production importer.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1241",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`session-choice.ts` | 83 | Deleted | — | DL-16, CM-22 | Nothing replaces it. It has no production importer.",
+    "reason": "`runs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1242",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow.ts` | 438 | Reworked | `workflows` | WM-05, WM-20, WM-21 | Stores one text document with its revision. The working copy, the publish step and the edits go.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

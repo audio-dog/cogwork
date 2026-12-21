@@ -25,7 +25,7 @@ const openQueuedRun = async (window) => {
   await turnOn(window, "Runs");
   await row(window, "Completion Card").click();
   await pointerAway(window);
-  await window.getByText("Queued: 1st in queue").waitFor();
+  await window.getByText("Queued: Claude is signed out").waitFor();
 };
 
 const press = async (window, control) => {

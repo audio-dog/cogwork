@@ -1,0 +1,115 @@
+[
+  {
+    "id": "WM-47",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**What stops a Run** (row 13): a person, the chat agent for the person, and the time limit. A Workflow that goes off or changes, and an item that no longer matches, do not stop an active Run.",
+    "reason": "**Decline, don't unwind.** Symphony stops such a Run [S]; Cogwork does not, because the agent can be in the middle of a push.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-48",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The end of a Run releases** the Claim, the Branch lease, the scheduler slot, and the Harness processes of its threads with their background work (PO-33).",
+    "reason": "A Run that leaves a dev server has no person who stops it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-49",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A daemon stop is not an end.** A Run gets no grace time (PO-42). At the next start it continues, and it takes its scheduler slot before a new Run starts (PO-43).",
+    "reason": "CM-04. A Run that continues holds its Claim.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-50",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The scheduler limits stay in the engine:** the concurrency and the daily budget. A Workflow has no concurrency limit of its own. A Work item keeps one Claim, so one Run at a time works on an item, for all Workflows.",
+    "reason": "Row 4. **The ask bounds the design.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-51",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Notifications** (row 37): when an item goes to \"Needs you\", and when the agent calls `tell-person`. Not when a Run ends as done.",
+    "reason": "AU-06. TO-A6.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-52",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Run record** has the Workflow and its revision, what started the Run, the Work item, the Project, the threads, the end with its cause, the result, the times, and a dismiss. **The stored Run plan and the table `run_plans` go.** The folder `cache/run-plans/` goes with the stored Run plan (DL-10).",
+    "reason": "CM-14. The session log has the conversation. `run_plans` is 68 MB [R, the storage grill].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7786208055"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-53",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A worktree command of a Project that is off (GI-10)** is a shared problem: the Runs that need a worktree in that Project wait, and the Project shows the cause.",
+    "reason": "NW-04, NW-07. t3code blocks the worktree in this case [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-54",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Permission mode of the thread of a Run is set at the start and does not change, so PO-04 has no case in a Run.",
+    "reason": "AM-03: no Tool changes a mode.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-55",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The name of the state** of NW-01, for one Work item and one Workflow, is **Work item state**. Its values: Does not match, Waits in the queue, A Run is active, Needs you.",
+    "reason": "NW-A1. **Name the kind.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "document"
+  },
+  {
+    "id": "WM-60",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "chat",
+    "words": "At each schedule time, the text goes to the queue of the thread, and its sender is the Trigger (CM-11). It does not release a held queue (HI-26). `new-session` starts a new Session first, as `/clear`. The thread shows its Workflows (AU-03). When the thread is archived or deleted, the Workflow stops with a Diagnostic. An agent makes one only in Full access, outside plan mode (TO-09).",
+    "reason": "HI-26. The three destinations of a t3code scheduled task [S]: \"a new thread each time\" is a Workflow that starts a Run.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-70",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The `workflows` Tool:** list, read (the text, the on / off, the revision, the Diagnostics), create (a text), replace (a text and the revision that it started from), turn on or off, delete. **The `runs` Tool:** start now (a Workflow, and a Work item when the Triggers need one), list, read (the Work item state, the end, the result, the threads), stop. The CLI has the same commands, with export and import (AU-08). The spec gives the exact input.",
+    "reason": "TO-11 passed the input here. One text is a form that an agent writes well; no typed edit.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  }
+]

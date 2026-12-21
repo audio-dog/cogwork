@@ -11,7 +11,10 @@ export default defineConfig({
       externalizeDeps: { exclude: ["@cogwork/contracts", "@cogwork/process-diagnostics"] },
     },
   },
-  preload: {},
+  // The preload script must hold its dependencies. A dependency that stays external is loaded with
+  // `require`, and `effect` is an ES module package. Electron 43 then crashes the window on about 1
+  // reload in 4,000, when it frees the ES modules of the old page (`node::loader::ModuleWrap`).
+  preload: { build: { externalizeDeps: false } },
   renderer: {
     plugins: [
       devtools(),

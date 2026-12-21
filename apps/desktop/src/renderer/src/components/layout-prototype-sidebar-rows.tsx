@@ -11,7 +11,9 @@ import {
   RiAlarmLine,
   RiArrowLeftRightLine,
   RiCheckboxCircleLine,
+  RiCloseCircleLine,
   RiErrorWarningLine,
+  RiFileListLine,
   RiFlashlightLine,
   RiGitBranchLine,
   RiLoader2Line,
@@ -20,12 +22,14 @@ import {
   RiStopCircleLine,
   RiTerminalBoxLine,
   RiTimeLine,
+  type RemixiconComponentType,
 } from "@remixicon/react";
 import type { CSSProperties, DragEvent, ReactNode } from "react";
 
 import { usePrototype } from "./layout-prototype-context";
 import { harnessGlyph, type Thread } from "./layout-prototype-data";
 import { ProjectMonogram } from "./layout-prototype-project-monogram";
+import { type StatusTone, toneClassName } from "./layout-prototype-runs-data";
 import { isWorking, type RowVariant, type Zone } from "./layout-prototype-sidebar-views";
 import { threadDragType } from "./layout-prototype-thread-actions";
 import {
@@ -43,10 +47,80 @@ const recedes = (thread: Thread) =>
 
 const statusClassName = "inline-flex shrink-0 items-center gap-1 text-xs font-medium [&_svg]:size-4!";
 
-/**
- * TH-23: the status takes the place of the time. The words and their order are those of t3code.
- * The colours are the `warning`, `success` and `info` tokens of `@cogwork/ui`.
- */
+/** TH-23: the words and their order are those of t3code. The first status that holds shows. */
+const rowStatuses: ReadonlyArray<{
+  readonly holds: (thread: Thread) => boolean;
+  readonly label: string;
+  readonly icon: RemixiconComponentType;
+  readonly tone: StatusTone;
+  readonly timed: boolean;
+}> = [
+  {
+    holds: (thread) => thread.run?.state === "cancelled",
+    label: "Stopped",
+    icon: RiStopCircleLine,
+    tone: "warning",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.run?.notDone === true,
+    label: "Not done",
+    icon: RiCloseCircleLine,
+    tone: "warning",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.activity === "working",
+    label: "Working",
+    icon: RiLoader2Line,
+    tone: "info",
+    timed: true,
+  },
+  {
+    holds: (thread) => thread.activity === "waiting",
+    label: "Waiting",
+    icon: RiTimeLine,
+    tone: "muted",
+    timed: true,
+  },
+  {
+    holds: (thread) => thread.activity === "approval",
+    label: "Approval",
+    icon: RiShieldKeyholeLine,
+    tone: "warning",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.activity === "input",
+    label: "Input",
+    icon: RiQuestionLine,
+    tone: "info",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.run?.planReady === true,
+    label: "Plan",
+    icon: RiFileListLine,
+    tone: "warning",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.activity === "failed",
+    label: "Failed",
+    icon: RiErrorWarningLine,
+    tone: "destructive",
+    timed: false,
+  },
+  {
+    holds: (thread) => thread.unread,
+    label: "Done",
+    icon: RiCheckboxCircleLine,
+    tone: "success",
+    timed: false,
+  },
+];
+
+/** TH-23: the status takes the place of the time. A snoozed thread shows the time to its wake. */
 function RowStatus({ thread, zone }: { thread: Thread; zone: Zone }) {
   if (zone === "snoozed") {
     return (
@@ -56,65 +130,18 @@ function RowStatus({ thread, zone }: { thread: Thread; zone: Zone }) {
       </span>
     );
   }
-  if (thread.run?.state === "cancelled") {
-    return (
-      <span className={cn(statusClassName, "text-warning-foreground")}>
-        <RiStopCircleLine />
-        Stopped
-      </span>
-    );
+  const status = rowStatuses.find((candidate) => candidate.holds(thread));
+  if (!status) {
+    return <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{thread.time}</span>;
   }
-  if (thread.activity === "working") {
-    return (
-      <span className={cn(statusClassName, "text-info-foreground")}>
-        <RiLoader2Line />
-        Working
-        <span className="tabular-nums">{thread.time}</span>
-      </span>
-    );
-  }
-  if (thread.activity === "waiting") {
-    return (
-      <span className={cn(statusClassName, "text-muted-foreground")}>
-        <RiTimeLine />
-        Waiting
-        <span className="tabular-nums">{thread.time}</span>
-      </span>
-    );
-  }
-  if (thread.activity === "approval") {
-    return (
-      <span className={cn(statusClassName, "text-warning-foreground")}>
-        <RiShieldKeyholeLine />
-        Approval
-      </span>
-    );
-  }
-  if (thread.activity === "input") {
-    return (
-      <span className={cn(statusClassName, "text-info-foreground")}>
-        <RiQuestionLine />
-        Input
-      </span>
-    );
-  }
-  if (thread.activity === "failed") {
-    return (
-      <span className={cn(statusClassName, "text-destructive")}>
-        <RiErrorWarningLine />
-        Failed
-      </span>
-    );
-  }
-  if (thread.unread) {
-    return (
-      <span className={cn(statusClassName, "text-success-foreground")}>
-        <RiCheckboxCircleLine />
-        Done
-      </span>
-    );
-  }
-  return <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{thread.time}</span>;
+  const Icon = status.icon;
+  return (
+    <span className={cn(statusClassName, toneClassName(status.tone))}>
+      <Icon />
+      {status.label}
+      {status.timed && <span className="tabular-nums">{thread.time}</span>}
+    </span>
+  );
 }
 
 /** The end of the first line of a row: the status, or the room for the controls when the row is hot. */

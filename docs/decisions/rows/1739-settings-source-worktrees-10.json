@@ -1,0 +1,379 @@
+[
+  {
+    "id": "SP-WT-70",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A way for a person to see that a Project file gives a value (for example \"Start from remote\" is off for \"cogwork\" because of its Project file). With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title (SP-D19). The maintainer did not confirm this consequence.",
+    "reason": "Review 1, \"What SP-D1 changes for a person\"\nSP-D1 removed the mark; no decision replaces it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-71",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The unit text of the number control must be right for each value and unit. Today it is \"day\" for 1 and \"days\" for each other value, which is right for this page.",
+    "reason": "Cogwork (`settings-prototype-row.tsx`)\nNote for the shared control (see SP-SC-98).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-72",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Enter in a text field (\"Worktree location\", \"Branch prefix\") must save, as it does in a number field. Today only a move of the cursor out of the field saves.",
+    "reason": "Cogwork (`settings-prototype-row.tsx` `TextControl`)\nThe shared text control has no key handler.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-73",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each cleanup rule is its own setting that a Project can override alone. t3code has a row \"Automatic worktree cleanup\" (Inherit, Off, Custom) for a Project, and shows the rule rows only for \"Custom\".",
+    "reason": "GC-31, PF-06. Accepted with the prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-74",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Project file cannot hold a cleanup key. A key there is a problem (SP-WT-27).",
+    "reason": "PF-06.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-75",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Delete merged worktrees\" is \"Delete merged or closed worktrees\", with a new description. Its default is on.",
+    "reason": "GC-31.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-76",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Delete inactive worktrees\" has the default 30 days. In t3code it is off.",
+    "reason": "GC-31.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-77",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Delete now\" and \"Last run\" are in Worktrees › \"Cleanup\", after the three main rules and before \"Advanced\". In t3code they are on the page Maintenance.",
+    "reason": "Cogwork has no Maintenance page. They run and report the cleanup rules.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-78",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A \"Last run\" result has no line \"Machine\", and the texts have no machine name before them.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-79",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Worktree location\" says \"Leave empty to use the Cogwork Data folder.\" (t3code: \"the T3 home folder\").",
+    "reason": "GC-10.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-80",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Worktree location\" stays visible and read-only when a Project is selected. t3code hides it.",
+    "reason": "SET-19: a machine-only setting is read-only in the Project view.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-81",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Submodules\" has one description. t3code has a machine text (\"… Projects and their t3.json can override it.\") and a Project text.",
+    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1), except the Project file mark (SP-D19).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-82",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Project file has priority over the machine value. In t3code a machine value has priority over `t3.json`.",
+    "reason": "ADR 0062 (SET-20).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-83",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The default branch prefix is `cogwork`, and the example is \"cogwork/add-search\" (t3code: `t3`, \"t3/add-search\").",
+    "reason": "Product name. Accepted with the prototype (SP-Q310).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-84",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Delete settled worktrees\" and \"Keep worktrees with local changes\" always show. In t3code each needs a capability of the server. The notices \"Update the selected machines…\" do not exist.",
+    "reason": "Cogwork has one machine and one version.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-85",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The reset button shows when the file of the level has the key. t3code shows it when the value is not the default.",
+    "reason": "A reset removes the key (SET-10).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q307",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which words name the \"merged or closed\" rule?\nTitle \"Delete merged or closed worktrees\". Description \"Remove worktrees whose pull request is closed, or is merged with its commits included in the default branch.\"",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q308",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where do \"Delete now\" and \"Last run\" go in \"Cleanup\"? Do they show when a Project is selected?\nAfter the three main rules and before \"Advanced\". They show and work at each level. \"Delete now\" runs the rules of the machine and of each Project.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q309",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the example in the placeholder of \"Branch naming instructions\"?\nThe t3code text, not changed: \"Use julius/ followed by the issue ID and a short description.\"",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q310",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is the default branch prefix `cogwork`?\nYes.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-86",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The four fixture results of \"Last run\", in this order\n1: title \"ts-settings-search\", reason \"The pull request is merged.\", Project \"~/sites/cogwork\", Folder \"~/.cogwork/worktrees/cogwork/ts-settings-search\", Thread \"Add search to the Settings pages\", size \"812 MB\". 2: \"ts-invoice-rounding\", \"The thread was inactive for 30 days.\", \"~/work/billing-api\", \"~/.cogwork/worktrees/billing-api/ts-invoice-rounding\", \"Fix the invoice rounding\", \"498 MB\". 3: \"ts-nav-redesign\", \"The worktree has uncommitted changes.\", \"~/sites/docs-site\", \"~/.cogwork/worktrees/docs-site/ts-nav-redesign\", \"Redesign the docs navigation\", \"236 MB\". 4: \"ts-flaky-test\", \"The folder is in use by another process.\", \"~/sites/cogwork\", \"~/.cogwork/worktrees/cogwork/ts-flaky-test\", \"Find the flaky daemon test\", no size.\nResults 1 and 2 are \"removed\", 3 is \"kept\", 4 is \"failed\". A kept result shows its size. A result row has no label and no icon for its outcome, as in t3code: a person reads the outcome from the reason, from the red colour of a failed reason, and from the summary of the fold line.",
+    "reason": "`settings/StorageSettings.tsx:307-436` (`worktrees-cleanup.tsx` `initialCleanupReport`)\nS (fixture)\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-87",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem state of \"Delete inactive worktrees\", from the prototype bar\nBanner line and row line: `\"30\" is not valid. Expected null or a number from 1 to 3650. The value is ignored.`\nThe item \"settings.jsonc has bad values and an unknown key\" of the prototype bar puts the text `\"30\"` in the machine file for `worktrees.cleanup.afterDays`. A text is not a number, so the value is ignored and the row shows the default, 30 days, with the warning line (SP-FR-146) and a reset button. It is not there at the start.",
+    "reason": "Cogwork (`settings-prototype-data.ts` `badMachineEntries`)\nW\nServes: SET-08, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-88",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Keyboard and focus of the fold line \"Last run\"\nThe line is a button over the full width. With the keyboard focus it shows a ring of 2 px inside its edge. A search jump to \"Last run\" gives the focus to the block of the fold and opens it. A click on \"Delete now\" does not change the open or closed state of the fold. The arrow has no motion when the system asks for less motion.",
+    "reason": "`settings/FoldedSettingsSection.tsx` (`worktrees-cleanup.tsx` `LastRunFold`)\nW\nServes: GI-09, SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-89",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The settings for the cleanup of Scratch folders. GC-33: they are settings, and they are off by default; the two default rules apply to worktree folders only. The build needs a Setting definition for each one (key, default off, scope). The place of the rows is SP-WT-97. A removal of a Scratch folder cannot be undone, so a row must say so.",
+    "reason": "GC-33; survey (\"Could not confirm\")\nt3code has no row on the Worktrees page, so the prototype has none.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-90",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The sparse pattern file of a Project. PF-05: it is a field of the Project file in the first build. The build needs a Setting definition for it (key, scope \"Project file\"), its effect on a new worktree, and the problem display when the path is bad. If it gets a row is SP-WT-98.",
+    "reason": "PF-05; survey page 4\nt3code has no row, so the prototype has none.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-91",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A worktree folder can serve many threads (GC-03). Cleanup removes it only when the rule is true for each thread that points at it. The \"kept\" result of the report must give that reason.",
+    "reason": "GC-32, GC-03\nEngine behaviour; one fixture reason for \"kept\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

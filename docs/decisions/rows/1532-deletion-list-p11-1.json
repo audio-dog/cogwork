@@ -1,0 +1,98 @@
+[
+  {
+    "id": "RD-1101",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@dnd-kit/core`, `@dnd-kit/modifiers`, `@dnd-kit/utilities` | `components/right-panel.tsx` | Not needed, unless a new file imports them | The file is Deleted (CS-07). The tabs of the new right panel and TH-10 (reorder threads) can need them. No decision.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1102",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@dnd-kit/sortable` | `components/right-panel.tsx`, `store/right-panel.ts` | The same | The store uses `arrayMove`.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1103",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/highlight` | `components/markdown.tsx` | Not needed here | The file is Deleted. The prototype imports `@cogwork/ui/lib/highlighter`, and `packages/ui` has its own dependency.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1104",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/markdown` | `components/markdown.tsx` | Stays | The Markdown of the prototype uses its parser.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1105",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/react-form`, `@tanstack/react-form-devtools` | `components/connection-establishment-form.tsx`, `routes/__root.tsx` | Stay | The Connection form is Kept.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1106",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`electron-window-state` | `main/window.ts` | Stays | The window bounds are not a setting (SET-07).",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1107",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@shadcn/helpers`, `@tanstack/ai-react`, `@tanstack/ai-client` | The UI prototype files only | Remove with `/layout-prototype` | SS-05, SS-50, SS-53: the build does not use `useChat` or `ChatClient`. Catalog part 30: they go with the prototype.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1108",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`katex`, `pele` | The UI prototype files only | Stay | They serve LP-248, which the build keeps.",
+    "reason": "D. `apps/desktop/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

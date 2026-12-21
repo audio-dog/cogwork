@@ -1,0 +1,122 @@
+[
+  {
+    "id": "EP-01",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A `call` entry holds the Tool, the input and the `_meta` of one `tools/call`. The recorder takes it from the records of the Tool host and puts it between the stdio lines by its time. It falls where it belongs: Claude Code, between the `tool_use` and the `tool_result`; Codex, between `item/started` and `item/completed` of the `mcpToolCall`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-02",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Only `tools/call` is in the recording. `initialize` and `tools/list` are not: the fake opens its own MCP session before its first call.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-03",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The fake reads the address and the token from the entry that the adapter wrote**, not from a variable of the test. Claude Code gets the `cogwork` entry in the `initialize` request of the Claude Agent SDK on stdin, not on its command line. Codex gets it in the `config` of `thread/start`. The recording holds `<endpoint>` and `<token>`, so the strict compare checks that the adapter gave the entry with the values of the run.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, cited as input only"
+    }
+  },
+  {
+    "id": "EP-04",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The token goes over stdin on both Harnesses, so a raw recording holds it. The recorder must replace it and the address. A scan of both recordings found no token and no key of the person.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-05",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The fake sends the recorded `_meta`, so the Tool host sees the same call id (`claudecode/toolUseId`, Codex `callId`). Two values in the record of the Tool host differ from a live run: the client (`claude-code 2.1.351` and `codex-mcp-client 0.179.0`, against `scripted-client 0.0.0` of the fake) and, on Codex, the protocol version (`2025-06-18` against `2025-11-25`). So a case must not check them.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-06",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Codex `_meta` holds the work folder (`x-codex-turn-metadata.workspaces`). The recorder replaces it, and the fake puts the folder of the run back.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-07",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "TS-27 held: Codex started only the MCP server `cogwork` (its `mcpServer/startupStatus/updated` lines), with a scratch `CODEX_HOME`. Claude Code ran with `settingSources: []` and `strictMcpConfig`, and reached the model through the gateway keys of TS-26.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-08",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Time and usage of the live runs. Claude Code 2.1.351, `haiku`: a turn of 2.9 s, $0.0015, 200 output tokens, case about 4 s (the agent used `ToolSearch` first). Codex 0.179.0, `gpt-6-luna`: case 2.6 s, 19,827 tokens, 36 output. A replay took 0.1 to 0.5 s.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-09",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "This case drives the Claude Agent SDK and `codex app-server` from the case runner. It does not go through the Harness interaction module of the prototype, because those drivers write no `cogwork` entry. The recorder and the fake are the same as for HT-1, which still replays on both.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "EP-10",
+    "ticket": 1780,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A replay proves the entry that the adapter writes, and that the endpoint still runs the recorded call. Only a live run proves that the agent chooses the Tool and that the Harness sends the call.",
+    "reason": "I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1780#issuecomment-7920396292"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  }
+]

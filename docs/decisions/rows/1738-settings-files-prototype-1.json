@@ -1,0 +1,63 @@
+[
+  {
+    "id": "SF-01",
+    "ticket": 1738,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The key of the ignore of a Repository is `repository.<path>.ignored`: the first dot and the last dot of a key give its three parts, so the path can hold `.` and `/`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SF-02",
+    "ticket": 1738,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The four files that a person edits get the extension `.jsonc`.** The maintainer decided this on 2026-12-17. The names are `settings.jsonc`, `keybindings.jsonc`, `projects/<ProjectId>/settings.jsonc` and `.cogwork/settings.jsonc`. This changes the table \"A file for each Scope\" and the keybindings section of ADR 0062, and PF-01 of ADR 0069.",
+    "reason": "The reason (ran): in a `.json` file, a comment is an editor error unless a `$schema` key loads the schema of Cogwork. A list cannot hold a `$schema` key, so `keybindings.json` always shows the error. The Project file is in Git, so its `$schema` key cannot be a path on one machine, and Cogwork publishes no schema at a URL.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SF-03",
+    "ticket": 1738,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The evidence of ADR 0062 changes.** `jsonc-parser` has three defects at an insert and at a removal, not one. Cogwork does not use `Jsonc.modify` for these two: [`jsonc-text.ts`](https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/packages/settings-prototype/src/jsonc-text.ts) (251 lines) finds the positions with `parseTree` and `visit`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SF-04",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The watch is on the folder, not on the file, and a ladder of watches goes from a folder that exists to the file.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "SF-05",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The identity part of a key has a schema with no check. With a check, Effect gives no pattern.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  },
+  {
+    "id": "SF-06",
+    "ticket": 1738,
+    "kind": "finding",
+    "system": "shared",
+    "words": "An editor completes a key with an identity only when the schema names it, so the daemon writes the schema again when the list of known identities changes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432"],
+    "proof": {
+      "none": "a fact for the build"
+    }
+  }
+]

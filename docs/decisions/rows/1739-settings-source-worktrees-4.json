@@ -1,0 +1,317 @@
+[
+  {
+    "id": "SP-SC-65",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description for \"Conventional Commits\"\n\"Conventional Commit prefixes, with short pull request titles and descriptions.\"\nReplaces the description at once when the value changes.",
+    "reason": "the same\nW\nServes: SC-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-66",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description for \"Custom instructions\"\n\"Your instructions shape commit messages and pull request titles and descriptions.\"\nReplaces the description at once when the value changes.",
+    "reason": "the same\nW\nServes: SC-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-67",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text area for the custom instructions\nAria label: \"Custom commit and pull request instructions\". Placeholder: \"Keep commit subjects under 60 characters. Keep pull request descriptions short and plain.\"\nShows only when the select has \"Custom instructions\". 4 lines high, maximum width 42rem, 12 px above it and 14 px below it. The text saves when the cursor leaves the field, without the spaces at the ends. A text that did not change saves nothing. The text stays saved when the select goes to a different value, and it shows again when the select comes back to \"Custom instructions\". For a Project it shows and saves the text of that Project.",
+    "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WritingInstructions`)\nW\nServes: MO-11a, SC-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-68",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of the writing row\nTooltip: \"Reset to default\" (machine), \"Reset to inherited value\" (Project). Aria label: \"Reset Commit and pull request writing to default\".\nShows when the file of the selected level has `sourceControl.writingStyle`. It removes only that key. The instructions have no reset button: the click does not remove `sourceControl.writingInstructions`. Shared rows: SP-FR-109 to SP-FR-114.",
+    "reason": "`settings/settingsLayout.tsx` (`settings-prototype-row.tsx`)\nW\nServes: SET-10, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-69",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state of the writing row\nTooltip on the select: \"${path} does not parse. Repair the file to change this setting.\"\nWhen the Settings file of the selected level does not parse, the select and the text area show at 50 % opacity and do not react. This section has no machine-only row, so a Project selection alone makes no row read-only. Shared rows: SP-FR-116 to SP-FR-118, SP-FR-172.",
+    "reason": "Cogwork (`settings-prototype-row.tsx`)\nW\nServes: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-70",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold \"Advanced\", the last line of the card\n\"Advanced\"\nA line of 40 px with a right arrow and the word, 12 px, medium, muted; the text is the normal colour on hover. A click, or Enter or Space with the focus on it, opens or closes the fold. The arrow turns 90° when open (no motion when the system asks for less motion). Closed by default and after each visit to the page. A search result for a row in the fold opens it first. The fold holds SP-SC-71 and SP-SC-72, with a line between them. The shared part: SP-FR-120 to SP-FR-123.",
+    "reason": "`settings/AdvancedSettings.tsx` (`settings-prototype-layout.tsx` `AdvancedSettings`)\nW\nServes: SC-02, MO-11a, SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-71",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row in the fold, with a switch\nTitle: \"Follow pull request templates\". Description: \"Use the repository's pull request template when it has one.\" Aria label of the switch: the title.\nDefault: on. Reset button and Project behaviour as each setting row. Hidden search words: \"repository pr pull request merge request change request description structure\".",
+    "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control-data.ts`)\nW for the value. S for the effect.\nServes: SC-02, SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-72",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row in the fold\nTitle: \"Source control writer model\". Description: \"Model for commit messages, pull request text, and branch names. When disabled, use the text generation model.\"\nThe control is at the right: the model picker button SP-SC-74 (only when on), then the switch SP-SC-73, with a gap of 8 px. They wrap to two lines in a narrow row. Hidden search words: \"override generated commit change request pr titles descriptions branch\".",
+    "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx` `WriterModelControl`)\nW for the value (fixture models). S for the effect.\nServes: MO-11a, GC-14, GC-61, SET-01, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-73",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch in the row \"Source control writer model\"\nAria label: \"Use a separate source control writer model\"\nOff when the value is `\"off\"`. A turn on writes the model `claude:haiku` (\"Haiku 5\") and shows the picker button. A turn off writes `\"off\"` and hides the picker button. The prototype does not remember the model that was picked before a turn off.",
+    "reason": "`settings/SourceControlWritingSettings.tsx` (`source-control.tsx`)\nW\nServes: MO-11a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-74",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model picker button in the row\nAria label: \"Source control writer model: ${model}\". The button shows the mark of the Harness, the short model name such as \"Haiku 5\", and a down arrow.\nShows only when the switch is on. It is the model picker (SP-MP-1 to SP-MP-22): a click opens the picker of the chat composer in a popover below the button, aligned to its right edge. A pick writes the model and closes the popover. This row has no effort control (SP-MP-24). The Setting definition has a select with the option \"Off\" and one option for each model; the page never shows that select, and the word \"Off\" shows nowhere. Fixture models: \"Opus 5\", \"Sonnet 5.5\", \"Haiku 5\" (Claude), \"GPT-5.6\", \"GPT-5.6 mini\" (Codex), \"Composer 2.5\" (Cursor).",
+    "reason": "`settings/SourceControlWritingSettings.tsx` (`model-picker.tsx` `SettingsModelPicker`)\nW (fixture models)\nServes: MO-11a, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-75",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry for the custom instructions\nTitle: \"Custom commit and pull request instructions\"\nThe setting of the instructions has no row, so its search result goes to the row \"Commit and pull request writing\" (SP-SC-62). The text area shows there only when the value is \"Custom instructions\".",
+    "reason": "Cogwork (`source-control-data.ts` `searchTargetId`)\nW\nServes: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-76",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of \"Automatically pull\": the daemon pulls the default branch of a checkout that has no local changes and no local commits, for the machine value and for each Project value.",
+    "reason": "`settings/ProjectDefaultsSettings.tsx`; GI-13\nThe prototype keeps only the value.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-77",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of \"Git fetch interval\": a background fetch timer that uses the new value with no restart, and stops when the value is off.",
+    "reason": "`settings/BackgroundActivitySettings.tsx`; GI-25\nThe prototype keeps only the value.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-78",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A working \"Rescan\" (SP-SC-13): it scans Git and `gh` again and updates the rows. A busy state while the scan runs (the button does not react, and it shows that it works).",
+    "reason": "`settings/SourceControlSettings.tsx`\nThe button has no action. The prototype has no scan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-79",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The first-scan loading state of \"Version Control\" and \"Source control providers\": skeleton rows until the scan ends.",
+    "reason": "`settings/SourceControlSettings.tsx`; survey (\"While the first scan runs: skeleton rows\")\nNo load step.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-80",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The empty state when the scan finds nothing, and the error state when the scan fails. t3code: title \"Nothing detected yet\" or \"Could not scan the server environment\", text \"Install Git on the server, add optional hosting integrations or credentials your workspace needs, then rescan.\", button \"Scan\". The words \"the server\" need Cogwork words (\"this machine\").",
+    "reason": "`settings/SourceControlSettings.tsx`\nNo load step and no fixture.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-81",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The states of the row \"Git\" other than \"Available\": \"Available. ${installHint}\" and \"Not available on this server: ${installHint}\", with a dot that is not green and the switch off. The words \"on this server\" need Cogwork words.",
+    "reason": "`settings/SourceControlSettings.tsx:159-266`\nOne fixture state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-82",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The states of the row \"GitHub\" with no fixture: `gh` is not installed (no version, no accounts block); \"GitHub is not authenticated on this server. Sign in or configure the gh tool on the server host to enable change request features.\"; \"Could not verify GitHub. ${detail}\"; \"Available\". The words \"server\" and \"change request\" need Cogwork words.",
+    "reason": "`settings/SourceControlSettings.tsx:268-377`\nOne fixture: `gh` is installed with three logins.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-83",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The accounts block with no login: \"Sign in with `${loginCommand}` on the server host, then rescan to choose accounts here.\" (for GitHub the command is `gh auth login`; the words \"on the server host\" need Cogwork words) The block is hidden when `gh` is not available.",
+    "reason": "`settings/SourceControlAccountSettings.tsx`\nNo fixture.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-84",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The four notes of the accounts block: \"The chosen login is no longer signed in, so the active gh login is used.\" with the button \"Use active login\"; \"${account} can't be used: ${error}\"; \"${account} can't be used: gh reports this login as invalid.\"; \"GH_TOKEN is set on the server, so it overrides the account chosen here until it is unset.\"",
+    "reason": "`settings/SourceControlAccountSettings.tsx`\nNo fixture. The rows are In (SC-01a).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-85",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real token save: the token goes to the Credential store for the host; a check that the host is a valid host name; a busy state on \"Save\" and \"Remove\"; an error text when the save or the remove fails; the status line and the placeholder come from the store after a restart.",
+    "reason": "`settings/SourceControlTokenSettings.tsx`, `settings/SecretInput.tsx`; GC-70, SE-05\nThe prototype keeps only the host name in page state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

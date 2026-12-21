@@ -1,0 +1,317 @@
+[
+  {
+    "id": "SP-WT-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem state of a row, from the fixture\nProblem kinds: \"Value not valid\", \"Unknown key\". Messages: `\"all\" is not valid. Expected \"recursive\", \"top-level\", \"none\". The value is ignored.` and \"Cogwork has no setting with this key. The key is ignored.\"\nThe fixture for the Project file of \"billing-api\" has `worktrees.submodules: \"all\"` (a bad value) and `worktrees.branchNamingMode` (a key that does not exist). This fixture is always there. With \"billing-api\" selected, the banner shows, and the row \"Submodules\" shows the warning line and the value of the next source. The unknown key shows only in the banner. Shared rows: SP-FR-132, SP-FR-133, SP-FR-144 to SP-FR-146.",
+    "reason": "Cogwork (`settings-prototype-data.ts`, `settings-prototype-resolve.ts`)\nW\nServes: SET-08, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Cleanup\"\nSection id `storage-worktrees`.",
+    "reason": "`settings/StorageSettings.tsx` (`WorktreeCleanupSection`) (`worktrees-data.ts`)\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Each rule, for a Project\nEach of the six settings of this section has its own key. A Project can override each key alone: with a Project selected, a row shows the value that applies to the Project, a change saves for that Project, and the reset button (\"Reset to inherited value\") shows only on the rows that the Project changed. There is no row \"Automatic worktree cleanup\" and no mode \"Inherit, Off, Custom\". Fixture: the Project \"docs-site\" has \"Delete inactive worktrees\" at 14 days.",
+    "reason": "Cogwork (`worktrees-data.ts` `cleanupRule`)\nW\nServes: GI-09, GC-31, PF-06, SET-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A cleanup key in the Project file\nProblem kind: \"Key not permitted in this file\". Message: \"This file cannot hold this setting. The key is ignored.\"\nThe Project file cannot hold any of the six keys. A key that is there is ignored: the value of the next source applies. With that Project selected, the banner at the top of the page lists the key (SP-FR-144), and the row shows the warning line \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\" (SP-FR-146, SP-D16). Fixture, always there: the Project file of \"billing-api\" has `worktrees.cleanup.onMerge: true`.",
+    "reason": "Cogwork (`settings-prototype-resolve.ts` `fileCanHold`, `settings-prototype-data.ts`)\nW\nServes: PF-06, PF-16, SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule row with a switch\nTitle: \"Delete worktrees with deleted threads\". Description: \"Remove unused worktrees when active or archived threads are deleted. Worktrees with local changes are kept.\" Aria label of the switch: the title.\nDefault: off. Hidden search words: \"disk storage automatic delete deleted archived threads old inactive merged settled unchanged worktrees retention days cleanup\".",
+    "reason": "`settings/StorageSettings.tsx:742-755` (`worktrees-data.ts`)\nW\nServes: GI-09, GC-30 (its words: SP-WT-99)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule row with a switch\nTitle: \"Delete merged or closed worktrees\". Description: \"Remove worktrees whose pull request is closed, or is merged with its commits included in the default branch.\" Aria label of the switch: the title.\nDefault: on. Fixture: the machine file sets it to off, so the switch is off at the machine level with a reset button.",
+    "reason": "`settings/StorageSettings.tsx:756-769` (`worktrees-data.ts`)\nW\nServes: GI-09, GC-31",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule row with a number of days\nTitle: \"Delete inactive worktrees\". Description: \"Remove worktrees after their threads have been inactive for this many days. Branches and thread history are kept.\"\nDefault: 30 days. The control has the parts SP-WT-31 to SP-WT-34 in one line with a gap of 12 px.",
+    "reason": "`settings/StorageSettings.tsx:770-785` (`worktrees-data.ts`)\nW\nServes: GI-09, GC-31",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Number field of \"Delete inactive worktrees\"\nAria label: \"Delete inactive worktrees in days\"\nShows only when the value is a number. Height 28 px, width 5rem, text at the right. Minimum 1, maximum 3650, step 1. It saves when the cursor leaves the field; Enter moves the cursor out. A value out of the range becomes the nearest limit. A fraction rounds. An empty field becomes 1. A text that is not a number changes nothing.",
+    "reason": "`settings/StorageSettings.tsx` (`RetentionControl`) (`settings-prototype-row.tsx` `NumberControl`)\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Unit text after the number field\n\"days\"; \"day\" when the value is 1\n12 px. Hidden from a screen reader.",
+    "reason": "the same\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text in place of the number field\n\"Off\"\nShows when the value is `null`. 12 px, muted.",
+    "reason": "the same\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of \"Delete inactive worktrees\"\nAria label: \"Delete inactive worktrees\"\nOn when the value is a number. A turn off writes `null`. A turn on writes 30.",
+    "reason": "the same\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-35",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Delete now\"\nTitle: \"Delete now\". The description has four forms: SP-WT-36 to SP-WT-39.\nThe fourth line of the card, after the three rule rows. It is not a setting: it has no reset button, and it is the same at each level. It is active with a Project selected.",
+    "reason": "`settings/StorageSettings.tsx:437-594` (`worktrees-cleanup.tsx` `DeleteNowRow`)\nW (fake run)\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-36",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of \"Delete now\" after a run with no failure\n\"Last run ${when}. ${size} recovered.\" Fixture after a click: \"Last run just now. 0 B recovered.\"\n`${when}` is a relative time, such as \"2 hours ago\". `${size}` is the disk space that the run made free, such as \"1.3 GB\".",
+    "reason": "`settings/StorageSettings.tsx:494-503` (`worktrees-cleanup.tsx` `lastRunDescription`)\nS: the build must show the real report.\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-37",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of \"Delete now\" after a run with failures\n\"Last run ${when}. ${size} recovered. 1 item couldn't be removed.\" or \"… ${n} items couldn't be removed.\" Fixture at the start: \"Last run 2 hours ago. 1.3 GB recovered. 1 item couldn't be removed.\"\nThe last sentence shows only when one result or more has the outcome \"failed\".",
+    "reason": "the same\nS\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-38",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of \"Delete now\" before the first run\n\"Cleanup hasn't run yet.\"\nShows when no report exists and a rule is on. The fold \"Last run\" is then hidden. The fixtures do not reach this state.",
+    "reason": "`settings/StorageSettings.tsx:508` (`worktrees-cleanup.tsx`)\nS (no fixture)\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-39",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of \"Delete now\" with no rule on\n\"Turn on a cleanup rule to use this.\"\nShows when each of the five rules is off at the machine level and for each Project. The five rules: deleted threads, merged or closed, inactive, settled, unchanged. \"Keep worktrees with local changes\" is not a rule. This text replaces the last-run text.",
+    "reason": "`settings/StorageSettings.tsx:547` (`worktrees-cleanup.tsx` `useHasCleanupRule`)\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-40",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Delete now\"\n\"Delete now\"\nA small outline button at the right of the row. Disabled when no rule is on (SP-WT-39). A click runs the cleanup one time, with the rules of the machine and of each Project, with no confirmation. In the prototype the click only replaces the report with an empty one.",
+    "reason": "`settings/StorageSettings.tsx:556-565` (`worktrees-cleanup.tsx`)\nS: the build must run the real cleanup.\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold \"Last run\", below \"Delete now\"\n\"Last run\"\nA line of 44 px with a right arrow (16 px), the words \"Last run\" (14 px, medium), and the summary SP-WT-42. A click anywhere on the line, or Enter or Space with the focus on it, opens or closes the fold. The arrow turns 90° when open. Closed by default. Hidden when no report exists. The fold holds one result row for each worktree of the report (SP-WT-43), or the text SP-WT-47.",
+    "reason": "`settings/StorageSettings.tsx:568-590`, `settings/FoldedSettingsSection.tsx` (`worktrees-cleanup.tsx` `LastRunFold`)\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Summary on the fold line\n\"${removed} removed, ${kept} kept\" or, with failures, \"${removed} removed, ${kept} kept, ${failed} failed\". Fixture: \"2 removed, 1 kept, 1 failed\"; after a click on \"Delete now\": \"0 removed, 0 kept\".\n12 px, muted, one line, cut with \"…\". The counts are the counts of the results by outcome.",
+    "reason": "`settings/StorageSettings.tsx:489-493` (`worktrees-cleanup.tsx` `countsSummary`)\nW\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Result row in the fold, one for each worktree\nTitle: the last part of the folder path, such as \"ts-settings-search\".\nRows are in the order of the report, with a line between them. The title and the description wrap at any character. A person can select the text to copy it. A result has one of three outcomes: removed, kept, failed.",
+    "reason": "`settings/StorageSettings.tsx` (`CleanupResults`) (`worktrees-cleanup.tsx` `CleanupResult`)\nS (fixture results)\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reason line of a result row\nFixture: \"The pull request is merged.\" (removed); \"The thread was inactive for 30 days.\" (removed); \"The worktree has uncommitted changes.\" (kept); \"The folder is in use by another process.\" (failed)\nThe first line of the description. 12 px, muted. Red (destructive colour) when the outcome is \"failed\".",
+    "reason": "the same\nS\nServes: GI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-39-to-sp-wt-52.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

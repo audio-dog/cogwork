@@ -1,0 +1,576 @@
+[
+  {
+    "id": "NO-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "System notifications",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-12", "TO-A6", "WM-51", "SP-GE-14", "SP-GE-15", "SL-37", "SL-24"]
+  },
+  {
+    "id": "NO-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Count on the app icon",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "NO-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mobile push",
+    "reason": "Mobile",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "NO-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Toast in the app for a different thread (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01", "SP-GE-16"]
+  },
+  {
+    "id": "US-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Usage page",
+    "reason": "Changed to In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-05", "LP-9", "SS-03"]
+  },
+  {
+    "id": "US-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Usage access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "HA-16",
+      "HA-17",
+      "SP-HA-75",
+      "SP-HA-88",
+      "SP-HA-89",
+      "SP-HA-90",
+      "SP-HA-91",
+      "SP-HA-302",
+      "SP-Q408"
+    ]
+  },
+  {
+    "id": "US-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model prices",
+    "reason": "Changed to In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-05"]
+  },
+  {
+    "id": "US-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Subscription limits",
+    "reason": "The fallback model needs it",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-16", "HA-17", "HA-18", "HA-19", "HA-20", "HA-21", "HA-13"]
+  },
+  {
+    "id": "US-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Limits in the chat",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-21", "HA-24", "LP-293", "HA-25", "HA-26"]
+  },
+  {
+    "id": "US-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reset credits",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "US-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "External quota sources",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "US-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Limit stop message",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-21", "HA-24", "HE-11", "HA-19"]
+  },
+  {
+    "id": "US-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Show \"% used\" or \"% left\" (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-21", "SP-GE-25", "SP-GE-26"]
+  },
+  {
+    "id": "US-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Usage filter and retention (N)",
+    "reason": "Changed to In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-17", "SS-03"]
+  },
+  {
+    "id": "SH-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread search",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-30", "SS-34", "WR-Q4"]
+  },
+  {
+    "id": "SH-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Find in a thread",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-34", "LP-226"]
+  },
+  {
+    "id": "SH-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Search in project files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "SH-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "SnapShots",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "SH-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Portable handoff",
+    "reason": "ADR to write",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PH-01",
+      "PH-02",
+      "PH-03",
+      "PH-04",
+      "PH-05",
+      "PH-10",
+      "PH-11",
+      "PH-12",
+      "PH-20",
+      "PH-21",
+      "PH-22",
+      "PH-23",
+      "PH-24",
+      "PH-25",
+      "PH-30",
+      "PH-31",
+      "PH-32",
+      "PH-33",
+      "PH-34",
+      "PH-40",
+      "PH-41",
+      "PH-42",
+      "PH-43",
+      "PH-44",
+      "PH-50",
+      "PH-51",
+      "PH-52",
+      "PH-60",
+      "PH-61",
+      "PH-62",
+      "PH-70",
+      "PH-71",
+      "PH-80",
+      "PH-81",
+      "PH-82",
+      "PH-90",
+      "PH-91",
+      "PH-92",
+      "PH-93",
+      "PH-A1",
+      "PH-A2",
+      "PH-A3",
+      "PH-A4",
+      "PH-A5",
+      "PH-A6",
+      "PH-A7",
+      "FS-D3",
+      "LP-98",
+      "LP-222",
+      "CS-08",
+      "HA-10"
+    ]
+  },
+  {
+    "id": "SH-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Copy a reference",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["LP-84", "PH-A5"]
+  },
+  {
+    "id": "SH-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Prompt links",
+    "reason": "A local `cogwork://` link is Later",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SH-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Guest links",
+    "reason": "Multi-user, remote",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "SH-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent searches threads (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-34", "TO-11", "TO-10"]
+  },
+  {
+    "id": "RM-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Relay that links the host to the other devices of the person",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pair a device on a LAN or Tailscale",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "SSH environments",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Many machines in one client",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Load balancing between machines",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Linked environments",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Continue a thread on another machine",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Access management for paired devices",
+    "reason": "Remote access, multi-user",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "RM-08a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "List of local MCP clients, with revoke",
+    "reason": "Local part. With AU-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["AU-09"]
+  },
+  {
+    "id": "RM-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Hosted web app",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  }
+]

@@ -1,0 +1,357 @@
+[
+  {
+    "id": "SP-Q220",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D17: the badge and the button (SP-PR-159 to SP-PR-162). The form \"Switch\" is rejected.",
+    "reason": "Worktree layout: a badge with a button \"Approve\" or \"Revoke\" (form A), or a switch for each command (form B)?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q221",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D17. Form B did not win.",
+    "reason": "If form B wins: are the words \"Turn on the {kind} command\" correct?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q222",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D17: no. The accepted form has no such text (SP-PR-169). The behaviour of PF-11 and PF-15 is a row for the build (SP-PR-221, SP-PR-270).",
+    "reason": "Does each command row say what occurs when the command is off (PF-15)?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q223",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D17: yes. The prompt has the t3code words (SP-PR-174 to SP-PR-180).",
+    "reason": "Does the prompt keep the button \"Approve and continue\"?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-247",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`.jsonc`: `settings.jsonc`, `projects/<ProjectId>/settings.jsonc` and `.cogwork/settings.jsonc`. The maintainer decided it on 2026-12-17 on #1738.",
+    "reason": "The name of the files: `.json` or `.jsonc`?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-249",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A setting, a list (PF-10; ADR 0069 amends ADR 0062). The Project file and the `settings` Tool hold it as one key (SP-PR-61, SP-PR-207).",
+    "reason": "Is the list of actions a setting or a field of the Project record?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q234",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The import of Projects and threads (PJ-12, A4: the history of Claude Code and of Codex). Its UI has no prototype. The map holds it in \"Not yet specified\".",
+    "reason": "What does \"Open\" of \"Import projects and their threads\" open? Change (2026-12-18): The question is about a surface that this prototype did not make.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "deferred (#1764): its surface has no prototype"
+    }
+  },
+  {
+    "id": "SP-PR-248",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. See SP-FR-257 above.",
+    "reason": "\"Archive\" hides a Project from the Project pickers. Does the Project picker of Settings still list an archived Project, so that a person can open it and press \"Unarchive\"? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:646-647`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-250",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Model\" and \"Workspace\" of \"New threads\" when the Settings file of the Project does not parse\nTooltip: \"projects/{ProjectId}/settings.jsonc does not parse. Repair the file to change this setting.\"\nThe model trigger, the effort button and the select are in the read-only form (SP-FR-116, SP-FR-117, SP-MP-2): 50% strength, no reaction. No reset button shows (SP-FR-112). The rows of the Project record (Name, icon, Pin, Archive), \"Actions\", \"Add folder\" and \"Remove project\" stay in use: they do not write that file in the prototype.",
+    "reason": "Cogwork (row) | W | Serves: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-251",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem text at the rows of this page\nThe words of SP-FR-146\n\"Model\" and \"Workspace\" are definition rows: a problem of their key shows as warning text at the row (SP-FR-146, SP-D16). The ignore switch rows, the row \"Actions\" and the rows of \"Worktree layout\" are rows of the page: they show no problem text, also when a file holds a bad value for their key. The banner (SP-FR-144) still lists the problem, and its link \"Show the setting\" (SP-FR-142) uses the target of the definition, the section \"Repositories\" (read in source, not run).",
+    "reason": "Cogwork (row, projects-repositories) | W; S for the rows of the page: see SP-PR-261. | Serves: SET-08, PF-16, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-252",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Keybinding\" of the action editor: Enter and Space\nStored text, for example \"enter\", \"mod+enter\", \"mod+ \"\nWith the focus in the field, Enter is recorded as a shortcut. It does not send the form. Space is recorded as a space character. A key that gives a capital letter is stored in lower case (\"shift+t\").",
+    "reason": "`.repos/t3code/apps/web/src/components/projectScriptEditor.tsx` (projects-action-editor) | W; S for the key form: SP-PR-209. | Serves: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-253",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Project with an empty list of its own\n\"No actions configured.\"\nAfter a person deletes the last action with a Project selected, the Project has its own list with no action. The empty text shows, the reset button of SP-PR-63 shows, and the actions of the machine do not come back until the reset. The import menu then offers each action of the Project file.",
+    "reason": "Cogwork (projects-actions) | W | Serves: PF-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-254",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A change of the machine list, seen from a Project\nA change with \"All projects\" selected shows at once in each Project that has no list of its own. A Project with its own list does not get it.",
+    "reason": "`S/useProjectScriptSettings.ts` (projects-actions) | W | Serves: PF-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-255",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search results for the ignore switches\n\"Ignore {path}\", for example \"Ignore .repos/t3code\", \"Ignore ~/sites/design-tokens\"\nThe settings search (SP-FR-54) has one result for each fixture path of each Project (8 paths), also for a suggestion and for a Repository of a Project that is not selected. The second line is \"Projects › Repositories\". Each result jumps to the section \"Repositories\", not to one row. With \"All projects\" selected the section does not show, and nothing moves (SP-FR-223).",
+    "reason": "Cogwork (projects-data) | W; S: see SP-PR-275. | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-256",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Life of the values of this page in the prototype\nThe Project records, the lists of actions, the folders, the ignore values with no key and the permissions of the commands are in one object in memory that stays while the window is open: across pages, across a Project selection, and after Settings closes. A reload gives the fixtures again. The ignore values with a key, \"Model\" and \"Workspace\" are in the three Settings files of the prototype (SP-FR-205).",
+    "reason": "Cogwork (projects-state) | S: the build stores each thing (SP-PR-199, SP-PR-207, SP-PR-214, SP-PR-218).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-257",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Name\": Escape, and the text that is not saved\nEscape in the field takes the focus away (SP-FR-13), so the typed name is saved, and then Settings closes. The field has no limit on the length. A text of spaces only is not saved, and the field keeps the spaces until the page shows again. The same name as a different Project is permitted.",
+    "reason": "`S/ProjectSettingsPanel.tsx:564-603` (projects) | W; see SP-PR-259. | Serves: PJ-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-258",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialogs and the page behind them\nEach dialog of the page (the two icon dialogs, the action editor, \"Add folder\", the two confirmations, the approval prompt) is modal: while it is open, Escape closes only the dialog and not Settings (SP-FR-14), and the page does not take the pointer. The two confirmations (\"Delete action\", \"Remove project\") and the prompt are alert dialogs with no close button: only their buttons and Escape answer them.",
+    "reason": "Cogwork (`@cogwork/ui`) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-259",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Name\": Enter does not save while a text composition (IME) is open; a rule for Escape (go back to the saved name, or save); a limit on the length.",
+    "reason": "The prototype has no composition check. Escape saves and closes Settings (SP-PR-257). | `S/ProjectSettingsPanel.tsx:596-599`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-260",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The focus goes back to the control that opened a dialog, a menu or a popover when it closes: \"Choose icon\", \"Choose file\", \"Add action\", the edit button of a row, \"Import scripts\", \"Add folder\", \"Remove project\". After a delete of an action, the focus goes to a control that still exists.",
+    "reason": "Not run in the prototype. The row of a deleted action is gone. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-261",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A problem of the key of an ignore switch, or of the list of actions, shows at its row with the words of SP-FR-146, and \"Show the setting\" jumps to that row. A bad item in the list of actions (a missing name, a command that is too long) names the item.",
+    "reason": "These rows are not definition rows (SP-PR-251). | SET-08, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-262",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One rule for a Project file that does not parse. The last good values stay, for each thing the file holds: the settings keys, the actions that it offers, the icon path and the two commands. The build must apply the same rule to the import menu, the icon of SP-PR-12 and the section \"Worktree layout\" (see SP-PR-278 for the rule).",
+    "reason": "Only the import menu follows the parse state. The icon path and the commands are fixtures that always show. | PF-16, `S/ProjectActionsSettings.tsx:197-203` Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-263",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Project whose `.cogwork` folder is the Data folder (a person added the home folder) has no Project file (PF-01). The row \"Project file\" shows \"This file does not exist.\" with \"Open\" disabled, and the import menu and \"Worktree layout\" do not show. The build decides if the row says why.",
+    "reason": "No such fixture. | PF-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-264",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The page reads the Project file of the Project folder only. A copy of the file in a worktree folder, or on a branch that is not in the Project folder, changes nothing on the page (PF-02).",
+    "reason": "Fixtures. | PF-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-265",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A key `$schema` in the Project file gives no problem and no row \"cannot hold\" (PF-03).",
+    "reason": "The prototype has no such key. | PF-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

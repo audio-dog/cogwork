@@ -1,0 +1,62 @@
+[
+  {
+    "id": "NW-20",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The rule applies to a pair: one Work item and one Workflow that is on.",
+    "reason": "The processed revision is for each Workflow (ADR 0034).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-21",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "One function calculates the state of a pair from the facts of this moment. It replaces the verdict, the Coordination gate, the test on the processed revision, and the refusals that are only in memory. The values `Done` and `Quiet` go.",
+    "reason": "On `main`, `Done` and `Quiet` are the two values where a true condition has no owner [S]. **Complexity is earned by depth:** the bug class cannot be written. **Name the authority; derive the rest.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "NW-22",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A reason is a value from a closed set, with its data. It is not free text.",
+    "reason": "The UI can then show the real cause and the action. On `main` a waiting reason is a joined string [S]. **Report a normal failure as data.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-23",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Assignee allowlist stays a Trigger filter. An item passes when one of its assignees is on the list.",
+    "reason": "GitHub permits more than one assignee. `main` does this [S] (`trigger-observation-assignees.ts`). Linear was not checked.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-24",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Claim alone never means that a Run is active. Only an active Run does. A Claim with no active Run is not valid, and the engine frees it.",
+    "reason": "\"A Claim that no job holds\" came back 4 times after a fix [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-25",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A fact that Cogwork cannot read at this moment is \"not known\". It is not \"false\". For an account with an API key, a limit read that is \"not known\" counts as usage (HA-18). The item waits in the queue with that reason.",
+    "reason": "GitHub does not always have the mergeability. A read that failed was only a log line: 1,012 warnings in 3 days [R]. A Kubernetes condition has `Unknown` [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  }
+]

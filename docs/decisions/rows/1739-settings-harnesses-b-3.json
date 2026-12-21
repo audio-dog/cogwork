@@ -1,0 +1,407 @@
+[
+  {
+    "id": "SP-HA-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of \"Compact idle threads\"\naria-label \"Compact idle threads\"; options \"Use default\", \"When you return\", \"Never\"\nSmall. Default \"Use default\" (the empty value). It saves on selection. The menu opens with its left edge at the left edge of the select. \"When you return\" or \"Never\" counts as a saved field for the reset button.",
+    "reason": "`PSF` (runtime, data) | W; no effect. | Serves: PS-10a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-130",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Launch arguments\", Codex\n\"Launch arguments\" / \"Additional CLI arguments passed to codex app-server on session start.\" / no placeholder\nOne text for all arguments.",
+    "reason": "`PSF` (data) | W; no effect. | Serves: PS-06, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-131",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Launch arguments\", Claude\n\"Launch arguments\" / \"Additional CLI arguments passed on session start.\" / no placeholder\nOne text for all arguments.",
+    "reason": "`PSF` (data) | W; no effect. | Serves: PS-06, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-132",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Environment\"",
+    "reason": "`PIC` (editor) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-133",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title and description\n\"Variables\" / \"API keys, base URLs, and other per-account CLI settings.\"\nThe boxes of the variables show below the row, full width.",
+    "reason": "`PIC` (\"per-instance\") (runtime) | W | Serves: PS-06, SE-04, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-134",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add variable\"\n\"Add variable\"\nOutline, small, with a plus icon. It adds an empty box at the end. A new variable is sensitive.",
+    "reason": "`PIC` (runtime) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-135",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Variable box\nA box with a border and round corners, 0.5rem padding. Line 1: the name field and the remove button. Line 2: the value field and the lock button. The boxes have 0.5rem between them.",
+    "reason": "`PIC` (runtime) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-136",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Name field\nPlaceholder \"VARIABLE_NAME\"; aria-label \"Environment variable name {number}\" (the number starts at 1)\nMonospace, height 1.75rem. No spell check. It saves, trimmed, when the field loses focus. A name must start with a letter or \"_\", and then have only letters, digits and \"_\". A name that is not empty and not valid marks the field `aria-invalid`. No error text shows.",
+    "reason": "`PIC` (runtime) | W; the prototype also keeps a name that is not valid. | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-137",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Remove button of a variable\naria-label \"Remove environment variable {name}\", or with the number when the name is empty\nA ghost icon button (1.25rem) with a red \"x\" icon. It removes the variable at once, with no confirm.",
+    "reason": "`PIC` (runtime) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-138",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Value field, plain text\nPlaceholder \"value\"; aria-label \"Environment variable value {number}\"\nMonospace, height 1.75rem. A text field that shows the saved value. It saves when the field loses focus with a text that is not empty. An empty field does not change the saved value.",
+    "reason": "`PIC` (runtime) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-120-to-sp-ha-138.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-139",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Value field, sensitive\nPlaceholder \"value\" (nothing saved) or \"Saved\" (a value is saved)\nA password field, no autocomplete. After a save the field is empty with the placeholder \"Saved\". A saved sensitive value never shows. A new text replaces the saved value.",
+    "reason": "`PIC` (runtime) | S: nothing is stored apart. | Serves: SE-04, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-140",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lock button\naria-label \"Mark environment variable {name} as sensitive\" (or with the number); tooltip \"Sensitive, stored separately\" (on) or \"Plain text\" (off)\nA ghost icon button (1.25rem), with a closed lock (sensitive) or an open lock. It has `aria-pressed`. A click changes the mode. It is disabled when the variable is sensitive and has a saved value: a person types a new value first.",
+    "reason": "`PIC` (runtime) | W | Serves: SE-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-141",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer text, no saved secret\n\"Sensitive values are stored separately and never returned to the app.\"\nBelow the boxes, 0.75rem, muted. Shows when the account has one or more variables.",
+    "reason": "`PIC` (runtime) | W | Serves: SE-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-142",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer text, with a saved secret\n\"Sensitive values are stored separately and never returned to the app. Enter a new value to rename a saved one or make it plain text.\"\nReplaces the short text when one or more variables are sensitive and saved.",
+    "reason": "`PIC` (runtime) | W | Serves: SE-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-143",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No variables\nOnly the row with \"Add variable\" shows: no box, no footer text, no empty-state text.",
+    "reason": "`PIC` (runtime) | W | Serves: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-144",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fixture variable of Claude · Work\nName \"ANTHROPIC_BASE_URL\", value \"https://llm.work.example.com\", plain text\nIt stands for an account that uses a different API address. A variable counts as a saved field for the reset button of a first account.",
+    "reason": "Cogwork (accounts) | W | Serves: PS-06, HA-A1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-runtime-sp-ha-139-to-sp-ha-144.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-145",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Models\"\nThe section has no intro text.",
+    "reason": "`PIC` (editor) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-146",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Filter field\nPlaceholder \"Filter models\"; aria-label \"Filter models\"\nShows only when the account has 8 models or more (built-in and custom). In the fixture only Cursor has it. Height 1.75rem, width 14rem. No spell check. It keeps the models whose name or slug contains the text, with no difference between upper and lower case. Escape clears a filter that is not empty, and the key press goes no further. While a filter is on, the move buttons hide.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-147",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Disable all\"\n\"Disable all\"\nGhost, extra small, muted. It hides each built-in model from the picker. It shows while one or more built-in models are shown.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-148",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Enable all\"\n\"Enable all\"\nThe same button, when each built-in model is hidden. It shows each model again.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-149",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Count line\n\"{n} models\" or \"1 model\"; then \" · {n} favorites\" or \" · 1 favorite\"; then \" · {n} hidden\". Fixture: \"3 models · 1 favorite\" (Codex), \"3 models · 1 hidden\" (Claude), \"8 models\" (Cursor)\n0.75rem, muted, right of the button. The part for favourites and the part for hidden models show only when the count is more than 0. The counts are of all models, not of the filter result. A hidden model that is also a favourite counts as hidden only.",
+    "reason": "`PMS` (models) | W | Serves: MO-09, MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-150",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add custom model\"\n\"Add custom model\"\nGhost, extra small, muted, with a plus icon, at the right end of the bar. It opens the add form below the list. It hides while the form is open.",
+    "reason": "`PMS` (models) | W | Serves: MO-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-151",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model list\nMaximum height 16rem, then it scrolls. Each row is 1.75rem high.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-152",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the models\nThree groups in this order: favourites, the other shown models, hidden models. In a group: the order that the person made, then the order of the Harness, then custom models in the order of their addition. A hidden model is in the hidden group also when it is a favourite.",
+    "reason": "`PMS` (models) | W | Serves: MO-09, MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-153",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group label \"Favorites\"\n\"Favorites\"\n0.6875rem, muted. Shows above the first favourite, only when one or more favourites exist.",
+    "reason": "`PMS` (models) | W | Serves: MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-154",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group label \"All\"\n\"All\"\nShows above the first model that is shown and not a favourite, only when one or more favourites exist. With no favourite, the shown models have no label.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-155",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group label \"Hidden from picker\"\n\"Hidden from picker\"\nShows above the first hidden model, always. A label that is not the first has 1.25rem of space above it.",
+    "reason": "`PMS` (models) | W | Serves: MO-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-models-sp-ha-145-to-sp-ha-168.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

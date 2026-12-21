@@ -1,0 +1,82 @@
+[
+  {
+    "id": "DF-01",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Records stay at the root of the Data folder: `control.db`, `control.db.plugins/`, `credentials.json`, `desktop/`. Cogwork does not delete a record. The root of the Data folder gets the file that lists the Harness processes that Cogwork started (CS-18, PO-35).",
+    "reason": "No store moves, so no developer loses a Control store. Codex and Claude Code keep records at the root of the tool home (ran: `~/.codex`, `~/.claude`). t3code has `userdata/` (ran: `~/.t3`). A convergence of two tools, not a standard. _Heuristic: Weigh the cost at scale, the benefit at the margin._ Change (2026-12-16): The next boot reads it, so it is a record and not cache.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7786209102"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DF-02",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Files that the person writes stay in `workspaces/<WorkspaceId>/`.",
+    "reason": "It was already one folder with one kind. Cogwork removes a folder only when the person deregisters the Workspace (read in source).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DF-03",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Data that is safe to delete is in `cache/`: `backups/`, `crash-dumps/`, `desktop/`, `diagnostics/`, `logs/main.log`, `perf/`, `telemetry.db`. A person can delete `cache/` when Cogwork does not run. `cache/run-plans/` goes from the Data folder and from `DataFolder` (DL-10).",
+    "reason": "One rule for one folder. The provision root is not in it: nothing makes the copy of an installed Plugin again (read in source), so it is a record. Change (2026-12-16): the stored Run plan goes (WM-52), so nothing writes the folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7786209102"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "DF-04",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`DataFolder` in `@cogwork/contracts` has a `cache` group, and the hosts give each `cache/` location to the engine.",
+    "reason": "New code must select the kind of a new location. _Heuristic: Name the authority; derive the rest._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DF-05",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A boot removes each Control store backup that a boot made more than 30 days before. A backup goes to `cache/backups/`. A boot removes only the name `control.db.<13 digits of milliseconds>.<random>.backup`, and the `threads.db` backup in `cache/backups/` after 30 days (SS-12).",
+    "reason": "An age, not a count: a rule that keeps the newest _N_ loses the one backup with data when a developer goes between two branches with different schemas. 30 days is also the run-event retention. A copy that a person made has a different name and stays.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DF-06",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The desktop app sets `sessionData` to `cache/desktop/` and `crashDumps` to `cache/crash-dumps/`, and `disk-cache-size` limits the HTTP cache to 128 MiB. `userData` stays at `desktop/`.",
+    "reason": "The Electron documentation recommends a different `sessionData` folder for the disk cache (read in docs). Ran on Electron 43.3.0: with `sessionData` set, Electron wrote nothing to `userData`; a limit of 4 MiB left 3.1 MB of 24 MiB. _Heuristic: Bound the resource, not the axis._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DF-07",
+    "ticket": 1533,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No code moves old data.",
+    "reason": "Nothing is released (the standard of this map).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620"],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  }
+]

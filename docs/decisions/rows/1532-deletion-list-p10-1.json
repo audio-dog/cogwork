@@ -1,0 +1,478 @@
+[
+  {
+    "id": "RD-1001",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/daemon-bridge.ts` | 85 | Kept | `same` | SS-57 | Connects to the daemon socket and passes each frame to the renderer.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1002",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/data-folder.ts` | 29 | Kept | `same` | DF-04, DF-06 | Reads `DataFolder` and sets `userData`, `sessionData`, `crashDumps` and the HTTP cache limit. Built.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1003",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/desktop-environment.ts` | 182 | Kept | `same` | — | Reads the environment of the login shell for the daemon process.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1004",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/desktop-notifications.ts` | 220 | Reworked | `same` | NW-08, TO-11 (inferred) | A click opens `cogwork://attention?focus=`. The target becomes the \"Needs you\" tab or a thread.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1005",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/engine-command.ts` | 66 | Reworked | `same` | PO-42, PM-01, SET-23 (inferred) | `--drain-grace` serves the Drain of a turn. `--performance-workspace` takes a `WorkspaceId`. `profiling` comes from the window preferences.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1006",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/engine-supervisor-fixtures.ts` | 210 | Kept | `same` | — | Test fixtures of the supervisor.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1007",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/engine-supervisor-output.ts` | 56 | Kept | `same` | — | Writes the output lines of the daemon process to the log.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1008",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/engine-supervisor-profile.ts` | 106 | Kept | `same` | — | Sends a profile request to the daemon process and reads the answer.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1009",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/engine-supervisor.ts` | 413 | Kept | `same` | — | Starts, restarts and stops the CLI daemon as a child process.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1010",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/index.ts` | 375 | Reworked | `same` | SET-23, SET-11, NW-09 (inferred) | The window preferences layer goes. The desktop menu and \"Start Cogwork at login\" are new here.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1011",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/ipc-fixtures.ts` | 97 | Reworked | `same` | SET-23 (inferred) | Its window preferences double goes with the two handlers.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1012",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/ipc.ts` | 368 | Reworked | `same` | SET-23 (inferred) | The IPC bridge stays (SS-57). The two window preferences handlers go, and the profile capture reads a setting.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1013",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/logger.ts` | 42 | Kept | `same` | DF-03 | Writes the main log in the `cache` group of the Data folder.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1014",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/process-health.ts` | 85 | Kept | `same` | DL-15 (inferred) | Samples the health of the main process for the performance sensor.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1015",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/quit.ts` | 27 | Kept | `same` | — | Runs the shutdown before the app quits.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1016",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/socket-fixtures.ts` | 11 | Kept | `same` | — | Test fixtures: a socket in a temporary folder.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1017",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/socket-probe.ts` | 10 | Kept | `same` | — | Tests if a daemon listens on the socket.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1018",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/tray.ts` | 23 | Kept | `same` | — | The tray icon with its Show and Quit items.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1019",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/wait-for-socket.ts` | 27 | Kept | `same` | — | Waits until the daemon listens, 10 seconds at most.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1020",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/window-preferences.ts` | 62 | Deleted | — | SET-23 | Stores `closeToHide` and `profiling` in `window-preferences.json`. Replaced by the Settings file of the machine (SET-02).",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1021",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`main/window.ts` | 154 | Reworked | `same` | SET-23 (inferred) | Reads `closeToHide` from the window preferences. It also gets the copy of the theme for the first paint.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1022",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`preload/index.d.ts` | 10 | Kept | `same` | — | The types of `window.cogwork` and `window.electron`.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1023",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`preload/index.ts` | 81 | Reworked | `same` | SET-23 (inferred) | The bridge loses `getWindowPreferences` and `setWindowPreferences`.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1024",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`shared/ipc.ts` | 131 | Reworked | `same` | SET-23 (inferred) | The type `WindowPreferences` and its two channels go.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1025",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`shared/process-health.ts` | 6 | Kept | `same` | — | Two pure functions for the health samples.",
+    "reason": "A. `apps/desktop/src/main`, `preload`, `shared`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1026",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The desktop menu | SET-11 | `main/window.ts:99` sets `autoHideMenuBar: true`, and only `main/tray.ts` builds a `Menu`. The menu is new. It reads the App commands of `packages/contracts`.",
+    "reason": "Not in these folders today",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
+  },
+  {
+    "id": "RD-1027",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "\"Start Cogwork at login\" | NW-09 | A new setting. The main process applies it.",
+    "reason": "Not in these folders today",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
+  },
+  {
+    "id": "RD-1028",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The copy of the theme for the first paint | SET-23 | New. The daemon holds the theme.",
+    "reason": "Not in these folders today",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
+  },
+  {
+    "id": "RD-1029",
+    "ticket": 1532,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Data folder | DF-01 to DF-07 | Built: `main/data-folder.ts` reads `DataFolder` with its `cache` group. The new locations (SS-11, SET-02, SET-12) belong to the daemon, and this file needs no change for them.",
+    "reason": "Not in these folders today",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": {
+      "none": "a finding of the deletion list: new code or a fact, no verdict"
+    }
+  },
+  {
+    "id": "RD-1030",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/`: 45 of its 46 files | 5,023 | Kept | LP-D8 | The primitives that the shadcn CLI makes. The rework uses them. `theme-provider.tsx` is the other file.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1031",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/theme-provider.tsx` | 201 | Reworked | SET-23 | It reads and writes `localStorage` (lines 76, 126, 171). The daemon holds the theme, and the window keeps a copy for its first paint.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1032",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/tooltip.tsx` (in the group) | 63 | Kept | LP-G8 | One `TooltipProvider` at the root. Five desktop files mount one today: `plugin-detail`, `provider-picker`, `nav-sidebar`, `customize-facet-view`, `settings-sidebar`.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1033",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/message-scroller.tsx` (in the group) | 124 | Kept | Catalog part 30 | The build must know two behaviours: the scroll when the item count stays the same, and `preserveScrollOnPrepend`.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1034",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/kbd.tsx` | 21 | New | Catalog part 29 | It came to `main` with the UI prototypes (#1771). Made with the shadcn CLI.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1035",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`components/questionnaire.tsx` | 310 | New | LP-261 | It came to `main` with the UI prototypes (#1771). The question drawer uses it.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1036",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gaps of the package | — | New | LP-G2, LP-G3, LP-G5, LP-G9 | An input with no border. A text button for a sentence (check the `link` variant of `button.tsx` first). A `ComboboxTrigger` with no arrow (`combobox.tsx:25` always draws one). A composer surface (`input-group.tsx:16` greys itself while a control in it is disabled).",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1037",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`lib/` | 53 | Kept | SET-23 (inferred) | `highlighter.ts`, `sidebar-context.ts`, `theme-context.ts`, `utils.ts`. `theme-context.ts` follows `theme-provider.tsx`.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1038",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`hooks/` | 16 | Kept | — | `use-mobile.ts` and `.gitkeep`.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1039",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`styles/globals.css` | 189 | Kept | — | The theme tokens. LP-167: it has no indigo token. No deletion list names the file.",
+    "reason": "C. `packages/ui/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

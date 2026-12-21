@@ -1,0 +1,125 @@
+[
+  {
+    "id": "SET-13",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Tool has three actions: find (a text gives the definitions that match, each with its value and source), set, and reset. A value that fails its schema comes back as data. An agent in Full access can also edit a Settings file, as the person can, and the Harness applies its own rule to that edit.",
+    "reason": "\"Relieve crowding with a loading mechanism\": the Tool description does not hold 200 schemas. \"A rule lives in the system that owns the thing.\"",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-14",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The format is JSON with comments. The daemon is the one part of Cogwork that writes a file. It changes one key and keeps the other text.",
+    "reason": "A person who edits by hand writes comments. Ran: see the evidence.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-15",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The daemon watches the files and applies a change with no restart. The app has a command that opens a file.",
+    "reason": "t3code watches its files (read in source).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-16",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The daemon makes a JSON Schema from the Setting definitions, so an editor completes a key and shows a bad value.",
+    "reason": "`Schema.toJsonSchemaDocument` is in the installed Effect (read in source, not run).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-17",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A setting can be in the file only, with no row on a Settings page.",
+    "reason": "t3code has such settings (US-11).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-18",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The Settings pages copy the behaviour of t3code: The Project selector stays (\"Applying settings for\", with \"All projects\" and each Project). **The icon and the chain go** (SP-D1). A UI prototype decides the look.",
+    "reason": "Rule R5. Change (2026-12-18): The maintainer, on the mark and its view of the chain: \"I have no idea what these do or what they're for, which means that we should remove it.\" The words are those of t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7849227072"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "SET-19",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Project can override the settings that a t3code project can override, for the features that are In. Each other setting is read-only in the Project view.",
+    "reason": "Rules R1 and R5. t3code names 29 keys (read in source).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "scenario"
+  },
+  {
+    "id": "SET-20",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The order of the sources, low to high: the default, the machine file, the Project file, the value that a person set for the Project in the app.",
+    "reason": "The direction of the glossary. It is not the order of t3code, where the machine value has priority over the file. In that order, the effect of the file depends on a thing that the person cannot see.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-21",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Tool has the name `settings`. It reads all settings. It changes each setting, for the machine or for one Project, and the Keybinding rules of the person. It cannot change the default Permission mode. A change needs Full access outside plan mode (AM-02). \"Preference\" is not a term. No second exception for a setting that causes spending.",
+    "reason": "Rule R2. \"No Tool changes a Permission mode.\" Full access is the choice of the person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-22",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The setting for the days that Cogwork keeps the conversation of the thread of a Run (SS-02) is for the machine only. The default is 30, and \"never\" is a value. It is not a setting of a Workflow or of a Project.",
+    "reason": "SS-A1 of the storage grill.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SET-23",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The deletion list: the tables `operation_settings`, `contribution_settings` and `harness_settings`, the file `window-preferences.json`, and the theme in `localStorage`. The daemon holds the theme, and the window keeps a copy for its first paint.",
+    "reason": "The change deletes what it replaces. The theme must be with the daemon for ST-08.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SET-24",
+    "ticket": 1709,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Settings file that does not parse changes no value. Cogwork keeps the last values that it read with success, shows the error with its line, and does not write to the file until the person repairs it. A copy of the last good values is in `cache/`. Without the copy, the defaults apply.",
+    "reason": "In t3code all settings go to their defaults. A typo can then change a value that removes data, such as SET-22.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"],
+    "proof": "module-test"
+  }
+]

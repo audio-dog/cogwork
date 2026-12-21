@@ -1,0 +1,191 @@
+[
+  {
+    "id": "CM-30",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A thread has at most one parent, with a relation:** fork, side chat, or Subagent. A Subagent thread is delegated (it has a composer) or started by the Harness (read-only).",
+    "reason": "TH-27, TH-28, TH-42, SA-01, SA-02. The lineage schema [S] and the subagents guide [D] of t3code. **Enumerate before you model.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-31",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The relation is a fact of the Cogwork thread record.** It does not use `parentThreadId` of the package, so a delegated thread is a root thread of the package.",
+    "reason": "The package does not open a thread whose index entry has a `parentThreadId` [S, `host.ts`]. A delegated thread has a composer. Change (2026-12-14): The host refuses a thread whose index entry has `parentThreadId`, and a thread with its lineage in `metadata` runs a turn (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-32",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The term is Thread lineage.** The Lineage and the Hop of coordination go. The Run record names what started the Run.",
+    "reason": "TH-42 says \"Lineage\". **Name the kind.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "CM-40",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Stored on the thread:** pinned, snoozed until, settled, archived, last visited. **Derived:** Working (from the activity), Active (none of the others), unread. Automatic settlement (TH-19) is a rule that writes \"settled\".",
+    "reason": "The thread schema [S] and the sidebar guide [D] of t3code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-41",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A thread has zero or one Project** (TH-02, TH-03). **Such a thread has no `ProjectId`, and Cogwork has no hidden Project.** The thread works in a **Scratch folder**: `scratch/<date>-<words>-<id>` in the Data folder (TH-02).",
+    "reason": "\"Threads don't require a project\" [D, t3code]. Change (2026-12-15): t3code uses one hidden project \"No project\" [S, `ManagedProjectFolders.ts`]; that puts a special case in each reader of a Project.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7745517718"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-42",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A link is a record:** the thread, the Work item or the pull request, who made it (a person or the agent), and when. One thread can have many links, and one Work item can have many threads. A link from a thread to a pull request is a record (CM-42). A person, the `thread-link` Tool or a Git action makes it. Cogwork also makes it when the branch of the folder has an open pull request in a Repository. A `gh pr create`, a merge, a close or a push in the shell only makes Cogwork read again.",
+    "reason": "`ThreadIssueLink` of t3code [S]. Change (2026-12-15): GitHub is the authority.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-43",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Claim names its holder as data.** The Coordination module never learns what a Run is. The link is one record in one module, and no other module reads it to make a decision. No seam is added now.",
+    "reason": "`claim` and `release` take a Work item and a Claim, not a Run, but a Claim must name an Operation [S, `coordination.ts`]. `/codebase-design`: one adapter is a hypothetical seam. `product.md`: \"Leave room for the user who is not here yet\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CM-50",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The package word \"operation\" is not a Cogwork term.** \"Workflow Run\" is no longer a separate term.",
+    "reason": "One word, two meanings.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "CM-51",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Approval and the Question of a Workflow went with ADR 0057, and they get no new name.",
+    "reason": "The disposition: defer what is not yet defined. HI-07.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": {
+      "none": "removed with ADR 0057"
+    }
+  },
+  {
+    "id": "CM-52",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Run activity** gets no new name; it goes (SS-59). The **Activity tab** and the **Activity session** go.",
+    "reason": "\"Activity\" now means _working_, _waiting for a person_ or _idle_ (HI-07). Change (2026-12-14): **Name the kind.** The layout prototype has no Activity tab.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448"
+    ],
+    "proof": {
+      "none": "removed by SS-59"
+    }
+  },
+  {
+    "id": "CM-A1",
+    "ticket": 1525,
+    "kind": "inference",
+    "system": "afk",
+    "words": "CM-03: a message of a person does not end an active Run. No prior art was found for a steer into the thread of a t3code workflow step.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-A2",
+    "ticket": 1525,
+    "kind": "inference",
+    "system": "afk",
+    "words": "CM-04: the limit is three restarts in a row. It is 3 continuations in a row, where each one starts less than 5 minutes after the one before (PO-06). The count is derived from the log (PO-45).",
+    "reason": "Change (2026-12-15): This is the rule of t3code (read in source, `RestartContinuation.ts`: `MAX_CONTINUATION_CHAIN = 3`, `CONTINUATION_LOOP_WINDOW_MS` of 5 minutes). So a long turn that three app updates stop on three days does not end its Run as failed.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7745587552"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-A3",
+    "ticket": 1525,
+    "kind": "inference",
+    "system": "afk",
+    "words": "Replaced by WR-D8.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7851161689"
+    ],
+    "proof": {
+      "none": "replaced by WR-D8"
+    }
+  },
+  {
+    "id": "CM-A4",
+    "ticket": 1525,
+    "kind": "inference",
+    "system": "shared",
+    "words": "CM-12: a thread that an agent starts has no Run of its own.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-A5",
+    "ticket": 1525,
+    "kind": "inference",
+    "system": "shared",
+    "words": "CM-23: the activity is a value of the thread.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "SP-PR-172",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The commands and permissions at the start (a fixture)\ncogwork \"create\", three lines: `git worktree add \"$COGWORK_WORKTREE_PATH\" -b \"$COGWORK_BRANCH\" \"$COGWORK_BASE_REF\"`, then `cp .env.local \"$COGWORK_WORKTREE_PATH/.env.local\"`, then `pnpm --dir \"$COGWORK_WORKTREE_PATH\" install --frozen-lockfile`. Not permitted. cogwork \"remove\": `git worktree remove --force \"$COGWORK_WORKTREE_PATH\"`, permitted. billing-api \"create\": `./scripts/new-worktree.sh \"$COGWORK_WORKTREE_PATH\" \"$COGWORK_BRANCH\"`, not permitted.\nThe commands use the variables `$COGWORK_WORKTREE_PATH`, `$COGWORK_BRANCH`, `$COGWORK_BASE_REF` (PF-18: the variables of t3code with the prefix `COGWORK_`). The commands are a fixture of the page: they do not change when the Project file of the prototype is broken or removed (SP-PR-262).",
+    "reason": "Cogwork (projects-state) | S | Serves: GI-10, PF-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-173",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The prompt, and when it opens\nAn alert dialog of the app, `2xl` wide at most. In the product it opens when a person starts a worktree thread in a Project and a command that the start needs has no permission for its text now: the first time, and after each change of the text. In the prototype only SP-PR-154 opens it.",
+    "reason": "`WorktreeLayoutApprovalDialogHost.tsx:27-85` (projects-worktree-layout) | W as a dialog; S for the trigger. | Serves: PF-14, GI-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-174",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Title\n\"Let this project run its worktree commands?\"",
+    "reason": "same | W | Serves: PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-175",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description\n\"{Project name} sets up worktree threads with its own commands from `.cogwork/settings.jsonc`. They run on this machine with your permissions, outside any agent sandbox. You are asked again whenever their text changes.\" (the file name in a code font)\nThe Project name is the name from the Project picker.",
+    "reason": "same | W | Serves: PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-176",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Label of one command block\n\"Runs when a worktree thread starts, and when its folder is restored\" (create). \"Runs when a thread's worktree is removed\" (remove).\nVery small, muted, above the command text. One block for each command of the request, the create command first. The blocks align to the left.",
+    "reason": "`WorktreeLayoutApprovalDialogHost.tsx:21-24` (projects-worktree-layout) | W | Serves: PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-177",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Command text of one block\nThe exact text of the command\nThe same box as SP-PR-163: a code font, wraps, 12rem high at most, scrolls.",
+    "reason": "same | W | Serves: PF-14, PF-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-PR-178",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Which commands the prompt shows\nThe commands of the Project that have no permission. One request can show the two commands. The prototype shows all commands when each one has a permission: the product never opens the prompt in that case.",
+    "reason": "same | W | Serves: PF-14, PF-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-179",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the prompt and gives no permission: the answer to the request is \"no\". Escape does the same.",
+    "reason": "same | W | Serves: PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-180",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Approve and continue\"\n\"Approve and continue\"\nThe primary button. It stores the permission for each command that the prompt shows, for the text on the screen, and closes the prompt. The rows of the section then show \"Approved\". In the product the start of the thread continues. The words are the t3code words (SP-Q223).",
+    "reason": "same | W; S for \"continue\". | Serves: PF-14, PF-12, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-182",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Files\"\nTwo rows.",
+    "reason": "Cogwork (projects) | W | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-183",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Project file\"\nTitle: \"Project file\". Description: \".cogwork/settings.jsonc\" in a code font.\nThe path is from the Project folder. A search target (search words: settings.jsonc, json, open, edit, file).",
+    "reason": "Cogwork (row, words) | W | Serves: SP-D4, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-184",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line of \"Project file\" when the Project has no such file\n\"This file does not exist.\"\nVery small, muted, below the path. The button \"Open\" is then disabled. To see it: select docs-site.",
+    "reason": "Cogwork (row) | W | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-185",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Open\" of \"Project file\"\n\"Open\". Aria label: \"Open .cogwork/settings.jsonc\".\nA small outline button. Disabled when the file does not exist. In the prototype a click shows the notice SP-PR-186 and opens nothing.",
+    "reason": "Cogwork (row) | S: the build opens the file in the editor of the person (\"The app has a command that opens a file\", ADR 0062). | Serves: SP-D4, ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-186",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Notice after \"Open\"\n\"Opened .cogwork/settings.jsonc\" or \"Opened projects/{ProjectId}/settings.jsonc\"\nA very small muted text beside the heading of the page. It fades in (200ms) and goes after 4 seconds. A second \"Open\" starts the 4 seconds again. It truncates. It is an `output` element, so a screen reader says it.",
+    "reason": "Cogwork (layout) | W; the build decides if the notice stays when the file really opens. | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-187",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Project settings\"\nTitle: \"Project settings\". Description: \"projects/{ProjectId}/settings.jsonc\" in a code font, for example \"projects/prj_cogwork/settings.jsonc\".\nThe path is from the Data folder. A search target. In the prototype this file always exists, so the status line SP-PR-184 never shows on this row.",
+    "reason": "Cogwork (row, words) | W | Serves: SP-D4, ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-188",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Open\" of \"Project settings\"\n\"Open\". Aria label: \"Open projects/{ProjectId}/settings.jsonc\".\nAs SP-PR-185.",
+    "reason": "Cogwork (row) | S: as SP-PR-185. | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-189",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The rows when a file does not parse\nThe two rows do not change: \"Open\" stays enabled, so that the person can repair the file. The parse error shows in the banner of problems (SP-FR-144, SP-FR-140, SP-D16) and in SP-PR-86.",
+    "reason": "Cogwork | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-190",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Danger\"\nOne row.",
+    "reason": "`S/ProjectSettingsPanel.tsx:704-742` (projects) | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-191",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Remove project\"\nTitle: \"Remove project\". Description: \"Deletes the project entry and its threads. Files on disk are not touched.\"\nA search target (search words: delete, remove, project, threads).",
+    "reason": "same | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-192",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Remove project\"\n\"Remove project\", with a trash icon\nA small outline button with a border and text in the destructive colour, and a light destructive background on hover. It opens the confirmation. It removes nothing by itself.",
+    "reason": "same | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-193",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The confirmation\nAn alert dialog of the app. It always shows: no setting turns it off.",
+    "reason": "`.repos/t3code/packages/client-runtime/src/state/projectRemoval.ts` (projects) | W | Serves: PJ-13, PM-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-194",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Title of the confirmation\n\"Remove project \"{name}\" and delete its {n} threads?\" With one thread: \"…its 1 thread?\"\nThe name is the name of the Project as the row \"Name\" shows it. The number is the count of all threads of the Project. Fixtures: cogwork 42, docs-site 1, billing-api 7.",
+    "reason": "same | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-195",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of the confirmation\n\"Path: {Project folder}\", for example \"Path: ~/sites/cogwork\"",
+    "reason": "same | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-196",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nIt closes the confirmation and removes nothing. Escape does the same.",
+    "reason": "same | W | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-197",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Remove project\" of the confirmation\n\"Remove project\"\nDestructive. It removes the Project and closes the confirmation.",
+    "reason": "same | W; S for the effect: the prototype only sets a mark. | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-198",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The page after the removal\n\"This project is no longer available.\"\nSee SP-PR-26. In the prototype the Project stays selected and stays in the Project picker and on the Archive page.",
+    "reason": "`S/ProjectSettingsPanel.tsx:238-246` (projects) | S: the build deletes the Project entry and its threads, leaves the files on the disk, and decides what the page selects next. | Serves: PJ-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-199",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project record is stored: name, icon, pin, archive mark. Each change shows at once in each place that shows a Project: the sidebar, the thread lists, the Project pickers (also the picker of Settings) and the section titles of the Archive page.",
+    "reason": "The prototype keeps the record in memory, and only the Projects page reads it. | `S/ProjectSettingsPanel.tsx:564-695`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-200",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effects of \"Pin\" (pinned Projects come first in the Project pickers) and \"Archive\" (the Project hides from the Project pickers; its threads and files stay).",
+    "reason": "No picker reads the two fields. | `S/ProjectSettingsPanel.tsx:652-695`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

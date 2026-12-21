@@ -1,0 +1,317 @@
+[
+  {
+    "id": "SP-HA-306",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A sign-in that waits is a state of the account\nThe waiting state does not belong to the editor or to the dialog. It stays when a person selects a different account and comes back. It stays when the dialog \"Add account\" closes with the close button, Escape or a click outside during the sign-in step: the editor then shows the same waiting row. Only \"Open browser\", \"Continue\" or \"Cancel\" ends it. The text of the paste form is state of the row, and it is lost on each of these moves.",
+    "reason": "Cogwork (accounts, sign-in, add-dialog)\nW\nServes: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-307",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Sign in again\" (SP-HA-71) and \"Sign in\" (SP-HA-103): when each is disabled\n\"Sign in\", \"Retry sign-in\" and \"Change account\" are disabled when the account is off or the CLI is not installed. \"Sign in again\" is disabled when the account is off or a sign-in waits; it is not disabled for a CLI that is not installed. The build gives the two buttons one rule.",
+    "reason": "Cogwork (additions, sign-in)\nW\nServes: PS-03, HA-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-308",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What a sign-out changes on the page\nAfter the confirm (SP-HA-64): the list status is \"Signed out\" with the yellow dot; the row \"Status\" shows \"Signed out\" and no email; the expiry line and \"Sign in again\" go; the row \"Usage\" shows \"Not known\" and the usage line of the list goes; the description of the row \"Account\" is \"Sign in.\"; \"Sign out\" hides; the start button is \"Sign in\" (or \"Retry sign-in\" when a sign-in was cancelled before). The switch, the record and the model choices do not change.",
+    "reason": "Cogwork (accounts, sign-in)\nW\nServes: PS-03, HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-309",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lock button on a plain variable that has a saved value\n(the words of SP-HA-140)\nA click makes the variable sensitive at once. The value field becomes a password field, empty, with the placeholder \"Saved\". The lock button is then disabled. To make the variable plain again, a person types a new value. The footer text changes to the long form (SP-HA-142). No confirm shows.",
+    "reason": "`PIC` (runtime)\nW\nServes: SE-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-310",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog \"Add account\": the default label follows the Harness\n\"Account {n}\"\nUntil the person types in the field \"Label\", the label is the default of the selected Harness, and it changes when the person selects a different Harness card. After the first key press in the field, the text of the person stays, also when it is empty.",
+    "reason": "Cogwork (add-dialog)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-311",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog \"Add account\", step \"Config\": the keys of a field\nA text field saves to the draft when it loses focus, so a click on \"Add account\" takes the text that the person typed last. Enter in a text field only makes it lose focus: it does not add the account and does not change the step. Enter in the Cursor key field does nothing. A value of \"Auto-compact after\" that is not valid shows the error text and is not in the draft: \"Add account\" then makes the account without it, with no stop.",
+    "reason": "`APD` (add-dialog, runtime)\nW\nServes: PS-05, PS-10a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-312",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section \"Models\": a custom model in the list\nA custom model can be a favourite, and a person can move it up and down in its group. \"Disable all\" and \"Enable all\" do not change it, and the choice between the two labels looks only at the built-in models. A custom model is found by the filter with its name and its slug. The custom model editor stays open while the filter text changes, as long as the row shows.",
+    "reason": "`PMS` (models)\nW\nServes: MO-08, MO-09, MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-313",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The forms of the refresh text: \"Checked {time} ago\", \"Checked {time}\" and \"Checked unavailable\" (no check ran yet, or the time is not known). The busy text for a screen reader while a check runs: t3code \"Refreshing providers\" (Cogwork word needed: \"accounts\").",
+    "reason": "`PSP:189-221`, `:1071-1098`\nThe text is one of two fixed strings.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-314",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Update all\": the busy text \"Updating…\" on the button while the updates run. Toast \"Could not update {name}\" with the error, or \"The provider update command could not be started.\" Toast \"Could not check provider updates\" with the error, or \"Refresh failed.\" Cogwork words are needed for \"provider\".",
+    "reason": "`ProviderUpdatesAction.tsx:49-58`, `:129-160`; `PSP:724-733`\nThe update is instant and cannot fail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-315",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Failure messages of a delete and of a reset: t3code toasts \"Could not delete provider instance\" and \"Could not reset provider instance\", each with the error or \"The settings update failed.\" (Cogwork words needed). The account stays in the list when the delete fails.",
+    "reason": "`PSP:907-914`, `:956-963`\nPage state only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-316",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The source of \"{plan}\" in the status: the name that the Harness reports for the sign-in. For an account that uses a different API address (for example the variable `ANTHROPIC_BASE_URL`, HA-A1) t3code shows \"Custom API endpoint\". A signed-out account can also have the text: \"Signed out · {plan}\". A message of the Harness has priority over each fixed detail text.",
+    "reason": "`PST:31-37`, `:85-92`, `:114-121`\nFixture text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-317",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Install row: the button \"Reinstall {name}\" for an installation that is broken (with the advisory \"Reinstall needed\", SP-HA-222). For Claude and Codex the vendor script cannot reinstall, so t3code shows the install button only when the CLI is not installed: confirm this for each Harness.",
+    "reason": "`PSS:286-313`\nNo such state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-318",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "If a Harness uses a terminal or a credentials form for the sign-in (SP-HA-238), the words: \"Complete sign-in in the terminal below.\"; a terminal 16rem high, aria-label \"Provider sign-in terminal\", \"Loading sign-in terminal…\"; \"Enter your credentials below.\" with one field for each credential and the button \"Connect\"; errors \"The provider sign-in terminal is no longer available.\", \"Could not send input to the provider sign-in terminal.\", \"Could not open the provider link.\", \"Could not load the sign-in terminal. Cancel and retry sign-in.\" (Cogwork words needed).",
+    "reason": "`PAS:92-97`, `:377-432`, `:504-545`; `ProviderAuthTerminal.tsx:49-72`\nThe type for each Harness is not confirmed (tickets 1747, 1748).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-319",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The exact words of the options part of the custom model editor (SP-HA-261): heading \"Options shown in the composer\"; select \"Copy from…\" (aria-label \"Copy options from a built-in model\"); empty text \"No custom options. The composer uses the provider's default options.\" (Cogwork word needed); button \"Custom option\"; option row \"Option {number}\", an id select with \"Custom…\", an id field (placeholder \"optionId\", aria-label \"Option id\"), a label field (placeholder \"Label\", aria-label \"Option label\"), a type select \"Choices\", remove aria-label \"Remove option {number}\"; choice row with a value field (placeholder \"value\", aria-label \"Choice value\"), a label field (placeholder \"Label\", aria-label \"Choice label\"), aria-label \"Default choice\", aria-label \"Remove choice\", button \"Add choice\".",
+    "reason": "`CME:150-405`\nFor cost. MO-08 is In.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-320",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Model selection holds the account, the model and the model options (HA-03). Each model setting of Settings (SP-MP-3, SP-MP-31) and the favourites of this page must store the account id, not the Harness. A model of \"Claude · Work\" and the same model of \"Claude\" are two selections.",
+    "reason": "HA-03\nThe model picker of the prototype lists Harnesses, not accounts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-321",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Cursor account with a saved key and a browser sign-in: the key is used (HA-09). The build must define what the page shows for the browser sign-in that is not used. In the prototype the row \"Account\" hides while a key is saved, so \"Sign in again\" (SP-HA-71) starts a sign-in that has no visible controls.",
+    "reason": "HA-09, HA-14\nThe prototype does not model the priority.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-322",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The problem display for the switch of an account (SP-D16). The banner of the page shows a problem of a key `harnesses.accounts.<id>.enabled` (SP-FR-144). The list row has no place for the warning text of the row (SP-FR-146) and no problem mark: the build must add the text to the list row, for example as a line below the status line. \"Show the setting\" (SP-FR-142) must jump to the list row.",
+    "reason": "SP-D16, SET-08\nThe list row is a part of the page, not the row of the frame.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-323",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A key `harnesses.accounts.<id>.enabled` whose account does not exist (deleted, or typed by hand, or in a file of a Project). The build must report it as a problem \"Unknown key\" (SP-FR-133), and it must not make an account.",
+    "reason": "SET-08, HA-02, SP-FR-193\nThe prototype has a fixed list of definitions.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-324",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What an account that is off changes outside this page (HA-22): its models are not selectable for that level; the default model, the fallback model, the model of a Project and a thread that select it show the state of SP-MP-32. For a Project value, this applies only in that Project.",
+    "reason": "HA-22, SET-06\nNot on this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-325",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A check after each change of the record (HA-13, \"on a change of the account\"): a new folder, binary path, launch arguments, variable or key starts a check, and the status line shows the result. A binary path that does not exist gives the state of SP-HA-232.",
+    "reason": "HA-13\nNo daemon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-326",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An account that an agent adds with the `harness-accounts` Tool (HA-12) shows signed out. The sign-in is an act of the person: the person signs in from the row \"Account\" of the editor.",
+    "reason": "HA-12, HA-08\nNo daemon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "SP-AP-113",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio item of \"Thread title\"\n\"Wrap to two lines\"\nThe title shows on a maximum of two lines.",
+    "reason": "`SR:548` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-114",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio item of \"Branch and worktree\"\n\"Icon and name\"\nDefault.",
+    "reason": "`SR:548` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-115",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio item of \"Branch and worktree\"\n\"Icon only\"",
+    "reason": "`SR:548` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-116",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Note, below the lanes\n\"A thread's status, such as Working or Done, shows in place of its time. With the time hidden, the status stays at the end of the top line.\"\n12px, muted, near the lanes.",
+    "reason": "`SR:419` | S: the preview does not obey the second sentence. With \"Time and status\" in \"Hidden\", \"Working\" and \"Done\" do not show. The build must show the status at the end of the top line. | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-117",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Label of the row height block\n\"Row height\"\n12px, muted. It is the label of the radio group.",
+    "reason": "`SR:877` (`P:rows` `RowHeightChoice`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-118",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio card\n\"Fit each thread\"\nDefault. A row is only as high as the lines that have content (SP-AP-79).",
+    "reason": "`SR:877-912` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Radio card\n\"Same height\"\nEach row keeps its empty lines, so each row has the same height.",
+    "reason": "`SR:877-912` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Look of a radio card\nThe two cards are side by side (one below the other on a narrow window). A card has a border, round corners and 10px of padding: a small drawing (96px wide), a radio button, the label (14px). The full card is the click target. The selected card has a border in the ring color and an accent background. The drawing shows three small rows: one with three lines, one with only the title line, one with no last line. On the card \"Same height\" the three small rows have the same height, with empty space for a line that is not there.",
+    "reason": "`SR:877-912` (`P:rows` `HeightSketch`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer button\n\"Reset\"\nGhost button. Disabled when the layout is the default layout (SP-AP-82): same chips in the same lanes and sequence, same forms, row height \"Fit each thread\". A click puts the default layout back, and the dialog stays open. The width of the preview and the selected sample row do not change.",
+    "reason": "`SR:165` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Footer button\n\"Done\"\nThe primary button. It closes the dialog. The layout stays as the person made it.",
+    "reason": "`SR:165` | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Typography\"\nNo description. No action.",
+    "reason": "`TY:374` | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Sequence of the rows\n\"Separate fonts\" off (the default): \"Interface font\", \"Prompt font\", \"Monospace font\", \"Word wrap\", the \"Advanced\" fold. \"Separate fonts\" on: \"Interface font\", \"Prompt font\", \"Code font\", \"Terminal font\", \"Word wrap\", the \"Advanced\" fold. \"Interface font\" and \"Prompt font\" always show (SP-D11).",
+    "reason": "`TY:371-383` (`P:typo` `TypographySection`) | W | Serves: ST-09, SP-D11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AP-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Layout of a font row\nThe control has the font picker button (11rem wide) and then the size select (5.5rem wide), gap 8px, on one line. On a narrow row the picker takes the free width (9rem or more) and the two can wrap. A preview, when the row has one, shows below the text and the control, in the same row, at the full width of the row.",
+    "reason": "`TY:71-103` (`P:typo` `FontRow`) | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Interface font\"\nTitle: \"Interface font\". Description: \"Everything outside code blocks and the terminal.\"\nA font row with no preview. A change of the family also changes the name of the default font in the picker of \"Prompt font\", and the font of the prompt preview when \"Prompt font\" is at its default. Search words: \"typography family size system sans\".",
+    "reason": "`TY:71` | W | Serves: ST-09, SP-D11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-127",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Font picker button of \"Interface font\"\nThe name of the selected font, or \"SF Pro\" for the default. Aria label: \"Interface font family\"\nSP-AP-146. The list has each installed font.",
+    "reason": "`settings/FontFamilyPicker.tsx` | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-128",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Size select of \"Interface font\"\nItems: \"12 px\", \"13 px\", … \"20 px\" (each whole number). Aria label: \"Interface font size\"\nDefault \"16 px\". The select SP-FR-98 to SP-FR-100. A search for \"Interface font size\" jumps to the row \"Interface font\".",
+    "reason": "`TY:71-103` | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Prompt font\"\nTitle: \"Prompt font\". Description: \"Only the box you write prompts in. Mono works well here.\"\nA font row with the prompt preview SP-AP-132 below it. Search words: \"typography family size composer input\".",
+    "reason": "`TY:105` | W | Serves: ST-09, SP-D11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-130",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Font picker button of \"Prompt font\"\nThe name of the selected font. For the default: the name of the interface font, or \"SF Pro\" when that is the default too. Aria label: \"Prompt font family\"\nSP-AP-146. The list has each installed font, monospace or not.",
+    "reason": "`settings/FontFamilyPicker.tsx` | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-131",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Size select of \"Prompt font\"\nItems: \"12 px\" … \"20 px\". Aria label: \"Prompt font size\"\nDefault \"14 px\". A search for \"Prompt font size\" jumps to the row \"Prompt font\".",
+    "reason": "`TY:105-137` | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-132",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Prompt preview, below the row \"Prompt font\"\nAria label: \"Prompt font preview\". Text: \"Use [Skill chip: frontend-design] to fix the flaky test in [file chip: settings-store.test.ts] and align the header with [file chip: settings-row.tsx] before shipping.\"\nA box with a border, round corners and the background color. The text wraps. The font is the prompt font; if that is the default, the interface font; then the system sans font. The size is the prompt size. It changes at once when the person changes the family or the size. Not a field: the person cannot type in it.",
+    "reason": "`settings/SettingsFontPreviews.tsx` (`P:typo` `PromptFontPreview`) | W | Serves: ST-09, SP-D10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-133",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Skill chip in the prompt preview\n\"frontend-design\"\nA chip in the line of text: the Skill icon (a cube, `RiBox3Line`) and the name. The icon and the name have the primary color and a medium weight. The icon is as high as one letter (1em) and thus grows with the font size. Gap 0.2em. The name stays on one line and gets an ellipsis when it does not fit.",
+    "reason": "`chat/UserMessageContextChips.tsx` (`P:typo` `PromptSkillChip`) | W | Serves: SP-D10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-134",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File chips in the prompt preview\n\"settings-store.test.ts\", \"settings-row.tsx\"\nAs SP-AP-133, with the file-type icon SP-AP-135 in place of the Skill icon. The icon keeps its own color. The name has the primary color. \"settings-store.test.ts\" shows the TypeScript icon. \"settings-row.tsx\" shows the React icon.",
+    "reason": "`chat/PierreEntryIcon.tsx` (`P:typo` `PromptFileChip`) | W | Serves: SP-D10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-135",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Part `FileTypeIcon`\nnone (hidden from screen readers)\nIt takes a file name and draws the icon of the file type. The type comes from the text after the last \".\" of the name, in lower case. `tsx`, `jsx`: React icon, `#1ca1c7` (dark mode `#68cdf2`). `ts`, `mts`, `cts`: a filled square with round corners and the letters \"TS\", `#1a85d4` (dark `#69b1ff`). `json`, `jsonc`: braces icon, `#d47628` (dark `#ffa359`). `md`, `mdx`: Markdown icon, `#199f43` (dark `#5ecc71`). `css`: CSS icon, `#693acf` (dark `#9d6afb`). Each other name: a general file icon, `#84848a` (dark `#adadb1`). The colors are the colors of t3code.",
+    "reason": "`chat/PierreEntryIcon.tsx` (`P:icon`) | W | Serves: SP-D10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-123-to-sp-ap-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-136",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Monospace font\" (only when \"Separate fonts\" is off)\nTitle: \"Monospace font\". Description: \"Code blocks, diffs, file previews, and the terminal.\"\nA font row with two previews below it: the code preview SP-AP-139, then the terminal preview SP-AP-140. It writes the same two keys as the row \"Code font\". The row id is the id of \"Code font\": a search for \"Code font\" jumps here.",
+    "reason": "`TY:329-350` (`P:typo` `MonospaceFontRow`) | W | Serves: ST-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-typography-sp-ap-136-to-sp-ap-149.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

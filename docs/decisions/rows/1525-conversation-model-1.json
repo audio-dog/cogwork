@@ -1,0 +1,233 @@
+[
+  {
+    "id": "CM-01",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Three layers: thread, turn, Run.** The thread and the turn are in the shared layer. The Run is a separate AFK record that points at one or more threads.",
+    "reason": "A chat thread has no end and a Run has an end (HI-08). A Run can have more than one thread (AU-05). The package does not know the Work item, the Workflow or the Claim [D]. `/codebase-design`: the thread module keeps a small interface, and the Run is one more caller of it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CM-02",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The thread of a Run stays after the Run ends, and a person can continue it:** a follow-up question, a retro, more work. The Run stays ended, and the message takes no Claim.",
+    "reason": "The maintainer wants this. In t3code an agent step \"runs in a regular thread\" that a person opens from the run [D], and t3code refuses a message only for a subagent thread that the provider owns [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "scenario"
+  },
+  {
+    "id": "CM-03",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A person and a thread with an active Run (row 36).** A message goes to the agent by the shared rules (a steer or a queued message), and the Run continues. A Stop stops all work of the thread (HI-02), the Run ends as cancelled, and Cogwork does not start that work again without a person. After a Stop, new input starts no Run until the person uses \"Try again\" or \"Dismiss\". The Run record stores the dismiss.",
+    "reason": "A message that ends the Run makes a small correction cancel the automation. For the Stop: t3code does not try a stopped step again \"behind a person's back\" [S]; `main` has the park reason `cancelled` [D].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "CM-04",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Run continues in its thread after a daemon restart (row 32).** The turn continues with a continuation message (HI-54). At boot, the Harness interaction module opens the thread of the Run, and the turn continues on a new Harness process. The continuation message replaces the input only when the Harness took the input before the stop; if not, the first input goes again (PO-43, PO-44). A Run ends as failed after 3 continuations in a row, and a daemon restart is one cause of a continuation. A Harness process that ends is a second cause. After a failure outside the agent (the Harness process ended, the daemon started again, held background work was lost: row 34), the same Run continues in its thread. \"In a row\" means that each one starts less than 5 minutes after the one before. The count is derived from the log (PO-45). After a Harness failure, Cogwork waits 1 minute before the first and 2 minutes before each later one. No retry after a failed result, the time limit, or \"no result\". **A daemon stop is not an end.** A Run gets no grace time (PO-42). At the next start it continues, and it takes its scheduler slot before a new Run starts (PO-43). The Replacement Run goes. The setting of HI-06 is for the chat only.",
+    "reason": "The limit is three in t3code (`MAX_CONTINUATION_CHAIN`) and on `main` (`maxConsecutiveCrashes`) [S]. A Run that does not continue keeps its Claim with no work, or its Trigger starts it again from the start. Change (2026-12-15): This is the rule of t3code (read in source, `RestartContinuation.ts`: `MAX_CONTINUATION_CHAIN = 3`, `CONTINUATION_LOOP_WINDOW_MS` of 5 minutes). So a long turn that three app updates stop on three days does not end its Run as failed. Change (2026-12-15): PO-06 has one count for the shared layer, and two counts for one event do not agree in each case. Change (2026-12-15): One count for one event. `main` waits 1 and 2 minutes [S]. Change (2026-12-15): A Run that continues holds its Claim.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7745587552",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CM-05",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The names are Thread, Session, Turn and Run.** \"Thread\" is the word that a person sees. A Session is the conversation of one Harness inside a thread; a thread gets a new one when the Harness changes (ADR 0051) or on `/clear` (TC-13). Before: a thread gets a new Session when the Harness changes. Now: a thread has one Session at a time, but it does not always get a new one. When a person selects a Harness that the thread used before, Cogwork resumes the latest Session of that Harness, and that Session gets only the later turns (PH-11). This answers A7.",
+    "reason": "t3code, LangSmith, AG-UI and `@tanstack/ai-harness` use \"thread\" [S][D]. The Session of t3code is \"The provider runtime attached to a thread\" [D]. Change (2026-12-16): t3code resumes the old native session of a provider that the thread used before (read in source, `ProviderSwitch.integration.test.ts`). It serves the fallback model: after a change to the fallback model and back, the first Harness keeps all of its own work.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7784565509"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "CM-06",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Direction only, not a decision (row 35):** the sidebar holds the threads in which a person took part. A person opens the thread of a Run from the Run. The layout prototype decides. With no filter on, the list in the left sidebar has the thread of each Run that has a thread.",
+    "reason": "The maintainer: \"leave this for the UI prototyping\". Change (2026-12-18): WR-D2: a list that holds the Runs cannot hide a Run until a person takes part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7851161689"
+    ],
+    "proof": {
+      "none": "direction only"
+    }
+  },
+  {
+    "id": "CM-07",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A link from a Work item or a pull request to a thread (IS-06, SC-09) is information only.** It takes no Claim, and no Trigger reads it. A chat thread that holds a Work item, so that no Trigger starts a Run for it, is a later feature; the design must keep it easy (CM-43).",
+    "reason": "The link of t3code holds a URL, a title and who made it [S]. A link that stops automation is easy to forget.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-08",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Run has a thread. A chat thread never has a Run.** A message that a Trigger sends to a chat thread (AU-03) is only a message, and its sender is the Trigger. \"Try again\" continues the thread of the Run that ended. A new Trigger event gets a new thread, and its first message lists the earlier Runs for the item. One thread can have more than one Run in sequence: \"Try again\" (WM-07) and a retry time (WM-43) start a new Run in the same thread.",
+    "reason": "The maintainer: simple design is good. A t3code scheduled task has no run record [S]. With a Run inside a chat thread, a Stop in the person's own thread cancels a Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-10",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A turn is what `@tanstack/ai-harness` names a run:** one input that the session applies. A turn can have more than one operation of `@tanstack/ai-harness`. A turn is that chain, and the id of the turn is the id of the first operation.",
+    "reason": "\"One run of a session: a chat turn, an agent run, or a command\", and the operation id is \"also the AG-UI `runId`\" [S, `types.ts`]. Change (2026-12-14): After a host stop, recovery ran the same input as a new operation, and it published `harness.operation.resumed { operationId, resumedFrom }` (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-11",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The sender is a fact of each message:** a person, a Trigger, or an agent with its thread. A thread has no \"unattended\" flag.",
+    "reason": "A t3code message has `createdBy`, `creationSource`, `scheduledTaskId` and `senderThreadId`, and its thread has no such flag [S]. **Name the authority; derive the rest.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-12",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A thread that an agent starts for a second agent has no Run of its own.** Inside a Run, it is one of the threads of that Run. In the chat, it is a child of the chat thread.",
+    "reason": "A Run is work that a Trigger started (CM-08). A Subagent always holds its parent (HI-61), so the Run does not end before the child. t3code returns the result of such a thread on the turn [S, `orchestratorMcp.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-13",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**\"This thread belongs to a Run\" is derived:** a Run points at it.",
+    "reason": "**Name the authority; derive the rest.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-14",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Run record** has the Workflow and its revision, what started the Run, the Work item, the Project, the threads, the end with its cause, the result, the times, and a dismiss. **The stored Run plan and the table `run_plans` go.** **The tokens and the model of a Run are the sum of the turn rows of its threads** (CM-14). After SS-02 or SS-03 removes a conversation, these rows are the only record of those facts. It is its own record in the Control store.",
+    "reason": "A Run can have more than one thread, so it cannot live in one log or in one index entry. Change (2026-12-14): t3code keeps a tombstone for usage history [S]. This is the one case where a derived row is not made again from the log. Change (2026-12-15): The session log has the conversation. `run_plans` is 68 MB [R, the storage grill].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-15",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The end of a Run is one of four values.** Done: the agent gave a value, and each thread is idle. Not done: the agent gave a failed result. Failed, with a cause: the continuations are used, no result after 2 reminders (TO-08), the time limit, or no worktree. Cancelled: a person stopped it. `declined`, `exhausted`, `stuck`, the Attempt record, and **Interrupted / crashed** go.",
+    "reason": "HI-04, HI-05. The other ends of `main` (declined, exhausted, stuck) are for the Workflow model. Change (2026-12-15): CM-15 left the other ends to the Workflow model.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-20",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The session log is the authority for the conversation and for the facts of a turn:** id, start, status, end, model, tokens. No Cogwork table is a second authority for them. Cogwork reads the id, the start, the end, the status, the model and the tokens of a turn from events that the package documents as its wire protocol.",
+    "reason": "They are a fold of four record types [D, the prototype report of #1522]. **Name the authority; derive the rest.** Change (2026-12-14): Each one is a record with a cursor (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CM-21",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One thread record, which Cogwork owns.** It is the same row as the thread index entry of the package. `title`, `pinned` and `archived` are fields of the index entry of the package, and Cogwork writes them through `host.sessions`. The Project, the Thread lineage (the parent and the relation), snoozed until, settled, last visited and the order of pinned threads are under one key in the `metadata` of the entry.",
+    "reason": "Cogwork owns the `thread_index` table [D]. The entry has `title`, `pinned`, `archived` and `metadata` [S, `@tanstack/ai-persistence` 1.2.0]. Change (2026-12-14): The host changes an entry with read, change and compare-and-set, and it keeps `metadata` keys that it does not know [S, R]. The host does not write a title by itself [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7717636448"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CM-22",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Session record** has its thread, its Harness, the native handle, and why it started (first, a Harness change, `/clear`). The Harness is the authority for its own conversation. \"Why it started\" gets two more values: a recovery of a lost native conversation (PH-03), and a rewind on a Harness with no call for it (PH-82). A Session whose native conversation is lost has a mark (PH-51). A thread has one Session at a time, but it does not always get a new one.",
+    "reason": "ADR 0051, TC-13. The \"session\" of the package is a live handle on a thread [S]: write the package name with it. Change (2026-12-16): t3code resumes the old native session of a provider that the thread used before (read in source, `ProviderSwitch.integration.test.ts`). It serves the fallback model: after a change to the fallback model and back, the first Harness keeps all of its own work.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7784565509"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "CM-23",
+    "ticket": 1525,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The activity is a value of the thread,** not of a Session. This changes the wording of HI-04 and of ADR 0053.",
+    "reason": "A Session changes when the Harness changes, and the status on the thread row does not.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7607537309"
+    ],
+    "proof": "module-test"
+  }
+]

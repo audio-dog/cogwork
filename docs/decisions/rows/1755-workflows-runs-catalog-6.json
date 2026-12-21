@@ -1,0 +1,182 @@
+[
+  {
+    "id": "WR-G1",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Run is a thread in the mock data.** `layout-prototype-data.ts` gives a thread a `run` record. A row is a thread. The daemon gives the status of a row with one function, from the latest Run that points at the thread, in the order of the status table. One thread can have more than one Run in sequence: \"Try again\" (WM-07) and a retry time (WM-43) start a new Run in the same thread.",
+    "reason": "CM-14, WM-52. **Name the authority; derive the rest.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G2",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Shown only:** \"Stop run\" on the banner, the search field, the Usage button. \"Stop run\" is in the build of the Runs (WM-47, the `runs` Tool). The search field is in the chat spec (TH-38, WR-Q4). The Usage button waits for the prototype of the Usage page.",
+    "reason": "Each one has an owner. None is new work of this catalog.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "each part has an owner in another ticket"
+    }
+  },
+  {
+    "id": "WR-G3",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No empty text** for Runs and for Needs you, and for a Workflow filter that leaves no Run. Runs: \"No runs yet\". Needs you: \"Nothing needs you\". A Workflow filter that leaves no Run: \"No runs of {Workflow}\".",
+    "reason": "The style of LP-44 and LP-D4.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G4",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A queued Run shows the panel controls** in its top bar, but it has no thread, no diff and no terminal. The build hides the three panel controls for a queued entry.",
+    "reason": "It has no thread, so no panel has content. LP-D5: a thing shows only when it has content. The Workflows mode does the same (WR-76).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G5",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Theme tokens.** `text-warning-foreground`, `text-success-foreground` and `text-info-foreground` have no CSS variable on this branch (WE-G6). The status colours of WR-50 to WR-56 need them. The ticket that builds the status of a row adds the tokens to `@cogwork/ui`: `--info`, and the foreground tokens of warning, success and info.",
+    "reason": "`main` has `--warning` and `--success` only [R]. **The structural fix is the ticket.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G6",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The breakpoint of the filter row** (14rem, WR-16) is measured on the words in English, the fonts of the prototype, and a count of one digit. A count of two or three digits makes \"Needs you\" wider, and a button does not shrink, so the row can overflow just above the breakpoint. The count pill shows \"99+\" above 99. The build measures the breakpoint with \"99+\", keeps the container query, and has a test that the chips fit at the breakpoint.",
+    "reason": "**Fix the class, not the instance:** a text with a limit has a largest width.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G7",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The filters are shared between the variants** in the prototype, because they are in one store. One store for layout D. The build has no code of the variants A, B and C.",
+    "reason": "WR-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G8",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No live data.** The counts and the groups are from the mock data. The daemon derives the status and the group of each row from the Run records and from the activity of the threads, and it sends each change. The renderer counts the rows that it has. No second query gives a count.",
+    "reason": "**Name the authority; derive the rest.** Two sources for one number do not agree.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G9",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The menus of the filters stay open after a choice.** They are radio menus, and the radio item of Base UI does not close its menu by default. The menu of the filters and the menu of the Workflow filter close on a choice.",
+    "reason": "A choice is the end of the task.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G10",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**\"Open workflow\" for a Workflow that is gone** opens the last Workflow and says nothing. \"Open workflow\" finds the Workflow by the id in the Run record, not by its name. For a Workflow that is deleted, the banner shows the name and \"deleted\", and no \"Open workflow\" button.",
+    "reason": "WM-52. Cogwork keeps the revision that a Run used (WM-21); a view of it is a later feature. **The ask bounds the design.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G11",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The heading of the list of Workflows at 13rem** is not tested. \"New\" and \"Import\" change to icon buttons with tooltips when the words do not fit: a container query on the heading, as the filter row has. A test proves the fit at 13rem.",
+    "reason": "The method of WR-16.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "WR-G12",
+    "ticket": 1755,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The empty text of Runs with a Project scope** must have \"Show all projects\", as LP-44 has. Yes. With a Project scope, the empty text of Runs is \"No runs in {project} yet\" (\"No runs in these projects yet\" for more Projects), with the button \"Show all projects\". Needs you does not need it (WR-Q1).",
+    "reason": "LP-44.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

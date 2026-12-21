@@ -1,0 +1,300 @@
+[
+  {
+    "id": "LP-133",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/TimelineAssistantRows.tsx` | W | Serves: TL",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-134",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/TimelineWorkGroupRows.tsx` | W | Serves: TL",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-135",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/TimelineSystemDivider.tsx` | W | Serves: TL, CM-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-136",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-255.",
+    "reason": "`chat/TimelinePendingApprovalRow.tsx`, `chat/ComposerPendingApprovalActions.tsx` | S | Serves: AQ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-255"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-137",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-261.",
+    "reason": "`chat/ComposerPendingUserInputPanel.tsx` | S | Serves: AQ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-261"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-138",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/TimelineMinimap.tsx` | S | Serves: TH-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-139",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-293.",
+    "reason": "`chat/ThreadDetailsCard.tsx`, `chat/threadDetailsItems.ts` | W | Serves: TH-24, TH-42, SC-18a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-293"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-140",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-273.",
+    "reason": "`chat/ThreadActivityBanners.tsx`, `chat/BackgroundWorkDetails.tsx` | S | Serves: SA-04, SA-08, SA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-273"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-141",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-283.",
+    "reason": "`chat/QueuedRunsControl.tsx` | S | Serves: HI-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-283"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-142",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-283.",
+    "reason": "`chat/QueuedRunsControl.tsx` | S | Serves: HI-20, HI-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-283"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-143",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by LP-277.",
+    "reason": "Cogwork | \"Open workflow\" W, \"Stop run\" S | Serves: CM-02, CM-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-277"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-144",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "Cogwork | W | Serves: CM-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-145",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "LP-D4 | W | Serves: CM-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-146",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "Cogwork | S | Serves: CM-02, CM-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-147",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The right panel is beside the chat column, with a line at its left. Width: 540px, at most 45% of the row.",
+    "reason": "`chat/ChatRightPanel.tsx`, `usePreviewPanelInlineSize.ts` | W (no resize) | Serves: TH-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-148",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A line of tabs at the top (52px row, underline for the active tab): Diff, Files, Terminal, Subagents, Linked.",
+    "reason": "`RightPanelTabs.tsx` | W | Serves: TH-25, TE-03, SA-08, SH-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-149",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A \"+\" button at the right of the tabs (\"Add panel surface\") opens a menu: Thread, Side chat, Terminal, File.",
+    "reason": "`RightPanelTabs.tsx` | S | Serves: TH-26, TH-27",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-150",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Diff: one row for each changed file, with its path in a monospace font and its added and removed lines in the success and destructive colours.",
+    "reason": "`DiffPanel.tsx` | S | Serves: DI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-G9",
+    "ticket": 1535,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A composer surface. `InputGroup` greys and fades itself (`has-disabled:bg-input/50 has-disabled:opacity-50`) while any control in it is disabled, so it cannot hold a send button.",
+    "reason": "Used by: LP-278",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (LP-G)"
+    }
+  }
+]

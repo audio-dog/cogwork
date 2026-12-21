@@ -1,0 +1,392 @@
+[
+  {
+    "id": "SP-AR-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Layout of a thread row\nThe row has a title, a description and a control. It has no reset button, no status line and no problem mark. The title is not truncated: a long title wraps. In a row of 512 px or more the buttons are at the right, in the middle of the row height (SP-FR-92). In a narrower row the buttons go below the text, at the start (SP-FR-93). The row has square corners; the box around the rows has the round corners.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:240-317` (archive, layout: `SettingsRow`) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Keyboard on a thread row\nThe Tab key goes to \"Unarchive\", then to \"Delete\", row by row. Enter or Space on a button does its action. The row itself is not in the tab order. The tooltip of a button shows on hover and on keyboard focus.",
+    "reason": "Cogwork (archive) | W (read in code, not run) | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Area of the context menu\nThe full row opens the menu, also a right-click on one of the two buttons. The menu closes on a pick, on Escape and on a click outside. The menu has no keyboard way to open it apart from the context-menu key of the system.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:214-238` (archive) | W (read in code, not run) | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Life of the delete dialog\nOne dialog at a time, for the thread whose \"Delete\" was used. The row stays in the list while the dialog is open. \"Cancel\" or Escape changes nothing. The checkbox is not checked each time the dialog opens: the choice is not kept from the last delete. The dialog is an alert dialog, so a click outside does not close it (the behaviour of the `AlertDialog` of `@cogwork/ui`, not run).",
+    "reason": "Cogwork (archive: `DeleteThreadDialog`) | W | Serves: TH-18, GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-45",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Layout of the delete dialog\nHeader: the title, the description, then the checkbox line when it applies (8 px above it). The checkbox is at the start of its line, and the text and the path are one label, so a click on the path also changes the checkbox. Footer: \"Cancel\", then \"Delete\".",
+    "reason": "Cogwork (archive) | W | Serves: TH-18, GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-46",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem banner on the page\nTitle: \"1 problem\" or \"&lt;n&gt; problems\"\nThe page has no setting, but the banner of problem display A (SP-FR-144, SP-FR-145, SP-D16) shows above the first section while the selected level has a problem in a Settings file. To see it: select cogwork.",
+    "reason": "Cogwork (layout: `SettingsPageContainer`) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-47",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No row state for \"in work\"\nThe two buttons are never disabled in the prototype, and a row shows no spinner.",
+    "reason": "Cogwork (archive) | S: see SP-AR-48. | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AR-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading of the empty state\n\"Archived threads\"\nIt has no icon. It shows only in the empty state.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:322-348` (archive) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row of the empty state\nTitle: an archive icon (size 3.5, muted) and \"No archived threads\". Description: \"Archived threads will appear here.\"\nIt shows when the selection has no archived thread: no Project has one, or the selected Project has none, or the person removed the last row. The row has no control. To see it: select docs-site.",
+    "reason": "same (archive) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search target of the page\n\"Archived threads\"\nThe settings search finds the page with the words: archive, archived, threads, unarchive, delete, restore. The jump goes to the first section that shows, or to the empty state: only that section has the target id \"archived-threads\". The jump is SP-FR-58 to SP-FR-61: the section scrolls into view, gets the focus (it can take the focus only from code) and pulses. The result line of the search is \"Archive › Archived threads\" (SP-FR-46).",
+    "reason": "`S/settingsSearch.ts` (archive-data) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The threads of the prototype (a fixture)\ncogwork: \"Move the Control store schema to drizzle-kit\" (last thread of a worktree folder), \"Fix the flaky Scenario for the Review tab\", \"Why does the daemon restart on wake?\". billing-api: \"Add idempotency keys to the invoice endpoint\" (last thread of a worktree folder), \"Upgrade the Postgres driver\". docs-site: none.\nThe times, in the order of the threads: \"Archived 2 hours ago · Created 3 days ago\"; \"Archived yesterday · Created 5 days ago\"; \"Archived 4 days ago · Created 2 weeks ago\"; \"Archived 3 days ago · Created last week\"; \"Archived last month · Created 2 months ago\". The two paths: \"worktrees/cogwork/control-store-drizzle\", \"worktrees/billing-api/idempotency-keys\". The list stays changed while the app is open, also after a change of page or of the Project selection. A reload gives the five threads again.",
+    "reason": "Cogwork (archive-data) | S | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-44-to-sp-ar-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AR-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The list is the real archived threads of each Project. It changes when a thread is archived in a different place.",
+    "reason": "A fixture. | `S/ArchivedThreadsPanel.tsx:87-377`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A loading state: in the section \"Archived threads\", a row with a spinner and the title \"Loading archived threads\". t3code has the description \"Checking connected environments.\": Cogwork needs different words, because it has one machine.",
+    "reason": "The prototype does not load. | `S/ArchivedThreadsPanel.tsx:322-348`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An error state: a row with the title \"Could not load archived threads\" and the error text as its description.",
+    "reason": "The prototype does not load. | same",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Toasts: \"Failed to unarchive thread\", \"Failed to delete thread\", \"Archived thread action failed\".",
+    "reason": "The prototype saves in memory and cannot fail. | `S/ArchivedThreadsPanel.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The two times of a row are relative times that the app computes, in the time format of the General page if it applies.",
+    "reason": "Fixed words. | `S/ArchivedThreadsPanel.tsx:240-317`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The rows mount in chunks while the person scrolls, for a Project with many archived threads.",
+    "reason": "Five rows. | `S/ArchivedThreadsPanel.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The section heading shows the icon of the Project (SP-PR-10) and the current name of the Project, also after a rename.",
+    "reason": "A folder icon and the first name. | `S/ArchivedThreadsPanel.tsx:349-373`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Unarchive\" puts the thread back in the sidebar. \"Delete\" removes the thread and its history for all time.",
+    "reason": "No threads behind the list. | `useThreadActions.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Delete the worktree too?\": the app knows when a thread is the last thread of a worktree folder, and it deletes the folder when the box is checked (GC-30). The build decides what shows when the folder has changes that are not committed.",
+    "reason": "The checkbox has no effect, and the mark is a fixture. | GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The order of the rows in a section. t3code: the last archived thread first (by the archive time, or the creation time when a thread has no archive time), then by id.",
+    "reason": "The fixture order. The code states no rule. | `S/ArchivedThreadsPanel.tsx:182-196`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-48",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "While an unarchive or a delete of a thread runs, the two buttons of that row are disabled, and a second click or a second pick in the context menu does nothing.",
+    "reason": "The prototype changes the list at once. | `S/ArchivedThreadsPanel.tsx:219-247`, `:305`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-49",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The toasts of SP-AR-28 have the error text as their description, or \"An error occurred.\" when there is none. They need the toast part of SP-FR-215.",
+    "reason": "No failure in the prototype. | `S/ArchivedThreadsPanel.tsx:201-212`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-50",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The chunk size of SP-AR-30 in t3code is 50 rows, with an estimated row height of 67 px.",
+    "reason": "Five rows. | `S/ArchivedThreadsPanel.tsx:50-51`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The place of the focus after a row goes (unarchive, or delete from the dialog): the next row, or the page.",
+    "reason": "The prototype states no rule.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-52",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The title of the dialog for a thread whose title is not known: t3code has \"Delete thread \"this thread\"?\".",
+    "reason": "Each fixture thread has a title. | `useThreadActions.ts:1104-1106`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

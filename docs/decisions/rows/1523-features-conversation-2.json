@@ -1,0 +1,684 @@
+[
+  {
+    "id": "TH-34a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent pins, snoozes, settles, archives, renames threads (T)",
+    "reason": "`t3_thread_organize`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-11", "FS-R2", "TO-10", "AM-03"]
+  },
+  {
+    "id": "TH-35",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread window that pops out (N)",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-36",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Send, then go to the next thread (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "TH-37",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Ask in a side chat about selected text (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-81", "LP-239"]
+  },
+  {
+    "id": "TH-38",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Search field in the sidebar, with recent searches (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-34", "LP-13", "LP-14", "WR-2"]
+  },
+  {
+    "id": "TH-39",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Project filter in the sidebar (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-13",
+      "LP-15",
+      "LP-18",
+      "LP-19",
+      "LP-20",
+      "LP-21",
+      "LP-22",
+      "LP-23",
+      "LP-24",
+      "LP-27",
+      "LP-28",
+      "LP-29",
+      "LP-44",
+      "LP-82",
+      "WR-2",
+      "WR-36",
+      "WR-Q1"
+    ]
+  },
+  {
+    "id": "TH-40",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Editor for what a thread row shows (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SP-AP-53",
+      "SP-AP-54",
+      "SP-AP-55",
+      "SP-AP-70",
+      "SP-AP-71",
+      "SP-AP-72",
+      "SP-AP-73",
+      "SP-AP-74",
+      "SP-AP-75",
+      "SP-AP-76",
+      "SP-AP-77",
+      "SP-AP-78",
+      "SP-AP-79",
+      "SP-AP-80",
+      "SP-AP-81",
+      "SP-AP-82",
+      "SP-AP-83",
+      "SP-AP-84",
+      "SP-AP-85",
+      "SP-AP-86",
+      "SP-AP-87",
+      "SP-AP-88",
+      "SP-AP-89",
+      "SP-AP-90",
+      "SP-AP-91",
+      "SP-AP-92",
+      "SP-AP-93",
+      "SP-AP-94",
+      "SP-AP-95",
+      "SP-AP-96",
+      "SP-AP-97",
+      "SP-AP-98",
+      "SP-AP-99",
+      "SP-AP-100",
+      "SP-AP-101",
+      "SP-AP-102",
+      "SP-AP-103",
+      "SP-AP-104",
+      "SP-AP-105",
+      "SP-AP-106",
+      "SP-AP-107",
+      "SP-AP-108",
+      "SP-AP-109",
+      "SP-AP-110",
+      "SP-AP-111",
+      "SP-AP-112",
+      "SP-AP-113",
+      "SP-AP-114",
+      "SP-AP-115",
+      "SP-AP-116",
+      "SP-AP-117",
+      "SP-AP-118",
+      "SP-AP-119",
+      "SP-AP-120",
+      "SP-AP-121",
+      "SP-AP-122",
+      "SP-AP-191"
+    ]
+  },
+  {
+    "id": "TH-41",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Setting that hides the sidebar links (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-42",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Lineage: parent, forks, subagents, side chats (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-30", "CM-32", "LP-128", "LP-139", "LP-207", "LP-294", "CM-31", "CM-12"]
+  },
+  {
+    "id": "TH-43",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Merge a fork back into its parent (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "TH-44",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Confirmations before unpin, archive, delete (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-A5", "SP-GE-20", "SP-GE-21", "SP-GE-22", "SP-GE-23"]
+  },
+  {
+    "id": "TH-45",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settle and snooze with no connection (N)",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "TH-46",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Snooze choices and title instructions (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-72",
+      "SP-TH-125",
+      "SP-TH-126",
+      "SP-TH-127",
+      "SP-TH-73",
+      "SP-TH-74",
+      "SP-TH-37",
+      "SP-TH-38",
+      "SP-TH-39",
+      "SP-TH-40",
+      "SP-TH-41",
+      "SP-TH-42",
+      "SP-TH-43",
+      "SP-TH-44",
+      "SP-TH-45",
+      "SP-TH-46",
+      "SP-TH-47",
+      "SP-TH-48",
+      "SP-TH-49",
+      "SP-TH-50",
+      "SP-TH-51",
+      "SP-TH-52",
+      "SP-TH-53",
+      "SP-TH-54",
+      "SP-TH-55",
+      "SP-TH-56",
+      "SP-TH-57",
+      "HA-24"
+    ]
+  },
+  {
+    "id": "TH-47",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Sidebar grouped by worktree (+)",
+    "reason": "t3code does not have it",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399",
+      "https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-07", "LP-17", "LP-39", "LP-46", "LP-166", "LP-Q1", "GC-03"]
+  },
+  {
+    "id": "PJ-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Add a Project (a folder)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-05", "FS-D1", "PM-01", "PM-06"]
+  },
+  {
+    "id": "PJ-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New Project: `git init`, README, first commit",
+    "reason": "Hosts: GitHub only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-08", "FS-A3"]
+  },
+  {
+    "id": "PJ-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Clone a Project",
+    "reason": "Hosts: GitHub only, or a URL",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-08", "FS-A3"]
+  },
+  {
+    "id": "PJ-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Publish a local Repository to a host",
+    "reason": "Hosts: GitHub only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-08", "FS-A3"]
+  },
+  {
+    "id": "PJ-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Project with many Repositories",
+    "reason": "ADR to write",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PM-29",
+      "FS-A6",
+      "FS-D1",
+      "SP-PR-2",
+      "SP-PR-120",
+      "SP-PR-121",
+      "SP-PR-122",
+      "SP-PR-123",
+      "SP-PR-124",
+      "SP-PR-125",
+      "SP-PR-126",
+      "SP-PR-131",
+      "SP-PR-132",
+      "SP-PR-134",
+      "SP-PR-136",
+      "SP-PR-137",
+      "SP-PR-138",
+      "SP-PR-139",
+      "SP-PR-140",
+      "SP-PR-141",
+      "SP-PR-142",
+      "SP-PR-143",
+      "SP-PR-144",
+      "SP-PR-146",
+      "SP-PR-147",
+      "SP-PR-149",
+      "SP-PR-150",
+      "PM-17",
+      "PM-18",
+      "PM-20",
+      "PM-31"
+    ]
+  },
+  {
+    "id": "PJ-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Pin and archive Projects",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SP-PR-17", "SP-PR-18", "SP-PR-19", "SP-PR-20", "SP-AR-35"]
+  },
+  {
+    "id": "PJ-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Project icon",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PF-19",
+      "SET-07",
+      "SP-PR-10",
+      "SP-PR-11",
+      "SP-PR-13",
+      "SP-PR-14",
+      "SP-PR-15",
+      "SP-PR-16",
+      "SP-PR-28",
+      "SP-PR-29",
+      "SP-PR-30",
+      "SP-PR-31",
+      "SP-PR-32",
+      "SP-PR-33",
+      "SP-PR-34",
+      "SP-PR-35",
+      "SP-PR-36",
+      "SP-PR-37",
+      "SP-PR-38",
+      "SP-PR-39",
+      "SP-PR-40",
+      "SP-PR-41",
+      "SP-PR-42",
+      "SP-PR-43",
+      "SP-PR-44",
+      "SP-PR-45",
+      "SP-PR-46",
+      "SP-PR-47",
+      "SP-PR-48",
+      "SP-PR-49",
+      "SP-PR-50",
+      "SP-PR-51",
+      "SP-PR-52",
+      "SP-PR-53",
+      "SP-PR-54",
+      "SP-PR-55",
+      "SP-PR-56",
+      "SP-PR-57",
+      "SP-PR-58",
+      "SP-PR-59"
+    ]
+  },
+  {
+    "id": "PJ-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Project actions (named shell commands)",
+    "reason": "A preview URL opens the system browser",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PF-05",
+      "PF-09",
+      "PF-10",
+      "PF-18",
+      "FS-A2",
+      "SP-KB-24",
+      "SP-KB-34",
+      "SP-KB-103",
+      "SP-KB-71",
+      "SP-KB-72",
+      "SP-KB-73",
+      "SP-KB-74",
+      "SP-PR-1",
+      "SP-PR-252",
+      "SP-PR-60",
+      "SP-PR-61",
+      "SP-PR-64",
+      "SP-PR-65",
+      "SP-PR-66",
+      "SP-PR-67",
+      "SP-PR-68",
+      "SP-PR-69",
+      "SP-PR-70",
+      "SP-PR-71",
+      "SP-PR-72",
+      "SP-PR-73",
+      "SP-PR-74",
+      "SP-PR-75",
+      "SP-PR-90",
+      "SP-PR-91",
+      "SP-PR-92",
+      "SP-PR-93",
+      "SP-PR-94",
+      "SP-PR-95",
+      "SP-PR-96",
+      "SP-PR-97",
+      "SP-PR-98",
+      "SP-PR-99",
+      "SP-PR-100",
+      "SP-PR-101",
+      "SP-PR-102",
+      "SP-PR-103",
+      "SP-PR-105",
+      "SP-PR-106",
+      "SP-PR-107",
+      "SP-PR-108",
+      "SP-PR-109",
+      "SP-PR-110",
+      "SP-PR-111",
+      "SP-PR-112",
+      "SP-PR-113",
+      "SP-PR-114",
+      "SP-PR-115",
+      "SP-PR-116",
+      "SP-PR-117",
+      "SP-PR-118",
+      "SP-PR-119",
+      "PF-13",
+      "PF-14"
+    ]
+  },
+  {
+    "id": "PJ-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings file in the Project folder",
+    "reason": "Commands are offers. ADR to write",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PF-01",
+      "PF-02",
+      "PF-03",
+      "PF-04",
+      "PF-05",
+      "PF-06",
+      "PF-07",
+      "PF-08",
+      "PF-16",
+      "PF-17",
+      "FS-D2",
+      "FS-R2",
+      "AM-07",
+      "SP-PR-76",
+      "SP-PR-77",
+      "SP-PR-86",
+      "PF-14",
+      "SET-15"
+    ]
+  },
+  {
+    "id": "PJ-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings for the machine and for one Project",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-02",
+      "SET-04",
+      "SET-06",
+      "SP-FR-67",
+      "SP-FR-68",
+      "SP-FR-69",
+      "SP-FR-70",
+      "SP-FR-71",
+      "SP-FR-72",
+      "SP-FR-73",
+      "SP-FR-74",
+      "SP-FR-75",
+      "SP-FR-111",
+      "SP-FR-197",
+      "SP-PR-21",
+      "SP-PR-22",
+      "SP-PR-24",
+      "SP-SC-2",
+      "SP-WT-2",
+      "SP-TH-123",
+      "SP-TH-13",
+      "SP-TH-23",
+      "SET-19",
+      "SET-20"
+    ]
+  },
+  {
+    "id": "PJ-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Harness on or off for one Project (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-06", "HA-04", "SP-HA-277"]
+  },
+  {
+    "id": "PJ-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Import Projects and conversations",
+    "reason": "From Claude Code and Codex history",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PH-A4", "FS-A4", "SP-PR-3", "SP-PR-4"]
+  },
+  {
+    "id": "PJ-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Remove a Project (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "PM-12",
+      "SP-PR-26",
+      "SP-PR-190",
+      "SP-PR-191",
+      "SP-PR-192",
+      "SP-PR-193",
+      "SP-PR-194",
+      "SP-PR-195",
+      "SP-PR-196",
+      "SP-PR-197",
+      "SP-PR-198",
+      "SP-PR-279"
+    ]
+  },
+  {
+    "id": "PJ-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Rename a Project (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PM-11", "SP-PR-2", "SP-PR-8", "SP-PR-9", "SP-PR-257"]
+  }
+]

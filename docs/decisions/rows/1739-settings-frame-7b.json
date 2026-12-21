@@ -1,0 +1,227 @@
+[
+  {
+    "id": "SP-FR-203",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What a reset writes\nThe key goes out of the writable file of the level. The other keys stay. Nothing is written when the file does not parse.",
+    "reason": "Cogwork (resolve: `removeSetting`) | W in memory | Serves: SET-10, SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-204",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What the page action of General writes\nEach key of a definition of General goes out of the machine file, in one step.",
+    "reason": "Cogwork (provider: `restorePageDefaults`) | W in memory | Serves: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-205",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Life of the values in the prototype\nThe three files are in memory, in an atom. A reload gives the fixture values again. The atom has no keep-alive mark, so the values can also go back when Settings closes (not run).",
+    "reason": "Cogwork (`store/settings-prototype.ts`) | S: the build must read and write the real files through the daemon, and watch them. | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-206",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The three Settings files on disk, read and written through the daemon. A write changes one key and keeps the other text and the comments of the file. A reset removes the key and the comments on that key (#1738).",
+    "reason": "The prototype holds the three files in memory. | ADR 0062, \"A file for each Scope\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-207",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The daemon watches the files. A change by hand shows in the open Settings page with no restart: the values, the resets, the problems. More cases of a change are in SP-FR-263 and SP-FR-264.",
+    "reason": "The prototype has no file. | ADR 0062; #1738 (the watch)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-208",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The rule for a control with a draft (a text field, a number field) when the file changes below it.",
+    "reason": "No file changes in the prototype. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-209",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The copy of the last good values of a file that does not parse, kept in `cache/settings/` (#1738), so a restart gives the same values. Without the copy the defaults apply.",
+    "reason": "The prototype keeps the entries in memory and only adds a parse error. | ADR 0062, \"A value or a file that is not valid\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-210",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A JSON Schema made from the Setting definitions, so an editor completes a key and marks a bad value.",
+    "reason": "Not a part of the UI. | ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-211",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real \"Open\": the file opens in the editor of the person. For a problem with a line, at that line.",
+    "reason": "The prototype shows \"Opened &lt;path&gt;\" for 4 seconds. | ADR 0062 (a command that opens a file); `S/KeybindingsSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-212",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The failure of \"Open\": no editor, or the open command fails. A text or a toast says so.",
+    "reason": "The stand-in cannot fail. | `S/KeybindingsSettings.tsx` (it uses `toastManager`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-213",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Open\" for a machine Settings file or a Settings file of a Project that does not exist yet: Cogwork makes the file, then opens it.",
+    "reason": "In the prototype these two files always exist. Only a Project file can be absent. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-214",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The failure of a write: the disk refuses, or the file stopped parsing since the last read. The row goes back to the value of the file and shows the error.",
+    "reason": "A write in the prototype cannot fail. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-215",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A toast component in `@cogwork/ui`, or a decision that Settings uses inline text only.",
+    "reason": "`@cogwork/ui` has no toast. The prototype has the notice line in the header. | first-pass SP-90",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-216",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The loading state: what a page shows before the daemon gave the values the first time.",
+    "reason": "The values are in memory from the start. | `S/SettingsSidebarNav.tsx` (`Suspense`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-217",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A confirmation before \"Restore machine defaults\": \"Restore default settings?\" with the list of the settings that change (\"This will reset: …\"), in the destructive form.",
+    "reason": "The prototype removes the keys with one click. | `S/SettingsPanels.tsx:675` (`restoreDefaults`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

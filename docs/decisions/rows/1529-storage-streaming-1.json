@@ -1,0 +1,216 @@
+[
+  {
+    "id": "SS-01",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Cogwork keeps the conversation of a chat thread until a person deletes the thread.** There is no limit on age or size. An archived thread keeps its conversation.",
+    "reason": "A thread has no end (CM-01). t3code keeps each conversation, and its database is one local SQLite file [S, `config.ts`]: \"T3 Code automatically prunes old internal history while keeping conversations\" [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-02",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Cogwork removes the conversation of the thread of a Run a number of days after the Run ends. The number is a setting, and the default is 30.** A thread in which a person sent a message, or that a person pinned, is a chat thread for this rule (SS-01). The Run record, its result, and the time, the model and the tokens of each turn stay. When a thread that is not deleted shows the conversation of a removed thread through a chain of forks, Cogwork hides the removed thread and keeps its log and its attachments. Cogwork removes them when the last such fork is deleted.",
+    "reason": "The maintainer: a default of 30 days, and a person can change it. 30 days is the run-event retention of ADR 0015. t3code has no such rule: it keeps the thread of a workflow step and of a scheduled task [D, S]. Change (2026-12-17): t3code, read in source at `61ee644f`: `purgeableThreads` in `ProjectionMaintenance.ts` keeps a deleted thread that a live fork shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7820482445"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-03",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Delete a thread removes the conversation, the queued messages, the attachments and the links, immediately.** The time, the model and the tokens of each turn stay, so the totals of the Usage page do not change. Cogwork does not delete the files that a Harness keeps itself. When a thread that is not deleted shows the conversation of a removed thread through a chain of forks, Cogwork hides the removed thread and keeps its log and its attachments. Cogwork removes them when the last such fork is deleted.",
+    "reason": "t3code: its purge keeps \"the metadata that storage cleanup and usage history still read\" [S, `ProjectionMaintenance.ts`]. **A rule lives in the system that owns the thing.** Change (2026-12-17): t3code, read in source at `61ee644f`: `purgeableThreads` in `ProjectionMaintenance.ts` keeps a deleted thread that a live fork shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7820482445"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-04",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A second database file for records, the Thread store.**",
+    "reason": "The maintainer: \"it makes sense as well to split it logically in this manner\". The technical reasons are SS-11.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SS-05",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The build does not use `useChat`.**",
+    "reason": "The maintainer: the layout prototype used it only to test that the components work. The technical reasons are SS-50.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SS-06",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork keeps each record of the log while the thread exists.** An old thread shows the same detail as a new one.",
+    "reason": "The technical reasons are SS-20.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-10",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The record is the session log, in a `LogStore` and a `SessionIndexStore` that Cogwork implements on SQLite** through the `SqlClient` of the engine.",
+    "reason": "CM-20, and the [log store prototype](https://github.com/audio-dog/cogwork/issues/1522): 75 conformance cases pass [R]. The package has no store of its own: the two contracts are in `@tanstack/ai-persistence` [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-11",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Thread store is `threads.db`, a record at the root of the Data folder.** It holds all the data of a thread: the log, the thread record, the queue, the Session records, the links, the records of attachments, and the derived tables. The Control store keeps the configuration, the coordination and the Run record. No transaction includes the two files, and a reference is a thread id.",
+    "reason": "ADR 0020 gives three tests for a second file. Lock: the Control store runs `journal_mode=delete` [R], and the log gets frequent writes. Life cycle: a rename-shaped change of the Control store moves the full file to a backup, and the Workflow rework changes that schema often. Volume: `run_events` is 365 MB of 546 MB today [R]. **Enumerate before you model:** of nine writes that touch a thread and the Control store, none needs one transaction, because the package writes the log in its own calls. `/codebase-design`: the file is an implementation detail behind the interface of the store.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SS-12",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Thread store uses the schema convergence of the Control store.** The tables of records have the shape that the package contract needs. A Cogwork fact that can change is JSON that a Schema decodes. Before the first release, a change that cannot keep a table of records moves `threads.db` to `cache/backups/` for 30 days; a derived table is dropped and made again. At the first release this becomes \"fail closed\".",
+    "reason": "ADR 0015, amendment of 2026-09-01: \"the developer loses local state, never the file\". It adds no migration code. The telemetry store is a second user of the same loop [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-13",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Thread store runs in WAL mode. **WAL stays.** With eight threads that stream, one `append` takes 0.75 ms at the 95th percentile with WAL, and 1.71 ms with `journal_mode=delete` (ran).",
+    "reason": "A borrow from t3code [S, `Sqlite.ts`]. The prototype found no clear difference for `synchronous` [R]. Change (2026-12-17): With eight threads that stream, one `append` takes 0.75 ms at the 95th percentile with WAL, and 1.71 ms with `journal_mode=delete` (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821774019"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-20",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`keepLogRecords` stays `'all'`, which is the default** [S]. The snapshot of the package is only for a fast open.",
+    "reason": "After a truncation, the snapshot has the messages and the totals of the tokens, the last 100 ended runs, and no event [S]. Then the facts of a turn (CM-20) are lost for each older turn. \"A thread with dropped records cannot open\" when the host cannot use the snapshot [D]. t3code removes its events after one day, but it first copies each row of the timeline into its own tables [S]: that is a second copy and a session layer that Cogwork owns.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-21",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Cogwork limits what one record holds.** A tool output keeps its last 256 KiB; the Harness adapter applies this. The bytes of an attachment are a file, and the log holds a reference (`session.putMedia` and `mediaPart`) [S]. The live output of a command that runs is not in the log: it comes from memory on its own stream. The package needs two more stores for the bytes of an attachment, `artifacts` and `blobs` [source]. The prototype used the memory ones.",
+    "reason": "**Bound the resource, not the axis.** 69 % of the Run event bytes of today are `TOOL_CALL_ARGS` delta rows (836,634 rows, 184 MB of 268 MB) [R], and the package merges adjacent deltas for 100 ms [S]. An inline image goes into three places of the log [R]. The package has no limit on a tool result [S]. No event of today is larger than 75 KB [R], so the limit is a guard. t3code keeps a tail of the output and removes image bytes [S]; the value is a borrow. \"Never route output deltas through `turn_item.updated`\" [D, t3code]. Change (2026-12-17): `session.putMedia` reads them from the persistence.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-22",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The removal of SS-02 is `deleteLog`, and it removes the attachments.** The thread record stays with the time of the removal, and the rows of its turns stay. The 256 MiB budget of today goes: the setting is the only rule.",
+    "reason": "A second rule that a person cannot see gives a result that the setting does not explain.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-23",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No code moves the Run events of `main` into the Thread store.**",
+    "reason": "\"No code moves old data. Nothing is released.\" (ADR 0015, amendment of 2026-12-10).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SS-30",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One projector writes the derived tables in the transaction of the append:** one row for each turn (its id, its first and last position in the log, its start, end, status, model and tokens), a summary of each thread, and a search index. It is a pure function, and a replay of the log makes each table again. This answers the `runs` projection of the log store prototype. The projector writes a second derived table: one row for each input, with the position where the log accepted it and the position where a turn took it.",
+    "reason": "**Name the authority; derive the rest.** t3code moved from a projector with a cursor to one transaction [S, migration 063 and `EventSink.ts`]. A reader never sees a log and a table that do not agree. The contract says that a store does not need to read records; it does not forbid it. Change (2026-12-17): A user message is in `harness.input.accepted`, and that event can be before the first event of the turn that takes it (a queued message, a steer). A window of the last _N_ turns needs it [ran].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-31",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The projector reads the facts of a turn only from events on the feed:** the id from `RUN_STARTED.runId`, the start and the end from the `timestamp` of `RUN_STARTED` and `RUN_FINISHED`, the status from `harness.operation.finished`, and the model and the tokens from `harness.usage`. This answers the risk of CM-20. A test with the real host proves each field.",
+    "reason": "Each of these events is a record with a cursor [R, `st-probe.mjs`]. The package documents the `harness.*` names as its wire protocol, version 2: \"so you can write that client in any language\" [D]. The bookkeeping records have no such promise, and no public call lists the turns of a thread [S]. **Test what fails silently.** Change (2026-12-17): SS-31 and SS-53 hold only with the cut of Cogwork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821315192"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-32",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A turn can have more than one operation of the package. A turn is that chain, and its id is the id of the first operation.** This changes CM-10.",
+    "reason": "After a host stop, recovery ran the same input as a new operation, with `harness.operation.resumed { operationId, resumedFrom }` [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-33",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The tokens and the model of a Run are the sum of the turn rows of its threads** (CM-14). After SS-02 or SS-03 removes a conversation, these rows are the only record of those facts.",
+    "reason": "t3code keeps a tombstone for usage history [S]. This is the one case where a derived row is not made again from the log.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-34",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Search (SH-01, SH-02, SH-15) uses an FTS5 index with the trigram tokenizer in the Thread store.** It is derived. A search inside a fork includes the part of the parent.",
+    "reason": "t3code [S, migration 069]. FTS5 with `trigram remove_diacritics 1` works in `node:sqlite` on Node 22.23.1 [R]. The title search of the package changes ASCII letters only [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7820482445"
+    ],
+    "proof": "module-test"
+  }
+]

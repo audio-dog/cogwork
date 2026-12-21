@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-PR-201",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Toasts of the Project record: \"Project title cannot be empty\", \"Failed to rename project\", \"Failed to update project icon\", \"Failed to pin project\", \"Failed to unpin project\", \"Failed to archive project\", \"Failed to unarchive project\".",
+    "reason": "The prototype saves in memory. An empty name is ignored with no message (SP-PR-9). | `S/ProjectSettingsPanel.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-202",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The preview of a file icon shows the image. The order of the icon sources is: the icon that the person chose in the app, then the icon path of the Project file, then an icon that Cogwork finds in the Project folder, then the letters of the name (PF-19).",
+    "reason": "The prototype shows a general image icon and has no step \"Cogwork finds an icon\". | `S/ProjectFaviconThumbnail.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-203",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialog \"Choose project icon\" offers the full icon set of Cogwork, with a search that is fast for a large set.",
+    "reason": "17 icons. | `S/ProjectIconPickerDialog.tsx:120-294`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-204",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The file dialog lists the image files of the Project folder, with a loading state, an empty text when no file matches, and the arrow keys to move in the list. \"Open in Finder\" opens the file dialog of the system, and its label names the file manager of the system.",
+    "reason": "Five fixed files, no keyboard move, a fixed path for \"Open in Finder\". | `S/ProjectFaviconPickerDialog.tsx:102-140`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-205",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The target of \"Open\" in the import row (see \"Still open\" in the notes file), and the import of Projects and their threads itself (PJ-12).",
+    "reason": "The button does nothing. | `S/ProjectsSettings.tsx:45-57`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-206",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The empty state of the page when Cogwork has no Project: t3code shows \"Add a project from the sidebar to configure it here.\"",
+    "reason": "The prototype always has three Projects. | `S/ProjectSettingsPanel.tsx:238-252`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-207",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The list of actions is one setting, a list (PF-10; ADR 0069 amends ADR 0062): a key in the machine Settings file, and the same key in the Settings file of a Project that has its own list. The reset of SP-PR-63 removes the key of the Project. The `settings` Tool can write it (SP-PR-213). The Project file holds the same key as an Offer (PF-09).",
+    "reason": "The prototype keeps the lists in memory, with no key. | `S/useProjectScriptSettings.ts`, PF-10, ADR 0069",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-208",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of an action: a person runs it from the top bar or with its shortcut; \"setup\" actions run when a worktree is made, and the agent waits when \"Wait for it to finish…\" is on; \"on settle\" actions run in the worktree of the thread when the thread settles; an action with \"Stop this action…\" stops then; the preview URL opens in the browser of the system when the action runs (A2).",
+    "reason": "No action runs in the prototype. | `C/projectScriptEditor.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-209",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The shortcut of an action uses TanStack Hotkeys (SP-D3): the recorder of the library, the key text of the library (`Mod+Shift+T`, not `mod+shift+t`), the display form of the library in the list (SP-PR-72), and a check for a conflict with the App commands and the other actions. The shortcut is one for the machine (\"Projects using the same action share its shortcut\").",
+    "reason": "The editor has its own small recorder and stores the t3code form. No conflict check. | `docs/research/settings-pages-prototype-tanstack-hotkeys.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-210",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Errors and the saving state of the action editor: \"Script not found.\", \"Failed to save action.\", the text \"Saving…\" on the submit button while a save runs, and disabled buttons while a save runs.",
+    "reason": "The prototype saves in memory. | `C/projectScriptEditor.tsx:152-640`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-211",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An import that fails opens the action editor with the values of the action and the error. Fallback text: \"Failed to import action.\" The menu button is disabled while a save runs.",
+    "reason": "The import cannot fail. | `S/ProjectActionsSettings.tsx:79-171`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-212",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The import menu and the rows about the Project file read the real Project file, and they change when the file changes (the daemon watches the files).",
+    "reason": "Fixtures. | ADR 0062, \"A file for each Scope\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-213",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An agent in Full access can add an action with the `settings` Tool (PF-13). The list on the page shows the change.",
+    "reason": "No Tool. | PF-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-214",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Repository list is real: the Repositories that Cogwork finds inside the Project folder (the rule of PM-17: the Project folder when it has `.git`, each child folder with its own Git history, and one level more inside a child that is not a Repository; no dot folder, no `node_modules`, no worktree, no submodule), the External folders of the machine (PM-19), the state of each one (\"Git repository\", \"Folder\", \"Missing\"), the suggestions from a `.code-workspace` file, and the limit of 128 (PM-18). Cogwork reads the disk when the list opens and at an interval, with no file watcher (PM-03; t3code: 30 s, PM-A4).",
+    "reason": "Fixtures. | `S/ProjectRepositoriesSettings.tsx:58-256`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-215",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A load error of the Repository list shows as an alert line below the rows. Toasts: \"Failed to add folder\", \"Failed to remove folder\".",
+    "reason": "The prototype does not load and cannot fail. | `S/ProjectRepositoriesSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-216",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialog \"Add folder\" browses the disk: the state \"Loading folders…\", the line \"{count} more. Keep typing to narrow the list.\" for a long list, a check that the folder is on the disk, and the keyboard for the list.",
+    "reason": "Nine fixed folders, no check of the disk. | `S/ProjectRepositoriesSettings.tsx:258-388`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-217",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of \"Ignore\" (PM-20): the Repository is in no picker, gets no worktree, and starts no Run. Its files stay in the folder, so an agent can read them. The key holds the path of the Repository from the Project folder, or the full path for an External folder (PF-08, PM-02). Each Repository and each External folder has the setting, also one that a person adds later. The build decides the form of the key (the identity of the Repository is the second part of the key, ADR 0062) and what occurs to the value when the Repository goes.",
+    "reason": "The switch has no effect, and a folder with a new path has no key (SP-PR-136). | PM-20, PF-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-218",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The commands of \"Worktree layout\" come from the real Project file, and the permissions are stored for the Project and the exact text (t3code: the table `layout_command_approvals`). The call that gives a permission sends the text that is on the screen, so a file that changed since is not permitted unseen.",
+    "reason": "Fixtures and memory. | `S/ProjectWorktreeLayoutSettings.tsx:95`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-219",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Only the app window writes a permission. No Tool and no CLI command does (PF-12, PF-13).",
+    "reason": "No Tool. | PF-12, PF-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-220",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "States of the button of a command row: disabled while the list loads and while a save runs. Toasts: \"Could not approve the command\", \"Could not revoke the approval\". The real load error row with a \"Retry\" that reads again.",
+    "reason": "The prototype cannot load or fail. | `S/ProjectWorktreeLayoutSettings.tsx:133-181`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-221",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of a permission (PF-11, PF-15): with no permitted create command, Cogwork makes no worktree folder, the start of a worktree thread asks with the prompt, and a Work item waits. With no permitted remove command, Cogwork removes the worktrees itself.",
+    "reason": "No worktrees in the prototype. | PF-11, PF-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-222",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The approval prompt is mounted at the root of the app. It opens when a person starts a worktree thread that needs a command with no permission. \"Approve and continue\" continues the start. \"Cancel\" and Escape answer \"no\", and the build decides what the start does then. A press that began on one request cannot answer the next request.",
+    "reason": "The prototype opens it with a button on the Settings page. | `C/WorktreeLayoutApprovalDialogHost.tsx:27-85`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-223",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Open\" of the two file rows opens the real file in the editor of the person, with an error when that fails. \"Open\" of a Project file that does not exist stays disabled: Cogwork never writes the Project file (PF-17). The frame has the same rows for the other two files (SP-FR-211 to SP-FR-213).",
+    "reason": "The prototype shows a notice only. | ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-224",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Remove project\" deletes the Project entry and its threads and leaves the files on the disk (PM-12). It takes the Project out of each Workflow that lists it (PM-12, PM-A2). It removes the stored permissions of the worktree layout commands of the Project, so a new add of the same folder starts with each command at \"Needs approval\" (PF-12). Toasts: \"Failed to remove project\", \"Failed to remove \"{title}\"\". The build decides what Settings selects after the removal, and what occurs to a thread that runs.",
+    "reason": "The prototype sets a mark and keeps the Project in the picker. | `S/ProjectSettingsPanel.tsx:704-742`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-225",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A loading state for the page while the Project record, the Project file and the Repository list load.",
+    "reason": "The prototype has all values at once.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

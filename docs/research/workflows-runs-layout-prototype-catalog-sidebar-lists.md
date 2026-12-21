@@ -2,6 +2,21 @@
 
 Part of the [catalog of the Workflows and the Runs in the main layout](./workflows-runs-layout-prototype-catalog.md). Read "How to read a row" there first. The structure of the sidebar and the filter row are in [the left sidebar](./workflows-runs-layout-prototype-catalog-sidebar.md).
 
+The item rows say what the prototype does. An answer of
+[the questions and the gaps](./workflows-runs-layout-prototype-catalog-open.md) wins. The rows that
+an answer changes:
+
+- WR-28: WR-Q16 (the motion of a row).
+- WR-33: WR-Q2 (the group "Working"), WR-A1 (a Park), WR-Q5 (the View button is disabled).
+- WR-35, WR-39: WR-A1 (a Park), WR-Q2 (the words), WR-Q7 (the order).
+- WR-37: WR-G3 and WR-G12 (the empty text).
+- WR-40: WR-Q2 (the words), WR-Q18 (the time of a Run that works), WR-A3 (the reason of a wait).
+- WR-41: WR-Q14 (the weight of the title).
+- WR-43, WR-47: WR-Q6 (the menu, the controls, the hover card and the drag; Settle and a Park).
+- WR-46: WR-Q2 ("Plan" and "Not done").
+- WR-48: WR-Q17 (the flash icon).
+- WR-50 to WR-56: section 8.
+
 ## 4. What the list shows for each filter
 
 | ID    | Item                                                                                                                                                                                                                                                                                                                 | Sys | Serves               | Source                                | State |
@@ -53,3 +68,36 @@ The first rule that matches gives the status. The colour is a token of `@cogwork
 | WR-56 | 7     | Running        | Each other case                  | Running   | `RiLoader2Line`        | info        |
 
 Source: `runs-data.ts`. Sys: A. State: W.
+
+This table is the prototype. The build makes the table of section 8.
+
+## 8. The status of a Run, as the build makes it
+
+From the answers of [the questions and the gaps](./workflows-runs-layout-prototype-catalog-open.md):
+WR-Q2, WR-Q18, WR-A1, WR-A3 and WR-G1. The first rule that matches gives the status. The daemon
+calculates it with one function, from the latest Run that points at the thread (WR-G1). Each list row
+(the card, the row in Runs, the row in Needs you) shows the short word. The Run banner shows the long
+word. Each icon is still (WR-Q18).
+
+| Order | When                                                                | Group in Runs                               | Each list row                               | Banner         | Icon (Remix)           | Colour      |
+| ----- | ------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------- | -------------- | ---------------------- | ----------- |
+| 1     | A person stopped the Run: it ended as cancelled (CM-03, WM-41)      | Needs you while it is a Park, then Finished | Stopped                                     | Stopped        | `RiStopCircleLine`     | warning     |
+| 2     | The Run ended as failed (WM-41)                                     | Needs you while it is a Park, then Finished | Failed                                      | Failed         | `RiErrorWarningLine`   | destructive |
+| 3     | The Run ended as not done: the agent gave a failed result (WM-41)   | Needs you while it is a Park, then Finished | Not done                                    | Not done       | `RiCloseCircleLine`    | warning     |
+| 4     | The agent waits for an approval                                     | Needs you                                   | Approval                                    | Needs approval | `RiShieldKeyholeLine`  | warning     |
+| 5     | The agent waits for an answer                                       | Needs you                                   | Input                                       | Needs input    | `RiQuestionLine`       | info        |
+| 6     | A plan waits for the person (WM-06)                                 | Needs you                                   | Plan                                        | Plan ready     | `RiFileListLine`       | warning     |
+| 7     | The Work item waits in the queue for the Workflow (WM-55)           | Queued                                      | Queued, with the reason of the wait (NW-22) | No banner      | `RiTimeLine`           | muted       |
+| 8     | The Run ended as done (WM-41)                                       | Finished                                    | Done                                        | Done           | `RiCheckboxCircleLine` | success     |
+| 9     | Each other case: the Run is active and does not wait for the person | Working                                     | Working, with the time                      | Working        | `RiLoader2Line`        | info        |
+
+- **A Park** (WM-46) is a Run that ended as not done, failed or cancelled, while the item still
+  matches, no new input arrived, and the person did not dismiss it. Only a Park, of the Runs that
+  ended, is in "Needs you" (WR-A1). Settle, or Archive, of its thread is the dismiss (WR-Q6).
+- **The groups of Runs** are "Needs you", "Working", "Queued" and "Finished", in this order.
+- **The card of a Run thread in All** uses the same short words. It shows "Done" only while the
+  person did not read the thread; then the thread settles (WR-Q12).
+- **A Run whose turn ended while background work continues** shows "Waiting" with the time, as the
+  card does (LP-60). It is in the group "Working". This is an inference of the agent [I].
+- **The icons and the colours of rows 3 and 6** are an agent decision. The prototype has no such
+  state.

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "WR-12",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A chip that is on has the secondary fill and the foreground text, and `aria-pressed=\"true\"`. A chip that is off has no fill and the muted text, and the hover fill on hover.",
+    "reason": "`runs-variant-d.tsx` | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-13",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "At most one chip is on. A click on a chip that is off turns it on, and the chip that was on goes off. A click on the chip that is on turns it off: the list shows all (\"All\").",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-14",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Needs you\" has a count after its word: a pill with the warning colour at 20 % as its fill, 10 px text, numbers of one width. The pill is fully rounded, with 6 px side padding and a 16 px line height, 4 px after the word. Its text has the colour of the chip text. With a count of 0 the pill is not shown. The count pill shows \"99+\" above 99.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: LP-157, NW-08 Change (2026-12-18): **Fix the class, not the instance:** a text with a limit has a largest width.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-15",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The count is the number of the chat threads that wait for an approval or an answer, plus the number of the Runs in the group \"Needs you\" (WR-33). It does not follow the Project scope (WR-Q1).",
+    "reason": "`runs-variant-b.tsx` | W | Serves: WR-A4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-16",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When the content of the filter row is narrower than 14rem (224 px), that is a sidebar narrower than about 15rem (240 px), the chips are not shown and the menu button is shown. The test is a container query on the filter row, so it follows the width of the sidebar and not the width of the window. The build measures the breakpoint with \"99+\", keeps the container query, and has a test that the chips fit at the breakpoint.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D4, WR-A7 Change (2026-12-18): **Fix the class, not the instance:** a text with a limit has a largest width.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-17",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The menu button: 24 px high, 8 px padding at the left and 6 px at the right, with the secondary fill for each filter, \"All\" also. Its text is the filter that is on: \"All\", \"Chats\", \"Runs\" or \"Needs you\". A 12 px down arrow after the text. With \"Needs you\" on, the count pill of WR-14 is after the text.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-18",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "While the filter is not \"Needs you\" and the count is more than 0, the menu button has a 6 px dot in the warning colour, 2 px outside its top right corner. The prototype puts the label \"{n} need you\" on the dot; the build puts the count in the accessible name of the button, for example \"All, 6 need you\", and the dot is decorative. So a narrow sidebar still shows that something waits for the person.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-19",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The menu opens below the button, aligned to its left, at least 10rem wide. It has four choices with a check at the one that is on: \"All\", \"Chats\", \"Runs\", \"Needs you\" (with the count pill). A choice sets the filter. The menu of the filters and the menu of the Workflow filter close on a choice. The items are menu radio items (`menuitemradio` with `aria-checked`), 14 px, with the check icon at their right end and the count pill before it.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D4 Change (2026-12-18): A choice is the end of the task.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-26",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The chips are toggle buttons (`aria-pressed` true or false). The chips that are not shown, and the menu button that is not shown, are `display: none`, so they are not in the tab order. The filter row has no name in the prototype; the build names it, for example \"Filter the list\".",
+    "reason": "`runs-variant-d.tsx` | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-20",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Workflow filter shows only while \"Runs\" is on, at the right end of the filter row.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-A5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-21",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "It is an icon button (24 px, a filter icon), with no word. It has no fill and the muted colour. Its tooltip, below it: \"Filter by Workflow\", or the name of the Workflow when one is chosen. Its accessible name: \"Filter by Workflow\", or \"Workflow: {name}\". The icon is 12 px.",
+    "reason": "`runs-list.tsx` | W | Serves: WR-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-22",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "With a Workflow chosen, the button has the secondary fill and a 6 px dot in the primary colour inside it, 4 px from its top and right edges. The icon stays muted. While its menu is open the button has the hover fill.",
+    "reason": "`runs-list.tsx` | W | Serves: WR-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-23",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Its menu opens below it, aligned to its right, at least 11rem wide: the title \"Workflow\" (12 px medium muted), then the choice \"All Workflows\", then one choice for each Workflow that has a Run, queued Runs included. The list of choices does not follow the Project scope, so a choice can leave no Run (WR-Q1). The menu of the filters and the menu of the Workflow filter close on a choice. A check is at the choice that is on.",
+    "reason": "`runs-list.tsx` | W | Serves: WE-D5 Change (2026-12-18): A choice is the end of the task.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-24",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A choice shows only the Runs of that Workflow. A group with no Run left is not shown, and the count of each group follows the filter.",
+    "reason": "`runs-list.tsx` | W | Serves: WE-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-25",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The choice stays when \"Runs\" goes off. It applies again when \"Runs\" is on again. The filter and the choice of the Workflow filter go back to \"All\" and \"All Workflows\" when the app starts (WR-A6).",
+    "reason": "`store/layout-prototype-runs.ts` | W | Serves: WR-A6 Change (2026-12-18): The maintainer accepted WR-A6. t3code keeps its search text in memory and stores the Project scope [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-28",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A change of filter has no motion. Yes, for a row that comes into the list, goes out of it, or moves because a state changed: the motion of LP-104 to LP-107. No motion with `prefers-reduced-motion`, and none when more than 40 rows fade in one update.",
+    "reason": "`runs-list.tsx`, `runs-variant-d.tsx` | W Change (2026-12-18): LP-D6. A change of filter shows a different list. The two guards are those of t3code [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-29",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "With Runs on, the group \"Needs you\" counts only the Runs (4 in the mock data). The chip \"Needs you\" counts the Runs and the chat threads (6). The two numbers are on the screen together (WR-Q15).",
+    "reason": "`runs-list.tsx`, `runs-variant-d.tsx` | W | Serves: WR-A4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-30",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**All** (no chip on): the thread list of the layout prototype, with its views (Status, Project, Worktree), its shelves, its rows, its menus and its empty text (LP-31 to LP-58). It holds each chat thread and the thread of each Run that has a thread. A queued Run is not in it.",
+    "reason": "`runs-variant-b.tsx`, `sidebar.tsx` | W | Serves: WR-D2, WR-D8, WR-A3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-31",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "In All, the thread of a Run follows the rules of the list as a chat thread does. In the Status view a Run that works is in the Working shelf (LP-33), a Run that needs the person is a card in the open list, and a Run that ended is a card or in Settled. A Run that ended as done shows \"Done\" until the person reads its thread. Then the thread goes to Settled.",
+    "reason": "Inherited: `sidebar-views.ts` | W | Serves: LP-33, WR-D8 Change (2026-12-18): The maintainer. With WR-D8 the list gets a card for each Run. The person keeps the cue that a Run made something, and the list does not fill. t3code clears \"Done\" on a visit, and new activity un-settles a thread [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-32",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "**Chats:** the same list with only the threads that no Run points at.",
+    "reason": "`runs-variant-b.tsx` | W | Serves: WR-A2",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-33",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The groups of Runs are \"Needs you\", \"Working\", \"Queued\" and \"Finished\". It has the queued Runs. It has no shelves, and the View menu does not change it (WR-Q5). The View menu does not change Runs or Needs you. While one of them is on, the View button is disabled. A Run that ended is in \"Needs you\" only while it is a Park (WM-46): it ended as not done, failed or cancelled, the item still matches, no new input arrived, and the person did not dismiss it. A Run that ended and is not a Park is in \"Finished\".",
+    "reason": "`runs-list.tsx`, `runs-data.ts` | W | Serves: LP-158, WR-A1 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither. Change (2026-12-18): The Workflow filter does that job. A control with no effect is an error. **The ask bounds the design.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-34",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A group label: 32 px high, 8 px from the sides, 12 px medium text in the sidebar text colour at 70 %, the count at the right in normal weight. Each group has 4 px above and below. The label is not a heading in the prototype; the build makes it a heading that names its list. A group with no Run is not shown.",
+    "reason": "`runs-list.tsx` | W | Serves: LP-158",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

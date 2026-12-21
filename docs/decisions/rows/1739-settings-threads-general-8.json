@@ -1,0 +1,362 @@
+[
+  {
+    "id": "SP-TH-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search targets of this page\nThe title of each Setting definition of the page (also \"Model effort\", \"Fallback model effort\", \"Text generation model effort\", \"Keep threads with a PR\"), and the two extra targets \"Snooze options\" and \"Days of inactivity before auto-settle\"\nPointer: SP-FR-54, SP-FR-55, SP-FR-58 to SP-FR-62. A result shows \"Threads › {section}\". The three effort results jump to the row of their model (SP-TH-119 to SP-TH-121). The result \"Keep threads with a PR\" jumps to \"Auto-settle inactive threads\" (SP-TH-122).",
+    "reason": "not a setting | `S/settingsSearch.ts` (threads-data) | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"New projects\"\nNo description and no header action.",
+    "reason": "not a setting | `S/SettingsPanels.tsx:2017` (threads-data) | W | Serves: PJ-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Add project starts in\"\nTitle: \"Add project starts in\". Description: \"Leave empty to use \"~/\" when the Add Project browser opens.\"\nRead-only with a Project selected (SP-FR-115).",
+    "reason": "`threads.addProjectBaseDirectory`, default empty text, `machine` | `S/SettingsPanels.tsx:2017-2047` (threads-data) | W | Serves: PJ-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text input of SP-TH-8\nPlaceholder: \"~/\". Aria label: \"Add project base directory\".\nIt saves when the focus leaves it, with the spaces at the two ends removed, and only when the text changed. Enter does not save. No capital letters by default and no spelling check (SP-FR-106). Limits: SP-TH-136.",
+    "reason": "as SP-TH-8 | `S/SettingsPanels.tsx:2017-2047` (row) | W | Serves: PJ-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Clone into host folders\"\nTitle: \"Clone into host folders\". Description: \"Clones go to github.com/owner/repo under the folder above, like ghq.\"\nRead-only with a Project selected.",
+    "reason": "`threads.ghqCloneLayout`, default off, `machine` | `S/SettingsPanels.tsx:2048-2071` (threads-data) | W | Serves: PJ-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of SP-TH-10\nAria label: \"Clone into host folders\"\nOff by default.",
+    "reason": "as SP-TH-10 | same | W | Serves: PJ-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"New threads\"\nNo description.",
+    "reason": "not a setting | `S/ProjectDefaultsSettings.tsx:351-439` | W | Serves: MO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Model\"\nTitle: \"Model\". Description, All projects, value \"Automatic\": \"Default model for new threads, selected automatically. Projects can override it.\" All projects, a model: \"Default model for new threads. Projects can override it.\" A Project: \"Model for new threads in this project.\"\nThe same setting shows on the Projects page for a selected Project (SP-PR-22).",
+    "reason": "`threads.defaultModel`, default `automatic`, `machine+Project` | `S/ProjectDefaultsSettings.tsx:139-221` (threads-rows) | W | Serves: MO-01, MO-07, PJ-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model picker and effort control of SP-TH-13\nTrigger: \"Automatic\" or the model name. Aria label: \"Model: {name}\". Effort aria label: \"Model effort: {level}\".\nSP-MP-1 to SP-MP-30. With \"Automatic\" the effort button hides (SP-MP-24) and the popover opens on \"Favorites\" (SP-MP-8). The reset of the row gives \"Automatic\" (SP-MP-10, SP-MP-30).",
+    "reason": "model as SP-TH-13. Effort: `threads.defaultModelEffort`, default `medium`, `machine+Project` (SP-TH-119) | `S/ProjectDefaultsSettings.tsx:139-221` (model-picker) | W | Serves: MO-01, MO-07, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line of \"Model\" for a Harness that is turned off\n\"OpenCode is turned off.\"\nIt shows below the description when the value is the fixture model `opencode:big-pickle`. The trigger then shows \"OpenCode · big-pickle\" with no icon. The effort button hides. A problem text of the key shows below this line (SP-FR-146). A person cannot pick this value in the app: only a file can hold it.",
+    "reason": "not a setting: a state of the Harness | `S/ProjectDefaultsSettings.logic.ts:59-62` (threads-data) | S: the build shows \"{Harness} is turned off.\" for each Harness that is off. | Serves: MO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Permissions\"\nTitle: \"Permissions\". Description, All projects: \"Default permissions for new threads. Projects can override them.\" A Project: \"Permissions for new threads in this project.\"\nThe Project file cannot hold this key: a Project file that has it gets a problem (\"This file cannot hold this setting. The key is ignored.\", SP-FR-134) and a row on Projects › Actions (SP-PR-88).",
+    "reason": "`threads.permissions`, default `full-access`, `machine+Project` | `S/ProjectDefaultsSettings.tsx:366-437` (threads-rows) | W | Serves: MO-06, ST-31, PF-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select trigger of \"Permissions\"\nAria label: \"Default permissions\". The label of the current option.\nA small select (SP-FR-98, SP-FR-99). No option is disabled: the select has no Harness (SP-TH-83). At the start of the trigger: the icon of the current option, muted. The popup aligns to the end of the trigger and does not move to put the current item on the trigger. Its width follows its content: at least the width of the trigger, at most the free width.",
+    "reason": "as SP-TH-16 | `chat/runtimeModeConfig.ts:25-41` (row) | W | Serves: MO-06, SP-D7, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The form of each option in the popup\nSee SP-TH-19 to SP-TH-22\nTwo lines. Line 1: the icon (muted) and the label in medium weight. Line 2: the description, very small and muted. It wraps, 72 wide (18rem) at most (SP-FR-101). All options are in one group (SP-D5).",
+    "reason": "as SP-TH-16 | `S/ProjectDefaultsSettings.tsx:366-437` (row) | W | Serves: SP-D7, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Option \"Supervised\"\nLabel: \"Supervised\". Description: \"Ask before commands and file changes.\" Icon: a lock.\nValue `approval-required`.",
+    "reason": "as SP-TH-16 | `chat/runtimeModeConfig.ts` (threads-data) | W | Serves: MO-06, SP-D7",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Option \"Auto-accept edits\"\nLabel: \"Auto-accept edits\". Description: \"Auto-approve edits, ask before other actions.\" Icon: a pencil.\nValue `auto-accept-edits`.",
+    "reason": "as SP-TH-16 | same | W | Serves: MO-06, SP-D7",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Option \"Auto\"\nLabel: \"Auto\". Description: \"Supported providers approve routine actions; others still ask.\" Icon: a shield with a check.\nValue `auto`.",
+    "reason": "as SP-TH-16 | same | W | Serves: MO-06, SP-D7",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Option \"Full access\"\nLabel: \"Full access\". Description: \"Allow commands and edits without prompts.\" Icon: a shield with a cross.\nValue `full-access`. The default.",
+    "reason": "as SP-TH-16 | same | W | Serves: MO-06, SP-D7",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Workspace\"\nTitle: \"Workspace\". Description, All projects: \"Where new threads start. Projects and their Project file can override it.\" A Project: \"Where new threads in this project start.\"\nThe same setting shows on the Projects page (SP-PR-24). The reset button shows at the two levels.",
+    "reason": "`threads.workspace`, default `local`, `machine+Project+Project file` | `S/ProjectDefaultsSettings.tsx:222-268` (threads-rows) | W | Serves: GI-01, PF-05, PJ-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of \"Workspace\"\nAria label: \"Default workspace\". Options: \"Current checkout\" (`local`), \"New worktree\" (`worktree`).\nA small select with plain one-line options, no icons (SP-FR-100).",
+    "reason": "as SP-TH-23 | same (row) | W | Serves: GI-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Usage limits\"\nThe order of the rows: Fallback model, Runs use the fallback model, Resume after usage limits, Snooze until limits reset.",
+    "reason": "not a setting | `S/SettingsPanels.tsx:2083` | W | Serves: HA-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Fallback model\"\nTitle: \"Fallback model\". Description: \"Used for new threads when the default model's provider is out of usage.\"\nWith a Project selected the row stays and is read-only (SP-FR-115). The status line \"OpenCode is turned off.\" shows for the fixture value, as SP-TH-15.",
+    "reason": "`threads.fallbackModel`, default `none`, `machine` | `S/ProjectDefaultsSettings.tsx:270-349` (threads-rows) | W | Serves: PJ-17, HA-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Model picker and effort control of SP-TH-26\nTrigger: \"None\" or the model name. Aria label: \"Fallback model: {name}\". Effort aria label: \"Fallback model effort: {level}\".\nSP-MP-1 to SP-MP-30. With \"None\" the effort button hides (SP-MP-24). The reset button of the row is the one way back to \"None\" (SP-MP-10).",
+    "reason": "model as SP-TH-26. Effort: `threads.fallbackModelEffort`, default `medium`, `machine` (SP-TH-120) | same (model-picker) | W | Serves: PJ-17, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Runs use the fallback model\"\nTitle: \"Runs use the fallback model\". Description: \"Start a Run on the fallback model when the model of the Run is out of usage.\" A Run is one start of an agent for a Work item, with no person present.\nA Project can override it, so it works with a Project selected while its neighbours are read-only.",
+    "reason": "`threads.runsUseFallbackModel`, default off, `machine+Project` | Cogwork (threads-data) | W | Serves: HA-29, PJ-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch of SP-TH-28\nAria label: \"Runs use the fallback model\"\nOff by default. It does not depend on \"Fallback model\": it can be on while the model is \"None\".",
+    "reason": "as SP-TH-28 | Cogwork | W | Serves: HA-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-17-to-sp-th-36.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

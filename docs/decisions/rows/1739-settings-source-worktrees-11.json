@@ -1,0 +1,152 @@
+[
+  {
+    "id": "SP-WT-92",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After cleanup removed a folder, the next turn of a thread makes it again from its local branch. The texts \"Branches and thread history are kept.\" depend on this. When the branch is gone, the thread shows the setup card with the failure.",
+    "reason": "GC-16, GC-06\nEngine behaviour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-93",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Cleanup also removes the checkpoints of a deleted thread. The build must decide if \"recovered\" and the results of \"Last run\" count them.",
+    "reason": "GC-34\nEngine behaviour.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-94",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Start from remote\": Cogwork fetches first; in each Repository the base is the base branch of the thread when the Repository has it, and the default branch if not. The setting applies to a chat thread and to a Run.",
+    "reason": "GC-13\nValues only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-95",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The three \"Branches\" settings apply to a chat thread only. The branch of a Run gets its name from the link key of the Work item. The build must decide if the section says so. A name that is in use gets a number.",
+    "reason": "GC-14\nValues only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-96",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Delete now\" while an automatic cleanup runs: the button must show the busy state of SP-WT-61, and the report must update when that run ends.",
+    "reason": "GC-31\nThe prototype has no daemon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-100",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Replaced by SP-WT-101.",
+    "reason": "The code permits each key that a Project can override. PF-05 does not list them: see SP-WT-101.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "replaced by SP-WT-101"
+    }
+  },
+  {
+    "id": "SP-WT-97",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where are the rows for the cleanup of Scratch folders (GC-33), and which rules do they have?\nTwo rows in \"Cleanup\", below the rules of worktree folders, with a small heading \"Scratch folders\": \"Delete inactive scratch folders\" (a number of days) and \"Delete settled scratch folders\" (a number of days). The two are off by default. Each is a setting for the machine, and a Project cannot override it, because a Scratch folder has no Project. Each description ends \"Scratch files are not in Git, so deleted files cannot be recovered.\" A Scratch folder with a Git repository inside, or with an active turn, Run or terminal, stays.",
+    "reason": "GC-33: the rules of Scratch folders are their own settings, off by default. t3code applies its \"inactive\" and \"settled\" rules to scratch folders (`docs/user/project-settings.md:44`, `storageCleanup.ts:1652-1657`); the merge rule needs Git. GC-30: a delete of a thread does not remove a Scratch folder, so there is no third row. The titles are an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-98",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the sparse pattern file (PF-05) get a row, on this page (near \"Submodules\") or on Projects, or is it only a key of the Project file?\nNo row. It is a key of the Project file only, with the mark \"file only\" (ADR 0062). Its description in the JSON Schema is its documentation.",
+    "reason": "PF-05. t3code has no row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-99",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Do the texts of the page say \"worktree\" or \"worktree folder\"? GC-07 gives the term \"worktree folder\", and GC-30 names the setting \"Delete worktree folders with deleted threads\".\nThe words of t3code: \"Delete worktrees with deleted threads\", \"Delete inactive worktrees\", \"Worktree location\". The UI does not say \"worktree folder\". Decision SP-D21.",
+    "reason": "The maintainer: \"In the UI, I think we should just copy t3code's microcopy here.\" Rule R5 and LP-D4. **Worktree folder** (GC-07) stays the term of the glossary and of the documents; the name of the setting in GC-30 is not the text of its row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-WT-101",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Can the Project file hold `worktrees.startFromRemote`, `worktrees.branchNaming`, `worktrees.branchPrefix` and `worktrees.branchInstructions`? PF-05 lists the fields of the first build, and of this page it has only the submodule mode and the sparse pattern file.\nNo. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. Each other setting that a Project can override has the scope `machine+Project`. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16).",
+    "reason": "PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\" The prototype accepts more keys, and its fixtures for \"Start from remote\" and the branch naming in a Project file are wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

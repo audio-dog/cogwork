@@ -1,0 +1,149 @@
+[
+  {
+    "id": "SL-32",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A daemon restart during a turn**\nChat\nThe thread continues (TC-09). One setting turns this off; the default is on.\nAFK\nA Run continues in its thread after a daemon restart (row 32).\nThe turn continues with a continuation message (HI-54).\nA Run ends as failed after 3 continuations in a row, and a daemon restart is one cause of a continuation.\nA Harness process that ends is a second cause.\nThe Replacement Run goes.\nThe setting of HI-06 is for the chat only.",
+    "reason": "C; A: conversation model Change (2026-12-15): PO-06 has one count for the shared layer, and two counts for one event do not agree in each case.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688"
+    ],
+    "proof": "scenario",
+    "formerId": "row 32"
+  },
+  {
+    "id": "SL-33",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A message that did not start before the restart**\nChat\nIt stays in the queue for the person\nAFK\nt3code sends it again: \"Nobody reviews a delegated, agent-sent or scheduled prompt, so it is sent again instead\" [S, `ProviderRuntimeRecoveryService.ts`]\nA message that did not start before a daemon restart goes again (row 33).\nIf the Harness did not take the input, the first input goes again (row 33).",
+    "reason": "C; A: Workflow model Change (2026-12-15): SS-58: the same input id runs one time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "scenario",
+    "formerId": "row 33"
+  },
+  {
+    "id": "SL-34",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Background work that is lost when the Harness process ends**\nChat\nThe thread starts a turn that tells the agent. The same setting as row 32.\nA chat thread continues only when held work was lost.\nWhen only a dev server was lost, the note goes with the next message (PO-41).\nAFK\nAfter a failure outside the agent (the Harness process ended, the daemon started again, held background work was lost: row 34), the same Run continues in its thread.",
+    "reason": "C; A: Workflow model Change (2026-12-15): One count for one event. `main` waits 1 and 2 minutes [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7745586351",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test",
+    "formerId": "row 34"
+  },
+  {
+    "id": "SL-35",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Where the session shows**\nChat\nThe sidebar\nAFK\nWith no filter on, the list has the thread of each Run that has a thread.\nA Run opens its thread in the main view, below the Run banner. No page, no table and no tab of Runs.",
+    "reason": "A: conversation model, layout prototype Change (2026-12-18): WR-D2: a list that holds the Runs cannot hide a Run until a person takes part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "proof": "scenario",
+    "formerId": "row 35"
+  },
+  {
+    "id": "SL-36",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A person sends a message to an AFK session, or stops it**\nChat\n—\nAFK\nA message goes to the agent by the shared rules (a steer or a queued message), and the Run continues.\nA Stop stops all work of the thread (HI-02), the Run ends as cancelled, and Cogwork does not start that work again without a person.\nAfter a Stop, new input starts no Run until the person uses \"Try again\" or \"Dismiss\".\nThe Run record stores the dismiss.\nSettle of the thread of a Park is its \"Dismiss\" (WM-46).\n`docs/agents/product.md` says that the app \"informs and offers override; it does not gate\". t3code sends no event to the starter when a person does this [S].",
+    "reason": "A: conversation model Change (2026-12-10): A message that ends the Run makes a small correction cancel the automation. Change (2026-12-18): The maintainer decided that Settle is Dismiss: one control for one job (WE-D6), and the Undo of 5 seconds (TH-11) covers an error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7746839688",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test",
+    "formerId": "row 36"
+  },
+  {
+    "id": "SL-37",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Notifications and unread marks**\nChat\nFor each thread (NO-01, TH-21)\nAFK\nOn `main`: _Notify me_, and the Attention tab. t3code: a \"Needs you\" queue (AU-06).\nNotifications (row 37): when an item goes to \"Needs you\", and when the agent calls `tell-person`.\nNot when a Run ends as done.",
+    "reason": "C; A: Workflow model",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "scenario",
+    "formerId": "row 37"
+  },
+  {
+    "id": "SL-38",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Spending**\nChat\nEach message is a choice of the person (rule R6)\nAFK\nThe Workflow is the choice. The budget and the scheduler limit it.",
+    "reason": "A: Harness instances",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "proof": {
+      "none": "deferred to Harness instances (#1711)"
+    },
+    "formerId": "row 38"
+  },
+  {
+    "id": "SL-39",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A capability that the Harness does not have**\nChat\nThe rule of this ticket for the UI: not shown, or disabled with the cause, and a send never fails\nAFK\nA Workflow that needs the capability gets a Diagnostic\nOne stops the Workflow: its Runs wait, and the Workflow shows the cause (NW-06).\nThese stop the Workflow: a chain Trigger that names no Workflow, a match on a field or a value that the result cannot have, and a capability that the Harness does not have, such as plan mode (row 39).",
+    "reason": "C; A: Workflow model Change (2026-12-15): A problem that depends on a second Workflow cannot refuse a save [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "scenario",
+    "formerId": "row 39"
+  },
+  {
+    "id": "SL-40",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Tool set**\nChat\nThe Cogwork Tools\nAFK\nThe same, and the result Tool and the coordination Tools\nA thread that an agent starts gets the same Cogwork Tools as its parent.\nIts only limit is AM-03.\nThe depth and count limits of `main` go.",
+    "reason": "A: Tools Change (2026-12-10): The controls of the person are Stop (HI-02), the Subagents tab, and the Usage page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7602675905"
+    ],
+    "proof": "module-test",
+    "formerId": "row 40"
+  },
+  {
+    "id": "SL-41",
+    "ticket": 1526,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Storage and the timeline**\nChat\n—\nAFK\nA Run always has its own thread.\nA chat thread never has a Run.\nThe thread of a Run uses the same store, the same stream and the same fold (row 41 of the list of what the two systems share).",
+    "reason": "A: storage, conversation model Change (2026-12-10): The maintainer: simple design is good. Change (2026-12-14): CM-08: a Run always has its own thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"
+    ],
+    "proof": "structure-check",
+    "formerId": "row 41"
+  }
+]

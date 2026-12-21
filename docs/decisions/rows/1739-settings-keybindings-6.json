@@ -1,0 +1,350 @@
+[
+  {
+    "id": "SP-KB-204",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Error toast when the file does not open.** Title \"Unable to open keybindings file\". Description: the error message, or \"The keybindings file was not opened.\"",
+    "reason": "`KS:1576-1582`\nNo real action can fail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-205",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**State \"Saving\" of a row:** the \"Save\" button shows \"Saving\" and is disabled, and the items of the row menu of the same command are disabled, until the write ends. The same for \"Save\" of the \"New keybinding\" row, which closes only after a save that succeeds.",
+    "reason": "`KS:899`, `:1026`, `:1452`, `:1587-1613`\nA change in memory is immediate.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-206",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Error toast when a save fails.** Title \"Unable to save keybinding\". Description: the error message, or \"The keybinding was not saved.\" The draft stays in the row.",
+    "reason": "`KS:1617-1624`\nNo real action can fail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-207",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Error toast when a remove fails** (\"Remove\", \"Unassign\", \"Reset to default\"). Title \"Unable to remove keybinding\". Description: the error message, or \"The keybinding was not removed.\"",
+    "reason": "`KS:1651-1658`\nNo real action can fail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-208",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Watch the file.** A change that an editor or the `settings` Tool makes shows on the page with no restart. Decide what a row with a draft does when its rule changes below it.",
+    "reason": "ADR 0062 (\"The daemon watches the files\")\nNo file exists.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-209",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A file that does not parse** shows as a problem of the file in the problems banner of the frame (SP-FR-144, SP-D16; see SP-KB-332), and the page shows the defaults. No action writes to a file that does not parse.",
+    "reason": "ADR 0062 (\"A value or a file that is not valid\")\nNo fixture has this state for `keybindings.jsonc`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-210",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Limits.** t3code has: a key text of 1 to 64 characters, a `when` of 1 to 256 characters, at most 256 rules, and a Project action id of 1 to 24 characters that matches `^[a-z0-9][a-z0-9-]*$`. 64 characters for a key, 256 for a `when`, 64 levels of `when` nesting, 256 rules, and 24 characters for an action id with the pattern `^[a-z0-9][a-z0-9-]*$`. A rule past a limit is a problem of the file.",
+    "reason": "`con/kb:4-8`, `:124-158`\nNot built.\nChange (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-211",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Focus after an action.** After \"Save\", \"Unassign\", \"Reset to default\" and \"Remove\" the row is made again or goes away, and focus is lost. The build puts focus on the key button of the resulting row, or on the next row when the row is gone. After \"Save\" of the \"New keybinding\" row, focus goes to the new row.",
+    "reason": "Cogwork (`P:113`: the row key is its id)\nNot built.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-212",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A way to drop a `when` draft.** Escape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
+    "reason": "`KS:896-944`\nt3code has none, and the prototype copies it.\nChange (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-213",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A warning before a draft is lost:** on leaving the page, and on a menu action of a row that has a draft. Escape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
+    "reason": "Cogwork\nThe prototype drops each draft with no question.\nChange (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-214",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A sidebar search entry of a command with no row** goes somewhere: the top of the page (t3code), or the \"New keybinding\" row with the command selected.",
+    "reason": "`SS:229`\nThe prototype does nothing (SP-KB-114).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-215",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A sidebar search entry for the page:** title \"Keybindings\", search terms \"keyboard shortcuts hotkeys commands bindings json\".",
+    "reason": "`SS:1131-1136`\nThe prototype has only the entries of the commands.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-216",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The sidebar search entries follow the real list:** the entries of the Project actions come from the real Project actions, and the search terms hold the keys that work now, not only the defaults. Decide if the key label (\"⌘K\") is a search term too.",
+    "reason": "`SS:217-231`\nThe entries are fixed data.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-217",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The send shortcut changes three bindings.** When the Chat setting for the send shortcut uses `Mod+Enter`, a binding of `Mod+Enter` for `composer.sendAlternate`, `composer.sendBackground` or `composer.sendAndNextThread` works as `Mod+Shift+Enter`. The file does not change. The key caps in the \"Command\" menu show the result; the key caps of a row show the stored key.",
+    "reason": "`sh/kb:419-440`, `KL:325-344`\nNot built (\"for cost\").",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-218",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The \"Command\" menu hides the key cap of a binding that a later rule takes** (same chord, and a condition that overlaps).",
+    "reason": "`KL:325-344`\nNot built (\"for cost\"). The prototype shows each binding.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-219",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The Project action rows come from real Project actions.** The list of `script.{id}.run` commands, their labels and the \"Command\" menu use the Project actions that exist. The Project actions are a setting, a list, with a value for the machine and a value for one Project (ADR 0069); they are not a field of the Project record. An action that the Project file offers and that the person did not import has no command. Decide what a rule shows when its action is deleted.",
+    "reason": "PJ-08; `KL:164-167`, `:476-487`\nTwo fixed fixture commands.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-220",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**One store for a key of a Project action.** The editor of a Project action on the Projects page has its own \"Keybinding\" field. It records with its own code and writes the t3code form (`mod+shift+t`). The build uses the same recorder, the same key text form and the same rules in `keybindings.jsonc` for the two places.",
+    "reason": "PJ-08 (`settings-prototype-page-projects-action-editor.tsx:109-111`)\nThe two pages of the prototype do not share state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-221",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A rule that is not valid is a file problem,** shown as ADR 0062 says (\"A value or a file that is not valid\"), and the rule is ignored. The kinds: a key text with an error of `validateHotkey` (`empty`, `empty-part`, `unknown-modifier`, `modifier-only`, two chords in one text); a key text with a **warning** (`unknown-key`, such as `mod+enter`: the library calls it valid, and it never fires); a `when` text that does not parse; a command id that is not in the list.",
+    "reason": "The assessment, \"The key text\"; ADR 0062\nThe prototype shows such a row with the key \"Unassigned\" (SP-KB-42) or the condition \"Always\" (SP-KB-97), with no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-222",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The `settings` Tool reads and changes the rules of the person** with the same write rules as the page. A change needs a thread in Full access that is not in plan mode (ADR 0054).",
+    "reason": "SET-21, ADR 0062\nNot in a UI prototype.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-223",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Check the recorder in the real window:** Space, the keys of a layout that is not US, macOS Option chords (recorded by position, such as `Alt+[Slash]`), and a paste into the key field. Decide what the row shows for a position key.",
+    "reason": "The assessment, \"Not run\" and \"Risks\"\nNo person recorded a key in the window; the proof is a test in happy-dom.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-224",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The list of App commands in `packages/contracts`:** each id, its label, its group and its default rules. The Keybindings page, the command palette and the desktop menu read this one list. The table in `-commands` is its content. The list holds the pattern `script.{id}.run`.",
+    "reason": "The assessment, item 1; SET-11; ADR 0062\nThe list is a data file of the prototype in `apps/desktop`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-225",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The merge of defaults and rules, at run time:** the defaults first, then the rules of the person in file order, with the remove rules applied. One function gives the result to the page and to the dispatch.",
+    "reason": "The assessment, item 2; SET-12\nThe prototype has the merge for the rows of the page only (`RS`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-226",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The `when` grammar and its evaluation:** the parser (SP-KB-83), a table of context keys with their value at each moment, and the rule \"a context key that is not known is false\".",
+    "reason": "The assessment, item 3; ADR 0062\nThe prototype parses and prints a `when`. It never evaluates one.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

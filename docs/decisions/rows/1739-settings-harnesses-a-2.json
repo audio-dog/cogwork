@@ -1,0 +1,422 @@
+[
+  {
+    "id": "SP-HA-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Advisory popover\naria-label \"Update available\"\nOpens below the icon, with its right edge at the right edge of the icon. Width 20rem. Escape or a click outside closes it.",
+    "reason": "`PIC` (list)\nW\nServes: PS-07, PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Popover title\n\"Update available\"\nSemibold, 0.875rem.",
+    "reason": "`PST` (list)\nW\nServes: PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Popover detail\n\"Update available: install v{version}.\" Fixture: \"Update available: install v0.180.0.\"\nMuted, 0.75rem. A long word can break.",
+    "reason": "`PST` (list)\nW\nServes: PS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-45",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Popover button\n\"Install v{version}\"\nOutline, small, full width, with a download icon. A click updates the CLI. Then the account has no update, and the icon and the popover go.",
+    "reason": "`PIC` (list, state)\nS: the version changes at once. The build must run the update, show the busy state, and show a failure.\nServes: PS-07, ST-14a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-46",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Divider\n\"or, update manually using\"\nShown in capitals (a style), 0.625rem, with a line at each side.",
+    "reason": "`PIC` (list)\nW\nServes: PS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-47",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Command box\nCodex: \"npm install -g @openai/codex@latest\". Claude: \"claude update\"\nMonospace, one line, cut with \"…\". Cursor has no command and no advisory.",
+    "reason": "`PIC` (list, data)\nW; the build must confirm each command.\nServes: PS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-48",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Copy button in the command box\naria-label \"Copy update command\"; tooltip \"Copy command\"\nA small ghost icon button. It copies the command to the clipboard. The prototype shows no confirmation.",
+    "reason": "`PIC` (list)\nW\nServes: PS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-49",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Editor column\nIt scrolls on its own in the two-column layout. It has 1rem of space above and below, and 1.5rem between its sections.",
+    "reason": "`PIC` (page, editor)\nW\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-50",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Order of the editor sections\n\"{name}\", \"Setup\", \"Runtime\", \"Environment\", \"Models\"\n\"Runtime\" shows only for a Harness that has runtime fields (Codex, Claude). Cursor has four sections.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-01, PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Editor section\nA heading (h2, 1rem, semibold), then the rows. The rows have a line above the first, below the last and between them. The section has no card of its own.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-52",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Change of the selected account\nThe editor starts again for the new account: the model filter, an open \"Add custom model\" form, an open custom model editor, the \"Sign-in method\" select and the text of the paste form are cleared.",
+    "reason": "Cogwork (page)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-53",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty state of the editor\n\"No accounts configured.\"\nShows when the list has no account. Muted, 0.875rem, 1.5rem padding.",
+    "reason": "`PSP` (\"No providers configured.\") (page)\nS: a person cannot reach it, because a first account cannot be removed.\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-54",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Heading\nThe Harness icon (with the colour dot), then \"{name}\"\nOne line, cut with \"…\".",
+    "reason": "`PIC` (editor)\nW\nServes: PS-01, HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-55",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Version, at the right\n\"v{version}\"\nCode style, muted, 0.75rem. Hides when no version is known.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-56",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Version advisory icon\nSee \"Version advisory\" in the list file\nShows when an update is available.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-07, PS-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-57",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button\naria-label \"Reset {name} account settings to default\"; tooltip \"Reset to default\"\nA small ghost icon button. It shows only for a first account that has saved fields: a label, a colour, a variable, or a runtime field that is not empty. A click opens the confirm dialog.",
+    "reason": "`PSP` (editor, accounts)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-58",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Delete button\naria-label \"Delete account {id}\". Fixture: \"Delete account claude-work\"\nA small ghost icon button with a red bin icon. No tooltip. It shows only for an account that is not the first. A click opens the confirm dialog.",
+    "reason": "`PIC`, `PSP` (editor)\nW\nServes: PS-05, HA-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-59",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Confirm dialog of the reset: title and text\n\"Reset the {name} account to its defaults?\" / \"Its saved settings, including any custom binary path, will be removed.\"\nOpens from the reset button of the header.",
+    "reason": "`PSP` (a native confirm in t3code) (editor, page)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-60",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Reset\" in that dialog\n\"Reset\"\nDestructive style. It clears the label, the colour, each runtime field and each variable. It does not change the switch, the sign-in, \"Usage access\" or the model choices. Then the dialog closes, and the reset button of the header goes.",
+    "reason": "`PSP` (accounts)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-61",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Confirm dialog of the delete: title and text\n\"Remove the {name} account?\" / \"Its saved settings, including any custom binary path, will be removed.\"\nOpens from the delete button of the header.",
+    "reason": "`PSP` (editor, page)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-62",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Remove\" in that dialog\n\"Remove\"\nDestructive style. The account goes from the list, and the first row becomes the selection.",
+    "reason": "`PSP` (state)\nS: the build must also remove the secret, the folder that Cogwork made, and the values of the switch. See the notes file.\nServes: PS-05, HA-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-63",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Confirm dialog of the sign-out: title and text\n\"Sign out of {name}?\" / \"This stops running threads that share this sign-in. Thread history is kept.\"\nOpens from \"Sign out\" in the row \"Account\".",
+    "reason": "`PAS` (sign-in, page)\nW\nServes: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-64",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Sign out\" in that dialog\n\"Sign out\"\nDestructive style. The account is signed out and its expiry date is cleared. The status is \"Signed out\".",
+    "reason": "`PAS` (sign-in)\nS: the build must sign out the CLI and stop the threads.\nServes: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-65",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\" in each confirm dialog\n\"Cancel\"\nCloses the dialog with no change.",
+    "reason": "`PSP` (page)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-66",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title\n\"Status\"\nThe row has no control at the right. Its content is below the title, 0.75rem, muted.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-67",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Content: signed in, with an email\n\"Authenticated as {email} · {plan}\". Fixture: \"Authenticated as taylor@example.com · ChatGPT Pro\"\nShows when the account is on, the CLI is installed, the account is signed in, and an email is known. The email is plain text: no blur and no reveal button (SP-D12). No dot.",
+    "reason": "`PIC` (which hides the email) (editor)\nW\nServes: PS-01, SP-D12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-68",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Content: each other state\n\"Disabled\"; \"Not installed · CLI not detected on PATH.\"; \"Signed out\"; \"Authenticated · API key\"; \"Authenticated · {plan}\" (signed in, no email known)\nThe same state rules as the status line of the list. The dot (yellow or red) shows before the headline. The detail shows after \" · \".",
+    "reason": "`PIC`, `PST` (editor, accounts)\nW\nServes: PS-01, HA-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-69",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Update button in the row\n\"Install v{version}\"\nOutline, small, with a download icon, below the status text. It shows when an update is available, also for an account that is off. Same action as the button of the advisory popover.",
+    "reason": "`PIC` (editor, list)\nS: as the popover button.\nServes: PS-07, ST-14a",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

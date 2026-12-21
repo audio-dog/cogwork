@@ -1,0 +1,131 @@
+[
+  {
+    "id": "HA-11",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A thread that selects a deleted account shows a banner, and the person picks a model. A Workflow that names it gets a Diagnostic that stops it.",
+    "reason": "HI-01, WM-22. t3code has no rule for this case [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-12",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An agent in Full access adds and removes an account with the `harness-accounts` Tool. The sign-in is an act of the person.",
+    "reason": "R2. The thing is Cogwork itself (TO-01). A browser sign-in needs a person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-13",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork checks an account at the start of the daemon, each 5 minutes, on a change of the account, on request, after a turn that ends with a sign-in error or a limit, and at a reset time. A check starts a short process and sends no prompt. The interval has no setting. A check reads the account that a turn uses. A check of Claude Code starts the CLI with the folder, the setting sources and the environment variables of the account. A check of Codex reads `account/read` first: when the account does not use the ChatGPT sign-in, the limits are \"not known\". A check of Claude Code starts no MCP server and no hook of the person. \"A check starts a short process\" applies to Claude Code and Codex. A check of Cursor is two HTTP calls with no process. The check of a Claude Code account reads `authMethod` of `claude auth status --json`: `claude.ai` is a sign-in, and `oauth_token` is a token from the environment or the settings. `loggedIn` alone is not sufficient.",
+    "reason": "The first four are t3code [S]. A check spends no tokens (R6). A process starts only for a turn (PO-30), so a check has its own short process. **The ask bounds the design:** no feature row asks for the interval setting. Change (2026-12-17): Claude Code selects its sign-in from the settings: with the user settings it used a gateway token, and with no user settings the Keychain sign-in **[R]**. Codex reported the windows of the ChatGPT plan while the configuration used a different model provider **[R]**. **Name the authority; derive the rest.** Change (2026-12-17): With no such option, the check started three MCP servers and used 353 MB more **[R]**. With the options: 0.3 s to 1.3 s and about 130 MB **[R]**. Codex: 1.3 s and about 85 MB **[R]**. Change (2026-12-18): Case 1b: `loggedIn: true` with `authMethod: \"oauth_token\"` for a folder with no sign-in [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-14",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "From 7 days before a sign-in expires, the account shows the date with \"Sign in again\", in Settings and in the model picker. Cogwork sends one notification, only if a Workflow that is on selects the account. At the date the account is \"signed out\". Cogwork keeps the 90 days of the Cursor SDK. The rule applies to each Harness that reports an end date. The rule applies to Claude Code also.",
+    "reason": "NW-07: tell the person before a Run needs the thing. The key of a Cursor browser sign-in expires after 90 days, and the SDK gives the date [S]. t3code gives no early notice [S]. Change (2026-12-17): Each `result` of a turn has `credential_expires_at`, the time when the sign-in ends **[R][D]**. It comes with a turn, not with a check.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-15",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "afk",
+    "words": "For an account that is not installed or is signed out, and that a Workflow that is on selects: one notification, and one entry in \"Needs you\" for the account, not one for each Work item. The words: \"Claude · Work is signed out. 3 Workflows wait for it.\", with the action \"Sign in\". After the correction the entry goes, and the Runs start. A usage limit gives no message.",
+    "reason": "NW-04 and NW-07 left the words and the place to this ticket. t3code has no such message [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  },
+  {
+    "id": "HA-16",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Claude Code: an event during a turn (`rate_limit_event`), and a read at each check (`get_usage`). Codex: `account/rateLimits/read` and the notification `account/rateLimits/updated`. When a read fails, the limits are \"not known\", and nothing else stops. Each decoder of a read and of an event permits a field that it does not know. For Codex, a client keeps the windows of the limit `codex`, looks at `limitId`, and does not replace a known window with null.",
+    "reason": "The documented interface of each Harness [S]. The read of Claude Code is marked experimental [S]. NW-25: a fact that Cogwork cannot read is \"not known\", not \"false\". Change (2026-12-17): 33 of the 39 fields of the real Claude Code answer are not in the SDK types, and the event has two such fields **[R]**. The Codex notification has one snapshot, and it came with each field null on a different model provider **[R]**.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-17",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cursor: the dashboard address that t3code reads (`GetCurrentPeriodUsage`).",
+    "reason": "A1: a feature is in for each Harness on which t3code has it. The SDK reports no limits [S]. This is a **borrow** with no promise of the vendor.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-18",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The usage state is a value of an account and a model: has usage, no usage left until a time, or not known. Only the windows that apply to the model count. \"Not known\" counts as \"has usage\", which is the case of an account with an API key. A spend limit is a limit with no window.",
+    "reason": "Claude Code has a weekly window for one model family [S]. An account with an API key reports no limits on each Harness [S]. t3code `exhaustedUsageWindow` [S]. Change (2026-12-17): The Claude Enterprise account has no window. It has one spend limit at 100 %, and the read gives no reset time for it **[R]**. A full plan window does not stop a turn when extra usage or credits pay **[S][D]**.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-19",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"No usage left\" starts when a limit that applies to the model is at 100 %, nothing else pays for the turn, and the limit has a reset time in the future, or when a turn stops with the limit signal of the Harness. A spend limit is a limit with no window. A short rate limit that the Harness retries is not a usage limit. The limit signal of Claude Code is the `result` of the turn with `is_error` and status 429, with one of: a `rejected` event with no extra usage that pays, a text that starts with a value of `USAGE_LIMIT_ERROR_PREFIXES`, or `api_error: \"usage_limit_reached\"`. The event gives the reset time, in seconds. The limit signal of Cursor is a run that resolves with `status: \"error\"` and a usage limit `code`. The adapter needs `@cursor/sdk` 1.6.0 or later. The result of a run has no `isRetryable`.",
+    "reason": "The signals [S]: Claude Code `rate_limit_event` with `rejected`; Codex `usageLimitExceeded`; Cursor a code such as `PRO_USER_USAGE_LIMIT`. Each Harness retries a short limit itself [S][D]. Change (2026-12-17): The Claude Enterprise account has no window. It has one spend limit at 100 %, and the read gives no reset time for it **[R]**. A full plan window does not stop a turn when extra usage or credits pay **[S][D]**. Change (2026-12-17): The real stop gave the three together **[R]**. A `rejected` event alone does not end a turn, and it comes also when extra usage pays **[S]**. A status 429 alone is also the end of a gateway account after ten retries **[S]**. Change (2026-12-17): With 1.5.5 the code probably does not reach the caller for a local run **[I]**. The SDK gives one class to the usage limit codes and the rate limit codes, and t3code does the same **[S]**.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-20",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The state ends at the reset time, when a check reads usage, or when a turn completes. With no reset time, Cogwork does not keep the state: the next turn tries. \"No reset time\" means \"no reset time after the check that follows the stop\". Cogwork does not read a reset time from the text of an error. \"Until a time\" is the last reset time of the full limits.",
+    "reason": "NW-02: no timer for a wait that has no known end. A Cursor limit stop gives no reset time [S]. Change (2026-12-17): A limit stop gives a reset time on Claude Code **[R]**, sometimes on Codex, and never on Cursor **[S]**. The read gives one for a window of Codex and of Cursor. With no change, a Run on Cursor always ends as failed. The Codex text is in the local time of the process **[S]**.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-21",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The limit views copy t3code: the Limits view, `/usage-limits`, the stop message, and \"% used\" or \"% left\" (US-04, US-05, US-08, US-09).",
+    "reason": "R5.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "scenario"
+  }
+]

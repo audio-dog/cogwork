@@ -1,0 +1,410 @@
+[
+  {
+    "id": "RD-301",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ag-ui.ts` | 249 | Reworked | same | GC-45, TO-52, SS-58 | The file diff events and `structured-output.complete` go. Each of the 21 importers of `AgUiEvent` goes or changes.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-302",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`base-schemas.ts` | 47 | Reworked | same | PM-01, TO-02, DL-07 | `WorkspaceId` goes and `ProjectId` comes. `WorkflowNotificationId`, `SlackTeamId` and `SlackWriteKey` go with their importers.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-303",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`board.ts` | 142 | Reworked | same | SS-58, PM-39 | The `RunActivity` case of the fold goes. The Workspace maps become Project maps.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-304",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connection.ts` | 134 | Reworked | same | PM-01, GC-70 (inferred) | `danglingWorkspaces` names Projects. `ConnectionBindingId` loses its GitHub use: a Project selects no GitHub Connection.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-305",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution.ts` | 41 | Reworked | same | DL-08, DL-09 | The local contributions and the kinds `rules` and `subagent` go. The Plugin kinds stay.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-306",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination.ts` | 233 | Reworked | same | WM-39, WM-41, WM-46, DL-13, WM-01, PM-01 | The Lineage, Attempt, Handback and Park schemas go. `WorkItemRef`, `Claim`, `StackedOn` stay.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-307",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-event.ts` | 93 | Reworked | same | SS-58, SS-54, DL-08, PM-39 | The `RunActivity` event and `contributions` go. `ItemStartedOver` stays (DL-06).",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-308",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon.ts` | 239 | Reworked | same | SET-23, DL-08, PM-39 | The Control store picture loses its three lists of settings. `WorkspaceInfo` becomes the Project picture. The limits stay (WM-50).",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-309",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`data-folder.ts` | 77 | Reworked | same | DL-10, SS-11, GC-10, PM-13, SET-02, SET-12, PM-37, CS-18 | `cache.runPlans` goes. Seven locations come. See the schema table.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-310",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness.ts` | 270 | Reworked | same | SET-23, DL-03 | `HarnessEnablement`, `harnessEnabled`, `HarnessNotRegistered` and `policyProfiles` go. The catalog and readiness schemas stay.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-311",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 30 | Reworked | same | CS-05, WM-21, TO-50 | The package entry stays. The export lines of the three deleted files that it names go.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-312",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`issue-tracker.ts` | 21 | Kept | same | CS-05 (inferred) | `IssueTrackerError` serves the issue tracker port, which stays.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-313",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-skill.ts` | 17 | Reworked | same | AM-12 (inferred) | `McpSkill` is one MCP server in the list of a Workspace record. No production code reads the resolved list.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-314",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin.ts` | 98 | Reworked | same | AM-01, DL-08, DL-09 | `PluginMcpServerTools` and the field `tools` go. A Plugin keeps its MCP servers, Connections and skills.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-315",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`principal.ts` | 25 | Kept | same | CS-05 (inferred) | The RPC middleware and the local owner.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-316",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provenance.ts` | 22 | Kept | same | DL-09 (inferred) | The Plugin manifest uses `ProvenanceStamp`. Its use in the Run plan goes (WM-52).",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-317",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`resource-reference.ts` | 15 | Kept | same | CS-05 (inferred) | `ResourceSystem` serves the field `reads` of a Plugin MCP server. DL-08 leaves engine `resource-references.ts` open.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-318",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`rpc.ts` | 487 | Reworked | same | CS-05, SS-51 | 14 RPCs go, 26 change and 16 stay: see [the RPC contract](./rework-deletion-list-contracts-rpc.md). Three read calls of a thread come.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-319",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-plan.ts` | 294 | Reworked | same | WM-52, SP-04, SP-06, TO-52, DL-08, WM-24 | `RunPlan` and its plan parts go. The `RunPlanWorkContext*` schemas stay as the Work context.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-320",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run.ts` | 136 | Reworked | same | SS-58, CM-22, WM-41, WM-52, PM-01 | The Session schemas, `RunEvent`, `RunHistory`, `RunActivity` and `RunWatchItem` go. `RunStatus` gets the four ends.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-321",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scheduler-defaults.ts` | 21 | Reworked | same | SET-23, WM-50 | `defaultControlStore` loses the three lists of settings. The default limits stay.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-322",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`settings.ts` | 456 | Reworked | same | SET-01, SET-23, DL-08, DL-03 | Each schema of today goes, except `ModelOptionSelections`. The table of Setting definitions comes.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-323",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`work-item.ts` | 26 | Kept | same | CS-05 (inferred) | `WorkItem`, `Priority`, `workItemCandidates`.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-324",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-catalog.ts` | 187 | Reworked | same | WM-28, TO-02, WM-21, SP-04, WM-23, GC-17 | It becomes the Trigger catalog. The action entries, the two copies and the publish refusals go.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-325",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-diagnostic.ts` | 109 | Reworked | same | WM-22, WM-01, SP-04, SP-06, GC-17 | A Diagnostic gets two classes. The codes for Transitions, hand-offs, profiles and the setup rule go.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-326",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-edit.ts` | 361 | Deleted | — | WM-21 | The working copy and its edits go. A save sends the whole Workflow document.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-327",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-operation-result.ts` | 158 | Deleted | — | TO-50, TO-52, WM-01 | The `result` Tool and the result schema as JSON Schema (WM-34) replace it.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-328",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-readiness.ts` | 250 | Reworked | same | WM-22, GC-17, WM-01, AM-09 | The advisory `worktree-setup-undeclared` goes. The other advisories read the new Workflow document. `requires` stays.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-329",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-validation-catalog.ts` | 133 | Deleted | — | WM-21 | It checks the catalog entries and the models of Operations. The new validation is new code (WM-22).",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-330",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-validation.ts` | 475 | Deleted | — | WM-21, WM-01 | 16 rules on Operations, Transitions and hand-offs. The new Workflow document gets a new validation (WM-22).",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-331",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow.ts` | 370 | Reworked | same | WM-01, WM-20, TO-02, TO-06, WM-46, SP-04, DL-11 | The Operation, Transition, Question, action, Action plan, Park and notification schemas go. See the schema table.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-332",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace.ts` | 174 | Reworked | same | PM-39, PM-01, PM-05, GC-10, GC-31, GC-70 | It becomes the Project record. The required tracker, `worktrees.root` and `reapAfterMillis` go.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-333",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`schema-rejection-fixtures.ts` | 12 | Kept | same | CS-05 (inferred) | A test helper with no source file.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-334",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-fixtures.ts` | 149 | Deleted | — | WM-01, WM-21 (inferred) | It makes Operations and Transitions for the tests of the deleted files. Its source `workflow.ts` is Reworked.",
+    "reason": "Files of `packages/contracts/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

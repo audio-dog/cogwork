@@ -1,0 +1,447 @@
+[
+  {
+    "id": "SP-AB-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The row \"cogwork command\" does not show on a platform that does not support the install.",
+    "reason": "The prototype always shows it. | `settings/CliCommandSettingsRow.tsx:61`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A working \"Open\" for the Welcome page (SP-AB-14).",
+    "reason": "The button has no action. The Welcome page is not a part of this prototype. | `settings/SettingsPanels.tsx:2570-2580`; PS-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state of the command row must update when the link changes outside the app (a person removes the file, or a new version moves the app), at the latest when the page opens again.",
+    "reason": "Page state only. | Cogwork; ST-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A decision if the copy of the version shows a sign that it worked (a changed tooltip or a notice). t3code shows none, and the prototype shows none.",
+    "reason": "The prototype copies t3code. | `settings/AboutVersionTitle.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AB-27",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command row is \"cogwork command\", and the texts say \"Cogwork's CLI\" and `cogwork` (t3code: \"t3 command\", \"T3 Code's CLI\", `t3`).",
+    "reason": "ST-29. Product name.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AB-28",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Welcome page text is \"See your agents and import projects.\" t3code adds \", and set up your phone\".",
+    "reason": "Mobile is out of scope.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AB-29",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The row \"Version\" has no button for updates. Its description is always \"Current version of the application.\"",
+    "reason": "ST-14b is Later.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AB-30",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has no section \"Legal\".",
+    "reason": "The two rows are deferred (see \"Left out\").",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AB-31",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has three rows. It has no rows \"Organization\", \"Update track\" and \"Mobile app\".",
+    "reason": "ST-13 and RM-13 are out. ST-14b is Later.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q312",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does About keep the \"Welcome page\" row?\nYes. The row shows with the button \"Open\". SP-AB-26 makes the button work.",
+    "reason": "The maintainer accepted the prototype as a whole. Each question is in the table \"Accepted with the prototype\" of its catalog part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The grouping of the page\nOne section for each Project that has one archived thread or more, in the order of the Project list. A Project with no archived thread has no section.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:349-373` (archive) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of the Project picker\n\"All projects\" (SP-FR-72): the sections of all Projects. One Project: only the section of that Project. If it has no archived thread, the empty state shows (SP-AR-22).",
+    "reason": "same (archive) | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\nA folder icon (size 4, muted) and the name of the Project\nA heading of level 2, base size, semibold, at least 28 px high: the style of SP-FR-76. No description and no header action. The icon is hidden from a screen reader.",
+    "reason": "same (archive) | W; S for the icon: t3code shows the icon of the Project. | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One row for each archived thread\nTitle: the title of the thread\nThe rows of a section are in one bordered group, with a line between them. The row is not a link: a click on it does nothing.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:240-317` (archive) | W; S for the list: five fixture threads. | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of a thread row\n\"Archived {time} · Created {time}\", for example \"Archived 2 hours ago · Created 3 days ago\"\nThe two times are relative to now. In the prototype they are fixed words.",
+    "reason": "same (archive-data) | S: the build computes the times. | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The two buttons of a row\nAt the right of the row, with a gap of 2: \"Unarchive\" first, then \"Delete\". Always visible.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:32-47` (archive) | W | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Unarchive\"\nTooltip: \"Unarchive\". Aria label: \"Unarchive {thread title}\".\nA small outline icon button with an \"out of the archive box\" icon (size 3.5). The tooltip shows above it. A click unarchives the thread at once, with no confirmation and no undo.",
+    "reason": "same | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What \"Unarchive\" does on the page\nThe row goes from the list. When it was the last row of a section, the section goes. When no section is left, the empty state shows.",
+    "reason": "same | W; S for the effect: the build puts the thread back in the sidebar. | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Delete\"\nTooltip: \"Delete\". Aria label: \"Delete {thread title}\".\nA small outline icon button with a trash icon. The border and the icon have the destructive colour, with a light destructive background on hover. A click opens the delete dialog (SP-AR-13). It deletes nothing by itself.",
+    "reason": "same | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Context menu of a thread row\nA right-click on the row opens a menu with two items in one group.",
+    "reason": "`S/ArchivedThreadsPanel.tsx:214-238` (archive) | W | Serves: TH-17, TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Context menu item \"Unarchive\"\n\"Unarchive\"\nThe same action as SP-AR-7.",
+    "reason": "same | W | Serves: TH-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Context menu item \"Delete\"\n\"Delete\"\nIn the destructive style. The same action as SP-AR-9: it opens the delete dialog.",
+    "reason": "same | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialog\nAn alert dialog of the app. It always shows before a delete from this page.",
+    "reason": "`.repos/t3code/apps/web/src/hooks/useThreadActions.ts:1095-1112` (archive) | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Title\n\"Delete thread \"{thread title}\"?\"",
+    "reason": "same | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description\n\"This permanently clears conversation history for this thread.\"",
+    "reason": "same | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Checkbox \"Delete the worktree too?\"\n\"Delete the worktree too?\"\nIt shows only when the thread is the last thread of a worktree folder. Not checked when the dialog opens. A click on the text changes it. It is below the description, aligned to the start.",
+    "reason": "Cogwork (archive) | S: in the prototype the choice has no effect. The build deletes the worktree folder when it is checked. | Serves: GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Path below the checkbox text\nThe path of the worktree folder, for example \"worktrees/cogwork/control-store-drizzle\"\nA code font, very small, muted, one line, truncated.",
+    "reason": "Cogwork (archive) | W | Serves: GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AR-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nIt closes the dialog and deletes nothing. Escape does the same.",
+    "reason": "t3code (archive) | W | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Delete\"\n\"Delete\"\nDestructive. It deletes the thread and closes the dialog. The row goes from the list, as in SP-AR-8.",
+    "reason": "t3code (archive) | W; S for the effect: the build deletes the history of the thread. | Serves: TH-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AR-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialog for a thread that is not the last of a worktree folder\nThe dialog has no checkbox: only the title, the description and the two buttons.",
+    "reason": "Cogwork (archive) | W | Serves: GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-sp-ar-1-to-sp-ar-43.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

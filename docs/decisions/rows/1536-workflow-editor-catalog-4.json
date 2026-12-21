@@ -1,0 +1,422 @@
+[
+  {
+    "id": "WE-72",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The same card, with the placeholder \"Write the message\". The body of the document is the text of the message. It has no `@` menu, no chip in the text, and no row \"Uses\".",
+    "reason": "`variant-a-composer.tsx` | W | Serves: WM-04, WM-60",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-73",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The footer has two chips. \"Sends to {title of the thread}\" opens a list of the chat threads, each with its Project. \"New session\" is a switch: the message starts a new Session of the thread.",
+    "reason": "`variant-a-chips-place.tsx` | W | Serves: WM-20, WM-60",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-74",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The section \"When\" has only schedule Triggers (WE-36). No control changes the form of a Workflow that exists.",
+    "reason": "`variant-a-triggers.tsx` | W | Serves: WM-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-80",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The whole document is one text field that a person types in: the front matter and the instructions, in a monospace font, with a gutter of line numbers. A long line wraps, and its number stays at its first line.",
+    "reason": "`variant-b-text.tsx`, `variant-b-rows.tsx` | W | Serves: WE-D2, WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-81",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Light colour by simple rules: the fences, a key before its colon, a comment, a list dash, a heading, a code span. A code span that names a Cogwork Tool, a Skill or an MCP server has a tint for its kind.",
+    "reason": "`variant-b-syntax.ts`, `variant-b-paint.ts` | W | Serves: WE-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-82",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A line with a Diagnostic, or with the refusal of the decode, has a mark in the gutter and a wavy line below its text. The mark is different for \"stops\", \"advice\" and \"does not decode\". A hover gives the message.",
+    "reason": "`variant-b-rows.tsx`, `variant-b-problems.ts` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-83",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The status line below the text: the line and the column of the caret; \"Starts a Run\" or \"Sends a message\"; and \"Valid\", or the refusal with its line as a button that moves the caret there.",
+    "reason": "`variant-b-text.tsx` | W | Serves: WM-20, WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-84",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After a change of the chat agent, the gutter marks each line that the agent added or changed, and each place where it removed a line. \"Keep\" removes the marks.",
+    "reason": "`variant-b-rows.tsx`, `variant-b-lines.ts` | W | Serves: WM-70, WE-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-85",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "`@` in the instructions part opens the menu of WE-55. A choice puts the code span in the text, and an MCP server goes into `requires`.",
+    "reason": "`variant-b-menu.tsx`, `variant-b-completion.ts` | W | Serves: WE-D4, WM-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-86",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Tab and Shift+Tab change the indent of the line. Enter keeps the indent.",
+    "reason": "`variant-b-edits.ts` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-87",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A change in one view shows in the other immediately: the two views read one text. A chip writes one value and keeps the body, the comments and the order of the keys.",
+    "reason": "`document.ts` | W | Serves: WM-05, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-90",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The header: \"Chat agent\", and \"Open as a thread\".",
+    "reason": "`variant-c-conversation.tsx` | S | Serves: WE-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-91",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The composer is the card of the chat composer, with the placeholder \"Ask for a change\" and a send button. Enter sends. It has no model picker: the chat agent has its own settings.",
+    "reason": "`variant-c-conversation.tsx` | W | Serves: WE-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-92",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "While the conversation is empty, three or four requests show above the composer as quiet text, and a click sends one. They fit the open Workflow: \"Correct what stops this Workflow\", \"Use Codex for this\", \"Also start when a check fails\", \"Send it at 8:30\".",
+    "reason": "`variant-c-suggestions.ts` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-93",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A turn of the agent arrives in steps: one line of work (\"Read the Workflow\"), one row for the call of the `workflows` Tool, then one or two sentences that say what changed and why.",
+    "reason": "`variant-c-conversation-turn.tsx` | W | Serves: WM-70",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-94",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The row of the call: \"workflows · replace\", the name of the Workflow, and \"revision 1 → 2\". A person can open it to see the document that the agent sent.",
+    "reason": "`variant-c-conversation-turn.tsx` | W | Serves: WM-70, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WE-95",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Each change of the agent is a replace of the whole document, and it makes a new revision. The editor then shows the notice of WE-18, and the text view shows the marks of WE-84.",
+    "reason": "`provider.tsx`, `variant-c-agent.ts` | W | Serves: WM-70, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-96",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Correct what stops this Workflow\": the agent corrects each Diagnostic, and it says what it chose and why. Example: \"I changed the match to changes-requested, which is the nearest to rejected.\"",
+    "reason": "`variant-c-agent-diagnostics.ts` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-97",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A new Workflow has one default Trigger, empty instructions, and the switch off. The requests are three starting points: \"Triage each new issue\", \"Review each pull request that an agent opens\", \"Send me a summary each morning\". A click makes the agent write the whole document.",
+    "reason": "`variant-c-suggestions.ts`, `data.ts` | W | Serves: WM-04, WM-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-98",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When the message matches nothing that the script knows, the agent asks one short question and changes nothing.",
+    "reason": "`variant-c-agent.ts` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-100",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A create is a card in the timeline: the label \"New Workflow\", the name, and \"On\" or \"Off\" as it is now. Then the sentence of each Trigger, one line of the agent settings (\"Codex · In a worktree · cogwork\"), and the first lines of the instructions.",
+    "reason": "`chat-cards.tsx` | W | Serves: WM-70",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-101",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The card has \"Document\", which opens the whole text in the card, and \"Open in the editor\", which opens the Workflow in the editor.",
+    "reason": "`chat-cards.tsx`, `chat-document.tsx` | W | Serves: WM-70",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-102",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A replace is a card: the label \"Workflow changed\", the name, \"revision 1 → 2\", and the change as a line diff with a few lines of context. Its footer has the counts of added and removed lines, \"Undo\", and \"Open in the editor\".",
+    "reason": "`chat-cards.tsx`, `chat-diff.ts` | W | Serves: WM-70, WM-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WE-103",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When a Diagnostic stops the Workflow, the card has a warning in its footer: \"Stopped. No Run starts.\"",
+    "reason": "`chat-cards.tsx` | W | Serves: WM-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WE-104",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Turn on\", \"turn off\" and \"delete\" are one quiet line each (\"Turned on Security review\"), and they stay in view when the work of the turn folds. \"List\" and \"read\" are quiet lines that fold with the work.",
+    "reason": "`chat-quiet.tsx`, `layout-prototype-timeline-rows.ts` | W | Serves: WM-70",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-105",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The agent creates a Workflow off, and it turns a Workflow on only when the person asks. It needs no confirmation in Full access (TO-09). After a create that a Diagnostic stops, the agent reads the Workflow again, says the cause, and asks the person.",
+    "reason": "`chat-script.ts` | W | Serves: WM-21, WM-22, WM-70",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-106",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The details card of a chat thread has the section \"Workflows\" when a Workflow sends a message to the thread: the name and the sentence of its schedule. A click opens the Workflow in the editor.",
+    "reason": "`chat-details.tsx`, `layout-prototype-chrome-details.tsx` | W | Serves: WM-60, AU-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WE-107",
+    "ticket": 1536,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A message that a Trigger sent has the Workflow as its sender, in place of a person: \"Morning summary · Each weekday at 09:00\".",
+    "reason": "`chat-details.tsx`, `layout-prototype-messages-person.tsx` | W | Serves: WM-60, CM-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

@@ -1,0 +1,332 @@
+[
+  {
+    "id": "SP-GE-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Show usage consumed\". Description: \"Fill usage limit bars from 0% to 100% used instead of draining the remaining allowance.\"\nDefault off. Search words: \"usage limits bars direction used remaining quota percent\".",
+    "reason": "`display.usageLimitsShowUsed`: boolean. Default `false`. machine | `SP:1165` | W | Serves: US-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Time format\". Description: \"System default follows your browser or OS clock preference.\" Options: \"System default\", \"12-hour\", \"24-hour\". Aria label of the select: \"Timestamp format\"\nDefault \"System default\". Trigger width 10rem. Search words: \"timestamp clock locale system browser os 12 hour 24 hour\". The fixture can put the bad value `military` in the file: the page then shows the banner \"1 problem\" with the line \"`display.timestampFormat` Value not valid. …\" and the link \"Show the setting\" (SP-FR-144, SP-FR-141, SP-FR-142), the row shows the warning text (SP-FR-146), the select shows \"System default\", and the reset button shows (SP-FR-138). This is the start state of the fixture.",
+    "reason": "`display.timestampFormat`: `locale` | `12-hour` | `24-hour`. Default `locale`. machine | `SP:1239` | W | Serves: TL-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Background activity\"\nNo description. No action. The section has one row.",
+    "reason": "not a setting | Cogwork. t3code has the row on its Maintenance page. | W | Serves: AU-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Keep awake while agents work\". Description: \"Stop the computer from going to sleep while agents are working, and let it sleep once they finish. Closing a laptop lid still puts it to sleep.\"\nDefault on. The switch changes only the value. Search words: \"caffeinate sleep prevent stay awake power laptop lid inhibit\".",
+    "reason": "`background.keepAwakeWhileAgentsWork`: boolean. Default `true`. machine | `SP:2470` (`P:page-general-data.ts`) | S: the build must hold the computer awake while a Run works, and release it when no Run works. | Serves: AU-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Files\"\nNo description. No action. The section has one row on General. Frame row: SP-FR-124.",
+    "reason": "not a setting | Cogwork (`P:page-general-data.ts`, `P:page-general.tsx`) | W | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Settings file\"\nTitle: \"Settings file\". Description: the path of the file in a monospace font: \"settings.jsonc\"\nFrame row: SP-FR-126. The row is not a setting: it has no reset button and no problem text. The row id is `settings-file-machine`. The row stays active when the file does not parse, so a person can open the file to repair it. The settings search finds it by \"Settings file\" and by the search words \"settings.jsonc json open edit file\".",
+    "reason": "not a setting: the Settings file of the machine | Cogwork (`P:row.tsx` `SettingsFileRow`) | W | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-GE-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Open\" of the row\n\"Open\". Aria label: \"Open settings.jsonc\"\nOutline button, size `sm`. Frame row: SP-FR-129. A click shows only the notice SP-GE-34.",
+    "reason": "not a setting | Cogwork (`P:row.tsx`) | S: the build must open the real file in the editor of the person. | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-GE-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line of the row, when the file does not exist\n\"This file does not exist.\"\nFrame row: SP-FR-130. The status line shows below the path, and the button \"Open\" is disabled. The fixture always has the machine file, so no person saw this state on General. For the product, SP-FR-213 says that Cogwork makes the file and then opens it.",
+    "reason": "not a setting | Cogwork (`P:row.tsx`, `P:words.ts`) | S | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-GE-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Notice, at the right of the page heading\n\"Opened settings.jsonc\"\nFrame row: SP-FR-65. One line of muted 12px text. It fades in (200 ms) and goes after 4 seconds. It is an `output` element, so a screen reader reads it. A second click starts the 4 seconds again. A long text is cut with an ellipsis.",
+    "reason": "not a setting | Cogwork (`P:layout.tsx` `Notice`) | S: a fake effect. See SP-GE-32. | Serves: SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page header\nHeading: \"Threads\". Sentence: \"Applying settings for\". Picker: \"All projects\" or the name of a Project.\nThe header of the frame: SP-FR-64, SP-FR-67, SP-FR-68, SP-FR-70 to SP-FR-75. A selection changes each row to the values of that level, and it hides the section \"Snooze\" (SP-TH-37).",
+    "reason": "not a setting | `S/SettingsScopeSentence.tsx` (threads) | W | Serves: PJ-10, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting \"Model effort\" (no row of its own)\nTitle: \"Model effort\". Description in the definition: \"Effort of the default model for new threads.\" (shown nowhere). Values in a file: `low`, `medium`, `high`, `max` (labels \"Low\", \"Medium\", \"High\", \"Max\").\nThe control is the effort button of the row \"Model\" (SP-TH-14, SP-MP-23 to SP-MP-29). The title is the first part of the aria label of that button. The settings search has the result \"Model effort\" in \"Threads › New threads\": it jumps to the row \"Model\". The menu shows the levels of the Harness of the model, not the four values of the definition (SP-MP-27, SP-MP-37).",
+    "reason": "`threads.defaultModelEffort`, default `medium`, `machine+Project` | Cogwork (threads-data, search) | W | Serves: MO-07, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting \"Fallback model effort\" (no row of its own)\nTitle: \"Fallback model effort\". Description in the definition: \"Effort of the fallback model.\" (shown nowhere).\nAs SP-TH-119, for the row \"Fallback model\" (SP-TH-27). The search result is in \"Threads › Usage limits\". Read-only with a Project selected.",
+    "reason": "`threads.fallbackModelEffort`, default `medium`, `machine` | Cogwork (threads-data, search) | W | Serves: PJ-17, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting \"Text generation model effort\" (no row of its own)\nTitle: \"Text generation model effort\". Description in the definition: \"Effort of the text generation model.\" (shown nowhere).\nAs SP-TH-119, for the row \"Text generation model\" (SP-TH-69). The search result is in \"Threads › Text generation\".",
+    "reason": "`threads.textGenerationEffort`, default `low`, `machine+Project` | Cogwork (threads-data, search) | W | Serves: MO-11a, SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search result \"Keep threads with a PR\"\n\"Keep threads with a PR\", below it \"Threads › Auto-settle\"\nThe result jumps to the row \"Auto-settle inactive threads\" (SP-TH-61), not to its own row, because its own row hides when that switch is off.",
+    "reason": "not a setting | Cogwork (threads-data: `searchTargetId`) | W | Serves: TH-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line of a model row: the order of its texts\n\"{Harness} is turned off.\", then \"{file path} {message}\"\nThe status of the value shows first. Each problem text of the key shows after it, in the warning colour (SP-FR-86, SP-FR-95, SP-FR-146). It applies to \"Model\", \"Fallback model\" and \"Text generation model\".",
+    "reason": "not a setting | Cogwork (threads-rows, row) | W | Serves: MO-01, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The list when the page opens\nThe five default options\nThe lines show sorted by wake time for the clock of that moment, not in the order of the default list. For example, after 18:00 \"Today at 18:00\" is the last line, with \"Passed for today\".",
+    "reason": "as SP-TH-38 | (snooze: `defaultRows`) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A line keeps its place and its memory while a person edits\nEach line has an identity. A change of a field does not move the line and does not make its fields new. The line remembers its last duration and its last time (SP-TH-41) until the page content is made new. A removed line takes its memory with it.",
+    "reason": "not a setting: page state | (snooze: `key`, `KindMemory`) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-127",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The editor has no read-only state and no problem text\nThe row is not a definition row. When `settings.jsonc` does not parse, each other row of the page is read-only (SP-FR-116), but this editor still works, and its reset button still shows.",
+    "reason": "as SP-TH-38 | Cogwork (snooze) | S: see SP-TH-131. | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-128",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Scopes of each Setting definition of the page, as PF-04 and PF-05 decide: the Project file holds `threads.workspace` only. A Project file with a different key of this page gets the problem \"This file cannot hold this setting. The key is ignored.\" (SP-FR-134).",
+    "reason": "The prototype gives this problem only for `threads.permissions`. | PF-04, PF-05, SP-TH-102",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A model value in a Settings file that names a model the machine does not have (a model that is removed, a typing error). The row must show a state: a problem of the kind \"bad value\" (SP-FR-132), and a text in the trigger. See SP-MP-32.",
+    "reason": "The fixture has one such value, for a Harness that is off (SP-TH-15). | SP-FR-132",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-130",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The valid values of an effort key in a file. The definition permits `low`, `medium`, `high`, `max`. The menu shows the levels of the Harness of the model. The build must give one rule for a level that the Harness does not have (SP-MP-37).",
+    "reason": "Two lists in the prototype. | SP-TH-119",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-131",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Snooze options\" as a definition row: read-only with the tooltip of SP-FR-116 when `settings.jsonc` does not parse, a problem text at the row and in the banner for a bad list (SP-FR-144, SP-FR-146), and the reset rule of the frame (SP-FR-110: the reset shows when the key is in the file). The build decides which rule the reset uses: \"the key is in the file\" (the frame) or \"the list is not the default\" (the prototype and t3code).",
+    "reason": "The list is the state of the page, with no key. | SP-TH-38, SP-TH-94",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-audit-additions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,409 @@
+[
+  {
+    "id": "LP-240",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The plan card: \"Plan\" badge and title. Above 900 characters or 20 lines it folds (with a fade): \"Expand plan\", \"Collapse plan\". Menu \"Plan actions\": \"Copy to clipboard\", \"Download as markdown\", \"Save to workspace\" (a dialog). No Implement button (D6).",
+    "reason": "`chat/ProposedPlanCard.tsx` | W | Serves: PL-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-241",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An HTML render: a frame with no scripts, as high as its page. \"Open full screen\" opens a dialog with zoom from 50% to 200%.",
+    "reason": "`chat/HtmlRenderFrame.tsx`, `chat/HtmlRenderDialog.tsx` | W | Serves: BR-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-242",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The worktree setup card: the stages with their states, \"Setting up worktree…\", the last 4 output lines, \"Details\", \"Open terminal\", \"Work locally\", \"Cancel\". It folds to \"Worktree ready\" when ready.",
+    "reason": "`chat/WorktreeSetupCard.tsx` | W | Serves: GI-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-243",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Headings h1 to h4; bold (700), italic, strikethrough, inline code (0.85em); nested lists, a wider gutter for numbers of two or more digits, letters and roman numerals; task lists (\"Toggle task\"); a blockquote; a rule; footnotes (\"Back to reference {n}\").",
+    "reason": "`ChatMarkdown.tsx` | W | Serves: TL-6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-244",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Callouts: \"Note\", \"Tip\", \"Important\", \"Warning\", \"Caution\", and Claude's \"★ Insight\".",
+    "reason": "`ChatMarkdown.tsx` | W | Serves: TL-6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-245",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A code block: its title (`title=`) with a file icon, or its language. \"Copy code\" / \"Copied\", \"Wrap lines\" / \"Disable line wrap\", and \"Run in terminal\" for a shell fence after the reply ends. A Markdown fence has \"Show rendered markdown\" / \"Show markdown source\".",
+    "reason": "`chat/MarkdownCodeBlock.tsx` | W | Serves: TL-4, TE-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-246",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A table scrolls sideways. \"Copy table\" opens \"Copy as Markdown\", \"Copy as CSV\", \"Copy as HTML\", \"Copy for chat apps\", \"Copy as PNG\".",
+    "reason": "`chat/MarkdownTable.tsx`, `chat/tablePng.ts` | W | Serves: TL-6, SH-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-247",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A `<details>` section opens and closes (\"Details\" with no summary).",
+    "reason": "`chat/MarkdownDetails.tsx` | W | Serves: TL-6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-248",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Mermaid: \"Show diagram\" / \"Show code\", \"Expand diagram\", \"Unable to render diagram: {message}\" with \"Retry\" (renderer `pele`, as t3code). Math inline and in a block (KaTeX as MathML).",
+    "reason": "`chat/MermaidDiagram.tsx` | W | Serves: BR-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-249",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An image: at most 30rem, \"Preview {name}\", a lightbox with \"Previous media\" / \"Next media\" and zoom on click; \"Image unavailable\" when it fails.",
+    "reason": "`chat/ChatMarkdownMedia.tsx`, `chat/ExpandedImageDialog.tsx` | W | Serves: CO-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-250",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A link: the GitHub icon for github.com, else a globe; a dotted underline on hover; menu \"Open in system browser\", \"Copy Link\". A bare URL and `<…>` are links. A web link opens the system browser (A2).",
+    "reason": "`chat/MarkdownExternalLink.tsx` | W | Serves: TL-5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-251",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A file path is a chip on the text baseline; the punctuation after it is glued to it. A click opens the Files tab. Menu: \"Open in Cursor\", \"Reveal in Finder\", \"Copy relative path\", \"Copy full path\".",
+    "reason": "`chat/MarkdownFileLink.tsx`, `chat/markdownChipPunctuation.ts` | W | Serves: TL-5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-252",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A thread link is a chip with the title of the thread; an unknown one says \"Thread no longer available\".",
+    "reason": "`chat/MarkdownThreadLink.tsx` | W | Serves: TL-5, CO-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-253",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "`$skill` is a chip with a popover (\"Skill {name}\").",
+    "reason": "`chat/SkillInlineText.tsx` | W | Serves: CO-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-254",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Not in replies: links for a bare `#123` or a commit hash. t3code makes them only in a pull request description.",
+    "reason": "`ChatMarkdown.tsx` | — | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-255",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An approval in the work log: the kind (\"Command approval\", \"File change approval\", \"File read approval\", \"App permission approval\", \"App access approval\"), the detail in a monospace box (at most 160px, with the notes for a long text), the reason, \"Waiting for approval\", \"Decline\", \"Approve\", and \"More approval options\" (\"Cancel\", \"Always allow this session\"). After: one quiet line (\"Command approval · Approved\"). This replaces LP-136.",
+    "reason": "`chat/TimelinePendingApprovalRow.tsx`, `chat/ComposerPendingApprovalActions.tsx`, `chat/ApprovalText.tsx` | W | Serves: AQ-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-256",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Why am I being asked this?\" opens a popover with the cause.",
+    "reason": "`chat/TimelinePendingApprovalRow.tsx` | W | Serves: AQ-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-257",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Push hooks: \"Run this repository's push hooks?\" with \"Branch\", \"Hook file\", \"Configured hook\".",
+    "reason": "`chat/PushHooksApprovalDetails.tsx` | W | Serves: AQ-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-258",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A request whose agent process is gone: \"Provider process is gone. Interrupt or restart the run to respond.\" No buttons.",
+    "reason": "`chat/TimelinePendingApprovalRow.tsx` | W | Serves: AQ-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-259",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "While an approval waits, the placeholder is \"Send a message to decline and redirect the agent\" (\"Send feedback to decline this request\" on Claude). A send declines it, with the text as feedback, and steers.",
+    "reason": "`chat/ChatComposer.tsx` | W | Serves: AQ-10, AQ-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-260",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An approval of a subagent shows above the composer: \"Approval needed from {title}\", with the same buttons.",
+    "reason": "`chat/ChildThreadApprovals.tsx` | W | Serves: AQ-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-261",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A question is a drawer attached above the composer: its header, a fold (\"Show the question and its options\"), \"{i}/{n}\", \"Dismiss question without answering\", options with keys 1 to 9 and their descriptions and previews, checkboxes for more than one answer, an own answer, \"Previous\", \"Next question\", \"Submit answers\". The placeholder: \"Choose an option above\", \"Type your answer\", or \"Type your own answer, or leave this blank to use the selected option\". Built on the shadcn `Questionnaire`. This replaces LP-137.",
+    "reason": "`chat/ComposerPendingUserInputPanel.tsx` | W | Serves: AQ-04, AQ-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-262",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A request that arrives while the person types waits until they stop for 1.5 s.",
+    "reason": "`chat/composerTypingGuard.ts` | W | Serves: AQ-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-263",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A secret request: the label, \"Open {host}\", a password field with show and hide, \"Save securely\", \"Decline\", the privacy note. After: \"{label} · Saved securely and kept private\".",
+    "reason": "`chat/SecretRequestCard.tsx` | W | Serves: SE-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-264",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An MCP sign-in: \"Sign in to {server}\", \"The agent needs this sign-in to use the server. You'll finish it in your browser.\", \"Sign in\". After: \"Signed in to {server}\".",
+    "reason": "`chat/McpSignInCard.tsx` | W (no sign-in dialog) | Serves: AQ-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-265",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Glass alerts at the top of the timeline: the error (\"Show full error\", \"Dismiss error\"), and \"{Harness} is not set up on this Mac\" / \"is not signed in on this Mac\" with \"Set up {Harness}\".",
+    "reason": "`chat/ChatBannerLane.tsx`, `chat/ThreadErrorBanner.tsx`, `chat/ProviderStatusBanner.tsx` | W (\"Set up\" S) | Serves: TL-11, PS-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-266",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dock above the composer: each banner and the question drawer is an attachment, inset 1.375rem. They stack flush; one below another joins it with a square top; the last tucks 1rem under the card. Order: machine notices (\"environment\") first, then notices that need the person (\"attention\").",
+    "reason": "`chat/ComposerBanner.tsx`, `chat/ComposerBannerStack.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

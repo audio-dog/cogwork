@@ -1,0 +1,32 @@
+[
+  {
+    "id": "LP-293",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The details card: a glass card at the top right, 280px. The workspace, \"Open in Cursor\" with \"Choose editor\", the branch, the pull request, \"Changes\" (opens the Diff tab), Lineage, Side chats, Tasks, Usage limits, Context. A right-click opens \"Show in thread details\" with a check for each part, and \"Reset to default\". Tasks, Usage limits and Context are off by default, as in t3code. This replaces LP-139.",
+    "reason": "`chat/ThreadDetailsCard.tsx`, `chat/ThreadDetailsPanel.tsx` | W | Serves: TH-24, PL-04, MO-10, US-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-294",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lineage: \"Lineage · {n} running\", the parent, the forks, the subagents, \"Previous agents\" with \"{n} failed\", a Stop on a running subagent (\"Stop subagent {title}\"), \"Open subagents in panel\".",
+    "reason": "`chat/ThreadRelationshipsControl.tsx` | W | Serves: TH-42, SA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

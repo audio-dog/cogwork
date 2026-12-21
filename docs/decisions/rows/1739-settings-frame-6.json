@@ -1,0 +1,444 @@
+[
+  {
+    "id": "SP-FR-139",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "List of problems, one group for each file (the body of the banner)\nGroup heading: the name of the file (\"Settings file\", \"Project file\", \"Project settings\") and the path in the code font, small and muted\nFor each file with a problem: the heading, then its problems as small muted lines, and at the right the open button. The groups are 12 px apart. The order of the groups for a Project: the Settings file of the Project, the Project file, the machine Settings file. In one group the parse problem is first, then the keys in the order of the file.",
+    "reason": "Cogwork (problems: `ProblemFileGroups`) | W | Serves: SET-08, SET-24, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-140",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Line of a parse problem\nOne sentence group. No link.",
+    "reason": "Cogwork (problems: `ParseProblemLine`) | W | Serves: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-141",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Line of a key problem\n\"&lt;key&gt; &lt;Kind name&gt;. &lt;message&gt;\", for example \"worktrees.submodules Value not valid. \\\"all\\\" is not valid. Expected \\\"recursive\\\", \\\"top-level\\\", \\\"none\\\". The value is ignored.\"\nThe key is in the code font. The line wraps.",
+    "reason": "Cogwork (problems: `EntryProblemLine`) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-142",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Link \"Show the setting\" (link button, extra small)\n\"Show the setting\"\nAt the end of a key line, only when a Setting definition has the key (a bad value, a key that the file cannot hold). A click opens the page of the setting and jumps to its row. The page can be a different page (SP-FR-261).",
+    "reason": "Cogwork (problems) | W | Serves: SET-08, SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-143",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Open button of a file (outline icon button, small, a braces icon)\nAria label and tooltip (below): \"Open &lt;path&gt;\": \"Open settings.jsonc\", \"Open .cogwork/settings.jsonc\", \"Open projects/&lt;ProjectId&gt;/settings.jsonc\"\nAt the right of each file group. A click shows the notice \"Opened &lt;path&gt;\".",
+    "reason": "Cogwork (problems: `OpenSettingsFileButton`) | S: the build must open the file, at the line of the problem when it has one. | Serves: ST-32, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-146",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row status of a problem (warning text at the row)\n\"&lt;path&gt; &lt;message&gt;\", for example \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"\nIn the status place of the row, below the description and below a status of the value. One line for each problem, in the warning colour, with the path in the code font. Only a definition row shows it, and only for a file that the level of its page reads (SP-FR-136). A parse problem and an unknown key have no row, so they show only in the banner.",
+    "reason": "Cogwork (problems: `RowProblemStatus`) | W | Serves: SET-08, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-157",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu \"Files\"\nButton (an alarm icon): \"Files\" and the count of broken things. Label: \"Break a file\". Items: \"settings.jsonc does not parse\", \"settings.jsonc has bad values and an unknown key\", \"Project file of billing-api does not parse\", \"Project file of billing-api has bad values and an unknown key\"\nEach item puts a problem in a fixture file, or removes it. The bad machine entries: `display.timestampFormat: \"military\"` (bad value), `sidebar.projectSort: \"manual\"` (unknown key), `worktrees.cleanup.afterDays: \"30\"` (bad value). The bad entries of the Project file: `worktrees.submodules: \"all\"` (bad value), `worktrees.branchNamingMode` (unknown key), `worktrees.cleanup.onMerge` and `confirmations.threadDelete` (keys that the file cannot hold).",
+    "reason": "Cogwork (bar, data: `fixtureProblems`) | W, not product | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md"
+    ],
+    "proof": { "none": "not a product row: a prototype tool or fixture (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-158",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Popover \"What this decides\"\nTitle: \"Settings pages (#1739)\". \"The frame copies the Settings of t3code. ADR 0062 gives the behaviour.\" \"The three picks are made (2026-12-18): the t3code words, the problem banner on the page with the warning text at the row, and the badge and button for a custom worktree command.\" \"Projects: cogwork has a Project file, docs-site has none, billing-api has one with problems.\" \"Worktrees has the rows that a Project can override. General is for the machine only.\"\nNotes for the reviewer. It also lists the keys with no place on a page (SP-FR-56).",
+    "reason": "Cogwork (bar) | W, not product | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md"
+    ],
+    "proof": { "none": "not a product row: a prototype tool or fixture (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-159",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Link \"Exit\"\n\"Exit\"\nIt goes to the route `/`.",
+    "reason": "Cogwork (`prototype-switcher.tsx`) | W, not product | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md"
+    ],
+    "proof": { "none": "not a product row: a prototype tool or fixture (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-161",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Applying settings for",
+    "reason": "Sentence before the Project picker",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-162",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "All projects",
+    "reason": "The machine level in the picker",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-163",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project scope",
+    "reason": "Name of the picker in its aria label",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-164",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset to default",
+    "reason": "Tooltip of the reset, machine",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-165",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset to inherited value",
+    "reason": "Tooltip of the reset, Project",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-166",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset &lt;title&gt; to default",
+    "reason": "Aria label of the reset",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-167",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Restore machine defaults",
+    "reason": "Page action of General",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-168",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Saved on this machine. Select All projects to change it.",
+    "reason": "Tooltip of a read-only control: a Project cannot override",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-169",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Settings file",
+    "reason": "Name of the machine Settings file",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-170",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project file",
+    "reason": "Name of the Project file",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-171",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project settings",
+    "reason": "Name of the Settings file of the Project in the Data folder",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-172",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "&lt;path&gt; does not parse. Repair the file to change this setting.",
+    "reason": "Tooltip of a read-only control: the file does not parse",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-173",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Open &lt;path&gt;",
+    "reason": "Aria label and tooltip of an open button",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-174",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "This file does not exist.",
+    "reason": "Status of a file row with no file",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-175",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Opened &lt;path&gt;",
+    "reason": "Notice after \"Open\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-177",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "1 problem / &lt;n&gt; problems",
+    "reason": "Count of problems (the title of the banner)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-178",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The file does not parse (no place shows it) / Unknown key / Key not permitted in this file / Value not valid",
+    "reason": "Kind names",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-179",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "&lt;path&gt; does not parse (line &lt;n&gt;). With no line: (line ?)",
+    "reason": "Parse problem",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-180",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Cogwork uses the last values that it read, and does not write to the file until it is repaired.",
+    "reason": "Second sentence of a parse problem",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-181",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Show the setting",
+    "reason": "Link to the row",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-183",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `key`\nThe one name of the setting, with dots: `worktrees.cleanup.afterDays`. It is the key in each Settings file. The search matches it.",
+    "reason": "Cogwork: ADR 0062 (definitions) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-184",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `title`, `description`\nThe text of the row and of the search result.",
+    "reason": "Cogwork (definitions) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-185",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `descriptionByValue`, `statusByValue`\nOptional. A description or a status line for one value. The key of the map is the value as text.",
+    "reason": "Cogwork (definitions) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-186",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `ariaLabel`\nOptional. The name of the control for a screen reader, when the title is not sufficient.",
+    "reason": "Cogwork (definitions) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-187",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Setting definition: `control`\nOne of four kinds. `switch`. `select`: the options, each with a value, a label, an optional description and an optional icon, and an optional width of the trigger. `number`: the unit, the minimum, the maximum, the value when turned on. `text`: the placeholder. The kind also gives the rule for a valid value.",
+    "reason": "Cogwork (definitions: `SettingControl`) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  }
+]

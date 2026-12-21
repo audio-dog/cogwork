@@ -1,0 +1,163 @@
+[
+  {
+    "id": "CS-13",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Three places stay apart: `harness` (a session and its activity), `chat-queue` (HI-24), and `runs` (the life of a Run).",
+    "reason": "The comment from the Harness interaction grill.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-14",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "afk",
+    "words": "`coordination` does not import `runs`. A Claim names its holder as data. The link from a Work item to a thread is one record in `threads`, and no module reads it to decide.",
+    "reason": "CM-43.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-15",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Three modules decide when a Run starts: `work-item-state`, `scheduler` and `coordination`. Each other AFK module only observes or records.",
+    "reason": "NW-11.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-16",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`cogwork-tools` holds the Tool host, the MCP endpoint, each Cogwork Tool definition, and the one file that names `effect/ai`.",
+    "reason": "TO-12, TO-22.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-17",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread-store` is an engine module with its own `SqlClient` and `threads.db`. `sqlite` holds one schema convergence for the Control store, the Thread store and the telemetry store. `harness` gets the Thread store as a service. The Thread store has a second derived table, one row for each input, next to the table of the turns.",
+    "reason": "SS-11, SS-12. Only the diff is shared today; the apply loop is a copy in the CLI [source].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822989818"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-18",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The process record is one file at the root of the Data folder.",
+    "reason": "The next boot needs it (PO-35), so it is a record and not cache (DF-01, DF-04).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-19",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Skills that Cogwork ships are files in the engine package, in place of `operating-instructions/`. **The folder has one layout for the three Harness adapters (SK-02):** `.claude-plugin/plugin.json` with `{ \"name\": \"cogwork\", \"skills\": \"./.agents/skills\" }`, and `.agents/skills/<name>/SKILL.md`. **The build keeps the files as real files (SK-13).**",
+    "reason": "WM-23. Each Harness has a native option that does it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822350913"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-20",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Between packages: the `exports` field, the declared dependencies, and `turbo boundaries` in CI.",
+    "reason": "An import of a hidden path fails: `ERR_PACKAGE_PATH_NOT_EXPORTED` and `TS2307` [ran]. `turbo boundaries` reports 0 issues in `packages/` and `apps/`, and 37 in `configs/`, which the build corrects [ran, Turborepo 2.10.12].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-21",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Inside a package: `oxlint.config.ts` makes one `no-restricted-imports` rule for each module from the table of modules. What the table does not allow is refused.",
+    "reason": "`{ group: [\"../*/*\", \"!../git/*\", \"!../threads/*\"] }` in `overrides.files` refused the third module and permitted the two [ran, Oxlint 1.96.0]. **Official rules win** (ADR 0038, decision 5).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-22",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`import/no-cycle` is on.",
+    "reason": "0 reports today on the engine, `contracts`, the CLI and the desktop app [ran]. This changes decision 3 of ADR 0038.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-23",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The table applies to source files. A test file and a fixtures file are free inside their package. A source file never imports a fixtures file.",
+    "reason": "No source file imports one today [ran].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-24",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Knip runs in CI for unused files, exports and dependencies. The entry of the engine exports only what a host needs.",
+    "reason": "24 of its 60 exports have no importer outside the engine [ran]. t3code runs Knip in CI [source].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-30",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The root of `src/` is the list of what is left. A file in a module folder never imports a file at the root.",
+    "reason": "The maintainer.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CS-31",
+    "ticket": 1532,
+    "kind": "rule",
+    "system": "shared",
+    "words": "Code that stays moves when new code first needs it, in a pull request that only moves files. Code that stays and that no new code needs moves last.",
+    "reason": "New code needs the `Git` service and the Control store on its first day. **The structural fix is the ticket.** This changes one line of the ticket body.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": {
+      "none": "a rule for the order of build pull requests"
+    }
+  },
+  {
+    "id": "CS-32",
+    "ticket": 1532,
+    "kind": "rule",
+    "system": "shared",
+    "words": "The build ticket that replaces a system deletes all that goes with it in the same change.",
+    "reason": "The rule of the maintainer.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "proof": {
+      "none": "a rule for the scope of build tickets"
+    }
+  }
+]

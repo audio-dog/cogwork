@@ -1,0 +1,172 @@
+[
+  {
+    "id": "DC-01",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The script follows each row to the end: decided → in a spec → in a build ticket → in a merged pull request → a proof that passes on `main`. One report shows the first broken link of each row. A row is done only at the last link.",
+    "reason": "One table for the two aims. Two tables go apart.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-02",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The data files on `main` are the only place that holds the words of a decision. A spec and a build ticket name the ID. The script prints the row into them (the printed view). The template of `/to-spec` is not used for the two specs.",
+    "reason": "_Name the authority; derive the rest._ The agent that builds reads the words that the maintainer approved. A changed row shows each view that is out of date.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-03",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each feature lists the rows that bear on it. A build ticket gets the feature row and those rows. The script flags each row that no feature lists and that is not marked as a rule for each ticket.",
+    "reason": "A feature row says that a feature is in. It does not say what the feature does: 289 of 436 feature notes are empty. The behaviour is in the grill rows and the prototype rows.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-04",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A new statement in a spec is a new row, marked as an assumption, for the accept-or-reject pass of the maintainer. The prose of a spec explains and connects. It does not say \"must\".",
+    "reason": "If new statements go into prose, the prose is a second copy that can disagree with the rows.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "document"
+  },
+  {
+    "id": "DC-05",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A spec is a folder of files on `main`, one file for each area, and the maintainer reviews it as a pull request. One agent writes each area.",
+    "reason": "The index of the decisions is 69,000 characters, and an issue body holds 65,536. One area fits one session.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DC-06",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One agent for each ticket builds its rows from the base table and each later change, with links to the source comments. A second agent, which did not write the rows, checks them against those comments. The maintainer reviews only the rows in doubt. After the files are on `main`, a change to a decision is a pull request to the files.",
+    "reason": "No table shows the current decision: the current answer is the base row and 60 later comments. The maintainer cannot read 1,600 rows, and decided each one before.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "document"
+  },
+  {
+    "id": "DC-07",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each row names its proof: a Scenario (what a person sees in the window), a case of the Harness test set (what a Harness adapter must do), a test of a module (a rule inside one module), a structure check (a shape of the code, or a system that must be gone), a document (a text that must exist), or none, with a reason (a finding, a reason, or an answer of Later, Never or Out). The maintainer sees the list of \"none\" rows one time.",
+    "reason": "Not each decision is a thing that a person sees. A \"none\" row is the place where a decision can hide.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-08",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Acceptance lines are rows under their feature. Each line names its source: a grill row, a prototype row, or the behaviour of t3code. The Scenario of the feature checks each line. The maintainer reviews only the lines with no source, in the pass of DC-04.",
+    "reason": "291 features give about 700 lines. A line with a source repeats a thing that the maintainer accepted.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-09",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each spec holds a list of journeys as rows. An agent drafts the list and the maintainer edits it.",
+    "reason": "A proof for each feature does not show that the features work together. The list is the maintainer's definition of \"it works\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "document"
+  },
+  {
+    "id": "DC-10",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An agent starts a live run of each journey on each of the three real Harnesses when the last feature of the journey merges. The script knows that moment, because a journey lists its features. The rework is done when no row is open, each Scenario passes on `main`, and each journey passed live on each Harness.",
+    "reason": "A Scenario uses fake CLIs, so a green CI does not prove that the real Harness works. A break shows in the week that makes it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "DC-11",
+    "ticket": 1714,
+    "kind": "rule",
+    "system": "shared",
+    "words": "No real model call in CI, in a test suite, or in `pnpm scenarios`: these use the fake CLIs. An agent that builds can run a real model. A live run of a journey is an act of an agent, with its own command, on the sign-in of the person.",
+    "reason": "The maintainer stated it again in this session. It agrees with TS-24 to TS-26 of [Grill: the test set that each Harness must pass](https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DC-12",
+    "ticket": 1714,
+    "kind": "rule",
+    "system": "shared",
+    "words": "CI is the gate. A required job runs the script on each pull request: each row that the ticket serves must have its proof in the pull request or on `main`, and each acceptance line must be a step with its ID. CI runs `prove` on each new Scenario: it fails on the base and passes on the head. The report of the agent that builds is not used.",
+    "reason": "_Enforce at the mechanism, not by instructing the agent._ Today the gate of the implement Run is only in its instructions, and CI does not require a new Scenario.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DC-13",
+    "ticket": 1714,
+    "kind": "rule",
+    "system": "shared",
+    "words": "A fourth reviewer in the Run, with a clean context, gets the acceptance lines, the Scenario and one picture for each line. For each line it says if the check and the picture show the line.",
+    "reason": "`prove` shows that a Scenario depends on the change. It does not show that the Scenario tests the line.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "document"
+  },
+  {
+    "id": "DC-14",
+    "ticket": 1714,
+    "kind": "rule",
+    "system": "shared",
+    "words": "No agent drives the app for each pull request. The live runs of DC-10 do that.",
+    "reason": "One instance can be open at a time (port 9334), so Runs in parallel collide. A second Run for each pull request needs a new Workflow on an engine that the rework deletes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "document"
+  },
+  {
+    "id": "DC-15",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A prototype row of behaviour or of state needs an acceptance line that cites it. A prototype row of words or of layout needs a result from a picture compare: the Scenario of the built screen saves a picture in the same state as the prototype, the reviewer of DC-13 compares the two with the rows as its list, and it writes a result for each row.",
+    "reason": "One assertion for each of about 1,400 rows of words and layout breaks on each small change. A missed word costs little, and the behaviour rows get a hard check.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  },
+  {
+    "id": "DC-16",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A build ticket starts from the component of the prototype and connects it to real data, with judgement. It keeps the spacing, the layout and the features of the prototype. It uses the parts of `packages/ui` and does not make its own. The prototype branches merge into `main` as routes, and the deletion list removes each route when its screen is built.",
+    "reason": "The maintainer accepted the prototypes by sight. A screen that an agent writes again from 2,600 rows of prose is one more copy.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "DC-17",
+    "ticket": 1714,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each decision has an ID in one format, and an ID string is unique. The eleven tickets that have decisions with no ID get IDs. Where two rows have one string (`TE-01` to `TE-03` and more), the row with fewer citations gets a new ID and keeps the old string as data. \"Out (map)\" is an answer that the script knows.",
+    "reason": "The script cannot read a row with no ID, and cannot tell two rows with one ID apart.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
+    "proof": "module-test"
+  }
+]

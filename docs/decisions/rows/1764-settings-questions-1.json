@@ -1,0 +1,47 @@
+[
+  {
+    "id": "QG-1",
+    "ticket": 1764,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title. No other source has a text: a default and a machine value show nothing, and a value of the Project in the app shows its reset button. It is plain text, with no icon, no tooltip and no popover. Decision SP-D19.",
+    "reason": "The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source. The prototype has it on each row of the frame; a row that a page makes by hand needs it also (build row).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-2-sp-mp-71-to-sp-to-153.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "QG-2",
+    "ticket": 1764,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No \"Sign in\" button. The row stays in the group \"Needs sign-in\" with the text \"Sign in from a thread when an agent uses this server.\" Decision SP-D20.",
+    "reason": "The maintainer accepted the proposal. The sign-in is in the thread: the Harness asks, and the thread shows the card \"Sign in to {server}\" (AQ-09, LP-264). The sign-in of t3code on this page needs the MCP gateway, which is Later (MS-09). This replaces the answer of SP-Q320.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-2-sp-mp-71-to-sp-to-153.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "QG-3",
+    "ticket": 1764,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The words of t3code: \"Delete worktrees with deleted threads\", \"Delete inactive worktrees\", \"Worktree location\". The UI does not say \"worktree folder\". Decision SP-D21.",
+    "reason": "The maintainer: \"In the UI, I think we should just copy t3code's microcopy here.\" Rule R5 and LP-D4. **Worktree folder** (GC-07) stays the term of the glossary and of the documents; the name of the setting in GC-30 is not the text of its row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-2-sp-mp-71-to-sp-to-153.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

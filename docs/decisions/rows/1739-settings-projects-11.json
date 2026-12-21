@@ -1,0 +1,227 @@
+[
+  {
+    "id": "SP-PR-266",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The limits of PF-18. 50 actions in a list: \"Add action\" and the import at the limit need a disabled state or an error. 4,096 characters for a command: the field \"Command\" of the editor, an action of the Project file, and each worktree layout command. 512 characters for a path: the icon path of the Project file. 1 MiB for the Project file: a larger file is a problem of the file. 10 minutes for the create command. A command gets the environment variables of t3code with the prefix `COGWORK_`.",
+    "reason": "The prototype has no limit. | PF-18, `.repos/t3code/packages/contracts/src/t3ProjectFile.ts:12-14`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-267",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After a pull changes the Project file, the open page changes with no notice and no restart (PF-14): \"Workspace\" and the ignore switches show the new value of the file, the import menu lists each new action, a command whose text changed shows \"Needs approval\", the section \"Worktree layout\" shows or hides, and the icon follows. No toast. An imported action does not change (PF-09).",
+    "reason": "Fixtures that do not change. | PF-09, PF-14, SP-FR-207",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-268",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The rule for \"the Project file cannot hold this key\" is the rule of PF-04 and PF-05. The file can hold only: the default mode (\"Workspace\"), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the offered actions, and the two worktree layout commands. Each other key gets the row SP-PR-88 and the problem SP-FR-134, also \"Model\" (it selects a model) and the cleanup override of a Project (PF-06).",
+    "reason": "The prototype refuses only a machine-only key and a key with the mark `projectFileCannotHold` (SP-FR-190; \"Permissions\" is one). It accepts each other key that a Project can override. | PF-04, PF-05, PF-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-269",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A setup action and a custom worktree command do not run when an agent below Full access causes the worktree (PF-13). No text of the page says this: the build decides if the row \"Run automatically on worktree creation\" or the section text does.",
+    "reason": "No agent in the prototype. | PF-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-270",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Work item that waits for the create command (PF-15) shows in \"Needs you\" with a reason that names the command. It continues when the person approves the command, in this section or in the prompt. A link from \"Needs you\" opens Settings at the row \"Create command\" of that Project (the jump of SP-FR-58, target `project-worktree-layout-create`, with the Project selected).",
+    "reason": "No Work item in the prototype. | PF-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-271",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A Project whose folder is missing stays in the Project picker and on this page (PM-09). The row \"Project folder\" (SP-PR-121) shows the problem, and a control lets the person select the new folder. The ProjectId, the settings and the threads stay.",
+    "reason": "No such fixture: only a Repository row has \"Missing\". | PM-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-272",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Two Projects can hold the same Repository (PM-07). Each Project lists it, and each Project has its own ignore value for it.",
+    "reason": "No such fixture. | PM-07, PF-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-273",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The page shows a change that does not come from the page: an agent with the `projects` Tool (rename, a change, a remove: Full access, PM-35), the `settings` Tool (SP-PR-213), or the chat sidebar. A text field that a person is editing keeps the draft (the rule of SP-FR-208).",
+    "reason": "No Tool in the prototype. | PM-35, AM-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-274",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Add folder\" refuses, with a text: a folder that is in the list already (the prototype replaces the row with no sign), a folder that is not on the disk, and a path at the limit of 128. An External folder is stored for the machine, not in the Project file (PM-19).",
+    "reason": "The prototype checks the form of the path only. | PM-18, PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-275",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The search and the Repositories: the build decides if each Repository of each Project is a search result (SP-PR-255), and it selects the Project that the result needs (SP-FR-223).",
+    "reason": "The index comes from the fixture definitions. | SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-276",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The words of the page are \"Approve\" and \"Revoke\", with the badges \"Approved\" and \"Needs approval\", and the prompt button \"Approve and continue\" (SP-D17). \"On\" in PF-11 to PF-15 is the same state as \"Approved\".",
+    "reason": "SP-D17. The glossary term \"approval request\" is a different thing (an agent asks the person): a spec must not mix the two. Change (2026-12-18): SP-D17. The words of a decision table are not the words of the UI.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-277",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title. No other source has a text: a default and a machine value show nothing, and a value of the Project in the app shows its reset button. It is plain text, with no icon, no tooltip and no popover. Decision SP-D19.",
+    "reason": "SP-D1 removed the mark for the source. SP-FR-256 has the open consequence. Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-278",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The last good values stay, for each thing the file holds: the settings keys, the actions that it offers, the icon path and the two commands. The banner says so. The row of the section \"Actions\" changes its words to those of the banner: it does not say \"ignored\". An approval of a command stays for the last good text.",
+    "reason": "A Project file that does not parse: are its actions, its icon and its commands ignored (the words of SP-PR-86, from t3code), or do the last good values stay in use (SET-24, SP-FR-131, SP-FR-251)? The words of SP-PR-86 and the banner line \"Cogwork uses the last values that it read\" say opposite things on one page. Change (2026-12-18): PF-16: a file that does not parse follows SET-24. The t3code words describe t3code, which drops the full file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-279",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. When a Workflow lists the Project, the confirmation has one more line with the count and the names of those Workflows.",
+    "reason": "Does the confirmation of \"Remove project\" say that the Project goes out of each Workflow that lists it (PM-12)? Change (2026-12-18): PM-12. A person must see what a removal changes before it occurs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-280",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. For a Project with no Repository (PM-21), and for a Project folder that is inside a Repository and is not its root (PM-10), the option \"New worktree\" of the row \"Workspace\" is disabled, with the reason as its description.",
+    "reason": "A Project folder that is inside a Repository and is not its root gets no worktree (PM-10), and a Project with no Repository has no worktree (PM-21). Does the row \"Workspace\" or the section \"Repositories\" say this? Change (2026-12-18): PM-10, PM-21. A control that cannot work says why.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

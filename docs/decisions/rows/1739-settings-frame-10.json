@@ -1,0 +1,158 @@
+[
+  {
+    "id": "SP-FR-264",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project file changes below the open page: a Git checkout or a pull changes it, makes it, or removes it. The rows that take a value from it change, the row \"Project file\" changes between \"Open\" and \"This file does not exist.\", and the banner changes. The same for a Settings file that a person deletes or makes while the page is open.",
+    "reason": "The prototype has no file. Only the menu \"Files\" of the prototype bar changes a file. | #1738 (the watch: a deleted file, a new file, a checkout and a pull of Git)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-265",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A setting that is only in the file (a definition with the mark \"no row on a Settings page\"). It has no row, and the search gives no result for it. A problem of its key shows in the banner with its kind and with no link \"Show the setting\". The build must state if \"Restore machine defaults\" removes such a key.",
+    "reason": "Each definition of the prototype has a row. | ADR 0062, \"One table of Setting definitions\", \"Consequences\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-266",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A key with an identity, with real things. A new thing (a Harness account, an MCP server, a Repository) gives a new definition, a new row and a new search result while the page is open. For a key whose thing does not exist now (an account that a person removed), the build must state if it is the problem \"Unknown key\" or no problem. The key `repository.<path>.ignored` has three parts: the first dot and the last dot divide them, so the path can have \".\" and \"/\".",
+    "reason": "The prototype makes the definitions one time from its fixture lists. A repository that a person adds there has no definition. | ADR 0062; #1738 (\"The points from the grill of the Project file\", \"Facts for the build\")",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-267",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The line of a problem of a key. In the prototype only a parse problem has a line. When the daemon gives the line of a bad value, of an unknown key or of a key that the file cannot hold, the banner shows it and \"Open\" goes to it (SP-FR-211).",
+    "reason": "The fixtures have no text of a file, so a key has no line. | ADR 0062 (\"shows the error with its line\"); #1738 (the problem comes back as data)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-268",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A setting whose value is a list. The Project actions are a setting, a list (ADR 0069). The frame has no control kind, no rule for a valid value and no text for a value of a list. The build must make them: the reset removes the full list, a higher source replaces the full list (nothing merges by item), and one item that is not valid makes the full value a bad value, or the build states a different rule.",
+    "reason": "The prototype holds the Project actions in local state of the Projects page. | ADR 0069; ADR 0062, \"The order of the sources\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-269",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The banner also shows the problems of `keybindings.jsonc`: a file that does not parse, and a rule that is not valid (SP-KB-209, SP-KB-221). The frame needs a fourth file in its model of a problem: a name for the file in the table of words (the set has none), the pages whose banner has it, and an \"Open\" for it.",
+    "reason": "The frame of the prototype knows three files. The Keybindings page holds its rules in local state. | ADR 0062, \"App commands and keybindings\"; `settings-pages-catalog-keybindings-build.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-270",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state when the daemon does not answer (it stopped, or it starts again). The pages read and write through the daemon, so each control needs a state for this: read-only with a reason, or an error in the place of the page.",
+    "reason": "The prototype has no daemon. | Cogwork; t3code has \"Reconnect … to change its settings\" for a remote environment only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-271",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A test that fails when a search result has a target id that no row of its page has. In the prototype a row of the page layout (`customTargets`) is a hand-written id, and a jump to an id with no element does nothing.",
+    "reason": "No check exists. | Cogwork (pages, layout: `scrollToSettingsTarget`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-272",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A way to change the width of the sidebar with the keyboard, or a decision that there is none. The resize handle is not in the tab order.",
+    "reason": "The prototype uses the handle of the chat sidebar with no change. | `sidebar-resize.tsx` (`tabIndex={-1}`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-273",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A limit for the banner when a file has many problems: a maximum height with a scroll, or a fold after some lines. In the prototype the banner grows with each problem and pushes the page down.",
+    "reason": "The fixtures have at most 9 problems for one level. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-274",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A write that the daemon refuses because the value fails its schema. The failure comes back as data, with the reason. The row shows the reason and goes back to the value of the file (SP-FR-214). A text control with a rule (SP-FR-225) is the usual cause.",
+    "reason": "No control of the prototype can send a bad value. | ADR 0062 (\"A value that fails its schema comes back as data\")",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-275",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dated notes for ADR 0062 from this prototype: no mark for the source and no chain view (SP-D1), \"Reset to inherited value\" (SP-D15), and the `.jsonc` names (#1738). The section \"Search, reset, and the mark for the source\" of the ADR still says the opposite.",
+    "reason": "A catalog does not change an ADR. | SP-D1, SP-D15; #1738",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  }
+]

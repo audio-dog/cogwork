@@ -16,10 +16,10 @@ Paths are relative to `apps/desktop/src/renderer/src/`. The numbers are those of
 
 ## The routes
 
-| File                            | Lines | Address               | Screens                                                                                              | Search params                                                                        |
-| ------------------------------- | ----- | --------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `routes/layout-prototype.tsx`   | 64    | `/layout-prototype`   | The app shell and the thread list; the open thread; the runs in the main layout; the workflow editor | `surface`, `layout`, `editor`, `workflow`, `state`, `thread`, `notices`, `toolCalls` |
-| `routes/settings-prototype.tsx` | 29    | `/settings-prototype` | The 13 Settings pages and their frame                                                                | `page`, `project`, `jump`, `problems`                                                |
+| File                            | Lines | Address               | Screens                                                                                              | Search params                                                                                             |
+| ------------------------------- | ----- | --------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `routes/layout-prototype.tsx`   | 72    | `/layout-prototype`   | The app shell and the thread list; the open thread; the runs in the main layout; the workflow editor | `surface`, `layout`, `editor`, `workflow`, `state`, `thread`, `notices`, `toolCalls`, `needsYou`, `cause` |
+| `routes/settings-prototype.tsx` | 29    | `/settings-prototype` | The 13 Settings pages and their frame                                                                | `page`, `project`, `jump`, `problems`                                                                     |
 
 The nav of the product has one link to a prototype: "Chat home (prototype)" in `components/nav-sidebar.tsx`. That file is Deleted (CS-07), and the link goes with it or with the route, whichever is first. `router.tsx` has two calls for the prototypes (`initialEntriesWithPrototype`, `keepPrototypePlaceInHash`); they go with the last route.
 
@@ -35,6 +35,7 @@ The nav of the product has one link to a prototype: "Chat home (prototype)" in `
 | `store/layout-prototype-notices.ts`            | 52    | The open thread                                                                  |
 | `store/layout-prototype-requests.ts`           | 73    | The open thread                                                                  |
 | `store/layout-prototype-runs.ts`               | 23    | The Runs in the main layout                                                      |
+| `store/layout-prototype-needs-you.ts`          | 21    | The Runs in the main layout                                                      |
 | `store/layout-prototype-tool-cards.ts`         | 22    | The open thread                                                                  |
 | `store/layout-prototype-work-log.ts`           | 28    | The open thread                                                                  |
 | `store/layout-prototype.ts`                    | 45    | The app shell and the thread list                                                |
@@ -56,6 +57,7 @@ The nav of the product has one link to a prototype: "Chat home (prototype)" in `
 | `layout-prototype.css`, `layout-prototype-{bar,context,data,frame,motion,parts,provider,shell}.*`, `layout-prototype-project-*`, `layout-prototype-sidebar*`, `layout-prototype-thread-*` | 19    | 3,494  | The app shell and the thread list                                |
 | `layout-prototype-{chat,chrome,composer,markdown,messages,notices,requests,timeline,tool-cards,work-log}*`, `layout-prototype-pending.ts`                                                 | 72    | 14,905 | The open thread                                                  |
 | `layout-prototype-runs-*`                                                                                                                                                                 | 9     | 1,183  | The Runs in the main layout                                      |
+| `layout-prototype-needs-you*`                                                                                                                                                             | 8     | 1,113  | The Runs in the main layout                                      |
 | `workflow-editor-prototype.tsx`, `workflow-editor-prototype-{bar,catalog,context,data,list,provider}.*`, `workflow-editor-prototype-{chat,document,import}*`                              | 29    | 4,582  | The Workflow editor                                              |
 | `workflow-editor-prototype-variant-d*`                                                                                                                                                    | 2     | 171    | The Workflow editor, variant D (accepted)                        |
 | `workflow-editor-prototype-variant-a*`                                                                                                                                                    | 24    | 3,682  | The Workflow editor, variant A (rejected)                        |
@@ -80,5 +82,6 @@ The nav of the product has one link to a prototype: "Chat home (prototype)" in `
 
 - The Workflow editor is variant D. Variant D uses files of the variants A, B and C, and of the group with no variant. The first build ticket of the Workflow editor deletes what variant D does not use.
 - The Workflows and the Runs in the main layout are layout D of `/layout-prototype`. The layouts A, B and C are in `layout-prototype-runs-variant-{a,b,c}.tsx`; the first build ticket of the app shell deletes them.
+- `layout-prototype-needs-you*`, `store/layout-prototype-needs-you.ts` and `prototype-states-needs-you.scenario.mjs` are the prototype of a Park and a shared problem in "Needs you" (WR-Q13 of [#1767](https://github.com/audio-dog/cogwork/issues/1767)), added on 2026-12-21. It has three variants behind the search param `needsYou`, and the maintainer did not choose one yet. With no `needsYou` param, layout D is as the maintainer accepted it. The numbers of its rows are those of 2026-12-21.
 - `settings-prototype-page-keybindings-hotkeys.test.tsx` is the one test file. It proves how the prototype uses TanStack Hotkeys (SP-D3). The build ticket of the Keybindings page moves it with the code that it tests.
 - [The list of components that do not use a part of `packages/ui`](./prototype-ui-parts-list.md) names, for each of these components, what the build ticket changes to a part.

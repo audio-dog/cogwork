@@ -1,0 +1,438 @@
+[
+  {
+    "id": "LP-211",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A command opens to `$` and the highlighted command, the output (at most 320px, \"No output.\"), and `exit {code}` in red when it failed.",
+    "reason": "`chat/CommandOutputPanel.tsx`, `chat/ShellCommandBlock.tsx` | W | Serves: SH-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-212",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A file read opens to its line range and a \"File contents\" panel.",
+    "reason": "`chat/FileReadResult.tsx` | W | Serves: TL-8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-213",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A search opens to the matches, grouped by file, with counts and highlights.",
+    "reason": "`chat/FileSearchResults.tsx` | W | Serves: TL-8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-214",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An edit shows `+{n} -{m}` (\"{n} additions, {m} deletions\") and \"Open diff\", which opens the Diff tab.",
+    "reason": "`chat/V2ItemInspector.tsx` | W | Serves: DI-11, DI-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-215",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A web search opens to its results as links.",
+    "reason": "`chat/V2ItemInspector.tsx` | W | Serves: TL-8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-216",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The images that the agent read show as a strip of thumbnails below the group.",
+    "reason": "`chat/TimelineWorkGroupRows.tsx` | W (no gallery) | Serves: TL-8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-217",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The work of a completed turn folds into one line: \"Worked for 2m 10s\", a chevron, the time on hover. The final reply, a plan, an HTML render, compaction and lifecycle lines, and a request that waits stay in view.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TL-1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-218",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A turn that the person stopped: \"You stopped after 41s\", with its fold open.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TL-1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-219",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A turn that waits for an answer of the person has not ended, so it does not fold.",
+    "reason": "Cogwork reading of t3code | W | Serves: AQ-01, AQ-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-220",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A steer cuts off the reply before it: a bordered box \"Attempt 1 · Cut off by a steer\", which opens.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TC-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-221",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Compaction: \"Compacting context\" with a shimmer, then \"Context compacted 182K → 24K tokens\", centred between rules.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TC-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-222",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Lifecycle lines, centred between rules: \"Run interrupted\" and its cause, with \"Retry\"; a model switch (\"Switched to Opus 5 · From Sonnet 5.5\"); a Harness switch (\"Continued on Claude · Portable handoff from Codex\").",
+    "reason": "`chat/V2LifecycleRow.tsx` | W | Serves: TL-7, SH-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-223",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Subagents: \"{n} subagents\", a status summary, stacked avatars (+N), the time. Open: one row for each, with its status, its summary, and Stop while it runs. One subagent is a single row.",
+    "reason": "`chat/TimelineV2EventRow.tsx` | W | Serves: SA-01, SA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-224",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The setting for tool calls: \"Show all\", \"Hide successful\", \"Hide all\", \"Zen\". Zen hides the groups and the folds, and shows the live reply as the preview line of the working row.",
+    "reason": "`chat/MessagesTimeline.logic.ts` | W (control in the prototype bar; Settings later) | Serves: SH-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-225",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The minimap at the left edge. It shows from 2 turns, and stays in view while the side gutter is 48px or more (always, with the 3rem lane). Its box is the full chat column, so its marks centre on the window. One mark for each turn; the marks in view are brighter; a fisheye grows the marks near the pointer. Hover: a preview with the line of the person and up to 3 lines of the reply. Click, Enter or Space jumps to the turn (\"Jump to message: {text}\"). \"Previous turn\" and \"Next turn\"; arrow keys, Home, End, Escape; the wheel scrolls the timeline.",
+    "reason": "`chat/TimelineMinimap.tsx`, `MessagesTimeline.logic.ts` | W | Serves: TH-32",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-226",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Find in thread, ⌘F or the title menu: a bar at the top right, \"Find in thread\", \"{i}/{n}\" (red \"0/0\" with no match), \"Previous match\", \"Next match\", \"Close find\", Enter and Shift+Enter, Escape. It searches the real text, paints the matches with the CSS Custom Highlight API, counts the matches in closed folds and opens a fold to show one. Find stays with its thread.",
+    "reason": "`chat/ThreadFindBar.tsx`, `chat/useThreadFind*.ts` | W | Serves: SH-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-folds-and-navigation.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-227",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A bubble at the right, at most 80% of the lane, 16px corners. Messages that follow each other group: tighter corners and 4px between them. A Trigger message does not group.",
+    "reason": "`chat/TimelineUserMessageRow.tsx` | W | Serves: TL-9",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-228",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The text is Markdown. A body of 22rem or more folds to 176px with a fade: \"Show full message\", \"Show less\".",
+    "reason": "`chat/TimelineUserMessageRow.tsx`, `chat/useTallEnoughToFold.ts` | W | Serves: TL-9",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-229",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A steer has a mark above it: \"Steer\", or \"Steer · waiting to be read\" until the agent reads it. A steer after a steer has no mark.",
+    "reason": "`chat/TimelineUserMessageRow.tsx` | W | Serves: TC-03, HI-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-230",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Edit from here\" (disabled while the thread works) opens \"Edit from here?\" with \"Revert files too\", \"Revert and keep changes\", \"Cancel\".",
+    "reason": "`chat/ChatOverlayHosts.tsx` | S (puts the text in the composer) | Serves: CO-23, DI-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-231",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Copy message\" and the time, on hover (always on a touch screen). The time has a tooltip with the full date (\"5:02 PM, 14th December 2026\").",
+    "reason": "`chat/MessageCopyButton.tsx`, `chat/TimelineRowParts.tsx` | W | Serves: SH-07, TL-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-232",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Attachments: images above the bubble (one at 192px high, more in two columns), which open a preview; a pasted text as a \"Pasted text\" row with a preview.",
+    "reason": "`chat/TimelineUserMessageRow.tsx` | W (no file names: see part 30) | Serves: CO-03, CO-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-233",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Context chips in the bubble: file, thread, skill, pull request, each with an icon and a tooltip.",
+    "reason": "`chat/UserMessageContextChips.tsx` | W | Serves: CO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-234",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A message of a Trigger folds: a calendar icon, \"Automation\" and its first line. It opens to the full text (at most 384px) and \"Open automation\". This replaces LP-132.",
+    "reason": "`chat/TimelineUserMessageRow.tsx` | W | Serves: AU-03, CM-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-235",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A reply streams one block at a time. A new paragraph or code block fades in over 600 ms; no fade with reduced motion. No cursor.",
+    "reason": "`ChatMarkdown.tsx`, `chat/markdownStreamBlocks.ts` | W | Serves: TC-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-236",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Below the last reply of a turn, on hover (200 ms): \"Copy message\", \"Fork from this response\", \"Reply to this response\", the time.",
+    "reason": "`chat/TimelineAssistantRows.tsx` | W (fork opens a fork) | Serves: TH-28, CO-28, SH-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-237",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An empty reply: \"(empty response)\". A reply that stopped: an \"interrupted\" badge.",
+    "reason": "`chat/TimelineAssistantRows.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-238",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A message that the agent sends before its turn ends is its own reply row, with no actions and no time.",
+    "reason": "`chat/TimelineAssistantRows.tsx` | W | Serves: TL-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-239",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Selected text in a reply gets a toolbar (\"Selection actions\"): \"Cite\" and \"Ask in side chat\".",
+    "reason": "`chat/AssistantSelectionToolbar.tsx` | W (side chat opens the Linked tab) | Serves: CO-13, TH-37",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

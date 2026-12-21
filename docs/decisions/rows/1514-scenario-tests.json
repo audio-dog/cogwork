@@ -1,0 +1,149 @@
+[
+  {
+    "id": "SN-01",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Scenario starts the built desktop app on a new Data folder, drives its window, and `pnpm scenarios:prove` proves a change.**\n\n| Command | What it does |\n| --- | --- |\n| `pnpm scenarios` | Builds `apps/desktop`, then runs each `packages/scenarios/src/*.scenario.mjs` with Playwright, one at a time. |\n| `pnpm scenarios:prove <file> --base <commit> [--head HEAD]` | Runs one Scenario on the app of each commit. Exit 0 only when it fails on the base and passes on the head. |\n| The `scenarios` check | Runs `pnpm scenarios` on each pull request. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SN-02",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One instance for each Scenario, in `/tmp/cogwork-scenario-XXXXXX/`:\n\n| Part | Value |\n| --- | --- |\n| `COGWORK_HOME` | `data/`: its own single-instance lock, daemon, socket, and Control store |\n| `HOME` | `home/`, empty: no `~/.agents`, no `gh` login, no Harness login |\n| `PATH` | `bin/` with `claude`, `codex`, `agent` (the fake CLIs of the Harness packages), then the system folders |",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SN-03",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Playwright's `_electron` API, not t3code's `e2e` runner.**",
+    "reason": "t3code's Scenarios drive a web app in a browser, and its docs say they cannot cover the desktop shell (read in docs, `15_testing.md`). Cogwork has only the Electron app. Playwright supports Electron 21 and later (read in docs). Ran: Playwright 1.65.2 started the build on Electron 43.3.0, the window showed in 2 seconds, and the daemon stopped when the app closed. _Heuristic: Prior art is a fact, not a decision — go and find out._",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SN-04",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The fake `SHELL` is removed.** The desktop app has a new setting, `COGWORK_SKIP_LOGIN_SHELL=1`: it keeps the environment as given and reads no login shell.",
+    "reason": "The desktop app reads `PATH` from a login shell and puts it before the `PATH` that it gets (read in source, `desktop-environment.ts`). A fake CLI at the start of `PATH` thus loses to a real `claude` in the login `PATH`. _Heuristic: Enforce at the mechanism, not by instructing the agent._ Change (2026-12-09): No other project does that. VS Code has the same rule (read in source, `shellEnv.ts`: it reads no shell environment when its own CLI started it, or with `--force-disable-user-env`). Ran: with the setting, the daemon of an instance has `PATH=<instance>/bin:/usr/bin:/bin:/usr/sbin:/sbin`; without it, `/usr/local/bin`, `/opt/homebrew/bin` and the pnpm folder come first.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SN-05",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One explicit environment, not the environment of the person.** **The empty `HOME` stays, with sources.** Cogwork does not use `safeStorage`, and the instance gets `--use-mock-keychain`, which Playwright gives its own Chromium (read in source).",
+    "reason": "With the real `HOME`, the instance would read the person's `~/.agents` and `gh` login, and a Scenario would give a different result on each machine. _Heuristic: Explicit over ambient._ Change (2026-12-09): `~/.agents`, the `gh` login, and the Git settings are in the home folder and not in the Data folder, so the real `HOME` would let a Scenario read and write the files of the person. The test suites of Git (`HOME=\"$TRASH_DIRECTORY\"`) and Cargo (`.env(\"HOME\", paths::home())`) give each test its own `HOME` (read in source).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SN-06",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`prove` uses the rule of t3code** (read in source, `prove-scenario.ts`; a borrow from one implementation). Only a failed `expect` is \"the bug shows\". **`prove` reads a typed signal.** A Playwright reporter writes the report of `prove`. A failed `expect` is a step of the category `expect` with an error (read in the installed types, `TestStep.category`). The pattern on the error message is removed.",
+    "reason": "Ran on a scratch change: `Proven`, exit 0, 55 seconds; the two commits in the other order: `Not proven`, exit 1. Change (2026-12-09): Ran: an `expect` with a custom message that fails gives `failedExpectation: true`; a control that is not found gives `false`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SN-07",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Scenario files are `.mjs`.** The verdict logic is `proof.ts`, with a test.",
+    "reason": "The Playwright API uses promises. The Effect lint packs reject `async` functions and Node built-ins in `.ts` files, and they exempt `.mjs` (read in source, `configs/lint/oxlint/effect.ts`).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SN-08",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The rule \"Never start the dev server\" stays.** A Scenario instance is the exception, and a Scenario is one way that an agent starts the app. `pnpm scenarios:open` builds the desktop app, starts one instance with the debug port 9334, and keeps it open until it gets Ctrl+C or SIGTERM.",
+    "reason": "One path for a test and for an agent means one thing to keep correct.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": "document"
+  },
+  {
+    "id": "SN-09",
+    "ticket": 1514,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Linux.** Ran: the `scenarios` check passed under Xvfb on `ubuntu-latest` in 48 seconds. It needs `kernel.apparmor_restrict_unprivileged_userns=0` for the Chromium sandbox.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "SN-10",
+    "ticket": 1514,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Answer:** the command that records is the live run of a case. `HARNESS_RECORD=1 tsx run-case.ts <claude|codex> ht1` runs the case on the real Harness, taps the stdio of the Harness process, and writes the recording only when the case passes. `HARNESS_REPLAY=1` runs the same case on the Fake Harness CLI, which replays the recording strictly.",
+    "reason": "Ran: the only path that runs a real CLI through the adapter is the live probe, and `test:claude-live` fails on `main` before the CLI starts (`shared Git metadata is unavailable for prepared checkout`). Ran: no path in the app starts a turn without a tracker or a Connection. A Scenario reaches the fake CLIs only through the readiness probes, so a recorded turn has no Scenario to use it until the first chat build ticket. Inference: the transports of all three Harnesses change on this map (the live turn, `codex app-server`, the Cursor move). A recording of today's one-stream output would be deleted by those tickets. Change (2026-12-17): The fact \"a Scenario cannot use a recorded turn before the first chat build ticket\" is no longer true. The fact \"a Scenario reaches the fake CLIs only through the readiness probes today\" is no longer true. A Scenario can now start a Run, and the Run starts a turn of the fake `claude` **[R]**. Change (2026-12-21): The maintainer chose this scope (2026-12-18): the format, the strict replay, the fake `claude` and `codex`, and HT-1 on both.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365",
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7821138929",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7821139458",
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SN-11",
+    "ticket": 1514,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The pictures are local files; nothing puts them in a pull request.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": {
+      "none": "a finding of the built fixture"
+    }
+  },
+  {
+    "id": "SN-12",
+    "ticket": 1514,
+    "kind": "rule",
+    "system": "shared",
+    "words": "A Scenario cannot seed data yet. The first Scenario that needs a Workspace adds that to the fixture.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
+    "proof": {
+      "none": "a rule for the first Scenario that needs a Workspace"
+    }
+  },
+  {
+    "id": "SN-13",
+    "ticket": 1514,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Not changed:** `_electron.launch` cannot attach to a packaged build when the inspector fuse is off (read in source, t3code's `smoke-desktop-app.ts`). A launch check of the packaged app must attach through the DevTools port.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7561817530"],
+    "proof": {
+      "none": "no launch check yet"
+    }
+  }
+]

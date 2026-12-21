@@ -1,0 +1,120 @@
+[
+  {
+    "id": "PH-20",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The unit is one item of the timeline fold (SS-52). An item goes complete or not at all.** The one exception: the output of a command keeps its last 2,000 characters, with a mark.",
+    "reason": "t3code [S, `selectHistory`, `limitCommandOutput`]: \"verdicts are at the tail\". A message that is cut can say the opposite of the full message.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-21",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The candidates:** a user message with its sender (CM-11); an assistant message; a proposed plan; an error; the result of a Stop; a command with its exit code and the end of its output; the files that a turn changed, as paths. **Not candidates:** reasoning; each other tool call; the bytes of an attachment; the work inside a Subagent of the Harness; a queued message that did not run; a steer that was not delivered; a turn that a rewind removed.",
+    "reason": "t3code [S, `historicalMessage`, the handoff types in `ProjectionStore.ts`]. For the files, the source is the list that Cogwork stores with the turn (GC-43), so it holds the changes of shell commands also [I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-22",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The order of the fill:** (1) the last user message; (2) the last assistant message; (3) the first user message of the covered part; (4) the newest item of tool activity; (5) the other messages, plans and errors, from new to old; (6) the other tool activity, from new to old. The text shows the items in the order of the conversation.",
+    "reason": "t3code [S, `selectHistory`], with tests. The newest state and the first request are worth more than the middle.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-23",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No model writes a summary.**",
+    "reason": "Rule R6. At a usage limit, the earlier Harness cannot write one, and that is the main case of the fallback model. t3code writes none [S]. `host.transfer` of `@tanstack/ai-harness` does not fit: it makes a new thread, and its `'summary'` mode is a model call [S, `types.d.ts`, `host.d.ts`]. **Models are for intelligence; the engine is for everything else.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PH-24",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The handoff names each attachment of a selected message, and `thread-read` returns it.** No bytes go with the handoff. This is more than t3code has: \"Attached files and native tool/reasoning state are not replayed\" [S].",
+    "reason": "The bytes are a file, and the log holds a reference (SS-21). t3code estimates an image at 8,192 tokens, which is half of the budget. [I]: no Harness ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-25",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A later handoff to the same Session does not hold an item that the Session got before.**",
+    "reason": "t3code [S, `alreadyDeliveredItemIds`]. The event of PH-50 is the source.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-30",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The default budget is 16,000 tokens. It is a setting for the machine and for a Project, with a range of 1,024 to 64,000.** It applies to the thread of a Run also. **The setting is a size of text, not a limit of tokens. Its description says \"about\".** The range and the default do not change.",
+    "reason": "The maintainer. t3code: `T3CODE_CONTEXT_HANDOFF_TOKEN_CAP` [S]. R1, SET-01. The new Session reads the selection one time. Change (2026-12-18): The count is 1.5 times the setting on a Claude model [R]. A limit that holds on each model needs 2.5 bytes for each token, and a handoff on Codex and Cursor then holds 38 % less text. The maintainer did not take that option.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7848206385"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-31",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The budget of one handoff is the smaller of the setting and the free room of the target model.** The free room is the context window, less the tokens that the native conversation uses now, less the new message and its attachments, less a reserve for the work of the turn. The reserve is 16,000 tokens when the Harness reports its use, a quarter of the window when it does not, and half of the window at most.",
+    "reason": "t3code [S, `handoffBudget`]. **Bound the resource, not the axis**: the resource is the context window.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-32",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The estimates are on the safe side:** against the setting, 1 token for each 4 bytes of text; against the free room, 1 token for each byte; an image is 8,192 tokens; a different attachment is 4,096 tokens. **The rule stays: 4 bytes for each token of the setting, for each Harness and each model.** Cogwork has no rate for a model, and it calls no tokenizer. The text \"on the safe side\" applies only to the estimate against the free room.",
+    "reason": "t3code [S]. The three Harnesses do not share a tokenizer. Change (2026-12-17): Case 8 [R]: 3.93 bytes for each token on Codex and 3.79 on Cursor. A setting of 16,000 can cost 16,900 tokens. Change (2026-12-18): Case 8 [R]: the handoff cost 16,254 tokens on Codex, 16,866 on Cursor, and **24,194 on Claude Code: 2.64 bytes for each token**. `claude-sonnet-5-5`, `claude-opus-5-5` and `claude-haiku-5-5` gave the same number. So the default setting costs 24,200 tokens on Claude Code, and the largest setting, 64,000, costs 96,900 tokens [I, from the same rate]. Change (2026-12-18): The maintainer, as in t3code. t3code has one rate for each provider, `min(64_000, tokenCap * 4)` bytes, with the comment \"about four UTF-8 bytes per token\" [S, `handoffBudget.ts` at `61ee644f`]. The context window has its bound: 1 token for each byte of the free room. **Bound the resource, not the axis.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7847422929",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7848206385"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-33",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The new message is never cut.** Later turns that do not fit in an earlier Session go to a new Session (PH-11). When no handoff fits in a new Session, the send fails: the message stays in the composer, and the text names two actions: make the message shorter, or select a model with a larger context window.",
+    "reason": "t3code [S, `ContextHandoffBudgetError`]. **Report a normal failure as data.** Part 3 of HI-01 is about a capability, so it does not apply here.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-34",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The context window of a model is data in the Harness catalog,** in tokens, for each model and for each value of the `context` option. A value that the Harness reports at run time has priority: Claude `raw_max_tokens`, Codex `modelContextWindow` [S]. With no value, the window is 128,000 tokens.",
+    "reason": "The catalog has only a boolean today [S, `models.generated.ts`]. ADR 0024. The context window meter (MO-10) needs the same number.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,255 @@
+[
+  {
+    "id": "PD-01",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| `docs/agents/product.md` | Mission control, then the owned runtime, then chat (\"Interactive sessions follow the runtime\") | Rewritten. The chat is the main interface. A Workflow lets a Trigger start an agent with no person. The chat does not wait for the owned runtime. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-02",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| Technical disposition | \"The engine constrains the model\" | Removed. \"The engine computes; the agent decides; Tools act\" replaces it. \"Models are for intelligence; the engine is for everything else\" keeps its name and has a new body. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-03",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| ADR 0048 (new) | | The decision, what does not change, the open questions with the ticket that owns each one, and the rejected options. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-04",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| ADR 0007 | Inform and offer override, no gate | Note: this stands for a Run with no person. The chat is open on [Grill: what an agent may do, and what the person sees and controls](https://github.com/audio-dog/cogwork/issues/1524). |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-05",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "chat",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| ADR 0016 | \"No queued Run\", because steer and queue come after the owned runtime | Note: that reason is gone. [Grill: Harness interaction](https://github.com/audio-dog/cogwork/issues/1526) decides steer and queue. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-06",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| ADR 0030, ADR 0035 | The engine owns each tracker write, from a frozen Action plan | Note: a write becomes a Tool. The mechanism stays until [Grill: Tools, and what replaces Output actions](https://github.com/audio-dog/cogwork/issues/1527) closes. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-07",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| ADR 0042, engine ADR 0019 | MCP read tools only; a list of writes that a Run never makes | Note: the rule that they apply is removed, so each decision is open again on the ticket for what an agent may do. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-08",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| Engine ADR 0005 (MCP) | Relies on \"writes stay with the engine\" | Note: that boundary is reversed. The split \"the engine assembles, the runner renders\" stands. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-09",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| Engine ADR 0006 | The first-party runner is the default path, and a Harness session is second-class | Note: the Harnesses come first. The first-party runner stays a later capability. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-10",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| Engine ADR 0010 | Rejected a `codex app-server` client | Note: Codex moves to `codex app-server`. [Prototype the Codex adapter on codex app-server with the live turn](https://github.com/audio-dog/cogwork/issues/1520) owns the change. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-11",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| `docs/spec/customizable-workflows*.md` | \"Agents never write to a shared system\"; the chat surface is out of scope | Banner on the index. The constraint is now \"An agent writes to a shared system through a Tool\". The out-of-scope line says that the chat is now the direction. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-12",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "chat",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| `docs/spec/desktop-shell-revamp*.md` | A chat-first home is out of scope | Banner on the index, and the line points to [Prototype: the app layout with chat as the home screen](https://github.com/audio-dog/cogwork/issues/1535). |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-13",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| `docs/spec/next-phase-*.md` | Four parts that told the old direction and its roadmap | Deleted. The index and the Decision log stay. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PD-14",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "| Document | Before | After |\n| --- | --- | --- |\n| `apps/desktop/GLOSSARY-surfaces.md`, **Feed** | \"It stays mission-control; there is no chat-first home\" | The sentence is removed. The entry is provisional until the layout prototype closes. |",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-15",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The identity stays \"a productivity assistant for a software engineer\". The chat and Workflows are its capabilities.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-16",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Workflow can act on work that is not code. No design may assume that a Trigger is a tracker poll or that a Work item is an issue.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-17",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The north star stays: a meeting to a pull request with no human in the middle. It is the capstone of Workflows.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-18",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The audience paragraph about non-coders stays as it is written.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-19",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The proactive layer stays, as Workflows that a real-world source starts. Feldspar stays its product reference.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-20",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The owned runtime stays as a later capability. The chat does not wait for it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-21",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The name \"mission control\" leaves the direction. Its job stays: the app shows the agents that work with no person, and a person acts on the decisions that a Workflow cannot make alone.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-22",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"The premise is still being proved\" becomes \"One part of the first hypothesis is retired\": current models do not need the constraints, and the constraints stopped work that the agent could complete.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": "document"
+  },
+  {
+    "id": "PD-23",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "### Documents that stay\n\nThe glossaries (except the Feed entry), `README.md`, `GLOSSARY-MAP.md`, and the other parts of the two specs describe the code on `main`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": {
+      "none": "a scope line, nothing to build"
+    }
+  },
+  {
+    "id": "PD-24",
+    "ticket": 1511,
+    "kind": "rule",
+    "system": "shared",
+    "words": "The ticket that replaces a mechanism changes its documents.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": {
+      "none": "a rule for the scope of build tickets"
+    }
+  },
+  {
+    "id": "PD-25",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The rule \"Verification comes first\" is not in these documents, because its tickets own it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": {
+      "none": "a scope line, owned by other tickets"
+    }
+  },
+  {
+    "id": "PD-26",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The old spec named the **Cogwork Bot** with the chat surface. The charting session did not decide it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": {
+      "none": "deferred"
+    }
+  },
+  {
+    "id": "PD-27",
+    "ticket": 1511,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`README.md`, `GLOSSARY-MAP.md` and the desktop glossary name the desktop app \"mission control\". The layout prototype and [Grill: what the rework deletes, and the target code structure](https://github.com/audio-dog/cogwork/issues/1532) decide if that name stays.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
+    "proof": {
+      "none": "deferred to the layout prototype and #1532"
+    }
+  }
+]

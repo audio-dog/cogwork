@@ -1,0 +1,317 @@
+[
+  {
+    "id": "SP-KB-Q8",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does a row with a draft get a \"Cancel\" control, and does the app warn before a draft is lost? (SP-KB-212, SP-KB-213)\nEscape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
+    "reason": "Change (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-Q9",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What are the limits of a key text, a `when` text and the number of rules? (SP-KB-210)\n64 characters for a key, 256 for a `when`, 64 levels of `when` nesting, 256 rules, and 24 characters for an action id with the pattern `^[a-z0-9][a-z0-9-]*$`. A rule past a limit is a problem of the file.",
+    "reason": "Change (2026-12-18): t3code `contracts/src/keybindings.ts:4-8`. **Bound the resource, not the axis.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-KB-321",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search field of the toolbar (SP-KB-7): the input type\nA text input with the role `searchbox`. The Enter key of an on-screen keyboard shows \"search\" (`enterKeyHint`). Enter does nothing: the list is filtered while the person types.",
+    "reason": "`KS:120-158` (`P:42-46`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-322",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Unassigned\" row, during a recording with no key recorded\n\"No keyboard shortcut assigned. Click Unassigned to set one.\" and, in the field, \"Press shortcut\"\nThe line below the title stays the sentence of SP-KB-64 until a key is recorded. Then the row has a draft, and the \"When\" line shows with the `when` of the removed default.",
+    "reason": "`KS:1127-1128` (`R:308-310`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-323",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Command\" menu: a command that has a row\nA person can select each command, also one that has one or more rows. The key caps of SP-KB-104 show its bindings. A save then adds one more rule for the command. The code sets no focus after a choice: where the focus goes was not seen in the app.",
+    "reason": "`KS:1238-1310` (`N:52-62`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-324",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"When\" editor: the group inside a negated group\nThe group below a pressed \"Not\" toggle (SP-KB-95) has no minus button of its own. The minus button of the negated group removes the two together. `!!a` is correct text: it shows as a negated group that holds the condition line of `!a`.",
+    "reason": "`KS:410-578` (`WE:262-295`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-325",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"When\" editor: a group that gets the operator of its parent\nWhen a person changes the operator of a group to the operator of the group around it, the two groups become one flat list (SP-KB-94: parts with the same operator show as one list). The text loses the parentheses.",
+    "reason": "`KS:410-578` (`WE:297-305`; `W:104-110`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-326",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A rule of the person whose command is not in the list\nTitle from the id: `nope.thing` gives \"Nope: Thing\". Badge \"Custom\"\nThe row shows in the group \"Other\" (or in the group of its prefix), with the key, the \"When\" line and the menu item \"Remove\". The \"Command\" menu also lists the command while the row exists. Such a rule can come only from the file. The build shows it as a file problem (SP-KB-221). Ran on 2026-12-18.",
+    "reason": "Cogwork (`RS:114-129`, `:253-256`; `D:128-131`, `:247-250`)\nS\nServes: SET-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-327",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A save that writes a rule twice\nThe prototype does not look for an equal rule of the person. (a) \"Add\" of a rule that is equal to a rule of the person writes a second equal rule; the page shows one row; \"Remove\" deletes one of the two, and the row stays. (b) \"Save\" on a \"Custom\" row with the key and the `when` of a different rule of the same command gives two equal rules. (c) A `when` draft `false` on a default row writes the remove rule twice, and the row becomes \"Unassigned\". Ran on 2026-12-18. See SP-KB-330.",
+    "reason": "Cogwork (`RS:159-193`)\nS\nServes: SET-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-328",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"New keybinding\" with the key of a default and the condition `false`\n\"Save\" writes `{ key, command, \"when\": \"false\" }`. The page reads it as a remove rule: the default row of that key becomes an \"Unassigned\" row. This is the same result as \"Unassign\". Ran on 2026-12-18.",
+    "reason": "Cogwork (`RS:66-67`, `:159-160`)\nW\nServes: SET-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-329",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A rule with `when: \"false\"` whose command has no default with that key\nBadge \"Custom\". \"When\": `false`\nIt shows as a usual row with the key caps and the condition `false`, not as \"Unassigned\". The menu has \"Remove\", and \"Reset to default\" when the command has a default. It never has a conflict, and it has no key cap in the \"Command\" menu. It can stand for a remove rule of a default that a later version of Cogwork does not have. Ran on 2026-12-18.",
+    "reason": "Cogwork (`RS:66-67`, `:204-208`)\nS: see SP-KB-331\nServes: SET-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-330",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**No rule twice in the file.** Before a write, the build removes a rule of the person that is equal to a different rule of the person (same command, same canonical key, same `when`), and it writes one remove rule for one default. Or it refuses the save with a message at the row.",
+    "reason": "SET-12\nThe prototype writes each rule (SP-KB-327).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-331",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A later version of Cogwork changes the defaults** (ADR 0062: \"a new default in a later version needs no change to the file\"). A new default shows as a default row with no file change. When a rule of the person has the same chord, the rule of the person has priority, and the conflict warning shows. A remove rule whose default is gone (SP-KB-329), and a rule whose command id is gone (SP-KB-326): decide between \"ignore with no message\" and \"a file problem\".",
+    "reason": "ADR 0062; `srv/kb:521-556`\nOne version only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-332",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The problem display for `keybindings.jsonc` (SP-D16).** The banner at the top of this page (SP-FR-144) lists each problem of the file, with the file name `keybindings.jsonc`: a file that does not parse (SP-KB-209) and each rule that is not valid (SP-KB-221), with the place of the rule in the file. A rule that has a row also shows the warning text at that row, in the form of SP-FR-146. A rule with no row shows only in the banner. The problems are the same for each Project choice. The frame reads only the three Settings files for problems (SP-FR-136): the build adds `keybindings.jsonc`.",
+    "reason": "SP-D16; ADR 0062 (\"A value or a file that is not valid\")\nNo fixture breaks `keybindings.jsonc`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-333",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**The keys that a person can record.** t3code accepts: one character, Space, Escape with a modifier, the four arrow keys, F1 to F99, Enter, Tab, Backspace, Delete, Home, End, PageUp, PageDown. Check each of these with the recorder of the library in the window, and the key cap that each one shows. Bare Backspace and bare Delete are not recorded (SP-KB-48).",
+    "reason": "`KL:628-656`; the assessment, \"Not run\"\nOnly a test in happy-dom ran.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-334",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**`aria-keyshortcuts`.** The library has `formatForAria` and `useFormatForAria` for this attribute. Decide if a control of the app that an App command runs (a button, a menu item) gets the attribute with the key that works now.",
+    "reason": "The assessment, \"Display\"\nNot a part of this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-335",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Defaults of one character:** `C`, `T` and `L` for `usage.cost`, `usage.tokens` and `usage.limits`, with `usagePageOpen`. They must not run while a person types in a text field. WCAG 2.1.4 asks that a person can turn off or change a shortcut of one character: this page is the way to change it. The library has `useSuspendCharacterKeys` for a switch.",
+    "reason": "The assessment, \"Other\"; SP-KB-Q4\nNo dispatch exists.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-336",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Escape and an open dialog, popover or menu.** In the library a global `Escape` gives way to an open dialog, popover or menu. The dispatch of Cogwork must keep this: Escape closes the top thing first. The Escape rules of this page (SP-KB-9, SP-KB-10, SP-KB-47, SP-KB-55) and of the frame (SP-FR-13, SP-FR-14) depend on it.",
+    "reason": "The assessment, \"Matching and dispatch\"\nNo dispatch exists.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-337",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Focus in the \"New keybinding\" row.** After a choice in the \"Command\" menu, focus goes to the key field, and the recording starts. Escape in the open menu closes only the menu.",
+    "reason": "Cogwork\nThe code sets no focus (SP-KB-323). Not seen in the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-338",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**No keybindings for one Project.** The build must not make a `keybindings.jsonc` in the folder of a Project, must not read Keybinding rules from the Project file (`.cogwork/settings.jsonc`), and must not give the `settings` Tool a Project level for a rule. A `script.{id}.run` rule is in the file of the machine as each other rule.",
+    "reason": "SP-D2, SET-12, ADR 0062 (\"They are for the machine only\")\nThe prototype has one list, and this must stay.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-339",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**A file that comes from a different place.** A `keybindings.json` of t3code, or a file from a different operating system, is read as each other file: each rule goes through `validateHotkey`. A named key in lower case (`mod+enter`) gives a file problem (SP-KB-233). `Control+K` means a different chord on macOS and on Windows. Cogwork has no import step: decide if it needs one.",
+    "reason": "The assessment, \"The key text\"; SP-KB-307\nNot built.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-339-to-sp-kb-340.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

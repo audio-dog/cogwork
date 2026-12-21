@@ -1,0 +1,168 @@
+[
+  {
+    "id": "PH-70",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Harness process of the earlier Session ends by the release command (PO-33).** The state of that Harness goes with it, with no sign for the person: an \"Always allow this session\" answer (HI-42), a goal (TC-11), and the task list of the agent. The Permission mode, plan mode, the queue, the working folder, the checkpoints and the links are facts of the thread, and they stay. The record of the earlier Session and its native conversation stay (PH-11, SS-03).",
+    "reason": "This answers \"decide what a handoff does to the old session\". PO-01 shows nothing for the same loss. ADR 0052.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-71",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The capabilities of the thread change with the Harness** (SS-56), and the rule of HI-01 applies to each control. A child thread keeps its own Session.",
+    "reason": "HI-12.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-80",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A fork** uses the native fork when the new thread has the same Harness and the adapter declares the call for that point. If not, or when the native fork fails, the first Session of the new thread gets a handoff of the conversation of the parent up to the point of the fork. \"The conversation of the parent up to the point of the fork\" is the read of PH-A3.",
+    "reason": "ADR 0051. t3code [S, `CommandPolicy.decideForkExecution`, and the fallback in `ProviderTurnStartService.ts` 1979–2040].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-81",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**A side chat is a fork with two additions.** A text says: this is a side chat beside the main thread; the main thread can still run in the same working folder; answer the questions; do not continue the task of the main thread. At each turn, the side chat gets the activity of the parent after the start of the side chat, up to 8,000 characters with the newest part kept, and a pointer to `thread-read` for the parent. These are not part of the budget. **A third addition: the timeline of a side chat starts empty.** It does not show the rows of its parent. The agent of the side chat still gets the conversation of the parent up to the start of the side chat, through the native fork or the handoff (PH-80).",
+    "reason": "t3code [S, `makeSideChatContext`]. TH-27, TH-37. Change (2026-12-17): The maintainer decided: as in t3code. t3code, read in source at `61ee644f`, not run: \"Side chats inherit no rows\" (`readInheritedHandoffItems` in `ContextHandoffService.ts`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "PH-82",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A rewind with no native call (GC-52)** opens a new Session with a handoff of the conversation that stays. On Cursor, each \"Edit from here\" thus uses one handoff.",
+    "reason": "GC-52 rejected the private store of the Cursor SDK. t3code does the same for a provider that cannot cut its conversation [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-90",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`thread-read` reads the remaining part. Cogwork adds no Tool, and it writes no file of the conversation.**",
+    "reason": "Fact 3. A file is a second authority, and a read outside the working folder can need an approval below Full access [I]. TO-01.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PH-91",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The inputs that the handoff needs:** the thread (the default is the thread of the caller); one item by its reference; a long text in parts; a range before or after a position, with a limit; a view of the messages only or of all activity; a limit of characters for each item; a search inside one thread; an attachment of an item. The spec gives the exact input.",
+    "reason": "t3code `t3_thread_read`: `itemId`, `textOffset`, `view`, `afterPosition`, `beforePosition`, `limit` (100 at most), `maxCharsPerItem` (20,000 at most) [S]. The search inside one thread is more than t3code has; the index of SS-34 serves it [I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-92",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The header names the Tool only when the Session can call it.** If it cannot, the header says that the agent cannot read the earlier part.",
+    "reason": "**Declared is not reachable.** On Cursor below Full access, a Cogwork Tool is a custom tool (#1705).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-93",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A reference names one item of the timeline, and it does not change.** Its form comes from the events of the timeline.",
+    "reason": "[Research: the Harness events that the timeline needs](https://github.com/audio-dog/cogwork/issues/1713).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-A1",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PH-61: a fork or a side chat that used a handoff shows \"Context handoff\" at its first turn.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PH-A2",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PH-61, PH-82: a rewind with no native call shows \"Recovered context\" at the next turn. t3code shows this title for a provider that cannot cut its conversation [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PH-A3",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Cogwork does not call `host.fork`. The new thread of a fork starts as each other thread. Its timeline, its selection, `thread-read` and its search read the log of the parent up to the fork point, and then its own log. A chain of forks reads each ancestor. The read stops at a `/clear` of an ancestor. A fork reads the log of the parent for all four reads. For a side chat, it applies to the selection and to `thread-read` only.",
+    "reason": "Change (2026-12-17): The maintainer decided: copy the model of t3code. `host.fork` copies the messages as one record, `harness.transcript`. The feed of the fork has no event of the earlier part [R, case 14]. The fold of SS-52 reads the feed, so it gives no item for the earlier part, and the selection of PH-20 has nothing to select. `host.fork` also refuses a second harness definition [R], so it cannot serve a fork to a different Harness (PH-80). Change (2026-12-17): The maintainer decided: as in t3code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-A4",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "chat",
+    "words": "An imported conversation (PJ-12) continues with a native resume on its own Harness, and it gets a handoff on a different Harness.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-A5",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "chat",
+    "words": "A thread reference (`@` thread, CO-06) and \"Add to chat\" are not a portable handoff. The agent reads that thread with `thread-read`. This ticket did not decide them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": {
+      "none": "not decided by this ticket"
+    }
+  },
+  {
+    "id": "PH-A6",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PH-70: a goal does not move to the new Harness, and Cogwork does not tell the person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-A7",
+    "ticket": 1712,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PH-41: the reference list holds 20 items at most, as in t3code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  }
+]

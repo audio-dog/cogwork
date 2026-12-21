@@ -1,0 +1,407 @@
+[
+  {
+    "id": "SP-TH-78",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of each setting of the page. The prototype keeps each value in memory and no part of the app reads it. See SP-TH-79 to SP-TH-90.",
+    "reason": "A prototype of the pages only. | ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-79",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Add project starts in\": the Add Project browser opens in this folder, or in `~/` when the value is empty. The build decides what occurs for a folder that does not exist.",
+    "reason": "No Add Project browser in the prototype. | `S/SettingsPanels.tsx:2017-2047`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-80",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Clone into host folders\": a clone goes to `<base>/github.com/owner/repo`.",
+    "reason": "No clone in the prototype. | `S/SettingsPanels.tsx:2048-2071`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-81",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Model\" with \"Automatic\": the rule that selects the model. The model, its effort, \"Permissions\" and \"Workspace\" are the first values of the composer of a new thread, for the machine and for the Project of the thread.",
+    "reason": "No link to the composer. | `S/ProjectDefaultsSettings.tsx`, `BranchToolbar.logic.ts:123-125`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-82",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Permissions\": the `settings` Tool of the agent cannot change this setting (ST-31, SET-21). The Setting definition has the mark. The row shows nothing for it.",
+    "reason": "No Tool in the prototype. | ADR 0062, \"The Tool for the agent\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-83",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Permissions\": what a new thread gets when its Harness does not have the default mode. The composer prototype keeps the mode in the list, disabled with a cause (\"Cursor doesn't support approvals yet.\"), and the thread runs in \"Full access\".",
+    "reason": "The Settings select has no Harness. | `layout-prototype-composer-model.tsx:123-136`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-84",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Fallback model\": a new thread uses it when the account of the default model is out of usage. The model is usable only when its Harness account is on for the Project, is ready, and has usage (HA-22). A model that is not usable is refused with the toast \"Fallback model not saved\" and the cause.",
+    "reason": "No Harness accounts behind the picker. | `S/ProjectDefaultsSettings.tsx:303-311`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-85",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Runs use the fallback model\": a Run starts on the fallback model. The Workflow field `fallback: on | off` has priority over the setting (HA-29). The build decides what the row shows when no fallback model is set.",
+    "reason": "No Runs in the prototype. | HA-29",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-86",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Resume after usage limits\" and \"Snooze until limits reset\": the behaviour at a limit, the cancel of auto-resume in a thread, and what a Run does when it stops at a limit in the middle (HA-28).",
+    "reason": "No threads in the prototype. | `S/SettingsPanels.tsx:2083-2114`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-87",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Continue threads after restarts\": the daemon continues interrupted threads after an update, a crash or a restart.",
+    "reason": "No daemon link. | `S/SettingsPanels.tsx:2387-2526`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-88",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The three auto-settle settings: settle on merge, settle after N days with no activity, keep threads with a pull request. A closed pull request always settles. New activity un-settles a thread.",
+    "reason": "No threads in the prototype. | `S/SettingsPanels.tsx:2119-2214`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-89",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Text generation model\", its effort and \"Thread title instructions\": used for thread titles and other generated text. \"Source control & issues\" has its own model.",
+    "reason": "No generation. | `S/SettingsPanels.tsx:2219-2324`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-90",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Response streaming\": the chat timeline shows text by paragraph, or at the end of the turn.",
+    "reason": "No link to the chat. | `S/SettingsPanels.tsx:2329-2380`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-91",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The status line of a model row for each Harness state, not only the fixture: \"{Harness} is turned off.\", \"{Harness} is unavailable.\" It applies to \"Model\", \"Fallback model\" and \"Text generation model\".",
+    "reason": "One fixed line for one fixture value (SP-TH-15). | `S/ProjectDefaultsSettings.logic.ts:59-62`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-92",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty states of the model rows when no Harness is available: \"No providers available\" (\"Model\", \"Fallback model\") and \"No text generation providers available.\" (\"Text generation model\").",
+    "reason": "No fixture with no Harness. | `S/ProjectDefaultsSettings.tsx:139-221`, `S/SettingsPanels.tsx:2219-2324`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-93",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Error toasts when a save fails: \"Default model not saved\", \"Fallback model not saved\", \"Text generation model not saved\", each with the cause. And one error for each other row whose write to the Settings file fails (SP-FR-214, SP-FR-215).",
+    "reason": "The prototype saves in memory and cannot fail. | `S/ProjectDefaultsSettings.tsx`, `S/SettingsPanels.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-94",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The snooze options are stored as one setting for the machine (t3code: `snoozePresets`), with a default of five options. The reset button compares with the default.",
+    "reason": "The list is the state of the page (SP-TH-38). | `K/settings.ts:148-154`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-95",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The limits of the snooze list are a part of the schema of the setting: 8 options at most, a duration from 1 minute to 30 days, a time of the form HH:MM, a day from the fixed list. A file with a bad list gets a problem at the row.",
+    "reason": "The limits are only in the controls. | `K/settings.ts:119`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-96",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The previews of the snooze editor (\"Passed for today\", \"This morning\", \"Menu now: …\") follow the clock while the page is open.",
+    "reason": "The prototype reads the clock one time, when the page opens. | `S/SnoozePresetsSettings.tsx:150-248`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-97",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The weekday names and the form of the time in the snooze editor come from the locale, and from the time format setting of the General page if it applies.",
+    "reason": "English names in the code. | `S/SnoozePresetsSettings.tsx:250-511`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-98",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A number field component in `@cogwork/ui` for \"Amount\" (an input with decrease and increase) and for \"Days of inactivity before auto-settle\".",
+    "reason": "`@cogwork/ui` has none. The prototype uses an input and two icon buttons. | `S/SnoozePresetsSettings.tsx`, `S/SettingsPanels.tsx:820-868`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-99",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The snooze menus of the sidebar and of a thread read this list, drop an option that passed and an option of the same minute, and always add their own last items. The text for an empty list (SP-TH-53) must agree with the items that the menus really add.",
+    "reason": "The menus are a part of the chat. | `S/SnoozePresetsSettings.logic.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-100",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A number input that gets a value out of range, or a text that is not a number, shows the stored value again after the save (SP-FR-226).",
+    "reason": "In the prototype the input can keep the typed text when the limited value is the same as the stored value. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-101",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A reset for the three effort settings (see SP-MP-36).",
+    "reason": "The reset of a model row removes the model key only. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-th-78-to-sp-th-101.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-37",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Snooze\"\nThe section shows only with \"All projects\". With a Project selected the full section hides (it is not read-only). It is the third section of the page.",
+    "reason": "not a setting | `S/SettingsPanels.tsx:2076-2080` (`threads`) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-38",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Snooze options\"\nTitle: \"Snooze options\". Description: \"Choices in every snooze menu, listed soonest first. Weekdays mean the next one after today.\"\nThe row has no control at the right. The list editor is below the text, in the same row.",
+    "reason": "The list of options. The prototype keeps it in the state of the page, with no key: the list is lost when the page closes or when a Project is selected (SP-FR-17). t3code key: `snoozePresets`. `machine`. Default: \"In 1 hour\", \"In 3 hours\", \"Today at 18:00\", \"Tomorrow at 09:00\", \"Monday at 09:00\". | (snooze) | S: the build stores the list as one setting. | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-39",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of \"Snooze options\"\nTooltip: \"Reset to default\" (SP-FR-164). Aria label: \"Reset snooze options to default\".\nThe button of the frame (SP-FR-109, SP-FR-114). It shows when the set of options is not the set of the five defaults. The order does not count. A click puts the five defaults back, soonest first.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

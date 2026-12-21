@@ -1,0 +1,62 @@
+[
+  {
+    "id": "OI-01",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`prepareInstance` moves to `packages/scenarios/src/instance.mjs` and returns the launch command. The Scenario fixture and `pnpm scenarios:open` both use it.",
+    "reason": "The ticket names the copy in `launch-instance.mjs` as the fault. One function removes it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "OI-02",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The port of an instance is fixed at 9334. A second MCP server, `cogwork-instance`, in `.mcp.json` attaches to it. `cogwork-app` stays on 9333 for the app of the person.",
+    "reason": "A harness reads `.mcp.json` at the start of a session, so the port must be known before the instance starts. Two servers keep \"the app of the person\" and \"an instance\" apart, and an agent cannot attach to the wrong one by mistake.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "OI-03",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Only one instance can be open at a time. When port 9334 is in use, the command stops with exit code 2 and starts nothing.",
+    "reason": "The Scenarios also run one at a time. More than one instance on one machine is in the fog patch \"Two instances on one machine\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "module-test"
+  },
+  {
+    "id": "OI-04",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command stays in the foreground. It prints \"The instance is open\", the Data folder and the desktop log when Chromium writes \"DevTools listening on ws:\". It removes the instance folder when the app stops.",
+    "reason": "An agent runs it as a background command and waits for that line. No state file and no separate stop command are necessary.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "module-test"
+  },
+  {
+    "id": "OI-05",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command passes on each SIGINT, SIGTERM and SIGHUP to the app.",
+    "reason": "The app can ignore a SIGTERM that comes while it starts (see the facts). A second signal then stops it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "module-test"
+  },
+  {
+    "id": "OI-06",
+    "ticket": 1720,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`pnpm scenarios:open` builds first, as `pnpm scenarios` does. `pnpm --filter @cogwork/scenarios open` opens an instance without a new build.",
+    "reason": "An agent that looks at the app before it writes a Scenario needs the current code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1720#issuecomment-7784157316"],
+    "proof": "structure-check"
+  }
+]

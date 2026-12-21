@@ -1,0 +1,398 @@
+[
+  {
+    "id": "LP-267",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "While a question shows, only the held send and a machine error or warning (the usage limit) stay above the composer. Branch changed, fresh session and the reply banner wait.",
+    "reason": "`chat/ChatComposer.tsx` (`shelfItems`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-268",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Usage limit: \"Usage limit reached · Resets {time}\", \"Resume at reset\" (then \"Cancel auto-resume\", \"Resumes {time}\"), \"Continue on {fallback model}\" (D4, PJ-17), \"Snooze until reset\" (then \"Wake now\").",
+    "reason": "`chat/UsageLimitRecoveryBanner.tsx` | W | Serves: TC-14, PJ-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-269",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Branch changed from {branch}\", \"Restore branch\", \"Dismiss branch change notice\".",
+    "reason": "`chat/ThreadActivityBanners.tsx` | W | Serves: GI-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-270",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Sending once image is ready\" (\"Edit or press Esc to cancel\", \"Cancel\"), and \"Your next message starts a fresh session\" (\"Keep the current session\").",
+    "reason": "`chat/ComposerHeldSendBanner.tsx`, `chat/ComposerFreshSession.tsx` | W | Serves: TC-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-271",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Replying to · {excerpt}\", \"Cancel reply\".",
+    "reason": "`chat/ChatComposer.tsx` | W | Serves: CO-28",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-272",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status lines at the end of the timeline: \"Stopping\" and its time; \"Agent not responding to Stop\", \"It may be short on memory. Force stop kills its processes.\", \"Force stop\".",
+    "reason": "`chat/ThreadActivityBanners.tsx`, `chat/ThreadNow.tsx` | W | Serves: TC-06, TC-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-273",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Background work as one line: \"Running · {label}\" or \"Waiting on 1 subagent and 1 command\", \"Stop\", \"Details\" (a \"Background work\" dialog with each task and \"Open subagent\"). This replaces LP-140.",
+    "reason": "`chat/ThreadActivityBanners.tsx`, `chat/BackgroundWorkDetails.tsx` | W | Serves: SA-04, SA-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-274",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Subagent needs input\" or \"Subagent needs approval\", the child title, \"Open question\" / \"Open approval\".",
+    "reason": "`chat/ThreadActivityBanners.tsx` | W | Serves: SA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-275",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The goal: \"Pursuing goal\" or \"Goal paused\", the objective in a popover (\"Goal objective\"), \"Resume\", \"Clear\".",
+    "reason": "`chat/ThreadActivityBanners.tsx` | W | Serves: TC-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-276",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Snoozed, {time} left\" (\"Wake now\"), \"Settled {time}\" (\"Un-settle\"), \"Woke from snooze\" (\"Dismiss\").",
+    "reason": "`chat/useThreadLifecycle.tsx` | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-277",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Run banner is a status line, with no card: \"{Workflow} · {item}\", the Trigger, the state, \"Stop run\" while the Run is active, \"Open workflow\". This replaces the look of LP-143. One table of words, with two lengths: [the status of a Run, as the build makes it](https://github.com/audio-dog/cogwork/blob/prototype/1755-workflows-runs-layout/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md#8-the-status-of-a-run-as-the-build-makes-it). The banner uses the long word. The banner state \"Needs you\" goes. The icon is still, in the row and in the banner.",
+    "reason": "Cogwork | W (\"Stop run\" S) | Serves: CM-02, CM-03 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-278",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The card: the card fill (white in light mode) at all times, an 8% outline, the shadow `0 1px 2px rgb(0 0 0 / 5%)`, 16px corners. It is a surface, not an input group (LP-G9). This replaces LP-121.",
+    "reason": "`chat/ComposerSurface.tsx` | W | Serves: CO-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-279",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No row below the card in an open thread. t3code shows that row only on a new thread. This replaces LP-125.",
+    "reason": "`chat/ComposerSurface.tsx` (`ContextStrip`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-280",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The footer: the paperclip (\"Attach files\") at the left; at the right the model button (\"Opus 5 Medium\": the Harness icon, the model, the effort as a word, the t3code default), the Permission chip only when the mode is not the default, the primary button. This replaces LP-123.",
+    "reason": "`chat/ComposerModelEffort.tsx`, `chat/ComposerFooterControls.tsx` | W | Serves: MO-01, MO-03, MO-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-281",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The primary button: \"Submit message\" (quiet while empty); while the thread works with a draft, \"Steer message\" or \"Queue message\", tooltip \"Click to steer, ⌘-click to queue\"; while it works with no draft, a red \"Stop generation\", tooltip \"Interrupt\", then \"Stopping…\" for up to 10 s. This replaces LP-124.",
+    "reason": "`chat/ComposerPrimaryActions.tsx` | W | Serves: TC-03, TC-04, TC-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-282",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Enter steers while the thread works (or queues, by the setting); ⌘-Enter does the other. The queue drains one message per turn when a turn ends.",
+    "reason": "`chat/ComposerPrimaryActions.tsx`, `composer-logic.ts` | W | Serves: TC-02, TC-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-283",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Queued messages at the end of the timeline: dashed cards, \"Send now\" (\"Send into the current turn\"), \"Edit in the composer\", \"Remove from queue\", \"Show all {n} queued\" / \"Show fewer\". The one in the composer: \"Editing in the composer · Cancel\", and the button \"Update queued message\". ⌘⇧↵ steers the next one, ⌥↑ edits the last one. This replaces LP-141 and LP-142.",
+    "reason": "`chat/QueuedRunsControl.tsx` | W | Serves: TC-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-284",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The model picker: a Harness rail, a search, favourites, an effort column, Permissions in its footer.",
+    "reason": "`chat/ProviderModelPicker.tsx`, `chat/ModelPickerContent.tsx` | W (needs a design pass) | Serves: MO-01, MO-03, MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-285",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Permission modes: \"Supervised\", \"Auto-accept edits\", \"Auto\", \"Full access\". A mode that the Harness does not have is disabled with its cause (LP-126).",
+    "reason": "`chat/ComposerFooterControls.tsx`, `chat/runtimeModeConfig.ts` | W | Serves: MO-05, HI-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-286",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Attachments: the paperclip, a drop with a ring, a pasted image; 64px tiles with \"Remove {name}\".",
+    "reason": "`chat/ComposerAttachmentStrip.tsx` | W | Serves: CO-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-287",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The placeholder changes with the state: the default \"Ask anything. @ files, $ skills, / commands\", and the texts of LP-259 and LP-261. This replaces LP-122.",
+    "reason": "`composerPlaceholder.ts`, `chat/ChatComposer.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-288",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Compact\" / \"Keep\" and the token count beside the send button, and the button \"Compact and send\" (\"Summarize {n} tokens of history, then send\"). Only for a Claude thread that the person comes back to after its prompt cache expired (70 minutes), with 200k tokens or more, while it does not work.",
+    "reason": "`packages/client-runtime/src/state/contextWindow.ts` (`shouldOfferResumeCompaction`) | W | Serves: TC-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-289",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "`@` opens files, threads and Projects; `$` opens skills; `/` opens `/model`, `/side`, `/btw`, `/clear` and the Harness commands. Arrow keys, Enter or Tab pick; Enter does not send while a menu is open; a pick becomes a chip. ↑ recalls the earlier prompts of the thread.",
+    "reason": "`chat/ComposerCommandMenu.tsx`, `chat/composerCommandKey.ts` | W | Serves: CO-05, CO-10, CO-11, CO-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-290",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Quotes of a reply as chips, each with \"Add comment to citation\"; context chips with remove.",
+    "reason": "`chat/AssistantCitationChip.tsx`, `chat/AssistantCitationCommentEditor.tsx` | W | Serves: CO-13, CO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-291",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A sidebar row dropped on the composer becomes a thread chip.",
+    "reason": "`chat/threadContextDrag.ts` | W | Serves: CO-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-292",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The title in the breadcrumb is a menu button (\"Thread actions for {title}\") with a chevron on hover. A double-click renames it (\"Thread title\"; Enter, Escape; \"Thread title cannot be empty\"). The menu has \"Find in thread\" and the items of the row menu.",
+    "reason": "`chat/ChatHeader.tsx` | W | Serves: TH-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]
