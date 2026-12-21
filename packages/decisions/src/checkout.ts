@@ -5,8 +5,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { DecisionsError } from "./decisions-error.ts";
+import type { SpecFile } from "./printed-view.ts";
 import { namesInScenarioListing, namesInText, ScenarioListing, textProofPlaces } from "./proof-names.ts";
-import type { SpecFile } from "./report.ts";
 import { indexRows, specFolders, specNames } from "./row-index.ts";
 import { ResultFile, RowFile } from "./row.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";

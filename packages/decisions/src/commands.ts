@@ -17,7 +17,7 @@ import {
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
-import { printSpecFile, printTicketBody } from "./printed-view.ts";
+import { printSpecFiles, printTicketBody } from "./printed-view.ts";
 import { reportAll, reportPullRequest, reportSpec } from "./report.ts";
 import { type SpecName, specNames } from "./row-index.ts";
 import { Result } from "./row.ts";
@@ -85,11 +85,7 @@ export const print = Effect.fn("Decisions.print")(function* (root: string) {
     [readRowIndex(root), readSpecFiles(root), github.tickets],
     { concurrency: "unbounded" },
   );
-  const staleFiles = specFiles
-    .values()
-    .map(({ path, text }) => ({ path, text, printed: printSpecFile(index, text) }))
-    .filter(({ text, printed }) => printed !== text)
-    .toArray();
+  const staleFiles = printSpecFiles(index, specFiles).filter(({ text, printed }) => printed !== text);
   const staleTickets = tickets
     .values()
     .filter(({ open }) => open)

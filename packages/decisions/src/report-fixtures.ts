@@ -1,8 +1,8 @@
 import * as DateTime from "effect/DateTime";
 
-import { printSpecFile, printTicketBody } from "./printed-view.ts";
+import { printSpecFiles, printTicketBody, type SpecFile } from "./printed-view.ts";
 import type { Evidence, LiveRunEvidence, ProofName, Ticket } from "./report.ts";
-import { indexRows } from "./row-index.ts";
+import { indexRows, type RowIndex } from "./row-index.ts";
 import { type AcceptanceLine, type Feature, type Result, type Row, RowId } from "./row.ts";
 
 const id = (text: string) => RowId.make(text);
@@ -178,6 +178,14 @@ export const workflowsSpecTemplate = `# Automation
 
 export const chatSpecPath = "docs/spec/chat/threads.md";
 
+export const printedSpecFiles = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) =>
+  printSpecFiles(index, specFiles).map(({ spec, path, printed }) => ({ spec, path, text: printed }));
+
+export const printChatSpec = (index: RowIndex, text: string) =>
+  printedSpecFiles(index, [{ spec: "chat", path: chatSpecPath, text }])
+    .map((file) => file.text)
+    .join("");
+
 const scenario = (rowId: string, step: boolean): ProofName => ({
   kind: "scenario",
   id: rowId,
@@ -252,14 +260,10 @@ export const completeEvidence = (ofRows: ReadonlyArray<Row> = rows): Evidence =>
   });
   return {
     index,
-    specFiles: [
-      { spec: "chat", path: chatSpecPath, text: printSpecFile(index, chatSpecTemplate) },
-      {
-        spec: "workflows",
-        path: "docs/spec/workflows/automation.md",
-        text: printSpecFile(index, workflowsSpecTemplate),
-      },
-    ],
+    specFiles: printedSpecFiles(index, [
+      { spec: "chat", path: chatSpecPath, text: chatSpecTemplate },
+      { spec: "workflows", path: "docs/spec/workflows/automation.md", text: workflowsSpecTemplate },
+    ]),
     tickets: [
       closedTicket(10, "Build the rename.\n\nServes: TH-27, CM-12\n", 11),
       closedTicket(12, "Serves: AU-03\n", 13),

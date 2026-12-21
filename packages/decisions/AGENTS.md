@@ -120,7 +120,13 @@ A spec file names rows between two marks, and `print` writes the rows between th
 | `out-of-scope` | The features with the answer Later, Never, or Out (map).             |
 | `rows`         | Each other row: a journey, a rule, a decision that no feature lists. |
 
-`print` writes a feature with its acceptance lines and with the rows in its `bears`. Do not edit the
+A `rows` part can also name an acceptance line or a row of the `bears` of a feature. `print` then
+writes the words of that row in the `rows` part. Under each feature of the same spec, it writes one
+line for the file of the part, with a link and the IDs. Use this for a large feature. Keep the
+feature in one file. Name its rows in `rows` parts of the next files.
+
+`print` writes a feature with its acceptance lines and the rows in its `bears`. It writes only the ID
+of a row that a `rows` part of the spec names. Do not edit the
 text between two marks. Write prose outside the marks, and do not state a decision there: a new
 statement is a new row of the kind `assumption`.
 
