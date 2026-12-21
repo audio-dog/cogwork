@@ -1,0 +1,21 @@
+.github/workflows/debug-scenario-timing.yml
+  s_a45bf6de1e677e::t_1c9e5881d1a15c 18-19,40
+packages/scenarios/src/prototype-states-chat-thread-messages.scenario.mjs
+  s_a45bf6de1e677e::t_97956cf1baa245 52-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "38744367ac3904b863e5ef53626f5e6bd9fe6409",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
