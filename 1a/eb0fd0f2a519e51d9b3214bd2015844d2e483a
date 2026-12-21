@@ -1,0 +1,19 @@
+packages/scenarios/src/prototype-states-chat-thread-messages.scenario.mjs
+  s_a45bf6de1e677e::t_5671ee499eb855 36-39,42-43,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1aeb0fd0f2a519e51d9b3214bd2015844d2e483a",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
