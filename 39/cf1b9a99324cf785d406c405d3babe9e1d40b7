@@ -1,0 +1,84 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  h_46518a29d4dd91 78-94,119-122
+docs/decisions/rows/1523-features-automation-model-2.json
+  h_46518a29d4dd91 72,119
+docs/decisions/rows/1523-features-subagents-1.json
+  h_46518a29d4dd91 29
+docs/decisions/rows/1523-features-threads-detail-1.json
+  h_46518a29d4dd91 60-74,106-121,135-150,163,177-200,214-233,246,336
+docs/decisions/rows/1523-features-threads-detail-2.json
+  h_46518a29d4dd91 13,26,39,76-81,152-164,193-210,238-252,330-334,351-366
+docs/decisions/rows/1523-features-threads-list-2.json
+  h_46518a29d4dd91 82-83
+docs/decisions/rows/1523-features-turn-control-1.json
+  h_46518a29d4dd91 13,142-143
+docs/decisions/rows/1523-features-usage-1.json
+  h_46518a29d4dd91 15
+docs/decisions/rows/chat-threads-detail-1.json
+  h_46518a29d4dd91 1-423
+docs/decisions/rows/chat-threads-detail-10.json
+  h_46518a29d4dd91 1-387
+docs/decisions/rows/chat-threads-detail-11.json
+  h_46518a29d4dd91 1-409
+docs/decisions/rows/chat-threads-detail-12.json
+  h_46518a29d4dd91 1-386
+docs/decisions/rows/chat-threads-detail-2.json
+  h_46518a29d4dd91 1-394
+docs/decisions/rows/chat-threads-detail-3.json
+  h_46518a29d4dd91 1-379
+docs/decisions/rows/chat-threads-detail-4.json
+  h_46518a29d4dd91 1-358
+docs/decisions/rows/chat-threads-detail-5.json
+  h_46518a29d4dd91 1-382
+docs/decisions/rows/chat-threads-detail-6.json
+  h_46518a29d4dd91 1-419
+docs/decisions/rows/chat-threads-detail-7.json
+  h_46518a29d4dd91 1-369
+docs/decisions/rows/chat-threads-detail-8.json
+  h_46518a29d4dd91 1-362
+docs/decisions/rows/chat-threads-detail-9.json
+  h_46518a29d4dd91 1-416
+docs/decisions/rows/chat-threads-detail-assumptions-1.json
+  h_46518a29d4dd91 1-187
+docs/spec/chat/threads-detail-10.md
+  h_46518a29d4dd91 1-24
+docs/spec/chat/threads-detail-11.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-12.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-13.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-14.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-15.md
+  h_46518a29d4dd91 1-29
+docs/spec/chat/threads-detail-2.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-3.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-4.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-5.md
+  h_46518a29d4dd91 1-17
+docs/spec/chat/threads-detail-6.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-7.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-8.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail-9.md
+  h_46518a29d4dd91 1-10
+docs/spec/chat/threads-detail.md
+  h_46518a29d4dd91 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "39cf1b9a99324cf785d406c405d3babe9e1d40b7",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
