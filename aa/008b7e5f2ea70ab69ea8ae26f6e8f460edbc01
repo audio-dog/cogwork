@@ -1,0 +1,19 @@
+.github/workflows/debug-window-crash.yml
+  s_a45bf6de1e677e::t_8d06e53b802137 1-2,13,19-20,35,37,43,46,48,52,54-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa008b7e5f2ea70ab69ea8ae26f6e8f460edbc01",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
