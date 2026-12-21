@@ -1,0 +1,63 @@
+packages/scenarios/src/live-run.ts
+  s_ac01e7c04a104e::t_17c748da0c5796 171-172
+  s_ac01e7c04a104e::t_57b1276874a220 122,127,137,154,156,161,166
+  s_ac01e7c04a104e::t_0fafd7433dfdeb 116-120,125
+packages/scenarios/AGENTS.md
+  s_ac01e7c04a104e::t_dc4cabd8b7bec5 199-200
+  s_ac01e7c04a104e::t_66866103dfbc27 203-205
+packages/decisions/src/report.ts
+  s_ac01e7c04a104e::t_2cf212b34a1b7e 208,219,230
+  s_ac01e7c04a104e::t_405558e85fc39e 1-2,209,212,223,240
+  s_ac01e7c04a104e::t_504c8a251ced91 160-163,207,210-211,213-218,220-222,226-229,231-234,238-239,286,293
+  s_ac01e7c04a104e::t_f5dc4b8a061b48 26-31
+packages/scenarios/src/live-run.test.ts
+  s_ac01e7c04a104e::t_57b1276874a220 159-160,162
+  s_ac01e7c04a104e::t_17c748da0c5796 166-169,187-190,192-193
+  s_ac01e7c04a104e::t_535d85b94b86d8 174-178,186,191
+packages/decisions/src/commands.ts
+  s_ac01e7c04a104e::t_2cf212b34a1b7e 4,9-16,23,41
+  s_ac01e7c04a104e::t_405558e85fc39e 37-39
+packages/decisions/AGENTS.md
+  s_ac01e7c04a104e::t_b3d379f596cba1 201-202
+  s_ac01e7c04a104e::t_66866103dfbc27 99,200
+packages/decisions/src/checkout.test.ts
+  s_ac01e7c04a104e::t_d7caaf2c52b2e6 1-62
+packages/decisions/src/github.ts
+  s_ac01e7c04a104e::t_f5dc4b8a061b48 22,47-52,85-90,97
+packages/decisions/src/commands.test.ts
+  s_ac01e7c04a104e::t_39d1fcbe254ae7 24-29
+packages/decisions/src/row.ts
+  s_ac01e7c04a104e::t_504c8a251ced91 81
+  s_ac01e7c04a104e::t_405558e85fc39e 78
+packages/decisions/src/checkout.ts
+  s_ac01e7c04a104e::t_2cf212b34a1b7e 143-144,146-147,155,161-164
+  s_ac01e7c04a104e::t_535d85b94b86d8 148-154,156-159
+  s_ac01e7c04a104e::t_405558e85fc39e 145,160
+packages/decisions/src/report-fixtures.ts
+  s_ac01e7c04a104e::t_39d1fcbe254ae7 4,204-210,216-217,227-241,243-244,251
+  s_ac01e7c04a104e::t_405558e85fc39e 1-2,203,211,242
+packages/decisions/build-a-ticket.md
+  s_ac01e7c04a104e::t_b3d379f596cba1 58-67
+packages/decisions/src/report.test.ts
+  s_ac01e7c04a104e::t_405558e85fc39e 2,249-258,263
+  s_ac01e7c04a104e::t_39d1fcbe254ae7 10,16,54,226,232,238,246-247,259-262,264-266,271-274
+  s_ac01e7c04a104e::t_b9d4c79baaacf6 248
+packages/decisions/src/github.test.ts
+  s_ac01e7c04a104e::t_39d1fcbe254ae7 17-19,27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4969dc5e8093e29c5f3103c9c14d1b5197560184",
+  "prompts": {},
+  "sessions": {
+    "s_ac01e7c04a104e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "093ad024-274d-4c74-a54c-d80f7de2e976",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
