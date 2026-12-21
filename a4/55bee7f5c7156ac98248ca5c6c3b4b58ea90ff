@@ -1,0 +1,36 @@
+docs/decisions/rows/1778-live-run-result-1.json
+  s_c8d82926218d7d::t_9a39da3110cd07 9,19,42,52,75
+  s_c8d82926218d7d::t_5d40b2726b4589 1-8,10-18,20-41,43-51,53-74,76-78
+docs/decisions/rows/1537-spec-inputs-1.json
+  s_c8d82926218d7d::t_9a39da3110cd07 84
+  s_c8d82926218d7d::t_d7e61a951b344f 1-83,85-141
+docs/decisions/rows/1782-first-case-of-each-kind-1.json
+  s_c8d82926218d7d::t_9a39da3110cd07 9,21,33,45,57,69,81,93,105,117,129,141,153,165,177,189,201,213,225,237,249,261,273
+  s_c8d82926218d7d::t_d01b173066a91f 145-152,154-164,166-176,178-188,190-200,202-212,214-224,226-236,238-248,250-260,262-272,274-276
+  s_c8d82926218d7d::t_5d40b2726b4589 1-8,10-20,22-32,34-44,46-56,58-68,70-80,82-92,94-104,106-116,118-128,130-140,142-144,277-278
+docs/decisions/rows/1783-recorder-move-1.json
+  s_c8d82926218d7d::t_6295f20f380a26 8,19,30,41,52,63,74,85,96
+  s_c8d82926218d7d::t_5d40b2726b4589 1-7,10-18,21-29,32-40,43-51,54-62,65-73,76-84,87-95,98-101
+  s_c8d82926218d7d::t_9a39da3110cd07 9,20,31,42,53,64,75,86,97
+docs/decisions/rows/1781-cursor-fake-replay-1.json
+  s_c8d82926218d7d::t_9a39da3110cd07 9,21,33,45,57,69,81,93,105,132,144,156,168
+  s_c8d82926218d7d::t_5d40b2726b4589 1-8,10-20,22-32,34-44,46-56,58-68,70-80,82-92,94-104,106-131,133-143,145-155,157-167,169-173
+docs/decisions/rows/1693-harness-recording-1.json
+  s_c8d82926218d7d::t_9782ed72e46f88 44-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a455bee7f5c7156ac98248ca5c6c3b4b58ea90ff",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
