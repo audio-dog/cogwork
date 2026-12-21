@@ -1,0 +1,14 @@
+.github/workflows/debug-scenario-timing.yml
+  h_46518a29d4dd91 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0eafe2ac4b9ce38b57257e362fb9a68e7b655097",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
