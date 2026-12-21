@@ -1,0 +1,35 @@
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_9be2e86f337f3c::t_a95d5b82d194da 356
+  s_9be2e86f337f3c::t_b24a2b19d00c94 215
+  s_9be2e86f337f3c::t_07f15558e21243 69,178,193,213,354-355,357-358
+  s_9be2e86f337f3c::t_4f8172170d298a 71,327
+packages/engine/src/github/trigger-source-pull-request-reads.test.ts
+  s_9be2e86f337f3c::t_4f8172170d298a 137,144-145
+  s_9be2e86f337f3c::t_be34b7e7f84deb 150-158,160-161
+  s_9be2e86f337f3c::t_17bfb09d493aed 159
+  s_9be2e86f337f3c::t_15c9dd87f41c7d 140,142,193-197,230,235,238-243,245
+  s_9be2e86f337f3c::t_a95d5b82d194da 219
+  s_9be2e86f337f3c::t_1e5dc47ee63812 162-163
+packages/engine/src/github/pull-request-read-plan.ts
+  s_9be2e86f337f3c::t_b24a2b19d00c94 5,21,79-81,85
+  s_9be2e86f337f3c::t_a95d5b82d194da 28,73-78
+  s_9be2e86f337f3c::t_00bd5a85528b76 83-84,95-96
+  s_9be2e86f337f3c::t_81cf359dde6af4 2,26-27,29-31,42-45,71-72,90
+  s_9be2e86f337f3c::t_4f8172170d298a 40-41,89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e136d53a71a1d5e734a3b950d7ba4cb10d0cfcd",
+  "prompts": {},
+  "sessions": {
+    "s_9be2e86f337f3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b72cd1cf-f64c-42e3-a964-9c51978d229f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
