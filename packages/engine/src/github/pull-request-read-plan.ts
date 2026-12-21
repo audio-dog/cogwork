@@ -1,7 +1,8 @@
 import type { WorkspaceId } from "@cogwork/contracts";
+import * as Num from "effect/Number";
 
 import { type CheckRun, isFailing, latestFailingCheckAtMillis } from "../ci";
-import { fullPassPolls } from "../provider-trigger-source";
+import { fullPassPolls, providerModifiedSinceGraceMillis } from "../provider-trigger-source";
 import type { PullRequestStack } from "../source-control";
 import type { RawPull } from "./client";
 
@@ -17,8 +18,27 @@ export interface KeptRead {
   readonly baseSha: string | undefined;
   readonly baseTip: string | undefined;
   readonly updatedAtMillis: number;
+  readonly readAtMillis: number;
   readonly checks: CheckFacts;
   readonly mergeableState: string | null;
+  readonly mergedBelow: MergedBelow | undefined;
+}
+
+export interface MergeOfPullRequestBelow {
+  readonly pullRequest: number;
+  readonly mergeCommit: string;
+  readonly mergedAtMillis: number;
+}
+
+export interface MergedBelow extends MergeOfPullRequestBelow {
+  readonly headSha: string;
+  readonly headHoldsMerge: boolean;
+}
+
+export interface PriorRead {
+  readonly kept: KeptRead | undefined;
+  readonly inRollingRead: boolean;
+  readonly baseTip: string | undefined;
 }
 
 export interface WorkspaceReads {
@@ -29,7 +49,12 @@ export interface WorkspaceReads {
 export type ObservationReads = ReadonlyMap<WorkspaceId, WorkspaceReads>;
 
 const designTargetOpenItemsPerWorkspace = 10_000 / 50;
-const pullsPerRollingRead = Math.ceil(designTargetOpenItemsPerWorkspace / fullPassPolls);
+const largestWorkspaceReadInOnePass = 500;
+const rollingPullsPerPoll = (openPulls: number) =>
+  Num.clamp(Math.ceil(openPulls / fullPassPolls), {
+    minimum: Math.ceil(designTargetOpenItemsPerWorkspace / fullPassPolls),
+    maximum: Math.ceil(largestWorkspaceReadInOnePass / fullPassPolls),
+  });
 
 // GitHub Actions gives a job that runs again a new id, so a second failure of that job is a new failure.
 const failureIdentityOf = ({ name, conclusion, actionsJobId }: CheckRun) =>
@@ -55,25 +80,32 @@ export const stackReadsOf = (pulls: ReadonlyArray<RawPull>) => [
   ...new Set(pulls.flatMap(({ stack }) => (hasPullRequestBelow(stack) ? [stack.number] : []))),
 ];
 
-export const reusableReadsOf = (kept: KeptRead | undefined, pull: RawPull, baseTip: string | undefined) => {
-  if (kept === undefined) return {};
-  const sameHead = kept.headSha === pull.headSha;
-  const sameHeadAndBase = sameHead && kept.baseSha === pull.baseSha && kept.baseTip === baseTip;
+export const reusableReadsOf = (prior: PriorRead | undefined, pull: RawPull) => {
+  if (prior?.kept === undefined) return {};
+  const { kept, inRollingRead, baseTip } = prior;
+  const sameHeadOutsideRollingRead = kept.headSha === pull.headSha && !inRollingRead;
+  const sameBase = kept.baseSha === pull.baseSha && kept.baseTip === baseTip;
+  const checksReusable = sameHeadOutsideRollingRead && kept.checks.settled;
+  const mergeabilityReusable =
+    sameHeadOutsideRollingRead && sameBase && mergeabilityComputed(kept.mergeableState);
+  const feedbackReusable =
+    kept.updatedAtMillis === pull.updatedAtMillis &&
+    kept.readAtMillis - kept.updatedAtMillis >= providerModifiedSinceGraceMillis;
   return {
-    checks: sameHead && kept.checks.settled ? kept.checks : undefined,
-    mergeableState:
-      sameHeadAndBase && mergeabilityComputed(kept.mergeableState) ? kept.mergeableState : undefined,
-    feedback: kept.updatedAtMillis === pull.updatedAtMillis ? [] : undefined,
+    checks: checksReusable ? kept.checks : undefined,
+    mergeableState: mergeabilityReusable ? kept.mergeableState : undefined,
+    feedback: feedbackReusable ? [] : undefined,
   };
 };
 
-export const rollingFullReadOf = (pulls: ReadonlyArray<RawPull>, after: number | null) => {
-  const numbers = pulls.map(({ number }) => number).toSorted((left, right) => left - right);
+export const rollingReadOf = (openPulls: ReadonlyArray<RawPull>, after: number | null) => {
+  const numbers = openPulls.map(({ number }) => number).toSorted((left, right) => left - right);
   const start = Math.max(
     0,
     numbers.findIndex((number) => after === null || number > after),
   );
-  const chosen = [...numbers.slice(start), ...numbers.slice(0, start)].slice(0, pullsPerRollingRead);
+  const size = rollingPullsPerPoll(numbers.length);
+  const chosen = [...numbers.slice(start), ...numbers.slice(0, start)].slice(0, size);
   return { numbers: new Set(chosen), after: chosen.at(-1) ?? null };
 };
 

@@ -5,7 +5,12 @@ import * as Option from "effect/Option";
 import type { PullRequestBelow, PullRequestStack } from "../source-control";
 import type { ConditionState, TriggerSubscription } from "../trigger-source";
 import type { GitHubClientService, GitHubRepoRef, RawPull } from "./client";
-import { hasPullRequestBelow, stackReadsOf } from "./pull-request-read-plan";
+import {
+  hasPullRequestBelow,
+  type MergedBelow,
+  type MergeOfPullRequestBelow,
+  stackReadsOf,
+} from "./pull-request-read-plan";
 import { headAndBaseRevision } from "./source-control-target";
 
 export const behindMergedKey = WorkflowCatalogKey.make("github.pull-request-behind-merged-pull-request");
@@ -64,6 +69,38 @@ export const pollStackReadsOf = Effect.fn("GitHubPullRequestTriggerSource.pollSt
   } satisfies PollStackReads;
 });
 
+interface BehindMergedRead {
+  readonly conditions: ConditionState["conditions"];
+  readonly mergedBelow: MergedBelow | undefined;
+}
+
+const noBehindMerged: BehindMergedRead = { conditions: [], mergedBelow: undefined };
+
+const mergedBelowOf = Effect.fn("GitHubPullRequestTriggerSource.mergedBelowOf")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  pullRequest: number,
+  keptBelow: MergedBelow | undefined,
+) {
+  if (keptBelow?.pullRequest === pullRequest) return Option.some<MergeOfPullRequestBelow>(keptBelow);
+  const below = yield* client.getPullState(target, pullRequest);
+  if (below.state !== "merged") return Option.none<MergeOfPullRequestBelow>();
+  const { mergeCommit, mergedAtMillis } = below;
+  return Option.some<MergeOfPullRequestBelow>({ pullRequest, mergeCommit, mergedAtMillis });
+});
+
+const headHoldsMergeOf = Effect.fn("GitHubPullRequestTriggerSource.headHoldsMergeOf")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  headSha: string,
+  below: MergeOfPullRequestBelow,
+  keptBelow: MergedBelow | undefined,
+) {
+  const keptForHead = keptBelow?.pullRequest === below.pullRequest && keptBelow.headSha === headSha;
+  if (keptForHead) return keptBelow.headHoldsMerge;
+  return yield* client.containsCommit(target, headSha, below.mergeCommit);
+});
+
 export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.behindMergedConditions")(
   function* (
     client: GitHubClientService,
@@ -72,23 +109,38 @@ export const behindMergedConditions = Effect.fn("GitHubPullRequestTriggerSource.
     pull: RawPull,
     actorLogin: string,
     stackReads: PollStackReads,
+    keptBelow: MergedBelow | undefined,
   ) {
     const observes =
       selected.some(({ entry }) => entry === behindMergedKey) && pull.authorLogin === actorLogin;
-    if (!observes) return [];
+    if (!observes) return noBehindMerged;
     const found = yield* belowInStack(stackReads.stackPullRequests, pull);
-    if (Option.isNone(found) || stackReads.openPullRequests.has(found.value)) return [];
-    const below = yield* client.getPullState(target, found.value);
-    if (below.state !== "merged") return [];
-    if (yield* client.containsCommit(target, pull.headSha, below.mergeCommit)) return [];
-    return [
-      {
-        entry: behindMergedKey,
-        parameters: [],
-        revision: headAndBaseRevision("behind-merged", pull),
-        cause: Cause.cases.Unknown.make({}),
-        atMillis: below.mergedAtMillis,
-      },
-    ] satisfies ConditionState["conditions"];
+    const belowOpenOrAbsent = Option.isNone(found) || stackReads.openPullRequests.has(found.value);
+    if (belowOpenOrAbsent) return noBehindMerged;
+    const below = yield* mergedBelowOf(client, target, found.value, keptBelow);
+    if (Option.isNone(below)) return noBehindMerged;
+    const headHoldsMerge = yield* headHoldsMergeOf(client, target, pull.headSha, below.value, keptBelow);
+    const { pullRequest, mergeCommit, mergedAtMillis } = below.value;
+    const mergedBelow: MergedBelow = {
+      pullRequest,
+      mergeCommit,
+      mergedAtMillis,
+      headSha: pull.headSha,
+      headHoldsMerge,
+    };
+    return {
+      conditions: headHoldsMerge
+        ? []
+        : [
+            {
+              entry: behindMergedKey,
+              parameters: [],
+              revision: headAndBaseRevision("behind-merged", pull),
+              cause: Cause.cases.Unknown.make({}),
+              atMillis: mergedBelow.mergedAtMillis,
+            },
+          ],
+      mergedBelow,
+    } satisfies BehindMergedRead;
   },
 );

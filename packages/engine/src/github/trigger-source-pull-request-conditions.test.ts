@@ -388,4 +388,64 @@ describe("GitHub pull request Condition state", () => {
         ),
       ),
   );
+
+  const headsByPoll = ["head-sha", "head-sha", "head-sha", "head-2"];
+  const listRebasedPull: Mock<() => Array<RawPull>> = vi.fn<() => Array<RawPull>>(() => [
+    {
+      ...trustedPull,
+      authorLogin: "cogwork[bot]",
+      stack: stackOf(3),
+      headSha: headsByPoll[listRebasedPull.mock.calls.length - 1] ?? "head-sha",
+    },
+  ]);
+  const readMergedBelow = vi.fn<GitHubClientService["getPullState"]>(() => below("merged"));
+  const readContainment = vi.fn<GitHubClientService["containsCommit"]>((_target, headSha) =>
+    Effect.succeed(headSha === "head-2"),
+  );
+
+  it.effect(
+    "reads the merged pull request below once, and whether a head holds its merge commit once for each head",
+    () =>
+      Effect.gen(function* () {
+        const client = yield* GitHubClient;
+        const reports = yield* Ref.make<ReadonlyArray<ConditionState | TriggerEvent>>([]);
+        const observing = yield* githubPullRequestTriggerSourceOf(
+          client,
+          Effect.succeed({ ...registryState }),
+        )
+          .observe(behindMerged)
+          .pipe(
+            Stream.runForEach((report) => Ref.update(reports, (current) => [...current, report])),
+            Effect.forkChild({ startImmediately: true }),
+          );
+        yield* Effect.yieldNow;
+        yield* Effect.forEach(headsByPoll.slice(1), () => TestClock.adjust("60 seconds"), {
+          concurrency: 1,
+          discard: true,
+        });
+        yield* Fiber.interrupt(observing);
+
+        assert.deepStrictEqual(
+          {
+            below: readMergedBelow.mock.calls.map(([, number]) => number),
+            contained: readContainment.mock.calls.map(([, headSha]) => headSha),
+            conditions: conditionsOf(yield* Ref.get(reports)),
+          },
+          {
+            below: [6],
+            contained: ["head-sha", "head-2"],
+            conditions: [[["behind-merged:head-sha:base-sha", 2_000]], []],
+          },
+        );
+      }).pipe(
+        Effect.provide(
+          pullClientLayer({
+            listPulls: () => Effect.succeed(listRebasedPull()),
+            stackPullRequests: () => Effect.succeed([5, 6, 10]),
+            getPullState: readMergedBelow,
+            containsCommit: readContainment,
+          }),
+        ),
+      ),
+  );
 });

@@ -134,19 +134,30 @@ const observePolls = (openPulls: number, target: PullScript, polls: number, base
 
 describe("GitHub pull request reads", () => {
   it.effect(
-    "requests only the list and a rolling full read of 14 pull requests when 10,000 open pull requests do not change",
+    "requests only the list and the rolling read of the checks and detail of 34 pull requests when 10,000 open pull requests do not change",
     () =>
       Effect.gen(function* () {
-        const { requests } = yield* observePolls(10_000, unchanged, 2);
+        const { requests } = yield* observePolls(10_000, unchanged, 3);
 
-        assert.deepStrictEqual(Object.fromEntries(requests.get(2) ?? []), {
+        assert.deepStrictEqual(Object.fromEntries(requests.get(3) ?? []), {
           "main tip": 1,
-          checks: 14,
-          detail: 14,
-          comments: 14,
-          "review comments": 14,
-          reviews: 14,
+          checks: 34,
+          detail: 34,
         });
+      }),
+  );
+
+  it.effect(
+    "reports a check that runs again on the last of 466 unchanged pull requests within 15 polls",
+    () =>
+      Effect.gen(function* () {
+        const { reports } = yield* observePolls(
+          466,
+          { ...unchanged, checks: (poll: number) => (poll === 1 ? passing : failing) },
+          15,
+        );
+
+        assert.deepStrictEqual(reports, [{ poll: 15, revisions: "checks:head-466:test:failure" }]);
       }),
   );
 
@@ -180,6 +191,11 @@ describe("GitHub pull request reads", () => {
       reported: "issue-501",
     },
     {
+      case: "a comment that GitHub listed only after the read that saw its update time",
+      target: { ...unchanged, comments: (poll: number) => (poll === 1 ? [] : [personComment]) },
+      reported: "issue-501",
+    },
+    {
       case: "a conflict that GitHub computed after it had not",
       target: { ...unchanged, mergeability: (poll: number) => (poll === 1 ? "unknown" : "dirty") },
       reported: "conflict:head-42:base-sha",
@@ -200,7 +216,7 @@ describe("GitHub pull request reads", () => {
       baseTip: (poll: number) => `main-${poll}`,
       reported: "conflict:head-42:base-sha",
     },
-  ])("reports $case in the next poll, outside the rolling full read", ({ target, baseTip, reported }) =>
+  ])("reports $case in the next poll, outside the rolling read", ({ target, baseTip, reported }) =>
     Effect.gen(function* () {
       const { reports } = yield* observePolls(42, target, 2, baseTip);
 
@@ -211,17 +227,22 @@ describe("GitHub pull request reads", () => {
   it.effect.each([
     {
       case: "a check that runs again and fails",
-      checks: (poll: number) => (poll === 1 ? passing : failing),
+      target: { ...unchanged, checks: (poll: number) => (poll === 1 ? passing : failing) },
       reported: "checks:head-42:test:failure",
     },
     {
       case: "a failed GitHub Actions job that runs again and fails again",
-      checks: (poll: number) => failedActionsJob(poll === 1 ? 801 : 802),
+      target: { ...unchanged, checks: (poll: number) => failedActionsJob(poll === 1 ? 801 : 802) },
       reported: "checks:head-42:test:failure:802",
     },
-  ])("reports $case on an unchanged, settled head within one rolling full pass", ({ checks, reported }) =>
+    {
+      case: "a conflict that GitHub computes again on the same head and base",
+      target: { ...unchanged, mergeability: (poll: number) => (poll === 1 ? "clean" : "dirty") },
+      reported: "conflict:head-42:base-sha",
+    },
+  ])("reports $case on an unchanged pull request within one rolling pass", ({ target, reported }) =>
     Effect.gen(function* () {
-      const { reports } = yield* observePolls(42, { ...unchanged, checks }, 4);
+      const { reports } = yield* observePolls(42, target, 4);
 
       assert.deepStrictEqual(reports, [{ poll: 3, revisions: reported }]);
     }),

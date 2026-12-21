@@ -179,7 +179,6 @@ describe("GitHub Trigger sources", () => {
         assert.deepStrictEqual(emitted, [
           [pullRequest(13), "issue-13"],
           [pullRequest(12), "issue-12"],
-          [pullRequest(13), "issue-13"],
         ]);
         assert.deepStrictEqual(health, [
           "pull request #12: pull read failed (workspace github-workspace)",
