@@ -1,0 +1,19 @@
+docs/research/feature-decisions.md
+  s_d5384385a0c7e8::t_d30f1f479b2555 20,22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d9cd1e9c933e11ece3a647bbfa1bb129d3a861f",
+  "prompts": {},
+  "sessions": {
+    "s_d5384385a0c7e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc07b109-192e-48ed-b901-85a2385b752c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
