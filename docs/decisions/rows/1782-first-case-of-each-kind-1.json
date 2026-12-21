@@ -1,0 +1,278 @@
+[
+  {
+    "id": "FK-01",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The messages: no case.** Each of the 45 replays passed to its end (15 Recordings of run 1, 15 of run 2, and the 15 of run 2 again after the last code change). A steer and an answer go out when the case sends them. The fake reads them from the pipe when it reaches their entry, so a message that comes early waits.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding for a decision that cites it"
+    }
+  },
+  {
+    "id": "FK-02",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**HT-5-01 needs a hold, on each Harness.** A replay does not wait for the times. So the fake gives the end of the background command right after the end of the turn, and the state \"the turn ended and the command runs\" lasts less than the 300 ms between two reads of the case. Without the hold, the case failed on each Harness after 90 s.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding for a decision that cites it"
+    }
+  },
+  {
+    "id": "FK-03",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The hold is a `mark` entry (TS-20).** The case calls `mark(\"the-command-still-runs\")` after its checks. A live run writes the entry into the Recording at that moment. In a replay, the fake stops at the entry until the case reaches the same call. One definition of the case serves the two modes. The fake of Claude Code and Codex and the fake of the Cursor program both have it.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding for a decision that cites it"
+    }
+  },
+  {
+    "id": "FK-04",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The log of Cogwork: 5 of the 12 cases of the runner have a different order in a replay.** The plugin of the module writes some events (a background item, \"the steer is taken\"). The turn stream writes the others (a tool call, a request). In a live run, time is between the messages. In a replay they come together, and the two writers change places. Claude Code HT-4-01: `request.opened` comes before `tool.started`. Claude Code HT-5-01 and Cursor HT-5-01: `tool.ended` comes before `background.started`. Codex HT-4-01: `request.opened` comes before `background.started`. Cursor HT-2-01: `steer.taken` comes before `tool.ended`. The two runs agree.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-05",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "So a check must not compare the place of an event of the plugin with the place of an event of the turn. The checks of the three cases compare two events of one writer, or an event with the end of the turn.",
+    "reason": "I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-06",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Claude Code HT-4-01 has a second cause. The Claude Agent SDK answers a control request when it reads the line, and it gives the other messages to the adapter one at a time. So in a replay the approval request reaches Cogwork before the tool call that it belongs to.",
+    "reason": "I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-07",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Between two live runs, the order of the entry types is the same on Claude Code in 5 of 5 cases.** It is different on Codex in 3 of 5 and on Cursor in 4 of 5, because the number of events is different (Cursor HT-2-01: 404 and 497 entries). What Cogwork sends has the same order in each pair.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-10",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The drivers of the prototype had no steer.** The module now has the command `steer`. It answers when the Harness took the steer (HI-20): Claude Code, the frame `command_lifecycle` with the state `started` for the `uuid` of the message; Codex, the `userMessage` item with the `clientUserMessageId`; Cursor, `run.steer` returns `complete_delivered`. The steer does not go through the session of `@tanstack/ai-harness`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-11",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Claude Code takes the steer at the tool result: the order is `user` (tool result), `command_lifecycle: started`, the reply. One `result` frame came. Codex and Cursor: one turn, one process. The reply was the word of the steer in each of the 6 live runs.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-12",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Cursor moves the command to the background when a steer comes.** The tool call of `sleep 8` ended 1.5 s after the steer with exit code 0. With the patch of BG-01 (FK-16), the program got the start of a background shell at that moment and its end 7.6 s later. The agent then looked at the terminal file of the SDK below `~/.cursor/projects/`, outside the work folder, 2 or 3 times, with its read tool or with `head`. No approval request came (the mode was `bypassPermissions`). This is why HT-2-01 uses 3 to 4 times the tokens on Cursor.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-13",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**HT-4-01 runs on Cursor: it is not the absent form.** `local.onToolApproval` of `@cursor/sdk` 1.6.1 got a request for `touch ht4.txt`, the turn waited, and the command ran only after Approve. The request came 21.8 s, 2.7 s and 1.5 s after the start of the tool call (3 live runs). The test set says \"absent form\" for this cell.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding for a decision that cites it"
+    }
+  },
+  {
+    "id": "FK-14",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The answer of a callback is in the Recording (CR-10).** A new `out` entry has `of` and `event` (the callback), `n` (the number of its call) and `answer`, or `throw`. The recorder writes it for each answer that is not `undefined`, and the fake compares it. So a callback of the program that only tells something must return nothing. The name of a callback is now its path: `local.onToolApproval`, `local.customTools.thread-read.execute`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-15",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**HT-8-01 on Cursor (TE-02).** The Tool is a custom tool of the Cursor program. Its callback sends the call to the adapter, and the adapter makes the call at the Tool endpoint, with the `toolCallId` as the call id. The Recording holds the call of the callback and its answer, and no `call` entry. In a replay, the fake calls the callback, so the real endpoint runs the Tool again and the fake compares the answer. `Agent.create` holds the description and the input schema of the Tool, so a changed Tool description fails the replay.",
+    "reason": "R, then I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-16",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**HT-5-01 on Cursor runs with the patch of BG-01, in memory.** The three edits of the t3code patch each match one time in the chunk `679.js` of `@cursor/sdk` 1.6.1 (1.6.0: `187.js`). The SDK loads that chunk only when it needs it. The command continued after its turn to its end (25 s), and the program got the start and the end of the shell. The two new members (`backgroundShells.watch`, `backgroundShells.stopAll`) are two rows of the table `CALLS`, so a Recording holds each shell event.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-17",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "When one edit does not apply, HT-5-01 fails in a live run (BG-01 asks for this). It fails by a time limit after 90 s, not with a message that names the patch.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-18",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The Cursor program now sends two more calls in each run** (`backgroundShells.watch`, `backgroundShells.stopAll`). The Recording of HT-1 from the Cursor proof failed at once, as a strict replay must. Each Cursor Recording is new.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-19",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The replay is strict for the new things.** Six changed Recordings each failed: a different approval answer (Cursor), a different Tool answer (Cursor), a different steer text (each Harness), and Codex with no rule for `clientUserMessageId`.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-20",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A replay does not do the action.** The fake makes no file. HT-4-01 reads \"the action is done\" from the tool result of the Harness in the two modes, and it looks for the file only on the real Harness. For this, each driver writes `cogwork.tool.started` and `cogwork.tool.ended`. HT-2-01 also uses them: the case sends the steer when it reads the start of the tool call.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-21",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The recorder missed two forms of the work folder.** Claude Code and the Cursor SDK each make a folder name from the path (`-private-var-folders-…`, `Users-…-work`), and Claude Code puts the uid of the person into a path (`/tmp/claude-502/`). The Recordings of HT-1 and HT-8-01 from the earlier tickets held them. The recorder now replaces them, and no Recording of the branch holds one. A scan of the 15 Recordings found no token, no key, no e-mail address, and no home folder, host name or user name.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-22",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The live runs (TS-26, TS-27).** As in the earlier tickets: Claude Code with `settingSources: []` and the gateway keys, Codex with a scratch `CODEX_HOME`, Cursor with `settingSources: []` and the sign-in of the probe. HT-4-01 runs in the mode `default`, and the case approves the request only when it names the command of the case. HT-2-01 and HT-5-01 run in `bypassPermissions`; their prompts ask for `sleep` only. On Cursor that mode is \"no approval callback\".",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-23",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "A live run saves no Recording when the case does not pass. One live run of HT-8-01 on Cursor did not pass: the agent sent `threadId` in place of `thread`, the Tool host refused the input, and the agent called again. The prompt now names the input key, and the next 2 live runs passed.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-24",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Each live run on Cursor leaves a folder `~/.cursor/projects/<name of the work folder>/` with the terminal files of the SDK. 19 such folders are on this machine now. The runner removes the work folder, and not this one.",
+    "reason": "R",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  },
+  {
+    "id": "FK-25",
+    "ticket": 1782,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The Codex driver of the prototype puts each command into the list of background work, also a command in the foreground. So on Codex, \"the list has one `command` item\" of HT-5-01 does not prove that the command is in the background. Its other checks do.",
+    "reason": "S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"],
+    "proof": {
+      "none": "a finding, no decision cites it"
+    }
+  }
+]

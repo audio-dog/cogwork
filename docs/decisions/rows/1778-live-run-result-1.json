@@ -1,0 +1,78 @@
+[
+  {
+    "id": "LJ-11",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "After a live run, `pnpm scenarios:live` writes or replaces one entry in `docs/decisions/results/<journey row ID>.json`. The file has one entry for each Harness. A new entry replaces the entry of its Harness in its place. The entry has the keys `kind`, `journey`, `harness`, `passed`, `commit`, `date` and `cliVersion`.",
+    "reason": "One file for each journey keeps each file small (the commit hook refuses a file of more than 20,000 bytes), and a diff shows one journey. The CLI changes outside the repository, so its version is part of the proof (TS-31).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-12",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The journey of an entry is the `journey` row whose ID is a tag of the Scenario (`@JO-01`). A Scenario with no tag of a journey row writes no entry. The Playwright reporter of the command gives the tags.",
+    "reason": "The rule of the ticket. The reporter API keeps the `@` of a tag [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-13",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`claude` and `claude-ramp-router` are the Harness `claude-code`. The entry of a `claude-ramp-router` run has `\"authentication\": \"ramp-router\"`. The report counts that entry for Claude Code only before 2027-01-01. The writer writes the entry on each date. A sign-in entry and a Ramp Router entry of `claude-code` stay in the file side by side.",
+    "reason": "TS-26. Change (2026-12-21): TS-26. The report is the one place that decides what counts (_Name the authority; derive the rest_). In the first version, the cutoff controlled only when an entry was written, so a pass from 2026 counted forever [S]. A Ramp Router pass that expires must not replace a sign-in pass that does not.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-14",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A run on a checkout with a change outside `docs/decisions/results` writes no entry. A change in that folder does not count as a change.",
+    "reason": "LJ-07: such a result proves nothing about the commit. Without the exception, the entry of the first Harness makes the run of the second Harness \"changed\" [R: the Git pathspec, by hand]. A person can run the three Harnesses and then commit one time.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-15",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A `not-run` result writes no entry, and the earlier entry stays. A `failed` result writes `passed: false`, and it replaces an earlier pass.",
+    "reason": "A usage limit or a missing sign-in is not a failure (LJ-08) and says nothing about the journey. A failure on a newer commit must remove the earlier pass.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-16",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The report counts a pass only on a commit whose Git history holds the merge commit of each merged pull request of each ticket that serves a feature of the journey. The report reads the merge commits from GitHub and the history with `git rev-list`. A commit that Git does not know stops the report with exit 2 and names the journey.",
+    "reason": "The check needs the merge commit of each pull request from GitHub and a check of the Git history: about 100 lines in the decisions script. No journey row exists yet, so no stale pass can exist today [I]. Change (2026-12-21): DC-10: the live run proves the journey after the last feature merged. A later pull request for a feature makes the earlier pass old, so the journey shows again. A missing commit is an error and not a silent \"no pass\": it is a result that a person must correct.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-17",
+    "ticket": 1778,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The `commit` of a live run is a SHA of 40 hex characters.",
+    "reason": "A ref such as `main` resolves when the report runs, so a pass with it would hold each merge forever. `\"commit\": \"main\"` now fails the decode [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"],
+    "proof": "module-test"
+  }
+]
