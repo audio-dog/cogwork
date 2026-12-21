@@ -1,17 +1,26 @@
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import * as Console from "effect/Console";
+import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
-import { readProofNames, readResults, readRowIndex, readSpecFiles, writeFile } from "./checkout.ts";
+import {
+  readCommitsHeldBy,
+  readProofNames,
+  readResults,
+  readRowIndex,
+  readSpecFiles,
+  writeFile,
+} from "./checkout.ts";
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
 import { printSpecFile, printTicketBody } from "./printed-view.ts";
 import { reportAll, reportPullRequest, reportSpec } from "./report.ts";
 import { type SpecName, specNames } from "./row-index.ts";
+import { Result } from "./row.ts";
 
 const readLocalEvidence = (root: string) =>
   Effect.all(
@@ -25,8 +34,11 @@ const allRows = Effect.fn("Decisions.allRows")(function* (root: string) {
     [readLocalEvidence(root), readProofNames(root), github.tickets],
     { concurrency: "unbounded" },
   );
+  const passedRuns = local.results.filter(Result.guards["live-run"]).filter(({ passed }) => passed);
+  const commitsHeldBy = yield* readCommitsHeldBy(root, passedRuns);
+  const now = yield* DateTime.now;
   const evidence = { ...local, proofNames, tickets };
-  return { title: "All rows", evidence, findings: reportAll(evidence) };
+  return { title: "All rows", evidence, findings: reportAll(evidence, { commitsHeldBy, now }) };
 });
 
 const oneSpec = (spec: SpecName) =>

@@ -113,18 +113,18 @@ export const buildLiveResult = (run: LiveRun, outcome: LiveOutcome, link: (path:
 
 export type ResultHarness = "claude-code" | "codex" | "cursor";
 
-const resultHarnesses = [
+const resultHarnesses: ReadonlyArray<{
+  readonly name: string;
+  readonly harness: ResultHarness;
+  readonly authentication?: "ramp-router";
+}> = [
   { name: "claude", harness: "claude-code" },
-  { name: "claude-ramp-router", harness: "claude-code", until: "2027-01-01T00:00:00.000Z" },
+  { name: "claude-ramp-router", harness: "claude-code", authentication: "ramp-router" },
   { name: "codex", harness: "codex" },
   { name: "cursor", harness: "cursor" },
-] as const satisfies ReadonlyArray<{ name: string; harness: ResultHarness; until?: string }>;
+];
 
-const resultHarnessOf = (name: string, date: string) => {
-  const entry = resultHarnesses.find((candidate) => candidate.name === name);
-  const counts = entry !== undefined && (!("until" in entry) || date < entry.until);
-  return counts ? entry.harness : undefined;
-};
+const resultHarnessOf = (name: string) => resultHarnesses.find((candidate) => candidate.name === name);
 
 export interface ResultEntry {
   readonly kind: "live-run";
@@ -134,6 +134,7 @@ export interface ResultEntry {
   readonly commit: string;
   readonly date: string;
   readonly cliVersion: string;
+  readonly authentication?: "ramp-router";
 }
 
 export interface RowRef {
@@ -150,23 +151,25 @@ const journeyIdOf = (rows: ReadonlyArray<RowRef>, tags: ReadonlyArray<string>) =
 export const resultEntryOf = (run: LiveRun, outcome: LiveOutcome, rows: ReadonlyArray<RowRef>) => {
   const { status } = statusOf(outcome);
   const journey = journeyIdOf(rows, tagsOf(outcome));
-  const harness = resultHarnessOf(run.harness, run.date);
+  const result = resultHarnessOf(run.harness);
   const provesNothing = run.uncommittedChanges || status === "not-run";
-  const lacksAKey = run.cliVersion === undefined || journey === undefined || harness === undefined;
+  const lacksAKey = run.cliVersion === undefined || journey === undefined || result === undefined;
   if (provesNothing || lacksAKey) return undefined;
   return {
     kind: "live-run",
     journey,
-    harness,
+    harness: result.harness,
     passed: status === "passed",
     commit: run.commit,
     date: run.date,
     cliVersion: run.cliVersion,
+    authentication: result.authentication,
   } satisfies ResultEntry;
 };
 
 export const withResultEntry = (entries: ReadonlyArray<ResultEntry>, entry: ResultEntry) => {
-  const isOfItsHarness = (existing: ResultEntry) => existing.harness === entry.harness;
+  const isOfItsHarness = (existing: ResultEntry) =>
+    existing.harness === entry.harness && existing.authentication === entry.authentication;
   const replaceOfItsHarness = (existing: ResultEntry) => (isOfItsHarness(existing) ? entry : existing);
   return entries.some(isOfItsHarness) ? entries.map(replaceOfItsHarness) : [...entries, entry];
 };

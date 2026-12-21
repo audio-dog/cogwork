@@ -21,7 +21,12 @@ interface FakeGitHub {
 }
 
 const openTicket: Ticket = { number: 10, open: true, body: "Serves: TH-27, CM-12\n", mergedPullRequests: [] };
-const closedTicket: Ticket = { number: 12, open: false, body: "Serves: AU-03\n", mergedPullRequests: [13] };
+const closedTicket: Ticket = {
+  number: 12,
+  open: false,
+  body: "Serves: AU-03\n",
+  mergedPullRequests: [{ number: 13, mergeCommit: "merge-13" }],
+};
 
 class FakeGitHubState extends Context.Service<FakeGitHubState, Ref.Ref<FakeGitHub>>()(
   "@cogwork/decisions/commands.test/FakeGitHubState",

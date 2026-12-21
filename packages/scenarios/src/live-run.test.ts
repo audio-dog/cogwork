@@ -156,21 +156,26 @@ describe("the entry of a live run in the results of the decisions", () => {
     expect(entryOf(played([{ status: "passed", tags: ["@TH-27"] }]))).toBeUndefined();
   });
 
-  it("writes the Claude Code entry for Ramp Router until 2027-01-01, and none after", () => {
-    const before = { harness: "claude-ramp-router", date: "2026-12-31T23:59:59.000Z" };
-    const after = { harness: "claude-ramp-router", date: "2027-01-01T00:00:00.000Z" };
+  it("marks a Ramp Router pass as Ramp Router, and writes it for Claude Code", () => {
+    const entry = entryOf(played([{ status: "passed" }]), { harness: "claude-ramp-router" });
 
-    expect(entryOf(played([{ status: "passed" }]), before)?.harness).toBe("claude-code");
-    expect(entryOf(played([{ status: "passed" }]), after)).toBeUndefined();
+    expect(entry).toMatchObject({ harness: "claude-code", passed: true, authentication: "ramp-router" });
   });
 
   it("writes the Claude Code entry for the Claude sign-in", () => {
-    expect(entryOf(played([{ status: "passed" }]), { harness: "claude" })?.harness).toBe("claude-code");
+    const entry = entryOf(played([{ status: "passed" }]), { harness: "claude" });
+
+    expect(entry?.harness).toBe("claude-code");
+    expect(entry?.authentication).toBeUndefined();
   });
 });
 
 describe("the entries of one journey", () => {
-  const entryFor = (harness: ResultEntry["harness"], passed: boolean): ResultEntry => ({
+  const entryFor = (
+    harness: ResultEntry["harness"],
+    passed: boolean,
+    authentication?: ResultEntry["authentication"],
+  ): ResultEntry => ({
     kind: "live-run",
     journey: "JO-01",
     harness,
@@ -178,6 +183,14 @@ describe("the entries of one journey", () => {
     commit: run.commit,
     date: run.date,
     cliVersion: run.cliVersion,
+    authentication,
+  });
+
+  it("keeps a sign-in pass when a Ramp Router pass of the same Harness is written", () => {
+    const signIn = entryFor("claude-code", true);
+    const rampRouter = entryFor("claude-code", false, "ramp-router");
+
+    expect(withResultEntry([signIn], rampRouter)).toEqual([signIn, rampRouter]);
   });
 
   it("replaces the entry of the same Harness in its place, and adds the entry of a new Harness", () => {

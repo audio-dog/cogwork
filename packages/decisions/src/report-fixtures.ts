@@ -1,5 +1,7 @@
+import * as DateTime from "effect/DateTime";
+
 import { printSpecFile, printTicketBody } from "./printed-view.ts";
-import type { Evidence, ProofName, Ticket } from "./report.ts";
+import type { Evidence, LiveRunEvidence, ProofName, Ticket } from "./report.ts";
 import { indexRows } from "./row-index.ts";
 import { type AcceptanceLine, type Feature, type Result, type Row, RowId } from "./row.ts";
 
@@ -198,13 +200,21 @@ export const pictureAgrees: Extract<Result, { readonly kind: "picture-compare" }
   agrees: true,
 };
 
-export const liveRunOn = (harness: "claude-code" | "codex" | "cursor", passed = true) => ({
+export const heldCommit = "0123456789abcdef0123456789abcdef01234567";
+
+const runDate = "2026-12-21T10:00:00.000Z";
+
+export const liveRunOn = (
+  harness: "claude-code" | "codex" | "cursor",
+  passed = true,
+  commit = heldCommit,
+) => ({
   kind: "live-run" as const,
   journey: id("JO-01"),
   harness,
   passed,
-  commit: "0123456789abcdef",
-  date: "2026-12-21T10:00:00.000Z",
+  commit,
+  date: runDate,
   cliVersion: "1.0.0",
 });
 
@@ -214,13 +224,31 @@ export const liveRuns: ReadonlyArray<Result> = [
   liveRunOn("cursor"),
 ];
 
+export const rampRouterPass: Result = {
+  kind: "live-run",
+  journey: id("JO-01"),
+  harness: "claude-code",
+  passed: true,
+  commit: heldCommit,
+  date: runDate,
+  cliVersion: "1.0.0",
+  authentication: "ramp-router",
+};
+
+const mergeCommitOf = (pullRequest: number) => `merge-${pullRequest}`;
+
+export const liveRunEvidence: LiveRunEvidence = {
+  commitsHeldBy: new Map([[heldCommit, new Set([11, 13, 15].map(mergeCommitOf))]]),
+  now: DateTime.makeUnsafe(runDate),
+};
+
 export const completeEvidence = (ofRows: ReadonlyArray<Row> = rows): Evidence => {
   const index = indexRows(ofRows);
   const closedTicket = (number: number, body: string, pullRequest: number): Ticket => ({
     number,
     open: false,
     body: printTicketBody(index, body),
-    mergedPullRequests: [pullRequest],
+    mergedPullRequests: [{ number: pullRequest, mergeCommit: mergeCommitOf(pullRequest) }],
   });
   return {
     index,

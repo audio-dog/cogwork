@@ -96,7 +96,7 @@ an acceptance line and of a journey is `scenario`.
 A result has one of two forms:
 
 - A live run is a run of a journey on a real Harness, with a real model call:
-  `{ "kind": "live-run", "journey": "<ID>", "harness": "claude-code" | "codex" | "cursor", "passed": true, "commit": "<SHA>", "date": "<ISO timestamp>", "cliVersion": "<the output of --version>" }`.
+  `{ "kind": "live-run", "journey": "<ID>", "harness": "claude-code" | "codex" | "cursor", "passed": true, "commit": "<SHA>", "date": "<ISO timestamp>", "cliVersion": "<the output of --version>", "authentication": "ramp-router" }`. `authentication` is optional; with `ramp-router` the pass counts for Claude Code only until 2027-01-01.
   `pnpm scenarios:live` writes it into `<journey ID>.json`. See "The result" in `packages/scenarios/AGENTS.md`.
 - A picture compare is the result of a reviewer that compares a picture of the built screen with the
   prototype: `{ "kind": "picture-compare", "row": "<ID>", "agrees": true }`.
@@ -197,7 +197,9 @@ The report also shows these flags:
 - a prototype row of behaviour or state that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
 - an assumption that is open;
-- a journey whose features are all merged, with no live run that passed on one of the three Harnesses;
+- a journey whose features are all merged, with no live run that passed on one of the three Harnesses
+  on a commit whose history holds each merged pull request of each ticket that serves a feature of
+  the journey (`git rev-list`, so a commit that Git does not know is an error);
 - a printed view that does not agree with its rows.
 
 `report --pull-request` shows less: the served rows with no proof, the two flags of a `Serves:` line

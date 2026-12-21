@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
+import * as DateTime from "effect/DateTime";
 
 import { printSpecFile } from "./printed-view.ts";
 import {
@@ -6,11 +7,13 @@ import {
   chatSpecTemplate,
   completeEvidence,
   emptyNameAssumption,
+  liveRunEvidence,
   liveRunOn,
   liveRuns,
   nameDecision,
   pictureAgrees,
   pinFeature,
+  rampRouterPass,
   proofNames,
   renameFeature,
   renameLine,
@@ -48,7 +51,7 @@ const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("
 
 describe("the report of all rows", () => {
   it("has no gap when each row is at the end of its chain", () => {
-    expect(reportAll(complete)).toEqual([]);
+    expect(reportAll(complete, liveRunEvidence)).toEqual([]);
   });
 
   it.each([
@@ -220,19 +223,19 @@ describe("the report of all rows", () => {
       groups: ["data", "ticket"],
     },
   ])("shows $name", ({ evidence, subject, groups }) => {
-    expect(groupsFor(reportAll(evidence), subject)).toEqual(groups);
+    expect(groupsFor(reportAll(evidence, liveRunEvidence), subject)).toEqual(groups);
   });
 
   it("takes a row in `bears` of a named feature as served", () => {
     const onlyTheFeature = withTicket(complete, 10, { body: "Serves: TH-27\n" });
 
-    expect(groupsFor(reportAll(onlyTheFeature), "CM-12")).toEqual([]);
+    expect(groupsFor(reportAll(onlyTheFeature, liveRunEvidence), "CM-12")).toEqual([]);
   });
 
   it("shows only the first broken link of a row", () => {
     const nothingBuilt = withChange(complete, { tickets: [], proofNames: [] });
 
-    expect(groupsFor(reportAll(nothingBuilt), "TH-27")).toEqual(["ticket"]);
+    expect(groupsFor(reportAll(nothingBuilt, liveRunEvidence), "TH-27")).toEqual(["ticket"]);
   });
 
   it("does not ask for a live run while a feature of the journey is not merged", () => {
@@ -240,12 +243,35 @@ describe("the report of all rows", () => {
       mergedPullRequests: [],
     });
 
-    expect(groupsFor(reportAll(notMerged), "JO-01")).toEqual([]);
+    expect(groupsFor(reportAll(notMerged, liveRunEvidence), "JO-01")).toEqual([]);
+  });
+
+  it("does not count a pass on a commit that does not hold each merged pull request of a feature", () => {
+    const secondTicket: Ticket = {
+      number: 16,
+      open: false,
+      body: "Serves: TH-27\n",
+      mergedPullRequests: [{ number: 17, mergeCommit: "merge-17" }],
+    };
+    const evidence = withChange(complete, { tickets: [...complete.tickets, secondTicket] });
+
+    expect(groupsFor(reportAll(evidence, liveRunEvidence), "JO-01")).toEqual(["live-run"]);
+  });
+
+  it("counts a pass on Ramp Router for Claude Code only until 2027-01-01", () => {
+    const evidence = withChange(complete, { results: [rampRouterPass, ...liveRuns.slice(1), pictureAgrees] });
+    const after = { ...liveRunEvidence, now: DateTime.makeUnsafe("2027-01-01T00:00:00Z") };
+
+    expect(groupsFor(reportAll(evidence, liveRunEvidence), "JO-01")).toEqual([]);
+    expect(groupsFor(reportAll(evidence, after), "JO-01")).toEqual(["live-run"]);
   });
 
   it("names the new ID when a ticket names the old ID of a row", () => {
     const renamed = completeEvidence(rowsWith({ ...nameDecision, formerId: "TE-01" }));
-    const findings = reportAll(withTicket(renamed, 10, { body: "Serves: TH-27, CM-12, TE-01\n" }));
+    const findings = reportAll(
+      withTicket(renamed, 10, { body: "Serves: TH-27, CM-12, TE-01\n" }),
+      liveRunEvidence,
+    );
 
     expect(findings.find(({ subject }) => subject === "#10")?.message).toContain("the old ID of CM-12");
   });

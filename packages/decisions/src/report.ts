@@ -1,3 +1,5 @@
+import * as DateTime from "effect/DateTime";
+
 import type { Finding, FindingGroup } from "./finding.ts";
 import { blocksOf, marksWithNoEnd, printSpecFile, printTicketBody, servedIds } from "./printed-view.ts";
 import { checkRows, type RowIndex, rowsOf, type SpecName, specOfFeature, specsOf } from "./row-index.ts";
@@ -21,7 +23,12 @@ export interface Ticket {
   readonly number: number;
   readonly open: boolean;
   readonly body: string;
-  readonly mergedPullRequests: ReadonlyArray<number>;
+  readonly mergedPullRequests: ReadonlyArray<MergedPullRequest>;
+}
+
+export interface MergedPullRequest {
+  readonly number: number;
+  readonly mergeCommit: string;
 }
 
 export interface ProofName {
@@ -150,6 +157,10 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
     gapToSpec: (row: Row) => firstGap(row, 1),
     gapToProof: (row: Row) => firstGap(row, links.length),
     isMerged: (row: Row) => firstGap(row, links.length - 1).length === 0,
+    mergeCommitsOf: (row: Row) =>
+      servingTickets(row).flatMap(({ mergedPullRequests }) =>
+        mergedPullRequests.map(({ mergeCommit }) => mergeCommit),
+      ),
     unproven: (row: Row) => found("proof", row.id, proofGap(row)),
   };
 };
@@ -193,20 +204,40 @@ const pictureFlag = (results: ReadonlyArray<Result>) => {
   );
 };
 
-const liveRunFlag = ({ index, results }: Evidence, isMerged: (row: Row) => boolean) => {
-  const passed = new Set(
-    results
-      .filter(Result.guards["live-run"])
-      .flatMap((run) => (run.passed ? [`${run.journey} ${run.harness}`] : [])),
-  );
+export interface LiveRunEvidence {
+  readonly commitsHeldBy: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly now: DateTime.Utc;
+}
+
+const rampRouterCountsUntil = DateTime.makeUnsafe("2027-01-01T00:00:00Z");
+
+type LiveRunResult = Extract<Result, { readonly kind: "live-run" }>;
+
+const liveRunFlag = (
+  { index, results }: Evidence,
+  chain: ReturnType<typeof makeChain>,
+  { commitsHeldBy, now }: LiveRunEvidence,
+) => {
+  const liveRuns = results.filter(Result.guards["live-run"]);
+  const authenticationCounts = (run: LiveRunResult) =>
+    run.authentication !== "ramp-router" || DateTime.isLessThan(now, rampRouterCountsUntil);
   return (row: Row) => {
     if (!Row.guards.journey(row)) return [];
-    if (!rowsOf(index, row.features).every(isMerged)) return [];
-    const missing = harnesses.filter((harness) => !passed.has(`${row.id} ${harness}`));
+    const features = rowsOf(index, row.features);
+    if (!features.every(chain.isMerged)) return [];
+    const merges = features.flatMap(chain.mergeCommitsOf);
+    const holdsEachMerge = (run: LiveRunResult) =>
+      merges.every((merge) => commitsHeldBy.get(run.commit)?.has(merge) === true);
+    const counts = (run: LiveRunResult) =>
+      run.journey === row.id && run.passed && holdsEachMerge(run) && authenticationCounts(run);
+    const passedOn = new Set(liveRuns.filter(counts).map(({ harness }) => harness));
+    const missing = harnesses.filter((harness) => !passedOn.has(harness));
     return found(
       "live-run",
       row.id,
-      missing.length === 0 ? undefined : `no live run passed on ${missing.join(", ")}`,
+      missing.length === 0
+        ? undefined
+        : `no live run passed on ${missing.join(", ")} on a commit that holds each merged pull request of its features`,
     );
   };
 };
@@ -252,14 +283,14 @@ const specFileFindings =
 const buildTickets = (tickets: ReadonlyArray<Ticket>) =>
   tickets.filter((ticket) => servedIds(ticket.body) !== undefined);
 
-export const reportAll = (evidence: Evidence) => {
+export const reportAll = (evidence: Evidence, liveRunEvidence: LiveRunEvidence) => {
   const { index, specFiles, results } = evidence;
   const chain = makeChain(evidence);
   const finders = [
     chain.gapToProof,
     ...specStageFlags(index),
     pictureFlag(results),
-    liveRunFlag(evidence, chain.isMerged),
+    liveRunFlag(evidence, chain, liveRunEvidence),
   ];
   return [
     ...checkRows(index),
