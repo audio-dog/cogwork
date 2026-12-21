@@ -1,0 +1,89 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_af74625da8a3f2 92-104
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_12d3627facc39c 13
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_a63527929c2ccf 39
+docs/decisions/rows/1523-features-git-1.json
+  s_c8d82926218d7d::t_7d66a1a6f1c8ac 24-26,53
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_07b68fd994009e 26-33,61-72,138-142,156-165,280-286
+docs/decisions/rows/1523-features-models-2.json
+  s_c8d82926218d7d::t_07770015da80a7 35
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_997f83f9a0852e 13,41,114,167-169,278-283
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_59dc6eb711699e 37-45,170-182,196
+docs/decisions/rows/1523-features-settings-frame-1.json
+  s_c8d82926218d7d::t_7bff674a3ffe75 87-95
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_33f35c2564ae50 76,112-117
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_11eb0fea78c425 97
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_fb172f56cc190f 99
+docs/decisions/rows/1523-features-source-control-2.json
+  s_c8d82926218d7d::t_2b8dc5e402bbf6 211
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_9b5ff6c2b469d3 49-60,160
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_8ab9bbf148b2c1 39,69-76,261-282
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_9c848ae4b8cc52 13-33,46-60,73,86,129,153-189,203,216-233,246-261,274-286,300,325-331
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_db55216f07431c 27-39,66-82,124-149,185-207,235-247,276
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_dd5f65f15cdae1 130-143,229-231
+docs/decisions/rows/chat-threads-list-1.json
+  s_c8d82926218d7d::t_4b7be0826bb6ef 1-411
+docs/decisions/rows/chat-threads-list-10.json
+  s_c8d82926218d7d::t_1d7976a4aa8e96 1-424
+docs/decisions/rows/chat-threads-list-11.json
+  s_c8d82926218d7d::t_72281203b57fb7 1-407
+docs/decisions/rows/chat-threads-list-12.json
+  s_c8d82926218d7d::t_eca741361d8d94 1-287
+docs/decisions/rows/chat-threads-list-2.json
+  s_c8d82926218d7d::t_a02f8d6d33fe97 1-361
+docs/decisions/rows/chat-threads-list-3.json
+  s_c8d82926218d7d::t_9a311abadca74b 1-429
+docs/decisions/rows/chat-threads-list-4.json
+  s_c8d82926218d7d::t_8839d5ee7369ae 1-420
+docs/decisions/rows/chat-threads-list-5.json
+  s_c8d82926218d7d::t_47961832c64cbd 1-435
+docs/decisions/rows/chat-threads-list-6.json
+  s_c8d82926218d7d::t_41f43295b241d0 1-403
+docs/decisions/rows/chat-threads-list-7.json
+  s_c8d82926218d7d::t_5e57281465f027 1-417
+docs/decisions/rows/chat-threads-list-8.json
+  s_c8d82926218d7d::t_6f9ed2164d2914 1-377
+docs/decisions/rows/chat-threads-list-9.json
+  s_c8d82926218d7d::t_8a6097c8608d4e 1-435
+docs/decisions/rows/chat-threads-list-assumptions-1.json
+  s_c8d82926218d7d::t_89932201c145e5 1-209
+docs/spec/chat/threads-list-2.md
+  s_c8d82926218d7d::t_ea44fe247ed4a9 1-40
+docs/spec/chat/threads-list-3.md
+  s_c8d82926218d7d::t_80c80a20eb9ffc 1-38
+docs/spec/chat/threads-list-4.md
+  s_c8d82926218d7d::t_e7a5fc35d8bb3d 1-32
+docs/spec/chat/threads-list-5.md
+  s_c8d82926218d7d::t_d9c6100e6d5246 1-37
+docs/spec/chat/threads-list.md
+  s_c8d82926218d7d::t_2827d5f09bc715 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c7c8990d2310cd234dfee651d111455a9d7f54a5",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
