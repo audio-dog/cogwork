@@ -1,0 +1,21 @@
+packages/scenarios/src/prototype-states-chat-thread-messages.scenario.mjs
+  s_a45bf6de1e677e::t_0d2fed80726c8f 36-39,42-43,45
+.github/workflows/debug-scenario-scroll.yml
+  s_a45bf6de1e677e::t_29a9bc71f7ab6e 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b3c8fc811062436e2bf2540305a19c464daf8c16",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
