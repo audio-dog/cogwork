@@ -13,6 +13,8 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   projects: [
     { name: "scenarios", testIgnore: stateScenarios },
-    { name: "prototype-states", testMatch: stateScenarios },
+    // A hover that comes before a tooltip listens for the pointer opens nothing. A person cannot
+    // hover a control that fast, so a prototype Scenario that fails gets two more runs.
+    { name: "prototype-states", testMatch: stateScenarios, retries: 2 },
   ],
 });

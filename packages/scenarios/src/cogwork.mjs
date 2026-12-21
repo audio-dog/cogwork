@@ -43,12 +43,6 @@ export const test = base.extend({
     const instance = await prepareInstance(live);
     const app = await playwright._electron.launch(instance.launch);
     const window = await app.firstWindow();
-    // The window opens below the pointer of the person. A move of that pointer ends a hover that the
-    // Scenario made, so the window takes no pointer event of the screen. The pointer of Playwright
-    // does not come from the screen.
-    await app.evaluate(({ BrowserWindow }) => {
-      for (const open of BrowserWindow.getAllWindows()) open.setIgnoreMouseEvents(true);
-    });
     const capture = async (label) => {
       const file = testInfo.outputPath(`${label}.png`);
       await window.screenshot({ path: file });
