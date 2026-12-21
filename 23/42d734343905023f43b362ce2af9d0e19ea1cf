@@ -1,0 +1,52 @@
+packages/engine/prototype/harness-interaction/cursor/sdk-surface.mjs
+  s_71dd7406625c5c::t_287d3a8ded8fa7 1-108
+packages/engine/prototype/harness-interaction/cursor-driver.ts
+  s_71dd7406625c5c::t_d66a83a635d0b9 1-101,105-111,113-180
+  s_71dd7406625c5c::t_7ed13db4cbe44b 102-104,112
+packages/engine/prototype/harness-interaction/driver.ts
+  s_71dd7406625c5c::t_7ed13db4cbe44b 12
+packages/engine/prototype/harness-interaction/cases-record.ts
+  s_71dd7406625c5c::t_7ed13db4cbe44b 6-8,14
+packages/engine/prototype/harness-interaction/harness-interaction-live.ts
+  s_71dd7406625c5c::t_7ed13db4cbe44b 17,32-36
+packages/engine/prototype/harness-interaction/cursor/cursor-program.mjs
+  s_71dd7406625c5c::t_ce3e0386368c53 48
+  s_71dd7406625c5c::t_aa8b4d22dceab3 1-47,49-85
+packages/engine/prototype/harness-interaction/cursor/sdk-seam.mjs
+  s_71dd7406625c5c::t_aa8b4d22dceab3 1-13
+packages/engine/prototype/harness-interaction/client.ts
+  s_71dd7406625c5c::t_2208774e9951f9 4,45
+  s_71dd7406625c5c::t_4e44cf31373cc6 5,35-44
+  s_71dd7406625c5c::t_19a9e7f73e0591 46-47
+packages/engine/prototype/harness-interaction/fake/cursor-sdk-replay.mjs
+  s_71dd7406625c5c::t_aa8b4d22dceab3 47-54,72-73,76-77
+  s_71dd7406625c5c::t_bcba8c748da74f 1-46,55-71,74-75,78-88
+packages/engine/prototype/harness-interaction/cursor/sdk-recorder.mjs
+  s_71dd7406625c5c::t_6e52b5fda5a9a6 1-60
+packages/engine/prototype/harness-interaction/recordings.ts
+  s_71dd7406625c5c::t_4e44cf31373cc6 7,11,54-78,87-93,99,103,118,123
+packages/engine/prototype/harness-interaction/cases-common.ts
+  s_71dd7406625c5c::t_4e44cf31373cc6 6,9,88,93-95,98-100,108-109,113,154,156-161
+  s_71dd7406625c5c::t_2208774e9951f9 87,89-92,96-97,153
+packages/engine/prototype/harness-interaction/recordings/cursor-case-ht1.ndjson
+  s_71dd7406625c5c::t_6f4b9131a7501b 1-3
+  s_71dd7406625c5c::t_a7713057522957 4-16
+packages/engine/prototype/harness-interaction/package.json
+  s_71dd7406625c5c::t_3599d27dc15da5 4,7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2342d734343905023f43b362ce2af9d0e19ea1cf",
+  "prompts": {},
+  "sessions": {
+    "s_71dd7406625c5c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "733d86b0-ad91-49ee-a502-1700428e1464",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
