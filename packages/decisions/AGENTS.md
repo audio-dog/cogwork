@@ -1,0 +1,208 @@
+# Decisions — agent guide
+
+The map is the plan for the chat-first Cogwork: [issue 1510](https://github.com/audio-dog/cogwork/issues/1510).
+Each decision of the map has an ID. This package follows each decision to a proof that passes on
+`main`. The design is [DC-01 to DC-17](https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138).
+
+## This package is temporary
+
+It exists only for the rework to the chat-first Cogwork. It goes when the chat spec and the Workflows
+spec are fully built: `pnpm decisions report` shows no gap, and each journey passed its live runs
+(DC-10). It is not a part of the product, and no product code imports it.
+
+The change that removes it removes these things together:
+
+- `packages/decisions`, the script `decisions` of the root `package.json`, and its entry in `knip.json`;
+- the job `decisions` of `.github/workflows/pull-request.yml`;
+- the section "Decisions" of the root `AGENTS.md`, and the lines on rows in `packages/scenarios/AGENTS.md`;
+- the fixture `ranSteps` and `declared-steps.ts` of `packages/scenarios`, which exist for the script.
+
+The data files of `docs/decisions` and the spec folders `docs/spec/chat` and `docs/spec/workflows` stay.
+They are the record of what was decided. The maintainer decided this. The marks in the spec files
+stay as they are: with no script, the text between them does not change again.
+
+Before that change, a person with the admin role takes `decisions` out of the required checks of the
+ruleset `main`. A required check that no job reports blocks each pull request.
+
+## The words
+
+These words are for this work. They are not terms of the product glossaries.
+
+- **Row:** one decision with its ID, in a data file. The data files are the only place that holds the
+  words of a decision.
+- **Proof:** the thing that shows that a row is built: a Scenario, a test, or a document.
+- **Build ticket:** an issue that names the rows that it builds, in a line that starts with `Serves:`.
+- **Printed view:** the text that the script writes from the rows into a spec file or into a build
+  ticket. No person and no agent edits it.
+- **Gap:** a link of a row that is not there. The report shows the first gap of each row.
+
+```sh
+pnpm decisions report                      # each row, to the end of its chain, and each flag
+pnpm decisions report --spec chat          # the completion test of a spec: chat or workflows
+pnpm decisions report --pull-request 1234  # what the CI job `decisions` runs
+pnpm decisions print                       # write the rows into the spec files and the open build tickets
+```
+
+| Exit | Meaning                                                               |
+| ---- | --------------------------------------------------------------------- |
+| 0    | No gap.                                                               |
+| 1    | A gap. The report names each one. A wrong argument also exits with 1. |
+| 2    | The script could not read a data file, the Scenarios, Git, or GitHub. |
+
+`report --spec` reads only files. The other commands read GitHub through `gh`. Only `print` writes:
+the spec files, and the body of each open issue that has a `Serves:` line.
+
+## The data files
+
+- `docs/decisions/rows/*.json`: each file is a JSON array of rows. The script reads each `.json` file
+  that is directly in the folder. The file names and the split into files are free. The commit hook
+  refuses a file of more than 20,000 bytes (`scripts/check-file-tokens.mjs`).
+- With no data file, each report says "0 row(s): no gap".
+- `docs/decisions/results/*.json`: each file is a JSON array of results.
+- A key that the schema does not have is an error. `src/row.ts` is the schema.
+
+Each row has these keys:
+
+| Key        | Value                                                                                                                      |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `id`       | One format: `TH-27`, `SC-11a`, `LP-D4`, `SP-KB-Q1`. An acceptance line can take the ID of its feature and `.n`: `TH-27.1`. |
+| `ticket`   | The number of the ticket that the row came from.                                                                           |
+| `kind`     | `feature`, `decision`, `rule`, `inference`, `finding`, `prototype-item`, `acceptance-line`, `journey`, `assumption`.       |
+| `system`   | `shared`, `chat`, or `afk`.                                                                                                |
+| `words`    | The words of the decision.                                                                                                 |
+| `reason`   | Optional.                                                                                                                  |
+| `sources`  | The links to the source comments.                                                                                          |
+| `proof`    | `scenario`, `harness-case`, `module-test`, `structure-check`, `document`, or `{ "none": "<the reason>" }`.                 |
+| `formerId` | Optional. The old ID, when the row got a new one.                                                                          |
+
+Some kinds have more keys:
+
+| Kind              | Keys                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `feature`         | `answer`: `In`, `Later`, `Never`, or `Out (map)`. `bears`: the IDs of the rows that bear on it. |
+| `acceptance-line` | `feature`: the ID of its feature. `cites`: the IDs of the rows that are its source.             |
+| `journey`         | `features`: the IDs of its features, one or more.                                               |
+| `prototype-item`  | `aspect`: `behaviour`, `state`, `words`, or `layout`.                                           |
+| `assumption`      | `state`: `open`, `accepted`, or `rejected`.                                                     |
+
+A `rule` is a rule for each ticket: `print` writes each rule into each build ticket.
+
+The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
+an acceptance line and of a journey is `scenario`.
+
+A result has one of two forms:
+
+- A live run is a run of a journey on a real Harness, with a real model call:
+  `{ "kind": "live-run", "journey": "<ID>", "harness": "claude-code" | "codex" | "cursor", "passed": true }`.
+- A picture compare is the result of a reviewer that compares a picture of the built screen with the
+  prototype: `{ "kind": "picture-compare", "row": "<ID>", "agrees": true }`.
+
+## A spec file
+
+A spec is a folder of Markdown files: `docs/spec/chat` and `docs/spec/workflows`. An **In** feature of
+the automation area (the IDs that start with `AU-`) belongs to the Workflows spec. Each other feature
+belongs to the chat spec.
+
+A spec file names rows between two marks, and `print` writes the rows between them:
+
+```md
+<!-- decisions:features TH-27, TH-28 -->
+<!-- decisions:end -->
+```
+
+| Part           | Holds                                                                |
+| -------------- | -------------------------------------------------------------------- |
+| `features`     | The **In** features of the spec.                                     |
+| `out-of-scope` | The features with the answer Later, Never, or Out (map).             |
+| `rows`         | Each other row: a journey, a rule, a decision that no feature lists. |
+
+`print` writes a feature with its acceptance lines and with the rows in its `bears`. Do not edit the
+text between two marks. Write prose outside the marks, and do not state a decision there: a new
+statement is a new row of the kind `assumption`.
+
+## A build ticket
+
+A build ticket is an issue with a line that starts with `Serves:`.
+
+```md
+Serves: TH-27, CM-12
+```
+
+- The ticket serves each ID of the line. For a feature of the line, it also serves each acceptance
+  line of the feature and each row in its `bears`.
+- `print` adds a part `<!-- decisions:serves -->` with those rows to the body of an open ticket.
+- The script also reads `**Serves:** TH-27` and `- Serves: TH-27`. It does not read a line in a code
+  fence.
+- An issue with no `Serves:` line is not a build ticket. A pull request that closes no build ticket
+  passes the CI job.
+
+## How a proof names its row
+
+The row names the kind of its proof. The proof names the row. The script reads the names and runs no
+proof: the jobs `test` and `scenarios` of CI run each proof.
+
+| Proof             | Where                                                 | The name of the row                                     |
+| ----------------- | ----------------------------------------------------- | ------------------------------------------------------- |
+| `scenario`        | `packages/scenarios/src/*.scenario.mjs`               | A tag `@TH-27`, or a declared step. See below.          |
+| `harness-case`    | `packages/harness-testing/src/**/*.ts`                | `[TS-12]` in the title of the case.                     |
+| `module-test`     | `*.test.ts` and `*.test.tsx` in `apps` and `packages` | `[CM-12]` or `[CM-12, CM-13]` in the title of the test. |
+| `structure-check` | `configs/lint/tests/*.test.mjs`                       | `[CS-20]` in the title of the test.                     |
+| `document`        | `docs/**/*.md`                                        | A line `Proves: SP-01, SP-08`.                          |
+
+A Scenario names a row in two ways:
+
+```js
+test(
+  "A person renames a thread",
+  { tag: ["@TH-27"], annotation: [{ type: "step", description: "TH-27.1" }] },
+  async ({ cogwork }) => {
+    await cogwork.step("TH-27.1", async () => {
+      await expect(cogwork.window.getByText("New name")).toBeVisible();
+    });
+  },
+);
+```
+
+- A tag names a row that the whole Scenario proves: a feature or a journey.
+- An annotation of the type `step` names a row that one step shows. `cogwork.step` runs the step and
+  saves a picture with the ID as its label. Each acceptance line must be a step.
+- Playwright lists the tags and the annotations and starts no app. It does not list a step. Thus a
+  Scenario fails when its declared steps and the steps that ran are not the same.
+- The script does not read a Scenario with `test.skip` or `test.fixme`. A Scenario that names a row
+  and calls `test.skip()` in its body fails.
+
+The script does not read a test title on a line with `.skip`, `.todo` or `.fixme`, or in a comment.
+
+## What the report shows
+
+For each row, the first broken link of this chain:
+
+1. **In a spec.** The part that fits the answer of a feature names it, and an **In** feature has an
+   acceptance line. A different row is in a part, or a feature in a part has it in `bears`.
+2. **In a build ticket.** A ticket serves it. The script reads the open and the closed issues.
+3. **In a merged pull request** that closes that ticket.
+4. **A proof** of the kind that the row names.
+
+A row with a proof of `none` is done at link 1. `report --spec` stops each row at link 1.
+
+The report also shows these flags:
+
+- the data: a link to a row that does not exist, two rows with one ID, a proof that the kind does not permit;
+- a `Serves:` line with no ID, or with an ID that no row has;
+- a row that no feature has in `bears`, and that is not a `rule`;
+- a prototype row of behaviour or state that no acceptance line cites;
+- a prototype row of words or layout with no picture compare that agrees;
+- an assumption that is open;
+- a journey whose features are all merged, with no live run that passed on one of the three Harnesses;
+- a printed view that does not agree with its rows.
+
+`report --pull-request` shows less: the served rows with no proof, the two flags of a `Serves:` line
+and of a printed view, and the flags of the data. A merged pull request counts only when its base is
+`main`.
+
+## The code
+
+- `src/report.ts` holds the chain and the flags as functions of data. `src/printed-view.ts` holds the
+  marks and the text of a view. Change a rule there, with a test in `report.test.ts`.
+- `src/checkout.ts` and `src/github.ts` read the files, the Scenarios, Git, and GitHub.
+- The script compares IDs and text. It does not judge the meaning of a text, and it makes no model call.

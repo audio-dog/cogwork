@@ -44,6 +44,10 @@
       "entry": ["src/**/*.test.{ts,tsx}"],
       "project": ["**/*.{mjs,ts,tsx}"]
     },
+    "packages/decisions": {
+      "entry": ["src/**/*.test.ts"],
+      "project": ["src/**/*.ts"]
+    },
     "packages/engine": {
       "entry": ["src/**/*.test.{ts,tsx}"],
       "project": ["src/**/*.{ts,tsx}"],
