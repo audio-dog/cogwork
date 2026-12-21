@@ -1,0 +1,33 @@
+packages/decisions/split-into-tickets.md
+  s_b40d4f7ddedf36::t_b278777bdf2e87 12-18,21-31,34-39,45-50,55-57,59-60
+  s_b40d4f7ddedf36::t_2f4b960ec9b3f6 51
+  s_b40d4f7ddedf36::t_baded8cf16457f 1-11,19-20,32-33,40-44,52-54,58
+packages/decisions/AGENTS.md
+  s_b40d4f7ddedf36::t_c417b90eb94822 203-208
+packages/decisions/write-a-spec.md
+  s_b40d4f7ddedf36::t_f310eaa33b15bf 23-36,39-46,60-63,65-67,72-76,81,85-86,90-91,93-95,99-104,111,115-120,124
+  s_b40d4f7ddedf36::t_c327358527454e 1-17,47-59,64,68-71,77-80,82-84,87-89,92,96-98,105-110,112-114,121-123
+  s_b40d4f7ddedf36::t_63b72b15634b0d 37-38
+  s_b40d4f7ddedf36::t_2f4b960ec9b3f6 18-22
+AGENTS.md
+  s_b40d4f7ddedf36::t_2b926cfd856ea9 36
+packages/decisions/build-a-ticket.md
+  s_b40d4f7ddedf36::t_8e48b4aa4abe10 3-5,11-20,22-33,45,47-49,57-66
+  s_b40d4f7ddedf36::t_e0c10989ceafdd 1-2,6-10,21,34-44,46,50-56,67-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2f15cea4a70b8177618a2349069ae8d0bc0ad7a9",
+  "prompts": {},
+  "sessions": {
+    "s_b40d4f7ddedf36": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "692e319b-47df-42e6-9ee0-7d1ade6d1bde",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
