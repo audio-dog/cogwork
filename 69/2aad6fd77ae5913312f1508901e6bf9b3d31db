@@ -1,0 +1,39 @@
+docs/decisions/rows/1524-what-an-agent-may-do-1.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 85
+docs/decisions/rows/1739-settings-keybindings-3.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 97
+docs/decisions/rows/1531-harness-test-set-1.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 50
+docs/decisions/rows/1739-settings-keybindings-7.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 37,52
+docs/decisions/rows/1755-workflows-runs-catalog-1.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 7,21,35,49,63,77,91,105
+docs/decisions/rows/1739-settings-rest-6.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 7,22,37,67,82,97,112,127,142,172
+docs/decisions/rows/1526-shared-list-3.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 52
+docs/decisions/rows/1739-settings-harnesses-a-6.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 142
+docs/decisions/rows/1739-settings-keybindings-2.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 307
+docs/decisions/rows/1739-settings-harnesses-a-4.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 382
+docs/decisions/rows/1739-settings-keybindings-5.json
+  s_d5384385a0c7e8::t_eee51b6d4c80cb 142,148,157,163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "692aad6fd77ae5913312f1508901e6bf9b3d31db",
+  "prompts": {},
+  "sessions": {
+    "s_d5384385a0c7e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc07b109-192e-48ed-b901-85a2385b752c",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
