@@ -1,0 +1,30 @@
+packages/decisions/src/report-fixtures.ts
+  s_c8d82926218d7d::t_c0ec9216d5e734 84,95
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_c0ec9216d5e734 8,10,176-185,337-346
+  s_c8d82926218d7d::t_f02f25e0c2c581 347-348
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_72d5bb030a6a58 179-191,203,220
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_72d5bb030a6a58 12-15
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_72d5bb030a6a58 4,49
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_c0ec9216d5e734 69-79,93-97,208,210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "070928f8bd6308c13eae977b5d08c2b7ea4f39da",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
