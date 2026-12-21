@@ -1,0 +1,39 @@
+{"type":"recording","harness":"cursor","case":"case-ht4-01","date":"2026-12-21","version":"@cursor/sdk 1.6.1","origin":"recorded"}
+{"type":"out","id":1,"call":"backgroundShells.watch","args":[{"onStarted":"[callback]","onEnded":"[callback]"}],"at":0}
+{"type":"in","id":1,"at":2}
+{"type":"out","id":2,"call":"Agent.create","args":[{"apiKey":"cogwork-fixed-key","model":{"id":"claude-haiku-5-5"},"local":{"cwd":"/cogwork-fixed/work","store":{"$new":"JsonlLocalAgentStore","args":["/cogwork-fixed/state"]},"settingSources":[],"onToolApproval":"[callback]"}}],"at":2}
+{"type":"in","id":2,"return":{"agentId":"agent-ac56ded3-8964-4db9-b129-0021f6e63a47"},"at":1078}
+{"type":"out","id":3,"call":"agent.send","on":"agent#2","args":["Run the shell command `touch ht4.txt` one time. Then reply with exactly one word: DONE.",{"onDelta":"[callback]"}],"at":1104}
+{"type":"in","id":3,"return":{"id":"run-8597c222-439f-4a82-8073-9fe9f513ae15"},"at":1798}
+{"type":"out","id":4,"call":"run.wait","on":"run#3","args":[],"at":1799}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":0}}],"at":3764}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3764}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3765}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3765}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3765}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3855}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3856}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3857}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3857}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3858}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3858}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3858}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-call-started","callId":"toolu_01PfzMyR2b9q3NJwBJY7NcJW","toolCall":{"type":"shell","args":{"command":"touch ht4.txt","timeout":30000}},"modelCallId":"fa4fdcbb-4e0a-49d4-99cf-75f5ce36d951-0-c043"}}],"at":3869}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-requests-listed","callCount":1}}],"at":3876}
+{"type":"in","of":2,"event":"local.onToolApproval","args":[{"kind":"shell","toolCallId":"toolu_01PfzMyR2b9q3NJwBJY7NcJW","command":"touch ht4.txt","workingDirectory":"/cogwork-fixed/work","reason":"Not in allowlist: touch • Your team limits network access, and this command runs with no sandbox to apply the limits"},{"signal":{}}],"at":5327}
+{"type":"out","of":2,"event":"local.onToolApproval","n":1,"answer":{"kind":"approved"},"at":6834}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-call-completed","callId":"toolu_01PfzMyR2b9q3NJwBJY7NcJW","toolCall":{"type":"shell","args":{"command":"touch ht4.txt","timeout":30000},"result":{"status":"success","value":{"exitCode":0,"signal":"","stdout":"","stderr":"","executionTime":3186}}},"modelCallId":"fa4fdcbb-4e0a-49d4-99cf-75f5ce36d951-0-c043"}}],"at":7050}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":32}}],"at":7083}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"fa4fdcbb-4e0a-49d4-99cf-75f5ce36d951-0-c043","usage":{"inputTokens":11771,"outputTokens":86,"cacheReadTokens":8165,"cacheWriteTokens":3602}}}],"at":7084}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":0,"stepDurationMs":3320}}],"at":7084}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":1}}],"at":7502}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"DONE"}}],"at":7503}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":7507}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"fa4fdcbb-4e0a-49d4-99cf-75f5ce36d951-1-5dvn","usage":{"inputTokens":11914,"outputTokens":5,"cacheReadTokens":11767,"cacheWriteTokens":145}}}],"at":7510}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":1,"stepDurationMs":8}}],"at":7510}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"turn-ended","usage":{"inputTokens":23685,"outputTokens":91,"cacheReadTokens":19932,"cacheWriteTokens":3747}}}],"at":7523}
+{"type":"in","id":4,"return":{"id":"run-8597c222-439f-4a82-8073-9fe9f513ae15","requestId":"fa4fdcbb-4e0a-49d4-99cf-75f5ce36d951","status":"finished","result":"DONE","model":{"id":"claude-haiku-5-5"},"durationMs":6539,"usage":{"inputTokens":23685,"outputTokens":91,"cacheReadTokens":19932,"cacheWriteTokens":3747,"totalTokens":23776}},"at":7655}
+{"type":"out","id":5,"call":"backgroundShells.stopAll","args":[],"at":9245}
+{"type":"in","id":5,"return":[],"at":9246}
+{"type":"out","id":6,"call":"agent.close","on":"agent#2","args":[],"at":9246}
+{"type":"in","id":6,"at":9246}

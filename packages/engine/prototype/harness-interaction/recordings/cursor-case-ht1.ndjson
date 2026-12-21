@@ -1,14 +1,47 @@
 {"type":"recording","harness":"cursor","case":"case-ht1","date":"2026-12-21","version":"@cursor/sdk 1.6.1","origin":"recorded"}
-{"type":"out","id":1,"call":"Agent.create","args":[{"apiKey":"cogwork-fixed-key","model":{"id":"claude-haiku-5-5"},"local":{"cwd":"/cogwork-fixed/work","store":{"$new":"JsonlLocalAgentStore","args":["/cogwork-fixed/state"]},"settingSources":[],"onToolApproval":"[callback]"}}],"at":0}
-{"type":"in","id":1,"return":{"agentId":"agent-71978cf7-3ee6-4266-aead-c5d22525d999"},"at":724}
-{"type":"out","id":2,"call":"agent.send","on":"agent#1","args":["Do not run any command and do not use any tool. Reply with exactly one word: ONE.",{"onDelta":"[callback]"}],"at":741}
-{"type":"in","id":2,"return":{"id":"run-f8911693-03d4-4e74-b916-73ed0a32868c"},"at":1486}
-{"type":"out","id":3,"call":"run.wait","on":"run#2","args":[],"at":1486}
-{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":0}}],"at":2720}
-{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"ONE"}}],"at":2720}
-{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"6804bbc8-c118-480e-89db-6aeceaafec16-0-6ujq","usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":2728}
-{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":0,"stepDurationMs":9}}],"at":2728}
-{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"turn-ended","usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":2728}
-{"type":"in","id":3,"return":{"id":"run-f8911693-03d4-4e74-b916-73ed0a32868c","requestId":"6804bbc8-c118-480e-89db-6aeceaafec16","status":"finished","result":"ONE","model":{"id":"claude-haiku-5-5"},"durationMs":2146,"usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593,"totalTokens":11767}},"at":2900}
-{"type":"out","id":4,"call":"agent.close","on":"agent#1","args":[],"at":4660}
-{"type":"in","id":4,"at":4661}
+{"type":"out","id":1,"call":"backgroundShells.watch","args":[{"onStarted":"[callback]","onEnded":"[callback]"}],"at":0}
+{"type":"in","id":1,"at":1}
+{"type":"out","id":2,"call":"Agent.create","args":[{"apiKey":"cogwork-fixed-key","model":{"id":"claude-haiku-5-5"},"local":{"cwd":"/cogwork-fixed/work","store":{"$new":"JsonlLocalAgentStore","args":["/cogwork-fixed/state"]},"settingSources":[],"onToolApproval":"[callback]"}}],"at":2}
+{"type":"in","id":2,"return":{"agentId":"agent-ac44ecb0-538a-4c2f-989c-49bcb8bcd673"},"at":604}
+{"type":"out","id":3,"call":"agent.send","on":"agent#2","args":["Do not run any command and do not use any tool. Reply with exactly one word: ONE.",{"onDelta":"[callback]"}],"at":626}
+{"type":"in","id":3,"return":{"id":"run-48101158-92e9-472b-910b-19ec97a10339"},"at":1284}
+{"type":"out","id":4,"call":"run.wait","on":"run#3","args":[],"at":1285}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":0}}],"at":3207}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"The"}}],"at":3208}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" user wants just"}}],"at":3217}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3221}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" the"}}],"at":3222}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3226}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" single"}}],"at":3226}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3231}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" word ONE, with"}}],"at":3232}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3236}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" no tools, and"}}],"at":3237}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":3241}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" I should"}}],"at":3242}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":3246}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" keep my"}}],"at":3247}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3264}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" re"}}],"at":3265}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ply in ASD-STE"}}],"at":3277}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3281}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"100 "}}],"at":3282}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3286}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"style"}}],"at":3287}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3291}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":", so \"ONE\" al"}}],"at":3292}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":3296}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"one works."}}],"at":3297}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":3301}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"\n\n"}}],"at":3302}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-completed","thinkingDurationMs":3}}],"at":3306}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"ONE"}}],"at":3311}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3316}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"37f508ca-0880-47bc-89b4-f917b8a62e29-0-pvth","usage":{"inputTokens":11762,"outputTokens":50,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":3316}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":0,"stepDurationMs":110}}],"at":3317}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"turn-ended","usage":{"inputTokens":11762,"outputTokens":50,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":3317}
+{"type":"in","id":4,"return":{"id":"run-48101158-92e9-472b-910b-19ec97a10339","requestId":"37f508ca-0880-47bc-89b4-f917b8a62e29","status":"finished","result":"ONE","model":{"id":"claude-haiku-5-5"},"durationMs":2815,"usage":{"inputTokens":11762,"outputTokens":50,"cacheReadTokens":8165,"cacheWriteTokens":3593,"totalTokens":11812}},"at":3455}
+{"type":"out","id":5,"call":"backgroundShells.stopAll","args":[],"at":5145}
+{"type":"in","id":5,"return":[],"at":5145}
+{"type":"out","id":6,"call":"agent.close","on":"agent#2","args":[],"at":5145}
+{"type":"in","id":6,"at":5146}

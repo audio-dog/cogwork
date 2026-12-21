@@ -4,7 +4,7 @@ import { type CaseBody, prompts, turnEnded } from "./cases-common";
 const T = "t-ht1";
 
 /** No Harness has a mapping for the Model level `light` yet (ADR 0028, RC-11): the case names a model. */
-const LIGHT_MODEL = { codex: "gpt-6-luna", claude: "haiku", cursor: "claude-haiku-5-5" };
+export const LIGHT_MODEL = { codex: "gpt-6-luna", claude: "haiku", cursor: "claude-haiku-5-5" };
 
 /** HT-1. Send one message. The reply comes as a stream, and the turn ends one time. */
 export const ht1: CaseBody = async ({ daemon, harness, check, work }) => {

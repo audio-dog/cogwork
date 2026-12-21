@@ -1,0 +1,109 @@
+{"type":"recording","harness":"cursor","case":"HT-8-01","date":"2026-12-21","version":"@cursor/sdk 1.6.1","origin":"recorded"}
+{"type":"out","id":1,"call":"backgroundShells.watch","args":[{"onStarted":"[callback]","onEnded":"[callback]"}],"at":0}
+{"type":"in","id":1,"at":1}
+{"type":"out","id":2,"call":"Agent.create","args":[{"apiKey":"cogwork-fixed-key","model":{"id":"claude-haiku-5-5"},"local":{"cwd":"/cogwork-fixed/work","store":{"$new":"JsonlLocalAgentStore","args":["/cogwork-fixed/state"]},"settingSources":[],"onToolApproval":"[callback]","customTools":{"thread-read":{"description":"Read one thread of Cogwork. The result also names the thread that made this call.","inputSchema":{"type":"object","properties":{"thread":{"type":"string","description":"The id of the thread to read."}},"required":["thread"],"additionalProperties":false},"execute":"[callback]"}}}}],"at":1}
+{"type":"in","id":2,"return":{"agentId":"agent-314962e5-486e-40b2-b23f-efec171c2e96"},"at":762}
+{"type":"out","id":3,"call":"agent.send","on":"agent#2","args":["Use the thread-read tool one time, with the input `thread` set to `thread-ht8`. Do not run any command and do not use any other tool. Then reply with only the title that the tool returned.",{"onDelta":"[callback]"}],"at":762}
+{"type":"in","id":3,"return":{"id":"run-14315295-11e4-4b96-9429-773cb73cbbd1"},"at":1235}
+{"type":"out","id":4,"call":"run.wait","on":"run#3","args":[],"at":1235}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":0}}],"at":3272}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"I'm we"}}],"at":3272}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3277}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ighing whether to"}}],"at":3331}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3337}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" call"}}],"at":3337}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":3343}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" GetDynamicTools"}}],"at":3343}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3348}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" first to get"}}],"at":3351}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":3356}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" the thread-read schema,"}}],"at":3377}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":6}}],"at":3382}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" since the system"}}],"at":3399}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":3407}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" as"}}],"at":3407}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3412}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ks for that, even though the user"}}],"at":3437}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":8}}],"at":3443}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" said not to use any other tool"}}],"at":3453}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":8}}],"at":3458}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"."}}],"at":3484}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"\n\n"}}],"at":3489}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":3493}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"I'll"}}],"at":4857}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4864}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" sk"}}],"at":4865}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ip GetDynamicT"}}],"at":4869}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":4}}],"at":4892}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ools and call CallDynam"}}],"at":4892}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":6}}],"at":4897}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"icTool directly with th"}}],"at":4897}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":5}}],"at":4902}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"read set to thread-ht"}}],"at":4902}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":6}}],"at":4907}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"8, since the user asked me"}}],"at":4907}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":6}}],"at":4911}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" not to use any other tool."}}],"at":4911}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":7}}],"at":4916}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" The tool might still"}}],"at":4916}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":5}}],"at":4920}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" need its"}}],"at":4920}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4924}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" schema, but"}}],"at":4924}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":4928}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" I'll try it first and see"}}],"at":4928}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":7}}],"at":4932}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":" wh"}}],"at":4932}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4936}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"ether it works."}}],"at":4936}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":3}}],"at":4941}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-delta","text":"\n\n"}}],"at":4941}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4945}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"thinking-completed","thinkingDurationMs":1580}}],"at":4945}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4950}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":2}}],"at":4951}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4952}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":1}}],"at":4952}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-requests-listed","callCount":1}}],"at":4952}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-call-started","callId":"toolu_01TncQCVXoziSyrwXPxSAcXU","toolCall":{"type":"mcp","args":{"providerIdentifier":"custom-user-tools","toolName":"thread-read","args":{"thread":"thread-ht8"}}},"modelCallId":"05e7309e-d734-498b-a93b-12e66eda580d-0-rbe0"}}],"at":4952}
+{"type":"in","of":2,"event":"local.customTools.thread-read.execute","args":[{"thread":"thread-ht8"},{"toolCallId":"toolu_01TncQCVXoziSyrwXPxSAcXU","sessionId":"agent-314962e5-486e-40b2-b23f-efec171c2e96","signal":{}}],"at":4994}
+{"type":"out","of":2,"event":"local.customTools.thread-read.execute","n":1,"answer":{"content":[{"type":"text","text":"{\"thread\":\"thread-ht8\",\"title\":\"The title of thread-ht8\",\"calledBy\":\"t-ht8 (cursor)\"}"}],"isError":false},"at":4998}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"tool-call-completed","callId":"toolu_01TncQCVXoziSyrwXPxSAcXU","toolCall":{"type":"mcp","args":{"providerIdentifier":"custom-user-tools","toolName":"thread-read","args":{"thread":"thread-ht8"}},"result":{"status":"success","value":{"content":[{"text":{"text":"{\"thread\":\"thread-ht8\",\"title\":\"The title of thread-ht8\",\"calledBy\":\"t-ht8 (cursor)\"}"}}],"isError":false}}},"modelCallId":"05e7309e-d734-498b-a93b-12e66eda580d-0-rbe0"}}],"at":5128}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":21}}],"at":5134}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"05e7309e-d734-498b-a93b-12e66eda580d-0-rbe0","usage":{"inputTokens":11914,"outputTokens":607,"cacheReadTokens":8165,"cacheWriteTokens":3745}}}],"at":5134}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":0,"stepDurationMs":1863}}],"at":5134}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":1}}],"at":5445}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"The title of thread-ht"}}],"at":5446}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"token-delta","tokens":5}}],"at":5453}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"8"}}],"at":5454}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"05e7309e-d734-498b-a93b-12e66eda580d-1-7ozd","usage":{"inputTokens":12571,"outputTokens":11,"cacheReadTokens":11910,"cacheWriteTokens":659}}}],"at":5464}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":1,"stepDurationMs":20}}],"at":5465}
+{"type":"in","of":3,"event":"onDelta","args":[{"update":{"type":"turn-ended","usage":{"inputTokens":24485,"outputTokens":618,"cacheReadTokens":20075,"cacheWriteTokens":4404}}}],"at":5476}
+{"type":"in","id":4,"return":{"id":"run-14315295-11e4-4b96-9429-773cb73cbbd1","requestId":"05e7309e-d734-498b-a93b-12e66eda580d","status":"finished","result":"The title of thread-ht8","model":{"id":"claude-haiku-5-5"},"durationMs":4845,"usage":{"inputTokens":24485,"outputTokens":618,"cacheReadTokens":20075,"cacheWriteTokens":4404,"totalTokens":25103}},"at":5624}
+{"type":"out","id":5,"call":"backgroundShells.stopAll","args":[],"at":5625}
+{"type":"in","id":5,"return":[],"at":5625}
+{"type":"out","id":6,"call":"agent.close","on":"agent#2","args":[],"at":5626}
+{"type":"in","id":6,"at":5626}
