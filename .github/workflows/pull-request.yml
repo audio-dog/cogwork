@@ -192,8 +192,10 @@ jobs:
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       - name: Prove each new Scenario
+        # A prototype Scenario saves pictures of a UI prototype and proves no row, and 54 of them came
+        # in one change. The workflow "Prototype States" runs them. The pathspec goes with them.
         run: |
-          git diff --name-only --no-renames --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' > "$RUNNER_TEMP/new-scenarios"
+          git diff --name-only --no-renames --diff-filter=A HEAD^1 HEAD -- 'packages/scenarios/src/*.scenario.mjs' ':(exclude)packages/scenarios/src/prototype-states-*.scenario.mjs' > "$RUNNER_TEMP/new-scenarios"
           mkdir -p "$RUNNER_TEMP/proofs"
           status=0
           # `prove` removes its last proof when it starts, so each proof is copied. The loop reads on

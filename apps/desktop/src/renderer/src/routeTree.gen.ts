@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as LayoutPrototypeRouteImport } from './routes/layout-prototype'
 import { Route as SettingsRouteRouteImport } from './routes/settings/route'
+import { Route as SettingsPrototypeRouteImport } from './routes/settings-prototype'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppAttentionRouteImport } from './routes/_app/attention'
 import { Route as AppConnectionsRouteImport } from './routes/_app/connections'
@@ -34,9 +36,19 @@ const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LayoutPrototypeRoute = LayoutPrototypeRouteImport.update({
+  id: '/layout-prototype',
+  path: '/layout-prototype',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRouteRoute = SettingsRouteRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsPrototypeRoute = SettingsPrototypeRouteImport.update({
+  id: '/settings-prototype',
+  path: '/settings-prototype',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -136,6 +148,8 @@ const AppWorkflowsWorkflowIdReviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/settings': typeof SettingsRouteRouteWithChildren
+  '/layout-prototype': typeof LayoutPrototypeRoute
+  '/settings-prototype': typeof SettingsPrototypeRoute
   '/customize': typeof AppCustomizeRouteRouteWithChildren
   '/attention': typeof AppAttentionRoute
   '/connections': typeof AppConnectionsRoute
@@ -155,6 +169,8 @@ export interface FileRoutesByFullPath {
   '/workflows/$workflowId/review': typeof AppWorkflowsWorkflowIdReviewRoute
 }
 export interface FileRoutesByTo {
+  '/layout-prototype': typeof LayoutPrototypeRoute
+  '/settings-prototype': typeof SettingsPrototypeRoute
   '/attention': typeof AppAttentionRoute
   '/connections': typeof AppConnectionsRoute
   '/settings/$': typeof SettingsSplatRoute
@@ -177,6 +193,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
   '/settings': typeof SettingsRouteRouteWithChildren
+  '/layout-prototype': typeof LayoutPrototypeRoute
+  '/settings-prototype': typeof SettingsPrototypeRoute
   '/_app/customize': typeof AppCustomizeRouteRouteWithChildren
   '/_app/attention': typeof AppAttentionRoute
   '/_app/connections': typeof AppConnectionsRoute
@@ -201,6 +219,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/settings'
+    | '/layout-prototype'
+    | '/settings-prototype'
     | '/customize'
     | '/attention'
     | '/connections'
@@ -220,6 +240,8 @@ export interface FileRouteTypes {
     | '/workflows/$workflowId/review'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/layout-prototype'
+    | '/settings-prototype'
     | '/attention'
     | '/connections'
     | '/settings/$'
@@ -241,6 +263,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/settings'
+    | '/layout-prototype'
+    | '/settings-prototype'
     | '/_app/customize'
     | '/_app/attention'
     | '/_app/connections'
@@ -264,6 +288,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   SettingsRouteRoute: typeof SettingsRouteRouteWithChildren
+  LayoutPrototypeRoute: typeof LayoutPrototypeRoute
+  SettingsPrototypeRoute: typeof SettingsPrototypeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -275,11 +301,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/layout-prototype': {
+      id: '/layout-prototype'
+      path: '/layout-prototype'
+      fullPath: '/layout-prototype'
+      preLoaderRoute: typeof LayoutPrototypeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings-prototype': {
+      id: '/settings-prototype'
+      path: '/settings-prototype'
+      fullPath: '/settings-prototype'
+      preLoaderRoute: typeof SettingsPrototypeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/': {
@@ -479,6 +519,8 @@ const SettingsRouteRouteWithChildren = SettingsRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   SettingsRouteRoute: SettingsRouteRouteWithChildren,
+  LayoutPrototypeRoute: LayoutPrototypeRoute,
+  SettingsPrototypeRoute: SettingsPrototypeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -8,7 +8,8 @@
     "live": "node src/live.mjs",
     "open": "node src/open.mjs",
     "prove": "node src/prove.mjs",
-    "scenarios": "playwright test",
+    "prototype-states": "playwright test --project=prototype-states",
+    "scenarios": "playwright test --project=scenarios",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

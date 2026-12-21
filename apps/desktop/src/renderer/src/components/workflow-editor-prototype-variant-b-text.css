@@ -1,0 +1,391 @@
+/*
+ * PROTOTYPE — throwaway. The text column of variant B ("Document") of the Workflow editor prototype
+ * (wayfinder ticket #1536): a text field with no colour of its own, above rows that show the same
+ * text with the syntax colour, the gutter and the marks.
+ *
+ * The two layers must put each character at the same place. `.wfb-text` is on the text field and on
+ * each row, and it sets each property that changes the metrics of the text. The text of a row is
+ * one text node with no element in it. The syntax colour is a CSS highlight, and a rule for a row
+ * state changes only a background, a shadow or a text decoration.
+ *
+ * Long lines wrap. A row is one line of the document, so its number stays at the first visual line
+ * and the row grows with the wrap. The column has no horizontal scroll.
+ *
+ * Delete this file with the other workflow-editor-prototype files.
+ */
+
+/* The root of the variant has the values, so the inspector has the colours of the marks. */
+.wfb-root {
+  --wfb-font:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --wfb-size: 12px;
+  --wfb-line: 20px;
+  --wfb-gutter: 3.25rem;
+  --wfb-pad-x: 0.75rem;
+  --wfb-pad-y: 0.625rem;
+  --wfb-key: color-mix(in oklch, var(--primary), var(--foreground) 45%);
+  --wfb-comment: color-mix(in oklch, var(--muted-foreground) 80%, transparent);
+  --wfb-quoted: color-mix(in oklch, var(--success), var(--foreground) 35%);
+  --wfb-code-surface: color-mix(in oklch, var(--foreground) 7%, transparent);
+  --wfb-tool-surface: color-mix(in oklch, var(--primary) 22%, transparent);
+  --wfb-skill: color-mix(in oklch, var(--success), var(--foreground) 45%);
+  --wfb-skill-surface: color-mix(in oklch, var(--success) 20%, transparent);
+  --wfb-server: color-mix(in oklch, var(--warning), var(--foreground) 55%);
+  --wfb-server-surface: color-mix(in oklch, var(--warning) 26%, transparent);
+  --wfb-refused: var(--destructive);
+  /* A mix in oklch turns the yellow of the warning to green. The mix with the foreground is in oklab. */
+  --wfb-stops: color-mix(
+    in oklab,
+    color-mix(in oklch, var(--warning) 50%, var(--destructive)) 80%,
+    var(--foreground)
+  );
+  --wfb-advice: var(--muted-foreground);
+}
+
+/* The one scroll container of the gutter, the rows and the text field: they move as one sheet. */
+.wfb-scroll {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* A browser that scrolls to the caret leaves a line above it and below it. */
+  scroll-padding-block: var(--wfb-line);
+}
+
+/* At least as high as the column, so a click below the last line gives the text field the focus. */
+.wfb-sheet {
+  position: relative;
+  flex: 1 0 auto;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklch, var(--muted) 55%, transparent) 0,
+    color-mix(in oklch, var(--muted) 55%, transparent) var(--wfb-gutter),
+    transparent var(--wfb-gutter)
+  );
+}
+
+/*
+ * The space below the last row is larger than the bottom padding of the text field. The text field
+ * has the height of the sheet, so its text is always shorter than its box and it never scrolls.
+ */
+.wfb-rows {
+  padding-block: var(--wfb-pad-y) 5rem;
+}
+
+/* The shared metrics. The gutter is in the left padding, so the two layers have one content box. */
+.wfb-text {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 var(--wfb-pad-x) 0 calc(var(--wfb-gutter) + var(--wfb-pad-x));
+  border: 0;
+  font-family: var(--wfb-font);
+  font-size: var(--wfb-size);
+  font-style: normal;
+  font-weight: 400;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  font-feature-settings: normal;
+  line-height: var(--wfb-line);
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-align: start;
+  text-indent: 0;
+  text-transform: none;
+  text-rendering: auto;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-break: auto;
+  hyphens: none;
+  direction: ltr;
+}
+
+.wfb-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding-top: var(--wfb-pad-y);
+  padding-bottom: var(--wfb-pad-y);
+  overflow: hidden;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: transparent;
+  caret-color: var(--foreground);
+  resize: none;
+  appearance: none;
+}
+
+.wfb-input::selection {
+  background: color-mix(in oklch, var(--primary) 38%, transparent);
+  color: transparent;
+}
+
+/*
+ * A row is one line of the document. Its text is one text node, as a line of the text field is, so
+ * the row wraps where the text field wraps. An element around a part of the text would change that:
+ * a browser rounds up the width of each inline element, and the line can then wrap one word earlier.
+ */
+.wfb-row {
+  position: relative;
+  display: block;
+  min-height: var(--wfb-line);
+  color: var(--foreground);
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 3px;
+}
+
+.wfb-editor:focus-within .wfb-row[data-current] {
+  background: color-mix(in oklch, var(--foreground) 4%, transparent);
+}
+
+.wfb-row[data-mark="advice"] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--wfb-advice);
+}
+
+.wfb-row[data-mark="stops"] {
+  background: color-mix(in oklch, var(--warning) 14%, transparent);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--wfb-stops);
+}
+
+.wfb-row[data-mark="refused"] {
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--wfb-refused);
+}
+
+/* The setting of the form control that has the pointer or the focus. */
+.wfb-row[data-marked] {
+  background: color-mix(in oklch, var(--primary) 12%, transparent);
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+/*
+ * The syntax colour, as CSS highlights (`paintSyntax` sets their ranges). A highlight is only
+ * paint, so it has a colour and a background, and no radius.
+ */
+.wfb-row::highlight(wfb-fence),
+.wfb-row::highlight(wfb-punctuation),
+.wfb-row::highlight(wfb-dash) {
+  color: var(--muted-foreground);
+}
+
+.wfb-row::highlight(wfb-comment) {
+  color: var(--wfb-comment);
+}
+
+.wfb-row::highlight(wfb-key),
+.wfb-row::highlight(wfb-heading) {
+  color: var(--wfb-key);
+}
+
+.wfb-row::highlight(wfb-text) {
+  color: var(--wfb-quoted);
+}
+
+.wfb-row::highlight(wfb-code) {
+  background-color: var(--wfb-code-surface);
+}
+
+/* A code span that names a Tool, a Skill or an MCP server is a chip. */
+.wfb-row::highlight(wfb-tool) {
+  background-color: var(--wfb-tool-surface);
+  color: var(--wfb-key);
+}
+
+.wfb-row::highlight(wfb-skill) {
+  background-color: var(--wfb-skill-surface);
+  color: var(--wfb-skill);
+}
+
+.wfb-row::highlight(wfb-server) {
+  background-color: var(--wfb-server-surface);
+  color: var(--wfb-server);
+}
+
+/* The gutter of one row. It is out of the flow of the text, so it does not change the wrap. */
+.wfb-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: var(--wfb-gutter);
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 2px;
+  padding-right: 0.625rem;
+  color: color-mix(in oklch, var(--muted-foreground) 75%, transparent);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.wfb-editor:focus-within .wfb-row[data-current] > .wfb-gutter {
+  color: var(--foreground);
+}
+
+/* The lines that the chat agent changed, as a code editor marks the changes of a commit. */
+.wfb-gutter[data-change]::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  content: "";
+}
+
+.wfb-gutter[data-change="added"]::before {
+  background: var(--success);
+}
+
+.wfb-gutter[data-change="changed"]::before {
+  background: var(--primary);
+}
+
+.wfb-gutter[data-cut]::after {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  border: 4px solid transparent;
+  border-left-color: var(--destructive);
+  content: "";
+}
+
+/* The mark of a problem. It is above the text field, so the pointer can open its message. */
+.wfb-mark {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  width: 14px;
+  height: var(--wfb-line);
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.wfb-mark svg {
+  width: 12px;
+  height: 12px;
+}
+
+.wfb-mark[data-kind="refused"] {
+  color: var(--wfb-refused);
+}
+
+.wfb-mark[data-kind="stops"] {
+  color: var(--wfb-stops);
+}
+
+.wfb-mark[data-kind="advice"] {
+  color: var(--wfb-advice);
+}
+
+/* The lines that the last write of a form control changed. A new `key` starts the fade again. */
+@keyframes wfb-flash {
+  from {
+    background-color: color-mix(in oklch, var(--primary) 34%, transparent);
+  }
+
+  to {
+    background-color: transparent;
+  }
+}
+
+.wfb-flash {
+  position: absolute;
+  inset: 0;
+  animation: wfb-flash 2s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes wfb-flash-cut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* The place from which a write removed lines. */
+.wfb-flash-cut {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--destructive);
+  animation: wfb-flash-cut 2s ease-out both;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wfb-flash,
+  .wfb-flash-cut {
+    animation-duration: 4s;
+    animation-timing-function: steps(1, end);
+  }
+}
+
+/* A copy of the line of the open menu, with no colour. It only gives the anchor its place. */
+.wfb-place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  color: transparent;
+  pointer-events: none;
+}
+
+/* The text that a choice of the menu replaces. The menu is at its place. */
+.wfb-anchor {
+  border-radius: 2px;
+  background: color-mix(in oklch, var(--primary) 16%, transparent);
+  anchor-name: --wfb-caret;
+}
+
+/* With no anchor positioning, the menu is at the foot of the text column. */
+.wfb-menu {
+  position: absolute;
+  bottom: 2.25rem;
+  left: var(--wfb-gutter);
+  z-index: 30;
+  width: min(24rem, calc(100% - var(--wfb-gutter) - 1rem));
+}
+
+@supports (anchor-name: --wfb-caret) {
+  .wfb-menu {
+    position: fixed;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    width: 24rem;
+    max-width: calc(100vw - 2rem);
+    margin-block: 4px;
+    position-anchor: --wfb-caret;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    position-visibility: always;
+  }
+}
