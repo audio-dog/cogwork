@@ -206,6 +206,15 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
         { concurrency: 1 },
       )),
     );
+  const behindMerged = yield* behindMergedConditions(
+    client,
+    target,
+    selected,
+    pull,
+    actorLogin,
+    stackReads,
+    prior?.kept?.mergedBelow,
+  );
   const read: KeptRead = {
     number: pull.number,
     headSha: pull.headSha,
@@ -215,6 +224,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     readAtMillis: now,
     checks,
     mergeableState,
+    mergedBelow: behindMerged.mergedBelow,
   };
   const personFeedback = selected.some(({ entry }) => entry === reviewCommentKey)
     ? yield* Effect.filter(feedback.filter(Predicate.not(machineAuthored(target.botAllowlist))), trust)
@@ -238,7 +248,7 @@ const readPull = Effect.fn("GitHubPullRequestTriggerSource.readPull")(function* 
     ...(conflict === null
       ? []
       : [{ entry: conflictsKey, parameters: [], cause: Cause.cases.Unknown.make({}), ...conflict }]),
-    ...(yield* behindMergedConditions(client, target, selected, pull, actorLogin, stackReads)),
+    ...behindMerged.conditions,
   ];
   const occurrenceEventsOf = (subscription: TriggerSubscription): ReadonlyArray<TriggerEvent> => {
     const cutoff = catchUpSince(subscription.parameters, subscription.catchUp?.since ?? now, now);

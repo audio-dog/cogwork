@@ -21,6 +21,18 @@ export interface KeptRead {
   readonly readAtMillis: number;
   readonly checks: CheckFacts;
   readonly mergeableState: string | null;
+  readonly mergedBelow: MergedBelow | undefined;
+}
+
+export interface MergeOfPullRequestBelow {
+  readonly pullRequest: number;
+  readonly mergeCommit: string;
+  readonly mergedAtMillis: number;
+}
+
+export interface MergedBelow extends MergeOfPullRequestBelow {
+  readonly headSha: string;
+  readonly headHoldsMerge: boolean;
 }
 
 export interface PriorRead {
