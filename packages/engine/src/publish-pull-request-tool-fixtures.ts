@@ -121,6 +121,26 @@ const coordinationWith = (stackedOn: StackedOn | null) =>
       ),
   });
 
+const stackedAt = (
+  pull: OpenPullRequest,
+  line: ReadonlyArray<number>,
+  stack: { readonly number: number; readonly first: number },
+) => {
+  const index = line.indexOf(pull.number);
+  if (index === -1) return pull;
+  const size = stack.first + line.length - 1;
+  return { ...pull, stack: { number: stack.number, position: stack.first + index, size } };
+};
+
+const placementAbove = (lower: OpenPullRequest | null) => {
+  if (lower === null) return { number: 99, first: 1, label: "" };
+  return {
+    number: lower.stack?.number ?? 99,
+    first: (lower.stack?.position ?? 1) + 1,
+    label: ` above #${lower.number}`,
+  };
+};
+
 const resolvedOf = (pull: OpenPullRequest): ResolvedPullRequest => ({
   number: pull.number,
   url: urlOf(pull.number),
@@ -189,14 +209,28 @@ export const publicationTools = Effect.fn("test.publicationTools")(function* (sc
           ),
         ),
       ),
-    stackPullRequest: (_selected, below, pullRequest) =>
+    unstack: (_selected, stack) =>
+      write(`unstack stack ${stack}`).pipe(
+        Effect.andThen(
+          Ref.update(open, (pulls) =>
+            pulls.map((pull) => (pull.stack?.number === stack ? { ...pull, stack: null } : pull)),
+          ),
+        ),
+      ),
+    placeInStack: (_selected, below, pullRequests) =>
       Effect.gen(function* () {
-        const pull = yield* pullOf(pullRequest);
-        if (pull) yield* probeLease(pull.headBranch);
+        yield* Effect.forEach(
+          pullRequests,
+          (number) =>
+            pullOf(number).pipe(Effect.flatMap((pull) => (pull ? probeLease(pull.headBranch) : Effect.void))),
+          { concurrency: 1, discard: true },
+        );
         const calls = yield* Ref.updateAndGet(stackCalls, (count) => count + 1);
         if (scenario.stackFailsOnce && calls === 1) return yield* stackRefused;
-        yield* write(`stack #${pullRequest} above #${below}`);
-        return (yield* pullOf(below))?.stack?.number ?? 99;
+        const placement = placementAbove(below === null ? null : yield* pullOf(below));
+        yield* write(`stack ${pullRequests.map((number) => `#${number}`).join(" ")}${placement.label}`);
+        yield* Ref.update(open, (pulls) => pulls.map((pull) => stackedAt(pull, pullRequests, placement)));
+        return placement.number;
       }),
     commentPullRequest: (selected, pullRequest, body, origin) =>
       Ref.update(comments, (current) => [...current, `#${pullRequest.number} ${body}`]).pipe(

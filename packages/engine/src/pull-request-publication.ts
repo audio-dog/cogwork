@@ -23,7 +23,7 @@ import {
 import {
   belowOf,
   ownedOpenPullRequest,
-  placeAbove,
+  placeLine,
   recordPublication,
   refuseStackedRetarget,
   retarget,
@@ -203,7 +203,7 @@ const placeAndRecord = Effect.fn("PullRequestPublication.placeAndRecord")(functi
   base: string,
 ) {
   if (own !== null) yield* retarget(call.workspace, own, base, call.reached);
-  const stack = yield* placeAbove(call.workspace, below, pullRequest.number, call.reached);
+  const stack = yield* placeLine(call.workspace, below, [pullRequest.number], call.reached);
   const cutFrom = yield* cutFromOf(call, base);
   yield* recordPublication(call, pullRequest, { base, stack, cutFrom }, call.reached);
   return { status: "published" as const, ...pullRequest, base, stack };

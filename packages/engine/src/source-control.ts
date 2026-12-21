@@ -137,11 +137,15 @@ export interface SourceControlProviderService {
   readonly requestBudget: (
     workspace: RegisteredWorkspace,
   ) => Effect.Effect<RequestBudget, IssueTrackerError, RequestCaller>;
-  readonly stackPullRequest: (
+  readonly placeInStack: (
     workspace: RegisteredWorkspace,
-    below: number,
-    pullRequest: number,
+    below: number | null,
+    pullRequests: ReadonlyArray<number>,
   ) => Effect.Effect<number, IssueTrackerError, RequestCaller>;
+  readonly unstack: (
+    workspace: RegisteredWorkspace,
+    stack: number,
+  ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
   readonly changePullRequestBase: (
     workspace: RegisteredWorkspace,
     number: number,
@@ -234,7 +238,8 @@ export const emptyService: SourceControlProviderService = {
   openPullRequestBranches: () => Effect.succeed([]),
   openPullRequests: () => Effect.succeed([]),
   requestBudget: unavailable,
-  stackPullRequest: unavailable,
+  placeInStack: unavailable,
+  unstack: unavailable,
   changePullRequestBase: unavailable,
   pullRequestState: unavailable,
   pullRequestBelow: () => Effect.succeed(null),

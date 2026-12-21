@@ -331,7 +331,7 @@ describe("publish-pull-request engine tool", () => {
             status: "failed",
             step: "stack",
             reason:
-              "pull request #1490 is in stack 3 on base 1300-elsewhere, and GitHub takes a pull request out of a stack only when it unstacks the whole stack",
+              "pull request #1490 is in stack 3 on base 1300-elsewhere, and GitHub changes the base of a pull request only outside a stack: call restack-pull-request to move it",
             reached: [],
           },
         },

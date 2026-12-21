@@ -16,6 +16,7 @@ export type PublicationStep =
   | "push"
   | "open"
   | "retarget"
+  | "unstack"
   | "stack"
   | "comment"
   | "record";

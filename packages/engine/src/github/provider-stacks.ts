@@ -2,7 +2,7 @@ import * as Effect from "effect/Effect";
 
 import { IssueTrackerError } from "../issue-tracker";
 import type { RegisteredWorkspace } from "../projector";
-import type { OpenPullRequest } from "../source-control";
+import type { OpenPullRequest, PullRequestStack } from "../source-control";
 import { type GitHubClientService, type GitHubRepoRef, type RawPull, trustedAuthor } from "./client";
 import { sourceControlTarget } from "./source-control-target";
 
@@ -44,26 +44,38 @@ export const openPullRequestsOf = (client: GitHubClientService) =>
 const stackRefusal = (message: string) =>
   new IssueTrackerError({ reason: "unavailable", retryable: false, writeMayHaveCommitted: false, message });
 
-export const stackPullRequestOf = (client: GitHubClientService) =>
-  Effect.fn("github.stackPullRequest")(function* (
+const writeLine = Effect.fn("github.writeLine")(function* (
+  client: GitHubClientService,
+  target: GitHubRepoRef,
+  below: number | null,
+  lower: PullRequestStack | undefined,
+  line: ReadonlyArray<number>,
+) {
+  if (below === null) return yield* client.createStack(target, line);
+  if (lower === undefined) return yield* client.createStack(target, [below, ...line]);
+  if (lower.position !== lower.size) {
+    return yield* stackRefusal(
+      `Pull request #${below} is not the top of its stack, and GitHub adds only above the top`,
+    );
+  }
+  return yield* client.addToStack(target, lower.number, line);
+});
+
+export const placeInStackOf = (client: GitHubClientService) =>
+  Effect.fn("github.placeInStack")(function* (
     workspace: RegisteredWorkspace,
-    below: number,
-    pullRequest: number,
+    below: number | null,
+    pullRequests: ReadonlyArray<number>,
   ) {
     const target = yield* sourceControlTarget(workspace);
     const pulls = yield* client.listPulls(target);
-    const stackOf = (number: number) => pulls.find((pull) => pull.number === number)?.stack;
-    const lower = stackOf(below);
-    const upper = stackOf(pullRequest);
+    const stackOf = (number: number | undefined) => pulls.find((pull) => pull.number === number)?.stack;
+    const lower = below === null ? undefined : stackOf(below);
+    const [first] = pullRequests;
+    const upper = stackOf(first);
     const alreadyAbove =
       upper !== undefined && lower?.number === upper.number && upper.position === lower.position + 1;
     if (alreadyAbove) return upper.number;
-    if (upper) return yield* stackRefusal(`Pull request #${pullRequest} is already in stack ${upper.number}`);
-    if (!lower) return yield* client.createStack(target, [below, pullRequest]);
-    if (lower.position !== lower.size) {
-      return yield* stackRefusal(
-        `Pull request #${below} is not the top of its stack, and GitHub adds only above the top`,
-      );
-    }
-    return yield* client.addToStack(target, lower.number, [pullRequest]);
+    if (upper) return yield* stackRefusal(`Pull request #${first} is already in stack ${upper.number}`);
+    return yield* writeLine(client, target, below, lower, pullRequests);
   });
