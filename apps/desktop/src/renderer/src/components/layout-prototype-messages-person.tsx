@@ -189,7 +189,7 @@ export function OwnMessageRow({ row }: { row: PersonTimelineRow }) {
   const hasImages = images.length > 0;
   return (
     <Message align="end">
-      <MessageContent className="@container items-end gap-1">
+      <MessageContent className="items-end gap-1">
         {steer !== "none" && !grouping.continuesSteer && <SteerMark state={steer} />}
         {hasImages && (
           <div className="flex max-w-[80%] justify-end">
