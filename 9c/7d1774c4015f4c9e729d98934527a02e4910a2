@@ -1,0 +1,32 @@
+docs/decisions/rows/1537-chat-spec-decisions-1.json
+  s_c8d82926218d7d::t_b4189d292176f0 1-44
+docs/decisions/rows/1689-sandbox-permission-modes-2.json
+  s_c8d82926218d7d::t_b4189d292176f0 17-24
+  s_c8d82926218d7d::t_dcf90bbf34ec76 25
+docs/decisions/rows/1739-settings-appearance-8.json
+  s_c8d82926218d7d::t_b4189d292176f0 230-231,234-235,237
+docs/decisions/rows/1532-deletes-and-structure-3.json
+  s_c8d82926218d7d::t_b4189d292176f0 77
+  s_c8d82926218d7d::t_474a16da9e8537 78-82
+docs/decisions/rows/1521-cursor-sdk.json
+  s_c8d82926218d7d::t_b4189d292176f0 39-44
+  s_c8d82926218d7d::t_a1c3f0622dcc98 45-46
+docs/decisions/rows/1535-chat-home-catalog-1.json
+  s_c8d82926218d7d::t_6aadde864bba79 156-157,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c7d1774c4015f4c9e729d98934527a02e4910a2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
