@@ -1,0 +1,27 @@
+docs/decisions/rows/1519-live-turn-patches.json
+  s_d5384385a0c7e8::t_e0a1f81b84d3ce 38
+docs/decisions/rows/1532-deletion-list-p10-1.json
+  s_d5384385a0c7e8::t_e0a1f81b84d3ce 305,312-314,319,326-328,333,340-342,347,354-356
+docs/decisions/rows/1532-deletion-list-p18-1.json
+  s_d5384385a0c7e8::t_e0a1f81b84d3ce 432-434
+docs/decisions/rows/1532-deletion-list-p02-1.json
+  s_d5384385a0c7e8::t_e0a1f81b84d3ce 361-370
+docs/decisions/rows/1523-features-other-1.json
+  s_d5384385a0c7e8::t_e0a1f81b84d3ce 268-273
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7bbca4fefdcacb882bc41d661e8938caa6fe4407",
+  "prompts": {},
+  "sessions": {
+    "s_d5384385a0c7e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc07b109-192e-48ed-b901-85a2385b752c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
