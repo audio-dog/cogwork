@@ -1,8 +1,8 @@
 // PROTOTYPE (#1735), not for a pull request. The client of the prototype
 // daemon, for the case runner. It is test code: it uses `node:child_process`.
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
-import { appendFileSync, mkdirSync, mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { appendFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -30,6 +30,19 @@ export const newWorkFolder = (name: string) => {
   const folder = mkdtempSync(join(tmpdir(), `cogwork-1735-${name}-`));
   execFileSync("git", ["init", "-q"], { cwd: folder });
   return folder;
+};
+
+/**
+ * The folders of a Cursor run. `@cursor/sdk` asks no approval for a read in
+ * the work folder, so that folder is empty, and the state of the SDK is beside it.
+ */
+export const newCursorFolders = (name: string) => {
+  const parent = join(homedir(), ".cogwork-probe", "live-runs");
+  mkdirSync(parent, { recursive: true });
+  const root = mkdtempSync(join(parent, `${name}-`));
+  const folders = { work: join(root, "work"), state: join(root, "state") };
+  Object.values(folders).forEach((folder) => mkdirSync(folder));
+  return { ...folders, remove: () => rmSync(root, { recursive: true }) };
 };
 
 export const newDataFolder = (name: string) => mkdtempSync(join(tmpdir(), `cogwork-1735-data-${name}-`));

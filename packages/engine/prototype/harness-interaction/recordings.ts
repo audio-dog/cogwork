@@ -4,9 +4,11 @@
 // server and no hook of the person (TS-27).
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 
 import type { Harness } from "./cases-common";
+import { cursorSdkVersion, FIXED_KEY } from "./cursor/sdk-surface.mjs";
 
 const here = import.meta.dirname;
 const outDir = join(here, "recordings");
@@ -49,8 +51,30 @@ export const claudeGatewayEnv = (): Record<string, string> => {
   return Object.fromEntries(GATEWAY_KEYS.map((key) => [key, settings.env[key]]));
 };
 
-const versionOf = (harness: Harness) =>
-  execFileSync(harness === "claude" ? "claude" : "codex", ["--version"], { encoding: "utf8" }).trim();
+const cursorSignIn = (): { readonly apiKey: string; readonly email: string } =>
+  JSON.parse(readFileSync(join(homedir(), ".cogwork-probe", "cursor-sdk", "sign-in.json"), "utf8"));
+
+/** TS-26: a live run uses the sign-in of the person. */
+export const cursorApiKey = () => (process.env.HARNESS_REPLAY === "1" ? FIXED_KEY : cursorSignIn().apiKey);
+
+const cliVersion = (command: string) => execFileSync(command, ["--version"], { encoding: "utf8" }).trim();
+
+const versionOf: Record<Harness, () => string> = {
+  claude: () => cliVersion("claude"),
+  codex: () => cliVersion("codex"),
+  cursor: cursorSdkVersion,
+};
+
+const recordEnv: Record<Harness, (name: string, raw: string) => Record<string, string>> = {
+  codex: (name, raw) => ({ HARNESS_RECORD_TO: raw, CODEX_HOME: scratchCodexHome(name) }),
+  claude: (_name, raw) => ({ HARNESS_RECORD_TO: raw, ...claudeGatewayEnv() }),
+  cursor: (_name, raw) => ({ CURSOR_SDK_RECORD_TO: raw }),
+};
+
+const holdsCursorSecret = (text: string) => {
+  const { apiKey, email } = cursorSignIn();
+  return [apiKey, email].some((secret) => text.includes(secret));
+};
 
 export const recordingFor = (harness: Harness, name: string) => {
   const raw = join(outDir, "raw", `${harness}-${name}.ndjson`);
@@ -59,23 +83,23 @@ export const recordingFor = (harness: Harness, name: string) => {
     mkdirSync(join(outDir, "raw"), { recursive: true });
     rmSync(raw, { force: true });
     return {
-      env: {
-        HARNESS_RECORD_TO: raw,
-        ...(harness === "codex" ? { CODEX_HOME: scratchCodexHome(name) } : {}),
-        ...(harness === "claude" ? claudeGatewayEnv() : {}),
-      },
-      finish: () => {
-        const entries = readFileSync(raw, "utf8").split("\n").filter((line) => line.trim() !== "");
+      env: recordEnv[harness](name, raw),
+      finish: (passed: boolean) => {
+        if (!passed) return { saved: false, reason: "the case did not pass" };
+        const text = readFileSync(raw, "utf8");
+        if (harness === "cursor" && holdsCursorSecret(text))
+          return { saved: false, reason: "the messages hold a secret of the person" };
+        const entries = text.split("\n").filter((line) => line.trim() !== "");
         const header = {
           type: "recording",
           harness,
           case: name,
           date: new Date().toISOString().slice(0, 10),
-          version: versionOf(harness),
+          version: versionOf[harness](),
           origin: "recorded",
         };
         writeFileSync(final, [JSON.stringify(header), ...entries, ""].join("\n"));
-        return { final, lines: entries.length };
+        return { saved: true, final, lines: entries.length };
       },
     };
   }
@@ -90,10 +114,10 @@ export const recordingFor = (harness: Harness, name: string) => {
         FAKE_HARNESS_VOLATILE_KEYS: harness === "claude" ? "request_id,uuid,session_id" : "",
         FAKE_HARNESS_REPORT: report,
       },
-      finish: () => ({
+      finish: (_passed: boolean) => ({
         replayed: existsSync(report) ? readFileSync(report, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [],
       }),
     };
   }
-  return { env: {}, finish: () => undefined };
+  return { env: {}, finish: (_passed: boolean) => undefined };
 };

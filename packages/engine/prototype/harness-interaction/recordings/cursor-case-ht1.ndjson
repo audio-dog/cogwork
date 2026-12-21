@@ -1,0 +1,14 @@
+{"type":"recording","harness":"cursor","case":"case-ht1","date":"2026-12-21","version":"@cursor/sdk 1.6.1","origin":"recorded"}
+{"type":"out","id":1,"call":"Agent.create","args":[{"apiKey":"cogwork-fixed-key","model":{"id":"claude-haiku-5-5"},"local":{"cwd":"/cogwork-fixed/work","store":{"$new":"JsonlLocalAgentStore","args":["/cogwork-fixed/state"]},"settingSources":[],"onToolApproval":"[callback]"}}],"at":0}
+{"type":"in","id":1,"return":{"agentId":"agent-71978cf7-3ee6-4266-aead-c5d22525d999"},"at":724}
+{"type":"out","id":2,"call":"agent.send","on":"agent#1","args":["Do not run any command and do not use any tool. Reply with exactly one word: ONE.",{"onDelta":"[callback]"}],"at":741}
+{"type":"in","id":2,"return":{"id":"run-f8911693-03d4-4e74-b916-73ed0a32868c"},"at":1486}
+{"type":"out","id":3,"call":"run.wait","on":"run#2","args":[],"at":1486}
+{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"step-started","stepId":0}}],"at":2720}
+{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"text-delta","text":"ONE"}}],"at":2720}
+{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"model-call-completed","modelCallId":"6804bbc8-c118-480e-89db-6aeceaafec16-0-6ujq","usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":2728}
+{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"step-completed","stepId":0,"stepDurationMs":9}}],"at":2728}
+{"type":"in","of":2,"event":"onDelta","args":[{"update":{"type":"turn-ended","usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593}}}],"at":2728}
+{"type":"in","id":3,"return":{"id":"run-f8911693-03d4-4e74-b916-73ed0a32868c","requestId":"6804bbc8-c118-480e-89db-6aeceaafec16","status":"finished","result":"ONE","model":{"id":"claude-haiku-5-5"},"durationMs":2146,"usage":{"inputTokens":11762,"outputTokens":5,"cacheReadTokens":8165,"cacheWriteTokens":3593,"totalTokens":11767}},"at":2900}
+{"type":"out","id":4,"call":"agent.close","on":"agent#1","args":[],"at":4660}
+{"type":"in","id":4,"at":4661}

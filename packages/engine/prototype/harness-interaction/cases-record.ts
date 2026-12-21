@@ -3,13 +3,15 @@ import { type CaseBody, prompts, turnEnded } from "./cases-common";
 
 const T = "t-ht1";
 
+/** No Harness has a mapping for the Model level `light` yet (ADR 0028, RC-11): the case names a model. */
+const LIGHT_MODEL = { codex: "gpt-6-luna", claude: "haiku", cursor: "claude-haiku-5-5" };
+
 /** HT-1. Send one message. The reply comes as a stream, and the turn ends one time. */
 export const ht1: CaseBody = async ({ daemon, harness, check, work }) => {
-  const model = harness === "codex" ? "gpt-6-luna" : "haiku";
   await daemon.call("send", {
     threadId: T,
     text: prompts.word("ONE"),
-    inputs: { harness, cwd: work, permissionMode: "default", model },
+    inputs: { harness, cwd: work, permissionMode: "default", model: LIGHT_MODEL[harness] },
   });
   await daemon.waitView(T, "turn ended", turnEnded);
   const feed = await daemon.feed(T);

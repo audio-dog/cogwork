@@ -14,6 +14,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { claudeDriver } from "./claude-driver";
 import { codexDriver } from "./codex-driver";
+import { cursorDriver } from "./cursor-driver";
 import type { Fact, HarnessDriver, HarnessName, LaunchInputs } from "./driver";
 import { commandLoop } from "./harness-interaction-commands";
 import { descendantsOf, isAlive, type processRecords, signalPid } from "./harness-interaction-records";
@@ -28,7 +29,11 @@ import {
 } from "./harness-interaction-state";
 import { type HarnessProcess, stopProcess, stopSteps } from "./harness-process";
 
-const drivers: Record<HarnessName, HarnessDriver> = { codex: codexDriver, claude: claudeDriver };
+const drivers: Record<HarnessName, HarnessDriver> = {
+  codex: codexDriver,
+  claude: claudeDriver,
+  cursor: cursorDriver,
+};
 
 export interface LiveDeps {
   readonly config: InteractionConfig;

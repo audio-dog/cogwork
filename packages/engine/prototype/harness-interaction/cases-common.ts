@@ -3,10 +3,10 @@ import { appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
-import { CaseLog, cogworkEvents, Daemon, newDataFolder, newWorkFolder, sleep } from "./client";
+import { CaseLog, cogworkEvents, Daemon, newCursorFolders, newDataFolder, newWorkFolder, sleep } from "./client";
 import { recordingFor } from "./recordings";
 
-export type Harness = "codex" | "claude";
+export type Harness = "codex" | "claude" | "cursor";
 export type Mode = "default" | "plan" | "bypassPermissions";
 export type Result = "passed" | "failed" | "partial" | "not run";
 
@@ -84,6 +84,20 @@ export const summarizeRecords = (records: Array<Record<string, any>>) =>
           })}`,
     );
 
+const gitWorkFolder = (label: string) => ({ work: newWorkFolder(label), env: {}, remove: () => undefined });
+
+const caseFolders: Record<
+  Harness,
+  (label: string) => { work: string; env: Record<string, string>; remove: () => void }
+> = {
+  codex: gitWorkFolder,
+  claude: gitWorkFolder,
+  cursor: (label) => {
+    const { work, state, remove } = newCursorFolders(label);
+    return { work, env: { COGWORK_CURSOR_STATE: state }, remove };
+  },
+};
+
 export const runCase = async (
   harness: Harness,
   name: string,
@@ -91,11 +105,12 @@ export const runCase = async (
   caseEnv: Record<string, string> = {},
 ) => {
   const recording = recordingFor(harness, name);
-  const env = { ...caseEnv, ...recording.env };
+  const folders = caseFolders[harness](`${harness}-${name}`);
+  const env = { ...caseEnv, ...recording.env, ...folders.env };
   const log = new CaseLog(join(import.meta.dirname, "out", `${harness}-${name}.log`));
   appendFileSync(log.path, `\n===== ${new Date().toISOString()} ${harness} ${name}\n`);
   const data = newDataFolder(`${harness}-${name}`);
-  const work = newWorkFolder(`${harness}-${name}`);
+  const { work } = folders;
   const facts: Record<string, unknown> = {};
   const checks: Array<{ label: string; ok: boolean }> = [];
   const start = (extra: Record<string, string> = {}) => {
@@ -135,8 +150,16 @@ export const runCase = async (
   }
   await context.daemon.stop().catch(() => undefined);
   await sleep(500);
-  const recorded = recording.finish();
+  folders.remove();
+  const passedBeforeReplayCheck = error === undefined && checks.every((check) => check.ok);
+  const recorded = recording.finish(passedBeforeReplayCheck);
   log.note("recording", recorded);
+  if (recorded && "replayed" in recorded)
+    context.check(
+      "the replay is strict to its end",
+      recorded.replayed.length > 0 && recorded.replayed.every((line) => line.result === "replayed"),
+      recorded.replayed,
+    );
   const result: Result = error
     ? "failed"
     : checks.every((check) => check.ok)

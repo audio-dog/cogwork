@@ -9,7 +9,7 @@ import type * as Stream from "effect/Stream";
 
 import type { HarnessProcess } from "./harness-process";
 
-export type HarnessName = "codex" | "claude";
+export type HarnessName = "codex" | "claude" | "cursor";
 export type PermissionMode = "default" | "plan" | "bypassPermissions";
 
 /** The launch inputs of a process are data (PO-22). */
