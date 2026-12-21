@@ -1,0 +1,80 @@
+packages/engine/src/publish-pull-request-tool.test.ts
+  s_cb8c769adea4cd::t_e4d3ac585f5adf 334
+packages/engine/src/source-control.ts
+  s_cb8c769adea4cd::t_ffbd4094084d45 242
+  s_cb8c769adea4cd::t_430774090301cf 143,145-148
+  s_cb8c769adea4cd::t_52d53e5b90ddf2 142
+  s_cb8c769adea4cd::t_d9539998fdc4b8 140,241
+packages/engine/src/github/provider.test.ts
+  s_cb8c769adea4cd::t_d9539998fdc4b8 341
+  s_cb8c769adea4cd::t_55c3f0b6ffd97a 300-313,317,324,336
+packages/engine/src/restack-pull-request-tool.ts
+  s_cb8c769adea4cd::t_93fc672663568b 352
+  s_cb8c769adea4cd::t_607a5297762d0d 176
+  s_cb8c769adea4cd::t_4aeaafdfcbdbd8 207,275
+  s_cb8c769adea4cd::t_e336f615a99c1f 325-327,329-331
+  s_cb8c769adea4cd::t_df7cef831fee19 128-132,137-138,141-143,147-148,150-152,154-158,173-174,177-179,185,199,226-249,256,260,262,266,299,302,310
+  s_cb8c769adea4cd::t_c625512b1b2a29 321-324
+  s_cb8c769adea4cd::t_21d6876c79ccc8 69,71-74,78-79,86-88,91-101,108-127,159-165,167-172,175,267-268
+  s_cb8c769adea4cd::t_265077fd1600cb 80,82-83,85,103-107,139,153
+  s_cb8c769adea4cd::t_deaf566b10b7e5 133-134,166
+  s_cb8c769adea4cd::t_113b6ceab7857e 25,28,50-61,64,70,77,180-184,189-198,200-206,208,276,280,282-284,289-290,294-298,304,306,315-318
+  s_cb8c769adea4cd::t_785961e7b06684 90
+  s_cb8c769adea4cd::t_6aeda3f6d70721 23,288,303,313-314,328
+  s_cb8c769adea4cd::t_ea4b04f5822a00 81,89,186-188,257,269-274,277,305,312
+  s_cb8c769adea4cd::t_dbf6e8a8f988b5 102,300-301,307-309,311
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_cb8c769adea4cd::t_d9539998fdc4b8 149
+  s_cb8c769adea4cd::t_3d0b47352350d2 150-151
+packages/engine/src/publish-pull-request-tool-fixtures.ts
+  s_cb8c769adea4cd::t_4aeaafdfcbdbd8 222-226
+  s_cb8c769adea4cd::t_31e1ac09adb77d 128,143,230-233
+  s_cb8c769adea4cd::t_d9539998fdc4b8 135-142,220
+  s_cb8c769adea4cd::t_0a6d600395086c 124-127,129-134,212-216,227
+  s_cb8c769adea4cd::t_d859ed3a7c31de 217-219
+packages/engine/src/pull-request-publication-stack.ts
+  s_cb8c769adea4cd::t_6aeda3f6d70721 110,116,132
+  s_cb8c769adea4cd::t_d9539998fdc4b8 94
+  s_cb8c769adea4cd::t_db3b38be14a40e 58,75,84,90
+  s_cb8c769adea4cd::t_d129ee05aa6ec8 87,100-103,106,108
+  s_cb8c769adea4cd::t_4aefc9057a568b 15-20,29,77-83
+  s_cb8c769adea4cd::t_d85c1d94acc0c4 85-86,88-89
+packages/engine/src/pull-request-publication.ts
+  s_cb8c769adea4cd::t_db3b38be14a40e 26,206
+packages/engine/src/pull-request-publication-failure.ts
+  s_cb8c769adea4cd::t_db3b38be14a40e 19
+packages/engine/src/github/provider.ts
+  s_cb8c769adea4cd::t_9aceb08bbd469b 422-424
+  s_cb8c769adea4cd::t_d9539998fdc4b8 42,421
+packages/engine/src/restack-pull-request-tool.test.ts
+  s_cb8c769adea4cd::t_3842d6857bc28f 22-27,30-32,81-85,127-128,130,132,137,139,142-143,228-230,237-241,251
+  s_cb8c769adea4cd::t_785961e7b06684 145,159,165,182-183,204,248-250,252-253,256-280
+  s_cb8c769adea4cd::t_4aeaafdfcbdbd8 122-125
+  s_cb8c769adea4cd::t_64977760035388 9,254-255
+  s_cb8c769adea4cd::t_e336f615a99c1f 86-121,126,129,131,133-136,138,140-141,231-236,242-247
+  s_cb8c769adea4cd::t_1a7015408d6490 281-285,289-291
+  s_cb8c769adea4cd::t_265077fd1600cb 144,147-158,160-164,166-181
+  s_cb8c769adea4cd::t_db075d2ea1a841 146
+packages/engine/src/github/provider-stacks.ts
+  s_cb8c769adea4cd::t_af2fadad058cbb 47,54,80
+  s_cb8c769adea4cd::t_d9539998fdc4b8 64-65
+  s_cb8c769adea4cd::t_ea4b04f5822a00 72
+  s_cb8c769adea4cd::t_5d9c65d4a266db 5,48-53,55-63,67-68,73
+  s_cb8c769adea4cd::t_9aceb08bbd469b 74-75,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "06297c0862b90dc9a7a2d826271123e4f90d64f7",
+  "prompts": {},
+  "sessions": {
+    "s_cb8c769adea4cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d65fdad-d2e9-4d49-a9e8-28f30429b472",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
