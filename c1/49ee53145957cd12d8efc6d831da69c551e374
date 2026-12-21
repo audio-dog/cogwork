@@ -1,0 +1,70 @@
+docs/spec/rework-deletion-list-prototypes-1.md
+  s_a45bf6de1e677e::t_7af08a85109053 1-84
+docs/spec/prototype-ui-parts-list.md
+  s_a45bf6de1e677e::t_64b7b677e26ec4 1-99
+docs/spec/rework-deletion-list-prototypes-2.md
+  s_a45bf6de1e677e::t_7af08a85109053 1-87,89
+  s_a45bf6de1e677e::t_982e4deb03d8a9 88
+docs/spec/prototype-states-with-no-picture-chat-home.md
+  s_a45bf6de1e677e::t_c208cfabf93653 1-59
+docs/spec/prototype-states-with-no-picture-settings-frame-appearance-keybindings.md
+  s_a45bf6de1e677e::t_7ca4961c9a6d1e 1-71
+docs/spec/prototype-states-with-no-picture-settings-harnesses-projects-threads.md
+  s_a45bf6de1e677e::t_7542288dc4410c 1-62
+docs/spec/prototype-states-with-no-picture-workflow-editor.md
+  s_a45bf6de1e677e::t_25c08f636a6261 1-15
+docs/spec/prototype-states-with-no-picture-workflows-runs.md
+  s_a45bf6de1e677e::t_8ec1c28f9123dd 1-18
+docs/spec/prototype-states-with-no-picture.md
+  s_a45bf6de1e677e::t_85761f72892b1f 1-92
+docs/spec/prototype-ui-parts-list-chat-home-chrome-composer.md
+  s_a45bf6de1e677e::t_aac2366c886d40 1-75
+docs/spec/prototype-ui-parts-list-chat-home-markdown-messages-notices.md
+  s_a45bf6de1e677e::t_3f10d9376a2dc0 1-80
+docs/spec/prototype-ui-parts-list-chat-home-requests-sidebar-work-log.md
+  s_a45bf6de1e677e::t_72bd3d896ce723 1-84
+docs/spec/prototype-ui-parts-list-settings-frame-appearance.md
+  s_a45bf6de1e677e::t_2c1694dbf5801f 1-82
+docs/spec/prototype-ui-parts-list-settings-harnesses-keybindings.md
+  s_a45bf6de1e677e::t_fcce73fda1da85 1-82
+docs/spec/prototype-ui-parts-list-settings-projects.md
+  s_a45bf6de1e677e::t_5087c406c7d62a 1-57
+docs/spec/prototype-ui-parts-list-settings-source-tools.md
+  s_a45bf6de1e677e::t_c02fbc48c7dfe9 1-73
+docs/spec/prototype-ui-parts-list-workflow-editor-a.md
+  s_a45bf6de1e677e::t_b0549ae3daf0b4 1-74
+docs/spec/prototype-ui-parts-list-workflow-editor-b.md
+  s_a45bf6de1e677e::t_d88dbe5c3dde24 1-61
+docs/spec/prototype-ui-parts-list-workflow-editor-c.md
+  s_a45bf6de1e677e::t_d5c88fe5fceeca 1-61
+docs/spec/prototype-ui-parts-list-workflows-runs.md
+  s_a45bf6de1e677e::t_7ca6411db11ccf 1-43
+docs/spec/rework-deletion-list-desktop-components-1.md
+  s_a45bf6de1e677e::t_0b93fdc37761a9 7
+docs/spec/rework-deletion-list-desktop-features-1.md
+  s_a45bf6de1e677e::t_428b02319da96b 7
+docs/spec/rework-deletion-list-desktop-main-1.md
+  s_a45bf6de1e677e::t_e8324a8208baf4 56-57
+docs/spec/rework-deletion-list-desktop-main-2.md
+  s_a45bf6de1e677e::t_17e9770c2bbe97 17-18
+docs/spec/rework-deletion-list.md
+  s_a45bf6de1e677e::t_dda05e1c424118 9-11,76-78
+oxfmt.config.ts
+  s_a45bf6de1e677e::t_3c5df4874da9ed 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c149ee53145957cd12d8efc6d831da69c551e374",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
