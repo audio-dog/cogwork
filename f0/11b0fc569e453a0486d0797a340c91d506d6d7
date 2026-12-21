@@ -1,0 +1,21 @@
+packages/engine/operating-instructions/shared/stack-rules/STACK-RULES.md
+  s_cb8c769adea4cd::t_e819c4e015bd10 113-114
+  s_cb8c769adea4cd::t_265077fd1600cb 116-120
+  s_cb8c769adea4cd::t_ac53a7d0ce1ba1 75-76,100-105,107-112,115,134,137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f011b0fc569e453a0486d0797a340c91d506d6d7",
+  "prompts": {},
+  "sessions": {
+    "s_cb8c769adea4cd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d65fdad-d2e9-4d49-a9e8-28f30429b472",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
