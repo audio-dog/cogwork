@@ -1,0 +1,23 @@
+docs/decisions/rows/1523-features-conversation-3.json
+  s_d5384385a0c7e8::t_8f305ca18fb116 114
+docs/decisions/rows/1523-features-agent-control-1.json
+  s_d5384385a0c7e8::t_8f305ca18fb116 226
+docs/decisions/rows/1523-features-surfaces-1.json
+  s_d5384385a0c7e8::t_8f305ca18fb116 413
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6a27742fecd10781ca71d1a94bf29160f677101a",
+  "prompts": {},
+  "sessions": {
+    "s_d5384385a0c7e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cc07b109-192e-48ed-b901-85a2385b752c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
