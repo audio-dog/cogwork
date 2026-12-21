@@ -1,0 +1,24 @@
+{
+  "name": "@cogwork/decisions",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Follows each decision of the map from its row to a proof that passes on main",
+  "type": "module",
+  "scripts": {
+    "decisions": "node src/main.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@effect/platform-node": "catalog:effect",
+    "effect": "catalog:effect"
+  },
+  "devDependencies": {
+    "@cogwork/test-config": "workspace:*",
+    "@cogwork/types-config": "workspace:*",
+    "@effect/vitest": "catalog:effect",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
