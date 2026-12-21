@@ -1,0 +1,36 @@
+packages/engine/prototype/harness-interaction/claude-driver.ts
+  s_b0317ae40e88ee::t_dc97a395324367 59-61,89-100,218-219,222-229,289,374-385
+  s_b0317ae40e88ee::t_1d3bcf10ba4ea3 386
+packages/engine/prototype/harness-interaction/harness-interaction-state.ts
+  s_b0317ae40e88ee::t_67318fae0fd5f2 71-75,98-102
+  s_b0317ae40e88ee::t_a595e85ccf9853 103
+packages/engine/prototype/harness-interaction/daemon.ts
+  s_b0317ae40e88ee::t_67318fae0fd5f2 70-71
+packages/engine/prototype/harness-interaction/driver.ts
+  s_b0317ae40e88ee::t_67318fae0fd5f2 59-63,100-101,190-191
+packages/engine/prototype/harness-interaction/harness-interaction.ts
+  s_b0317ae40e88ee::t_67318fae0fd5f2 35,197-198
+packages/engine/prototype/harness-interaction/harness-interaction-commands.ts
+  s_b0317ae40e88ee::t_bb1489ec198915 83-86,92-94
+  s_b0317ae40e88ee::t_22334bbc799e41 90
+  s_b0317ae40e88ee::t_67318fae0fd5f2 75-82,87-89,91,95-100
+packages/engine/prototype/harness-interaction/codex-driver.ts
+  s_b0317ae40e88ee::t_dc97a395324367 92-96,175,210,212,224-230,271,405-420
+  s_b0317ae40e88ee::t_0bbd6ac3c17508 421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5f43785b510f7c57036ef15ceb78d28a9e42dd93",
+  "prompts": {},
+  "sessions": {
+    "s_b0317ae40e88ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14f97134-2f8c-4f1f-aa54-a90c7036c5a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
