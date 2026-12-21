@@ -1,0 +1,196 @@
+[
+  {
+    "id": "TS-21",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Claude Code and Codex: the fake stands at the stdio of the Harness process. It is a real program with the name `claude` or `codex`. The real Claude Agent SDK stays in the test.",
+    "reason": "The messages are lines of JSON in the two directions (ran). A Scenario needs a program on `PATH`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-22",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cursor: the fake stands between the program of Cogwork and `@cursor/sdk`. It is the same program with a replay in place of the SDK.",
+    "reason": "Cursor has no Harness process, and the SDK sends binary messages of a private format (read in source). A **borrow** from t3code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-23",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One fake serves a test and a Scenario. A Scenario names the recording that the fake replays. The result that a Scenario scripts (FG-06) becomes a value that the Scenario puts into one recording.",
+    "reason": "Two fakes are two things to keep true.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-24",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No test suite, no Scenario and no CI job makes a real model call. A live run happens only when a feature is built or changed.",
+    "reason": "The maintainer: \"Those should be mocked after we get the real responses when we build them out.\"",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-25",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An agent starts a live run by itself, for the cases that its change needs.",
+    "reason": "A build must not wait for a person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "document"
+  },
+  {
+    "id": "TS-26",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A live run uses the first Harness account of each Harness, which is the sign-in of the person. Until 2027-01-01, the live runs of Claude Code use Ramp Router.",
+    "reason": "The maintainer chose the sign-in. The Claude Code sign-in is at its limit until that date.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TS-27",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A live run starts no MCP server and no hook of the person, and it uses the Model level `light`.",
+    "reason": "An earlier probe turn with each approval on could reach the connectors of the person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TS-28",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When a strict replay fails because Cogwork sends a different message, a live run of that case makes a new recording. A change by hand makes the origin `written`.",
+    "reason": "A recording that a person changed is not a proof.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-29",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A pull request that changes the version of `@cursor/sdk` holds new recordings for Cursor. CI fails when the version in a recording is not the installed one.",
+    "reason": "The replay replaces this SDK, so no replay tests a new version.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-30",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An update of the Claude Agent SDK needs no new recording.",
+    "reason": "The SDK is not replaced, so each replay tests it. This corrects the first answer to the maintainer, which said that the version of Claude Code is in the repository.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": {
+      "none": "no gate by decision"
+    }
+  },
+  {
+    "id": "TS-31",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The `claude` and `codex` programs of the person have no gate. The table shows the version of the last live run.",
+    "reason": "They change outside the repository.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-32",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A message or a field that an adapter does not know does not fail the turn. It becomes one diagnostic event.",
+    "reason": "*Test what fails silently.* The real output has fields that the types do not declare.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-33",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork gets a diagnostic setting, off by default: \"Save the messages of each Harness process\". The file is in the cache of the Data folder, in the format of a recording, and one command makes it a recording.",
+    "reason": "A limit stop cannot be recorded on request, and a bug of a real thread is hard to cause again.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "scenario"
+  },
+  {
+    "id": "TS-34",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The file of TS-33 leaves the machine only by an act of the person.",
+    "reason": "It holds the prompts and the file content of the person.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-35",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One command makes the table of capability by Harness from the declarations, the cases and the first lines of the recordings. CI fails when the file is not current.",
+    "reason": "The ticket: \"made from tests and not from documents\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-36",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A new package, `harness-testing`, holds the cases, the replay, the command that records, and the fake programs. It imports `harness` and `contracts`. Each adapter package and `scenarios` use it for tests only.",
+    "reason": "`scenarios` is a second consumer. An entry of `harness` would let a source file import test code. Amends ADR 0070.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-37",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The recordings of a Harness are files in its adapter package.",
+    "reason": "The adapter owns what its Harness sends.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-38",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Replay\" is a verb only. The terms are Harness test set, Case, Recording, Fake Harness CLI and Live run.",
+    "reason": "\"Scenario\" and \"Replay runner\" are other things.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "document"
+  },
+  {
+    "id": "TS-39",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No scheduled run uses a real CLI.",
+    "reason": "Out of scope on the map.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": {
+      "none": "out of scope on the map"
+    }
+  }
+]

@@ -1,0 +1,401 @@
+[
+  {
+    "id": "SP-AR-53",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A change of the list from a different place while the page or the dialog is open (a thread archived in the sidebar, a thread deleted by a different window): the list follows, and a dialog for a thread that is gone closes.",
+    "reason": "A fixture in memory.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-54",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project picker on this page with the real Projects (SP-FR-232): a selected Project that is removed while the page is open.",
+    "reason": "Three fixture Projects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AR-36",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The delete confirmation is a dialog of the app. t3code uses a dialog of the system.",
+    "reason": "The prototype has no dialog of the system, and the dialog holds the checkbox SP-AR-16. The words are the same.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-37",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The delete confirmation has the checkbox \"Delete the worktree too?\" with the path.",
+    "reason": "GC-30",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-38",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A row does not start with the label of the environment.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-39",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has the Project picker with no part for environments.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-55",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A delete from this page always shows the confirmation. In t3code the confirmation shows only while the setting \"Delete confirmation\" is on.",
+    "reason": "SP-Q235: the dialog holds the checkbox of GC-30.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-56",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section heading has a folder icon. t3code has the icon of the Project.",
+    "reason": "Not on purpose: the prototype has no Project icon outside the Projects page. The build uses the icon (SP-AR-31).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q235",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Delete the worktree too?\" (GC-30): a checkbox in the delete confirmation, or a second prompt? What shows when \"Delete confirmation\" on the General page is off?\nA checkbox in the delete confirmation, not checked at first. On this page the confirmation always shows: it does not read the setting \"Delete confirmation\".",
+    "reason": "The maintainer accepted the prototype as a whole. Each question is in the table \"Accepted with the prototype\" of its catalog part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-40",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "In what order are the rows of a section: the last archived thread first?\nThe thread that was archived last is first. The sections are in the order in which the Projects were made.",
+    "reason": "Change (2026-12-18): t3code `settings/ArchivedThreadsPanel.tsx:189-193`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AR-35",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A thread of a Project that is archived or removed: does it show here, and under which heading?\nA thread of an archived Project shows, below the name of its Project. A removed Project has no threads, because \"Remove project\" deletes them (PJ-13).",
+    "reason": "Change (2026-12-18): t3code `ArchivedThreadsPanel.tsx:157-163`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-CH-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Composer\"\nNo description. No action.",
+    "reason": "`SP:1302` (`P:page-chat-data.ts`) | W | Serves: CO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Rich text composer\". Description: \"Show formatted Markdown as you type.\"\nDefault on. Search words: \"composer rich text tiptap bold italic markdown styled wysiwyg\".",
+    "reason": "`SP:1303` | W | Serves: CO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Send shortcut\". Description: \"Choose when Enter sends a prompt or inserts a new line\" (no full stop). Options: \"Enter\", \"{mod} + Enter for multiline prompts\", \"{mod} + Enter always\"\nDefault \"Enter\". The trigger is as wide as its text, and not wider than the row. A change also changes the description of \"Follow-up behavior\" (SP-CH-8). Search words: \"enter return command ctrl multiline prompt new line composer\".",
+    "reason": "`SP:1329` | W | Serves: CO-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Advanced\" fold of the section\n\"Advanced\"\nSP-FR-120 to SP-FR-123. It holds one row, SP-CH-5. It is the last line of the box \"Composer\", after \"Send shortcut\". A search jump to that row opens it.",
+    "reason": "`SP:1375` (`P:page-chat.tsx`) | W | Serves: ST-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Advanced › row with a switch\nTitle: \"Show skills in slash menu\". Description: \"Also include skills in the / command menu. Skills always appear when you type $.\"\nDefault on. Search words: \"command menu dollar $ slash /\".",
+    "reason": "`SP:1376` | W | Serves: MS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Follow-ups\"\nNo description. No action. The section has one row.",
+    "reason": "`SP:1404` | W | Serves: TC-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Follow-up behavior\". Options: \"Queue\", \"Steer\"\nDefault \"Steer\". The trigger is as wide as its text. The page makes this row by hand, because its description follows a different setting. Its reset button has the tooltip \"Reset to default\" and the aria label \"Reset Follow-up behavior to default\", and shows when the file holds the key. Search words: \"queue steer running turn send default behavior composer\".",
+    "reason": "`SP:1405` (`P:page-chat.tsx` `FollowUpBehaviorRow`) | W | Serves: TC-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of \"Follow-up behavior\": three forms\n\"Send shortcut\" = \"Enter\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter for multiline prompts\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Enter for single-line prompts or {mod} + Shift + Enter for multiline prompts to do the opposite for one message.\" \"Send shortcut\" = \"{mod} + Enter always\": \"Queue follow-ups while the agent runs or steer the current run. Press {mod} + Shift + Enter to do the opposite for one message.\"\nThe text changes at once when the person changes \"Send shortcut\". It does not change with the value of the row. When \"Send shortcut\" has no form in this list, the form for \"Enter\" shows.",
+    "reason": "`SP:1407-1413` (`P:page-chat-data.ts` `followUpDescriptionBySendShortcut`) | W | Serves: TC-04, CO-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Subagents and side chats\"\nNo description. No action. The section has one row.",
+    "reason": "`SP:1457` | W | Serves: ST-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Open subagents and side chats in\". Options: \"Side panel\", \"Main view\"\nDefault \"Side panel\". The trigger is as wide as its text. Search words: \"subagent side chat click right panel side panel main view command ctrl middle click\".",
+    "reason": "`SP:1458` | W | Serves: ST-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description of the row: two forms\nValue \"Side panel\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the main view instead.\" Value \"Main view\": \"Where a click opens a subagent or a side chat. {mod}-click or middle-click opens it in the side panel instead.\"\nThe text changes at once with the value of the row.",
+    "reason": "`SP:1461-1463` | W | Serves: ST-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Activity\"\nNo description. No action. The section has one row.",
+    "reason": "`SP:1508` | W | Serves: SH-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-CH-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Tool calls in chat\". Description: \"Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.\" Options: \"Show all\", \"Hide successful\", \"Hide all\", \"Zen\"\nDefault \"Show all\". Trigger width 10rem (full width on a narrow window). Search words: \"hide tool calls commands edits searches work log activity quiet chat zen final answers only\".",
+    "reason": "`SP:1536` | W | Serves: SH-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Diffs\"\nNo description. No action.",
+    "reason": "`SP:1736` (`P:page-diffs-data.ts`) | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-1-to-sp-di-1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a select\nTitle: \"Diff layout\". Description: \"Show diffs stacked or side by side. The toggle in the diff toolbar changes this too.\" Options: \"Stacked\", \"Split\"\nDefault \"Stacked\". Trigger width 10rem (full width on a narrow window). Search words: \"stacked split side by side unified inline view\".",
+    "reason": "`SP:1737` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-DI-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row with a switch\nTitle: \"Hide whitespace changes\". Description: \"Set whether the diff panel ignores whitespace-only edits by default.\" Aria label of the switch: \"Hide whitespace changes by default\"\nDefault on. Search words: \"diff ignore spaces edits default\".",
+    "reason": "`SP:1771` | W | Serves: DI-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

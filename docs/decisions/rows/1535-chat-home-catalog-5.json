@@ -1,0 +1,493 @@
+[
+  {
+    "id": "LP-101",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "One delay group for all tooltips and cards of the shell: the first opens after 600 ms; the next opens with no delay when the pointer gets to it in 400 ms; a tooltip closes 100 ms after the pointer leaves.",
+    "reason": "`ui/shared-tooltip.tsx` (`OPEN_DELAY_MS`, `REOPEN_WINDOW_MS`, `CLOSE_GRACE_MS`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-102",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The card is a tooltip and not a hover card, so that it is in the delay group.",
+    "reason": "`ThreadHoverCard.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-103",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Each icon button has a tooltip with its name. A button with a text label has none.",
+    "reason": "t3code | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-104",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row that stays in the list slides to its new place when a row above it comes or goes.",
+    "reason": "`Sidebar.motion.ts` | W (measured) | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-105",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row that comes into the list, or goes out of it, fades in its place.",
+    "reason": "same | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-106",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row that goes into or out of a shelf fades out at its old place and in at its new place. It does not slide across the list.",
+    "reason": "same (`crossesWorking`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-107",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A shelf header, a folder header and a heading move and fade by the same rules, so a shelf that gets its first thread fades in.",
+    "reason": "Cogwork | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-108",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The actions with this motion: each action on a thread (LP-70 to LP-87), Undo, and a change of the Project scope.",
+    "reason": "`Sidebar.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-109",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "No motion: a shelf or a folder that opens or closes (only its arrow turns), and a change of view.",
+    "reason": "`Sidebar.tsx` (`shelvesUnchanged`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-110",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row that moves stays inside the scroll area of the list. It does not paint over the header or the footer.",
+    "reason": "same | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-111",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A menu that is open during a change stays above the rows that move.",
+    "reason": "Cogwork | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-112",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "With \"reduce motion\", no row moves. A row that comes or goes fades.",
+    "reason": "`Sidebar.motion.ts` (no motion at all) | W (measured) | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-113",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The remainder of the window does not take part: nothing outside the sidebar fades or moves.",
+    "reason": "Cogwork | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-hover-and-motion.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-114",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The home screen shows when no thread is open. The composer is in the middle of the chat column: its top is at half of the height minus 80px. The headline is above it, 16px from it.",
+    "reason": "`ChatView.tsx` (`isDraftHeroState`) | W | Serves: TH-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-115",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The composer does not move when the headline changes.",
+    "reason": "same | W | Serves: TH-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-116",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Headline: \"What should we build in {project}?\", 30px, normal weight, tight tracking, centred. The Project name is medium weight and is a menu trigger: an underline on hover and while its menu is open.",
+    "reason": "`chat/DraftHeroProjectHeading.tsx`, `chat/DraftHeroHeadline.tsx` | W | Serves: TH-01, PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-117",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The menu of the Project name lists the Projects and \"No project\".",
+    "reason": "`chat/DraftHeroHeadline.tsx` | W | Serves: TH-01, TH-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-118",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Below the headline (8px, a 24px line, 14px): the text button \"or start without a project\", muted, medium.",
+    "reason": "same | W | Serves: TH-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-119",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "With no Project: the headline is \"What should we work on?\", and the line below it holds the Project picker, which shows \"No project\".",
+    "reason": "same | W | Serves: TH-02, CM-41",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-120",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The chat lane is at most 736px wide, with 48px at each side. The timeline and the composer use it.",
+    "reason": "`index.css` (`--chat-content-max-width`, `.chat-composer-lane`) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-121",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-278.",
+    "reason": "`chat/ComposerSurface.tsx`, `chat/ChatComposer.tsx` | S | Serves: CO",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-278"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-122",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-287.",
+    "reason": "the t3code app (the vendored source has \"Ask anything...\") | W | Serves: CO",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-287"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-123",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-280.",
+    "reason": "`chat/ChatComposer.tsx`, `chat/ComposerControl.tsx` | S | Serves: CO, MO",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-280"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-124",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-281.",
+    "reason": "`chat/ComposerPrimaryActions.tsx` | S | Serves: TC, HI-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-281"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-125",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-279.",
+    "reason": "`chat/ComposerSurface.tsx` (`ContextStrip`), `BranchToolbar.logic.ts`, `chat/runtimeModeConfig.ts` | S | Serves: GI, SP",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-279"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-126",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A control that the Harness of the thread does not have is disabled, with the cause in a tooltip. Example: the Permission mode on Cursor, \"Cursor doesn't support approvals yet.\"",
+    "reason": "Cogwork rule | W | Serves: HI-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-127",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "Cogwork: voice is Later | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-128",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/ChatHeader.tsx`, `WorkspaceBreadcrumb.tsx` | W | Serves: TH-42",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-129",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/PanelLayoutControls.tsx` | details and panel W; the terminal button opens the Terminal tab, and the bottom drawer of t3code is not built | Serves: TH-24, TH-25, TE",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-130",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TL",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-131",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Replaced by LP-201 to LP-294.",
+    "reason": "`chat/TimelineUserMessageRow.tsx` | W | Serves: HI-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-201 to LP-294"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-132",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by LP-234.",
+    "reason": "Cogwork | W | Serves: AU-03, CM-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958"
+    ],
+    "proof": {
+      "none": "replaced by LP-234"
+    },
+    "aspect": "layout"
+  }
+]

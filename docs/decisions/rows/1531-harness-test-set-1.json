@@ -1,0 +1,204 @@
+[
+  {
+    "id": "TS-01",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Harness test set is the list of cases that run one time for each Harness adapter. One list serves the three adapters.",
+    "reason": "The ticket asks for one set. t3code has one list of scenarios (a **borrow**).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-02",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A case goes through the interface of the Harness interaction module, through one call of the adapter contract, or through a stop and a start of the daemon.",
+    "reason": "*Test through the interface, never past it.*",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-03",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A test that needs no Harness is not in the set. It is a test of its module (31 tests).",
+    "reason": "No adapter passes it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-04",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each capability that an adapter declares has one case or more. A check fails when a declared capability has no case. A Harness that does not have the capability runs the form of the case for that state.",
+    "reason": "HI-12; *Declared is not reachable.* 6 capabilities had no case.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-05",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An adapter declares a capability only when its case passed on the real Harness. Until then, the app does not show the control.",
+    "reason": "Some capabilities come only from a read of the source of a Harness. A wrong one gives a control that fails.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-06",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The one exception to TS-05 is a state that nobody can cause on request, such as a usage limit. Its recording is written by hand from the types, with the origin `written`, and the table says \"not proven on the real Harness\".",
+    "reason": "An account must be at its limit for a real one.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-07",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A check reads a fact of the Harness: an event, a process, a file, or a call. A case about what the agent knows asks for one word, and the check looks only for that word.",
+    "reason": "The model changed the result of two prototype cases.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-08",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A behaviour with a rate is a measurement. A live run reports it, and it cannot fail the set (4 measurements).",
+    "reason": "\"The agent loads a Skill in 3 of 5 runs\" has no pass and no fail.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-09",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A t3code scenario for one of the three Harnesses is a case when the feature decisions say In.",
+    "reason": "The rule of the map: \"When t3code has a feature on a Harness, Cogwork does not remove that feature for that Harness.\"",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-10",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each case has an id (`HT-<group>-<nn>`), and it names the features that it serves.",
+    "reason": "A build ticket names its features by id.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-11",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The tests of the queue are tests of the module `chat-queue`. One case stays in the set: a queued message runs when the turn ends.",
+    "reason": "Each Harness reports the end of a turn in its own way.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TS-12",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The end and the result of a Run are not in the set.",
+    "reason": "The Workflows spec has them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": {
+      "none": "out of the set; Workflows spec holds it"
+    }
+  },
+  {
+    "id": "TS-13",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A case has one definition and two ways to run: a live run, and a replay of its recording. Only the thing below the adapter changes.",
+    "reason": "One code path for the two, so the code of a case runs on each pull request.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-14",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command that records is the live run. It saves the messages only when the case passes. So a recording is the proof that the case passed on the real Harness, on a date, with a version.",
+    "reason": "The table of capabilities can then read the proof from the recording.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TS-15",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The three live probes of `main` go (`test:claude-live`, `test:codex-live`, `test:cursor-live`).",
+    "reason": "The Claude Code probe went out of date, and no check showed it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-16",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A recording holds each message in the two directions with its time, and the messages between turns. Its first line names the Harness, the case, the date, the version of the thing that the replay replaces, and the origin: `recorded` or `written`.",
+    "reason": "Finding of the background work prototype. The format is a **borrow** from t3code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TS-17",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A recording also holds each call that the Harness made to the Tool endpoint. In a replay, the fake makes the same calls to the real endpoint, and the case checks the answers.",
+    "reason": "35 cases need a Tool call. Without this, each one needs a model call.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TS-18",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command that records replaces the paths, the names and the ids of the machine with fixed values, and it removes each secret.",
+    "reason": "A recording is a file in Git.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-19",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The replay is strict: the next message of the adapter must equal the next expected message, after the removal of a named list of fields that change.",
+    "reason": "A change to what Cogwork sends must fail on its pull request.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TS-20",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A replay keeps the order of the messages and does not wait for their times. A case can hold the replay at a marked message.",
+    "reason": "A test of time uses the test clock. A **borrow** from t3code.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
+    "proof": "module-test"
+  }
+]

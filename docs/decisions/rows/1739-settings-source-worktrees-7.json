@@ -1,0 +1,347 @@
+[
+  {
+    "id": "SP-WT-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Page entry in the settings sidebar, and the page heading (h1)\n\"Worktrees\"\nThe entry is the last of the sidebar group \"Code\", after \"Source control & issues\". Its icon is a node tree. The heading is the first line of the page (SP-D8). Three sections in this order: \"Creation\", \"Branches\", \"Cleanup\".",
+    "reason": "`settings/WorktreesSettings.tsx` (`settings-prototype-pages.ts`, `worktrees.tsx`)\nW\nServes: ST-01, SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Project picker sentence below the heading\n\"Applying settings for\", then a button with \"All projects\" or the name of a Project\nThe page shows the sentence. Each row of the page is a setting, except \"Delete now\" and \"Last run\" (SP-WT-35 to SP-WT-47), which are the same at each level.",
+    "reason": "`settings/SettingsScopeSentence.tsx` (`settings-prototype-project-selector.tsx`)\nW\nServes: PJ-10, SET-18, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Creation\"\nSection id `worktree-creation`. The card has \"Worktree location\", \"Start from remote\", then the fold \"Advanced\".",
+    "reason": "`settings/WorktreesSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-08, GI-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Worktree location\"\nTitle: \"Worktree location\". Description: \"Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Cogwork Data folder.\"\nThe first row. Hidden search words: \"worktree location folder directory path drive external disk\".",
+    "reason": "`settings/StorageSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-08, GC-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text field of \"Worktree location\"\nAria label: \"Worktree location\". Placeholder: \"Default\".\nA text field (see \"Text field\" above). An empty text means the default place in the Data folder. The prototype does no check of the path.",
+    "reason": "`settings/StorageSettings.tsx` (`settings-prototype-row.tsx` `TextControl`)\nW\nServes: GI-08, GC-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state of \"Worktree location\" for a Project\nTooltip: \"Saved on this machine. Select All projects to change it.\"\nWith a Project selected the row stays visible. The field shows the machine value at 50 % opacity and does not react. No reset button.",
+    "reason": "`settings/settingsLayout.tsx` (`settings-prototype-row.tsx`)\nW\nServes: SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Start from remote\" with a switch\nTitle: \"Start from remote\". Description: \"Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.\" Aria label of the switch: \"Start new worktrees from remote by default\".\nDefault: on. Hidden search words: \"new worktrees start remote origin latest fetched branch local\". Fixture: the Project file of \"cogwork\" sets it to off, so the switch is off for that Project with no reset button.",
+    "reason": "`settings/WorktreesSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-16, GC-13, SET-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold \"Advanced\", the last line of the card\n\"Advanced\"\nA line of 40 px with a right arrow and the word, 12 px, medium, muted; normal colour on hover. A click, or Enter or Space with the focus on it, opens or closes it. The arrow turns 90° when open. Closed by default. A search result for \"Submodules\" opens it first. It holds one row: SP-WT-9.",
+    "reason": "`settings/AdvancedSettings.tsx` (`settings-prototype-layout.tsx` `AdvancedSettings`)\nW\nServes: GI-08, SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Submodules\" in the fold\nTitle: \"Submodules\". Description: \"How new worktrees populate git submodules.\"\nHidden search words: \"git submodule init recursive top-level none worktree project file\". Fixture: the machine file has \"Recursive\" (a reset button shows at the machine level, though the value is the default). For \"cogwork\", the Project file has \"Skip\" and the person set \"Top level only\" in the app, so the row shows \"Top level only\" with a reset button; a reset then shows \"Skip\".",
+    "reason": "`settings/ProjectDefaultsSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-08, PF-05, SET-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of \"Submodules\"\nAria label: \"Worktree submodules\". Options: \"Recursive\", \"Top level only\", \"Skip\".\nValues: `\"recursive\"`, `\"top-level\"`, `\"none\"`.",
+    "reason": "`settings/ProjectDefaultsSettings.tsx` (`settings-prototype-row.tsx` `SelectControl`)\nW\nServes: GI-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Branches\"\nSection id `worktree-branches`.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-WT-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Worktree branch naming\"\nTitle: \"Worktree branch naming\". Description: \"Choose how new worktree branches are named from your first message.\"\nThe first row of the section. Hidden search words: \"static semantic prefix custom prompt instructions feat fix refactor chore\".",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees.tsx` `BranchNamingRows`)\nW\nServes: GI-04, GC-14, SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select of \"Worktree branch naming\"\nAria label: \"Worktree branch naming\". Options: \"Static prefix\", \"Semantic prefix\", \"Custom instructions\".\nValues: `\"static\"`, `\"semantic\"`, `\"custom\"`. A pick changes the row below at once (see the table above). The values of the hidden rows stay saved.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`settings-prototype-row.tsx`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Status line of the naming row\n\"The model chooses a prefix that describes the work, such as feat/add-search, fix/login-timeout, or refactor/auth.\"\nShows below the description only when the value is \"Semantic prefix\". 12 px, muted.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees-data.ts` `statusByValue`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Branch prefix\"\nTitle: \"Branch prefix\". Description: \"For example, cogwork or cogwork/ produces cogwork/add-search. Leave empty for no prefix.\"\nShows only when the naming value is \"Static prefix\". It is a full setting row with its own reset button. Fixture: the machine file has \"ts\".",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees.tsx` `BranchPrefixRow`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text field of \"Branch prefix\"\nAria label: \"Branch prefix\". Placeholder: \"No prefix\".\nA text field (see \"Text field\" above). An empty text is a value: no prefix. The prototype does no check of the characters.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`settings-prototype-row.tsx` `TextControl`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry \"Branch prefix\"\nTitle: \"Branch prefix\"\nThe result goes to the row \"Worktree branch naming\" (SP-WT-12), because the prefix row can be hidden.",
+    "reason": "Cogwork (`worktrees-data.ts` `searchTargetId`)\nW\nServes: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Branch naming instructions\"\nTitle: \"Branch naming instructions\". Description: \"Appended to the naming prompt. The model returns the complete branch name; no prefix or suffix is added.\"\nShows only when the naming value is \"Custom instructions\". The row has no control at the right. The text area SP-WT-19 is below the description, inside the row. It is a full setting row with its own reset button.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees.tsx` `BranchInstructionsRow`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text area of \"Branch naming instructions\"\nAria label: \"Branch naming instructions\". Placeholder: \"Use julius/ followed by the issue ID and a short description.\"\n4 lines high, maximum width 42rem, 12 px above it and 14 px below it. It saves when the cursor leaves the field, without the spaces at the ends. In a read-only state it is at 50 % opacity and does not react.",
+    "reason": "`settings/BranchNamingSettings.tsx` (`worktrees.tsx`)\nW\nServes: GI-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search entry \"Branch naming instructions\"\nTitle: \"Branch naming instructions\"\nThe result goes to the row \"Worktree branch naming\" (SP-WT-12).",
+    "reason": "Cogwork (`worktrees-data.ts`)\nW\nServes: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of the naming row\nTooltip: \"Reset to default\" or \"Reset to inherited value\". Aria label: \"Reset Worktree branch naming to default\".\nIt removes only `worktrees.branchNaming`. The prefix and the instructions keep their values.",
+    "reason": "`settings/settingsLayout.tsx` (`settings-prototype-row.tsx`)\nW\nServes: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-WT-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of \"Branch prefix\"\nAria label: \"Reset Branch prefix to default\"\nShows when the file of the selected level has the key. At the machine level a reset gives \"cogwork\".",
+    "reason": "the same\nW\nServes: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-WT-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of \"Branch naming instructions\"\nAria label: \"Reset Branch naming instructions to default\"\nShows when the file of the selected level has the key.",
+    "reason": "the same\nW\nServes: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "GC-20",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread-start`: the new thread works in the working folder of its parent by default. The input can ask for a new worktree folder that starts from the commit of the parent.",
+    "reason": "t3code `delegate_task` with `isolation: \"worktree\"` [S, `mcp/OrchestratorMcpService.ts:3196-3264`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-21",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread-move` moves a Local thread into a new worktree folder. It refuses a thread that is in a worktree folder or a Scratch folder, and a branch name that exists. Changes that are not committed are not copied. The call ends the Harness process, the next process starts in the new folder and resumes the Session (PO-23), **and then Cogwork sends a message to the new process.** The agent does not continue by itself.",
+    "reason": "GI-12. t3code `t3_worktree_handoff` [S, `mcp/WorktreeMcpService.ts:218-235`]. Change (2026-12-17): Claude Code: no turn starts after the resume with no message [R]. Codex: the agent wrote nothing in 6 seconds [R]. With a message, the agent completed the work in the worktree folder on the two Harnesses [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "GC-22",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread-add-repository` takes a Repository of the Project that is not ignored, and adds its worktree on the branch name of the folder. It works during a turn, and each thread on the folder gets the Repository. It refuses a Local thread, a Scratch thread and plan mode. Worktree setup follows SP-07. In a Run it takes the Branch lease of that Repository; when a different Run holds it, the call fails and names that Run.",
+    "reason": "PM-32. t3code has this for the person only, with no check for a turn [S, `TaskFolders.ts:1567-1610`]. **Report a normal failure as data.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-23",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork has no Tool for the state of a worktree, the list of branches, a commit, a diff or a rewind. The agent uses `git`.",
+    "reason": "TO-01, TO-03. t3code has no rewind tool [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "GC-24",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The key of a Branch lease is one Repository and one branch name. A Run holds a lease for each Repository of its worktree folder, from its start to its end, also while it waits for a person (NW-40). Cogwork derives the leases from the active Runs, so a daemon start makes them again.",
+    "reason": "Git permits a branch one time in a Repository, and two Projects can hold one Repository (PM-07), so the Project is the wrong key. The key on `main` is the Workspace and the branch, in memory [S, `branch-lease.ts:28-30`]. NW-24.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-25",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A stack Tool takes the lease of each branch that it changes, for the time of the call, also in a chat thread. When a Run holds the lease, the call in a chat thread fails and names the Run; it does not wait.",
+    "reason": "The Tools grill passed this point. ADR 0045. It makes GC-05 exact: a thread takes no lease, and one Tool call does.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-30",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Delete of a thread works as in t3code.** For the last thread of a worktree folder, a prompt asks \"Delete the worktree too?\". The setting \"Delete worktree folders with deleted threads\" removes a safe folder with no prompt. A Scratch folder stays on the disk.",
+    "reason": "The maintainer. t3code [S, `web/hooks/useThreadActions.ts:617-632`] [D, `thread-sidebar.md:15`, `project-settings.md:44`]. SS-03.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "scenario"
+  },
+  {
+    "id": "GC-31",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Worktree cleanup is on by default, with two rules:** the pull request is merged or closed, and inactive for 30 days. Each rule and each number is a setting for the machine, and a Project can override it. The cleanup override of a Project (GC-31) is in the app only. The other rules of t3code are settings that are off.",
+    "reason": "The maintainer. Runs make folders when no person is there. t3code has cleanup off by default [S, `contracts/src/settings.ts:1415-1425`]. Change (2026-12-16): PF-04, part 4: a pull must not delete worktree folders.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7784809753"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-32",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A folder with changes that are not committed stays (a setting, as in t3code). A folder with an active turn, Run or terminal stays. Cogwork removes a shared folder only when the rule is true for each thread that points at it. **Cogwork never deletes a branch,** local or remote, at a delete or in cleanup. **Start over** is the one command that deletes a branch: for one Work item it closes the pull request and deletes the local and the remote branch in each Repository, after a preview that names each one (DL-06).",
+    "reason": "t3code [S, `storageCleanup.ts:979-1024`, `1596-1604`]; it never removes a shared worktree, which would keep most folders of Cogwork (GC-03). Change (2026-12-16): engine ADR 0018. A branch or an open pull request from the old Runs would meet the new Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7786208596"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-33",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "chat",
+    "words": "The two default rules apply to worktree folders only. The cleanup rules for Scratch folders are settings that are off by default. Each is a setting for the machine, and a Project cannot override it, because a Scratch folder has no Project. A Scratch folder with a Git repository inside, or with an active turn, Run or terminal, stays.",
+    "reason": "The maintainer. A Scratch folder is not in Git, so a removal cannot be undone [D, `project-settings.md:45`]. Change (2026-12-18): GC-33: the rules of Scratch folders are their own settings, off by default. t3code applies its \"inactive\" and \"settled\" rules to scratch folders (`docs/user/project-settings.md:44`, `storageCleanup.ts:1652-1657`); the merge rule needs Git.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "GC-34",
+    "ticket": 1530,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cleanup removes the checkpoints of a deleted thread at its next run, and it keeps those that a fork needs. It does the same after Cogwork removed the conversation of the thread of a Run (SS-22); the folder of that thread then follows the rules of GC-31.",
+    "reason": "t3code [S, `storageCleanup.ts:2260-2386`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": "module-test"
+  }
+]

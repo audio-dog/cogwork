@@ -1,0 +1,72 @@
+[
+  {
+    "id": "RD-145",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`telemetry.ts` | 78 | Kept | same | DL-15 (inferred) | The OpenTelemetry layers of the daemon.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-146",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`terminal-text.ts` | 11 | Kept | same | CS-06 | It removes control characters from terminal text.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-147",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`watch-commands.ts` | 142 | Reworked | same | SS-58, SS-51 | `WatchActivity` goes. The overview on `WatchEvents` stays. A watch of a Run reads its thread.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-148",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`watch.ts` | 230 | Reworked | same | SS-58, SS-52 | `stepWatch` on `RunActivity` goes. The shared fold of a thread replaces it. `renderBoard` stays.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-149",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-commands.ts` | 211 | Reworked | same | WM-21, WM-20, WM-70 | `edit` and `publish` go. `create` and `validate` take the Markdown document.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-150",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspace-commands.ts` | 120 | Reworked | same | PM-39, PM-05 | The group `workspace` becomes `project`. The four RPCs change.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-151",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-commands.ts` | 121 | Reworked | same | GC-04, PM-39, CS-06 | It imports `gitLayer` and `worktreeManagerLayer` from `platform.ts`, which moves. The registry becomes the Project registry.",
+    "reason": "Files of `apps/cli/src`",
+    "sources": ["https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md"],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "SP-TH-40",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One line for each option\nAria label of the group: \"Snooze option {N}\" (N from 1)\nAt the left: the \"When\" select, then the amount and unit, or the time. At the right: the preview and the remove button. The line wraps when it is narrow. The gap between lines is 1.5.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select \"When\"\nAria label: \"When\". Options, in this order: \"In\", \"Today\", \"Tomorrow\", \"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\".\nA small select, 32 wide (128 px). The popup is at least as wide as the trigger, with all options in one group (SP-D5). \"In\" makes the option a duration. Each other value makes it a day with a time. A change from \"In\" to a day gives the last time that the line had (09:00 the first time). A change from a day to \"In\" gives the last duration that the line had (1 hour the first time). A change from one day to a different day keeps the time.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Amount\" (for \"In\")\nAria label: \"Amount\"\nA number input, centred text, between the two buttons. The group is 32 wide. Minimum 1, step 1. Maximum: 30 days, in the unit of the line (43,200 minutes, 720 hours, 30 days). It saves on Enter and when the focus leaves it. A value is rounded to a full number and limited to the range. An empty field counts as 0, so it saves 1. It saves only when the amount changed.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Decrease\"\nAria label: \"Decrease\". A minus icon.\nA small ghost icon button. It subtracts 1. Disabled when the amount is 1.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Increase\"\nAria label: \"Increase\". A plus icon.\nA small ghost icon button. It adds 1. Disabled at the maximum.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-45",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Select \"Unit\" (for \"In\")\nAria label: \"Unit\". Options: \"minute\", \"hour\", \"day\" when the amount is 1. \"minutes\", \"hours\", \"days\" for each other amount.\nA small select, 28 wide (112 px). The popup is at least as wide as the trigger. A change keeps the amount and changes the unit, to 30 days at most. The unit that shows is the unit that the person chose, when the duration is a full number of it. If not, it is the largest unit that gives a full number (90 minutes shows as \"90 minutes\", 120 minutes as \"2 hours\").",
+    "reason": "as SP-TH-38 | (snooze, snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-46",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Word \"at\" and field \"Time\" (for a day)\nText: \"at\". Aria label of the input: \"Time\".\nA time input of the system, 32 wide. Only a full value of the form HH:MM is saved: a field that a person clears keeps the stored time. Each valid change saves at once.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-47",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Preview of the menu label, at the right of the line\nFor \"In\": \"In {n} {unit}\", for example \"In 3 hours\". For a day that is today: \"This morning\" (before 12:00), \"This afternoon\" (before 17:00), \"This evening\". For tomorrow: \"Tomorrow\". For \"Monday\": \"Next week\". For a weekday that is 7 days away (the weekday of today): \"Next {Weekday}\". Each other weekday: its name. After the label, the wake time: \"{time}\", or \"{short weekday} {time}\" (for example \"Mon 09:00\") when the label does not name the day and the wake time is not today.\nThe label is in the normal text colour. The time is muted with even-width digits, in the time form of the system locale (2-digit hour and minute). The text truncates. A weekday means the next one after today. The clock is read one time, when the page opens.",
+    "reason": "not a setting: a preview | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-48",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Note in place of the preview: the time passed\n\"Passed for today\"\nMuted. For \"Today\" with a time that is not after now. The option does not show in a menu today.",
+    "reason": "not a setting | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-49",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Note in place of the preview: a duplicate\n\"Duplicate of an option above\"\nMuted. The option is the same as an option higher in the list (the same duration, or the same day and time).",
+    "reason": "not a setting | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-50",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Note in place of the preview: the same wake time\n\"Same time as an option above\"\nMuted. A different option higher in the list wakes in the same minute (for example \"Tomorrow at 09:00\" and \"Monday at 09:00\" on a Sunday).",
+    "reason": "not a setting | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Remove button of a line\nAria label: \"Remove snooze option {N}\". A cross icon.\nA small ghost icon button, muted. It removes the line at once, with no confirmation. A person can remove each line: the list can be empty.",
+    "reason": "as SP-TH-38 | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-52",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Line \"Menu now\", below the list\n\"Menu now: {label} · {label} · … · Indefinitely\"\nVery small and muted. It shows the menu as a person sees it now: the options sorted by wake time, with no option that passed and no second option of the same minute. \"Indefinitely\" is always the last item. When two items have the same label, each gets its time after the label.",
+    "reason": "not a setting: a preview | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-53",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The same line for an empty list\n\"Menus offer only Custom…\"\nIt replaces \"Menu now: …\" when the list has no option.",
+    "reason": "not a setting | (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-54",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add option\"\n\"Add option\", with a plus icon\nA small ghost button, muted, below the \"Menu now\" line. It adds one line at the end. The new option is the first of this list that the list does not have: the five defaults in their order, then \"In 30 minutes\", \"Saturday at 09:00\", \"In 1 day\". If the list has all of them: \"In 1 hour\".",
+    "reason": "as SP-TH-38 | (snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-55",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The limit of the list\n\"Up to 8 options\", after the button\nAt 8 options the button is marked disabled (`aria-disabled`) and a click does nothing. The text shows only then.",
+    "reason": "as SP-TH-38 | `packages/contracts/src/settings.ts:119` of t3code (snooze) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-56",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The order of the lines\n\"Listed soonest first\": the lines sort by wake time when the focus leaves the list. They do not move while a person edits a line, and a click into the popup of a select does not count as leaving. An option that passed for today goes last.",
+    "reason": "as SP-TH-38 | (snooze, snooze-data) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TH-57",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search target \"Snooze options\"\n\"Snooze options\"\nThe settings search finds the row with the words: snooze, presets, menu, remind, later, tomorrow, monday, hours.",
+    "reason": "not a setting | `S/settingsSearch.ts` (`threads-data`) | W | Serves: TH-46",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Layout of a setting row\nPointer: SP-FR-84 to SP-FR-93 (title, description, status, reset place, control, content below, wide and narrow layout at 512 px).",
+    "reason": "not a setting | frame | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-TH-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of a row\n\"Reset to default\", \"Reset to inherited value\", \"Reset {title} to default\" (SP-D15)\nPointer: SP-FR-109 to SP-FR-113, words SP-FR-164 to SP-FR-166.",
+    "reason": "each setting | frame | W | Serves: SP-D1, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TH-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state: a Project is selected and the setting is for the machine only\n\"Saved on this machine. Select All projects to change it.\" (SP-D15)\nPointer: SP-FR-115, SP-FR-117, SP-FR-119, words SP-FR-168. On this page: SP-TH-8, 10, 26, 27, 30, 32.",
+    "reason": "each `machine` setting | frame | W | Serves: SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state: the file of the level does not parse\n\"{path} does not parse. Repair the file to change this setting.\"\nPointer: SP-FR-116 to SP-FR-118, words SP-FR-172. It applies to each definition row of the page. It does not apply to SP-TH-38 and SP-TH-63 (see SP-TH-131, SP-TH-132).",
+    "reason": "each setting | frame | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TH-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problem of a Settings file on this page\n\"{file path} {message}\" at the row\nPointer: problem display A (SP-D16): the banner at the top of the page (SP-FR-144, SP-FR-145) and the warning text in the status line of the row (SP-FR-146). Kinds: SP-FR-131 to SP-FR-134.",
+    "reason": "each setting | frame | W | Serves: SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-sp-th-1-to-sp-th-16.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

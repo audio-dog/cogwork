@@ -1,0 +1,158 @@
+[
+  {
+    "id": "RD-1747",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`granola-source-adapters.ts` | 439 | Kept | `granola` | DL-15 | The note reads of the Granola Trigger source.",
+    "reason": "`granola`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1748",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-health-source.ts` | 25 | Kept | `performance` | DL-15 | The health source port.",
+    "reason": "`performance`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1749",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-issue-filer.ts` | 259 | Kept | `performance` | DL-15 | The filer contract.",
+    "reason": "`performance`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1750",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-metrics.ts` | 165 | Kept | `performance` | DL-15 | The process health metrics.",
+    "reason": "`performance`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1751",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`performance-regression-sensor.ts` | 355 | Kept | `performance` | DL-15 | The regression sensor.",
+    "reason": "`performance`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1752",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon.ts` | 151 | Reworked | `daemon` | CM-04, PO-42, GC-31, TO-06 | The crash recovery of a Run, the grace window, the worktree maintenance and the plan refresh go from the heartbeats.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1753",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-engine.ts` | 338 | Reworked | `daemon` | CS-12, DL-04, SS-58, TO-02 | The one composition root. The layers of each deleted system go. It wires the vendor adapters.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1754",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-handlers.ts` | 184 | Reworked | `daemon` | SS-58, TO-06, TO-07, SET-23, WM-21, WM-46 | The handlers of each deleted RPC go: plan, activity, settings, publish, hand back.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1755",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-watch.ts` | 159 | Reworked | `daemon` | SS-58 | `watchActivity` goes. `watchEvents` stays.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1756",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`commands.ts` | 480 | Reworked | `daemon` | SET-23, DL-08, WM-46, PM-39 | The three setting commands and `handBack` go. The Workspace commands become Project commands.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1757",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`commands-connections.ts` | 342 | Reworked | `daemon` | PM-39, GC-70 | The Connection commands stay. A Project selects no GitHub Connection.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1758",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`read-model.ts` | 116 | Reworked | `daemon` | PM-39, DL-11 | Gives pictures of Projects. Ready-to-merge reads the stack record.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1759",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`event-publisher.ts` | 212 | Reworked | `daemon` | PM-39, NW-21 | Publishes Project pictures. The queue picture becomes the calculated Work item state.",
+    "reason": "`daemon`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,506 @@
+[
+  {
+    "id": "RD-601",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`activity-surface.tsx` | 57 | Deleted | — | SS-59; LP-161 | The Activity tab of the right panel: tab, catalog card and body. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-602",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`activity-transcript.tsx` | 450 | Deleted | — | SS-59 | The list of the Activity rows, with its search and its filter. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-603",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`activity-view-context.ts` | 32 | Deleted | — | SS-59 | Context for the query and the filter of the Activity tab. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-604",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`activity-view.tsx` | 95 | Deleted | — | SS-59 | Provider of the Activity tab state. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-605",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-card.tsx` | 103 | Deleted | — | NW-08; LP-157 | Card parts of the Attention tab. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-606",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-context.ts` | 22 | Deleted | — | NW-08; LP-161 | Contexts of the Attention tab. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-607",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-notification.tsx` | 133 | Deleted | — | TO-02, TO-11 | Card of a Workflow notification (\"Notify me\"). Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-608",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-parked.tsx` | 597 | Deleted | — | TO-06, TO-07, WM-46 | Card of a Park: plan approval, answer, hand back. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-609",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-provider.tsx` | 113 | Deleted | — | TO-06, TO-07, WM-46 | State and actions of the Attention tab. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-610",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board-skipped.tsx` | 56 | Deleted | — | NW-08; LP-161 | Card of the steps and events that a Workflow skipped. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-611",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-board.tsx` | 121 | Deleted | — | NW-08; LP-157, LP-161 | The Attention page: lanes of Parks, notifications and skipped records. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-612",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-rail.tsx` | 180 | Deleted | — | LP-161 | The Attention list of the right panel: the Work items, sorted by the wait of their pull request. Replaced by `features/workflows`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-613",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`attention-surface.tsx` | 57 | Deleted | — | LP-161 | The Attention tab of the right panel. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-614",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`badges.tsx` | 55 | Reworked | `features/work-item` | WM-41, GC-74 (inferred) | Badges for the Run status and the pull request state. The Run statuses change.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-615",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`buffered-field.tsx` | 124 | Deleted | — | WM-21 (inferred) | Buffered input of the old Workflow editor. Its four importers go. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-616",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`catalog-entry.tsx` | 32 | Deleted | — | CS-07; LP-149 | Card and menu item of the surface catalog. Replaced by `features/right-panel`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-617",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`configuration-context.ts` | 5 | Reworked | `features/plugins` | DL-08, DL-09 (inferred) | Context of the configuration provider.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-618",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`configuration-provider.tsx` | 298 | Reworked | `features/plugins` | DL-08, DL-09, SET-23 (inferred) | The contribution switch goes. The install, the removal and the load state of a Plugin stay.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-619",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connection-establishment-form.tsx` | 340 | Kept | `features/connections` | CS-07 | Dialog that makes a Connection from a credential source.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-620",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connections-context.ts` | 5 | Kept | `features/connections` | CS-07 | Context of the Connections provider.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-621",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connections-provider.tsx` | 121 | Reworked | `features/connections` | SS-59 (inferred) | It reads the Board from the Activity session. The four sign-ins stay (DL-15).",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-622",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connections-surface.tsx` | 509 | Kept | `features/connections` | CS-07 | The Connections page. It becomes a Settings page.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-623",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution-context.ts` | 31 | Deleted | — | DL-08 (inferred) | Context of one contribution row. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-624",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution-file-row.tsx` | 49 | Deleted | — | DL-08 (inferred) | Row of a contribution file. It opens the file in the right panel. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-625",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution.tsx` | 193 | Deleted | — | DL-08, SET-23 (inferred) | The switch of a contribution for each Scope. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-626",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-empty.tsx` | 85 | Deleted | — | DL-08 | The empty states of a Customize facet. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-627",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-facet-view.tsx` | 215 | Deleted | — | DL-08 | The facet pages of the Customize page. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-628",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-filter-context.ts` | 19 | Deleted | — | DL-08 | Context of the Customize filter. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-629",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-filter.tsx` | 38 | Deleted | — | DL-08 | Provider of the Customize filter by Scope and by text. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-630",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-list.tsx` | 158 | Kept | `features/plugins` | DL-09 (inferred) | Generic list rows. The Plugin rows use them.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-631",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`customize-place-menu.tsx` | 276 | Deleted | — | DL-08 | The menu that filters the Customize page by Scope. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-632",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`engine-gate.tsx` | 219 | Reworked | `features/app-shell` | SS-59 (inferred) | The gate for an engine that is off or broken. It reads the Board from the Activity session.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-633",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`feed.tsx` | 498 | Deleted | — | CS-07; LP-158 | The Feed. Replaced by `features/workflows` (\"All runs\").",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-634",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`file-surface.tsx` | 73 | Deleted | — | DL-08 (inferred); LP-153 | Shows a contribution file in the right panel. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-635",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`focused-setting-context.ts` | 3 | Kept | `features/settings` | SET-09 (inferred) | Context of the setting that a search result opens.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-636",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`funnel-filter-context.ts` | 5 | Deleted | — | SS-59 (inferred) | Context of the funnel filter. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-637",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`funnel-filter.tsx` | 149 | Deleted | — | SS-59 (inferred); LP-161 | Filter popover of the Activity tab and of the Attention list. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-638",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness-alerts.tsx` | 76 | Deleted | — | WM-01 (inferred); LP-265 | Alert for a Harness that an enabled Operation needs. Replaced by `features/thread`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-639",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`history-nav.tsx` | 60 | Reworked | `features/app-shell` | CS-07; LP-8 | The Back and Forward buttons.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-640",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`import-review-context.ts` | 8 | Reworked | `features/workflows` | WM-05 (inferred) | Context of the import review marks.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-641",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`import-review.tsx` | 53 | Reworked | `features/workflows` | WM-05 (inferred) | Banner and marks of the import review. The marks follow the new fields.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-642",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`item-tab.tsx` | 597 | Deleted | — | NW-08; LP-161 | The Item tab. Replaced by `features/work-item`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "SP-AP-225",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Confirmation before an update from the search. Title: \"Update “{name}”?\" Text: \"This replaces its installed variants, including any local edits. Variants no longer in the extension will be removed.\" Buttons: \"Cancel\", \"Update theme\". Error texts: \"Open VSX search failed.\" \"Installed themes could not be read.\" \"That theme could not be added.\" To close the dialog stops a search and an install that run.",
+    "reason": "Same as SP-AP-223. | `ThemeSearchSection.tsx:90-140`, `279`, `304`, `515-546` | Feature: ST-07, only if SP-AP-196 is \"yes\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-226",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Which card has which action (this corrects SP-AP-164, which said that the survey did not read it). The standard card and each built-in card: \"Duplicate theme\" only. Each custom theme card: \"Duplicate theme\", \"Edit theme\", \"Export theme file\", \"Remove theme\". A card of a collection (one file with more than one variant): the same four, with \"Remove themes\" in place of \"Remove theme\".",
+    "reason": "No custom theme in the prototype. | `ThemeSettings.tsx:353-445`, `770-870` | Feature: ST-07, ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-227",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Export theme file\" writes the theme as a JSON file with the name \"{theme id}.json\". A person can add that file again with \"Add theme\".",
+    "reason": "No custom theme. | `ThemeSettings.tsx:81-90`, `845` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-228",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A click on a custom card with only one mode makes the theme the owner of that mode only. A custom card with the two modes becomes the owner of the two (as SP-AP-14).",
+    "reason": "No custom theme. | `ThemeSettings.tsx:865-869` | Feature: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-229",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A theme that the person removes while it is an owner: the mode goes back to the standard theme \"Cogwork\". t3code shows the toast \"Couldn’t remove theme\" / \"Try again.\" when the remove fails (SP-AP-166). The build must state the fallback.",
+    "reason": "No custom theme. Read only in part: the fallback is the reading of the agent. | `ThemeSettings.tsx:590-615` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-220-to-sp-ap-229.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-230",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The type of a font size. The prototype keeps a size as text (`\"16\"`), because the control is a select. The build stores a whole number, and a value from the file that is not a whole number in the range of the row is a problem (SP-FR-132).",
+    "reason": "A side effect of the control type. | `packages/contracts/src/settings.ts:185-215`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-231",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Font smoothing\" on a system that is not macOS: the search must not find it. In the prototype the search finds it, the jump opens the \"Advanced\" fold, and no row is there. Say also what a value of the key in the file does on such a system (ignored, no problem).",
+    "reason": "The row hides, and the definition stays in the search index. | `TY:234`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-232",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The default item of the picker of \"Prompt font\". Its label is the name of the interface font, so the list can show the same name two times (the default item with \"System default\", and the font item). \"System default\" is not correct there: the default is the interface font. The build needs clear words for this item.",
+    "reason": "The prototype uses one item form for each picker. | Cogwork (`P:typo` `FontFamilyPicker`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-233",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The option \"Bars\" of \"Effort display\" needs the bars form of the effort control of the composer. The model picker catalog leaves that form out (\"The effort glyph (bars) in the trigger\", Defer, in `settings-pages-catalog-model-picker.md`). The two must agree: see \"Still open\", SP-AP-237.",
+    "reason": "The Settings prototype changes only the value. | `AP:347`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-234",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Panel animations\" and the system setting \"reduce motion\": the preview does not move with \"reduce motion\" (SP-AP-60). The build must say if the real panels also ignore the value then.",
+    "reason": "The prototype changes no panel. | `settings/PanelAnimationsPreview.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-235",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What the dialog \"Sidebar thread rows\" keeps after it closes. From the code (not seen in the app): the layout stays; the preview width, the selected sample row and the sequence of the samples go back to the start values. The build must state it.",
+    "reason": "Not a decision of the builder. | Cogwork (`P:rows-preview`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AP-236",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The color scheme, the theme owners, the thread details items and the sidebar row layout have no row in the problem display, because they are not keys of the file in the prototype. When they become keys (SP-Q106), each needs a Setting definition, validation, and the reset rule \"the file holds the key\" (SP-FR-110). Today their reset buttons show when the value is not the default: that is the t3code rule, not the frame rule.",
+    "reason": "Local state in the prototype. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

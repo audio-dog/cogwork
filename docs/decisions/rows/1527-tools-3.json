@@ -1,0 +1,157 @@
+[
+  {
+    "id": "TO-50",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "`result` takes a value or a failure, and a list of problems with the environment. A Workflow declares the fields of its result as JSON Schema, and `result` checks the value in the call. The **Refused result** goes.",
+    "reason": "HI-05, AM-11. The agent corrects the value in the same turn. The guidance of Anthropic recommends a tool that reports problems in unattended work [D]. Change (2026-12-15): JSON Schema is a **standard**, and the input schema of an MCP tool uses it. Effect 4.2.1 made a check from a schema that an author wrote [R]. **Data over code.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-51",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The check of the end is not in `result`: the engine reads the Work item again, and the work is done when the item no longer matches the Trigger. A failed result is always accepted. For an occurrence, a result with a value means done. An author names no check for the end.",
+    "reason": "The test of the disposition: can the agent see this step, and correct it when it is wrong? Change (2026-12-15): NW-03 and NW-31, as one rule. On `main` the label `ready-for-agent` stays after the pull request opens [S], so the condition alone would never be false. **The ask bounds the design:** a condition gives a checked end.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-52",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The schema in the Harness request, the `structuredOutput` value of the Harness capability profile, the rule that reads the last `structured-output.complete` event, and the `stuck` flag go.",
+    "reason": "ADR 0053.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-60",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No Tool call stays open to wait for a thread. A child holds its parent (HI-61), and its end starts a wake turn in the parent with the result. `thread-read` gives the activity and the result at each time.",
+    "reason": "ADR 0053 rejected a wait Tool that blocks. t3code wakes the parent with a message, and puts the result in it up to 16,000 bytes [S]. The wait reads the activity, so the defect of [#1572](https://github.com/audio-dog/cogwork/issues/1572) does not return. Change (2026-12-16): `mark` with the mark `wait` ran on each Harness; the mark of a thread is a fact of Cogwork with no Harness call.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7812881241"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TO-61",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The question of a child reaches its parent in a wake turn. The parent answers with `thread-answer` or passes it to the person.",
+    "reason": "AM-13.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-70",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The term is **Cogwork Tool**. \"Engine tool\" goes. This answers the open point of ADR 0047.",
+    "reason": "ADR 0054 uses it. **Name the kind.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "document"
+  },
+  {
+    "id": "TO-A1",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "afk",
+    "words": "`result` is only in a thread whose work a Trigger or a parent agent started. A thread that a person started never gets it, so a chat thread has no result.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-A2",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "afk",
+    "words": "An agent can give a new result until the Run ends. The last one counts.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-A3",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "afk",
+    "words": "A child that owes a result also gets 2 reminders. After them, its parent gets a wake turn that says \"no result\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-A4",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "shared",
+    "words": "It goes, with TE-02.",
+    "reason": "Change (2026-12-17): A custom tool has a call id.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900"
+    ],
+    "proof": {
+      "none": "goes with TE-02"
+    }
+  },
+  {
+    "id": "TO-A5",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "shared",
+    "words": "`mark` also accepts a thread, so an agent can wait for a thread that it did not start.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7812881241"
+    ],
+    "proof": "harness-case",
+    "reason": "Change (2026-12-16): `mark` with the mark `wait` ran on each Harness; the mark of a thread is a fact of Cogwork with no Harness call."
+  },
+  {
+    "id": "TO-A6",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "afk",
+    "words": "`tell-person` in a Run sends a notification.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-A7",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "shared",
+    "words": "`verify-publication` goes, because `result` does that check.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "TO-A8",
+    "ticket": 1527,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Three rows of the catalog come from R2 and not from a row with the mark (T): the model change in `thread-update`, the fork in `thread-start`, and `thread-link`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": {
+      "none": "catalog provenance, no behaviour"
+    }
+  }
+]

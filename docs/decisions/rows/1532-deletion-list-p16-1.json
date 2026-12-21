@@ -1,0 +1,518 @@
+[
+  {
+    "id": "RD-1601",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness.ts` | 494 | Reworked | `packages/harness` | HI-12, SP-06, TO-52, DL-03 | Becomes the contract that an adapter implements. The posture check, `structuredOutput`, the policy profile and the Run plan request go.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1602",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness-overview.ts` | 30 | Kept | `harness-accounts` | HA-13 (inferred) | Makes the state of a Harness for a client from the result of a check.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1603",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness-readiness.ts` | 212 | Reworked | `harness-accounts` | SET-23, HA-13 | Becomes the check of a Harness account. The read of `harness_settings` goes. The probe itself is a call of the adapter contract in `packages/harness`.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1604",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`session-store.ts` | 205 | Deleted | — | SS-58, CM-22 (inferred) | The Session record and the log of `thread-store` replace it.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1605",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`interrupt-store.ts` | 78 | Deleted | — | SS-58 (inferred) | Its only importer is `session-store.ts`. A request is two events in the log.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1606",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-bridge.ts` | 68 | Deleted | — | DL-01, DL-02 | Replaced by `packages/harness`.",
+    "reason": "The Harness service and the readiness files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1607",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`external-harness-runtime.ts` | 433 | Deleted | — | DL-02, PO-20, AM-08 | Replaced by `packages/harness`.",
+    "reason": "The external Harness runtime",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1608",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`external-harness-runtime-events.ts` | 102 | Deleted | — | DL-02, GC-45 | Replaced by `packages/harness`.",
+    "reason": "The external Harness runtime",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1609",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`external-harness-runtime-launch.ts` | 272 | Deleted | — | DL-02, SP-06 | Replaced by `packages/harness`. The process starts through `ChildProcessSpawner`.",
+    "reason": "The external Harness runtime",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1610",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`external-harness-runtime-local-process.ts` | 134 | Deleted | — | DL-02, PO-20 | Nothing replaces it. A Run has no sandbox from Cogwork.",
+    "reason": "The external Harness runtime",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1611",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`external-harness-runtime-workspace.ts` | 178 | Deleted | — | DL-02, SP-17 | Replaced by `packages/harness`. The secret scrub (SP row 23) is written again in `packages/harness`.",
+    "reason": "The external Harness runtime",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1612",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-runner.ts` | 309 | Deleted | — | DL-01, WM-44 | Nothing replaces it.",
+    "reason": "The provider runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1613",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-adapter.ts` | 81 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The provider runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1614",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-resolve.ts` | 53 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The provider runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1615",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`providers.ts` | 45 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The provider runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1616",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`model-catalog.ts` | 136 | Deleted | — | DL-01, DL-16 | Nothing replaces it. No package uses it.",
+    "reason": "The provider runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1617",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/index.ts` | 36 | Deleted | — | DL-01, DL-16 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1618",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/confinement.ts` | 30 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1619",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/errors.ts` | 29 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1620",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/merge-before-run-finished.ts` | 35 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1621",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/owned-tools.ts` | 229 | Deleted | — | DL-01 | Nothing replaces it. A Harness has its own tools.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1622",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/owned-tools-search.ts` | 508 | Deleted | — | DL-01 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1623",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/policy.ts` | 139 | Deleted | — | DL-01, SP-06, SP-04 | Nothing replaces it. Each Harness enforces the Permission mode.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1624",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/sandbox.ts` | 69 | Deleted | — | DL-01, DL-02 | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1625",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/file-diff-feed.ts` | 486 | Deleted | — | GC-45 | The turn diff of a checkpoint replaces the feed.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1626",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/file-diff-batch.ts` | 374 | Deleted | — | GC-45 (inferred) | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1627",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/file-diff-feed-merge.ts` | 31 | Deleted | — | GC-45 (inferred) | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1628",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tools/file-diff-git.ts` | 336 | Deleted | — | GC-45 (inferred) | Nothing replaces it.",
+    "reason": "The owned tools (`tools/`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1629",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`subagent-runner.ts` | 245 | Deleted | — | TO-04, TO-A7, DL-05, AM-08 | `thread-start` replaces it. A child thread has no 10-minute limit.",
+    "reason": "Subagents",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1630",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tool-gate.ts` | 107 | Deleted | — | DL-04 | The engine gives an adapter the address and a current token of each MCP server.",
+    "reason": "The Tool gate and the MCP files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1631",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tool-gate-http.ts` | 170 | Deleted | — | DL-04, AM-01 | Nothing replaces the filter. `mcp` takes the two helpers that `mcp-server-verify.ts` imports.",
+    "reason": "The Tool gate and the MCP files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1632",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`context-assembler.ts` | 399 | Deleted | — | DL-08, WM-23 | Nothing replaces the scan. `runs` writes the Work context as the first message of the thread.",
+    "reason": "The Context assembler and the scan of `.agents/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1633",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`context-fs.ts` | 28 | Deleted | — | DL-08 | Nothing replaces it.",
+    "reason": "The Context assembler and the scan of `.agents/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1634",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`authoring-tree.ts` | 159 | Deleted | — | DL-08 | Nothing replaces it. A Harness reads the committed files of a Project.",
+    "reason": "The Context assembler and the scan of `.agents/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1635",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`subagent-file.ts` | 111 | Deleted | — | DL-08 | Nothing replaces it. The contribution kind `subagent` goes.",
+    "reason": "The Context assembler and the scan of `.agents/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1636",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-plan-skill-source.ts` | 61 | Deleted | — | DL-08, DL-02 | Nothing replaces it.",
+    "reason": "The Context assembler and the scan of `.agents/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1637",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`replay-harness.ts` | 465 | Deleted | — | DL-14 | Nothing replaces it.",
+    "reason": "The Replay runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1638",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-event-codec.ts` | 5 | Deleted | — | DL-14, SS-58 | Nothing replaces it.",
+    "reason": "The Replay runner",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1639",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`issue-search-tool.ts` | 62 | Deleted | — | TO-04, TO-A7 | Nothing replaces it. The agent uses a general tool.",
+    "reason": "The engine tools that go",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1640",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`pull-request-tool.ts` | 48 | Deleted | — | TO-04, TO-A7 | Nothing replaces it. The agent uses a general tool.",
+    "reason": "The engine tools that go",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1641",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`verify-publication-tool.ts` | 76 | Deleted | — | TO-04, TO-A7 | The check is a part of the `result` Tool.",
+    "reason": "The engine tools that go",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1642",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-setup-tool.ts` | 35 | Deleted | — | SP-07, GC-17, TO-21 | Nothing replaces it. The setup runs as the person. The `RunPromise` type goes.",
+    "reason": "The engine tools that go",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1643",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-run-engine-tools.ts` | 184 | Deleted | — | TO-04, TO-22 (inferred) | The Tool host of `cogwork-tools` replaces it.",
+    "reason": "The engine tools that go",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md"
+    ],
+    "proof": "structure-check"
+  }
+]

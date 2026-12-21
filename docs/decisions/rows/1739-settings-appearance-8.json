@@ -1,0 +1,360 @@
+[
+  {
+    "id": "SP-AP-186",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Separate fonts\" says \"Set the code and terminal fonts separately instead of one monospace font.\" t3code: \"Set the prompt, code, and terminal fonts separately instead of one monospace font.\"",
+    "reason": "SP-D11: the prompt font is not a part of the switch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-187",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Separate fonts\" is a key of `settings.jsonc`. t3code keeps it in the local storage of the browser.",
+    "reason": "Cogwork has one place for settings.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-188",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sliders are the Slider of `@cogwork/ui`.",
+    "reason": "SP-D13.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-189",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The prompt preview has the Skill \"frontend-design\" and the files \"settings-store.test.ts\" and \"settings-row.tsx\". The terminal preview says \"cogwork\".",
+    "reason": "The sample of t3code names files of t3code. SP-Q105.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-190",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Thread details\" has 14 items, not 15. \"Environment and worktree\" has the name \"Worktree\".",
+    "reason": "\"Machine load\" is RM-24, Later. Cogwork has one machine. SP-Q104.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-191",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dialog \"Sidebar thread rows\" has no chip \"Environment\" and no buttons \"One environment\" and \"Multiple environments\".",
+    "reason": "Remote access is out of scope.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-192",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The chip \"Provider\" has the name \"Harness\".",
+    "reason": "A Harness runs the thread in Cogwork. SP-Q100.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-193",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No row \"Environment identification\" in the \"Advanced\" fold of Interface.",
+    "reason": "See \"Left out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-194",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A built-in theme card has only the action \"Duplicate theme\".",
+    "reason": "As t3code for a built-in card. The other actions are for custom themes: SP-AP-164.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-195",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The reset button of a row shows when the file holds the key. No source mark. No line \"Applying settings for\". The page starts with the heading \"Appearance\".",
+    "reason": "SP-GE-51 to SP-GE-54.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q100",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is \"Harness\" the correct word for the chip that t3code calls \"Provider\"?\nYes. The chip is \"Harness\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q101",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the built-in theme \"T3 Chat\" keep its name?\nYes. The second card is \"T3 Chat\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q104",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is \"Worktree\" the name of the thread details item \"Environment and worktree\"?\nYes. The first item is \"Worktree\", on by default.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q105",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which sample text does the prompt preview use?\nThe text of SP-AP-132, with the Skill \"frontend-design\" and two files of Cogwork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-D11",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Interface font\" and \"Prompt font\" are two settings that always show.\nThe code font and the terminal font keep the t3code behaviour: one \"Monospace font\", or two rows when \"Separate fonts\" is on.\nYes, as SP-AP-124.",
+    "reason": "The maintainer. Review 2.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7848045640",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q106",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Can a Project have its own theme or color scheme?\nNo. The Appearance page has no Project selector. Each thing on it is for the machine.\nThe theme has no source mark.\nGone: SP-D1.\nAre the color scheme, the theme owners, the thread details items and the sidebar row layout keys of `settings.jsonc`?\nYes. Each is a Setting definition for the machine. A Project cannot override them.",
+    "reason": "Change (2026-12-18): ADR 0062: \"The daemon holds the theme\", and the theme in `localStorage` goes. SET-07: a value with a default and a reset is a setting, and each of the four has the two.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-196",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the dialog \"Add a theme\" have the search of community themes (\"Search community themes\", \"Find open-source themes from Open VSX.\")? It calls an outside service.\nNot decided here. The look and the features of the theme editor and of \"Add a theme\" belong to the prototype of custom themes (the map, \"Not yet specified\", \"Custom themes\"). The catalog rows SP-AP-198 to SP-AP-229 list the t3code features for that prototype.",
+    "reason": "Change (2026-12-18): The question is about a surface that this prototype did not make.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "deferred to the prototype of custom themes"
+    }
+  },
+  {
+    "id": "SP-AP-237",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the composer show effort as bars when \"Effort display\" is \"Bars\"? The Settings prototype has the option. The model picker catalog defers the bars form.\nYes. The model button of the composer shows the effort as bars. The effort control of a Settings row always shows the word. The description of the setting says \"in the composer\".",
+    "reason": "Change (2026-12-18): MO-15 is In. t3code `chat/ComposerModelEffort.tsx:87-166` (`EffortGlyph`); `chat/TraitsPicker.tsx` has no bars.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-197",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "With \"Separate fonts\" off, does the terminal use the code font and the code size? And what does a search jump to \"Terminal font\" do then?\nThe terminal uses the monospace font and its size. The keys of the terminal font stay in the file with no effect. A search for \"Terminal font\" or \"Code font\" gives the row \"Monospace font\" while \"Separate fonts\" is off.",
+    "reason": "Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-198",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Three ways to open the editor. \"Create theme\": a new theme that starts from the colors of the active theme. \"Duplicate theme\" on a card: a new theme that starts from that theme, with the name \"{theme name} copy\". \"Edit theme\" on a custom card: that theme, with its name and colors.",
+    "reason": "Placeholder dialog. | `ThemeSettings.tsx:780-864`, `ThemeEditorHost.tsx` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-199",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The editor is a floating panel, not a modal dialog. The app stays in view and in use behind it. Title: \"Create theme\" or \"Edit theme\". The person can move the panel (drag of its header), change its size (drag of a corner), make it small (aria labels \"Minimize the theme editor\", \"Expand the theme editor\") and close it (aria label \"Close the theme editor\").",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:869-970` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-200",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Live preview. While the editor is open, the full app shows the colors and the CSS of the draft. When the editor closes with no save, the app goes back to the theme that was active.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx` (`applyThemeColorPreview`, `restoreTheme`) | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-201",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Theme name\". Placeholder \"e.g. Rosewood\" for a new theme, \"Theme name\" for an edit. It has the focus when the editor opens.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:620-630` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-202",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Control \"Appearance\" (aria label \"Theme appearance\"): \"Light\" or \"Dark\". A theme can have a light palette, a dark palette, or the two. A mode that the person cannot select stays in view with a tooltip: \"“{name}” has no light palette. Create a theme with the same name to add one.\" (or \"dark\"), \"“{name}” already has a light palette.\" (or \"dark\").",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:453-466`, `637-665` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-203",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Colors\", simple form (the default): the text \"Two colors, rest derived\" and two color fields, \"Background\" and \"Accent color\". The editor makes each other color from these two.",
+    "reason": "Placeholder dialog. | `ThemeEditorPanel.tsx:57`, `676-683` | Feature: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-custom-themes-sp-ap-198-to-sp-ap-219.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

@@ -1,0 +1,273 @@
+[
+  {
+    "id": "BR-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Built-in browser tab: address bar, find, zoom",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser profiles and cookie import",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Viewport sizes and appearance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Element picker and annotations",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screen recording",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "The agent controls the browser (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["TO-11"]
+  },
+  {
+    "id": "BR-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Floating preview",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser on a remote machine",
+    "reason": "Remote access",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "BR-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Default browser on macOS",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["FS-A2"]
+  },
+  {
+    "id": "BR-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Screenshot of a browser tab (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Style editor on a picked element (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Annotation tools: select, region, draw, erase (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Browser tools menu: reload, DevTools, clear cookies and cache (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Separate preview window (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "New-tab page with local servers and recent URLs (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-19",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Page dialogs, HTTP sign-in, file chooser, downloads (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Agent cursor on the page (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "More browser Tools for the agent (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["TO-11"]
+  }
+]

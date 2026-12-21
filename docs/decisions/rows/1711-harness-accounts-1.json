@@ -1,0 +1,141 @@
+[
+  {
+    "id": "HA-01",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The term is **Harness account**: one sign-in of one Harness on this machine, with its label and its settings. The glossary, the code, the settings keys and the UI use this one word (\"Add account\", \"Claude · Work\"). \"Harness instance\" is not a term.",
+    "reason": "The maintainer rejected \"Harness instance\". \"Instance\" already means a running copy of the app. \"Account\" is the word of a person, of D5, of SET-06 and of the Claude Code documentation [D]. After HA-07, the sign-in is the one difference between two entries. \"Profile\" is a Scope, and a Connection is a system that a Cogwork Tool reaches.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "document"
+  },
+  {
+    "id": "HA-02",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The id is a short name that a person can read. The first account of each Harness has the name of the Harness as its id. It always exists: a person can turn it off, and cannot delete it.",
+    "reason": "SET-06 puts the id in a settings key that a person edits by hand. t3code: the default id is the name of the driver, and a new id comes from the label [S, `providerInstance.ts`, `providerInstanceIds.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-03",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Model selection is the account, the model and the model options. A thread, the default model, the fallback model and a Workflow hold this form. In a Workflow document the field `account` replaces `harness`. This changes WM-20.",
+    "reason": "The account gives the Harness, so two fields can disagree. **Name the authority; derive the rest.** t3code: `{ instanceId, model, options }` [S, `modelSelection.ts`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-04",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The record is in the Control store: the Harness, the label, the colour, the folder, the binary path, the launch arguments and the environment variables (PS-06). A secret is in the Credential store. The on and off switch is a setting for the machine and for a Project.",
+    "reason": "SET-06, SET-07, PJ-11. A field of a record is not a setting. **A bundle names a secret; the engine holds it.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-05",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The limits and the usage state belong to an account. Each turn row holds its account, so the Usage page counts each turn, also a turn that started with no action of the person (HI-06).",
+    "reason": "SS-31, SS-33. The comment of 2026-12-10 on this ticket asks that these turns are counted.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-06",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The first account of Claude Code and of Codex uses the person's own folder (Host login).",
+    "reason": "The maintainer decided this in the two adapter tickets. SP-05: the person's own Harness configuration applies.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-07",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "For a second account of Claude Code or Codex, Cogwork makes a folder in the Data folder. **Claude Code: the account folder holds more than the sign-in.** It holds the sign-in, its own `.claude.json`, and the files of the organization of the sign-in: `policy-limits.json*`, `remote-settings.json*`, `mcp-needs-auth-cache.json` and `backups`. Each other entry is a link to the folder of the first account. Codex: `auth.json.lock` is one more private entry. A person can point an account at a folder of their own.",
+    "reason": "The two accounts have the same settings, Skills, MCP servers and native conversations, so \"continue on my second account\" keeps the full conversation. t3code does this for Codex [S, `CodexHomeLayout.ts`]. For Claude Code it is more than t3code, which uses a separate folder [D, `providers-claude.md`]. Not run. Change (2026-12-18): `.claude.json` holds `oauthAccount`, and `claude auth status` reads the email from it [R]. A sign-in on the account folder wrote that block through the link [R]. The first account uses the folder of the person (HA-06), so the link would let Cogwork change the person's own `~/.claude.json`. A sign-in deletes the links to the policy files, and the next turn writes files in their place [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-07a",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A second Claude Code account gets the MCP servers of the first account from Cogwork: each process starts with `--mcp-config` on the `.claude.json` of the first account.",
+    "reason": "With its own `.claude.json`, a turn of the second account had 0 MCP servers. With the option, the server of the first account was connected [R]. The CLI reads only the `mcpServers` key of that file. **Name the authority; derive the rest:** no copy that can go out of date.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-07b",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork calls the folder function before each process start of a second account. When the two folders have an entry as a file, and no list of the layout names it, the account does not start, and Cogwork shows a problem of the account.",
+    "reason": "A Harness makes new entries in the first folder during a turn: Claude Code made 12. Without the call, Codex made its own `thread_history_1.sqlite` in the account folder, and the two folders had different thread history [R]. The function cannot know if an entry with no name in a list belongs to the account [I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"],
+    "proof": "module-test"
+  },
+  {
+    "id": "HA-08",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork starts the sign-in of the CLI itself, with the folder of the account. It does not read, store or send a credential. For Codex it never uses `chatgptAuthTokens`. A Claude Code account that has a sign-in starts each process with `--settings '{\"env\":{\"ANTHROPIC_AUTH_TOKEN\":\"\",\"ANTHROPIC_BASE_URL\":\"\"}}'`. An account that is \"Claude Code through a gateway\" (DL-17) gets the token from its own environment variables (HA-04) and no such option.",
+    "reason": "PS-03. The conditions of the two adapter decisions stay true. t3code runs `claude auth login` and `account/login/start` [S]. Change (2026-12-18): The `env` block of the shared `settings.json` can hold a token, and a token has priority over a sign-in [D]. The account folder then used the token and reported \"signed in\" with no sign-in [R]. The option removed the token for one process [R]. The settings of the maintainer have such a token.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-08a",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sign-in of Codex is `account/login/start` with `type: \"chatgpt\"`; `chatgptDeviceCode` is the second way. Cogwork does not run `codex login`. A sign-in ends as signed in, cancelled, or timed out, and the UI shows each end. Only one `chatgpt` sign-in of Codex waits at a time.",
+    "reason": "The app-server gives the address and opens no browser [S]. `codex login` opens the system browser itself [S]. Codex ends a `chatgpt` sign-in after 10 minutes and a device code after 15 minutes [R]. The local port 1455 is fixed [R]. Claude Code uses a new port for each sign-in and had no limit in 20 minutes [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-09",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Cursor account is one API key, from a browser sign-in or from a paste. It is in the Credential store, and Cogwork gives it to the SDK explicitly. A pasted key has priority.",
+    "reason": "The maintainer decided the two methods in the Cursor ticket. The SDK takes only a key [S]. **Explicit over ambient.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HA-10",
+    "ticket": 1711,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When a thread changes to an account that shares the native conversations, the same Session continues. If not, the thread gets a new Session with the portable handoff. Addition for Claude Code: the adapter passes `--allow-account-switch` on each resume.",
+    "reason": "PH-01 left this to this ticket. t3code uses no handoff between two instances with the same continuation key [S]. Change (2026-12-18): Codex and Cursor: the second account gave the word of the first turn [R]. Claude Code: the second account continued the same transcript [R]. The option is for \"a session that was started with another account or an API key\" [D]. The check behind it did not run: it needs two different accounts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710"
+    ],
+    "proof": "harness-case"
+  }
+]

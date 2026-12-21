@@ -1,0 +1,36 @@
+[
+  {
+    "id": "RD-2201",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Playwright project `prototype-states`, and the script `prototype-states` | `packages/scenarios/playwright.config.mjs`, `packages/scenarios/package.json` | Deleted with the last prototype Scenario\nThe script `scenarios:states` | The root `package.json` | Deleted with the last prototype Scenario\nThe CI workflow \"Prototype States\" | `.github/workflows/prototype-states.yml` | Deleted with the last prototype Scenario\nThe pathspec that keeps the prototype Scenarios out of the step \"Prove each new Scenario\" | `.github/workflows/pull-request.yml`, the job `decisions` | Deleted with the last prototype Scenario\n[The list of the states with no picture](./prototype-states-with-no-picture.md) | `docs/spec/prototype-states-with-no-picture*.md` | Deleted with the last prototype Scenario\n[The list of components that do not use a part of `packages/ui`](./prototype-ui-parts-list.md) | `docs/spec/prototype-ui-parts-list*.md` | Deleted with the last prototype component\n`store/workflow-editor-prototype-location.ts` | 44 | Each prototype: the place in the hash of the window. It goes with the last route\n`prototype-switcher.tsx` | 1 | 113 | The prototype bar of each prototype. It goes with the last route\n`router.tsx` has two calls for the prototypes (`initialEntriesWithPrototype`, `keepPrototypePlaceInHash`); they go with the last route.\nThree more files go with the last prototype Scenario that uses them:\n`prototype-states.mjs`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2202",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`routes/layout-prototype.tsx` | 64 | `/layout-prototype`\nThe build ticket that makes the last screen of a route deletes the route file and what all its screens share.\n`@shadcn/helpers`, `@tanstack/ai-client`, `@tanstack/ai-react`, `yaml` | Dependencies of `apps/desktop` | Deleted with `/layout-prototype` (SS-05, SS-50, SS-53: the build does not use `useChat` or `ChatClient`)\nThe nav of the product has one link to a prototype: \"Chat home (prototype)\" in `components/nav-sidebar.tsx`. That file is Deleted (CS-07), and the link goes with it or with the route, whichever is first.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-2203",
+    "ticket": 1771,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`routes/settings-prototype.tsx` | 29 | `/settings-prototype`\nThe build ticket that makes the last screen of a route deletes the route file and what all its screens share.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

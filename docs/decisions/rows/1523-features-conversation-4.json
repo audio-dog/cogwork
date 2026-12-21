@@ -1,0 +1,97 @@
+[
+  {
+    "id": "SH-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Activity log, with live command output",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SS-21"]
+  },
+  {
+    "id": "SH-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Tool calls in chat: show all, hide successful, hide all, Zen (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "SH-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Reasoning text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-12"]
+  },
+  {
+    "id": "SH-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Copy a message; export a table; copy a formula",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "BR-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Visual replies (HTML renders) (T)",
+    "reason": "`html_preview`, `html_render`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-11", "FS-R2"]
+  },
+  {
+    "id": "BR-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "MCP Apps",
+    "reason": "Claude, Codex only",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "BR-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Mermaid diagrams and LaTeX math",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  }
+]

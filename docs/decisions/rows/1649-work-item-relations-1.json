@@ -1,0 +1,135 @@
+[
+  {
+    "id": "WI-01",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The agent decides each relation and writes it during the Run. The tracker is the authority. No Workflow action writes a relation after the Run. **The relation Tool becomes a Skill (TO-04).** The Skill gives the procedure, and the agent writes with `gh` on GitHub and with the Linear MCP server on Linear.",
+    "reason": "Change (2026-12-14): No Run shows a failure from the shell. The problem is knowledge, because the GitHub dependency API takes the database id of an issue and not its number. The test of TO-01 puts a Skill before a Tool.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "WI-02",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Every kind is in scope:** blocking, related, duplicate, and sub-issue. Only blocking changes when an item can start.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "document"
+  },
+  {
+    "id": "WI-03",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Cogwork sets no limit on items or repositories,** and the agent can add and remove relations. The Workflow author's instructions hold the limits.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "WI-04",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The filing Tool goes (TO-04).** The agent files a Remaining-work ticket with the same general tools and sees its number. The agent gets the ticket's number, and it chooses the ticket's relations. The engine adds none automatically. The `remaining-work` question and its `create-issue` action go.",
+    "reason": "Change (2026-12-14): The Tool existed because the Engine filed the ticket after the Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "WI-05",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Triage checks the relations of every item that it triages.** A blocker does not lower the disposition.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "document"
+  },
+  {
+    "id": "WI-06",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "`read-only` goes, with no fifth mode. **The filter of the Tool gate and its six tool lists go.** An MCP server that is on gives all its tools. The person sets a limit: the server off (app or Project), a permission rule of the Harness, the token at the vendor, or an instruction. Cogwork has no filter and no exception list in code.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"
+    ],
+    "proof": {
+      "none": "replaced by SP-14 and AM-01"
+    }
+  },
+  {
+    "id": "WI-07",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Each Run states each relation change and its reason:** Triage in its proposal comment, and Implement in the pull request's Decisions section.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "document"
+  },
+  {
+    "id": "WI-08",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Glossary:** new terms **Remaining-work ticket** (do not say \"follow-up ticket\") and **Relation**.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "document"
+  },
+  {
+    "id": "WI-09",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Replaced by TO-04.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
+    ],
+    "proof": {
+      "none": "replaced by TO-04"
+    }
+  },
+  {
+    "id": "WI-10",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Change the bundled templates and the triage, implement, and stacked implement Operating instructions.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": "document"
+  },
+  {
+    "id": "WI-11",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Add a `ready-for-human` ticket to move the custom Workflows in the Control store, because their instructions are inline. It covers the relation rules (blocking, related, and duplicate only; no sub-issue rules in the maintainer's instructions), the Tool grants, the fallback Connection for Triage, the removal of `remaining-work`, and the removal of the _Issue is not blocked_ filter from the \"Triage Colony\" Trigger.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792"],
+    "proof": {
+      "none": "direction for the build"
+    }
+  },
+  {
+    "id": "WI-12",
+    "ticket": 1649,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The open point is answered (TO-70):** the term is **Cogwork Tool**, and \"Engine tool\" goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
+    ],
+    "proof": "document"
+  }
+]

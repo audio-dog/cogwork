@@ -1,0 +1,223 @@
+[
+  {
+    "id": "SP-MP-55",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The search text and the rail\nWhile the field has text, the mark of the open tab stays on its rail button, but the list shows the matches of all Harnesses. A pick of a model does not put the name of the model in the field. The field is 8.25 units high and has no focus ring.",
+    "reason": "`chat/ModelPickerContent.tsx` (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-56",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A star in the tab \"Favorites\"\n\"Remove from favorites\" takes the row from the list at once. When it was the last one, \"No favorites yet\" shows. A press on the star does not highlight the row, does not pick the model and does not close the popover. A new favourite goes to the end of the stored list, but the list shows in the order of SP-MP-19.",
+    "reason": "`chat/ModelListRow.tsx` (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-57",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The rail has no state for a Harness that is not available\nThe three rail buttons always show and always react. A Harness that is turned off has no different look. A Harness that is not in the fixture (OpenCode) has no rail button.",
+    "reason": "Cogwork (composer-model)\nS: see SP-MP-32.\nMO-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-MP-58",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The option labels of a model setting\n\"Claude · Opus 5\", \"Claude · Sonnet 5.5\", \"Claude · Haiku 5\", \"Codex · GPT-5.6\", \"Codex · GPT-5.6 mini\", \"Cursor · Composer 2.5\". Effort: \"Low\", \"Medium\", \"High\", \"Max\"\nThe labels of the values in the Setting definition (SP-FR-107, SP-FR-187). The trigger shows the short name, not this label. The label \"Max\" of the definition is \"Extra High\" in the menu for Codex (SP-MP-27). The form is \"{Harness} · {model}\", as in \"OpenCode · big-pickle\".",
+    "reason": "Cogwork (`settings-prototype-page-model-picker-data.ts`)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-MP-59",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Size of the popover\nThe width is the rail and the list: 11 + 79 units (22.5rem). The list column has a line at its left and a light muted background. The model list scrolls inside the column; the popover itself does not scroll. The composer picker opens above its trigger; the Settings picker opens below.",
+    "reason": "`chat/ProviderModelPicker.tsx` (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-60",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltips of the rail and of the star\nThey have the timing of SP-FR-15. The star tooltip shows at the default side (above).",
+    "reason": "Cogwork (composer-model)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-MP-61",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The trigger in a narrow row\nThe trigger can get narrower than its text (the name truncates). The effort button goes to a second line when the two do not fit (SP-MP-1).",
+    "reason": "Cogwork (model-picker)\nW\nSP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-62",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A model that a person hid on the Harnesses page (the switch \"Show {name} in the model picker\", MO-09) is not in the list. A custom model is always in the list.",
+    "reason": "A fixed list.\nsurvey: providers, row 20 (`PMS:560-563`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-63",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The App commands of the picker (`modelPicker.toggle`, `modelPicker.nextProvider`, `modelPicker.previousProvider`, `modelPicker.jump.1` to `.9`, with the condition `modelPickerOpen`): the build decides if the Settings picker obeys them while it is open.",
+    "reason": "The prototype has no App command for the picker.\nsurvey: keybindings, the commands (MO-01)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-64",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The empty state of a picker for generated text (\"Text generation model\", the writer model): t3code has \"No text generation providers available.\"",
+    "reason": "No fixture with no Harness.\n`settings/SettingsPanels.tsx:2219-2324`, `settings/SourceControlWritingSettings.tsx:531-645`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-MP-65",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Many models and many Harnesses: the list scrolls, the rail scrolls or wraps, a long name truncates in the row and in the trigger.",
+    "reason": "Six models, three Harnesses.\n—",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-MP-66",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state of the picker before the Harness accounts gave their models (loading), and the trigger for a stored model that is no longer in a list.",
+    "reason": "A fixed list.\n—",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-MP-67",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The failure of a write (SP-FR-214): the trigger and the effort button go back to the value of the file.",
+    "reason": "The prototype saves in memory.\nSP-FR-214",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-68",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A click on the model that is the current value closes the popover and writes nothing new.",
+    "reason": "Not run: the combobox reports only a change of the value, so the popover can stay open.\nCogwork (composer-model: `onValueChange`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-69",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state of an effort key with no model key at the same level (SP-MP-53): the build decides if it applies to the model of the lower source, and how a person removes it.",
+    "reason": "No rule in the prototype.\nCogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-MP-70",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Replaced by SP-MP-71.",
+    "reason": "Not confirmed as on purpose: see SP-MP-71.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "replaced by SP-MP-71" }
+  },
+  {
+    "id": "SP-MP-71",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the writer model of Source control & issues get an effort control? Change (2026-12-18): SP-D6. t3code `settings/SourceControlWritingSettings.tsx:590-610`. Yes. It shows beside the model picker while the separate writer model is on.",
+    "reason": "Does the writer model of Source control & issues get an effort control? Change (2026-12-18): SP-D6. t3code `settings/SourceControlWritingSettings.tsx:590-610`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-KB-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: a group with no row\nThe group does not show. This applies with a search and without one. A group has no description line, no header action and no count.",
+    "reason": "`KS:1442-1458` (`P:89-98`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: one binding is one row\nA command with two bindings has two rows with the same title, one below the other. A command with no binding has no row. A row is identified by its command, its key text and its `when` text.",
+    "reason": "`KL:224-226`, `:345-367` (`RS:84-135`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rule: the order of the rows in a group\nBy command id (text compare), then by key text. Exception: the eight `usage.*` commands keep this fixed order: `usage.open`, `usage.cost`, `usage.tokens`, `usage.limits`, `usage.period.day`, `usage.period.week`, `usage.period.month`, `usage.period.quarter`. A row of the person takes its place by the same rule; it does not go to the end.",
+    "reason": "`KL:31-52`, `:386-390` (`RS:74-82`, `:131-134`; `D:90-99`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-KB-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Start state of the prototype\n83 default rows and 2 fixture rows of the person: 85 rows. The file `-commands` lists each one.",
+    "reason": "Cogwork (`D:136-221`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title, heading level 3\nThe label of the command, such as \"Sidebar: Toggle\"\nSmall medium text. The labels are in the file `-commands`. A command with no label in the list gets one from its id: each part in title case, joined with \": \".",
+    "reason": "`KS:1064-1072`, `KL:595` (`R:271-281`; `D:128-131`)\nW\nServes: ST-03, SET-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of the title, above the title\nThe command id, such as `sidebar.toggle`\nShows on hover of the title or of the badge.",
+    "reason": "`KS:1064-1072` (`R:273-279`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge \"Custom\", outline, after the title\n\"Custom\"\nShows on each row that comes from a rule of the person, when the command id does not start with `script.`. This includes an \"Unassigned\" row. A default row has no badge.",
+    "reason": "`KS:1054-1062`, `KL:159-181` (`R:276`; `RS:71-72`)\nW\nServes: ST-03, SET-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge \"Project\", outline, after the title\n\"Project\"\nShows on each row whose command id starts with `script.`. It is not a scope: the rule is for the machine, as each other rule.",
+    "reason": "`KL:164-167` (`R:276`; `RS:71-72`)\nW\nServes: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-35",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Line below the title, usual form\n\"When\", then the condition button\nSee the file `-when`.",
+    "reason": "`KS:1074-1100` (`R:283-290`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-36",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row menu button: an ellipsis icon, ghost, small\naria-label \"Actions for {label}\"\nNot visible at rest. It shows when the pointer is on the row, when keyboard focus is in the row, while its menu is open, and always on a touch device. It keeps its place when hidden, and it stays in the tab order: Tab to it makes it show.",
+    "reason": "`KS:1019-1032`, `:1102-1114` (`R:231-249`, `:323`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-37",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Search target of a row (the jump of SP-FR-58 to SP-FR-61)\nThe first row of each command has the anchor `keybinding-{command id}`. A jump from the sidebar search scrolls that row to the centre, gives it focus and shows a short pulse.",
+    "reason": "`KS:1495-1504` (`P:87-95`; `settings-prototype-layout.tsx:17-44`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-38",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Key button: a ghost button that holds the key caps, at the right end of the row\naria-label \"Edit shortcut for {label}: {key label}\", for example \"Edit shortcut for Sidebar: Toggle: ⌘ B\"\nShows when the row has no draft and is not recording. A click starts a recording (SP-KB-43). One key cap (`Kbd` of `@cogwork/ui`) for each part of the chord, from `formatForDisplay(chord, { parts: true })` of the library, with the platform and the keyboard layout of the person.",
+    "reason": "`KS:905-927` (`R:36-46`, `:201-216`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-39",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Key caps on macOS\nModifiers in the order \"⌃\" \"⌥\" \"⇧\" \"⌘\", then the key. `Mod+Shift+K` shows \"⇧\" \"⌘\" \"K\". `Mod+Alt+Shift+A` shows \"⌥\" \"⇧\" \"⌘\" \"A\".\n`Mod` and `Meta` show \"⌘\". `Control` shows \"⌃\". The one-text form has a space between parts: \"⇧ ⌘ K\".",
+    "reason": "`apps/web/src/keybindings.ts:343-380` (library; `T:101-107`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-40",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Key caps on Windows and Linux\nWords in the order \"Ctrl\" \"Alt\" \"Shift\", then the key. `Mod+Shift+K` shows \"Ctrl\" \"Shift\" \"K\".\n`Mod` and `Control` show \"Ctrl\". `Meta` shows \"Win\" on Windows and \"Super\" on Linux. The one-text form has \"+\" between parts: \"Ctrl+Shift+K\".",
+    "reason": "same (library; `T:103`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Names of keys in a key cap, on each system\nEnter \"↵\". Arrows \"↑\" \"↓\" \"←\" \"→\". Tab \"⇥\". Backspace \"⌫\". Space \"␣\". Escape \"Esc\". A letter in upper case. \"F6\" as \"F6\".\nThese come from the library. t3code shows words (\"Up\", \"Space\").",
+    "reason": "library (`T:104-105`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Key button of a row whose key text is not a chord that the library knows\n\"Unassigned\" (muted)\nThe prototype shows this word, and the \"When\" line stays. Such a rule can come only from the file or from a paste. The build must show it as a file problem (SP-KB-221).",
+    "reason": "Cogwork (`R:192`, `:211-215`; `RS:46-51`)\nS\nServes: SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "State \"Recording\": a text field in place of the key button\nPlaceholder \"Press shortcut\". aria-label \"Keybinding for {label}\"\nThe field is empty, 11 rem wide, 1.75 rem high, mono font, extra small text. It has focus. It starts with a click on the key button, with focus on the field (Tab or click), or with a key press in the field in the state \"Draft\". Only one field records at a time: a new recording ends each other one.",
+    "reason": "`KS:905-943` (`R:99-138`; `T:143-153`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-KB-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: a press of only a modifier (Shift, Control, Alt/Option, Command/Meta)\nRecords nothing. The recording continues.",
+    "reason": "`KL:630-639` (library; `T:123`, `:155-156`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-45",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: a key with or without modifiers\nThe field then shows the key text, such as `Mod+Shift+K` or `Shift+K`\nThe first such press becomes the key draft. The recording ends. Focus stays in the field. The state is \"Draft\" (SP-KB-52), or \"rest\" when the chord is equal to the saved key. A held key (repeat) and a press during text composition record nothing.",
+    "reason": "`KS:807-833` (`R:155-156`, `:167`; `T:115-127`, `:158-160`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-46",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: the form of the key text\n`Mod+Shift+K`; on macOS Control+K is `Control+K`; on Windows Control+K is `Mod+K`\nThe library writes it. Shift with a symbol records the symbol: Command+Shift+[ is `Mod+{`. Command+Shift+1 is `Mod+Shift+1`. A key that the layout cannot name is recorded by its position, such as `Alt+[Slash]`.",
+    "reason": "library (`T:115-141`)\nW\nServes: SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-KB-47",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: Escape with no modifier\nCancels. In a row: the key draft goes back to the saved key, the key button comes back and gets focus. When the row also has a draft of the `when`, that draft stays: the field stays with the saved key text, and it loses focus. Settings does not close. Escape with a modifier is recorded as a key (`Mod+Escape`).",
+    "reason": "`KS:810-827` (`R:158-165`; `T:129-131`, `:162-169`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-48",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: Backspace or Delete with no modifier\nEnds the recording and records nothing. The draft does not change: it is not cleared (the page gives the library no \"clear\" handler). With no draft the key button comes back. A person cannot bind bare Backspace or bare Delete. With a modifier the key is recorded (`Mod+Backspace`).",
+    "reason": "library `hotkey-recorder.js` (`R:95-97`; `T:132`)\nW\nServes: ST-03, SP-D3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-49",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: Enter\nIs recorded as the key `Enter`. It does not save.",
+    "reason": "`KL:648` (library; `T:121`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-50",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: Tab\nIs recorded as the key `Tab` (`Shift+Tab` with Shift). Focus does not move. A keyboard user leaves a recording with Escape.",
+    "reason": "`KS:808` (`R:96`; `T:122`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-KB-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Recording: the field loses focus\nThe recording stops. Nothing is recorded and nothing is cancelled: a draft stays. With no draft the key button comes back.",
+    "reason": "`KS:939`, `:892` (`R:124`)\nW\nServes: ST-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

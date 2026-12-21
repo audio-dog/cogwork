@@ -1,0 +1,486 @@
+[
+  {
+    "id": "LP-151",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Subagents: the rows of LP-140. With none: \"No subagents yet\".",
+    "reason": "`chat/ThreadSubagentsPanel.tsx` | S | Serves: SA-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-152",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Linked: one row for each linked Work item or pull request, with an icon, its title, and its kind (\"Issue\", \"Pull request\").",
+    "reason": "`chat/ThreadDetailsIssueRows.tsx` | S | Serves: SH-13, CM-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-153",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Files and Terminal are placeholders.",
+    "reason": "— | S | Serves: TE-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-154",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WE-D8.",
+    "reason": "`workflows/WorkflowsPage.tsx` | W | Serves: — Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by WE-D8"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-155",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WE-D5.",
+    "reason": "same | W | Serves: AU-06 Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by WE-D5"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-156",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WE-D8.",
+    "reason": "`workflows/WorkflowInbox.tsx` | W | Serves: — Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by WE-D8"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-157",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-D2.",
+    "reason": "`workflows/WorkflowInbox.tsx` | W | Serves: AU-06, CM-03 Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "replaced by WR-D2"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-158",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-D2.",
+    "reason": "`workflows/WorkflowRunFeed.tsx` | W | Serves: — Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "replaced by WR-D2"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-159",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-D7.",
+    "reason": "`workflows/WorkflowThreadPane.tsx` | W | Serves: CM-06 Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "replaced by WR-D7"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-160",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "LP-160 (\"Definitions\") is now [the catalog of the Workflow editor prototype](https://github.com/audio-dog/cogwork/blob/prototype/1536-workflow-editor/docs/research/workflow-editor-prototype-catalog.md).",
+    "reason": "`workflows/WorkflowDefinitionEditor.tsx` | S | Serves: — Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by the catalog of the Workflow editor prototype"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-161",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WE-D5.",
+    "reason": "LP-D1 | W | Serves: CM-52, A8 Change (2026-12-17): They are the parts of LP-D1.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "proof": {
+      "none": "replaced by WE-D5"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-162",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Settled shows only with threads.",
+    "reason": "LP-D5.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-163",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Line 3 of a row, and the card, show the branch and not the machine.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-164",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The footer has Workflows, and no Pull requests or Issues.",
+    "reason": "The feature decisions.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-165",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The header has a View button.",
+    "reason": "TH-14 and TH-47 are a choice of the person, not a Labs setting.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-166",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A Worktree view.",
+    "reason": "TH-47: t3code does not have it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-167",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Input\" has the `info` colour, not indigo.",
+    "reason": "`@cogwork/ui` has no indigo token.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-168",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "\"Wake\" and \"Un-settle\" show their word. t3code shows an icon only.",
+    "reason": "The word is clearer, and the row has room.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-169",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "No voice button, no machine line, no guest and pop-out items.",
+    "reason": "Later or out of scope.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-170",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Each row has its own tooltip for its card. t3code moves one card between rows.",
+    "reason": "Simpler. Two cards overlap for 100 ms between rows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-171",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The colours and the font are those of Cogwork. The font is wider than that of t3code, so less text fits on a line.",
+    "reason": "The theme of `@cogwork/ui`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-201",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A turn is a message of the person and the work until the next one. Its rows, in the order of the parts: the message, reasoning, work groups, single tool cards, the reply.",
+    "reason": "`chat/MessagesTimeline.logic.ts` | W | Serves: TL-1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-202",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The view follows new output only while the reader is at the end. A new turn starts 24px below the top.",
+    "reason": "`chat/useTimelineFollow.ts` | W | Serves: TL-3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-203",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Scroll to end\", a round pill above the composer, with \"· {n} queued\" when messages wait. Hidden while find is open.",
+    "reason": "`chat/TimelineOverlays.tsx` | W | Serves: TL-3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-204",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A thread opens where the person left it. A thread that the person left at the end opens at the end.",
+    "reason": "`chat/timelineScrollAnchoring.ts` | W | Serves: TL-3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-205",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The thread shows its last 4 turns. \"Load earlier turns\", between two rules, adds 4 more. The turn that was first in view stays in place.",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: TL-2",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-206",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A thread with no message: \"Send a message to start the conversation.\"",
+    "reason": "`chat/MessagesTimeline.tsx` | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-207",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The first line of a child thread: \"Context from\" or \"Subagent of\", then the parent title as a link (\"Open parent thread\"), between two rules.",
+    "reason": "`chat/TimelineSystemDivider.tsx` | W | Serves: TH-42",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-208",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The working row at the end of the list: \"Working for {time}\", or \"Compacting for {time}\" with a shimmer. It shimmers only while it compacts or sets up a worktree.",
+    "reason": "`chat/TimelineWorkGroupRows.tsx` | W | Serves: TC-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-209",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reasoning: \"Thinking\" with a shimmer while it runs. After: one preview line that opens to \"Thought\" and the text in an italic box.",
+    "reason": "`chat/TimelineWorkGroupRows.tsx`, `chat/V2ItemInspector.tsx` | W | Serves: SH-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-210",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A work group: one summary line (\"Read 3 files, searched files\"). It opens to a list (\"Tool calls\") of at most `min(18rem, 50dvh)` with scroll fades. One call is its own row. A live call shimmers. A failed group adds \", tool call failed\" to its label.",
+    "reason": "`chat/TimelineWorkGroupRows.tsx`, `chat/WorkLog.tsx` | W | Serves: TL-8, SH-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-PR-142",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "List row \"..\"\n\"..\" with a folder icon\nA full-width ghost row, the first of the list. It shows when the typed path has a parent. A click sets the field to the parent path with \"/\" at the end.",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-143",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One list row for each folder\nThe last part of the folder path, with a folder icon\nThe list area is at least 40 high. A folder shows when its path starts with the typed text and is not the typed path itself. The name truncates.",
+    "reason": "same | W; S for the list: nine fixture folders, not the disk. | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-144",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A click on a folder row\nThe field gets the full path of the folder. The dialog stays open: the person then presses \"Add folder\".",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-145",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Message for a path inside the Project folder\n\"An External folder cannot be inside the Project folder.\"\nSmall, muted, below the list rows, with the role \"alert\". It shows when the typed path is the Project folder or a path inside it. \"Add folder\" is then disabled.",
+    "reason": "Cogwork (projects-repositories) | W | Serves: PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-146",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nOutline. It closes the dialog and adds nothing.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:258-388` | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-147",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add folder\" (submit)\n\"Add folder\"\nThe primary button. Enter in the field does the same.",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-148",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When \"Add folder\" is enabled\nAll of these are true: the path starts with \"/\" or \"~/\"; it is not the Project folder and not inside it; it has a last part that is not empty. A \"/\" at the end of the path is ignored. The prototype does not check that the folder is on the disk.",
+    "reason": "Cogwork | W | Serves: PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-149",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What \"Add folder\" does\nThe folder becomes a row at the end of the list, with the name of its last path part, the ignore switch and \"Remove\". A path that is in the list already replaces its row: no path is in the list two times. The dialog closes. In the prototype the badge is \"Git repository\" for a fixture folder and \"Folder\" for each other path.",
+    "reason": "same | W | Serves: PJ-05, PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-150",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Other ways to close\nThe close button of the dialog, Escape, and a click outside. Each one adds nothing.",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-151",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Worktree layout\"",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:30-194` (projects-worktree-layout) | W | Serves: GI-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-152",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When the section shows\nOnly when a Project is selected and its Project file declares one command or more. If not, the full section is not there, with its heading. A Project that declares one command has one row. Fixtures: cogwork declares two, billing-api declares \"create\" only, docs-site declares none.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:92-93` (projects-worktree-layout) | W | Serves: GI-10, PF-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-153",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Prototype control: the load error button, in a line at the top of the section box\n\"Prototype: show the load error\"\nA very small outline button at the right end of the line, before SP-PR-154. A click shows the load error row (SP-PR-170) in place of the section text and the command rows. Before the form \"Switch\" was removed, this place had a toggle group for the form. Not part of the product.",
+    "reason": "Cogwork | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "not a product row: a prototype tool or fixture (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-154",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Prototype control: the prompt button, after SP-PR-153\n\"Prototype: show the prompt\"\nA very small outline button. It opens the approval prompt (SP-PR-173), also while the load error row shows. In the product the prompt opens by itself (SP-PR-173). Not part of the product.",
+    "reason": "Cogwork | W | Serves: PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "not a product row: a prototype tool or fixture (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-155",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section text, above the rows\n\"This project's `.cogwork/settings.jsonc` sets up worktree threads with its own commands. They run on this machine with your permissions, and only as approved here: a command whose text changes needs approval again.\" (the file name in a code font)\nVery small, muted, with the padding of a row. It is the first line inside the bordered group.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:121-125` (projects-worktree-layout) | W | Serves: GI-10, PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-157",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Create command\"\nTitle: \"Create command\". Description: \"Runs when a worktree thread starts, and when its folder is restored\" (no full stop).\nIt shows only when the Project file declares the create command. The command text is below the description (SP-PR-163). A search target.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:24-27`, `:133-181` (projects-worktree-layout) | W | Serves: GI-10, PF-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-158",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Remove command\"\nTitle: \"Remove command\". Description: \"Runs when a thread's worktree is removed\" (no full stop).\nIt shows only when the Project file declares the remove command. It is after the create row. A search target.",
+    "reason": "same | W | Serves: GI-10, PF-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-159",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge \"Approved\", after the row title\n\"Approved\"\nAn outline badge in the success colour. It shows when the stored permission is for the exact text that the file has now.",
+    "reason": "same | W | Serves: GI-10, PF-12, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-160",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge \"Needs approval\", after the row title\n\"Needs approval\"\nAn outline badge in the warning colour. It shows when the command has no permission, or when its text is not the text that was approved.",
+    "reason": "same | W | Serves: GI-10, PF-12, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-161",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Approve\"\n\"Approve\". Aria label: \"Approve the create command\" or \"Approve the remove command\".\nA very small outline button at the right of the row. It shows when the command is not approved. A click stores the permission for the text on the screen. No confirmation.",
+    "reason": "same | W | Serves: GI-10, PF-11, PF-12, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-162",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Revoke\"\n\"Revoke\". Aria label: \"Revoke approval of the create command\" or \"Revoke approval of the remove command\".\nA very small ghost button in the same place. It shows when the command is approved. A click removes the permission. No confirmation.",
+    "reason": "same | W | Serves: GI-10, PF-11, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-163",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The command text, below each row\nThe exact text of the command from the Project file\nA box with a border and a light muted background. A code font, very small. Long lines wrap at any character and the line breaks of the command stay. The box is 48 high (12rem) at most and scrolls. A person cannot edit it.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:133-181` (projects-worktree-layout) | W | Serves: GI-10, PF-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-PR-164",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The permission is for the exact text\nA command is \"Approved\" only while the stored text is equal to the text of the Project file, character for character. When the text in the file changes, the command is \"Needs approval\" again, with no action of the person. The old permission does not apply to the new text. \"Revoke\" stores an empty text.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:95` (projects-state) | W; S for the change of the file: the fixture text does not change. | Serves: PF-11, PF-12, PF-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-169",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "No text for what occurs while a command is not approved\nNo row says it (SP-Q222). PF-11 and PF-15 give the behaviour: with no approved create command, Cogwork makes no worktree folder and a Work item waits (a Work item is a unit of work that Cogwork runs with no person present); with no approved remove command, Cogwork removes the worktrees itself.",
+    "reason": "t3code | W | Serves: PF-11, PF-15, SP-D17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-170",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row for a load error\nTitle: \"Could not load the worktree layout commands\". Description: \".cogwork/settings.jsonc: the file could not be read.\" (t3code shows the error text there).\nIt replaces the section text and the command rows. The row has no badge and no command text. In the prototype only SP-PR-153 shows it. In the product it shows when the commands cannot be read.",
+    "reason": "`S/ProjectWorktreeLayoutSettings.tsx:77-91` (projects-worktree-layout) | S | Serves: GI-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-171",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Retry\" of the load error row\n\"Retry\"\nA very small outline button. In the prototype it hides the load error row, and the section text and the command rows show again. In the product it reads the commands again.",
+    "reason": "same | S | Serves: GI-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,495 @@
+[
+  {
+    "id": "RD-1901",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`fixtures/fake-claude-live.mjs` | 123 | Deleted | — | DL-02 (inferred) | Only `live-turn-patch.test.ts` starts it. That test proves the Claude Code patch, which goes.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1902",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`fixtures/fake-claude.mjs` | 185 | Reworked | `packages/harness-claude` | CS-02 (inferred) | A Scenario instance starts it as `claude`. `--version` and `auth status` stay. The turn part must follow the Claude Agent SDK.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1903",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness-native-arguments.ts` | 78 | Deleted | — | SP-06, SP-05 | The forced sandbox, the deny rules, the Mach service and `--strict-mcp-config`.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1904",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness.ts` | 470 | Deleted | — | CS-02, DL-02, SP-05, SP-06, DL-01 | The descriptor on `@tanstack/ai-claude-code`. The version limits and the sign-in patterns are data for the new adapter.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1905",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 3 | Deleted | — | CS-02 | The entry of the old package.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1906",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`model.ts` | 95 | Reworked | `packages/harness-claude` | CS-02, TO-04 | `claudeNativeSelection` stays. `claudeModelLevels` goes with `subagent-runner.ts`.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1907",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`models.generated.ts` | 77 | Reworked | `packages/harness-claude` | CS-02 | The managed model catalog. The content does not change.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1908",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`../scripts/sync-models.ts` | 178 | Reworked | `packages/harness-claude` | CS-02 (inferred) | It writes `models.generated.ts`. It reads the effort values from `claude --help`.",
+    "reason": "`packages/claude-code/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1909",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`fixtures/fake-codex.mjs` | 131 | Reworked | `packages/harness-codex` | CS-02 (inferred) | A Scenario instance starts it as `codex`. It must answer `codex app-server`.",
+    "reason": "`packages/codex-cli/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1910",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness.ts` | 404 | Deleted | — | CS-02, DL-02, SP-06, TO-21 | The descriptor on `@tanstack/ai-codex`, with `BRIDGED_MCP_SERVER_NAME`. The Codex adapter build decides the hook trust flag.",
+    "reason": "`packages/codex-cli/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1911",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 3 | Deleted | — | CS-02, DL-02 | It exports the type `CodexModel` of `@tanstack/ai-codex`.",
+    "reason": "`packages/codex-cli/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1912",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`model.ts` | 20 | Reworked | `packages/harness-codex` | CS-02, TO-04 | `codexNativeEffort` stays. `codexModelLevels` goes.",
+    "reason": "`packages/codex-cli/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1913",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`models.generated.ts` | 56 | Reworked | `packages/harness-codex` | CS-02 | The managed model catalog for Codex 0.154.0. The package has no sync script.",
+    "reason": "`packages/codex-cli/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1914",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`fixtures/fake-cursor-agent.mjs` | 161 | Reworked | `packages/harness-cursor` | CS-02 (inferred), DL-02 | A Scenario instance starts it as `agent`. It speaks ACP. The new adapter uses `@cursor/sdk`.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1915",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness.ts` | 473 | Deleted | — | CS-02, DL-02, SP-06 | The ACP transport, `interceptCursorTelemetry` and the usage estimate serve `agent acp`.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1916",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 9 | Deleted | — | CS-02 | The entry of the old package.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1917",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`model.ts` | 376 | Reworked | `packages/harness-cursor` | CS-02 | The catalog builder and `cursorNativeModelId` stay. `cursorModelFlag` is a shell flag of `agent` and goes.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1918",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`models.generated.ts` | 1,366 | Reworked | `packages/harness-cursor` | CS-02 | The catalog comes from `agent --list-models`. The build must compare it with the model ids of `@cursor/sdk`.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1919",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`../scripts/sync-models.ts` | 154 | Reworked | `packages/harness-cursor` | CS-02 (inferred) | It runs `agent --list-models`. Its source of models can change with `@cursor/sdk`.",
+    "reason": "`packages/cursor-acp/src`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1920",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack__ai@1.12.0.patch` | 182 | Stays | DL-02 | The `LiveTurn` capability of `@tanstack/ai`.",
+    "reason": "The patches in `patches/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1921",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack__ai-harness@0.8.0.patch` | 468 | Stays | DL-02, PO-62 | Steers go to the adapter (SS-44). **The request part of the live-turn patch does not go on its own.** The request lines go only with a change to the `ai-claude-code` patch.",
+    "reason": "The patches in `patches/` Change (2026-12-17): Case 12. The four patches move together (`docs/agents/dependency-updates.md`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1922",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack__ai-sandbox@1.7.2.patch` | 111 | Goes | DL-02 | The option `onStdin` of `spawnNdjson`. Only the Claude Code patch uses it.",
+    "reason": "The patches in `patches/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1923",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack__ai-claude-code@1.2.0.patch` | 925 | Goes | DL-02 | The live turn of the TanStack Claude Code adapter.",
+    "reason": "The patches in `patches/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1924",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai` | Stays | TO-12, DL-02 | 18 engine files. TanStack AI stays for the adapters and the session.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1925",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-harness` | Stays | DL-02, CM-10 | 0 today; one test. The `harness` package uses its session.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1926",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-persistence` | Stays | SS-10 | 3 engine files, and each one goes. The `LogStore` and the `SessionIndexStore` of the Thread store are its new importers.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1927",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-acp` | Goes | DL-02 | 1: `cursor-acp/src/harness.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1928",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-claude-code` | Goes | DL-02 | 1: `claude-code/src/harness.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1929",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-codex` | Goes | DL-02 | 2: `codex-cli/src/harness.ts`, `index.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1930",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox` | Goes | DL-02, PO-21 | 12 engine files and the three `harness.ts` files. Each one goes by DL-01, DL-02, SP-17 or GC-45.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1931",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox-local-process` | Goes | DL-02 | 2 engine files: `external-harness-runtime-local-process.ts`, `tools/sandbox.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1932",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-skills` | Goes | DL-02, DL-08 | 1: engine `run-plan-skill-source.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1933",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-anthropic` | Goes | DL-01 | 1: engine `provider-adapter.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1934",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-openai` | Goes | DL-01 | 1: engine `provider-adapter.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1935",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-gemini` | Goes | DL-01 | 1: engine `provider-adapter.ts`.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1936",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-effect` | Goes | DL-01 | 0. No source file imports it.",
+    "reason": "The `@tanstack/ai*` entries of the `pnpm-workspace.yaml` catalog",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1937",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/claude-code`, `@cogwork/codex-cli`, `@cogwork/cursor-acp` | Go | CS-02 | `rpc.ts` only. The host then imports `harness` and the three `harness-*` packages.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1938",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/contracts`, `@cogwork/engine`, `effect` | Stay | CS-06 | 31 and 24 files.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1939",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/process-diagnostics` | Stays | DL-15 (inferred) | `process-profile-ipc.ts`, `node-fs.ts`.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1940",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@effect/platform-node` | Stays | CS-06 | `main.ts`, `rpc.ts`, `node-fs.ts`, `node-http.ts`.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1941",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@effect/sql-sqlite-node`, `drizzle-orm` | Stay | CS-17 | `telemetry-store.ts`. The importers `ledger.ts` and `ledger-rows.ts` go (SS-58).",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

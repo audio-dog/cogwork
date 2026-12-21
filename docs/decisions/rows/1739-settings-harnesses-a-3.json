@@ -1,0 +1,392 @@
+[
+  {
+    "id": "SP-HA-70",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Expiry notice in the row (HA-14)\n\"Sign-in expires on {day} {month}\"\nWarning colour with a yellow dot, below the status text. It shows when the account is signed in and the end date is 7 days away or less, also for an account that is off.",
+    "reason": "Cogwork (additions)\nW\nServes: HA-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-71",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Sign in again\", next to the expiry notice\n\"Sign in again\"\nOutline, small. A click starts the sign-in: the row \"Account\" in \"Setup\" shows the waiting state. It is the same flow as \"Change account\". Disabled when the account is off, and while a sign-in waits. After the sign-in completes, a Claude or Codex account has no end date, and the notice goes.",
+    "reason": "Cogwork (additions, state)\nS: the sign-in is not real.\nServes: HA-14, PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-72",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title\n\"Usage\"\nThe row has no control. It always shows, for each Harness.",
+    "reason": "Cogwork (additions)\nW\nServes: HA-18, HA-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-73",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Usage line: one group of models\n\"Has usage\"; \"No usage left until {time}\"; \"No usage left\" (no reset time is known); \"Not known\"\nOne line. A line with no usage left has the normal text colour, and each other line is muted.",
+    "reason": "Cogwork (additions, accounts)\nS: fixture data.\nServes: HA-18, HA-19, HA-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-74",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Usage lines: more than one group of models\n\"{models}: {state}\". Fixture: \"Claude Opus 4.5: No usage left until Mon 09:00\" and \"Other models: Has usage\"\nOne line for each group, in a list. A group is the set of models that one limit window applies to.",
+    "reason": "Cogwork (additions)\nS\nServes: HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-75",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "State \"Not known\"\n\"Not known\"\nShows when \"Usage access\" is off, or the account is signed out, or no usage is known. HA-18: for the product, \"not known\" counts as \"has usage\".",
+    "reason": "Cogwork (accounts)\nW\nServes: HA-18, US-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-76",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Form of the reset time\nFixture: \"14:05\", \"Mon 09:00\"\nThe fixture shows a time for a reset on the same day, and the short weekday with the time for a later day. The code has only these two texts.",
+    "reason": "Cogwork (accounts)\nS: the build must format a real time.\nServes: HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-77",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title\n\"Display name\"\nNo description. The controls are the colour button, then the text field.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-78",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Text field\naria-label \"Display name\"; placeholder: the Harness label (\"Codex\", \"Claude\", \"Cursor\")\nHeight 1.75rem, width 14rem when the row is 32rem wide or more, full width below. No spell check. It saves when the field loses focus, and Enter makes it lose focus. The text is trimmed. An empty text is permitted: the name is then the Harness label only. A change shows at once in the list, in the heading and in each aria-label. The id of the account does not change.",
+    "reason": "`PIC` (editor)\nW\nServes: PS-06, HA-01, HA-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-79",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Accent colour button, no colour set\naria-label \"Add accent color for {name}\"\nA ghost icon button (small) with a plus icon. It opens the colour popover.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-80",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Accent colour button, colour set\naria-label \"Change accent color for {name}\"; text for screen readers \"Change accent color\"\nThe button is filled with the colour and has no icon. It opens the colour popover.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-81",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Colour popover\nOpens below the button, left edges aligned, 6px away. Width 14rem. Escape or a click outside closes it. It stays open after \"Add color\" and \"Clear color\".",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-82",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Preview bar in the popover\nA bar, 2rem high, in the colour of the draft. The draft starts as the colour of the account, or \"#3b82f6\" when it has none.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-83",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Hue slider\naria-label \"Accent color hue\"\nRange 0 to 359, step 1, start 217. The track shows the rainbow. A move sets the draft to the colour of that hue at 70 % saturation and 50 % lightness. The slider does not follow a hex text that a person types.",
+    "reason": "`ACP` (color)\nW; a raw range input. The build uses the Slider of `@cogwork/ui` (SP-D13).\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-84",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Hex field\naria-label \"Custom hex accent color\"\nMonospace, height 1.75rem, no spell check. It shows the draft. Valid form: \"#\" and six hex digits, upper or lower case. Text that is not valid is not saved, and no error text shows.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-85",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Live save, when the account has a colour\nEach valid change of the slider or of the hex field saves at once. The dot on the icon and the fill of the button follow.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-86",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add color\"\n\"Add color\"\nShows only when the account has no colour. Disabled while the draft is not a valid hex colour. A click saves the draft.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-87",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Clear color\"\n\"Clear color\"\nShows only when the account has a colour, in a footer of the popover with a line above. A ghost button with an \"x\" icon, full width, text at the left. A click removes the colour.",
+    "reason": "`ACP` (color)\nW\nServes: PS-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-88",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row title and description, Codex\n\"Usage access\" / \"Reads its session history.\"\nThe description says what Cogwork reads to get the usage of the account.",
+    "reason": "`PIC`, `usage/UsageAccessReads.tsx` (editor, data)\nW\nServes: US-02, HA-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-89",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description, Claude\n\"Reads its session history, and its sign-in to match limits to your account.\"\nNo words about reset credits (US-06 is Later).",
+    "reason": "`usage/UsageAccessReads.tsx` (data)\nW\nServes: US-02, HA-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-90",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description, Cursor\n\"Asks Cursor for your account's usage, using the API key you gave Cogwork.\"",
+    "reason": "`usage/UsageAccessReads.tsx` (data)\nW\nServes: US-02, HA-17",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-91",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch\naria-label \"Usage access for {name}\"\nOff: the row \"Usage\" shows \"Not known\" and the usage line of the list hides. Fixture: on for Codex, Claude and Claude · Work; off for Cursor. A new account has it off.",
+    "reason": "`PIC` (editor, accounts)\nS: the build must start and stop the usage read.\nServes: US-02, HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-183",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog\nTitle \"Add account\"; description \"Add an account of a Harness.\"\nOpens from the plus button of the section heading and from the last entry of the list. Maximum width 48rem. It has the close button of the dialog component. It opens at the step \"Harness\" with Codex selected and an empty draft each time (read in the code, not run).",
+    "reason": "`APD` (add-dialog)\nW\nServes: PS-05, HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-184",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Step header\nList with the aria-label \"Setup progress\"\nThree step buttons in one row with equal widths, in a box with a ring. It shows in the three steps and hides in the sign-in step.",
+    "reason": "`AddProviderInstanceWizardSteps.tsx` (add-dialog)\nW; hand-made buttons, `@cogwork/ui` has no such part.\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-185",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Step button\n\"Harness\", \"Identity\", \"Config\"; aria-label \"{step}, step {number}\"\nA click goes to that step, forward or back, with no check. The current step has `aria-current=\"step\"`, a card background and normal text. The other steps have muted text. Hover shows a card background. The label hides below a window width of 40rem, and the mark stays.",
+    "reason": "`AddProviderInstanceWizardSteps.tsx` (add-dialog)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-186",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Mark of a step button\n\"1\", \"2\", \"3\", or a check icon\nA circle of 1.25rem. A step before the current one: a check icon on the primary colour. The current step: its number in the primary colour on a light primary tint. A later step: its number, muted, on a card background.",
+    "reason": "`AddProviderInstanceWizardSteps.tsx` (add-dialog)\nW\nServes: PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

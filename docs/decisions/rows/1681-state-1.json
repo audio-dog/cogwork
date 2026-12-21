@@ -1,0 +1,135 @@
+[
+  {
+    "id": "NW-01",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The rule.** For each Work item and each Workflow that is on, Cogwork can say at each moment: the item does not match, and which part of the Trigger fails; or the item matches, and it has one owner and one reason.",
+    "reason": "The maintainer asks \"why does this item get no Run?\" almost each day. The UI showed the real reason in 6 of 116 cases [D]. Most answers are a part of a Trigger that fails, so \"does not match\" needs a reason also.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-02",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**No time limit on a wait that Cogwork owns, no watchdog, and no \"Cogwork is late\" entry.** Only the Run keeps a time limit, as on `main`. **One time limit.** The default is 2 hours. It counts the time in which the Run is _working_, not the time in which it waits for the person. At the limit, Cogwork stops all work of the threads, and the Run ends as failed. It is the only time limit on held background work (row 25, PO-02). The loop budget of the provider runner is not a part of this spec.",
+    "reason": "The maintainer does not want a process that waits on a timer for a possible failure. Such a timer finds only a wait that Cogwork cannot explain. It gives false alarms after the laptop sleeps, and the person cannot act on it. t3code has no such timer [S]. Change (2026-12-15): The `full` limit of `main` [S]. NW-02 and NW-40: a wait for the person has no timer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "NW-03",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The agent keeps its judgment, and code decides what \"done\" means.** (1) \"I did not do it, because…\" is a normal end: the agent gives a failed result. (2) After the Run, the engine reads the item again. If the condition is false, the work is done. If it is still true, the item goes to the person with the reason of the agent, or with \"the agent reported done, and the condition is still true\". (3) Cogwork starts no second Run on the same input. **The work is done when the Work item no longer matches the Trigger that started the Run:** its entry, its parameters and its filters. The Implement template thus gets the filter \"the issue has no open pull request\". For an occurrence, a result with a value means done. An author names no check for the end. **A failed result with a retry time** (TO-41): the item waits in the queue with \"Retry at 14:05\". Cogwork starts one new Run at that time, in the same thread. If it is also not done, the item is a Park.",
+    "reason": "The agent now does the writes, so it can decide not to follow an instruction and leave the condition true. In 9 days, 14 of 16 agents reported success with the check still red [R]. The standard practice is to check the outcome and not the report of the worker: CI, and a Kubernetes controller [D]. Change (2026-12-15): NW-03 and NW-31, as one rule. On `main` the label `ready-for-agent` stays after the pull request opens [S], so the condition alone would never be false. **The ask bounds the design:** a condition gives a checked end. Change (2026-12-15): The one exception to \"no second Run on the same input\" (NW-03): the agent named the moment at which the cause ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-04",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A shared problem, a Run that waits for the person, and a Park are three different things** (the part above).\n\n1. **A problem with a thing that Runs share.** Examples: Claude is signed out, a required MCP server is not ready, the folder of a Project is missing. It is a state of that thing. It is not a state of a Work item. The Work items that need the thing wait in the queue with that reason. Nothing is parked. When the person corrects the thing, the Runs start. The person does not hand back each item.\n2. **A Run that waits for the person.** The Run is active. The agent asked for an approval or asked a question. This was decided before (SP-12, AM-10). It is not a Park.\n3. **A Park: a Run ended, and work is left.** Cogwork starts no new Run for this item and this Workflow by itself.",
+    "reason": "The maintainer: a Harness that is signed out is a problem of a higher level than one Run. On `main`, one cause parked 13, 15 and 170 items, and a person handed back each one [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-05",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Park is: a Run ended, and work is left.** It ends when the person says \"Try again\", when new input arrives, or when the work is no longer necessary. **A Park is calculated, and it is not a record.** The last Run for the item and the Workflow ended as not done, failed or cancelled, the item still matches, and no new input arrived. Its reason is the end of that Run with its cause, or the limit of WM-45. \"Needs you\" puts the Parks with the same cause in one group. Settle of the thread of a Park is its \"Dismiss\", and Archive is also. A Park then has one more action, \"Try again\", and no separate \"Dismiss\" control.",
+    "reason": "One meaning. A Park that stays after its cause is gone is a class of the research [D]. Change (2026-12-15): NW-05: no code ends a Park. A Park that a person cannot clear stays in \"Needs you\" with no end. **Name the authority; derive the rest.** Change (2026-12-15): a Park that the person does not want to try again had no end until the condition changed. After a Stop, a dismiss is also the way to let new input start a Run again. Change (2026-12-18): The maintainer decided that Settle is Dismiss: one control for one job (WE-D6), and the Undo of 5 seconds (TH-11) covers an error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7746840963",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-06",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Cogwork holds a Run back only when no agent can do the step at all.** In each other case the Run starts, so a thread exists. The table is below.\n\n| Problem | What Cogwork does | Where the person corrects it |\n|---|---|---|\n| The Harness of the step is not installed or is signed out | Holds the Run. No thread, no Park. | Settings |\n| A required MCP server is not ready (AM-09) | Holds the Run. No thread, no Park. | Settings, or the chat agent |\n| The folder of the Project or its Repository is missing | Holds the Run. No thread, no Park. | Settings |\n| The Workflow is not valid | Holds the Run. The Workflow shows the cause. | The Workflow editor |\n| Cogwork cannot make the worktree: the branch is in use in a different worktree, or a Git error | The Run starts and gets its thread. The thread shows the failure with Retry, and no turn starts (as HI-56 for the chat). After the retries: a Park. | The thread of the Run |\n| Worktree setup fails, for example the dependency install | The Run starts. The agent works in the worktree and gets the error. | The agent, then the thread |\n| The branch diverged, or a Git operation is in progress | The Run starts. The agent corrects it with `git`. | The agent, then the thread |\n| A push fails, a rate limit, or a required server fails during the Run | The agent sees it and decides (TO-41, AM-11). | The agent, then the thread |\n| The Harness stops during the Run | The Run fails. After the retries: a Park. | The thread of the Run |\n\nA full queue, a used daily budget, a Branch lease that a different Run holds, and a Trigger filter that fails are not problems. They are normal waits, and each one has its reason.\n\n**When Cogwork cannot make the worktree, it never selects a different folder by itself.** The thread keeps the setup card with the failure, Retry, \"Work locally\" and \"Open terminal\". A message starts no turn while the card is open. \"Work locally\" changes the thread to Local mode. The same card serves a chat thread and the thread of a Run.\n\n**A worktree command of a Project that is off (GI-10)** is a shared problem: the Runs that need a worktree in that Project wait, and the Project shows the cause.\n\nA Run does not start on a Harness account that has no usage left. Its item waits with the reason and the reset time, and the Run starts at the reset. No Park, no entry in \"Needs you\", no notification (HA-27).\n\nFor a Run that stops at a limit in the middle, \"Resume after usage limits\" decides. On: the Run waits and continues at the reset; the wait is not one of the 3 continuations (WM-42) and is not in the 2 hours (WM-44). Off, or no reset time: the Run ends as failed with the cause \"usage limit\", and the Park has \"Try again\". With the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread. HA-27 and HA-28 apply only when the fallback model is not usable.",
+    "reason": "The maintainer: a benefit of the rework is that a person opens a Run, talks to its agent, and lets it run again. A Run that is held back has no thread. Change (2026-12-15): NW-04, NW-07. t3code blocks the worktree in this case [D]. Change (2026-12-15): The maintainer. **Explicit over ambient.** The card of t3code has these controls [S, `web/components/chat/WorktreeSetupCard.tsx`]. It answers the open point of NW-06. Change (2026-12-16): The reason: a usage limit is a problem of a shared thing (NW-04), and the reset time is its end. A Run that starts and fails makes a Park for each Run. Change (2026-12-16): A usage limit is not a result of the agent, so the retry time of WM-43 does not apply. One switch for one choice of the person: \"spend on the second model with no person there\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7785144973"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-07",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A shared problem shows at the thing that has it, one time, and before a Run needs it.** Cogwork tells the person when a Workflow that is on needs a thing that is not ready. For an account that is not installed or is signed out, and that a Workflow that is on selects: one notification, and one entry in \"Needs you\" for the account, not one for each Work item. The words: \"Claude · Work is signed out. 3 Workflows wait for it.\", with the action \"Sign in\". After the correction the entry goes, and the Runs start. A usage limit gives no message. A sign-in that expires shows its date 7 days before (HA-14).",
+    "reason": "The maintainer: show it earlier. t3code checks each agent CLI after the start, each 5 minutes, and on a settings change, and shows the state in Settings, in the model picker, and in the thread [S]. t3code does not hold automation back: a scheduled task starts, fails, and stores the error [S]. Change (2026-12-16): NW-04 and NW-07 left the words and the place to this ticket. t3code has no such message [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7785144973"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "NW-08",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The person asks \"why not?\" in three places.** A page for one Work item, which the person finds by URL, number or title: one sentence for each Workflow, the Runs, and the Parks. The chat agent, with the `work-items` Tool. The \"Needs you\" tab. Cogwork writes nothing on GitHub or Linear for this.",
+    "reason": "A write on a pull request costs requests, the team sees it, and the engine no longer writes after a Run (ADR 0048).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "scenario"
+  },
+  {
+    "id": "NW-09",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**After a time in which Cogwork did not run, it says so at the start:** \"Cogwork did not run from A to B, and N items waited\". A setting \"Start Cogwork at login\" exists, and it is off by default.",
+    "reason": "The log shows 2.7 days with no daemon, and no record of it [R]. On `main` the tray keeps the engine when the window closes, and Quit stops it [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "scenario"
+  },
+  {
+    "id": "NW-10",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Counts of the items that do not match are not in the first build.**",
+    "reason": "The request budget. A complete count needs reads that Cogwork does not make today, and GitHub and Linear rate limits are a frequent problem.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": {
+      "none": "deferred, not in the first build"
+    }
+  },
+  {
+    "id": "NW-11",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Build the small set.** For each part, ask: does it decide when a Run starts, or does it only record? Only a part that decides can stop an item. Keep the parts that decide as few as possible.",
+    "reason": "The maintainer: two months of bugs came from systems that became more complicated. On `main` the state of one item is in six places, and each stall was two places that did not agree [D][S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "structure-check"
+  }
+]

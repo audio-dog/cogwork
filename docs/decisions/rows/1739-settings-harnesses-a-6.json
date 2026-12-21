@@ -1,0 +1,363 @@
+[
+  {
+    "id": "SP-Q400",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the title of the section that lists the accounts? \"Accounts\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q401",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the name of an account, and what is the default label of a new account? \"{Harness} · {label}\", for example \"Claude · Work\". The default label is \"Account {n}\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q402",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Can the Project file hold the switch of an account? No. Only the machine and the Project value of the person hold it.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q403",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is the Cursor account on or off by default? On, as each account.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q404",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which words for the folder field? The t3code titles and descriptions: \"CODEX_HOME path\", \"CLAUDE_CONFIG_DIR path\". Note: the Claude description (\"Keeps .claude.json and .claude separate\") is not true for a folder that Cogwork makes (HA-07).",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q405",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Authenticated\" or \"Signed in\" next to \"Signed out\"? \"Authenticated · {plan}\" and \"Authenticated as {email}\" in the status; \"Signed in as {email}\" in the row \"Account\"; \"Signed out\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q406",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where does the expiry notice of HA-14 show, and which words? \"Sign-in expires on {date}\" in the list and in the row \"Status\". \"Sign in again\" is in \"Status\" only, and it starts the same flow as \"Change account\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q407",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where does the usage state of HA-18 show, and which words? The list shows only \"No usage left…\". The row \"Usage\" shows each state, one line for each group of models.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q408",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does the usage state depend on \"Usage access\"? Does Cogwork keep that switch? The switch stays. Off gives \"Not known\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q409",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where is \"Harness update checks\"? In the section \"Advanced\" of this page, with the t3code description. Does Cogwork fetch a model catalog, as the description of \"Harness update checks\" says? No. The models of an account come from its Harness. The description of \"Harness update checks\" names only the versions of the CLIs.",
+    "reason": "The maintainer accepted the prototype as a whole. Change (2026-12-18): The adapters give the models. No decision gives Cogwork a model catalog of its own. This is an inference.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q410",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the default of \"Compact idle threads\" for the machine? \"When you return\".",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q411",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does a Claude account get a sign-in step in the dialog? No. Claude closes after \"Add account\". Codex (\"Sign in to Codex\") and Cursor with no key go to the sign-in step.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q413",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Can a person change the id of an account after it is made? No. A new label does not change the id.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q414",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Does a Cursor account show a version or an update of the SDK? No.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-D15",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The words for the two levels are those of t3code (set A).",
+    "reason": "The maintainer chose from three sets.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-D16",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A problem of a Settings file shows as a banner at the top of the page, with warning text at the row.",
+    "reason": "The maintainer chose from three displays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-492",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When do the source mark and the reset button of the switch show? Gone: SP-D1 for the mark. The reset button shows only when the selected level has its own value.",
+    "reason": "The maintainer accepted the prototype as a whole.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q412",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Which sign-in methods does the select \"Sign-in method\" show for each Harness? The methods that the sign-in of the CLI offers for that Harness, given by its adapter. Cogwork keeps no list of its own. A Harness with one method has no select.",
+    "reason": "Change (2026-12-18): HA-08: Cogwork starts the sign-in of the CLI itself. **Name the authority; derive the rest.** The words in the prototype are fixture text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-300",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where does Cogwork keep the model choices of an account (hidden models, favourites, order, custom models): in the record or in settings keys? Can a Project change them? They are settings for the machine, with the identity of the account in the key (for example `harnesses.accounts.<id>.models.hidden`). A Project cannot override them. The favourites are one list for the machine, shared with the composer.",
+    "reason": "Change (2026-12-18): MO-09 has the mark (S): it is a setting. HA-04 lists the fields of the record, and the model choices are not in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-301",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Is an update a thing of one account or of one Harness? Of one CLI binary. Accounts with the same binary path have one version, one notice and one update. An account with a different binary path has its own. \"Update all\" updates each binary one time.",
+    "reason": "Change (2026-12-18): The version is a fact of the binary. **Name the authority; derive the rest.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-302",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "What is the default of \"Usage access\" for a first account? Off. No value means \"not asked yet\": the Usage page asks one time for each account, and the switch records the answer.",
+    "reason": "Change (2026-12-18): t3code `contracts/src/providerInstance.ts:74-85`, `usage/UsageService.ts:703-704`. **Explicit over ambient.** The limits of HA-16 do not need this switch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-303",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Where can a person read the id of an account, to write the settings key by hand (SET-06)? The editor of an account shows the id as text that a person can copy, below \"Display name\".",
+    "reason": "Change (2026-12-18): SET-06 puts the id in a key that a person can write by hand.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-304",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fixture emails\n\"taylor@example.com\" (Codex, Claude); \"taylor@work.example.com\" (Claude · Work)\nThe row \"Status\" and the row \"Account\" show them. Cursor has none. After a sign-in completes in the prototype, an account with no email gets \"taylor@example.com\".",
+    "reason": "Cogwork (accounts, state)\nS: fixture text. The build shows the email that the Harness reports, or none.\nServes: PS-01, SP-D12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-305",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fixture sign-in addresses\nCodex: \"https://auth.openai.com/oauth/authorize?client_id=codex\". Claude: \"https://claude.ai/oauth/authorize?code=true\". Cursor: \"https://cursor.com/loginDeepControl?mode=login\"\n\"Copy sign-in link\" (SP-HA-108) copies this text.",
+    "reason": "Cogwork (data)\nS: made-up addresses. The build uses the address that the CLI or the SDK gives.\nServes: PS-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

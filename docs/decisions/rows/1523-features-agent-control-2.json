@@ -1,0 +1,361 @@
+[
+  {
+    "id": "MO-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom models",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-06", "HA-04", "PH-34"]
+  },
+  {
+    "id": "MO-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Hide and order models (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-06", "HA-04"]
+  },
+  {
+    "id": "MO-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Context window meter",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-10", "PH-34"]
+  },
+  {
+    "id": "MO-11a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Harness writes titles, branch names, commit and pull request text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DL-01", "GC-14", "GC-61"]
+  },
+  {
+    "id": "MO-11b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A \"text generator\" API writes them",
+    "reason": "Model provider API",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": ["DL-01"]
+  },
+  {
+    "id": "MO-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model favourites (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "MO-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A mode that is not available shows the cause (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-01", "SP-15", "SP-16"]
+  },
+  {
+    "id": "MO-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Effort as a label or as bars (N) (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["MO-03", "CA-08"]
+  },
+  {
+    "id": "MO-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"New\" badge; a group for older models (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "PS-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings page with each Harness and its status",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-13", "HA-14"]
+  },
+  {
+    "id": "PS-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Welcome page with setup steps",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "PS-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Install and sign in from the app",
+    "reason": "Claude Code, Codex, Cursor. Now richer in t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-08", "HA-08a", "HA-09", "CX-06", "CU-06", "CA-02", "CA-11"]
+  },
+  {
+    "id": "PS-03b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Codex with a ChatGPT account on a runtime that the app manages",
+    "reason": "Host login stays the mode (#1520)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["CX-06"]
+  },
+  {
+    "id": "PS-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Banner in the thread when the Harness is not ready",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-13", "HA-15"]
+  },
+  {
+    "id": "PS-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Many accounts for one Harness",
+    "reason": "Term proposed: **Harness instance**. Change (2026-12-16): The maintainer rejected \"Harness instance\". \"Instance\" already means a running copy of the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-01", "HA-02", "HA-03", "HA-06", "HA-07", "HA-10"]
+  },
+  {
+    "id": "PS-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings of a Harness instance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-04", "SET-06"]
+  },
+  {
+    "id": "PS-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Update the Harness CLIs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["ST-14a", "PS-14"]
+  },
+  {
+    "id": "PS-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "ACP Registry; local ACP command",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["CU-02", "CS-02"]
+  },
+  {
+    "id": "PS-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Other providers",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["DL-01"]
+  },
+  {
+    "id": "PS-10a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Claude Code: auto-compact threshold, idle compaction",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-55", "HE-14"]
+  },
+  {
+    "id": "PS-10b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Claude Code: `--chrome`, OpenRouter",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["HA-A1", "DL-17"]
+  },
+  {
+    "id": "PS-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Codex options",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["CX-03"]
+  },
+  {
+    "id": "PS-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Cursor: MCP servers and plugins from `~/.cursor`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["DA-09", "MS-05"]
+  },
+  {
+    "id": "PS-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "\"Add provider\" from the model picker (N)",
+    "reason": "With PS-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HA-01"]
+  },
+  {
+    "id": "PS-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Version notice (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["PS-07", "ST-14a"]
+  },
+  {
+    "id": "PS-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Controls of the other providers (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": ["DL-01"]
+  }
+]

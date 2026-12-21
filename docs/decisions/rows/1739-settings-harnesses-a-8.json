@@ -1,0 +1,47 @@
+[
+  {
+    "id": "SP-HA-327",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A rule for a variable whose name Cogwork owns for the account (for example `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `CURSOR_API_KEY`): the field of the account has priority, and the variable row shows an error or does not save. In t3code a name that has a field of its own does not show in \"Variables\".",
+    "reason": "`PIC:1039-1044`; HA-07, HA-09\nNo check.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-328",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The words \"Signed out\" and \"Not installed\" are the same words as the notification and the entry in \"Needs you\" of HA-15 (\"Claude · Work is signed out. 3 Workflows wait for it.\", action \"Sign in\"). The action opens this page with the account selected (SP-HA-246).",
+    "reason": "HA-15\nNot on this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-329",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "For a Cursor account with a saved key, does the page show the end date of a browser sign-in that the key overrides (SP-HA-321)? No. The pasted key has priority, so the status is that of the key and no expiry line shows. \"Sign in again\" shows only when the browser sign-in is the one in use.",
+    "reason": "Change (2026-12-18): HA-09: a pasted key has priority. HA-14 is about the sign-in in use.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-329.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

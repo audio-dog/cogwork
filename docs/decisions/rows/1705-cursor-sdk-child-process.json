@@ -1,0 +1,99 @@
+[
+  {
+    "id": "CP-01",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. The adapter starts a program of 247 lines with `sandbox.process.spawn`. The adapter and the program exchange JSON-RPC 2.0 messages, one on each line of stdio.",
+    "reason": "The local runtime of `@cursor/sdk` has no agent process. It runs the agent loop and its tools in the process that loads the SDK. In Cogwork, the engine starts each Harness process through the sandbox of `@tanstack/ai-sandbox`, and the sandbox sets the working folder and the environment. So the Cursor adapter must start a small program through the sandbox, and that program loads the SDK.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CP-02",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No new patch, and no change to a patch. The patch state of the map stays: 194 source lines in two patches.",
+    "reason": "13 cases ran on the published package, which does not have the option [R]. **The claim of the note is confirmed:** the `onStdin` option of the `@tanstack/ai-sandbox` patch has no user after the three moves. The Cursor adapter and the Codex adapter ran without it [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CP-03",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**With the sandbox of the SDK on, the SDK refuses each call to an MCP server** [R, 4 of 4 calls]: \"Local SDK runs cannot request interactive approval for this MCP tool call\". A custom tool ran with the sandbox on [R].",
+    "reason": "The types say the same for Auto-review [S]. t3code turns the sandbox on in each mode but full access [S]. So the one MCP endpoint of ADR 0058 does not reach a Cursor agent in a Permission mode below Full access, and the route that works there is a custom tool in the child.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": {
+      "none": "a finding for CP-08"
+    }
+  },
+  {
+    "id": "CP-04",
+    "ticket": 1705,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A kill of the child does not stop a command of the agent** [R]. The SDK starts the shell of the agent in its own process group. After a SIGKILL of the child, or of its process group as the sandbox does it, the command continued and wrote its file. `cancel`, the end of stdin, and SIGTERM stopped the command, because the program then calls `run.cancel()`. A SIGKILL of the process that started the child also stopped the command: the child saw the end of stdin. So a crash of the engine leaves no command, and a crash of the child leaves one.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": {
+      "none": "a finding for CP-07"
+    }
+  },
+  {
+    "id": "CP-05",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A program that loads the SDK, started with `sandbox.process.spawn`, and JSON-RPC lines on its stdio. stdout carries the lines only.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "CP-06",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The secrets in the `open` request on stdin, and in no log.",
+    "reason": "**The API key.** It goes to the child in one line on stdin, as an option, as in t3code. It was not in the environment of the child, not on its command line, not in the environment of the shell of the agent, and not in a file (8 runs measured).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CP-07",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The stop order: `cancel`, `close`, the end of stdin, SIGTERM, then SIGKILL.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CP-08",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A custom tool in the child for the question, and for each Cogwork Tool that must work with the sandbox of the SDK on. **On Cursor, each Cogwork Tool is a custom tool in the Cursor program, in each Permission mode.** The callback sends the call to the adapter, and the adapter calls the Tool host. The Cursor adapter writes no `mcpServers` entry for `cogwork`, and it needs no token.",
+    "reason": "Change (2026-12-17): The custom tool is necessary below Full access. The `mcpServers` entry sends no call id (two equal calls of `thread-start` started two threads), and the SDK ends a call after 120 seconds with no key to change that [R]. A custom tool has `toolCallId`, and it waited 330 seconds [R]. **Complexity is earned by depth:** one route in the place of two. It did not run with the sandbox of the SDK off; the follow-up ticket runs that before the build depends on it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CP-09",
+    "ticket": 1705,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One process for a thread or one for each turn: the two ran. A child uses 127 to 188 MB, and its start takes about 1.5 s. **One Harness process for one Session, and one live Session for a thread at most.**",
+    "reason": "Change (2026-12-15): The working folder, the environment, the Permission mode and the token belong to one thread, and a crash loses one thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"
+    ],
+    "proof": "module-test"
+  }
+]

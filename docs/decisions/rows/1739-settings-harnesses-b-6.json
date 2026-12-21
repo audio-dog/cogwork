@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-HA-246",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A way to open this page with one account selected (from \"Sign in\" of the entry in \"Needs you\", from the model picker, from a notification). t3code has the URL parameter `instanceId`. A search result for an account must also select it.",
+    "reason": "The selection is page state. | HA-15; `PSP:614-616`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-247",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The usage read for each Harness (HA-16, HA-17), one state for each account and model, and \"Not known\" when a read fails.",
+    "reason": "Fixture data. Ticket 1748. | HA-16 to HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-248",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The start and the end of \"no usage left\" (HA-19, HA-20): the line goes at the reset time, after a check that reads usage, or after a turn that completes.",
+    "reason": "Fixture data. | HA-19, HA-20",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-249",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The names of the model groups (\"All models\", \"Other models\", a model family) from the real limit windows.",
+    "reason": "Fixture text. | HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-HA-250",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of \"Usage access\": on starts the read, off stops it. A default for a first account (the fixture has it on; a new account has it off; t3code has it off).",
+    "reason": "Page state only. | US-02; `PIC:1466-1479`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-251",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The record in the Control store, and each secret in the Credential store (HA-04). A save failure shows a message: t3code toast \"Could not update provider instance\" (Cogwork words needed).",
+    "reason": "Page state only. | HA-04; `PSP:857-866`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-252",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The switch of each account as the setting `harnesses.accounts.<id>.enabled`, also for an account that a person adds.",
+    "reason": "The frame has a fixed list of definitions. | SET-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-253",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "What a delete removes: the record, the secrets, the folder that Cogwork made (not a folder of the person), and each value of the switch on the machine and in each Project.",
+    "reason": "Page state only. | HA-04, HA-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-254",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The results of a delete elsewhere (HA-11): a thread that selects the account shows a banner, and a Workflow that names it gets a Diagnostic. The same for the default model and the fallback model.",
+    "reason": "Not on this page. | HA-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-255",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Live updates of the list when an agent adds or removes an account with the `harness-accounts` Tool.",
+    "reason": "No daemon. | HA-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-256",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Editor state \"This account is no longer available.\" when the selected account goes while the page is open.",
+    "reason": "The prototype selects the first row. | `PSP:1152-1153`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-257",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Rules for the label: a maximum length, and what happens when two accounts of a Harness get the same name (also the empty label).",
+    "reason": "No check. | HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-258",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A check of the id against the rules of a settings key, and a place where a person can read the id. Today the id shows only in an aria-label.",
+    "reason": "For cost. | HA-02, SET-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-259",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Environment variables: a name that is not valid stops the save and shows why; a rule for two variables with the same name; a way to clear a plain value.",
+    "reason": "The prototype saves each name. | `PIC:136-143`, `:464-475`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-260",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The colour popover with a saturation area, as t3code, and the Slider of `@cogwork/ui` for the hue.",
+    "reason": "For cost. | `ACP:62-166`; SP-D13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-261",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The options of a custom model in its editor: \"Options shown in the composer\", \"Copy from…\", \"Custom option\", the option rows and the choice rows.",
+    "reason": "For cost. MO-08 is In. | `CME:150-405`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-262",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The model list from each Harness and each account, with a loading state.",
+    "reason": "Fixture models. | `PMS`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-263",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The model choices in the model picker of the composer: hidden models do not show, favourites show first, the order is the order of this page, and the accent colour marks the account.",
+    "reason": "Not on this page. | MO-09, MO-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-264",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A tooltip on a model name with the full slug.",
+    "reason": "For cost. | `PMS`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-265",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Focus: the slug field gets focus when the add form opens; the first field gets focus on each step of the dialog; focus goes back to the opener when a dialog or a popover closes.",
+    "reason": "Not written, and not run. | —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-266",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog: a busy text on \"Add account\" and \"Sign in to Codex\" (\"Adding...\"), a success message (t3code toast \"Provider instance added\") and a failure message (\"Could not add provider instance\"), with Cogwork words.",
+    "reason": "The add is instant. | `APD:418-439`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-267",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog: a check before a later step opens, for each field that has a rule. In the prototype each step opens with no check.",
+    "reason": "For cost. | `AddProviderInstanceDialog.logic.ts:98-106`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-268",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog: for a second account of Claude or Codex, the folder that Cogwork makes, with only the sign-in and links to the first folder (HA-07).",
+    "reason": "No daemon. Ticket 1747. | HA-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-269",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A shared step header part for the dialog. The prototype has hand-made buttons.",
+    "reason": "`@cogwork/ui` has no such part. | Review 1, \"Not corrected\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-HA-270",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "In the one-column layout, a way to see the editor after a selection (the editor is below the list).",
+    "reason": "Not written. | —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "RD-643",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`markdown.tsx` | 83 | Deleted | — | CS-07; LP-243 to LP-254 | The Markdown of a transcript. Replaced by `features/thread`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-644",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-configure-dialog.tsx` | 206 | Deleted | — | DL-08, AM-12 (inferred) | Dialog for the state of one MCP server across the Scopes. Replaced by `features/settings`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-645",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-facet.tsx` | 75 | Deleted | — | DL-08, AM-12 (inferred) | The MCP servers facet of the Customize page. Replaced by `features/settings`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-646",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-server-row.tsx` | 74 | Deleted | — | AM-12, DL-08 | Row of one MCP server. Replaced by `features/settings`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-647",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`nav-sidebar.tsx` | 246 | Deleted | — | CS-07, PM-39; LP-8 to LP-12 | The sidebar: views, Workspaces, account menu, theme. Replaced by `features/app-shell` and `features/thread-list`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-648",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`open-item-field.tsx` | 93 | Deleted | — | NW-08 (inferred); LP-161 | Opens a Work item by its reference in the Item tab. Replaced by `features/work-item`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-649",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-outcomes-actions.tsx` | 268 | Deleted | — | TO-02, WM-01 (inferred) | The Output actions of an Operation outcome. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-650",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-outcomes-context.ts` | 26 | Deleted | — | WM-01, TO-02 (inferred) | Contexts of the Operation outcomes. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-651",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-outcomes-provider.tsx` | 107 | Deleted | — | WM-01 (inferred) | Provider of the Questions and outcomes of an Operation. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-652",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-outcomes.tsx` | 489 | Deleted | — | WM-01, TO-02 (inferred) | Questions, Transitions and Output actions of an Operation. Nothing replaces it.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-653",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation-settings.tsx` | 160 | Deleted | — | SET-23, SP-04 (inferred) | Harness, model and permission profile of each Operation. Replaced by `features/settings`.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-654",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin-detail.tsx` | 212 | Reworked | `features/plugins` | DL-08, DL-09 (inferred) | The page of one Plugin. Its contribution rows and its Customize route go.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-655",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin-list-rows.tsx` | 87 | Reworked | `features/plugins` | DL-08 (inferred) | Rows of the Plugin list. They link to a Customize route.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-656",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugins-facet.tsx` | 141 | Reworked | `features/plugins` | DL-08, DL-09 (inferred) | The Plugin list. The filter by Scope goes.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-657",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`provider-glyph.tsx` | 34 | Kept | `features/harnesses` | CS-07 | The icon of a Harness.",
+    "reason": "`components/` (1 of 2)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

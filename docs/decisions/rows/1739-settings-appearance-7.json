@@ -1,0 +1,346 @@
+[
+  {
+    "id": "SP-AP-163",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Duplicate theme\": make a copy with the name \"{theme name} copy\" and open it in the editor.",
+    "reason": "It opens the placeholder dialog. | `settings/ThemeSettings.tsx:355`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-164",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A card for each custom theme and for each theme collection (a file with more than one variant), after the six cards. More card actions for these: \"Edit theme\" (aria \"Edit {name}\"), \"Export theme file\" (aria \"Export {name}\"), \"Remove theme\" or \"Remove themes\" (aria \"Remove {name}\", \"Remove themes from {collection}\"). A collection card lets the person choose a variant for each mode: aria \"Choose light variant, {n} options, currently {name}\", \"Choose dark variant, …\", \"Use {name} for light mode\", \"Use {name} for dark mode\", group label \"Light and dark theme variants\", tooltip \"Use the first variants for light and dark\". Which card has which action: SP-AP-226 to SP-AP-229.",
+    "reason": "The prototype has no custom theme. | `settings/ThemeSettings.tsx:105-460`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-165",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The remove dialog. Title: \"Remove “{name}”?\" or \"Remove themes from “{collection}”?\". Description: \"You can bring it back anytime by importing its JSON file.\" or \"Select the variants you want to remove. You can restore them by importing the extension again.\" Buttons: \"Cancel\"; \"Remove theme\", \"Remove selected\" or \"Remove selected ({count})\".",
+    "reason": "No custom theme. | `settings/ThemeSettings.tsx:963-1044`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-166",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Toasts of the themes. \"Couldn’t save theme selection\" / \"Try again.\" \"Couldn’t remove theme\" / \"Try again.\" \"{name} added\" / \"It’s now active.\" \"{name} added\" / \"It’s now your light theme.\" or \"It’s now your dark theme.\"",
+    "reason": "No toast in the prototype. | `settings/ThemeSettings.tsx:586`, `596`, `941-955`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-167",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The aria label of a selected card and of a selected circle says so: \"Use {name} theme, currently active\", \"Use {name} for light mode, currently active\". The prototype uses only `aria-pressed`.",
+    "reason": "The builder made it short. | `settings/ThemeSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-168",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Only one tooltip shows at a time on a theme card. The circle and the button \"Duplicate\" are inside the card, and the card has its own tooltip. No person tested which tooltips show together in the prototype.",
+    "reason": "Not tested. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-169",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of each Interface setting. `interface.contrast`: the contrast of colors and borders. `interface.glassOpacity`: how solid menus, dialogs and the composer are. `interface.chatWidth`: the maximum width of messages and of the composer. `interface.htmlPreviewWidth`: the width of an HTML preview in a chat. `interface.effortDisplay`: the effort control of the composer shows a word or bars. `interface.mathRendering`: LaTeX in messages and Markdown previews. `interface.panelAnimationDurationMs`: the time of each panel that opens or closes. `interface.persistComposerContext`: the branch and worktree controls below the composer. Contrast and glass opacity must change the app while the person drags.",
+    "reason": "The prototype changes only its file model. | `settings/AppearanceSettingsPanel.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-170",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Slider values. Write to the file when the person releases the thumb, not on each step of a drag: the prototype writes on each step. Validation of a value from the file: a whole number in the range, or the row shows the problem line. Decide if a value that is not on a step (for example 103) is valid. The definition of the prototype also accepts `null` for these keys: that is a side effect of the control type, and `null` is not valid.",
+    "reason": "The file model has no cost for a write. | `packages/contracts/src/settings.ts:156-183`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-171",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Thread details\": store the set of items and their sequence, and use them in the thread details card. The same list of checks shows on a right-click of the card. A drag on the card moves an item. Decide if \"Reset to default\" also puts the sequence back.",
+    "reason": "Local state. The prototype has no card. | `chat/threadDetailsItems.ts`, `chat/ThreadDetailsItemsMenu.tsx`, `settings/ThreadDetailsItemsRow.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-172",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Sidebar thread rows\": store the layout, and draw each thread row of the sidebar from it. The preview must use the real row part, with random sample threads on \"Randomize\".",
+    "reason": "Local state, simple sample rows. | `settings/SidebarRowLayoutRow.tsx`, `packages/client-runtime/src/threadRowLayout.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-173",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drag of a chip: a mark that shows where the chip goes before the drop. A drag with touch. t3code uses a drag library with measured positions.",
+    "reason": "The prototype uses the drag and drop of the browser, with no insertion mark. | `settings/SidebarRowLayoutRow.tsx:404-442`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-174",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Keyboard move of a chip: the focus stays on the chip after the move, also when the chip goes to a different lane, and a screen reader hears the new place. The code of the prototype does not make this sure.",
+    "reason": "Not made, not tested. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-175",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The status of a thread (\"Working\", \"Done\") shows at the end of the top line when \"Time and status\" is in \"Hidden\". The note in the dialog says so.",
+    "reason": "The preview does not do it. | `settings/SidebarRowLayoutRow.tsx:419`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-160-to-sp-ap-175.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-176",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Validation of a layout from the file: an unknown chip, a chip two times, \"Thread title\" not there or in \"Hidden\", a form that the chip does not have. Decide the limit on the number of spacers.",
+    "reason": "The layout is not in the file. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-177",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The list of the fonts that are installed on the machine, and the test \"is monospace\". t3code asks the browser for the list. When the app cannot get the list, t3code shows a text field in place of the picker: its placeholder is the name of the default font, and it shows as not valid when the font is not installed, or is not monospace in a row that needs monospace. Add a loading state for the list.",
+    "reason": "A fixed list of 15 fonts. | `settings/TypographySettings.tsx:477-539`, `settings/FontFamilyPicker.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-178",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Toast when a picked font is not monospace: \"“{font}” isn't monospace\" / \"Code and terminal need a fixed-width font, so the current font was kept.\"",
+    "reason": "The fixture marks each font. | `settings/FontFamilyPicker.tsx:149-150`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-179",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A stored font that is not installed now (for example after a copy of `settings.jsonc` from a different machine): the button shows the name, and the row says that the font is not found and which font the app uses.",
+    "reason": "No fixture for it. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-180",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of the typography settings: the interface font and size, the prompt font and size in the composer, the code font and size in code blocks, diffs and file previews, the terminal font and size, word wrap, font smoothing. The previews of the section should use the real composer text, the real diff part and the real terminal look, as t3code.",
+    "reason": "The prototype draws plain text. | `settings/SettingsFontPreviews.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-181",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**One shared part for the file-type icon and one for the Skill icon,** for the chat composer, the timeline and this preview (SP-D10). The prototype part `FileTypeIcon` knows only TypeScript, TSX/JSX, JSON, Markdown, CSS and a general file. The build needs the full set of t3code. The Skill icon is one icon, a cube. The chat home prototype (#1535) has no file-type icon, and it uses three different icons for a Skill. Its chip color classes (`text-info-foreground` and two more) have no definition in the CSS of the repo.",
+    "reason": "The part is in a throwaway file of the Settings prototype. | `chat/PierreEntryIcon.tsx`, `chat/UserMessageContextChips.tsx`; `/tmp/1739-r2.md`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-182",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The custom controls must obey the read-only rule (SP-FR-116 to SP-FR-118) and show the warning text of a problem at the row (SP-FR-146). In the prototype, the font rows, \"Thread details\", \"Sidebar thread rows\", the tiles and the theme cards stay active when `settings.jsonc` does not parse, and a font row shows no problem line for a bad value.",
+    "reason": "The builder made these rows by hand. | Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-183",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A search jump to \"Terminal font\" while \"Separate fonts\" is off. From the code (not seen in the app): the prototype shows the two rows for a moment and then goes back to \"Monospace font\". A search for \"Terminal font\" or \"Code font\" gives the row \"Monospace font\" while \"Separate fonts\" is off.",
+    "reason": "An error of the prototype. | Cogwork. Change (2026-12-18): t3code `settings/TypographySettings.tsx`. A result must go to a row that shows (SP-AP-183).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sp-ap-176-to-sp-ap-236.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-184",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The standard theme card has the name \"Cogwork\", not \"T3 Code\".",
+    "reason": "Word rule.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "SP-AP-185",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Interface font\" and \"Prompt font\" always show. In t3code \"Prompt font\" shows only with \"Separate fonts\" on, and the prompt preview is then below \"Interface font\".",
+    "reason": "SP-D11.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  }
+]

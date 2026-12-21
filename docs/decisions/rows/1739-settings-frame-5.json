@@ -1,0 +1,341 @@
+[
+  {
+    "id": "SP-FR-115",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only: a setting that a Project cannot override\nTooltip (above): \"Saved on this machine. Select All projects to change it.\"\nFor a selected Project, on a page with the picker, a row whose definition has `projectCanOverride: false` stays in the page. It shows the machine value. Its control is at 50 % strength and does not react (`inert`). It has no reset.",
+    "reason": "`S/settingsLayout.tsx` (`inertControl`) (row: `readOnlyReasons`; layout: `SettingsInertControl`) | W | Serves: SET-19, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-FR-116",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only: the writable file does not parse\nTooltip (above): \"&lt;path&gt; does not parse. Repair the file to change this setting.\", with the path \"settings.jsonc\" or \"projects/&lt;ProjectId&gt;/settings.jsonc\"\nEach control of the level is in the read-only form while the writable file of that level does not parse. The reason of SP-FR-115 has priority when the two apply. A machine file that does not parse does not make the rows of a Project read-only, and a Project file that does not parse makes no row read-only.",
+    "reason": "Cogwork (row: `readOnlyReasons`) | W | Serves: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-FR-117",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only: the form of the control\nA wrapper around the control is in the tab order and shows a focus ring, so the tooltip opens with the pointer and with the keyboard. The control inside takes no pointer and no key. On a narrow row the wrapper is as wide as the row.",
+    "reason": "`S/settingsLayout.tsx` (layout: `SettingsInertControl`) | W | Serves: SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-118",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only: the content below a row\nThe `children` of a read-only definition row (SP-FR-90) are at 50 % strength and do not react. They have no tooltip.",
+    "reason": "Cogwork (row: `SettingRow`) | W | Serves: SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-FR-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only reason for a row of a page\nA page gets the reason for a key (`useSettingReadOnlyReason`) and uses the same wrapper on a row of its own. Harnesses, Projects and Threads do this.",
+    "reason": "Cogwork (row) | W | Serves: SET-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold trigger (the last line of a section box)\n\"Advanced\"\nA line at least 40 px high, as wide as the box: a right arrow of 14 px, then the word in small muted text of medium weight. On hover the text gets the usual text colour. It shows a focus ring inside its edge. Enter or Space opens and closes it. The pages that use it: Appearance (two sections), Chat, Threads, Source control & issues, Worktrees (two sections).",
+    "reason": "`S/AdvancedSettings.tsx` (layout: `AdvancedSettings`) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-FR-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold: closed\nThe state at the start of each page. The rows inside do not show. The trigger has the round bottom corners of the box.",
+    "reason": "`S/AdvancedSettings.tsx` (layout) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-FR-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold: open\nThe arrow turns 90° in 150 ms (at once when the system asks for less motion). The rows show below a line, with a line between them. The fold goes back to closed when the page or the level changes (SP-FR-17).",
+    "reason": "`S/AdvancedSettings.tsx` (layout) | W | Serves: ST-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Fold: the rows it can open for\nThe page gives the fold the ids of the rows inside (`targetIds`). A jump to one of them opens the fold.",
+    "reason": "`S/AdvancedSettings.tsx` (layout) | W | Serves: SET-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section \"Files\" on General (the last section)\n\"Files\"\nIt has one row: the machine Settings file.",
+    "reason": "Cogwork (page-general, page-general-data) | W | Serves: ST-32, SET-15, SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section \"Files\" on Projects (for a selected Project)\n\"Files\"\nIt has two rows: the Project file, then the Settings file of the Project in the Data folder. The Projects catalog has the place of the section.",
+    "reason": "Cogwork (page-projects) | W | Serves: ST-32, PF-16, SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File row: machine Settings file\nTitle: \"Settings file\". Description, in the code font: \"settings.jsonc\"\nRow id `settings-file-machine`. The search finds it as \"Settings file\" (hidden words: \"settings.jsonc json open edit file\").",
+    "reason": "Cogwork (row: `SettingsFileRow`) | W | Serves: ST-32, SET-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-127",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File row: Project file\nTitle: \"Project file\". Description: \".cogwork/settings.jsonc\"\nRow id `settings-file-projectFile`.",
+    "reason": "Cogwork (row) | W | Serves: ST-32, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-128",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File row: Settings file of the Project\nTitle: \"Project settings\". Description: \"projects/&lt;ProjectId&gt;/settings.jsonc\", for example \"projects/prj_docs/settings.jsonc\"\nRow id `settings-file-project`.",
+    "reason": "Cogwork (row) | W | Serves: ST-32, SET-15, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File row: button \"Open\" (outline, small)\n\"Open\". Aria label: \"Open &lt;path&gt;\"\nA click shows the notice \"Opened &lt;path&gt;\" (SP-FR-65). It opens no file.",
+    "reason": "`S/KeybindingsSettings.tsx` (\"Open keybindings.json\") (row) | S: the build must open the file in the editor of the person. | Serves: ST-32, SET-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-130",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "File row: the file does not exist\nStatus: \"This file does not exist.\"\nFor a Project with no Project file (the Project \"docs-site\"), the row shows the status and the button is disabled.",
+    "reason": "Cogwork (row) | W | Serves: PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-FR-131",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Kind: a file that does not parse\nLine: \"&lt;path&gt; does not parse (line &lt;n&gt;). &lt;message of the parser&gt;. Cogwork uses the last values that it read, and does not write to the file until it is repaired.\" The fixtures: \"settings.jsonc does not parse (line 14). Comma expected.\" and \".cogwork/settings.jsonc does not parse (line 6). Property name expected.\" When the line is not known: \"(line ?)\". The table of words has the kind name \"The file does not parse\", and no place shows it\nThe values that Cogwork read last from the file stay in use. A set and a reset do not change the file. When the file is the writable file of the level, each control of the level is read-only (SP-FR-116) and \"Restore machine defaults\" is disabled. The problem has no key, so it has no row.",
+    "reason": "Cogwork (resolve: `fileProblems`; words) | W: the prototype keeps the values in memory. The build must keep the copy of the last good values in `cache/settings/` (ADR 0062, SP-FR-209). | Serves: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-132",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Kind: a bad value\nKind name: \"Value not valid\". Message: \"&lt;value as JSON&gt; is not valid. Expected &lt;expected&gt;. The value is ignored.\" Expected, by control kind: switch \"true or false\"; select: the values in quotes with commas, for example \"\\\"recursive\\\", \\\"top-level\\\", \\\"none\\\"\"; number \"null or a number from &lt;minimum&gt; to &lt;maximum&gt;\"; text \"a text\"\nThe value is ignored and the next source gives the value of the row. The key stays in the file. The row of the setting shows the problem. A number is valid only as `null` or a whole number in the range: the text \"30\" is a bad value.",
+    "reason": "Cogwork (resolve: `entryChecks`; definitions: `kindChecks`, `kindExpectations`) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-133",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Kind: an unknown key\nKind name: \"Unknown key\". Message: \"Cogwork has no setting with this key. The key is ignored.\"\nA key that no Setting definition has. It is ignored and stays in the file. It has no row and no link \"Show the setting\".",
+    "reason": "Cogwork (resolve) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-134",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Kind: a key that the file cannot hold\nKind name: \"Key not permitted in this file\". Message: \"This file cannot hold this setting. The key is ignored.\"\nThe machine file can hold each key. In the first build the Project file holds only the things of PF-05: the default mode (\"Workspace\": Current checkout or New worktree), the submodule mode, the sparse pattern file, the ignore of a Repository, the icon path, the actions that the file offers, and the two custom worktree commands. A key of the Project file that is not in this list shows as \"cannot hold\" (PF-16). The Settings file of the Project can hold each key that a Project can override. The key is ignored and stays in the file. The row of the setting shows the problem.",
+    "reason": "Cogwork (resolve: `fileCanHold`) | W | Serves: SET-08, PF-16 Change (2026-12-18): PF-05, with **The ask bounds the design**: \"A later setting needs only a change of the Scopes of its definition.\" The prototype accepts more keys, and its fixtures for \"Start from remote\" and the branch naming in a Project file are wrong.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-135",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One problem for each key\nThe checks run in this order: unknown key, key that the file cannot hold, bad value. A key gets only the first problem that applies.",
+    "reason": "Cogwork (resolve: `failedEntryCheck`) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-136",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Files that a level reads for problems\nThe machine level: the machine Settings file only. A Project: the Settings file of the Project, the Project file, the machine Settings file, in this order. With the machine selected, a bad Project file shows nowhere.",
+    "reason": "Cogwork (resolve: `levelFileRefs`) | W | Serves: SET-08, PF-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-137",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Problems of a row\nA row gets each problem of its key from the files of SP-FR-136. For a Project a row can have more than one: one from each file.",
+    "reason": "Cogwork (resolve: `resolveSetting`) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-138",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset of a key with a problem\nThe reset button shows for a key in the writable file also when its value is not valid, and it removes the key.",
+    "reason": "Cogwork (row) | W | Serves: SET-08, SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-144",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Banner (`Alert`, warning variant, with a warning triangle icon)\nTitle: \"1 problem\" or \"&lt;n&gt; problems\"\nThe one display of a problem (SP-D16). Below the page header and above the first section, on each page, while the level of the page has a problem. On a page without the Project picker the banner has only the problems of the machine file. It does not show with no problem. It has no button to close it and no limit on its height (SP-FR-273).",
+    "reason": "Cogwork (problems: `ProblemsBanner`) | W | Serves: SET-08, SET-24, PF-16, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-145",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Banner body\nEach file with its problems, its open button, and the links \"Show the setting\".",
+    "reason": "Cogwork (problems) | W | Serves: SET-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  }
+]

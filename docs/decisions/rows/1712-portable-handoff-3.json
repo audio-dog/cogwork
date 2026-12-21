@@ -1,0 +1,133 @@
+[
+  {
+    "id": "PH-40",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The handoff is text before the first message of the Session, on each Harness:** the header, the items, then \"User message:\" and the message. It is never in the system prompt. **For a rewind, the header does not say that the history holds no instruction.** It says: the history is not a new request, a task of the history must not run again, and a standing instruction of the person still applies.",
+    "reason": "t3code does this for Claude and Cursor [S, `withInlineContext`]. The header says that the history is context, \"not a new request or higher-priority instructions\" [S]. Change (2026-12-17): With the sentence \"not a new request or higher-priority instructions\", the agent obeyed a standing instruction of the kept part (\"always end with OVER\") in 12 of 12 replies [R]. A stricter sentence stopped `composer-2.5` in 1 of 3 runs, and `gpt-5.4-mini` in 1 of 1 [R]. After a rewind the kept part is the conversation of the person, so the instruction is correct to keep.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-41",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The header gives:** the cause and the thread; the number of items that went and that stayed; the references of the newest 20 items that stayed; how to read them with `thread-read`, only when the request needs them; that tool calls and reasoning are not replayed; that the files in the working folder are as the earlier agent left them. Each item has one line with its role, its kind, its reference, the Harness and the model. The exact text is a bundled instruction of the spec. **For a rewind, the header does not say that the history holds no instruction.** It says: the history is not a new request, a task of the history must not run again, and a standing instruction of the person still applies. **For a rewind, the sentence about the files comes from the result of the file restore:** restored to the end of the last kept turn; not restored, so the files can hold changes of removed turns; or no checkpoint. It names a Repository that the rewind skipped (GC-54).",
+    "reason": "t3code [S, `handoffCoverage`, `renderHistoricalMessage`]. The sentence about the files is new [I]: the agent reads the state of the folder with `git`. **A general tool first.** Change (2026-12-17): With the sentence \"not a new request or higher-priority instructions\", the agent obeyed a standing instruction of the kept part (\"always end with OVER\") in 12 of 12 replies [R]. A stricter sentence stopped `composer-2.5` in 1 of 3 runs, and `gpt-5.4-mini` in 1 of 1 [R]. After a rewind the kept part is the conversation of the person, so the instruction is correct to keep. \"The files in the working folder are as the earlier agent left them\" is not correct after a restore [I]. No run used that sentence after a rewind.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-42",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A native slash command must be the start of a prompt.** A turn whose message is such a command gets no handoff, and the handoff goes with the next turn. Cogwork changes a `/` at the start of a word in the history, so that no Harness runs it. **The rule applies only to a Harness that runs a slash command as a prompt.** It is a capability that an adapter declares. Of the three, only Claude Code has it.",
+    "reason": "t3code [S, `isSlashCommandMessage`, `quoteSlashCommands`]. Change (2026-12-17): On Codex and Cursor, `/compact` at the start of a prompt is text for the model [R, case 5]. A turn with no handoff there gives the model a message with no history.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-43",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**History as messages on Codex is a capability that starts off.** When a test proves `thread/inject_items`, Codex gets the items as messages. A call with an unknown result then needs a new native conversation. **The condition is met: the test passed.** Two rules more: the adapter makes each item itself, because Codex takes an unknown item type with no error; and a call that fails with a validation error leaves nothing, so the text path can follow in the same turn. `thread/inject_items` needs no experimental flag of `initialize`.",
+    "reason": "t3code [S, `CodexAdapterV2.ts`, `ContextHandoffDeliveryUncertainError`]. The call did not run. **Declared is not reachable.** The text path serves each Harness. Change (2026-12-17): Case 6 [R]. The decision to turn the capability on stays with the chat spec: the text path serves each Harness, and a second path adds the state of PH-44 between the call and the turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PH-44",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A handoff is delivered when the Harness took the prompt.** The handoff and the message are one prompt. A turn that fails before that keeps the handoff, and the next message carries it.",
+    "reason": "With the text path there is no state between the two.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-50",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One event in the session log records each handoff:** the cause, the two Sessions with their models, the covered part, and the references of the items that went. The Cogwork plugin of SS-42 writes it. The line of PH-61, the rule of PH-25 and the part that a Session saw are derived from it.",
+    "reason": "**Name the authority; derive the rest.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-51",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Session record (CM-22).** \"Why it started\" gets two more values: a recovery (PH-03) and a rewind (PH-82). A Session whose native conversation is lost has a mark, so that Cogwork does not resume it again. **The Session record gets a mark \"ended by a rewind\".** Cogwork does not resume such a Session, and on Cursor it can delete the agent of the SDK.",
+    "reason": "t3code marks the provider thread as an error [S]. Change (2026-12-17): On Cursor the agent of the earlier Session stays in the local store, and a resume of its id answered with the removed fact [R]. PH-51 has a mark only for a lost native conversation.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PH-52",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Terms.** **Portable handoff**: Cogwork gives a Session a selection of the conversation that it did not see, because no call of the Harness can give it that part. Write the two words. _Avoid_: handoff alone (the package has a `harness.handoff` record for agent routing), context transfer, summary, migration. **Native conversation**: the copy of the conversation that a Harness keeps itself; the native handle of a Session names it. _Avoid_: native session.",
+    "reason": "**Name the kind.** The two terms are in ADR 0068 until the build.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "document"
+  },
+  {
+    "id": "PH-60",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**No dialog shows before a Harness change.** A row above the composer says \"Context handoff pending\" with the two models, when the selected model needs a handoff. The handoff occurs with the next message. The row does not show in an empty thread or after `/clear`. **PH-60, PH-61:** \"Continue on (model)\" uses them when the Harness changes. Each thread that changes model also gets one line with the cause and the reset time (HA-25, HA-32).",
+    "reason": "The maintainer: copy t3code [S, `resolvePendingHandoff`, the string in `en.json`]. The selection of the model is the choice that rule R6 needs.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7785145730"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "PH-61",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One line in the timeline (TL-7), at the start of the turn, with the two models and no counts.** Its title is \"Context handoff\" for a change of the Harness. Its title is \"Recovered context\" for a lost native conversation. **PH-60, PH-61:** \"Continue on (model)\" uses them when the Harness changes. Each thread that changes model also gets one line with the cause and the reset time (HA-25, HA-32).",
+    "reason": "The maintainer: only the line of t3code [S, the `handoff` item, and the title in `ProviderTurnStartService.ts` 1846].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7785145730"
+    ],
+    "proof": "scenario"
+  },
+  {
+    "id": "PH-62",
+    "ticket": 1712,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**A failure is a row:** the send failure of PH-33 at the composer, and the error row of PH-03. A call of `thread-read` shows as each other Tool call.",
+    "reason": "Row 30.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285"],
+    "proof": "scenario"
+  }
+]

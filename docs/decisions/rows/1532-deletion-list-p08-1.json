@@ -1,0 +1,506 @@
+[
+  {
+    "id": "RD-801",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/activity-session-context.ts` | 7 | Deleted | — | SS-59 | Context of the Activity session. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-802",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/activity-session.tsx` | 565 | Deleted | — | SS-59 | Folds the daemon events into the Board and the Activity rows. Replaced by a Board atom in `daemon`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-803",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/attention-session.tsx` | 478 | Deleted | — | TO-06, TO-07, WM-46 | Client of the Attention tab: approve or reject a plan, choose an answer, hand back. Replaced by `features/workflows`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-804",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/attention.ts` | 19 | Deleted | — | LP-161 (inferred) | Sorts the Work items by the wait of their pull request. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-805",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/configuration-icons.ts` | 27 | Deleted | — | DL-08 (inferred) | Icons for the contribution kinds and the Scopes. Its six importers go. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-806",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/configuration-model.ts` | 197 | Reworked | `features/plugins` | DL-08, DL-09 (inferred) | The model of the Customize page. The Plugin types stay; the authoring tree and the enablement rows go.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-807",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/configuration-picture.ts` | 166 | Deleted | — | DL-08 (inferred) | Makes the Customize picture from the local contributions of the Board. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-808",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/configuration-resolve.ts` | 113 | Deleted | — | DL-08, SET-23 (inferred) | Calculates if a contribution is on across the Scopes. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-809",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/connection-form.ts` | 88 | Kept | `features/connections` | CS-07 | Fields and validation of the Connection form.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-810",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/connections-view.ts` | 57 | Reworked | `features/connections` | GC-70, PM-39 (inferred) | Labels and actions of a Connection. `workspaceConnectionChoices` changes.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-811",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/customize-facets.ts` | 29 | Deleted | — | DL-08 | The facets of the Customize page and their slugs. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-812",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/customize-places.ts` | 170 | Deleted | — | DL-08 | Groups the contributions by Scope for the Customize filter. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-813",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/daemon-failure.ts` | 13 | Kept | `daemon` | CS-07 | The message of an RPC that failed.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-814",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/daemon-limit-state.ts` | 14 | Kept | `features/settings` | WM-50 (inferred) | Selects the newest Control store value after a write of a limit.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-815",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/desktop-notifications.tsx` | 131 | Reworked | `features/app-shell` | WM-46, NW-08, TO-11 (inferred) | Sends one system notification for each Park. The source becomes \"Needs you\" and `tell-person`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-816",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/engine-gate.ts` | 24 | Reworked | `features/app-shell` | SS-59 (inferred) | Selects the treatment for the engine state. It reads the Board result of the Activity session.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-817",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/feed.ts` | 161 | Reworked | `features/workflows` | WM-01, PM-39 (inferred); LP-158 | Selectors of the Runs and Work items of the Board. The Operation name and the Workspace options go.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-818",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/format.ts` | 31 | Kept | `packages/ui/src/lib` | CS-07 (inferred) | Plural, relative time, elapsed time, duration. 13 files import it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-819",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/harness-alerts.ts` | 92 | Deleted | — | WM-01, WM-21, WM-46 (inferred); LP-265 | Finds a Harness problem from the Operations of the published copy and the Parks. Replaced by `features/thread`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-820",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/harnesses-view.ts` | 125 | Reworked | `features/harnesses` | SET-23, SET-06 (inferred) | The view of each Harness. `harnessEnabled` reads the Control store.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-821",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/item-tab.ts` | 147 | Deleted | — | NW-21 (inferred); LP-161 | The state, the sub-tabs and the attempts of a Work item for the Item tab. Replaced by `features/work-item`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-822",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/operation-settings.ts` | 411 | Deleted | — | SET-23, SP-04, AM-12 | Cells of the Operation settings, with the permission profile. Also the model catalog logic of the picker. Replaced by `features/thread` (LP-284).",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-823",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/plugin-configuration.ts` | 224 | Reworked | `features/plugins` | DL-08, DL-09 (inferred) | Joins the Plugin overview with the Customize picture. Only the Plugin part stays.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-824",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/plugins-view.ts` | 64 | Reworked | `features/plugins` | DL-08 (inferred) | The view of the Plugin list. It reads the Customize picture.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-825",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/provider-presentation.ts` | 14 | Kept | `features/harnesses` | CS-07 | The label and the icon name of each Harness.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-826",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/report-error.ts` | 16 | Kept | `features/app-shell` | CS-07 | Sends a renderer error to the log of the main process.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-827",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/run-activity.ts` | 511 | Deleted | — | SS-58 | The fold of the Run activity into a transcript and a preview. Replaced by the shared fold of a thread (SS-52), used by `features/thread`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-828",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/run-status.ts` | 11 | Reworked | `features/workflows` | WM-41 (inferred); LP-144 | The label of each Run status. The statuses become the four ends.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-829",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/run-transcript.ts` | 353 | Deleted | — | SS-58, TO-50 (inferred) | Rows of the Run transcript. It reads the Operation result. Replaced by `features/thread`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-830",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/safe-href.ts` | 12 | Kept | `features/thread` | CS-07 | Allows only `http`, `https` and `mailto` links. The Markdown of a reply needs it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-831",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/settings-catalog.ts` | 128 | Deleted | — | SET-01, SET-09 (inferred) | The sections and the search index of Settings, written by hand. Replaced by `features/settings`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-832",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/settings-defaults.ts` | 17 | Kept | `features/settings` | WM-50 (inferred) | Fallback values of the scheduler limits while the daemon is not reachable.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-833",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/settings-values.ts` | 8 | Kept | `features/settings` | CS-07 | Parses a count from text.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-834",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-daemon-limit.ts` | 22 | Kept | `features/settings` | WM-50 (inferred) | Hook that writes one daemon limit.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-835",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-engine-status.ts` | 83 | Kept | `features/app-shell` | CS-07 | The engine status from the main process, with on, off and restart.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-836",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-now.ts` | 19 | Kept | `store` | CS-07 | A clock atom for relative times.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-837",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-scheduling.ts` | 10 | Kept | `features/workflows` | WM-50 (inferred) | Hook that pauses or resumes the scheduler.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-838",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-settings-route.ts` | 9 | Reworked | `features/settings` | SET-09 (inferred) | Finds the active Settings section from the hand-written list.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-839",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/use-window-preferences.ts` | 41 | Deleted | — | SET-23 (inferred) | Reads and writes the window preferences through the bridge. Replaced by `features/settings`.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-840",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-catalog.ts` | 9 | Deleted | — | TO-02, WM-28 (inferred) | The icon names of the catalog entries. Its four importers go. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-841",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-defaults.ts` | 42 | Deleted | — | WM-01, SP-04 | A new Operation, a yes-or-no Question, new node ids. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-842",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`features/workflow-edits.ts` | 121 | Deleted | — | WM-21 | Makes the Workflow edits for Transitions and outcomes. Nothing replaces it.",
+    "reason": "`features/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

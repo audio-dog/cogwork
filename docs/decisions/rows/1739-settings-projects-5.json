@@ -1,0 +1,408 @@
+[
+  {
+    "id": "SP-PR-115",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The confirmation\nAn alert dialog of the app. It shows in place of the editor, not on top of it.",
+    "reason": "t3code | W | Serves: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-116",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Title\n\"Delete action \"{name}\"?\"\nThe name is the saved name of the action, not the text in the name field.",
+    "reason": "t3code | W | Serves: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-117",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description\n\"This action cannot be undone.\"",
+    "reason": "t3code | W | Serves: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-118",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Cancel\"\n\"Cancel\"\nIt closes the confirmation, and the editor shows again. Escape does the same.",
+    "reason": "t3code | W | Serves: PJ-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Delete action\"\n\"Delete action\"\nDestructive. It removes the action from the list and closes the confirmation and the editor. With a Project selected, the list of the Project is written without the action (SP-PR-62).",
+    "reason": "t3code | W | Serves: PJ-08, PF-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-107-to-sp-pr-119.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Repositories\"",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:58-256` (projects-repositories) | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Header row \"Project folder\"\nTitle: \"Project folder\". Description: the path of the Project folder, for example \"~/sites/cogwork\".\nThe first row. The Project folder itself is not a Repository row and has no ignore switch.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:147-161` (projects-repositories) | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add folder\" on the header row\n\"Add folder\", with a plus icon\nA very small outline button. It opens the dialog \"Add folder\" (SP-PR-137). Disabled when the Project has 128 Repositories.",
+    "reason": "same | W | Serves: PJ-05, PM-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty state\n\"Repositories inside this folder are part of the project as soon as they are there. Add a folder to bring in one from somewhere else.\"\nSmall, muted, in place of the Repository rows. To see it: select docs-site.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:162-169` (projects-repositories) | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One row for each Repository and each External folder\nThe name of the folder (the last part of its path)\nA compact row (padding 2). The name truncates. The rows are in the order of the list. A folder that the person adds goes to the end.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:171-204` (projects-repositories) | W; S for the list: a fixture. | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-PR-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge of the kind, after the name\n\"Git repository\", \"Folder\" or \"Missing\"\nAn outline badge. \"Missing\" (the folder is not on the disk) has the warning colour.",
+    "reason": "same | S | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Path of the folder, below the name\nThe path\nA code font, one line, truncated. A folder inside the Project folder shows a path from the Project folder (\".repos/t3code\"). An External folder shows its full path (\"~/sites/design-tokens\").",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-PR-127",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Switch \"Ignore\" on each row\nVisible label: \"Ignore\", very small and muted, at the left of the switch. Aria label: \"Ignore {name}\".\nOff by default. On: Cogwork does not use this Repository in the Project. A change is stored for this Project in the app (the settings of the Project), never in the Project file. The row keeps its place and its look when the switch is on.",
+    "reason": "Cogwork (projects-repositories, projects-data) | W | Serves: PM-20, PF-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-128",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The switch when the Project file sets the value\nThe person can change it: the app value for the Project wins over the file.\nWith a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title.",
+    "reason": "Cogwork | W | Serves: PF-08, SP-D1 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of the ignore switch, after the name and the badge\nTooltip: \"Reset to inherited value\". Aria label: \"Reset Ignore {path} to default\".\nThe button of SP-FR-109 and SP-FR-111 (SP-D15). It shows when the settings of the Project hold a value for this Repository. A click removes it: the value of the Project file applies again, or \"off\".",
+    "reason": "Cogwork | W | Serves: PF-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-130",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The switch when the settings of the Project do not parse\nTooltip: \"projects/{ProjectId}/settings.jsonc does not parse. Repair the file to change this setting.\"\nThe label and the switch do not react and have 50% opacity: the read-only form of SP-FR-116, SP-FR-117 and SP-FR-119, with the words of SP-FR-172. No reset button shows. \"Remove\" stays enabled.",
+    "reason": "Cogwork | W | Serves: ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-131",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Remove\" on a row\n\"Remove\". Aria label: \"Remove {name} from the project\".\nA very small ghost button, after the switch. Only an External folder has it. A Repository that Cogwork found inside the Project folder has no \"Remove\". A click removes the row at once, with no confirmation. No file is deleted.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:171-204`, `:51-55` (projects-repositories) | W | Serves: PJ-05, PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-132",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "One row for each suggestion\nThe name of the folder, muted. The path below it, in a code font.\nA suggestion is a folder that a `.code-workspace` file of the Project names and that is not in the Project. The rows are after the Repository rows. A suggestion has no ignore switch.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:206-235` (projects-repositories) | W; S for the list: a fixture. | Serves: PJ-05, PM-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-133",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Badge of a suggestion\n\"In workspace file\"\nAn outline badge after the name.",
+    "reason": "same | W | Serves: PM-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-134",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add\" of a suggestion\n\"Add\". Aria label: \"Add {name} to the project\".\nA very small ghost button. It makes the suggestion a Repository row with \"Remove\" (SP-PR-131), and the suggestion row goes. After a \"Remove\" of that row, the suggestion shows again.",
+    "reason": "same | W | Serves: PJ-05, PM-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-135",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Prototype control, the last row of the section\nBadge: \"Prototype option\". Text: \".cogwork/settings.jsonc sets `repository.<path>.ignored` to true.\" Aria label of its switch: \"The Project file ignores {name}\".\nIt writes the key into the Project file of the fixture, so that SP-PR-128 can be seen. It shows only for a Project that has a Project file. Not part of the product.",
+    "reason": "Cogwork | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md"
+    ],
+    "proof": {
+      "none": "not a product row: a prototype tool or fixture (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-136",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The folders of the prototype (a fixture)\ncogwork: \"t3code\" (`.repos/t3code`, Git repository, found), \"sdk\" (`vendor/sdk`, Git repository, found), \"design-tokens\" (`~/sites/design-tokens`, Git repository, added), \"cogwork-notes\" (`~/Documents/cogwork-notes`, Folder, added); suggestion \"cogwork-site\". billing-api: \"invoices\" (found), \"legacy-invoices\" (Missing, added); suggestion \"billing-web\". docs-site: none.\nA folder that a person adds in the dialog with a path that is not in this fixture has an ignore switch that works, but no setting key and no reset button. That is a limit of the prototype: in the build each Repository has the setting.",
+    "reason": "Cogwork (projects-data) | S | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-PR-137",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The dialog\nA dialog of the app, `lg` wide at most. It is one form: the header with the path field, the folder list, the footer.",
+    "reason": "`S/ProjectRepositoriesSettings.tsx:258-388` (projects-repositories) | W | Serves: PJ-05, PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-PR-138",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Title\n\"Add folder\"",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-139",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Description\n\"Track a repository or folder anywhere on this machine.\"",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-PR-140",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Field \"Folder path\"\nLabel: \"Folder path\". Placeholder: \"/path/to/repository\".\nA text input in a code font. No completion of the browser and no spelling check. Each change filters the folder list.",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-141",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "First value of the field\nThe parent of the Project folder with \"/\" at the end, for example \"~/sites/\" for `~/sites/cogwork`\nSo the list first shows the folders beside the Project folder.",
+    "reason": "same | W | Serves: PJ-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

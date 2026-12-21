@@ -1,0 +1,87 @@
+[
+  {
+    "id": "FG-01",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The fake is at the network edge: an HTTPS proxy (`HTTPS_PROXY`, `NODE_USE_ENV_PROXY=1`) with a certificate authority of the Scenario (`NODE_EXTRA_CA_CERTS`). It is not an adapter at the Issue tracker port and the Source control provider port (engine ADR 0004).",
+    "reason": "An adapter at the ports puts a fake code path in the built app. At the edge, the Scenario tests the real adapter and the app does not change. The cost: the fake must give the REST and GraphQL answers in the form that GitHub gives them.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "FG-02",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The proxy refuses each host that has no fake, and it records the request in `refused`. The fake GitHub records each request that it has no answer for in `unanswered`. A Scenario that fails attaches both lists.",
+    "reason": "No request leaves the machine, and a missing route is visible in the failed Scenario.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "module-test"
+  },
+  {
+    "id": "FG-03",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Git reaches the remote with `insteadOf` rules in the `.gitconfig` of the instance home. The Project folder is a clone whose `origin` is `https://github.com/acme/example.git`.",
+    "reason": "The engine reads the GitHub repository from the remote of the checkout (engine ADR 0004), so the remote must have the GitHub URL.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "module-test"
+  },
+  {
+    "id": "FG-04",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The script of a Scenario has these verbs: `openPullRequest`, `failCheck`, `comment`, and `comments` (reads what Cogwork wrote).",
+    "reason": "These are the verbs that a failed check, a comment, and the read of an agent comment need.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "scenario"
+  },
+  {
+    "id": "FG-05",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The verbs that are not built: open an issue, change a label, move the base. Linear has no fake. The Scenario that first needs a verb adds it.",
+    "reason": "No Scenario uses them yet, and an unused verb is code that nothing tests. The route table in `fake-github.mjs` is the place to add one.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": {
+      "none": "deferred: no Scenario needs the verbs yet"
+    }
+  },
+  {
+    "id": "FG-06",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The fake `claude` reads the file in `FAKE_HARNESS_TURN`. When the file has a result, the turn ends with that result. When the result is `null`, the turn ends with no result. With no file, the fake keeps its earlier output. `cogwork.scriptTurn` writes the file. The result that a Scenario scripts (FG-06) becomes a value that the Scenario puts into one recording.",
+    "reason": "A Scenario must make \"a Run ended, and the condition is still true\". The Engine gives a Harness CLI only the variables that it permits, so the wrapper script of the fake CLI sets the variable. Change (2026-12-18): Two fakes are two things to keep true.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "FG-07",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scripted-source.ts` and the fake GitHub do not share a script format.",
+    "reason": "`scripted-source.ts` puts `ConditionState` and `TriggerEvent` values in an Effect PubSub in the process of a unit test. The fake GitHub is below the adapter that makes those values. The two are at different seams.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "FG-08",
+    "ticket": 1732,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`prepareInstance` (`instance.mjs`) starts the fake GitHub and the proxy. So the instance of `pnpm scenarios:open` also has them.",
+    "reason": "One instance has one definition (OI-01). An instance that an agent opens also must not reach the network.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1732#issuecomment-7821005023"],
+    "proof": "structure-check"
+  }
+]

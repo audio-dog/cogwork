@@ -1,0 +1,317 @@
+[
+  {
+    "id": "WR-35",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "**Needs you:** one flat list, with no groups, of the chat threads that wait for an approval or an answer and the Runs in the group \"Needs you\". Its rows are those of WR-40. The second line of a chat thread says \"Chat\". Each list row (the card, the row in Runs, the row in Needs you) uses the short word. The most recent activity first, in Needs you and in each group of Runs.",
+    "reason": "`runs-variant-b.tsx` | W | Serves: LP-157, NW-08, WR-A4 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-36",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The Project scope of the Projects menu (TH-39) filters All, Chats and Runs. It does not filter Needs you (WR-Q1).",
+    "reason": "`runs-data.ts` | W | Serves: TH-39, WR-A10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-37",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "With no thread, All and Chats show the empty text of LP-44. Runs: \"No runs yet\". Needs you: \"Nothing needs you\". A Workflow filter that leaves no Run: \"No runs of {Workflow}\". With a Project scope, the empty text of Runs is \"No runs in {project} yet\" (\"No runs in these projects yet\" for more Projects), with the button \"Show all projects\".",
+    "reason": "`sidebar.tsx` | W | Serves: LP-44 Change (2026-12-18): The style of LP-44 and LP-D4.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-38",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The open thread stays marked in each filter that has it (LP-55, WR-41).",
+    "reason": "`runs-list.tsx`, `sidebar-rows.tsx` | W | Serves: LP-55",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-39",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Each list row (the card, the row in Runs, the row in Needs you) uses the short word. Only a chat thread that waits for an approval or an answer is in Needs you: a chat thread that failed, or that waits for background work, is not. A Run that ended is in \"Needs you\" only while it is a Park (WM-46): it ended as not done, failed or cancelled, the item still matches, no new input arrived, and the person did not dismiss it.",
+    "reason": "`runs-data.ts`, `runs-list.tsx` | W | Serves: WR-A4 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-40",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Two lines. Line 1: the title (14 px, cut with \"…\"; medium weight when it is unread), then, 8 px after it, the status: a 16 px icon and the word of WR-50 to WR-56 in 12 px medium, both in the colour of the status. Line 2 (12 px muted, 6 px gaps): the Project mark (16 px, 8 px bold letters; none when the thread has no Project), \"{Workflow} · {item}\", then the time at the right in numbers of one width. A queued Run has no time. The row has 6 px of padding above and below, 2 px between its lines, rounded corners, and 2 px between rows. Each list row (the card, the row in Runs, the row in Needs you) uses the short word. The icon is still, in the row and in the banner. The row shows the time that the Run works, as the card does (LP-59).",
+    "reason": "`runs-list.tsx` | W | Serves: LP-158 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither. Change (2026-12-18): t3code: the icon of a working row is still, the row shows the time, and the thread view has no spinner [S]. LP-D3.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-41",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The row of the open thread has the page background and a 1 px line of the sidebar border inside, as LP-55. One rule, that of LP-55: the title has the weight of its state, also in the open row. One function gives the state of a row, for the card and for the row of a Run. A different row has the hover fill on hover.",
+    "reason": "`runs-list.tsx` | W | Serves: LP-55 Change (2026-12-18): LP-53, LP-55. Two rules for one fact do not agree.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-42",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A click opens the thread of the Run in the main view (WR-60), or the notice of a queued Run (WR-65). The filter does not change.",
+    "reason": "`runs-list.tsx` | W | Serves: WR-D7, CM-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-43",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The row in Runs and in Needs you is the same part as the card: the context menu, the row controls, the hover card, the drag, and a tooltip for a cut title. A queued entry has none of them.",
+    "reason": "`runs-list.tsx` | W Change (2026-12-18): The maintainer decided that Settle is Dismiss: one control for one job (WE-D6), and the Undo of 5 seconds (TH-11) covers an error. After a Stop, a dismiss lets new input start a Run again (WM-46). The refusals are those of t3code [S]. The other points are agent decisions; the Snooze rule is an inference [I].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-44",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Line 3 of the card of a Run thread (and the second line of a two-line row) shows a flash icon and \"{Workflow} · {item}\", in place of the branch icon and the branch. The Harness mark stays at the right. A chat thread keeps the branch (LP-58).",
+    "reason": "`sidebar-rows.tsx` | W | Serves: WR-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-45",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The hover card of a Run thread has the line \"{Workflow} · {item}\" with a flash icon, after the Project line (inherited).",
+    "reason": "Inherited: `sidebar-rows.tsx` | W | Serves: CM-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-46",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The status at the end of line 1 uses the words of the thread list (LP-59 and after): \"Stopped\" (from the state of the Run, first), \"Working {time}\", \"Waiting {time}\", \"Approval\", \"Input\", \"Failed\", \"Done\". Each list row (the card, the row in Runs, the row in Needs you) uses the short word. Two states get a word: \"Plan\" and \"Not done\".",
+    "reason": "Inherited: `sidebar-rows.tsx` | W | Serves: TH-23 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-47",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The context menu, the row controls and the drag of a card work on a Run thread as on a chat thread (inherited). Cogwork refuses Settle while the thread works or has an open approval, question or plan. It refuses Archive while the thread works. It refuses Snooze while an approval is open. Settle of the thread of a Park is its \"Dismiss\", and Archive is also. A Park then has one more action, \"Try again\", and no separate \"Dismiss\" control. Un-settle and Undo remove the dismiss. A snoozed Park is not in \"Needs you\" until it wakes, and it is not dismissed [I].",
+    "reason": "Inherited: `thread-menu.tsx` | W | Serves: TH-11 Change (2026-12-18): The maintainer decided that Settle is Dismiss: one control for one job (WE-D6), and the Undo of 5 seconds (TH-11) covers an error. After a Stop, a dismiss lets new input start a Run again (WM-46). The refusals are those of t3code [S]. The other points are agent decisions; the Snooze rule is an inference [I].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-48",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The one-line row and the slim row of the thread of a Run have a 12 px muted flash icon before the title.",
+    "reason": "`sidebar-rows.tsx` | W Change (2026-12-18): WR-D8 puts each Run into the list, so each form of a row must tell a Run from a chat. The flash icon is the mark of WR-44.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-50",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A person stopped the Run: it ended as cancelled (CM-03, WM-41)",
+    "reason": "`runs-data.ts` | W | Needs you while it is a Park, then Finished | Stopped | Stopped | `RiStopCircleLine` | warning Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-51",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Run ended as failed (WM-41)",
+    "reason": "`runs-data.ts` | W | Needs you while it is a Park, then Finished | Failed | Failed | `RiErrorWarningLine` | destructive Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-52",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The agent waits for an approval",
+    "reason": "`runs-data.ts` | W | Needs you | Approval | Needs approval | `RiShieldKeyholeLine` | warning Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-53",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The agent waits for an answer",
+    "reason": "`runs-data.ts` | W | Needs you | Input | Needs input | `RiQuestionLine` | info Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-54",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Work item waits in the queue for the Workflow (WM-55)",
+    "reason": "`runs-data.ts` | W | Queued | Queued, with the reason of the wait (NW-22) | No banner | `RiTimeLine` | muted Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-55",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Run ended as done (WM-41)",
+    "reason": "`runs-data.ts` | W | Finished | Done | Done | `RiCheckboxCircleLine` | success Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  }
+]

@@ -1,0 +1,453 @@
+[
+  {
+    "id": "SP-HA-214",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of each row, after the title (SP-FR-109, SP-FR-110, SP-FR-112)\naria-label \"Reset Compact idle threads to default\" or \"Reset Harness update checks to default\"; tooltip \"Reset to default\"\nShows only with \"All projects\" selected and a value in the settings file of the machine. A click removes the value.",
+    "reason": "`SP` (frame)\nW\nServes: SET-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-HA-215",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state with a Project selected (SP-FR-115, SP-FR-117)\nTooltip \"Saved on this machine. Select All projects to change it.\"\nThe control has 50 % opacity and takes no input. A wrapper takes keyboard focus and shows the tooltip. The row shows the value of the machine.",
+    "reason": "Cogwork (frame)\nW\nServes: SET-19, SP-D15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-216",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Read-only state when the settings file does not parse (SP-FR-116)\nTooltip \"{path} does not parse. Repair the file to change this setting.\"\nThe same look as the row above.",
+    "reason": "Cogwork (frame)\nW\nServes: SET-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-HA-271",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The word is \"account\": \"Add account\", \"Refresh account status\", \"Delete account {id}\", \"Reset {name} account settings to default\", \"per-account\". t3code says \"provider\" and \"instance\".",
+    "reason": "HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-272",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section title is \"Accounts\", and the page is \"Harnesses\". t3code says \"Providers\" for the two.",
+    "reason": "HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-273",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Cursor Harness has the label \"Cursor\". The vendored t3code says \"Grok Build\".",
+    "reason": "A difference of the vendored copy",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-274",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Only the switch of an account is a setting. The label, the colour, the folder, the binary path, the launch arguments and the variables are a record. In t3code each is a settings key.",
+    "reason": "SET-06, SET-07, HA-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-275",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The switch has no marker \"Overridden for this project\" and no popover with the layers \"Project\" and \"Device\". Only the reset button shows that a Project has its own value.",
+    "reason": "SP-D1",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-276",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The reset tooltip of the switch for a Project is \"Reset to inherited value\". t3code says \"Reset to the device setting\".",
+    "reason": "SP-D15 (word set A of the frame, SP-FR-165)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-277",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Project file cannot hold the switch of an account.",
+    "reason": "An account id belongs to one machine. Accepted with the prototype (SP-Q402)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-278",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "An email is plain text in the row \"Status\" and in the row \"Account\". t3code hides it until a click.",
+    "reason": "SP-D12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-279",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The name of an account is \"{Harness} · {label}\". t3code shows the label only.",
+    "reason": "The example in HA-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-280",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dialog has no field \"Instance ID\". The id comes from the Harness and the label.",
+    "reason": "HA-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-281",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A new account gets the default label \"Account {n}\". t3code uses the name of the driver.",
+    "reason": "The name of the driver gives \"Claude · Claude\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-282",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The status words are \"Signed out\" and \"Not installed\". t3code says \"Not authenticated\" and \"Not found\".",
+    "reason": "HA-15",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-283",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Provider default\" is \"Harness default\". \"Sign in on {environment}.\" is \"Sign in.\". The sign-out confirm has no \"on {environment}\". The dialog description is \"Add an account of a Harness.\".",
+    "reason": "Cogwork has one machine; \"provider\" is not a Cogwork word",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-284",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Cursor switch is on by default. In t3code it is off.",
+    "reason": "Accepted with the prototype (SP-Q403)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-285",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Cursor key is a field of the account and a secret in the Credential store. It is not the variable `CURSOR_API_KEY`. The row \"Cursor account\" has new words.",
+    "reason": "HA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-286",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Cursor account has no version, no row \"Runtime\", no update and no section \"Runtime\".",
+    "reason": "Cogwork uses the Cursor SDK, not a CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-287",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "For Cursor, the step \"Config\" of the dialog is the API key, and \"Add account\" with no key goes to the sign-in step. In t3code the step says \"This driver has no required configuration.\".",
+    "reason": "HA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-288",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dialog does not ask for a folder. The folder field of an account that is not the first shows the folder of Cogwork as the placeholder. No field \"Shadow home path\".",
+    "reason": "HA-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-289",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "New line \"Sign-in expires on {date}\" in the list and in \"Status\", with \"Sign in again\".",
+    "reason": "HA-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-290",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "New usage line in the list and new row \"Usage\" in the editor.",
+    "reason": "HA-18",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-291",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Usage access\" for Claude has no words about reset credits.",
+    "reason": "US-06 is Later",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-292",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Launch arguments\" for Claude has no placeholder. t3code shows \"e.g. --chrome\".",
+    "reason": "PS-10b is Later",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-293",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Compact idle threads\" has no option \"Before the cache expires (beta)\", and the two descriptions do not name the cache. The account description says \"Harnesses > Advanced\".",
+    "reason": "R3: beta is Later",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-294",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Harness update checks\" is on this page, in \"Advanced\". In t3code \"Provider update checks\" is on the page Maintenance.",
+    "reason": "The page Maintenance (ST-15) is Later; PS-07 is In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-295",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Advanced\" has no row \"Health check interval\".",
+    "reason": "HA-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-296",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The confirm of a delete, a reset and a sign-out is a dialog of the app. t3code uses a native confirm.",
+    "reason": "One look for each confirm in Cogwork",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-297",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section \"Models\" has no intro text on the selected environment.",
+    "reason": "Remote is Out",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-298",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The step header of the dialog does not show in the sign-in step, and a done step shows no summary text.",
+    "reason": "The account exists at that step",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-HA-299",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page takes the full window and has no header bar.",
+    "reason": "SP-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "LJ-01",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The instance of a live run keeps the empty home. It does not get the home of the person.",
+    "reason": "_Fix the grant._ The fake GitHub is a rule in the `.gitconfig` of the instance home. With the home of the person, a `git push` of the agent goes to the real `github.com` with the credentials of the person [S]. The agent also gets no MCP server and no hook of the person, as TS-27 wants for a case.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-02",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sign-in reaches the instance as a link to the entry that holds it, not as a copy. No code of the command reads a credential of a Harness.",
+    "reason": "The CLI renews the sign-in in its own place. Codex follows a link and replaces the target [S]. A copy leaves the person with a sign-in that the vendor replaced. Agrees with HA-08.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "LJ-03",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The table of the Harnesses is data in `src/live-harness.mjs`: the CLI, the entries of the sign-in, the hosts of the model. It holds only what ran, so it is for macOS only.",
+    "reason": "_Data over code._ The evidence rule of the map.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "LJ-04",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`claude-ramp-router` is a Harness of the command, because it is a Harness of the app. Its key comes from `RAMP_ROUTER_API_KEY`, or from the Credential store of the person.",
+    "reason": "TS-26: until 2027-01-01, a live run of Claude Code uses Ramp Router. An agent starts a live run by itself (TS-25), so it cannot depend on a variable that a person sets.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-05",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The proxy of the instance lets only the hosts of the model through. Each other host stays refused.",
+    "reason": "The agent has a shell. The fake GitHub holds only when the real one is not in reach.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-06",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Only `playwright.live.config.mjs` gives a Scenario a real Harness, and only the command uses that file. The command and the file stop when `CI` is set.",
+    "reason": "_Enforce at the mechanism._ `pnpm scenarios`, `pnpm scenarios:prove` and CI have no path to a model call (DC-11). An environment variable alone does not start a live run.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "LJ-07",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The result is `packages/scenarios/.live/<name>/<harness>/result.json`: the journey (the Scenario file), the Harness, the version of the CLI, the commit, `uncommittedChanges`, the date, the status, the reason, the pictures. Exit 0 is passed, 1 is failed, 2 is not run, 3 is \"did not start\".",
+    "reason": "The CLI of a person changes outside the repository, so the version is part of the proof (TS-31). A result on a checkout with a change proves nothing about the commit.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-08",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Not run\" is: no CLI, no sign-in, no key, or a usage limit. The command starts no sign-in.",
+    "reason": "The rule of the ticket. A journey that fails because the person is signed out is not a failure of Cogwork.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-09",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The command finds a usage limit from the text of the CLI in the files of the failed run. The text is known for Claude Code only.",
+    "reason": "The app has no state for a usage limit. When it has the Usage state of ADR 0069, the command reads that state, and this search goes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  },
+  {
+    "id": "LJ-10",
+    "ticket": 1772,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A failed live run keeps a copy of the Control store, and no other file of the Data folder.",
+    "reason": "The events of the Run say why a real Harness stopped. A crash dump of the app holds its environment, and that held the Router key [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
+    "proof": "module-test"
+  }
+]

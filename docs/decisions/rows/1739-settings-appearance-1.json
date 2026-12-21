@@ -1,0 +1,377 @@
+[
+  {
+    "id": "SP-AP-1",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading, for screen readers only\n\"Colors & themes\"\nAn `h2` that does not show. The section has no card. It has two blocks, each with a heading that shows. The settings search can jump to the section, to \"Color scheme\" and to \"Themes\": the target gets the focus and the pulse of SP-FR-61, with round corners (xl).",
+    "reason": "`AP:160` (`P:page-appearance-themes.tsx`) | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-2",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Block heading\n\"Color scheme\"\nAn `h3`, 16px semibold. Search words of the block: \"appearance light dark system mode\".",
+    "reason": "`TS:879` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-3",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Group of three tiles, below the heading\nAria label of the group: \"Appearance mode\"\nA grid of three columns of equal width, gap 12px, full width of the page column. One tile is always selected. Default: \"System\".",
+    "reason": "`TS:716-754` (`P:page-appearance-themes.tsx` `ModeTiles`) | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-4",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tile \"System\"\nLabel: \"System\". Aria label: \"Follow the system appearance\"\nA button with `aria-pressed`. A click selects it. The drawing shows the light colors on the left half and the dark colors on the right half, with a gap of 2px in the centre.",
+    "reason": "`TS:716`, `settings/ThemeWireframe.tsx` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-5",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tile \"Light\"\nLabel: \"Light\". Aria label: \"Use light mode\"\nAs SP-AP-4. The drawing shows the light colors.",
+    "reason": "`TS:716` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-6",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tile \"Dark\"\nLabel: \"Dark\". Aria label: \"Use dark mode\"\nAs SP-AP-4. The drawing shows the dark colors.",
+    "reason": "`TS:716` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-7",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "States of a tile\nNot selected: a border, a faint card background, a muted label. Hover: a faint accent background. Selected: a ring of 2px in the ring color inside the tile, an accent background, the label in the text color. Keyboard focus: an outline of 2px inside the tile. The label is 12px medium, in the centre, below the drawing. The tile has round corners (xl) and 8px of padding.",
+    "reason": "`TS:716-754` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AP-8",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drawing in a tile\nnone (hidden from screen readers)\n140px high (8.75rem), full width of the tile, round corners. It is a small picture of the app: a sidebar (22% of the width) with four items, one message bubble, two lines of text, a composer with a round send button, and a floating card with three status lines (green, the action color of the theme, amber). The light part uses the light colors of the light theme owner. The dark part uses the dark colors of the dark theme owner. Thus a click on a theme card changes the tiles at once.",
+    "reason": "`settings/ThemeWireframe.tsx` (`P:page-appearance-themes.tsx` `ThemeWireframePane`) | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-9",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Block heading\n\"Themes\"\nAn `h3`, 16px semibold, with 20px of space above. The two buttons SP-AP-10 and SP-AP-11 are on the same line, at the right. On a narrow window the buttons wrap below. Search words of the block: \"appearance colors palette custom import\".",
+    "reason": "`TS:883` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-10",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Create theme\"\n\"Create theme\" (brush icon before the text)\nOutline button, size `xs`. A click opens the dialog SP-AP-23.",
+    "reason": "`TS:886`, `settings/ThemeEditorPanel.tsx` | S: the build must make the theme editor. | Serves: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-11",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Add theme\"\n\"Add theme\" (plus icon before the text)\nOutline button, size `xs`. A click opens the dialog SP-AP-24.",
+    "reason": "`TS:901`, `settings/ThemeImportDialog.tsx:209` | S: the build must make the theme import. | Serves: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-12",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Grid of theme cards\nNames of the six cards, in this sequence: \"Cogwork\", \"T3 Chat\", \"Grove\", \"Ocean\", \"Ember\", \"Iris\"\nThe columns fill the width. Each column is 16rem wide or more, and the columns have equal width. Gap 8px. \"Cogwork\" is the standard theme and is always the first card. The other five are the built-in themes of t3code, with the colors of t3code. The colors of each card are in `P:page-appearance-theme-data.ts`.",
+    "reason": "`TS:58-64`, `TS:770-875`, `settings/ThemePreviewCircles.tsx:59` (`P:page-appearance-theme-data.ts`) | W | Serves: ST-06, ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-13",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Theme card\nA box with a border, round corners (xl) and a faint card background. Top: the two circles in the centre. Bottom: the name at the left, the button \"Duplicate\" at the right. The pointer is a hand on the full card. Hover: a faint accent background.",
+    "reason": "`TS:105` (`P:page-appearance-themes.tsx` `ThemeLibraryCard`) | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-14",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Click on a theme card (not on a circle or a button)\nThe theme becomes the owner of light mode and of dark mode. The two circles of the card show as selected. The circles of each other card show as not selected. The card is a `div` with a click handler: the keyboard reaches the same action with the name button SP-AP-21.",
+    "reason": "`TS:105` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-15",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of a theme card\n\"Use for both light and dark\"\nShows above the card on hover of the card.",
+    "reason": "`TS:450` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-1-to-sp-ap-15.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-16",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Light circle of a theme card (the left one)\nAria label: \"Use {theme name} light mode\"\nA round button of 68px with a color circle of 56px in it. `aria-pressed` is true when the theme is the owner of light mode. A click makes the theme the owner of light mode only. The owner of dark mode does not change. The click does not also do the card action. Hover: the button grows to 105% (not when it is selected). Keyboard focus: an outline of 2px.",
+    "reason": "`settings/ThemePreviewCircles.tsx:152` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-17",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dark circle of a theme card (the right one)\nAria label: \"Use {theme name} dark mode\"\nAs SP-AP-16, for dark mode.",
+    "reason": "`settings/ThemePreviewCircles.tsx:152` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-18",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltips of the two circles\n\"Use for light mode only\", \"Use for dark mode only\"\nShow above the circle on hover and on keyboard focus.",
+    "reason": "`TS:452-453` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-19",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Selected mark on a circle\nA ring of 2px in the ring color inside the round button, and a small round badge (20px, with a border and a shadow) at the bottom right. The badge shows a sun icon on the light circle and a moon icon on the dark circle. With the start values, the two circles of \"Cogwork\" have the mark.",
+    "reason": "`settings/ThemePreviewCircles.tsx` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-AP-20",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Drawing of a circle\nnone (hidden from screen readers)\nA soft mix of three colors of the theme for that mode: the canvas color as the base, a spot of the accent color, and a spot of the action color, with a blur. A border of 2px in the background color and a thin edge shadow. The places of the spots are different for light and dark. The exact values are in `themePreviewRenderSpecs` of `P:page-appearance-theme-data.ts`.",
+    "reason": "`settings/ThemePreviewCircles.tsx` (`P:page-appearance-themes.tsx` `ThemePreviewCircle`) | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-21",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Name of a theme card\nThe theme name. Aria label: \"Use {theme name} theme\"\nA text button, 14px medium, one line with truncation. A click does the card action SP-AP-14. Keyboard focus: a ring.",
+    "reason": "`TS:105` | W | Serves: ST-06",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-22",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Button \"Duplicate\" of a theme card\nAria label: \"Duplicate {theme name}\". Tooltip: \"Duplicate theme\"\nA ghost icon button, size `icon-xs`, with a copy icon. A click opens the dialog SP-AP-23, and does not select the theme.",
+    "reason": "`TS:355` | S: the build must make a copy of the theme with the name \"{theme name} copy\" and open it in the editor. | Serves: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-23",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog \"Create theme\"\nTitle: \"Create theme\". Text: \"The theme editor is not in this prototype.\"\nA dialog with a close button. It has no other control. Escape and a click outside close it. The buttons \"Duplicate\" open this same dialog, with the same title. The build list is SP-AP-198 to SP-AP-214.",
+    "reason": "`settings/ThemeEditorPanel.tsx:1239` | S | Serves: ST-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-24",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Dialog \"Add a theme\"\nTitle: \"Add a theme\". Text: \"The theme import is not in this prototype.\"\nA dialog with a close button. It has no other control. Escape and a click outside close it. The build list is SP-AP-215 to SP-AP-225.",
+    "reason": "`settings/ThemeImportDialog.tsx:209` | S | Serves: ST-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-themes-sp-ap-16-to-sp-ap-24.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-25",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Section heading\n\"Interface\"\nNo description. No action.",
+    "reason": "`AP:178` | W | Serves: ST-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

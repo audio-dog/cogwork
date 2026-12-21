@@ -1,0 +1,68 @@
+[
+  {
+    "id": "OS-01",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A build ticket for the AFK system requires the generated test of NW-60 to pass, in addition to its Scenario. The test is written with `it.effect.prop`.",
+    "reason": "It found the three old bugs, it needs no new dependency, and one run takes 4 seconds [R]. A Scenario does not find a sequence that no person wrote down.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": "module-test"
+  },
+  {
+    "id": "OS-02",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Each known bad sequence is also a fixed case of that test.",
+    "reason": "With 25 runs, random generation reached 3 of the 7 states that the rules need. With 1,000 runs it did not reach the Park after three failed Runs [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": "module-test"
+  },
+  {
+    "id": "OS-03",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "TanStack Oracles is permitted, and not required, for one kind of code: a module that holds state across a sequence of operations and guards an invariant of the retention bar (scheduling, claiming, recovery, idempotency).",
+    "reason": "Its gap check found a test gap in the Scheduler that the present tests do not find [R]. The two laws of this spike killed 157 of 432 injected faults, and the present tests killed 318 [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": {
+      "none": "a permission, nothing to build"
+    }
+  },
+  {
+    "id": "OS-04",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The gap check is a tool that an agent runs when it writes or changes such a test. It is not in the check of each pull request.",
+    "reason": "One gap check of four files takes 4 minutes on 18 cores [R]. The package is at 0.0.7, it is 13 days old, and it released 5 versions in 8 days [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": {
+      "none": "a process rule, nothing to build"
+    }
+  },
+  {
+    "id": "OS-05",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A build ticket for the chat requires only its Scenario, until the conversation model exists in code.",
+    "reason": "The target of this spike was the nearest code on `main`. The chat has no state on `main` that a generated test can drive [I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": {
+      "none": "a rule of which proof a ticket needs"
+    }
+  },
+  {
+    "id": "OS-06",
+    "ticket": 1694,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The rules and the fake provider are in files that import no test tool, so the two tools use them.",
+    "reason": "NW-62. On this branch the harness and the rules are 661 lines, the oracle files are 438, and the `it.effect.prop` files are 89 [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"],
+    "proof": "structure-check"
+  }
+]

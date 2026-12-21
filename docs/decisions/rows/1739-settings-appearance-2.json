@@ -1,0 +1,422 @@
+[
+  {
+    "id": "SP-AP-26",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Contrast\"\nTitle: \"Contrast\". Description: \"Adjust the contrast of colors and borders across the interface.\"\nA row with the slider SP-AP-27 and the value box SP-AP-28. Search words: \"colors borders interface\".",
+    "reason": "`AP:179` | W | Serves: ST-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-27",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Slider of \"Contrast\"\nAria label: \"Contrast\"\nThe Slider of `@cogwork/ui` (SP-D13). Minimum 50, maximum 200, step 5. It writes the value on each change while the person drags. The control (value box and slider) is 13rem wide, and takes the full width on a narrow window. Look of the part: a track 4px high in the muted color, the filled part in the primary color, a round white thumb of 12px that shows a ring on hover, on focus and while pressed. The keyboard (arrow keys, Home, End) moves the thumb as the Slider part defines.",
+    "reason": "`AP:218` (`SliderControl`, `PercentSliderRow`; `packages/ui/src/components/slider.tsx`) | W | Serves: ST-26, SP-D13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-28",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Value box of \"Contrast\", at the left of the slider\n\"{value}%\", for example \"100%\"\nAn `output` element that is linked to the slider. Not a field: the person cannot type in it. Muted background, round corners, monospace font, 12px medium, numbers of equal width, text in the centre, minimum width 3rem. It changes while the person drags.",
+    "reason": "`AP:179` | W | Serves: ST-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-29",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Glass opacity\"\nTitle: \"Glass opacity\". Description: \"Higher values make menus, dialogs, and the composer more solid.\"\nA row with the slider SP-AP-30 and the value box SP-AP-31. Search words: \"transparent transparency solid menus dialogs composer\".",
+    "reason": "`AP:227` | W | Serves: ST-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-30",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Slider of \"Glass opacity\"\nAria label: \"Glass opacity\"\nAs SP-AP-27. Minimum 40, maximum 100, step 5.",
+    "reason": "`AP:264` | W | Serves: ST-26, SP-D13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-31",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Value box of \"Glass opacity\"\n\"{value}%\", for example \"80%\"\nAs SP-AP-28.",
+    "reason": "`AP:227` | W | Serves: ST-26",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "SP-AP-32",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Chat width\" with a select\nTitle: \"Chat width\". Description: \"Set how wide messages and the composer can grow on large screens.\" Items of the list: \"Comfortable (default)\", \"Wide\", \"Full\". The closed select shows the label without \"(default)\": \"Comfortable\", \"Wide\", \"Full\". Aria label: \"Chat width\"\nDefault \"Comfortable\". Trigger width 10rem (full width on a narrow window). The list marks the default item with the words \" (default)\". Search words: \"wide full width column layout messages composer monitor\".",
+    "reason": "`AP:273` (`DefaultMarkedSelect`) | W | Serves: TL-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-33",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"HTML preview width\" with a select\nTitle: \"HTML preview width\". Description: \"Let HTML previews in a chat grow wider than its messages, which stay centered.\" Items: \"Match chat (default)\", \"Wide\", \"Full\". Closed: \"Match chat\", \"Wide\", \"Full\". Aria label: \"HTML preview width\"\nDefault \"Match chat\". As SP-AP-32. Search words: \"wide full width inline page render chart dashboard artifact centered\".",
+    "reason": "`AP:305` | W | Serves: ST-26, BR-22",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-34",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Thread details\"\nTitle: \"Thread details\". Description: \"Choose what the thread details card shows. On the card, right-click for this list or drag an item to move it.\"\nA row with the menu button SP-AP-35. The settings search finds it by the title and by the search words \"customize show hide panel card worktree editor scripts branch pull request git changes servers automations lineage usage limits 5 hour weekly quota tokens context window\".",
+    "reason": "`settings/ThreadDetailsItemsRow.tsx:26` (`ThreadDetailsItemsRow`) | W | Serves: ST-11, TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-35",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu button of \"Thread details\"\n\"{n} of 14 on\". At the start: \"11 of 14 on\". Aria label: \"Thread details: {n} of 14 on\"\nOutline button, size `sm`, 10rem wide (full width on a narrow window), the text at the left and a chevron-down icon at the right. A click opens the menu. The number changes with each check.",
+    "reason": "`settings/ThreadDetailsItemsRow.tsx:26` | W | Serves: ST-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-25-to-sp-ap-35.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-36",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu heading\n\"Show in thread details\"\nThe menu aligns with the end of the button. Its minimum width is the width of the button. The heading and the 14 items are in one `DropdownMenuGroup` (SP-D5).",
+    "reason": "`chat/ThreadDetailsItemsMenu.tsx` | W | Serves: ST-11, SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-37",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 1\n\"Worktree\"\nDefault on. A click turns the item on or off, and the check mark shows the state.",
+    "reason": "`chat/threadDetailsItems.ts:6-38` | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-38",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 2\n\"Open in editor\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-39",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 3\n\"Project scripts\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-40",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 4\n\"Branch and pull request\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-41",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 5\n\"Git actions\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-42",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 6\n\"Repositories\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-43",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 7\n\"Changes\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-44",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 8\n\"Servers\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-45",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 9\n\"Automations\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-46",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 10\n\"Lineage\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-47",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 11\n\"Side chats\"\nDefault on.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-48",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 12\n\"Agent tasks\"\nDefault off.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-49",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 13\n\"Usage limits\"\nDefault off.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-50",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Check item 14\n\"Context window\"\nDefault off.",
+    "reason": "same | W | Serves: TH-24",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-AP-51",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Menu item, below a separator line\n\"Reset to default\"\nDisabled when each item is at its default. A click puts each item at its default.",
+    "reason": "`chat/ThreadDetailsItemsMenu.tsx:43` | W | Serves: ST-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-52",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Reset button of the row \"Thread details\"\nTooltip: \"Reset to default\". Aria label: \"Reset thread details to default\"\nShows after the row title when one item or more is not at its default. Same effect as SP-AP-51.",
+    "reason": "`settings/ThreadDetailsItemsRow.tsx` | W | Serves: ST-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-AP-53",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Row \"Sidebar thread rows\"\nTitle: \"Sidebar thread rows\". Description: \"Choose what sidebar thread cards show, and where.\"\nA row with the button SP-AP-54. The settings search finds it by the title and by the search words \"customize layout sidebar thread row card line branch worktree project pull request issues terminals agents hide move\".",
+    "reason": "`settings/SidebarRowLayoutRow.tsx:120` (`P:page-appearance-sidebar-rows.tsx`) | W | Serves: TH-40",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-interface-sp-ap-36-to-sp-ap-56.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  }
+]

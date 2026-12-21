@@ -1,0 +1,195 @@
+[
+  {
+    "id": "RD-1243",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-catalog.ts` | 56 | Reworked | `workflows` | TO-02, WM-23, WM-28 | Becomes the Trigger catalog. The action rows and the list of instruction packages go.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1244",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`issue-workflow-catalog.ts` | 370 | Reworked | `workflows` | WM-08, WM-01, TO-02 | The coding pipeline becomes three documents: Triage, Implement, Follow-up. Granola to Issue stays. The two staleness sweep templates go.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1245",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stacked-implement-template.ts` | 61 | Reworked | `workflows` | WM-08, SP-06 | Becomes a Workflow document. The Operation, the command rules and the Output action go.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1246",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stacked-follow-up-template.ts` | 90 | Reworked | `workflows` | WM-08, SP-06 | Becomes a Workflow document. The Operation, the command rules and the Output action go.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1247",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stacked-command-rules.ts` | 66 | Deleted | — | SP-06, SP-A6 | Nothing replaces it. The rules of ADR 0045 stay as text in the templates.",
+    "reason": "`workflows`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1248",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`pull-request-publication.ts` | 369 | Reworked | `stacks` | DL-12, DL-11, TO-32 | The publish procedure stays. It writes the new stack record. The origin with a write key goes.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1249",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`pull-request-publication-failure.ts` | 64 | Kept | `stacks` | TO-11 (inferred) | The failed step of a publication, as data.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1250",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`pull-request-publication-stack.ts` | 122 | Reworked | `stacks` | SP-19, DL-11, TO-32 | The checks on the connected account stay. `withWriteKey` goes.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1251",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`publish-pull-request-tool.ts` | 19 | Deleted | — | TO-21 | The description text moves to `cogwork-tools`. The publish procedure stays in `stacks`.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1252",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`restack-pull-request-tool.ts` | 176 | Reworked | `stacks` | TO-11, TO-21, GC-25 | `restack` stays and takes a Branch lease. The TanStack wrapper goes.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1253",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stack-state-tool.ts` | 109 | Reworked | `stacks` | TO-11, TO-21, GC-74 | `read` stays and reads a list of pull requests. The TanStack wrapper goes.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1254",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stack-selection.ts` | 129 | Kept | `stacks` | TO-11 (inferred) | The rule that selects the stack of a Work item.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1255",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`tracker-trigger-source-stack.ts` | 50 | Kept | `stacks` | CS-11 | The stack selection from the blockers of a Work item. The tracker Trigger source imports it also.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1256",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-artifact-store.ts` | 157 | Reworked | `stacks` | DL-11, WM-39, TO-02 | Becomes the store of the stack record, with its own table. The origin read and the lineage read go.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1257",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-push.ts` | 49 | Reworked | `stacks` | DL-12 | `pushBranchIfAhead` stays for `publish-pull-request`. It takes a Repository, not a Workspace.",
+    "reason": "`stacks`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1258",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`start-over.ts` | 249 | Reworked | `start-over` | DL-06, GC-74 | A full reset of one Work item. After a preview that names each thing: it stops each active Run; in each Repository it closes the pull request of the branch and deletes the local and the remote branch; it removes the worktree folder; it deletes the threads of those Runs; each module that holds knowledge of the item drops it. It is the one command that deletes a branch.",
+    "reason": "`start-over`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
+    ],
+    "proof": "structure-check"
+  }
+]

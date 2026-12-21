@@ -1,0 +1,123 @@
+[
+  {
+    "id": "SK-01",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Each Harness has a native option** (the table above). Each one leaves the skills of the person in place, and each one takes an absolute folder path.",
+    "reason": "[R]; Cursor to the request only Change (2026-12-18): The native option loaded the Skill on each one: Claude Code 4 of 4 turns, Cursor 8 of 8, Codex 5 of 7",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-02",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**One folder can serve the three adapters.** The folder holds `.claude-plugin/plugin.json` with `{ \"name\": \"cogwork\", \"skills\": \"./.agents/skills\" }`, and `.agents/skills/<name>/SKILL.md`. Claude Code gets the folder as a plugin. Codex gets `<folder>/.agents/skills` as an extra root. Cursor gets the folder in `dirs`. Claude Code and Codex then list the same name, `cogwork:<name>`. **SK-02 is proven with a turn on each Harness.** Codex takes the input item `{ type: \"skill\" }` with the name `cogwork:<name>`.",
+    "reason": "[R] listing, Claude Code and Codex; Cursor [R] for the layout, [I] with the manifest",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-03",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Codex reads the Plugin manifest of a folder above the extra root** and gives the Skill the prefix. With no manifest, the name has no prefix, and a skill of the person with the same name gives two entries that differ only in the path.",
+    "reason": "[R] listing; [S]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-04",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "chat",
+    "words": "**The menus have a different source on each Harness.** Claude Code: `initializationResult().commands` and `reloadSkills().skills`, before the first turn, with no model call. Codex: `skills/list`. Cursor: the SDK has no call that lists skills or commands, so a client must read the skill folders itself. t3code reads the folders itself on Cursor and on Claude Code.",
+    "reason": "[R] Claude Code, Codex; [S, D] Cursor",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-05",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The scope of the option differs.** Claude Code: one `query` call. Codex: one app-server process, for each thread and each working folder of it; each call replaces the full list; a process that only lists needs the call too. Cursor: one agent, and the folder becomes a second workspace folder that the model sees.",
+    "reason": "[R]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-06",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Load with no help: Claude Code 4 of 4, Cursor 8 of 8, Codex 5 of 7. From version 0.176.0 the model gets the name and a path alias of each skill, not the description, and a cheap model made a wrong path 2 times. The name of the Skill in the MCP `instructions`, or one line in the developer instructions, made it 1 of 1. Codex made a wrong path one more time, and recovered",
+    "reason": "[R], small numbers. Change (2026-12-18): The line of SK-06 for Codex stays useful",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-07",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A person who selects the Skill does not depend on the model.** Claude Code: the message `/cogwork:<name>` loads it. Codex: an input item `{ type: \"skill\", name, path }` puts the text in the turn; the path must be one that `skills/list` gave, or Codex drops the item with no error. Cursor: `/<name>` in a message is text for the model. The Cursor adapter sends `/<name>`, as t3code does. For a Skill that the model must not choose by itself, it adds the text of the `SKILL.md` to the message",
+    "reason": "[R]. Change (2026-12-18): Cursor: `/<name>` in a message is text for the model. It loaded a Skill in 1 of 1 turn. It does not load a Skill that has `disable-model-invocation`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-08",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**A Cogwork Tool and a line with the path are the second path.** The two load the Skill on Claude Code and Codex, and they write nothing. The Skill is then in no list, so Cogwork must fill the menus itself. A read of a file outside the working folder made a permission request on Claude Code.",
+    "reason": "[R]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-09",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**What a Harness writes.** Claude Code: `pluginUsage[\"cogwork@inline\"]` and `skillUsage[\"cogwork:<name>\"]` in `~/.claude.json`, and sometimes a backup copy of that file. Codex: only its logs and state; `~/.codex/config.toml` did not change. Cursor: nothing with the sources `[]`, `\"project\"` and `\"user\"`; the sources `\"team\"` and `\"plugins\"` make the SDK write in `~/.cursor`. The maintainer answered \"Acceptable\". So the `plugins` option is the path for Claude Code, and decision 1 of \"Decisions that this research does not make\" is closed.",
+    "reason": "[R] Change (2026-12-17): `~/.claude.json` is a state file of the Harness, and the person did not write it. Claude Code writes it in each run, for the plugins of the person too (ran).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822533806"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  }
+]

@@ -1,0 +1,543 @@
+[
+  {
+    "id": "AU-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Workflows with agent steps, code steps, questions",
+    "reason": "Change (2026-12-15): A list of steps in one Workflow is a later feature.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CM-01", "TO-07", "WM-01", "WM-02"]
+  },
+  {
+    "id": "AU-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Workflows page with a \"Needs you\" queue",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["WM-51", "WM-55", "WM-A9"]
+  },
+  {
+    "id": "AU-07a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Triggers: interval, time of day, new issue, new pull request",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["WM-32"]
+  },
+  {
+    "id": "AU-07b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Trigger: webhook",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Workflow commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["WM-70"]
+  },
+  {
+    "id": "AU-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Cogwork as an MCP server for outside agents",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Events for bots",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Setup dialog for another app",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Thread commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CS-06"]
+  },
+  {
+    "id": "AU-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Daemon and Project commands in the CLI",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CS-06"]
+  },
+  {
+    "id": "AU-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Tools that control the app (T)",
+    "reason": "The Tool rule",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["TO-01", "TO-03", "TO-09", "TO-11", "WM-35", "FS-R2"]
+  },
+  {
+    "id": "AU-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "An agent drafts a bug report (+)",
+    "reason": "For Cogwork, not for t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["FS-A5"]
+  },
+  {
+    "id": "AU-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Daemon with no window; keep awake (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["CS-06"]
+  },
+  {
+    "id": "AU-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Structured output from a thread (N) (T)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-05", "TO-08", "TO-11"]
+  },
+  {
+    "id": "AU-20",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Force stop from an outside client (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-21",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Other CLI commands (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "AU-22",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "afk",
+    "words": "Days that Cogwork keeps the conversation of the thread of a Run (S) (+)",
+    "reason": "SS-02, SET-22 of #1709. For the machine only. The default is 30, and \"never\" is a value",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-22", "SS-02"]
+  },
+  {
+    "id": "ST-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Settings with search",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-09", "UP-10"]
+  },
+  {
+    "id": "ST-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Device settings and server settings",
+    "reason": "One machine",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "ST-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Keybindings page",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-11", "SET-12"]
+  },
+  {
+    "id": "ST-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Command palette",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-11"]
+  },
+  {
+    "id": "ST-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Keyboard focus",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "ST-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Themes and appearance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-23"]
+  },
+  {
+    "id": "ST-07",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom theme editor",
+    "reason": "Changed to In. A UI rework is in scope",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["ST-08"]
+  },
+  {
+    "id": "ST-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Themes from the daemon; the agent restyles the app (T)",
+    "reason": "Changed to In",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-23", "TO-11"]
+  },
+  {
+    "id": "ST-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Fonts (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01"]
+  },
+  {
+    "id": "ST-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Languages",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-11",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Display options (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01"]
+  },
+  {
+    "id": "ST-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Chat options (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["SET-01"]
+  },
+  {
+    "id": "ST-13",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Managed policy",
+    "reason": "Multi-user",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": []
+  },
+  {
+    "id": "ST-14a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Update button for the Harness CLIs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": []
+  },
+  {
+    "id": "ST-14b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Update of the desktop app; tracks; release notes",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-15",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Maintenance",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-16",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Diagnostics",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-17",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Telemetry and agent feedback",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  },
+  {
+    "id": "ST-18",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Quit and close behaviour",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
+  }
+]

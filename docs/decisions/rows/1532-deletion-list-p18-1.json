@@ -1,0 +1,542 @@
+[
+  {
+    "id": "RD-1801",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`time.ts` | 8 | Deleted | — | CS-10 (inferred) | `isoMillis` moves into `request-budget` and `day` into `scheduler`. A module has no file of mixed helpers.",
+    "reason": "Shared utilities",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1802",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`json-event-stream.ts` | 119 | Kept | `mcp` | CS-12 (inferred) | Two vendor modules and the MCP server check read a reply stream with it.",
+    "reason": "Shared utilities",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1803",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`cooldown.ts` | 96 | Deleted | — | DL-16 | Nothing replaces it. It has no production importer.",
+    "reason": "Shared utilities",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1804",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/engine-test-layer.ts` | 57 | Reworked | `testing` | SS-58 (inferred) | The Run ledger, Run recorder and Session store layers go.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1805",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/git-invocation-counting.ts` | 103 | Reworked | `testing` | SP-06, GC-15 (inferred) | It counts the `Git` calls. The calls that go leave the counter.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1806",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/harness-probe-layer.ts` | 37 | Reworked | `testing` | DL-08 (inferred) | The Context assembler double goes.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1807",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/log-probe.ts` | 36 | Kept | `testing` | CS-11 | A log probe.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1808",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/provider-request-counting.ts` | 18 | Kept | `testing` | CS-11 | A fetch double that counts requests.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1809",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/request-caller.ts` | 5 | Kept | `testing` | CS-11 | The `run-critical` caller for a test.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1810",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/scripted-adapter.ts` | 91 | Deleted | — | DL-01, TO-04 (inferred) | Only tests of the provider runner, the external Harness runtime and the subagent runner import it.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1811",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`testing/temporary-control-store.ts` | 18 | Kept | `testing` | CS-11 | A Control store in a temporary folder.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1812",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`scripted-source.ts` | 44 | Kept | `testing` | CS-11 | A scripted Trigger source. Only a fixtures file and tests use it.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1813",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-composition-slack-review-fixtures.ts` | 328 | Deleted | — | DL-07, WM-08 | A fixtures file with a verdict that is different from `daemon.ts`. The Slack review template goes.",
+    "reason": "`testing`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1814",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`index.ts` | 58 | Reworked | package entry | CS-24 | It stays at `src/index.ts` and exports only what a host needs.",
+    "reason": "The package entry",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1815",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`catalog.json` | Nothing. | The six entries (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1816",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/github/` | The `tools.read` list of 26 names in `mcp/github.json` (AM-01). | The MCP server with its `secret`, and the skill `github-review` (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1817",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/linear/` | The `tools.read` list of 35 names (AM-01). The `rules` contribution `rules/linear-issues.md` (DL-08). | The MCP server with its `secret`, and the Linear Connection (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1818",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/granola/` | The `tools.read` list of 10 names (AM-01). | The MCP server and the Granola Connection (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1819",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/slack/` | The `tools.read` list of 12 names (AM-01). | The MCP server and the Slack Connection (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1820",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/notion/` | The `tools.read` list of 8 names (AM-01). | The MCP server, its `reads` key and the Notion Connection (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1821",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`bundles/magic-patterns/` | The `tools.read` list of 19 names (AM-01). | The MCP server, its `reads` key and the Magic Patterns Connection (DL-09).",
+    "reason": "`packages/engine/plugins/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1822",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`triage-agent/` | 3 | 494 | The Triage template. | —",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1823",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`implement-agent/` | 2 | 211 | The Implement template. | A, B and C.",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1824",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`follow-up-agent/` | 1 | 148 | The Follow-up template. | A, B and D.",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1825",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stacked-implement-agent/` | 2 | 226 | The Stacked implement template. | A, B and C.",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1826",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`stacked-follow-up-agent/` | 3 | 220 | The Stacked follow-up template. | A, B and D.",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1827",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`shared/` | 2 | 228 | `stack-rules` becomes the stack procedure Skill (TO-11, SP-A6). `test-value` goes into the four templates that use it. | —",
+    "reason": "`packages/engine/operating-instructions/`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1828",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`packages/engine/replay/` | Deleted | DL-14 | The fixture of the Replay runner and its README. Nothing replaces it.",
+    "reason": "Other parts of the package",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1829",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/contracts` | 343 files | Stays | CS-05",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1830",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`effect` | 454 files | Stays | CS-24 (inferred)",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1831",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@effect/sql-sqlite-node` | `control-store.ts`, `daemon-engine.ts` | Stays | SS-11, SS-12",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1832",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`drizzle-kit` | `sqlite-schema.ts`, 1 fixtures file, 1 test, and `drizzle.config.ts` | Stays | SS-12",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1833",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`drizzle-orm` | `control-store-schema.ts` | Stays | SS-12",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1834",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`proper-lockfile` | `control-store-boot.ts`, 1 test | Stays | DF-01 (inferred)",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1835",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@linear/sdk` | 5 files of `linear/` | Stays | CS-11",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1836",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai` | 31 files | The Knip check decides: each importer of today is deleted, loses its TanStack wrapper (TO-21), or moves to `packages/harness`. | TO-12, TO-21, CS-24",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1837",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-harness` | None | Moves to `packages/harness`. No file of the engine imports it today. | CS-01 (inferred)",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1838",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-persistence` | `session-store.ts`, `interrupt-store.ts`, `provider-runner.ts`, 3 test or fixtures files | Stays for the `LogStore` and the `SessionIndexStore` of `thread-store` | SS-10",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1839",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-anthropic` | `provider-adapter.ts` | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1840",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-openai` | `provider-adapter.ts` | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1841",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-gemini` | `provider-adapter.ts` | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1842",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-effect` | None | Goes | DL-01",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1843",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox` | 21 files of the external Harness runtime, `tools/` and the Run plan | Goes | DL-02",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1844",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox-local-process` | 6 files of the external Harness runtime, the provider runner and `tools/` | Goes | DL-02",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1845",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-skills` | `run-plan-skill-source.ts` | Goes | DL-02",
+    "reason": "The `dependencies` of `packages/engine/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "GC-A1",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Each GI, DI and SC feature that this table does not name copies t3code and needs no model decision: the pickers (GI-02, GI-17), init (GI-06), the default branch that stays current (GI-13), open in an editor (GI-15), pull (GI-19), Resolve (GI-22), the fetch interval (GI-25), the diff pane and the file views (DI-01 to DI-07a, DI-11, DI-13 to DI-16), and the pull request status and cards (SC-12, SC-13, SC-18a, SC-20).",
+    "reason": "[I]. R5. The maintainer accepted the table.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": {
+      "none": "accepted inference, no build proof"
+    }
+  },
+  {
+    "id": "GC-A2",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A branch name that a Harness writes after the first message (GC-14) is not a spend \"without a choice\" (R6): the person sent a message to an agent.",
+    "reason": "[I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": {
+      "none": "accepted inference, no build proof"
+    }
+  },
+  {
+    "id": "GC-A3",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "\"Cogwork tells each agent\" (GC-05) is a line in the input of the turn or in the Work context. The form is for the build.",
+    "reason": "[I].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": {
+      "none": "accepted inference, no build proof"
+    }
+  },
+  {
+    "id": "GC-A4",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "The place of an External folder in the layout of a worktree folder (GC-11) comes from `TaskFolders.ts` at the build.",
+    "reason": "Not read.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764"],
+    "proof": {
+      "none": "left to the build"
+    }
+  },
+  {
+    "id": "GC-A5",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "`thread-move` ends the Harness process (GC-21). t3code says \"binding can detach and interrupt the caller\" [S, `WorktreeMcpService.ts`]; after `thread-move`, the Tool call gets an error result (Claude Code) or \"aborted\" (Codex) in the native conversation, and a message makes the agent continue [R].",
+    "reason": "[I]. #1741 runs it. Change (2026-12-17): Inferences that are facts now.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "GC-A6",
+    "ticket": 1530,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A rewind is refused while a turn runs (GC-53). **Cogwork makes the check \"no turn runs\" itself,** in one sequence with the send of a message.",
+    "reason": "[I].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "proof": "module-test"
+  }
+]

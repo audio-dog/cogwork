@@ -1,0 +1,353 @@
+[
+  {
+    "id": "SP-TO-105",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "State \"unsupported\"\n\"Unsupported\", with a dot in the warning colour (8 px) before it. Tooltip: \"Uses SSE, which Cogwork doesn't support.\"\n12 px, muted, in place of the button. It takes the keyboard focus, so the tooltip shows on hover and on focus. The row is dimmed, and its address cell is \"SSE transport\". A person cannot add the server.",
+    "reason": "`settings/ToolsSettingsPanel.tsx:983-995` (`tools-agents.tsx` `UnsupportedState`)\nW (one fixture)\nMS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-106",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"From\" cell\nOne logo (14 px) for each agent that has the server, then a text. The text has one entry for each source, joined with \", \": \"${agent}\" for a server of the person, \"${agent} · ${name of the project folder}\" for a server of one project folder. Such as \"Claude, Codex\" and \"Claude · cogwork\".\n12 px, muted, one line, cut with \"…\". The same entry shows one time. The logos are at 60 % opacity when the state is \"Added\" or \"Unsupported\". The logos are hidden from a screen reader. The cell takes the keyboard focus for its tooltip.",
+    "reason": "`settings/toolsSettings.logic.ts:229-243`; `settings/ToolsSettingsPanel.tsx:967-968` (`tools-model.ts` `formatAgentSourcesCompact`, `tools-agents.tsx`)\nW\nMS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-107",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Tooltip of the \"From\" cell\nOne line for each source: \"${agent} (${file})\", or \"${agent} · ${path of the project folder} (${file})\". Such as \"Claude · ~/sites/cogwork (~/.claude.json)\".\nShows above the cell on hover and on focus. Each source is on its own line. A path in the home folder starts with `~`.",
+    "reason": "`settings/toolsSettings.logic.ts:246-260` (`tools-model.ts` `formatAgentSourcesDetail`)\nW\nMS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-108",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Empty state of the section\nTitle: \"No MCP servers found\". Description: \"None of Claude, Codex or Cursor names one in its config.\"\nShows in the card in place of the table when no config has a server. The filter does not show then. The fixtures do not reach this state.",
+    "reason": "`settings/ToolsSettingsPanel.tsx:859-864` (`tools-agents.tsx`)\nS (no fixture)\nMS-08, R4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-109",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real server list for the machine: the daemon keeps it (t3code: the key `mcpServers` of the settings file), and gives each server that is on to each agent (Claude, Codex, Cursor) of a thread.",
+    "reason": "The list is page state. It is lost when the page closes.\n`settings/ToolsSettingsPanel.tsx`; `packages/contracts/src/settings.ts:1726`; MS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-110",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Secret values (a secret variable, a secret header, a client secret) go to the Credential store, not to a Settings file. The form shows only that a value is saved.",
+    "reason": "The prototype drops the value and keeps a flag.\n`docs/user/tools.md:5-6` of t3code; SE-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-111",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The on and off value of a server as a real setting: a key with the identity of the server (ADR 0062), in the machine Settings file and in the Settings file of a Project, and read from the Project file. The build must name the key.",
+    "reason": "Page state with a chain made by hand (`tools-enabled.tsx`).\nADR 0062 (\"One table of Setting definitions\"); SET-06, MS-02",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-112",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The effect of the on and off value: the agents of a thread get the servers that are on for the Project of the thread. A thread with no Project uses the machine value.",
+    "reason": "No agent in the prototype.\nMS-02; ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-113",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "When a server is removed, its on and off values at each level must go too. In the prototype they stay, so a new server with the same name gets the old values.",
+    "reason": "Page state.\nCogwork (`tools.tsx` `remove`)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-114",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The loading state of the list: a spinner and \"Checking your MCP servers…\".",
+    "reason": "No load step.\n`settings/ToolsSettingsPanel.tsx:208-218`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-115",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The load error state of the list: title \"Couldn't check your MCP servers\", the error text as the description, and the button \"Try again\".",
+    "reason": "No load step.\n`settings/ToolsSettingsPanel.tsx:220-228`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-116",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real state of each URL server (needs a sign-in, needs none, did not answer). It gives the group and the note of the row. In the prototype the state is a fixture, a new server with a manual client is \"needs a sign-in\", and each other new server is \"no sign-in\".",
+    "reason": "No network in the prototype.\n`packages/contracts/src/provider.ts:93-116`; MS-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-117",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real \"Check again\": it reads the state of the server again. While it works, the label is \"Checking…\" and the button does not react.",
+    "reason": "The click always gives \"needs a sign-in\".\n`settings/ToolsSettingsPanel.tsx:498-508`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-118",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "After an edit that changes the URL, the state of the server must be read again. The prototype keeps the old state.",
+    "reason": "Fixture rule.\n`settings/McpServerDialog.tsx:139-145`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-119",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Success toasts: \"Added ${server}\" (add and import), \"Saved ${server}\" (edit), \"Removed ${server}\".",
+    "reason": "The prototype frame has no toast.\n`settings/McpServerDialog.tsx:160-163`; `settings/ToolsSettingsPanel.tsx:453-461`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "a picture compare must agree (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-TO-120",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The save error of the dialog: the error text shows in red above the footer, and the dialog stays open. The submit button is disabled while the save runs.",
+    "reason": "No save step that can fail.\n`settings/McpServerDialog.tsx:154-157`, `:410-414`, `:421`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-121",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The edit dialog when the server goes while the dialog is open (an agent or a file change removed it): the text \"This MCP server no longer exists.\" and a disabled submit button.",
+    "reason": "No second writer in the prototype.\n`settings/McpServerDialog.tsx:117-120`, `:405-409`; MS-10b",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-122",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The busy state of the remove confirmation: \"Remove\" shows a spinner, and the two buttons are disabled while it works. The error toast \"Couldn't remove ${server}\" with the error text.",
+    "reason": "No step that takes time.\n`settings/ToolsSettingsPanel.tsx:624-639`, `:453-461`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-123",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The list and \"Found in your agents\" must update on the open page when an agent adds, changes or removes a server from a thread (MS-10b), or when a Settings file changes.",
+    "reason": "Page state.\nMS-10b, AM-02; ADR 0062",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-124",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real read of the configs of the agents for \"Found in your agents\": Claude (`.claude.json` in `CLAUDE_CONFIG_DIR` or the home folder, with the servers of each project folder), Codex (`config.toml` in `CODEX_HOME` or `~/.codex`, tables `[mcp_servers.<name>]`), Cursor (`mcp.json` in `CURSOR_CONFIG_DIR` or `~/.cursor`). It gives the name, the transport, the variables, the sources and the names of the settings that Cogwork does not keep.",
+    "reason": "Fixture list.\n`apps/server/src/mcp/AgentMcpServers.ts:120-254` of t3code; MS-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-125",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The loading state of \"Found in your agents\": a spinner and \"Reading your agents' configs…\".",
+    "reason": "No load step.\n`settings/ToolsSettingsPanel.tsx:817-827`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-126",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The load error state of \"Found in your agents\": title \"Couldn't read your agents' configs\", the error text, and the button \"Try again\".",
+    "reason": "No load step.\n`settings/ToolsSettingsPanel.tsx:829-837`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-127",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A check that the Cursor Harness of Cogwork reads `~/.cursor/mcp.json`, and that Cursor can use a manual client. The survey did not check the two facts. With the gateway off, t3code says that only Claude and Codex use the client fields.",
+    "reason": "Not a UI fact.\nSurvey (\"Most uncertain proposals\"); `docs/user/tools.md:69-71` of t3code",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-128",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The sign-in notice of an agent in the chat (AQ-09) uses a sign-in dialog and the setting `dismissedMcpSignIns` (\"Don't ask again\"). They are not on this page, and Settings has no control that clears the list. The build of the chat must make them.",
+    "reason": "Not a part of Settings.\n`chat/McpSignInDialog.tsx`, `chat/McpSignInAction.tsx:88-101`; AQ-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-129",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The states SP-TO-108 (no server found) and the import line SP-TO-72 need real data to show. The code has them.",
+    "reason": "No fixture reaches the empty state.\n`settings/ToolsSettingsPanel.tsx:859-864`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-TO-146",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A server that only one Project has. MS-02 is In, and an agent can add a server, or turn one off, for one Project from a thread (MS-10b). The page lists only the servers of the machine. The build must show a Project server in the list when that Project is selected (with a way to see that it is of the Project only), or SP-TO-153 must say that no such server exists.",
+    "reason": "t3code has no UI for it; the prototype has none.\nMS-02, MS-10b; survey (\"An agent can add a server, or switch one off, for one project. The page cannot.\")",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-TO-147",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The server that gives each agent the own Tools of Cogwork (MS-04) is not a row of the list, and a person cannot turn it off, edit it or remove it here. The names `cogwork` and `cogwork-direct` are reserved for it (SP-TO-76).",
+    "reason": "Not a UI row.\nMS-04",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  }
+]

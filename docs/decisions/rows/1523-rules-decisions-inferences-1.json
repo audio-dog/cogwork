@@ -1,0 +1,290 @@
+[
+  {
+    "id": "FS-R1",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**Settings.** When a behaviour is In, its setting is In also, as in t3code. A setting of a Later feature is Later.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a rule for the answers of the feature rows"
+    },
+    "formerId": "R1"
+  },
+  {
+    "id": "FS-R2",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**Tools for the agent.** When a feature for the person is In, the Tool that lets the agent do the same thing is In. **R2 gets a narrower meaning (TO-03).** The agent must be able to do what the person can do. Where a general tool does it (`git`, `gh`, or the MCP server of the vendor), Cogwork adds no Tool. The maintainer decided the test for a Cogwork Tool (TO-01): only Cogwork can do it, only Cogwork knows it, or it is proven hard. An agent cannot turn on an offer of the settings file of a Project (PJ-09, GI-10; AM-07). No Tool changes a Permission mode or the default mode (MO-05, MO-06; AM-03).",
+    "reason": "The chat agent must be able to help a person make a Workflow, so it must be able to control the app. Change (2026-12-14): the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7602704771",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709"
+    ],
+    "proof": "document",
+    "formerId": "R2"
+  },
+  {
+    "id": "FS-R3",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**Labs and beta features of t3code** are Later by default.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a rule for the answers of the feature rows"
+    },
+    "formerId": "R3"
+  },
+  {
+    "id": "FS-R4",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**Harnesses.** Claude, Codex and Cursor. Each other Harness or provider is Later.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a rule for the answers of the feature rows"
+    },
+    "formerId": "R4"
+  },
+  {
+    "id": "FS-R5",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**The UI of t3code is the model.** The maintainer likes its UI decisions. Many features work because of specific UI and interaction details. Cogwork brings those over. The prototype tickets use the t3code UI as the model.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a direction for the UI and the prototype tickets"
+    },
+    "formerId": "R5"
+  },
+  {
+    "id": "FS-R6",
+    "ticket": 1523,
+    "kind": "rule",
+    "system": "shared",
+    "words": "**Spending.** Cogwork does not spend tokens or money without a choice of the person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "a direction that the rows citing R6 apply"
+    },
+    "formerId": "R6"
+  },
+  {
+    "id": "FS-D1",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Project.** Cogwork takes the t3code model. A **Project** is a folder that a person registers. It holds one **Repository**, many, or none. Project replaces the term Workspace.",
+    "reason": "Reason of the maintainer: when Cogwork started, most Harnesses worked on one repository; a folder with several repositories is now the usual model.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "document",
+    "formerId": "D1"
+  },
+  {
+    "id": "FS-D2",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Settings file in the Project folder (PJ-09).** In. Data in the file applies immediately. A value in the app has priority. A command in the file is an offer. A person imports an action of the file, and the import is a copy. A custom worktree command is off until a person turns it on, and it is off again when its text changes.",
+    "reason": "The cost now is lower than the cost later. Change (2026-12-16): The maintainer: copy t3code [S, `ProjectActionsSettings.tsx`, `projectScripts.ts`]. With a link, a pull can turn off the setup action of a Run that has no person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
+    ],
+    "proof": "module-test",
+    "formerId": "D2"
+  },
+  {
+    "id": "FS-D3",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Portable handoff (SH-09).** In. When the Harness of a thread changes, the new session gets a selection of the earlier conversation. Fork and side chat on Cursor use it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "harness-case",
+    "formerId": "D3"
+  },
+  {
+    "id": "FS-D4",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Fallback model (PJ-17).** In, and the maintainer wants it much. A new chat thread uses the fallback model when the default has no usage left and the person chose no model. More than t3code: a thread with a person that stops at a limit offers \"Continue on (fallback model)\". One switch, \"Runs use the fallback model\", off by default: a setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority. With the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread.",
+    "reason": "Change (2026-12-16): t3code has no switch: a workflow step with no model uses the fallback model [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"
+    ],
+    "proof": "scenario",
+    "formerId": "D4"
+  },
+  {
+    "id": "FS-D5",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Many accounts for one Harness (PS-05).** In. A model selection is \"account plus model\". The term is **Harness account**, not \"Harness instance\".",
+    "reason": "Change (2026-12-16): The maintainer rejected \"Harness instance\". \"Instance\" already means a running copy of the app.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381"
+    ],
+    "proof": "document",
+    "formerId": "D5"
+  },
+  {
+    "id": "FS-D6",
+    "ticket": 1523,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Plan mode.** As t3code has it. No control for a person, and no \"Implement\" button.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "formerId": "D6"
+  },
+  {
+    "id": "FS-A1",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "A feature that is In is In for each of the three Harnesses on which t3code has it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": {
+      "none": "an inference about the answers of the feature rows"
+    },
+    "formerId": "A1"
+  },
+  {
+    "id": "FS-A2",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Without the built-in browser, a URL in the terminal, a dev server, a link in a reply, and the preview URL of a Project action open the system browser.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "formerId": "A2"
+  },
+  {
+    "id": "FS-A3",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "New, clone and publish a Project work with GitHub only.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "scenario",
+    "formerId": "A3"
+  },
+  {
+    "id": "FS-A4",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "Import reads the history of Claude Code and Codex.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
+    ],
+    "proof": "harness-case",
+    "formerId": "A4"
+  },
+  {
+    "id": "FS-A5",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "afk",
+    "words": "AU-15 for Cogwork: a palette command and a CLI command start an agent that reads the logs of Cogwork and drafts a bug report for the Cogwork repository. The person files it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195"
+    ],
+    "proof": "scenario",
+    "formerId": "A5"
+  },
+  {
+    "id": "FS-A6",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "In a Project with many Repositories, the issue tracker and the Workflow settings stay on the Project. The code host comes from each Repository. **A Project has zero or one Issue tracker.** A Project with none is for the chat only. A person with two trackers makes two Projects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396"
+    ],
+    "proof": "module-test",
+    "formerId": "A6"
+  },
+  {
+    "id": "FS-A7",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "shared",
+    "words": "**The names are Thread, Session, Turn and Run.** \"Thread\" is the word that a person sees.",
+    "reason": "Change (2026-12-11): t3code, LangSmith, AG-UI and `@tanstack/ai-harness` use \"thread\" [S][D].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082"
+    ],
+    "proof": "document",
+    "formerId": "A7"
+  },
+  {
+    "id": "FS-A8",
+    "ticket": 1523,
+    "kind": "inference",
+    "system": "afk",
+    "words": "**The Workflows page has only the Workflows.** The tabs \"Needs you\", \"All runs\" and \"Definitions\" go. The Runs are in the main view, and a person finds them with filters.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907"
+    ],
+    "proof": "scenario",
+    "formerId": "A8"
+  }
+]

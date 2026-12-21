@@ -1,0 +1,204 @@
+[
+  {
+    "id": "WM-28",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The defaults of a Run are settings:** the Harness, the model and the model options (the **Operation settings** of `main`), the time limit, the limit of Runs for one item, the concurrency for the machine and for a Project, and the daily budget of Runs. A value in the document has priority. The default of a Run is a Model selection with an account, not a Harness.",
+    "reason": "SET-06. The open point of the settings grill.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-30",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Workflow has a list of Triggers, and any one starts it. A Trigger is a catalog entry, its parameters, its filters, and, for a GitHub entry, who can start a Run: a person with write access (the default), named people, or each person (SP-08).",
+    "reason": "As on `main`, with the rule of SP-08.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-31",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The work is done when the Work item no longer matches the Trigger that started the Run:** its entry, its parameters and its filters. The Implement template thus gets the filter \"the issue has no open pull request\". For an occurrence, a result with a value means done. An author names no check for the end.",
+    "reason": "NW-03 and NW-31, as one rule. On `main` the label `ready-for-agent` stays after the pull request opens [S], so the condition alone would never be false. **The ask bounds the design:** a condition gives a checked end.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-32",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Trigger catalog.** Schedule: an interval, a time of day, one time (AU-07a). Issue, for GitHub and Linear: has a label (condition), a new issue, a new comment from a person. Pull request: checks failed, conflicts with the base, behind a merged pull request (conditions); a new pull request, a new commit, a new review comment from a person, a new finding from a bot. Granola: a note is generated, a note is edited. Cogwork: a Run of a Workflow ended. Filters: not blocked, the blockers have open pull requests, has no open pull request, and the Assignee allowlist (NW-23). The Slack entries of the Trigger catalog stay: mentioned, a message in a channel, a reaction added (DL-07).",
+    "reason": "AU-07a adds \"a new issue\" and \"a new pull request\". The Workflow that verifies a pull request needs \"a new commit\" (NW-32 names it as an occurrence). The Slack entries stay as on `main` until the deletion grill decides. Change (2026-12-16): the maintainer keeps the Slack Trigger source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7786208055"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-33",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**\"A Run of a Workflow ended\"** is an occurrence. It fires one time when a Run of the named Workflow ends with a result: by default a result with a value, or a failed result when the Trigger says so. The new Run gets the same Work item, read again, with the result and the thread of the Run that ended. The engine derives the occurrence from the Run record.",
+    "reason": "The Hand-off of `main` gave the next Operation the item read again and the result [S]. **Name the authority; derive the rest:** a restart does not lose it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-34",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Workflow declares the fields of its result as JSON Schema,** and the `result` Tool checks the value in the call (TO-50). The match of a chain Trigger is a list of fields, each with the value that it must have. It reads only fields at the top level that hold a text, a number or a yes-or-no value. It has no expression.",
+    "reason": "JSON Schema is a **standard**, and the input schema of an MCP tool uses it. Effect 4.2.1 made a check from a schema that an author wrote [R]. **Data over code.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-35",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**\"Run now\" is a command, not a Trigger.** A person, or the chat agent with the `runs` Tool, starts a Workflow by hand, also for a Work item that does not match its Trigger. The item kind must fit.",
+    "reason": "AU-14. t3code starts a workflow by hand with a key and an input [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "scenario"
+  },
+  {
+    "id": "WM-36",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A schedule time that arrives while a Run from that Trigger is active is refused, with a record. A schedule time that passed while Cogwork did not run gives one Run at the start, for the last missed time only.",
+    "reason": "NW-33. Claude Desktop does one catch-up Run [D]. t3code skips a daily time that is more than 10 minutes late [S]; one Run is what a person wants from \"each morning\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-37",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A new occurrence for an item that has an active Run waits in the queue with \"a Run is active\". It starts a Run after that Run ends. Nothing sends it into the active thread.",
+    "reason": "Row 11. NW-33. One Claim for each Work item.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-38",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The agent mark.** An agent of a Run puts one hidden line at the end of each comment that it posts. A Trigger \"from a person\" does not fire for such a comment. An agent in a chat thread does not sign. A new issue and a new pull request get no mark.",
+    "reason": "A gap of the earlier grills: on `main` a hidden marker tells the two apart [S, `github/host.ts`, `linear/host.ts`], and TO-32 removed it. Without the mark, the reply of a triage agent starts triage again. TO-05: the instructions hold what `gh` cannot.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "WM-39",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Origin record, the cause of a Trigger event, the Lineage, the Hop and the hop cap go.** The Run record names what started the Run: a Trigger event, a Run that ended, a person, or Cogwork (a retry time).",
+    "reason": "The Origin record needs a write of the engine. The limit of WM-45 stops the loops that the hop cap stopped. This answers CM-32.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "WM-40",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The start.** Cogwork writes the Run record, then sends the first message (SS-58). The first message is the Work context, and its sender is the Trigger. The instructions are the instructions of the session. A message that did not start before a daemon restart goes again (row 33).",
+    "reason": "SS-58: the same input id runs one time.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-41",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The end of a Run is one of four values.** Done: the agent gave a value, and each thread is idle. Not done: the agent gave a failed result. Failed, with a cause: the continuations are used, no result after 2 reminders (TO-08), the time limit, or no worktree. Cancelled: a person stopped it. `declined`, `exhausted`, `stuck`, the Attempt record, and **Interrupted / crashed** go. The causes of **Failed** get one more value, \"usage limit\".",
+    "reason": "CM-15, with the other ends. **Report a normal failure as data.** A closed set gives the group of WM-46. Change (2026-12-16): a Run that stops at a usage limit in the middle ends as failed when the setting \"Resume after usage limits\" is off, or when the Harness gives no reset time (HA-28).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-42",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A continuation is the retry.** After a failure outside the agent (the Harness process ended, the daemon started again, held background work was lost: row 34), the same Run continues in its thread. The count is the count of the shared layer: 3 continuations in a row (PO-06). After a Harness failure, Cogwork waits 1 minute before the first and 2 minutes before each later one. No retry after a failed result, the time limit, or \"no result\". A continuation uses the fallback model only when the switch \"Runs use the fallback model\" is on (HA-30). A wait for the reset of a usage limit is not one of the 3 continuations, and it is not in the 2 hours of WM-44 (HA-28).",
+    "reason": "One count for one event. `main` waits 1 and 2 minutes [S]. CM-04 and PO-06 gave the 3. This changes line 5 of the accepted list in one detail: the count is 3 continuations, not \"the third failure\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-43",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A failed result with a retry time** (TO-41): the item waits in the queue with \"Retry at 14:05\". Cogwork starts one new Run at that time, in the same thread. If it is also not done, the item is a Park. A usage limit is a problem of a shared thing, not a result of the agent. A Run does not start on an account with no usage left, and it starts at the reset (HA-27). The retry time of WM-43 does not apply.",
+    "reason": "The one exception to \"no second Run on the same input\" (NW-03): the agent named the moment at which the cause ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-44",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**One time limit.** The default is 2 hours. It counts the time in which the Run is _working_, not the time in which it waits for the person. At the limit, Cogwork stops all work of the threads, and the Run ends as failed. It is the only time limit on held background work (row 25, PO-02). The loop budget of the provider runner is not a part of this spec. A wait for the reset of a usage limit is not one of the 3 continuations, and it is not in the 2 hours of WM-44 (HA-28).",
+    "reason": "The `full` limit of `main` [S]. NW-02 and NW-40: a wait for the person has no timer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-45",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**One limit stops a loop.** One Workflow gets at most 5 Runs for one Work item in 24 hours, and at most 5 Runs in one chain that has no Work item. A Workflow can set its own number. At the limit the item goes to \"Needs you\" with that reason.",
+    "reason": "A limit on Runs in a time is the convergent form [D: Devin, Claude Code, Factory, GitHub Agentic Workflows]. **Bound the resource, not the axis:** what grows is the spending with no person there.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
+    "proof": "module-test"
+  },
+  {
+    "id": "WM-46",
+    "ticket": 1528,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A Park is calculated, and it is not a record.** The last Run for the item and the Workflow ended as not done, failed or cancelled, the item still matches, and no new input arrived. Its reason is the end of that Run with its cause, or the limit of WM-45. The dismiss stays, and the Run record still stores it. Its control changes: **Settle, or Archive, of the thread of the Run is the dismiss.** A Park then has one more action, \"Try again\", and no separate \"Dismiss\" control. Un-settle and Undo remove the dismiss. After a Stop of the person, new input starts no Run until the person uses one of the two (CM-03). \"Needs you\" puts the Parks with the same cause in one group. The Handback record and the Park notice go.",
+    "reason": "NW-05: no code ends a Park. A Park that a person cannot clear stays in \"Needs you\" with no end. **Name the authority; derive the rest.** Change (2026-12-18): the maintainer decided it. In layout D the thread of each Run is a row of the one list in the left sidebar, and each row has Settle. Two controls that both say \"I am done with this\" are one control for one job (WE-D6). The Undo of 5 seconds (TH-11) covers an error.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7851745068"
+    ],
+    "proof": "scenario"
+  }
+]

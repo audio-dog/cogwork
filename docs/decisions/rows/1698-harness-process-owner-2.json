@@ -1,0 +1,224 @@
+[
+  {
+    "id": "PO-35",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The module records each process that it starts** (the pid and the start time) in the Data folder. The process record is one file at the root of the Data folder. At boot, before a process starts, the daemon stops each recorded process that is alive.",
+    "reason": "This machine has 17 `cursor-agent` processes with parent 1, with their MCP servers, up to 11 days old [R]. **Test what fails silently.** **Enforce at the mechanism, not by instructing the agent.** Change (2026-12-16): The next boot needs it (PO-35), so it is a record and not cache (DF-01, DF-04).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-40",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**\"The Harness process ended\" is one event in the log, with its reason.** The Cogwork plugin of SS-42 writes it. Lost background work (HI-65), a request that cannot be answered (HI-47), and an \"Always allow this session\" answer that is gone are derived from it. The summary of a thread (SS-46) says if the thread has a process.",
+    "reason": "**Name the authority; derive the rest.** One fact, not three writes that must agree.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-41",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**When a process ends with no request:** the turn that runs fails (row 30), and a steer that waits runs as the next turn (HI-21); each open request ends; the background work is lost. If held work was lost, a chat thread continues (HI-06). If only work that did not hold the thread was lost, the note goes with the next message. The module starts no new process by itself. **When a process ends by `SIGKILL` or a crash, the commands of the agent continue as OS processes on each Harness. The module must stop them, or the record \"lost\" is not true.** The end of the input and `SIGTERM` end them. **Confirmed, with the orphan stop in the module:** the module stops each process that it saw below the Harness process, and each process below those.",
+    "reason": "t3code [S]: no automatic restart, and a continuation only for awaited work (`isAwaitedWork`). The module has the true exit of the process (PO-21). Change (2026-12-16): Ran on each Harness [R]. A process group does not find them, and Codex and Claude Code give no OS process id. How the owner finds them did not run [I]. Change (2026-12-17): Case 21: after SIGKILL of the daemon and the next start, no process of the old daemon is alive, on both Harnesses [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7812880028",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-42",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A daemon stop closes the host with `recoverable: true`, then stops the processes.** It does not wait for a turn, and it writes nothing. The boot writes the event of PO-40 for each thread that had a process, after a clean stop and after a crash.",
+    "reason": "The package has `SHUTDOWN_REASON` for this, and a turn that it stops has no settlement [S]. One path for a stop and for a crash. **Fix the class, not the instance.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-43",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**At boot, the module reads the summaries and opens only the threads that continue:** a chat thread with the setting on (HI-06), and the thread of a Run (CM-04). Not a thread that is archived, settled or snoozed. The `durability.recover` hook of the package carries the decision for each turn. Cogwork does not call `host.resumePending`. **A resume with no Harness session starts a new session and sends the first input.** **The boot opens each thread alone:** a thread that fails to start is logged, and the others continue.",
+    "reason": "The decision is for each thread, and `resumePending` takes each log with no owner [S]. t3code blocks the same three states [S]. The host reads nothing at boot for a thread that is not open [S]. Change (2026-12-17): Case 18 on Codex: the daemon stopped before Codex took the first input. Codex had a thread id but no rollout, `thread/resume` failed with `no rollout found`, and the boot stopped the daemon [R]. Passes with both changes [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-44",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The continuation message replaces the input only when the Harness took the input before the stop.** The adapter writes that fact as an event. If the Harness did not take the input, the first input goes again (row 33). The text is the text of t3code. **A resume with no Harness session starts a new session and sends the first input.** **The boot opens each thread alone:** a thread that fails to start is logged, and the others continue. **A turn ends only on a frame of that turn.** A frame that the Harness emits when it resumes is not the end of a turn.",
+    "reason": "HI-54. Recovery gives the same input to a new operation [S], and the adapter is of Cogwork, so the adapter chooses what it sends. t3code has the same split (`continuationFailedBeforePrompt`) [S]. A **borrow**. Change (2026-12-17): Case 18 on Codex: the daemon stopped before Codex took the first input. Codex had a thread id but no rollout, `thread/resume` failed with `no rollout found`, and the boot stopped the daemon [R]. Passes with both changes [R]. Change (2026-12-17): Case 21 on Claude Code: the resumed CLI sent `init`, then a `result` with `num_turns: 0`, before it read the continuation input. The adapter ended the turn on it, and the real turn ran as events between turns [R]. Passes when an empty `result` does not end a turn [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-45",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The count of PO-06 is derived from the log:** the chain of operations of one turn (SS-32) and their times.",
+    "reason": "**Name the authority; derive the rest.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-46",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**At boot, the host takes each log immediately.** It does not wait for the 30 seconds of the ownership.",
+    "reason": "One daemon runs on one Data folder: the desktop app takes a single-instance lock [S]. Cogwork owns the store.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-50",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The token of ADR 0058 is made when the process starts and revoked when it ends.** It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon. No process lives longer than the daemon, so no process has an old address.",
+    "reason": "TO-20. The Tool gate of today makes its tokens the same way [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-51",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An adapter gives no tool to `chat()`, so the TanStack tool bridge does not start.** This answers point 5.",
+    "reason": "TO-21. The installed adapters start the bridge only when the call has tools (`if (tools.length > 0)`) [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-52",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The MCP servers of the person are children of the Harness process** (SP-05) and end with it.",
+    "reason": "Four servers of the maintainer use 387 MB below one Claude Code process, and they ended with it [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-60",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The live Session holds each open request of its thread.** A request has three sources: the adapter in a turn, the adapter when no turn runs (PO-05), and a Tool that waits for a person (the question Tool, the secret request, the push question of ADR 0058). The answer command of PO-11 ends it. This answers point 6.",
+    "reason": "The Tool host is not in a `chat()` call, so it cannot use a wait of the package. HI-40 has one request model: it gets one place. **Put the decision where the information is.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-61",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A request is two events in the log:** it opens, and it ends with a reason. In a turn the adapter emits them; when no turn runs, the Cogwork plugin emits them (SS-42). This changes the mechanism of SS-45; its rule stays.",
+    "reason": "The package refuses a wait outside an operation [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-62",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The request part of the live-turn patch does not go on its own.** The module has no user of `liveTurn.request` [S]. The `ai-claude-code` patch still calls it (its lines 124 and 173), and `packages/claude-code/src/harness.ts:438` uses that patch [S]. The request lines go only with a change to the `ai-claude-code` patch. The steer lines have one user, a test [S].",
+    "reason": "The patches get smaller. The steer part stays (SS-44). Change (2026-12-17): Case 12. The four patches move together (`docs/agents/dependency-updates.md`).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-63",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The known limit stays: a request lives in the memory of one daemon.** No request is durable. After the process ends, how it can be answered is derived (PO-40, HI-47).",
+    "reason": "The other end of a request is a call that waits in the Harness process, and that process is not durable.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": {
+      "none": "a known limit, not a build"
+    }
+  },
+  {
+    "id": "PO-A1",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-01: in practice, \"Always allow this session\" holds until the thread has no work for 2 minutes.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-A2",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-41: when only a dev server was lost, no turn starts. The list of background work shows the item as lost.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PO-A3",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-23: a change of the MCP servers or of the Tool list is a launch input. The next turn gets a new process. While background work runs, the process stays, and the change applies to the next process.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-A4",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-43: a thread that is archived, settled or snoozed does not continue after a restart.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-A5",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-42: the app has no question at quit that depends on work. A turn that a quit stops continues at the next start.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PO-A6",
+    "ticket": 1698,
+    "kind": "inference",
+    "system": "shared",
+    "words": "PO-05: if a Harness cannot keep a request open when no turn runs, Cogwork declines it and shows a row that says so.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "scenario"
+  }
+]

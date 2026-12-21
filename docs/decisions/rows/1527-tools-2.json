@@ -1,0 +1,128 @@
+[
+  {
+    "id": "TO-20",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The endpoint is HTTP on the loopback address. Each Harness process of a thread gets one token, in memory only. The token tells the Tool host which thread calls. **The token of ADR 0058 is made when the process starts and revoked when it ends.** It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon.",
+    "reason": "t3code [S]. A handler read the bearer token as a service [R]. **Secure the channel, not the payload.** Change (2026-12-15): The Tool gate of today makes its tokens the same way [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-21",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The **entry** is the MCP server entry with the name `cogwork` that a Harness adapter writes. The Claude Code adapter and the Codex adapter write the entry. **The Cursor adapter gives one custom tool for each Cogwork Tool, in each Permission mode** (TE-02). The Tool host still runs each call. The TanStack tool bridge carries no Cogwork Tool. **The Codex entry has `tool_timeout_sec`, with a very large value.** **Each Cogwork Tool sends its MCP annotations.** The Codex entry needs `omit_tools_from: [\"deferred\"]`, or the agent does not see the Tools (TE-13).",
+    "reason": "**The engine assembles; the runner renders.** Codex sets its MCP servers when the process loads a thread [D], and the address of the bridge changes for each `chat()` call [S]. Change (2026-12-16): With the default, Codex ends a Tool call after 300 seconds. `ask-person` waited 330 seconds only with the value set [R]. A question of a person has no timer (SP-12). Change (2026-12-16): On Codex a Tool with no annotation counts as destructive and open-world [S], so it asks the person below Full access, also a read-only Tool [R]. Change (2026-12-17): The custom tool is necessary below Full access. With it in each mode, Cursor has one route, a call id, and no limit of 120 seconds. It ran with the sandbox of the SDK on and off.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7812881241",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "TO-22",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One module, the **Tool host**, runs each call: it finds the thread, applies the Permission mode check of the Tool, checks the input, runs the handler, and returns a result or a Tool failure. A test calls a Tool through the Tool host. The Tool host, the MCP endpoint, each Cogwork Tool definition and the one file that names `effect/ai` are in the engine module `cogwork-tools` (CS-16).",
+    "reason": "**Complexity is earned by depth.** **Test through the interface, never past it.** `main` runs an Effect in a Tool in two ways and reports a failure in two ways [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-23",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each Tool says truly if it only reads, if it can destroy, and if it reaches an outside system.",
+    "reason": "Codex reads these annotations to decide if a call asks the person [S]. A Tool with no annotation counts as destructive and open-world.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-24",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Tool list of a thread is fixed when its Harness process starts.",
+    "reason": "A change of the list during a session was not found for any Harness.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-30",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Cogwork Tool that writes sets a state and reads the authority first. \"Already so\" is a success.",
+    "reason": "ADR 0045. **Name the authority; derive the rest.** After TO-02, no Cogwork Tool creates a thing on an outside system.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-31",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`thread-start` and `thread-send` are not safe to repeat. The Tool host drops a second call with the same call id and returns the first result. Each Harness gives a call id: a custom tool of Cursor gets `toolCallId`. The drop of a repeated id ran. **No Harness sent one id two times, and a retry after a time limit has a new id** (TE-21). The time key of each entry stops the usual duplicate.",
+    "reason": "Claude and Codex send a call id; Cursor sends none [S]. A legitimate second start with the same input exists, so a digest of the input cannot be the key. Change (2026-12-17): Ran on each Harness: Claude Code sends `_meta[\"claudecode/toolUseId\"]`, the id of the `tool_use` part.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-32",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Cogwork keeps one marker: the **agent mark**. An agent of a Run puts one hidden line at the end of each comment that it posts, and a Trigger \"from a person\" does not fire for such a comment. It has no key and no Run id. An agent in a chat thread does not sign. A new issue and a new pull request get no mark. The stack Tools keep the record of ADR 0045, and GitHub stays the authority.",
+    "reason": "The marker and the write key served the Output actions. **Weigh the cost at scale, the benefit at the margin.** Change (2026-12-15): on `main`, the hidden marker of each comment tells a comment of an agent from a comment of the person (read in source: `github/host.ts`, `linear/host.ts`). Without a marker, the reply of a triage agent is \"a new comment from a person\", and it starts triage again. TO-05 applies: the instructions hold what `gh` cannot.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-40",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A **Tool failure** is data: a reason from a closed set, the cause, the state that the Tool reached, and a retry time when the provider gives one. Wrong input is such a failure, with the path of each issue. **It reaches the agent as JSON text with `isError: true`. A result has no `structuredContent`, and the Tool list has no `outputSchema`** (TE-01).",
+    "reason": "**Report a normal failure as data.** The MCP specification puts input errors and business errors in the result, with `isError` [D]. The pilot: the agent read each Tool failure correctly. Change (2026-12-17): With structured content, `@cursor/sdk` replaced a Tool failure with its own schema error, and Codex gave the agent no image.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "TO-41",
+    "ticket": 1527,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A failure with a retry time does not end the Run by itself. The agent decides: other work, the shell, or a failed result that carries the time. **A failed result with a retry time** (TO-41): the item waits in the queue with \"Retry at 14:05\". Cogwork starts one new Run at that time, in the same thread. If it is also not done, the item is a Park.",
+    "reason": "**The engine computes; the agent decides; Tools act.** Change (2026-12-15): The one exception to \"no second Run on the same input\" (NW-03): the agent named the moment at which the cause ends.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  }
+]

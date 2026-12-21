@@ -1,0 +1,160 @@
+[
+  {
+    "id": "NW-50",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "For an item that has no row, Cogwork reads that one item at the request of the person, and it runs the same function. The Assignee allowlist and the rule for who can start a Run give their reason. They post nothing.",
+    "reason": "Two pull requests were in conflict for 11 days with no row in the store [R]. Engine ADR 0008 stays for the rest: the gate only declines. The cost is the requests for one item.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-51",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The daemon writes the time at which it last ran, so that NW-09 can show the gap.",
+    "reason": "The Control store has no such record [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-52",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "This grill adds no Cogwork Tool. The agent runs a CI job again with `gh run rerun`, and it corrects a branch with `git` and the stack Tools.",
+    "reason": "TO-01: an agent uses a general tool first.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "NW-60",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "One generated test is required for the code between \"the provider reports a fact\" and \"a Run starts\". It has two rules: each pair that matches has an owner and a reason, and no two Runs start for the same input. The part \"The generated test\" below says what it is. The generated test of NW-60 gets these events and rules:\n- A Run ends with each of the four values of WM-41: done, not done, failed, cancelled.\n- A person uses \"Try again\" and \"Dismiss\" (WM-46), and a Stop holds the item until one of the two.\n- An agent gives a failed result with a retry time (WM-43): exactly one new Run starts.\n- The limit of WM-45: one Workflow never gets a sixth Run for one Work item in 24 hours with no action of a person.\n- A chain (WM-33): a Run that ends with a result starts exactly one Run of each Workflow whose Trigger matches. A build ticket for the AFK system requires the generated test of NW-60 to pass, in addition to its Scenario. The test is written with `it.effect.prop`.",
+    "reason": "Each stall of the research was a sequence of events that no test had, and the classes came back after a fix [D]. **Test what fails silently.** Change (2026-12-16): It found the three old bugs, it needs no new dependency, and one run takes 4 seconds [R]. A Scenario does not find a sequence that no person wrote down.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7746846111",
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-61",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The test must fail on three bugs that `main` had and corrected. An agent puts each one back in a copy and runs the test.",
+    "reason": "A test that cannot fail proves nothing. The three: the same check fails again on the same commit (`62cb5a624`), a Claim with no job (`e8e73aa15`), and a Run that ends with the condition still true.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-62",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The design does not depend on TanStack Oracles. [Spike TanStack Oracles on one engine module](https://github.com/audio-dog/cogwork/issues/1694) gets this code as its target and NW-61 as its judge.",
+    "reason": "The package is at 0.0.7 and is not installed [D]. The rules and the fake provider do not depend on the tool.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "NW-63",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "One Scenario for each reason that a person can see. The Scenario makes the cause, reads the reason on the page of the Work item, removes the cause, and sees that the work continues.",
+    "reason": "The ticket asked for this. A Scenario cannot start a Run today, because it has no scripted tracker [D] (`packages/scenarios/AGENTS.md`). A new ticket builds that.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "scenario"
+  },
+  {
+    "id": "NW-64",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The check of the rework as a whole: after 14 days of use of the rework build, an agent runs the queries of [the research](https://github.com/audio-dog/cogwork/issues/1680) again. The target is 0 items with a true condition, no Run, and no entry for the person.",
+    "reason": "The judge must not be the design itself.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    }
+  },
+  {
+    "id": "NW-A1",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "**The name of the state** of NW-01, for one Work item and one Workflow, is **Work item state**. Its values: Does not match, Waits in the queue, A Run is active, Needs you.",
+    "reason": "Change (2026-12-15): **Name the kind.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "document"
+  },
+  {
+    "id": "NW-A2",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "NW-25: a fact that is not known keeps the item in the queue.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-A3",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "NW-33: when a Run ends, each waiting occurrence that it got in its Work context is done.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-A4",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "NW-40: a Run that waits for the person uses no scheduler slot, and it continues at once.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-A5",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "NW-06: a failed Worktree setup does not hold the Run back. One broken install can then end many Runs.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-A6",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "NW-64: 14 days, and the target of 0.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": {
+      "none": "a check after 14 days of use, not a build"
+    }
+  },
+  {
+    "id": "NW-A7",
+    "ticket": 1681,
+    "kind": "inference",
+    "system": "afk",
+    "words": "\"After the retries\" in the tables: a Run that fails gets retries before a Park. A continuation in the same Run is the retry, at most 3 in a row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7746840963"
+    ],
+    "proof": "module-test"
+  }
+]

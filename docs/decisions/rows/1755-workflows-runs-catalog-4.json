@@ -1,0 +1,355 @@
+[
+  {
+    "id": "WR-56",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Each other case: the Run is active and does not wait for the person",
+    "reason": "`runs-data.ts` | W | Working | Working, with the time | Working | `RiLoader2Line` | info Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-60",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A Run opens as its thread, in the thread view of the layout prototype: the top bar with the breadcrumb \"{Project} / {title}\" and the three panel controls (details, terminal, right panel), the Run banner, the timeline, and the composer. No page and no table of Runs. The row of a Run opens the first thread of the Run: the thread that got the Work context (WM-40).",
+    "reason": "`frame.tsx` (`ThreadMain`) | W | Serves: WR-D7, CM-06 Change (2026-12-18): CM-12: such a thread is a Subagent thread of the Run. t3code leaves a subagent thread out of its lists and its search [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-61",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Run banner below the top bar (LP-277): a flash icon, \"{Workflow} · {item}\" in medium weight, the Trigger in muted text, the state word, \"Stop run\" while the Run works or waits, and \"Open workflow\". The banner uses the long word. The icon is still, in the row and in the banner.",
+    "reason": "Inherited: `notices.tsx` (`RunBanner`) | W; \"Stop run\": S | Serves: LP-277, CM-03 Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-62",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The banner uses the long word. The banner state \"Needs you\" goes.",
+    "reason": "Inherited: `notices.tsx` | W | Serves: LP-277 | Stopped | Failed | Not done | Needs approval | Needs input | Plan ready | No banner | Done | Working Change (2026-12-18): The maintainer. t3code uses short words on a row, and long words in the window title and the spoken text [S]. WM-41 has the end \"not done\" and WM-06 has \"a plan is ready\"; the prototype has neither.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-63",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"Open workflow\" opens the Workflows mode with that Workflow open (WR-72). \"Open workflow\" finds the Workflow by the id in the Run record, not by its name. For a Workflow that is deleted, the banner shows the name and \"deleted\", and no \"Open workflow\" button.",
+    "reason": "Inherited: `notices.tsx` | W | Serves: WR-D6 Change (2026-12-18): WM-52. Cogwork keeps the revision that a Run used (WM-21); a view of it is a later feature. **The ask bounds the design.**",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-64",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A person can write in the thread of a Run. A message goes to the agent and the Run continues (CM-02, CM-03). A request of the agent (an approval, a question) shows in the timeline as in a chat thread.",
+    "reason": "Inherited: `requests*.tsx`, `composer*` | W (scripted) | Serves: CM-02, CM-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-65",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A queued entry is not a Run: Cogwork writes the Run record at the start (WM-40). It is one Work item that waits in the queue for one Workflow (WM-55). Its row and its notice show the reason of the wait (NW-22), for example \"No free slot\", \"Retry at 14:05\" or \"Claude is signed out\", and no position in the queue. When the wait is for a retry time (WM-43), the thread of the earlier Run exists, and its row shows \"Queued\" with that reason. This Run has no thread yet. No banner and no composer.",
+    "reason": "`runs-strip.tsx` (`QueuedRunBody`) | W | Serves: NW-06, WR-A3",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-66",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The build hides the three panel controls for a queued entry.",
+    "reason": "`frame.tsx` | W Change (2026-12-18): It has no thread, so no panel has content. LP-D5: a thing shows only when it has content. The Workflows mode does the same (WR-76).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-67",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The right panel of a Run thread (diff, files, terminal, Subagents, linked) is that of a chat thread (LP-147 to LP-153).",
+    "reason": "Inherited: `parts.tsx` | S | Serves: TH-25",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-70",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The footer has three icon buttons, from the left: Settings, Workflows, Usage. Each is 32 px with a tooltip above it, 4 px apart; the footer has 4 px of padding at the top and 8 px at the other sides. Settings is a link to the Settings page, which leaves this screen. Usage is a plain button (the prototype gives it `aria-pressed=\"false\"`, which the build drops). The undo notice of LP (TH-11) takes the free space at the right.",
+    "reason": "`frame.tsx` (`FooterRow`) | W; Usage: S | Serves: WR-D6, TH-11",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-71",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The Workflows button has the node-tree icon and the tooltip \"Workflows\". Off: no fill, muted icon. On: the secondary fill, the foreground icon, and `aria-pressed=\"true\"`. It has no dot for the Runs (WR-A8).",
+    "reason": "`frame.tsx` | W | Serves: WR-D6, WR-A8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "WR-72",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A click while it is off opens the Workflows mode with the Workflow that was open last (at the start: the Workflow that the place names, or the first Workflow). A click while it is on closes the mode: the main view shows the thread that was open before, or the home screen. Closing keeps the drafts that have no save and an open review of an import, with no prompt; the Workflows button brings them back.",
+    "reason": "`frame.tsx`, `provider.tsx` | W | Serves: WR-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-73",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The sidebar: the header, then a small button with no fill, muted, with a 12 px left arrow and \"Threads\" (accessible name \"Threads\"), 8 px from the left, 4 px above the list. It closes the mode, as the Workflows button does. It does not scroll. Then the list of Workflows. Then the footer. The search row and the filter row are not shown (WR-A9).",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D6, WR-A9",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-74",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The list of Workflows is that of WE-3 to WE-6: the heading \"Workflows\" with the count, \"New\" (a menu: \"Start a Run\", \"Send a message to a thread\") and \"Import\"; one row for each Workflow with its name, the sentence of its first Trigger, \"+n\" for more Triggers, \"Off\", and the mark of a Diagnostic that stops it.",
+    "reason": "Inherited: `workflow-editor-prototype-list.tsx` | W | Serves: WE-3 to WE-6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-75",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The list is at the width of the sidebar (WE-2 had 16rem). The heading scrolls with the rows. The open Workflow has the muted fill.",
+    "reason": "`runs-variant-d.tsx` | W | Serves: WR-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-76",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "The main view: the top bar with the breadcrumb \"Workflows / {name}\" (\"Workflows\" muted, then \"/\", then the name). It says \"Import\" while the review of an import is open, and \"No Workflow\" when no Workflow exists. The crumbs are 14 px medium, 12 px apart; the \"/\" is muted at 50 %. The breadcrumb is a `nav` named \"Workflow breadcrumb\" that holds a list. The top bar has no panel controls, and the mode has no right panel of a thread. A line below the top bar.",
+    "reason": "`frame.tsx` (`WorkflowMain`) | W | Serves: WE-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "WR-77",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Below the top bar: the editor of WE-D1 (the header, the switch \"Editor / Text\", \"When\", the composer) and the conversation with the chat agent at the right (WE-D3). The structure is that of the thread view: the main column and a column at the right (WE-D8).",
+    "reason": "Inherited: `workflow-editor-prototype-variant-d.tsx` | W | Serves: WE-D1, WE-D3, WE-D8",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "WR-78",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"New\" opens the new Workflow in the mode. \"Import\" opens the review of an import in the main view (WE-110 to WE-119). Cmd+S saves (WE-13).",
+    "reason": "Inherited | W | Serves: WE-4, WM-05",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-79",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Each way to a Workflow opens the mode: the Workflows button, a row of the list, \"Open workflow\" on a Run banner, a Workflow card of the chat agent in a chat thread (WE-100 to WE-105), the section \"Workflows\" of the details card of a thread (WE-106), and the sender of a message that a Trigger sent (WE-107). The sender \"Automation\", which names no Workflow, opens the Workflow that was open last.",
+    "reason": "`provider.tsx`, `notices.tsx` | W | Serves: WR-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-80",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The sidebar toggle and the resize handle work in the mode as in the list.",
+    "reason": "`frame.tsx` | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-81",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The prototype bar in the mode has the layout cycler, the menu \"States\" of the editor, and the notes. The editor variants A, B and C of the Workflow editor prototype are no longer in the bar; the place `editor=` still opens them.",
+    "reason": "`workflow-editor-prototype-bar.tsx` | W",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-82",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Opening a thread from inside the Workflows mode (for example a thread chip in the conversation with the chat agent) closes the mode and opens that thread in the main view.",
+    "reason": "`provider.tsx` (`openThread`) | W | Serves: WR-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "WR-83",
+    "ticket": 1755,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "\"New\" and \"Import\" change to icon buttons with tooltips when the words do not fit: a container query on the heading, as the filter row has. A test proves the fit at 13rem. While a review of an import is open, no row is marked.",
+    "reason": "Inherited: `workflow-editor-prototype-list.tsx` | W Change (2026-12-18): The method of WR-16.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

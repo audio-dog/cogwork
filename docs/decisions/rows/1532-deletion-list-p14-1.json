@@ -1,0 +1,506 @@
+[
+  {
+    "id": "RD-1401",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`sqlite-schema.ts` | 98 | Kept | `sqlite` | SS-12 | The schema diff moves as it is. The three stores use it.",
+    "reason": "`sqlite`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1402",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`control-store-boot.ts` | 470 | Reworked | `control-store` | SS-12, DF-05 | The convergence loop moves to `sqlite`. The daemon lock, the backup and the boot stay.",
+    "reason": "`control-store`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1403",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`control-store.ts` | 491 | Reworked | `control-store` | SS-22, SS-A2, SET-23 | The run-event retention and the three settings calls go. The store service and the write gate stay.",
+    "reason": "`control-store`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1404",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`control-store-rows.ts` | 382 | Reworked | `control-store` | SET-23, DL-08 | The rows of the three settings tables go. The Plugin install rows and the limit rows stay.",
+    "reason": "`control-store`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1405",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`control-store-schema.ts` | 427 | Reworked | `control-store` | SS-58, TO-02, SET-23, WM-52, WM-46, PM-39 | 11 tables go, 6 change and 6 stay. See the table list below.",
+    "reason": "`control-store`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1406",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon-event-bus.ts` | 115 | Reworked | `events` | SS-54, SS-58 | The Run activity part goes: `activityOf`, `isRunActivity`, `runActivityStream`. The bus stays for other events.",
+    "reason": "`events`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1407",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry.ts` | 286 | Reworked | `projects` | PM-39, DL-08 | Becomes the Project registry. The scan of authoring trees goes.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1408",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-errors.ts` | 24 | Reworked | `projects` | PM-39 | The Workspace errors become Project errors.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1409",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-loading.ts` | 245 | Reworked | `projects` | PM-24, PM-03, DL-08 | Reads the Repositories from the disk. The one `owner/repository` and the local contributions go.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1410",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-lookup.ts` | 18 | Reworked | `projects` | PM-39, PM-05 | Finds a Project. The lookup of the tracker binding changes.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1411",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-management.ts` | 50 | Reworked | `projects` | PM-05 | The `register` that needs a tracker goes. The add of a folder replaces it.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1412",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-rows.ts` | 307 | Reworked | `projects` | PM-39, PM-24, GC-10, GC-32 | The rows of the Project table. `last_repository`, `worktree_root` and `worktree_reap_after_millis` go.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1413",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`registry-service.ts` | 20 | Reworked | `projects` | PM-39 | `WorkspaceRegistry` becomes the Project registry service.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1414",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`projector.ts` | 35 | Reworked | `projects` | PM-01, PM-39 | The registry state types use `ProjectId` and Repositories. 51 source files import them.",
+    "reason": "`projects`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1415",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`git.ts` | 155 | Reworked | `git` | GC-60, CS-06, SP-06, GC-15 | The implementation moves in from `apps/cli`. `blockPush`, `allowPush`, `fastForward`, `rebase` and the operation record go.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1416",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree.ts` | 526 | Reworked | `git` | GC-04, GC-15, GC-10, DL-12 | Makes and removes worktree folders for the chat and for a Run. The sync before a Run goes. The push part moves to `stacks`.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1417",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-diagnostics.ts` | 66 | Reworked | `git` | GC-15 | The divergence messages and the operation messages go. The two log calls stay.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1418",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-error.ts` | 15 | Reworked | `git` | GC-15 | The reasons `diverged` and `operation-in-progress` go.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1419",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-fs.ts` | 29 | Reworked | `git` | CS-06, SP-07 | The implementation moves in from `apps/cli`. The setup runs with no sandbox.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1420",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-item.ts` | 47 | Kept | `git` | GC-04 (inferred) | Start over uses it to remove a worktree folder and its local branch.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1421",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-link-key.ts` | 32 | Kept | `git` | GC-14 | Matches a pull request to a Work item by its branch name.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1422",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-naming.ts` | 39 | Reworked | `git` | GC-14, GC-10 | The branch name stays. `worktreeRoot` goes: the folder is in the Data folder.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1423",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-settings.ts` | 21 | Reworked | `git` | GC-10, GC-32, GC-17 | `root`, `reapAfterMillis` and `worktreeSetupDeclared` go. The remote, the base branch and the link paths stay.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1424",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`worktree-maintenance.ts` | 105 | Deleted | — | GC-31, GC-32 | The cleanup rules replace it.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1425",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`branch-lease.ts` | 73 | Reworked | `git` | GC-24 | The key becomes one Repository and one branch name.",
+    "reason": "`git`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1426",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connection.ts` | 463 | Kept | `connections` | DL-09 (inferred) | The Connection records and their readiness.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1427",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connection-verify.ts` | 92 | Reworked | `connections` | CS-12 | The verifier becomes a port. The GitHub, Linear and Granola checks move to their vendor modules.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1428",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credential-store.ts` | 489 | Reworked | `connections` | DL-01, CS-06 | The provider API key calls go. The file store moves in from `apps/cli/src/credentials.ts`.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1429",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credential-store-file.ts` | 37 | Reworked | `connections` | DL-01 | `providerKeys` goes from the file form.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1430",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`credential-store-resolution.ts` | 148 | Reworked | `connections` | DL-01 | `missingProviderKeyMessage` goes. The token resolution and the rotation stay.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1431",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`granola-login.ts` | 25 | Kept | `connections` | DL-15 | A sign-in port.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1432",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`slack-login.ts` | 23 | Kept | `connections` | DL-07 (inferred) | A sign-in port. The Slack Trigger source needs it.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1433",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`notion-login.ts` | 28 | Kept | `connections` | DL-15 | A sign-in port.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1434",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`magic-patterns-login.ts` | 24 | Kept | `connections` | DL-15 | A sign-in port.",
+    "reason": "`connections`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1435",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin.ts` | 479 | Reworked | `plugins` | AM-01, DL-09 | The load rule for `tools.read` goes. The catalog, the install, the MCP servers and the skills stay.",
+    "reason": "`plugins`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1436",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin-manifest.ts` | 119 | Reworked | `plugins` | AM-01, DL-08 | The `tools` key of an MCP server file goes. The kinds `rules` and `subagent` go.",
+    "reason": "`plugins`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1437",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-skill.ts` | 95 | Reworked | `mcp` | DL-04, CS-12 | Gives the address and a current token of each MCP server. The import of `linear/account` goes.",
+    "reason": "`mcp`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1438",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`mcp-server-verify.ts` | 86 | Reworked | `mcp` | AM-09, DL-04 | The check stays. It takes `vendorRequest` and `replyTexts` from `tool-gate-http.ts`, which goes.",
+    "reason": "`mcp`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1439",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run-plan-mcp.ts` | 119 | Reworked | `mcp` | AM-09, WM-52, DL-04, DL-08 | The readiness of a Plugin MCP server stays. The switch, the Run plan member and the gated server go.",
+    "reason": "`mcp`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1440",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow-machine-readiness.ts` | 179 | Reworked | `mcp` | AM-09, SET-23, GC-17 | The ready needs stay. The setup flag, the default Harness row and the contribution switch go.",
+    "reason": "`mcp`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1441",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`resource-references.ts` | 86 | Kept | `mcp` | AM-09 (inferred) | Finds Notion and Magic Patterns links in Work item text. No grill named the rule of ADR 0032; the Workflows spec (#1538) confirms that it stays.",
+    "reason": "`mcp`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1442",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`issue-tracker.ts` | 233 | Reworked | `issue-tracker` | TO-02, TO-03, WM-46 (inferred) | The read port stays. The action service and the park notice marker go. No engine code writes to a tracker after the rework (TO-03): the agent uses a general tool.",
+    "reason": "`issue-tracker`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

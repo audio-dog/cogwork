@@ -1,0 +1,395 @@
+[
+  {
+    "id": "SP-SC-86",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A stored value for the switch \"Offer when adding or publishing a project\" (SP-SC-22), and its effect on the dialogs that add or publish a Project.",
+    "reason": "`settings/SourceControlSettings.tsx`; t3code key `offeredSourceControlProviders`\nPage state with no effect.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-87",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Stored values for each host: on or off (SP-SC-36) and the picked login (SP-SC-37). The values are for the machine. They change the credential that Cogwork uses (GC-70).",
+    "reason": "`settings/SourceControlAccountSettings.tsx`; GC-70\nPage state, lost when the page closes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-88",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real Linear connect: the key goes to the Credential store, Cogwork checks it with Linear, and the row shows the account and the workspace that Linear gives. A busy state while the check runs. An error line in red below the key row when the connect fails for a cause other than a rejected key (t3code: \"The request failed.\").",
+    "reason": "`settings/IssueTrackerSettings.tsx:239-291`\nFixture states; the text `rejected` fakes a rejected key.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-89",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The loading state of \"Issue trackers\", and the load error row: title \"Could not load issue trackers\", the error text, button \"Retry\".",
+    "reason": "`settings/IssueTrackerSettings.tsx:74-88`\nNo load step.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-90",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A real disconnect: remove the key from the Credential store. The build must decide what happens to the bindings of the Projects (the prototype keeps them in memory).",
+    "reason": "`settings/IssueTrackerSettings.tsx`\nPage state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-91",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Stored bindings of a Project to Linear teams (SP-SC-58), the real list of teams, a loading state for the list, and a state for a workspace with no team.",
+    "reason": "`settings/IssueTrackerSettings.tsx:372-420`; IS-06\nFixture teams; page state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-92",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The state of the \"Projects\" part when the app has no Project. The prototype then shows the row \"Projects\" with no row below it.",
+    "reason": "Cogwork\nThe fixture always has three Projects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-93",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A search result that goes to the row \"Linear\" and opens its details, as the result \"GitHub\" does. Today the result \"Issue trackers\" goes to the section heading only.",
+    "reason": "Cogwork (`source-control-row.tsx`, `source-control-data.ts`)\nThe Linear row has no search id.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-94",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The real effect of the writing settings: the style, the custom instructions, the pull request template and the writer model change the text that a model writes, for the Project of the thread.",
+    "reason": "`settings/SourceControlWritingSettings.tsx`; MO-11a, SC-02\nThe prototype keeps only the values.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-95",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A way to remove the custom instructions at a level. Today a person can only make the text empty, and an empty text for a Project replaces the machine text with nothing. The build must decide: a reset for the text area, or the reset of the row removes the two keys. Also a maximum length for the text.",
+    "reason": "Cogwork (`source-control.tsx`)\nThe frame gives one reset to one row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-96",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Real models in the writer model picker (from the Harness accounts), the state with no model (\"No text generation providers available.\" in t3code), and the state when the saved model no longer exists.",
+    "reason": "`settings/SourceControlWritingSettings.tsx:531-645`; the model picker (SP-MP)\nFixture models.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "SP-SC-97",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An error toast when a value does not save. t3code: \"Writer model not saved\", \"Source control writer model not saved\".",
+    "reason": "`settings/SourceControlWritingSettings.tsx`\nThe prototype has no save step that can fail.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-98",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A number control whose unit text is right for each unit. The shared control prints \"day\" for the value 1 with any unit. \"Git fetch interval\" does not show it, because its minimum is 5.",
+    "reason": "Cogwork (`settings-prototype-row.tsx`)\nA shortcut in the shared control.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-SC-99",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The links \"Create a token\" and \"Create one\" must open in the browser of the system through the desktop shell.",
+    "reason": "Cogwork (`source-control-row.tsx`)\nThe prototype uses a plain link with a new window.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-100",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The values that this page shows must update when a file or a credential changes outside the page (the daemon watches the Settings files: ADR 0062).",
+    "reason": "ADR 0062\nPage state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-SC-101",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Git fetch interval\" is a row of \"Repositories\". In t3code it is in the dialog \"Background Activity\" on the page Maintenance.",
+    "reason": "Cogwork has no Maintenance page. The row is near \"Automatically pull\", which also keeps the remote state current.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-102",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Git fetch interval\" has a number field and a switch, with a minimum of 5. t3code has a stepper where 0 is off.",
+    "reason": "The frame has one number control. Off is the value `null`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-103",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Automatically pull\" has one description. t3code has a machine text (\"… Projects can override it.\") and a Project text.",
+    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-104",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Repositories\" has two rows. t3code has \"Remove agent credits when merging\" and \"Default merge method\" there.",
+    "reason": "SC-15 and SC-22 are out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-105",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No account name is hidden. No eye button, no blur, no \"Account 1\".",
+    "reason": "SP-D12.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-106",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The sections \"Version Control\", \"Source control providers\" and \"Issue trackers\" stay active when a Project is selected. A machine-only setting row goes read-only (SP-SC-10).",
+    "reason": "These sections hold credentials and scan results, not settings. t3code shows them the same way.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-107",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section title is \"Version Control\" with no suffix for an environment. The rescan button has the aria label \"Rescan Git and hosting integrations\" (t3code: \"Rescan server environment\").",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-108",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Stored on the server.\" is \"Stored in the Credential store.\" \"the server uses\" is \"Cogwork uses\".",
+    "reason": "SE-05. Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-109",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The summary of the GitHub row says \"Authenticated as ${account}\". The survey of t3code has \"Signed in as ${account}\". \"Signed in as\" stays in the accounts block (SP-SC-35).",
+    "reason": "The prototype uses the words of the t3code source of the row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-110",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The writer model control is the model picker of the chat composer, with no effort control. t3code has its own model picker and a traits picker.",
+    "reason": "SP-D6.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-111",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The writer model text is \"… and branch names. When disabled, use the text generation model.\" t3code: \"… branch or bookmark names. … the text generation model configured for this environment.\"",
+    "reason": "\"bookmark\" is a Jujutsu word. Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-SC-112",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The custom instructions are a second setting with no row and no reset button.",
+    "reason": "The frame gives one setting to one row (see SP-SC-95).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

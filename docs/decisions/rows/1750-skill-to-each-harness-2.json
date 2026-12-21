@@ -1,0 +1,77 @@
+[
+  {
+    "id": "SK-10",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**Cursor ties its native option to `\"project\"`.** No source loads skills only. `\"project\"` also loads the rules, the hooks and the MCP servers of the Project. Where a thread has no `\"project\"` source, a custom tool of the SDK stays the second path, and the system prompt is not a path on Cursor",
+    "reason": "[R], [S]. Change (2026-12-18): Cursor: with no `\"project\"` source, a custom tool of the SDK loaded the Skill, with the sandbox on and off. The `systemPrompt` option is refused for this account",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
+    ],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-11",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**An MCP prompt and an MCP resource do not do the job** on any Harness. Claude Code shows an MCP prompt in the `/` list only, and the agent never gets it. Codex never asks a server for its prompts. The Cursor SDK lists them and drops them. No agent read the resource.",
+    "reason": "[R]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-12",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The `instructions` field of the MCP `initialize` result is a text channel on each Harness.** On Codex it is the description of the tool group that the model must search.",
+    "reason": "[R]; Cursor to the request only",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-13",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The files must be real files.** Cursor drops a Skill folder that is a link to a place outside the root. Codex and the agent read the files directly. A folder inside an archive of the app does not work.",
+    "reason": "[R] the link; [I] the archive",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-14",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The skills of a Plugin and the Skills of Cogwork can use one path** on each Harness: one more plugin entry, one more extra root, one more `dirs` folder. On Claude Code the adapter sets `skipMcpDiscovery: true`, because Cogwork owns the MCP servers of a Plugin.",
+    "reason": "[R] listing",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  },
+  {
+    "id": "SK-15",
+    "ticket": 1750,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**t3code gives no skill of its own to a Harness.** Its one skill, `skills/t3-workflows/SKILL.md`, reaches an agent only when the person copies it (`docs/user/workflows.md:15`). Its own text names no skill.",
+    "reason": "[S]",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373"],
+    "proof": {
+      "none": "research finding"
+    }
+  }
+]

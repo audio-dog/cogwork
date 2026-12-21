@@ -1,0 +1,439 @@
+[
+  {
+    "id": "LP-41",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A closed folder shows the count of its threads, and a 6px dot for the most urgent state in it: warning (approval or input), then destructive (failed), then success (unread), then info (working). An open folder shows neither.",
+    "reason": "same | W | Serves: TH-14, TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-42",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A folder header shows a \"+\" button on hover: \"New thread in {project}\", or \"New thread on {branch}\" in the Worktree view. The count hides while the pointer is on the header.",
+    "reason": "same | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-43",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Rows in a folder are one-line rows (LP-50), or two-line rows (LP-51) with \"Two-line rows\" on.",
+    "reason": "`sidebar/SidebarThreadRow.tsx`, `settings/LabsSettingsPanel.tsx` | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-44",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "With no open thread: a centred text. No scope: \"No threads yet\". One Project in the scope: \"No threads in {project} yet\", or \"No active threads in {project}\" when a shelf has threads. More Projects: \"No threads in these projects yet\" or \"No active threads in these projects\". With a scope, a small outline button \"Show all projects\".",
+    "reason": "`Sidebar.tsx` | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-45",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-D8.",
+    "reason": "Cogwork. t3code never lists it. | W | Serves: CM-06, CM-A3 Change (2026-12-18): this should overwrite the old rule. I quite like this experience of being able to see runs in the sidebar much more, it's much more intuitive.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
+    ],
+    "proof": {
+      "none": "replaced by WR-D8"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-46",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A view is one data entry (its name, its sections, its row type, its shelves), and one renderer draws all views.",
+    "reason": "Cogwork | W | Serves: TH-14, TH-47",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-47",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The card: 78px high, 83px from the top of one card to the top of the next. Padding 10px at the sides, 8px at the top and bottom. Corner radius 6px.",
+    "reason": "`sidebar/SidebarThreadRow.tsx` (`sidebarCardHeightRem`) | W | Serves: TH-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-48",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Card line 1 (20px): the Project mark, the pin of a pinned thread, the Project name (12px muted, truncated; \"No project\" with no Project), then the time or the status at the right.",
+    "reason": "same, `threadRowLayout.ts` (default layout) | W | Serves: TH-23, TH-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-49",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Card line 2 (20px, 4px below): the title, 14px, truncated. Card line 3 (16px, 2px below): a branch icon and the branch of the thread (\"main\" with no worktree), then the Harness icon at the right at 60% opacity. All 12px muted, icons 14px.",
+    "reason": "same | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-50",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "One-line row (36px): the title, then the time or the status.",
+    "reason": "same (`folder` variant) | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-51",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Two-line row: the title and the status, then line 3 of the card.",
+    "reason": "same (`folder-multiline` variant) | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-52",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Slim row (32px): the title in muted text (the text colour on hover), then the time. A snoozed thread shows an alarm icon and the time to its wake in the info colour.",
+    "reason": "same (`slim` variant) | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-53",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A row that needs nothing from the person recedes: its title has normal weight and 75% of the text colour. This is a thread that works or waits, and an idle thread or an approval that the person read. All other rows have a medium title in the full text colour.",
+    "reason": "`threadStatus.ts` (`shouldRecedeThreadListRow`) | W | Serves: TH-23, TH-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-54",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A card that works has 70% opacity, and full opacity on hover.",
+    "reason": "`sidebar/SidebarThreadRow.tsx` | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-55",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The open thread is a card with the page background and a 1px border inside. Its title has the weight of its state. Hover on a different row gives the sidebar hover fill.",
+    "reason": "same (`rowSurfaceClassName`) | W | Serves: TH-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-56",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The open thread is not marked while the home screen or the Workflows page shows.",
+    "reason": "Cogwork | W | Serves: TH-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-57",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Thread titles are short, in title case, as a model writes them (\"Flaky Banner Scenario\").",
+    "reason": "t3code title generation | W (mock data) | Serves: TH-12",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-58",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Line 3 shows the branch and not the machine. For a Run thread: line 3 of its card shows \"{Workflow} · {item}\" with a flash icon, not the branch.",
+    "reason": "Cogwork: one machine. t3code shows the machine. | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-59",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The agent works | \"Working\" and the duration (\"2m\") | `info` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "`sidebar/SidebarThreadRow.tsx` | W | Serves: TH-23, HI-07",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-60",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The turn ended and background work continues | \"Waiting\" and the duration | muted | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same | W | Serves: TH-23, SA-09",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-61",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "An approval request waits | \"Approval\" | `warning` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-62",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A question waits | \"Input\" | `info` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same (t3code: indigo) | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-63",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The turn failed | \"Failed\" | `destructive` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-64",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The agent finished and the person did not read the result | \"Done\" | `success` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same | W | Serves: TH-21",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-65",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "A person stopped the Run of the thread | \"Stopped\" | `warning` | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "Cogwork | W | Serves: CM-03",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715233908",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-66",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Not one of these | The time (\"2h\", \"1d\"), 12px muted | muted | WR-Q2 adds \"Plan\" and \"Not done\" for the thread of a Run.",
+    "reason": "same | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-67",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row has no dot for \"unread\"; \"Done\" is the mark. A status is never a filled badge.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-68",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "When a row is hot, the time or the status goes, and the controls take its place. The text at their left gets shorter by their width, so nothing overlaps. The swap has no transition.",
+    "reason": "`sidebar/SidebarThreadRow.tsx` | W | Serves: TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-row-controls.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  }
+]

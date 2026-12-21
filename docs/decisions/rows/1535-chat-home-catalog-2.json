@@ -1,0 +1,454 @@
+[
+  {
+    "id": "LP-11",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "afk",
+    "words": "Replaced by WR-A8.",
+    "reason": "Cogwork | W | Serves: TH-23",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md",
+      "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
+      "https://github.com/audio-dog/cogwork/issues/1767#issuecomment-7851744068"
+    ],
+    "proof": {
+      "none": "replaced by WR-A8"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-12",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The list fades into the footer: a 12px fade at an edge of the list that has more rows. No fade at an edge with no more rows. No fade while the keyboard focus is in the list.",
+    "reason": "`ui/sidebar.tsx` (`scrollFade`, 0.75rem) | W | Serves: —",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-13",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "One row, 8px from each edge, 4px between items: the search field (takes the free width), Projects, View, new thread.",
+    "reason": "`sidebar/SidebarThreadHeader.tsx` | W | Serves: TH-38, TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-14",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The search field has no border. It has a search icon, the placeholder \"Search\", 14px medium muted text, and a fill on hover and on focus. No shortcut hint.",
+    "reason": "`sidebar/SidebarThreadHeader.tsx` | S | Serves: TH-38",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-15",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Projects, View and new thread are icon buttons, 28px, muted, each with a tooltip below: \"Projects\", \"View\", \"New thread\".",
+    "reason": "`sidebar/SidebarThreadHeader.tsx` | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-16",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "New thread opens the home screen.",
+    "reason": "`sidebar/SidebarThreadHeader.tsx` | W | Serves: TH-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-17",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The View button opens a menu. Title \"Group by\", with one choice of Status, Project, Worktree. Below a line: the switch \"Two-line rows\", which is disabled in the Status view.",
+    "reason": "Cogwork. t3code has two Labs settings for this. | W | Serves: TH-14, TH-47",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-18",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The menu is 288px wide and opens below the button, aligned to its left.",
+    "reason": "`sidebar/SidebarProjectScopeMenu.tsx` | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-19",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "First: a search field, placeholder \"Search projects...\".",
+    "reason": "same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-20",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Then the rows, each 32px: \"Add project\" (folder-plus icon), \"All projects\" (folder icon), then one row for each Project with its mark and its name.",
+    "reason": "same | W | Serves: TH-39, PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-21",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A text in the search shows only the Projects that match. \"Add project\" and \"All projects\" go. No match: \"No matching projects.\"",
+    "reason": "same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-22",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A click on a Project shows only that Project and closes the menu. A click on \"All projects\" removes the scope.",
+    "reason": "same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-23",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Shift and a click, or Shift+Enter on the highlighted row, adds a Project to the scope or removes it. The menu stays open.",
+    "reason": "same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-24",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A row in the scope has a check in a small filled circle at the lower right of its icon. With no scope, \"All projects\" has it. No row gets a fill for \"selected\".",
+    "reason": "same (`ProjectScopeRowIcon`) | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-25",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The highlighted Project row shows two icon buttons at its right: settings (\"Project settings for {project}\") and pin (\"Pin {project}\").",
+    "reason": "`ProjectComboboxRow.tsx`, `ProjectPinButton.tsx` | pin W, settings S | Serves: PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-26",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A pinned Project keeps its pin icon visible (filled; \"Unpin {project}\"), and it is first in the list.",
+    "reason": "`ProjectPinButton.tsx` | W | Serves: PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-27",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The Projects button shows the scope: a folder icon for all Projects, the mark of the Project for one, the marks of the first two with an overlap for more.",
+    "reason": "`sidebar/SidebarProjectScopeMenu.tsx` | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-28",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The accessible name of the button is \"Projects\", or \"Projects: a, b\" with a scope.",
+    "reason": "same | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "words"
+  },
+  {
+    "id": "LP-29",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The scope filters the open list and the shelves. A thread with no Project shows only with no scope.",
+    "reason": "`Sidebar.tsx` | W | Serves: TH-39",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-30",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The mark of a Project is a 16px square with rounded corners, a tinted fill, and two bold letters in the colour of the Project: the first letter, then the first letter of the last word, or the last letter of a one-word name (\"CK\", \"CY\", \"CF\").",
+    "reason": "`ProjectMonogram.tsx`, `packages/shared/src/projectMonogram.ts` | W | Serves: PJ",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-31",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "The list has no section label at rest. No \"Pinned\", no \"Active\", no counts.",
+    "reason": "`sidebar/SidebarListMarkers.tsx` | W | Serves: TH-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-32",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Status view: the pinned threads first, then the active threads that do not work. One list of cards.",
+    "reason": "`Sidebar.tsx`, `threadList.ts` | W | Serves: TH-08, TH-10",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-33",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A thread that works, or that waits for background work, is in the Working shelf and not in the open list. A pinned thread stays in the open list.",
+    "reason": "`threadInbox.ts`, `threadList.ts` | W | Serves: TH-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "LP-34",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Three shelves at the bottom of the list, in this order: Working, Snoozed, Settled. Each is closed by default. They scroll with the list, and they are at the bottom of the sidebar when the list is short.",
+    "reason": "`Sidebar.tsx` | W | Serves: TH-08, TH-13, TH-15, TH-16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-35",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A shelf header is 32px: the label (12px medium muted), then the count and an arrow at the right. A click opens or closes it. The arrow turns.",
+    "reason": "`ui/collapsible-section-header.tsx` | W | Serves: TH-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-36",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A shelf with no thread is not in the list (LP-D5). This applies inside a Project scope also.",
+    "reason": "Cogwork for Settled | W | Serves: TH-08",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-37",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Rows in Working are cards. Rows in Snoozed and Settled are slim rows (LP-52).",
+    "reason": "`sidebar/SidebarThreadRow.tsx` | W | Serves: TH-13",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  },
+  {
+    "id": "LP-38",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Project view: the pinned threads as cards, then one folder for each Project that has open threads, then a folder \"No project\". No Working shelf: a thread that works stays in its folder.",
+    "reason": "`sidebar/SidebarProjectFolderHeader.tsx`, `Sidebar.tsx` | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-39",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "Worktree view: the pinned threads, then for each Project a heading (its mark and name) and one folder for each worktree branch. A thread with no worktree is in \"main\". A fork and its parent share a folder.",
+    "reason": "Cogwork | W | Serves: TH-47",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "state"
+  },
+  {
+    "id": "LP-40",
+    "ticket": 1535,
+    "kind": "prototype-item",
+    "system": "chat",
+    "words": "A folder header is 32px: the mark (Project mark, or a branch icon), the name (14px medium), then an arrow. 8px above each folder after the first. Open by default.",
+    "reason": "`sidebar/SidebarProjectFolderHeader.tsx` | W | Serves: TH-14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-thread-list.md"
+    ],
+    "proof": {
+      "none": "a picture compare must agree (DC-15)"
+    },
+    "aspect": "layout"
+  }
+]

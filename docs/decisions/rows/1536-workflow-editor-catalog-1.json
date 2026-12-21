@@ -1,0 +1,431 @@
+[
+  {
+    "id": "WE-D1",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The editor is variant D, \"Combined\".** The main view is the composer of variant A. A switch at the top changes it to the text of the document. The conversation with the chat agent is at the right.",
+    "reason": "The maintainer chose it after variants A, B and C: \"The actual view should be A, the composer.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D2",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The text of the document is a view, not a control at the bottom.** The switch \"Editor / Text\" is at the top, and the text view is the text editor of variant B, which a person can type in.",
+    "reason": "The maintainer liked \"Show the text\" of variant A and wanted it more prominent: \"up at the top to show that as a view as well\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D3",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The conversation with the chat agent is always at the right of the editor.** A person changes a Workflow by hand in the editor, or asks the agent in the conversation.",
+    "reason": "The maintainer: \"you can still use the editor of A to edit and tweak as needed, but you can also just chat right here with an agent to set it up.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D4",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Cogwork Tool, a Skill or an MCP server in the instructions shows as a chip in the text,** as in the composer of t3code.",
+    "reason": "The maintainer: \"when we use a skill, or a tool … the UI should reflect that.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D5",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The Workflows page has only the Workflows.** The tabs \"Needs you\", \"All runs\" and \"Definitions\" go. The Runs are in the main view, and a person finds them with filters.",
+    "reason": "The maintainer: \"actual running workflows are going to live in the main view.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D6",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One control for one job.** The Workflow composer uses the Projects menu of the main view, and the model and effort picker of the chat composer. It does not have its own controls for them.",
+    "reason": "The maintainer: \"Reuse UI elements.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D7",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**Plan mode is in \"More\", with the name \"Wait for approval of a plan\".** It is not a chip in the footer.",
+    "reason": "The maintainer did not know what the chip \"Plan\" does. Few Workflows need plan mode (WM-06).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-D8",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Workflows are a part of the main layout.** They are not a separate page. The structure is that of the main view: items in the left sidebar, a main view, and a right sidebar. The prototype does not show this.",
+    "reason": "The maintainer: \"this feels like being sent to a different page, but in reality it actually has the same structure of the main view.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
+    ],
+    "proof": {
+      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+    }
+  },
+  {
+    "id": "WE-Q1",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A person has a change that is not saved, and asks the chat agent for a change. The agent declines: \"This Workflow has a change that is not saved. Save it or discard it, then ask again.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q2",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Does the editor view show which chip or which part of the instructions the agent changed? No. It shows the notice of WE-18. \"See the change\" opens the text view, which marks the lines.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q3",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Does a change of the agent wait for \"Keep\"? No. The change is a saved revision. \"Keep\" removes the notice, and \"Undo\" makes a new revision with the earlier text.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q4",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "\"Undo\" of the first text that the agent wrote into a new Workflow. It deletes the Workflow.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q5",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The model picker, the Permission chip and the Projects menu of the main view have no \"Use the default\". A choice always writes a value. A person removes the key in the text view. \"Where it works\" and \"More\" keep \"Use the default\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q6",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The text form of a mention. The Workflow model does not decide it. A code span with the name: `` `linear` ``, `` `tdd` ``, `` `result` ``.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q7",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The key of the effort in `model-options`. `model-options: { effort: high }`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q8",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Does the message form have the `@` menu and chips? No: a message has no `requires`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q9",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "Can a person turn on a Workflow that a Diagnostic stops, or one with no save? A Workflow that is stopped can go on. A Workflow with no save cannot: the switch says \"Save the Workflow first.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q10",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A person deletes the name of an MCP server from the instructions. The server stays in `requires`, and \"Uses\" shows it with a remove control.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q11",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "\"Who can start a Run\" of a GitHub Trigger: words in the sentence, or an icon? An icon at the end of the row, and words when the value is not the default.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q12",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The chat agent creates a Workflow with a name that exists. It replaces that Workflow.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q13",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "An import with a name that exists: must \"Replace\" make a new revision? \"Replace\" is shown and disabled. \"Import as a copy\" works.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q14",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "An import names a Project that this machine does not have. A warning with a picker. It does not stop the import.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q15",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Can one turn of the conversation make two calls, for example a replace and \"turn on\"? One call for each turn. The agent says to ask again for the second.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q16",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The lines of the instructions. The example documents have a new line at 100 columns. The field shows each new line of the document, so some lines stop early.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q17",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "The words for all Projects. \"Each Project\" on the chip and in the menu of a Workflow. The thread list says \"All projects\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-Q18",
+    "ticket": 1536,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A hover on a chip in the instructions. The tooltip of the browser. t3code has a popover; \"Uses\" has a hover card (WE-59).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "an open question: the prototype's behaviour is the default"
+    },
+    "state": "open"
+  },
+  {
+    "id": "WE-G1",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The instructions field.** t3code makes its chips with Tiptap (`ComposerPromptEditorTiptap.tsx`: the nodes `composer-skill` and `composer-mention`). The prototype has a small editable element of its own (`variant-a-prompt.ts`), because an install was not possible while the app of the maintainer ran. The build uses Tiptap.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (WE-G)"
+    }
+  },
+  {
+    "id": "WE-G2",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**The text editor.** The prototype is a text field above rows that show the colour (`variant-b-text.tsx`), with no library. The build selects the editor component.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (WE-G)"
+    }
+  },
+  {
+    "id": "WE-G3",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**One control, two places.** The model picker and the Projects menu take their values from a context (`layout-prototype-composer-model-context.ts`, `layout-prototype-project-scope-context.ts`). The chat gives the values of the thread, and the editor gives the values of the document. The build keeps this shape.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (WE-G)"
+    }
+  },
+  {
+    "id": "WE-G4",
+    "ticket": 1536,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**The chat agent is a script.** In the editor it matches words (`variant-c-agent*.ts`); in the chat thread the turns are fixed (`chat-script.ts`). The real agent calls the `workflows` Tool (WM-70).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a gap of the build: the build ticket closes it (WE-G)"
+    }
+  },
+  {
+    "id": "WE-G5",
+    "ticket": 1536,
+    "kind": "finding",
+    "system": "shared",
+    "words": "**The main layout (WE-D8) and the Runs in the main view (WE-D5) have no prototype.** The page still has a \"Back\" button and its own top row.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md"
+    ],
+    "proof": {
+      "none": "a fact of the prototype that a build ticket cites"
+    }
+  }
+]

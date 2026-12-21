@@ -1,0 +1,207 @@
+[
+  {
+    "id": "RD-1942",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@modelcontextprotocol/sdk` | Stays | DL-15 | `mcp-oauth-login.ts`, `notion-login.ts`.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1943",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@effect/opentelemetry`, three `@opentelemetry/exporter-*-otlp-http`, `sdk-logs`, `sdk-metrics`, `sdk-trace` | Stay | DL-15 (inferred) | `telemetry.ts`.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1944",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@opentelemetry/api`, `@opentelemetry/resources` | Stay | — | No import in `apps/cli`. Knip in CI checks them (CS-24).",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1945",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The seven `devDependencies` | Stay | — | `tsx` also starts the daemon for the desktop app in development.",
+    "reason": "Dependencies of `apps/cli/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1946",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`effect` | Stays | CS-05 | `contracts` gets a dependency on `@tanstack/ai`, because the fold uses `StreamProcessor` and `UIMessage`.",
+    "reason": "Dependencies of `packages/contracts/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822989818"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1947",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The five `devDependencies` | Stay | — | Test and type configuration.",
+    "reason": "Dependencies of `packages/contracts/package.json`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1948",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/contracts`, `effect` | all | Stay | CS-02 | The catalog files and `model.ts`.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1949",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@cogwork/engine` | all | Goes | CS-02 | An adapter package imports only `harness` and `contracts`.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1950",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai` | all | Stays | TO-12 | 0 production files today; fixtures and tests only.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1951",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-claude-code`, `-codex`, `-acp` | one each | Go | DL-02 | The three `harness.ts` files.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1952",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox` | all | Goes | DL-02 | The three `harness.ts` files.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1953",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-sandbox-local-process` | all | Goes | DL-02 | Fixtures and tests only.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1954",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@agentclientprotocol/sdk` | cursor-acp | Goes | DL-02 (inferred) | `harness.ts` and the fake CLI.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1955",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-harness` (dev) | claude-code | Stays | DL-02 | One test. It becomes a dependency of the new adapters.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1956",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@tanstack/ai-persistence` (dev) | all | Goes | DL-02 (inferred) | Fixtures only. The Thread store is an engine module (CS-17).",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1957",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`@effect/platform-node` (dev) | all | Stays | — | `scripts/sync-models.ts` in two packages; fixtures.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1958",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`gpt-tokenizer` (dev) | cursor-acp | Goes | DL-02 (inferred) | `estimate-accuracy.test.ts`, the test of the usage estimate for ACP.",
+    "reason": "Dependencies of the three old `package.json` files",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md"
+    ],
+    "proof": "structure-check"
+  }
+]

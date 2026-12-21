@@ -1,0 +1,85 @@
+[
+  {
+    "id": "NW-30",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Trigger is a condition or an occurrence. The entry of the Trigger in the catalog says which.",
+    "reason": "The glossary has the two terms. This grill makes the difference a rule.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-31",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**A condition** is a state of the item that a Run must make false, for example \"a check is failed\". The engine reads the state again when a Run ends. The processed revision only stops a second Run on the same input. It no longer makes the item quiet. This amends ADR 0034.",
+    "reason": "ADR 0034 says \"level-triggered\", but `main` compares the revision with the processed revision, and that is an edge test [I]. 18 of 41 Runs for a failed check ended as `succeeded` with the check still red [R]. ADR 0043 already decides an item again when its Run ends [D].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-32",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A condition must be a state that a Run can make false. \"Each new commit of an open pull request\" is an occurrence.",
+    "reason": "Engine ADR 0013 stays.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-33",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "**An occurrence** is a thing that occurred one time, for example a new comment. Its record stays until a Run acted on it or the engine refused it. A refusal is a record with its reason. When a Run ends, each waiting occurrence that the Run got in its Work context is done. A schedule time that arrives while a Run from that Trigger is active is refused, with a record. A schedule time that passed while Cogwork did not run gives one Run at the start, for the last missed time only. A new occurrence for an item that has an active Run waits in the queue with \"a Run is active\". It starts a Run after that Run ends. Nothing sends it into the active thread.",
+    "reason": "SP-08: a refused event is visible with the cause. Two comments on one pull request stayed \"pending\" with no Run [R]. Change (2026-12-15): NW-33. Claude Desktop does one catch-up Run [D]. t3code skips a daily time that is more than 10 minutes late [S]; one Run is what a person wants from \"each morning\". Change (2026-12-15): Row 11. NW-33. One Claim for each Work item.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-40",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A Run that waits for the person keeps its Claim and its Branch lease. It uses no scheduler slot. It continues at once when the person answers.",
+    "reason": "The slot limits the agents that work. A Run that waits uses no tokens, and four such Runs must not stop all other work. **Bound the resource, not the axis.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-41",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "A daemon restart during that wait follows CM-04. The old request shows as ended, and the agent asks again.",
+    "reason": "t3code shows such a request as \"not resumable\" [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "NW-42",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "The Scheduler makes a pass when a poll ends.",
+    "reason": "On `main`, six different signals wake the Scheduler, and it has no regular pass [S]. A signal that is not sent is a stall with no end. With the pass, the same bug costs 60 seconds. ADR 0043 quotes the Kubernetes rule: \"Edge-triggered behavior must be just an optimization\".",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "module-test"
+  },
+  {
+    "id": "NW-43",
+    "ticket": 1681,
+    "kind": "decision",
+    "system": "afk",
+    "words": "Each call that can hang has a deadline at the call, and each loop is supervised. These are rules of this repository, so no new part is necessary.",
+    "reason": "`docs/agent-patterns/effect-time-bounds.md`, `effect-fiber-lifecycle.md`. The Run has `Effect.timeout` [S]. The desktop app starts the engine again 3 times [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
+    "proof": "structure-check"
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "id": "SS-40",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The columns of the thread record (CM-21).** `title`, `pinned` and `archived` are fields of the index entry of the package, and Cogwork writes them through `host.sessions`. The Project, the Thread lineage (the parent and the relation), snoozed until, settled, last visited and the order of pinned threads are under one key in the `metadata` of the entry. The Thread lineage of a fork also holds the fork point: one position in the log of the parent.",
+    "reason": "The host changes an entry with read, change and compare-and-set, and it keeps `metadata` keys that it does not know [S, R]. The host does not write a title by itself [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477040",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7820482445"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-41",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The test of CM-31 passed.** The host refuses a thread whose entry has `parentThreadId`, and a thread with its lineage in `metadata` runs a turn.",
+    "reason": "[R, `st-probe.mjs`].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-42",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A fact of Cogwork that the timeline shows is an event in the log.** In a turn, a Harness adapter emits it as a `CUSTOM` chunk. Between turns, one plugin of Cogwork emits it with `ctx.emit`. Cogwork does not use `session.appendRecords` for such a fact. The Cogwork plugin also writes the event \"the Harness process ended\" and the request events when no turn runs.",
+    "reason": "Each one is in the log, has a cursor, and is on the feed [R]. A record from `appendRecords` is in the log but not on the feed [R]. One cursor then gives the order of all rows of the timeline.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7745586967"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SS-43",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A fact that the engine changes in place is a row in a table of the Thread store:** the queue of a chat thread (C, HI-24), the links (CM-42), and the Session record (CM-22).",
+    "reason": "A queued message is not yet a part of the conversation, and a person can edit, move and remove it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "module-test"
+  },
+  {
+    "id": "SS-44",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The state of a steer (HI-20) comes from the feed.** Pending: `harness.input.accepted` and `harness.input.queued`. Delivered: `harness.input.applied` with the operation of the turn that runs. Not delivered: `harness.input.settled` with `aborted`, or `harness.input.rejected`.",
+    "reason": "Pending and delivered ran [R, `harness-probe.mjs`]. Not delivered is read in source [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SS-45",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"How a request can be answered\" is still derived: from the request events, and from the event \"the Harness process ended\" (PO-40).",
+    "reason": "The record of a wait is in the log, and its resolver is in the memory of one host. After a restart, recovery ends such a wait as `cancelled`, and an answer gets `unknown_question` [R, `waits-probe.mjs`]. Change (2026-12-15): A request is not a live wait of `@tanstack/ai-harness`. A request is two events in the log: it opens, and it ends with a reason (PO-60, PO-61).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7745586967"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "SS-46",
+    "ticket": 1529,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The summary of a thread holds the inputs of the activity (HI-11):** the turn that runs, the open requests, and the background work that holds the thread. The summary of a thread also says if the thread has a Harness process. The boot reads it to write the event of PO-40 and to find the threads that continue (PO-42, PO-43).",
+    "reason": "It does not need a fold of each log at boot. The host reads nothing at boot for a thread that is not open [S].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7745586967"
+    ],
+    "proof": "module-test"
+  }
+]

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "RD-1501",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`daemon_limits` | Kept | WM-50, PM-34 | `per_workspace_concurrency` is the limit of a Project.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1502",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`connections` | Kept | DL-09 (inferred)",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1503",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`contribution_settings` | Deleted | SET-23, DL-08 | Nothing replaces the switch.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1504",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`harness_settings` | Deleted | SET-23 | The Settings files replace it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1505",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`operation_settings` | Deleted | SET-23 | The Settings files replace it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1506",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`plugin_installs` | Kept | DL-09 (inferred)",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1507",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_items` | Kept | CM-43 (inferred) | The parent row of each Claim event.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1508",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_source_revisions` | Kept | NW-21, NW-31 | The processed revision only stops a second Run on the same input.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1509",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger_admissions` | Reworked | WM-39, WM-01 | The payload has no lineage and no Operation.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1510",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`trigger_subscription_checkpoints` | Kept | CS-11",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1511",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_claim_events` | Reworked | WM-39, WM-01, CM-43 | The lineage columns and the `operation` column go. A Claim names its holder as data.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1512",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_stacked_on` | Reworked | DL-11, DL-13 (inferred) | Moves to `stacks`. `closed_at_millis` does not make a Park record.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1513",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflows` | Reworked | WM-21, WM-05 | One document with its revision. `working_copy` and `published_copy` go.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1514",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow_action_plans` | Deleted | TO-02 | Nothing replaces it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1515",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workflow_action_artifacts` | Deleted | TO-02, DL-11 | The new stack record table of `stacks` holds the publication records.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1516",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_attempts` | Deleted | WM-41, WM-42 | The continuation is the retry.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1517",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_handbacks` | Deleted | WM-46 | Nothing replaces it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1518",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`coordination_parks` | Deleted | WM-46, DL-13 | A Park is a calculated value. The Run record stores a dismiss.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1519",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`runs` | Reworked | CM-14, WM-52, PM-01 | Only AFK facts stay. The token, Session, Harness, Operation and event columns go.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1520",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run_plans` | Deleted | WM-52 | Nothing replaces it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1521",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`sessions` | Deleted | SS-58 | The Session record of the Thread store replaces it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1522",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`run_events` | Deleted | SS-58 | The session log of the Thread store replaces it.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-1523",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`workspaces` | Reworked | PM-39, PM-24, GC-10, GC-32 | Becomes the Project table. `last_repository`, `worktree_root` and `worktree_reap_after_millis` go.",
+    "reason": "The Control store tables",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md"
+    ],
+    "proof": "structure-check"
+  }
+]

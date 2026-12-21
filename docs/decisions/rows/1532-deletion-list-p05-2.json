@@ -1,0 +1,218 @@
+[
+  {
+    "id": "RD-546",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`LoginNotion` | C | Kept | DL-15",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-547",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`LoginMagicPatterns` | C | Kept | DL-15",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-548",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`ReconnectConnection` | C | Kept | CS-05 (inferred) | See `EstablishConnection`.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-549",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`RemoveConnection` | C | Kept | CS-05 (inferred) | See `EstablishConnection`.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-550",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`DeregisterWorkspace` | C | Reworked | PM-39 | It removes a Project.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-551",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`RebindWorkspace` | C | Reworked | PM-39 | It changes the Project folder.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-552",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`CreateWorkflow` | C | Reworked | WM-20, WM-21 | The payload is the whole document.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-553",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`EditWorkflow` | C | Deleted | WM-21 | A save sends the whole document with its revision.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-554",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`PublishWorkflow` | C | Deleted | WM-21 | No publish step.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-555",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`SwitchWorkflow` | C | Reworked | WM-21 | The refusal `no-published-revision` goes.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-556",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`DeleteWorkflow` | C | Kept | WM-21 (inferred) | Cogwork keeps each revision that a Run used.",
+    "reason": "The 56 RPCs of `packages/contracts/src/rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-557",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`StartOverRefused`, `StartOverPreview` | Reworked | DL-06 | The preview adds the Repositories and the threads.",
+    "reason": "Other exports of `rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-558",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`CancelRunError` | Kept | WM-41 (inferred) | Its field `status` follows `RunStatus`.",
+    "reason": "Other exports of `rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-559",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`WorkItemNotFound` | Deleted | PM-01 (inferred), CS-24 | No file imports it. It names a `WorkspaceId`.",
+    "reason": "Other exports of `rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-560",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`DaemonQueries`, `DaemonCommands`, `DaemonRpcs` | Reworked | SS-57 | The groups stay. The transport is NDJSON on the daemon socket.",
+    "reason": "Other exports of `rpc.ts`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-561",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Three calls that read a thread | SS-51, CS-05",
+    "reason": "RPCs that the decisions add",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-562",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A save of the whole Workflow document with its revision | WM-21",
+    "reason": "RPCs that the decisions add",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "RD-563",
+    "ticket": 1532,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Run now\" as a command | WM-35",
+    "reason": "RPCs that the decisions add",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md"
+    ],
+    "proof": "structure-check"
+  }
+]

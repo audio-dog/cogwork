@@ -1,0 +1,237 @@
+[
+  {
+    "id": "PO-01",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Harness process with no work stops after 2 minutes.** The time is the same for each Harness and for each process. An \"Always allow this session\" answer ends with the process (HI-42). Cogwork shows nothing when the process stops, and nothing when the Harness asks again.",
+    "reason": "t3code [S]: 2 minutes for a Harness with native resume, no longer time for a process that holds such an answer, and no text for the person. The maintainer: one rule is simpler.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-02",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Background work keeps its Harness process with no time limit from Cogwork.** It ends at its own end, at a Stop, at settle, archive or delete, and at a daemon stop. This changes HI-65 and the chat cell of row 25.",
+    "reason": "Fact 1. A limit stops a dev server or a long job that the person started. A Run has its own time limit ([Grill: the Workflow model](https://github.com/audio-dog/cogwork/issues/1528)).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-03",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**Settle, archive and delete stop the Harness process of the thread immediately,** with its background work. Snooze does not.",
+    "reason": "t3code [S, `Orchestrator.ts` 5248–5250, `ThreadDeletion.ts`]. Automatic settlement (TH-19) then stops forgotten work.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-04",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**While background work runs, Cogwork refuses a change that needs a new process:** the Permission mode on Claude and Cursor, the Harness, and `/clear`. The control is disabled and shows the cause (HI-01 part 2). Stop and \"Restart the agent session\" (TC-16) still work.",
+    "reason": "t3code [S]: \"Wait for them to finish, or press Stop, then try again.\"",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PO-05",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A request that arrives when no turn runs is a request like each other.** It shows with its origin, and the thread is *waiting for a person*. This is more than t3code has. The maintainer: \"let's try it\". **Confirmed on Claude Code and Codex.** A request of a background Subagent when no turn runs arrives, and the answer of the host reaches it.",
+    "reason": "Fact 3. A request that Cogwork declines with no sign is a failure that the person cannot see. The pattern of HI-03. Change (2026-12-16): Ran [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7812880028"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-06",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "chat",
+    "words": "**After 3 automatic continuations in a row, a chat thread stops and shows an error row with Resume.** \"In a row\" means that each one starts less than 5 minutes after the one before.",
+    "reason": "t3code [S, `RestartContinuation.ts`: `MAX_CONTINUATION_CHAIN = 3`, a window of 5 minutes]. Each continuation spends tokens (rule R6).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "scenario"
+  },
+  {
+    "id": "PO-10",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The module of HI-10 owns the Harness process.** There is no second owner module. Its name is **Harness interaction**. A thread that has a process has a **live Session**. A new package, `harness`, holds the Harness interaction module (PO-10, PO-11), the contract that an adapter implements, the capabilities that an adapter declares (HI-12), the function that calculates the activity (HI-11), and the process record (PO-35).",
+    "reason": "The lifetime depends on the turn, the requests and the background work, and that module has them. A separate owner needs `markBusy`, `markIdle` and `touchActivity` from its caller, as in t3code [S]. **Put the decision where the information is.** Change (2026-12-16): In the grill I gave this reason for CS-01: the rule \"no Run, no Claim, no result and no queue in the shared module\" holds by the package graph. That is true for the code, which is all in the engine. It is not true for the types: `contracts` holds the wire schemas of a Run and of a Claim, and `harness` imports `contracts`. A review holds that part. If a review fails, `contracts` gets a second entry that exports only the schemas of the shared layer, and the Harness packages import only that entry. ADR 0070 says this in its Consequences.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"
+    ],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-11",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The interface has no `open`, `close`, `get` or `isLive`.** It has: send a message; stop; answer a request; mark or stop one item of background work; make a request (for the Tool host); release the process; read the state of the thread (SS-56). A caller names a thread, never a process.",
+    "reason": "The manager of t3code has 13 methods, 3 keyed locks and a semaphore [S]. `/codebase-design`: the callers (the chat, a Run, the Tool host) learn less, and a test crosses the same interface. **Complexity is earned by depth.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-12",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One Harness process for one Session, and one live Session for a thread at most.** A thread that an agent starts for a second agent has its own process. A Subagent that the Harness starts lives in the process of its parent.",
+    "reason": "The working folder, the environment, the Permission mode and the token belong to one thread, and a crash loses one thread. t3code shares one Codex process and then routes each frame to a thread [S]. The cost: Codex 44 MB, Claude Code 148 MB, the Cursor program 127 to 188 MB [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-13",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One fiber for each live Session, in a `FiberMap` with the thread id as the key.** The fiber owns one `Scope`: the token, the process, the connection, the reader, and one handle of the `@tanstack/ai-harness` session. It applies the commands of its thread in order. The state is a `SubscriptionRef`. A pure function of the state gives \"keep\" or \"stop after a time\".",
+    "reason": "`docs/agent-patterns/effect-fiber-lifecycle.md` and `effect-process-edges.md`; `trigger-observation.ts` is the house pattern. `RcMap` is not taken: it fixes the idle time when the entry is made [S, `RcMap.ts` 575], and what keeps a process is a fact of the process, not a borrow of a caller.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-14",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**An interruption never means \"cancel\".** Only the stop command cancels a turn. A turn runs in the scope of its live Session, not on the fiber of its caller.",
+    "reason": "The log store prototype answered each interruption with `operation.cancel` [R], so a daemon stop cancelled the turn. **Explicit over ambient.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-15",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**`@tanstack/ai-harness` gets one adapter object for all threads.** For each turn, that object finds the live Session by `threadId` and runs the turn on its connection. It holds no process and no state between calls.",
+    "reason": "The adapter of a harness definition is one object for each session [S]. An adapter that is given for one turn is not in the log, and a turn that recovery runs again does not have it [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-16",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**One reader for each connection.** The live Session reads each message of the process at all times. It gives the messages of a turn to that turn and handles the others itself (HI-13). It keeps one handle of the package session for its full life. **A turn ends only on a frame of that turn.** A frame that the Harness emits when it resumes is not the end of a turn.",
+    "reason": "The Codex probe gave the handlers to each turn, so it dropped each notification between turns [S]. The package closes a session with no handle 60 seconds after it is idle, and an emit needs an open session [S]. Change (2026-12-17): Case 21 on Claude Code: the resumed CLI sent `init`, then a `result` with `num_turns: 0`, before it read the continuation input. The adapter ended the turn on it, and the real turn ran as events between turns [R]. Passes when an empty `result` does not end a turn [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-20",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The scope of the live Session owns the process.** `withSandbox` of `@tanstack/ai-sandbox` does not. This answers point 2.",
+    "reason": "`withSandbox` runs for each `chat()` call and always destroys on an abort; its destroy by id stops no child on local-process [S]. So a Stop of one turn must not reach a process that serves the next turn. **Fix the class, not the instance.**",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-21",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The module starts the process through `ChildProcessSpawner`,** with the working folder and the environment as explicit values. `@tanstack/ai-sandbox` is not in the path of a Harness process.",
+    "reason": "The handle of the sandbox reports exit code 0 for a process that a signal stopped, and its `stdin.end()` does not resolve after the process is gone [R]: the module needs the true exit for PO-41. ADR 0052: Cogwork has no sandbox of its own. The house rule for a subprocess. The three probes used `sandbox.process.spawn` [R], so the prototype below runs each Harness this way.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "structure-check"
+  },
+  {
+    "id": "PO-22",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The launch inputs of a process are data:** the Harness, the working folder, the environment, the `cogwork` MCP entry, and each input that the adapter cannot change in a live process. Each adapter declares what it can change: Codex the Permission mode and the model on each turn [S]; Claude plan mode with `setPermissionMode` [S, not run]. **Claude: `setPermissionMode` changes each Permission mode in the live process, not only plan mode.** A change of the mode on Claude Code needs no new process, when the process started with the permission to skip.",
+    "reason": "HI-12. **Declared is not reachable:** each declared change has a case in the test set. Change (2026-12-16): `default`, `plan` and `bypassPermissions` ran in one process, and the next turn used each mode [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7812880028"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-23",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**Before a turn, the module compares the inputs of the turn with the live process.** The same: it uses the process. The adapter can change them: it changes them in the process. If not: a new process resumes the Session (HI-53). A change of the Harness makes a new Session (ADR 0051). This corrects the wording of HI-51 for Claude.",
+    "reason": "The transition policy of t3code [S], as one rule for each Harness. Fact 2.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-30",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A process starts only for a turn.** The module does not start one by itself, and it does not start one before the person sends a message.",
+    "reason": "t3code [S]. **The ask bounds the design.** The interface hides the lifetime, so a later change is local.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-31",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A process stays for what ends with it:** a turn that runs, a request that waits, and each item of background work in the process, marked or not. The hold of a thread (the activity, HI-61) and the hold of a process are two things: a dev server does not make the thread *working*, but it keeps the process. A child thread makes its parent *working*, but it does not keep the process of the parent. **On the published `@cursor/sdk`, a background shell does not keep the process: the SDK stops it at the end of the turn.** With the patch of `@cursor/sdk` (BG-01), a shell keeps the process, and the child program must stop each kept shell before it ends. A Subagent of the Cursor SDK runs in the turn of its parent.",
+    "reason": "A background command ends with the process [R]. A child thread has its own process (PO-12). Change (2026-12-16): Ran [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7812880028"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "PO-32",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**No limit on the number of processes.** A gauge reports the live processes.",
+    "reason": "A process that works grows with the work of the person; an idle one lives 2 minutes. **Bound the resource, not the axis.** t3code has no limit [S].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-33",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The release command ends the process immediately.** Its callers: PO-03, \"Restart the agent session\" (TC-16), `/clear` (TC-13), a change of the Harness, a force stop (HI-31).",
+    "reason": "One command for each cause. A Run that ends with a dev server has no person who stops it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "module-test"
+  },
+  {
+    "id": "PO-34",
+    "ticket": 1698,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The stop order:** the close of the adapter (a cancel, then the end of stdin), then SIGTERM, then SIGKILL. Each step has a time limit, and the total is less than the 5 seconds that the desktop app gives the daemon [S].",
+    "reason": "Codex ends less than 0.1 s after the end of stdin [R]. Claude Code ends with exit code 0, and its MCP servers end with it [R]. On Cursor, only the cancel and the end of stdin stop a command of the agent [R, #1705]. `effect-process-edges.md`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
+    "proof": "harness-case"
+  }
+]

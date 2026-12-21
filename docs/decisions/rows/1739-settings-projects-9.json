@@ -1,0 +1,454 @@
+[
+  {
+    "id": "SP-PR-226",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "\"Model\" and \"Workspace\" in \"New threads\" have the effects of SP-TH-81. A value of \"Workspace\" from the Project file applies when the person set no value for the Project (PF-05).",
+    "reason": "No link to the composer. | `S/ProjectDefaultsSettings.tsx`",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md"
+    ],
+    "proof": {
+      "none": "an acceptance line must cite it (DC-15)"
+    },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-PR-227",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has no section \"Checkouts\" and no \"Grouping rule\".",
+    "reason": "PJ-15 is Out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-228",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The words \"this checkout\" are \"this project\" in the import menu and in the row for a Project file that does not parse. \"checkouts\" is \"repositories\" in the text SP-PR-5.",
+    "reason": "Cogwork has no list of checkouts on this page.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-229",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"this project's machine\" and \"this environment's machine\" are \"this machine\" (the dialog \"Add folder\", the section text of \"Worktree layout\", the approval prompt).",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-230",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The import row has no description, and it shows in the two states of the page. In t3code it is a strip that shows the label of the environment, only when one environment is selected.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-231",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The header row of \"Repositories\" has the title \"Project folder\". t3code shows the label of the environment.",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-232",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each Repository row has a switch \"Ignore\" (SP-PR-127).",
+    "reason": "PM-20, PF-08. t3code has only a field in the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-233",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The dialog \"Add folder\" refuses a path inside the Project folder (SP-PR-145).",
+    "reason": "PM-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-234",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The section \"Actions\" has one row for each key that the Project file cannot hold (SP-PR-88).",
+    "reason": "PF-16. t3code ignores the full file for one bad field.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-235",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The badge \"preview · desktop only\" is \"preview\". The help of \"Preview URL (optional)\" is \"Open this URL in your browser when this action runs.\" The switch \"Open preview automatically when this action runs\" is not there.",
+    "reason": "A2: the built-in browser is Later. The URL opens the browser of the system.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-236",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The help of \"Keybinding\" does not have the sentence \"Shortcuts are environment-wide.\"",
+    "reason": "Cogwork has one machine.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-237",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No row shows a mark for the source of its value. \"Actions\", the ignore switch and the rows of \"New threads\" show only a reset button when the Project has its own value.\nWith a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title.",
+    "reason": "SP-D1 Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-238",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Worktree layout\" has no badge \"Off\" and no policy text.",
+    "reason": "ST-13 is Out.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-239",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When the Project file gives an icon path and the person chose no icon, the description of \"Project icon\" is \"{path} · .cogwork/settings.jsonc\".",
+    "reason": "PF-19",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-240",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The search of the icon dialog has the placeholder \"Search all icons\". t3code: \"Search all Lucide icons\".",
+    "reason": "Cogwork uses a different icon set.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-241",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The confirmations (remove a Project, delete an action) are dialogs of the app. t3code uses a dialog of the system to remove a Project.",
+    "reason": "The words are the same.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-242",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The page has a section \"Files\" with \"Open\" for the Project file and for the Project settings. t3code has no such rows.",
+    "reason": "SP-D4",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-243",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each text names the file `.cogwork/settings.jsonc` where t3code has `t3.json`.",
+    "reason": "The Project file of Cogwork (ADR 0050).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-244",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Model\" in \"New threads\" uses the model picker of the Cogwork chat composer and the effort button.",
+    "reason": "SP-D6",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-245",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Workspace\" in \"New threads\" has a reset button. t3code has none there.",
+    "reason": "Each setting row of the frame has a reset button.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-PR-246",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The Project picker of Settings has no part for environments, and \"Pin\" and \"Archive\" always show (t3code hides them for a person who cannot organize).",
+    "reason": "Cogwork has one machine and one person.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q224",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A small label \"Ignore\" at the left of the switch. The source mark is gone (SP-D1). The reset button is after the name and the badge of the Repository.\nWith a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title.",
+    "reason": "What is the label of the ignore switch, and where does its source mark go? Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q225",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "For the Project, in the settings of the Project. The machine level never has a value, because the section shows only with a Project selected.",
+    "reason": "Where is a change of the ignore switch stored?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q226",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No. It is the header row \"Project folder\", with \"Add folder\".",
+    "reason": "Does the Project folder show as a Repository row with an ignore switch?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q227",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Project folder\".",
+    "reason": "What is the title of the header row of \"Repositories\"?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q228",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "One row for each key: \".cogwork/settings.jsonc cannot hold `{key}`\" / \"Cogwork ignores this key. The other keys of the file apply.\"",
+    "reason": "The row for a key that the Project file cannot hold: the words, and one row for each key or one for all?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q229",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "In the section \"Actions\", after the list.",
+    "reason": "Are the rows about the Project file in the correct place?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q230",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The file name `.cogwork/settings.jsonc` where t3code has `t3.json`. The row in \"Files\" and \"Workspace\" on the Threads page say \"Project file\".",
+    "reason": "Do the texts use the file name or the words \"Project file\"?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q231",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D1. The row has only the reset button.",
+    "reason": "Does the Actions row show a source mark?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q232",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "They stay. The switch for the automatic open is gone.",
+    "reason": "Do the badge \"preview\" and the field \"Preview URL (optional)\" stay while the built-in browser is Later?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q233",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The description is \"{path} · .cogwork/settings.jsonc\".",
+    "reason": "How does \"Project icon\" show that the icon comes from the Project file?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  },
+  {
+    "id": "SP-Q236",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"An External folder cannot be inside the Project folder.\"",
+    "reason": "What are the words of the refusal of a path inside the Project folder?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md"
+    ],
+    "proof": {
+      "none": "a catalog decision: the build tickets that serve it prove it (DC-15)"
+    }
+  }
+]

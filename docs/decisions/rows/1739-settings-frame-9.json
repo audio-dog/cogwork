@@ -1,0 +1,357 @@
+[
+  {
+    "id": "SP-FR-252",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "\"Restore device defaults\" has the words \"Restore machine defaults\".",
+    "reason": "\"Device\" is not a term of Cogwork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-253",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "The nav has four groups and the pages of Cogwork: \"Harnesses\" in the place of \"Providers\", \"Source control & issues\" as one page, and no group \"Connections\".",
+    "reason": "The page list of ticket #1739.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-254",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Each control is a component of `@cogwork/ui`: the search field is an `InputGroup`, and each select item is in a `SelectGroup`.",
+    "reason": "SP-D5",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q4",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes: General, Appearance, Chat, Diffs & pull requests and About hide it and show the machine level. Keybindings shows it, and the selection changes nothing there (SP-D2).",
+    "reason": "Does a machine-only page hide the Project picker?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q5",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "It shows read-only, at 50 % strength, with the tooltip.",
+    "reason": "Does a row that a Project cannot override show read-only, or hide?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q6",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D4: a row in the section \"Files\". General has the machine file. Projects, for a selected Project, has the Project file and the Settings file of the Project. The problem banner also has an open button for each file.",
+    "reason": "Where is \"Open settings file\"?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q7",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "No. Only the files of the selected level. With the machine selected, a bad Project file shows nowhere.",
+    "reason": "Does the machine level show the problems of the Project files of all Projects?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q8",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D16. In the banner, an unknown key is a line of its file with no link.",
+    "reason": "Where does a person see an unknown key in display B?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q9",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. The reset button shows and removes the key.",
+    "reason": "Can a reset remove a key whose value is not valid?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q10",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D1",
+    "reason": "Does \"Overridden by\" list a Project whose Project file sets the key?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q11",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Gone: SP-D1",
+    "reason": "Does the chain view show a line for an absent Project file?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q12",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. The button is in the header of General. It removes the keys of General from the machine file.",
+    "reason": "Is \"Restore machine defaults\" on General in the product?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q13",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D8: a page that takes the full window.",
+    "reason": "Is Settings a dialog or a page?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7848045640",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q15",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "When the key is in the file, also with the default value.",
+    "reason": "When does the machine reset show?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q1",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D15: set A, the t3code words (\"Applying settings for\", \"All projects\").",
+    "reason": "Which word set: A, B or C?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q3",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D15: \"Reset to inherited value\". This changes the words of ADR 0062.",
+    "reason": "\"Reset to inherited value\" (t3code) or \"Reset to inherited\" (ADR 0062)?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q14",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D15: \"Project settings\".",
+    "reason": "Which words for the Settings file of a Project in the Data folder?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-Q2",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "SP-D16: display A, a banner at the top of the page and warning text at the row.",
+    "reason": "Which display of a problem: A, B or C?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-255",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "`.jsonc`. The maintainer decided it on 2026-12-17 (#1738): `settings.jsonc`, `keybindings.jsonc`, `projects/<ProjectId>/settings.jsonc`, `.cogwork/settings.jsonc`. This changes the table \"A file for each Scope\" of ADR 0062.",
+    "reason": "The file names: `.json` or `.jsonc`?",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-256",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title. No other source has a text: a default and a machine value show nothing, and a value of the Project in the app shows its reset button. It is plain text, with no icon, no tooltip and no popover. Decision SP-D19.",
+    "reason": "After SP-D1 a value from the Project file looks the same as a default. Review 1 says that the maintainer did not confirm this consequence. ADR 0062 still says \"A row shows one of four sources\". Change (2026-12-18): The maintainer: \"just to show folks that the setting is coming from the project file\". This keeps the part of PF-14 that says the row shows \"Project file\". It changes SP-D1 for this one source. The prototype has it on each row of the frame; a row that a page makes by hand needs it also (build row).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-2-sp-mp-71-to-sp-to-153.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-257",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Yes. Each option and the trigger show the icon of the Project. An archived Project is in the list, with a second line \"Archived · {folder}\". The order is by name. A Project has a pin button, as in the Projects menu of the chat (LP-25).",
+    "reason": "Does the Project picker show the icon of the Project (the Projects page lets a person choose one)? Change (2026-12-18): t3code `settings/SettingsScopeSentence.tsx:614-653`, `useSettingsProjectGroups.ts:23`. This answers SP-PR-248 also.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-sp-fr-256-to-sp-kb-q3.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-258",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Settings opens on General with \"All projects\". \"Project settings\" of a Project (LP-25, LP-85) opens the Projects page with that Project selected. The selected Project stays while a person moves between the pages. It is not kept after Settings closes.",
+    "reason": "Which page opens when Settings opens, and is the selected Project kept after Settings closes? Change (2026-12-18): t3code `routes/_chat.settings.tsx:224-226`, `settingsScopeNavigation.ts:24-31`. The selection is in the URL, so it needs no stored state.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-sp-fr-256-to-sp-kb-q3.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+    ],
+    "proof": { "none": "a catalog decision: the build tickets that serve it prove it (DC-15)" }
+  },
+  {
+    "id": "SP-FR-259",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "Narrow form of the sidebar (a window less than 768 px wide)\nThe `Sidebar` of `@cogwork/ui` changes to a sheet below 768 px, and the sheet starts closed. Then the nav, the search field and \"Back to app\" do not show, and the resize handle does not show. Cmd+B (Ctrl+B) opens and closes the sheet. \"/\" and Cmd+F put the focus in a field that is not on the screen. Escape still closes Settings. Read in source, not run.",
+    "reason": "Cogwork (`packages/ui/src/components/sidebar.tsx`: `isMobile`; `sidebar-resize.tsx`) | S: this is against SP-D14. The build must keep the sidebar open at each window width, or give the window a minimum width. | Serves: SP-D14",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-260",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "A thing on a Settings page that is not a setting\nA page also shows things that no Settings file holds: window state (the width of the sidebar), a field of a record (the name and the icon of a Project), a record (a Harness account, an MCP server, an archived thread), a secret (a token), and the \"on\" state of a custom worktree command (a row of the Control store, ADR 0069). Such a row has no reset button, no read-only state from the frame, no problem text, and no key for the search. The search finds it only through the page layout (SP-FR-55). The column \"Setting\" of each page catalog says which kind a row is.",
+    "reason": "Cogwork: ADR 0062, \"What is not a setting\"; ADR 0069 (pages) | W | Serves: SET-01",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-261",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The banner lists the problems of each page\nThe banner of a page has each problem of the files of its level, also for a setting of a different page. \"Show the setting\" then opens that page. When that page has no Project picker, it shows the machine level: the row of a setting with a problem in a file of the Project shows no warning text there. Example: `confirmations.threadDelete` in the Project file of \"billing-api\" jumps to General, where the row has no warning text.",
+    "reason": "Cogwork (problems, provider: `levelProjectId`) | W | Serves: SET-08, SP-D16",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  },
+  {
+    "id": "SP-FR-262",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The fixture Projects\nNames: \"cogwork\", \"docs-site\", \"billing-api\". Folders: \"~/sites/cogwork\", \"~/sites/docs-site\", \"~/work/billing-api\"\nThree Projects, with the ids `prj_cogwork`, `prj_docs`, `prj_billing`. The id is in the `project` param and in the path \"projects/&lt;ProjectId&gt;/settings.jsonc\". The Projects page shows the folder.",
+    "reason": "Cogwork (data: `prototypeProjects`) | W, not product | Serves: none",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "not a product row: a prototype tool or fixture (DC-15)" },
+    "aspect": "words"
+  },
+  {
+    "id": "SP-FR-263",
+    "ticket": 1739,
+    "kind": "prototype-item",
+    "system": "shared",
+    "words": "The `settings` Tool is a second writer. An agent in a thread with Full access can set and reset a setting for the machine or for one Project, and can change the Keybinding rules. An agent can also edit a Settings file. Each of these changes must show in the open Settings page at once, the same as a change by hand (SP-FR-207): the value of the row, the reset button, the banner. A control with a draft follows SP-FR-208.",
+    "reason": "The prototype has one writer: the page. | ADR 0062, \"The Tool for the agent\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md"
+    ],
+    "proof": { "none": "an acceptance line must cite it (DC-15)" },
+    "aspect": "behaviour"
+  }
+]
