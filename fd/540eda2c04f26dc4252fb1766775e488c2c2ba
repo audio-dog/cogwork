@@ -1,0 +1,55 @@
+packages/scenarios/src/live-run.ts
+  s_a45bf6de1e677e::t_817d5664023f09 1-112
+packages/scenarios/src/failed-check-starts-a-run.scenario.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 3-11,18,20-24,52-53,61-65
+packages/scenarios/src/live-harness.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 1-179
+packages/scenarios/AGENTS.md
+  s_a45bf6de1e677e::t_817d5664023f09 11,139-224
+  s_a45bf6de1e677e::t_147b9e49be31bd 225
+.gitignore
+  s_a45bf6de1e677e::t_817d5664023f09 26,29
+packages/scenarios/src/live.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 1-95
+packages/scenarios/src/prove-reporter.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 3,12-18
+  s_a45bf6de1e677e::t_a2ba125cccede6 19
+packages/scenarios/playwright.live.config.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 1-17
+packages/scenarios/src/prove.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 4,9
+packages/scenarios/package.json
+  s_a45bf6de1e677e::t_817d5664023f09 8
+package.json
+  s_a45bf6de1e677e::t_817d5664023f09 19,21
+packages/contracts/GLOSSARY-harness-contract.md
+  s_a45bf6de1e677e::t_817d5664023f09 81
+packages/scenarios/src/instance.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 42,45,57-62,65-70,80-84,100
+packages/scenarios/src/proof.ts
+  s_a45bf6de1e677e::t_817d5664023f09 17
+knip.json
+  s_a45bf6de1e677e::t_817d5664023f09 57-62
+packages/scenarios/src/cogwork.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 1,7,18-22,25-35,37-39,41-43,63-66,74,78-79,93-102
+packages/scenarios/src/fake-network.mjs
+  s_a45bf6de1e677e::t_817d5664023f09 5,9-10,81,83,99-116,118-119,127
+packages/scenarios/src/live-run.test.ts
+  s_a45bf6de1e677e::t_817d5664023f09 1-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fd540eda2c04f26dc4252fb1766775e488c2c2ba",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
