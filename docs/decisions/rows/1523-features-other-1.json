@@ -11,7 +11,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-30", "HE-03", "HI-60", "HI-61", "PO-12", "BG-23"]
+    "bears": ["CM-30", "HE-03", "HI-60", "HI-61", "PO-12", "BG-23", "LP-223", "TO-10"]
   },
   {
     "id": "SA-02",
@@ -26,7 +26,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-03", "AM-08", "CM-30", "PO-12", "TO-11"]
+    "bears": ["AM-03", "AM-08", "CM-30", "PO-12", "TO-11", "CM-12", "CM-31", "TO-60", "GC-20"]
   },
   {
     "id": "SA-03",
@@ -41,7 +41,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["SA-08", "TH-42"]
+    "bears": ["SA-08", "TH-42", "CM-30"]
   },
   {
     "id": "SA-04",
@@ -55,7 +55,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-02", "HI-30", "BG-16", "TO-11"]
+    "bears": ["HI-02", "HI-30", "BG-16", "TO-11", "LP-140", "LP-223", "LP-273", "LP-294", "PO-11"]
   },
   {
     "id": "SA-05",
@@ -86,7 +86,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-11", "HI-60", "HI-61", "HI-64", "HI-65", "PO-31", "BG-11"]
+    "bears": ["HI-11", "HI-60", "HI-61", "HI-64", "HI-65", "PO-31", "BG-11", "LP-273", "HI-04"]
   },
   {
     "id": "SA-06b",
@@ -101,7 +101,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-61", "HI-62", "BG-12", "TO-11"]
+    "bears": ["HI-61", "HI-62", "BG-12", "TO-11", "HI-63", "TO-60"]
   },
   {
     "id": "SA-07",
@@ -132,7 +132,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-30", "CM-31"]
+    "bears": ["CM-30", "CM-31", "LP-140", "LP-148", "LP-151", "HE-03"]
   },
   {
     "id": "SA-09",
@@ -146,7 +146,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-10", "HI-62", "BG-12", "BG-19", "TO-11"]
+    "bears": ["AM-10", "HI-62", "BG-12", "BG-19", "TO-11", "LP-60", "LP-140", "LP-274", "PO-05"]
   },
   {
     "id": "SA-10",
@@ -177,7 +177,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-01", "AM-12", "SET-06"]
+    "bears": ["AM-01", "AM-12", "SET-06", "SP-TO-153", "SP-TO-131"]
   },
   {
     "id": "MS-03",
@@ -208,7 +208,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-04", "AM-08", "EN-02", "EN-13", "EN-14", "EN-18"]
+    "bears": ["AM-04", "AM-08", "EN-02", "EN-13", "EN-14", "EN-18", "TO-20", "TO-21", "TO-24"]
   },
   {
     "id": "MS-05",
@@ -222,7 +222,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-14", "SK-02", "SK-03", "SK-14"]
+    "bears": ["AM-14", "SK-02", "SK-03", "SK-14", "SP-TO-154", "SP-05"]
   },
   {
     "id": "MS-06",
@@ -237,7 +237,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["DL-08", "SK-04", "SK-05", "SK-07"]
+    "bears": ["DL-08", "SK-04", "SK-05", "SK-07", "SP-CH-5", "SK-08"]
   },
   {
     "id": "MS-07",
@@ -252,7 +252,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-01", "AM-12", "DL-08", "SET-06"]
+    "bears": ["AM-01", "AM-12", "DL-08", "SET-06", "SP-TO-130", "SP-D20", "SP-TO-144"]
   },
   {
     "id": "MS-08",
@@ -267,7 +267,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-12", "AM-14", "DL-08"]
+    "bears": ["AM-12", "AM-14", "DL-08", "SP-TO-144", "SP-Q328"]
   },
   {
     "id": "MS-09",
@@ -315,7 +315,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-02", "TO-11"]
+    "bears": ["AM-02", "TO-11", "SP-TO-153"]
   },
   {
     "id": "MS-11",
@@ -366,7 +366,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-10", "TO-11"]
+    "bears": ["AM-10", "TO-11", "LP-263", "PO-60", "EN-23", "HI-44"]
   },
   {
     "id": "SE-02",
@@ -412,7 +412,18 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["DA-07", "HA-04"]
+    "bears": [
+      "DA-07",
+      "HA-04",
+      "SP-HA-309",
+      "SP-HA-115",
+      "SP-HA-116",
+      "SP-HA-133",
+      "SP-HA-139",
+      "SP-HA-140",
+      "SP-HA-141",
+      "SP-HA-142"
+    ]
   },
   {
     "id": "SE-05",
@@ -426,7 +437,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["DA-07", "DL-04"]
+    "bears": ["DA-07", "DL-04", "SP-SC-29", "SP-SC-53", "SP-SC-55", "SET-07"]
   },
   {
     "id": "SE-06",
@@ -456,54 +467,6 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["WM-04", "WM-36", "WM-60"]
-  },
-  {
-    "id": "AU-02",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "afk",
-    "words": "Webhook automations",
-    "reason": "A public URL needs a relay",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "bears": []
-  },
-  {
-    "id": "AU-03",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "afk",
-    "words": "Scheduled tasks of a thread",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["CM-08", "HI-26", "WM-04", "WM-60"]
-  },
-  {
-    "id": "AU-04",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "afk",
-    "words": "The agent schedules a task (T)",
-    "reason": "Change (2026-12-14): A schedule is a Workflow, so the `workflows` Tool does it. A change needs Full access outside plan mode (TO-09).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
-      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7717884709"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["TO-09", "TO-11", "WM-04", "WM-60", "WM-A13"]
+    "bears": ["WM-04", "WM-36", "WM-60", "WM-32"]
   }
 ]

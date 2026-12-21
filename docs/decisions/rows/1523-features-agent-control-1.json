@@ -12,7 +12,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-41", "HI-43", "HI-49", "CU-04", "HI-42"]
+    "bears": ["HI-41", "HI-43", "HI-49", "CU-04", "HI-42", "LP-219", "LP-255", "HI-40", "HI-44", "SP-A5"]
   },
   {
     "id": "AQ-02",
@@ -26,7 +26,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-41", "HI-45"]
+    "bears": ["HI-41", "HI-45", "LP-259"]
   },
   {
     "id": "AQ-03",
@@ -40,7 +40,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-40"]
+    "bears": ["HI-40", "LP-260", "PO-12"]
   },
   {
     "id": "AQ-04",
@@ -55,7 +55,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-46", "HI-48", "CU-03", "TO-11"]
+    "bears": ["HI-46", "HI-48", "CU-03", "TO-11", "LP-219", "LP-261", "HI-40", "HI-44", "PO-60", "TO-21"]
   },
   {
     "id": "AQ-05",
@@ -82,7 +82,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-46", "HE-15"]
+    "bears": ["HI-46", "HE-15", "LP-261", "HI-48"]
   },
   {
     "id": "AQ-07",
@@ -95,7 +95,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-04", "GC-63", "TO-11"]
+    "bears": ["AM-04", "GC-63", "TO-11", "LP-257"]
   },
   {
     "id": "AQ-08",
@@ -110,7 +110,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["HI-40", "AM-04"]
   },
   {
     "id": "AQ-09",
@@ -123,7 +123,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-40"]
+    "bears": ["HI-40", "LP-264", "SP-D20"]
   },
   {
     "id": "AQ-10",
@@ -136,7 +136,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-45"]
+    "bears": ["HI-45", "LP-259", "LP-262"]
   },
   {
     "id": "AQ-11",
@@ -150,7 +150,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["LP-256"]
   },
   {
     "id": "AQ-12",
@@ -163,7 +163,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-47", "PO-40"]
+    "bears": ["HI-47", "PO-40", "LP-258", "PO-41", "PO-63"]
   },
   {
     "id": "AQ-13",
@@ -177,7 +177,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["AM-13", "TO-11", "TO-61", "AM-03"]
+    "bears": ["AM-13", "TO-11", "TO-61", "AM-03", "TO-10"]
   },
   {
     "id": "AQ-14",
@@ -209,7 +209,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-50", "HI-51"]
+    "bears": ["HI-50", "HI-51", "FS-D6"]
   },
   {
     "id": "PL-02",
@@ -223,7 +223,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-52"]
+    "bears": ["HI-52", "LP-240", "FS-D6"]
   },
   {
     "id": "PL-03",
@@ -250,7 +250,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["PH-70", "TH-24"]
+    "bears": ["PH-70", "TH-24", "LP-293"]
   },
   {
     "id": "PL-05",
@@ -263,7 +263,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-50", "SP-14", "WM-06", "TO-11"]
+    "bears": ["HI-50", "SP-14", "WM-06", "TO-11", "FS-D6", "SL-16"]
   },
   {
     "id": "MO-01",
@@ -276,7 +276,21 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HA-03", "HA-14", "PH-05"]
+    "bears": [
+      "HA-03",
+      "HA-14",
+      "PH-05",
+      "LP-280",
+      "LP-284",
+      "SP-PR-22",
+      "SP-PR-23",
+      "SP-TH-124",
+      "SP-TH-12",
+      "SP-TH-13",
+      "SP-TH-14",
+      "SP-TH-15",
+      "SP-Q409"
+    ]
   },
   {
     "id": "MO-02",
@@ -290,7 +304,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["PH-01", "PH-05", "PH-10", "PH-11", "PH-60", "PH-61"]
+    "bears": ["PH-01", "PH-05", "PH-10", "PH-11", "PH-60", "PH-61", "FS-D3", "HA-10", "PH-70"]
   },
   {
     "id": "MO-03",
@@ -303,7 +317,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CA-08", "MO-15"]
+    "bears": ["CA-08", "MO-15", "LP-280", "LP-284", "SP-KB-111", "SP-MP-43", "SP-MP-29"]
   },
   {
     "id": "MO-04",
@@ -316,7 +330,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HA-03"]
+    "bears": ["HA-03", "SP-MP-42"]
   },
   {
     "id": "MO-05",
@@ -331,7 +345,22 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["SP-02", "SP-03", "SP-04", "SP-14", "SP-15", "SP-16", "SP-A1", "AM-03"]
+    "bears": [
+      "SP-02",
+      "SP-03",
+      "SP-04",
+      "SP-14",
+      "SP-15",
+      "SP-16",
+      "SP-A1",
+      "AM-03",
+      "LP-285",
+      "SP-A4",
+      "SP-A5",
+      "AM-12",
+      "PO-04",
+      "PO-22"
+    ]
   },
   {
     "id": "MO-06",
@@ -344,7 +373,18 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["SP-03", "AM-03", "SET-21"]
+    "bears": [
+      "SP-03",
+      "AM-03",
+      "SET-21",
+      "SP-TH-16",
+      "SP-TH-17",
+      "SP-TH-19",
+      "SP-TH-20",
+      "SP-TH-21",
+      "SP-TH-22",
+      "AM-12"
+    ]
   },
   {
     "id": "MO-07",
@@ -357,6 +397,173 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["SP-PR-23", "SP-TH-119", "SP-TH-13", "SP-TH-14"]
+  },
+  {
+    "id": "MO-08",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Custom models",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-06",
+      "HA-04",
+      "PH-34",
+      "SP-HA-312",
+      "SP-HA-150",
+      "SP-HA-161",
+      "SP-HA-169",
+      "SP-HA-170",
+      "SP-HA-171",
+      "SP-HA-172",
+      "SP-HA-173",
+      "SP-HA-174",
+      "SP-HA-175",
+      "SP-HA-176",
+      "SP-HA-177",
+      "SP-HA-178",
+      "SP-HA-179",
+      "SP-HA-180",
+      "SP-HA-181",
+      "SP-HA-182",
+      "SP-HA-300",
+      "SP-MP-62"
+    ]
+  },
+  {
+    "id": "MO-09",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Hide and order models (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "SET-06",
+      "HA-04",
+      "SP-HA-312",
+      "SP-HA-145",
+      "SP-HA-146",
+      "SP-HA-147",
+      "SP-HA-148",
+      "SP-HA-149",
+      "SP-HA-151",
+      "SP-HA-152",
+      "SP-HA-154",
+      "SP-HA-155",
+      "SP-HA-156",
+      "SP-HA-159",
+      "SP-HA-160",
+      "SP-HA-162",
+      "SP-HA-163",
+      "SP-HA-164",
+      "SP-HA-165",
+      "SP-HA-166",
+      "SP-HA-167",
+      "SP-HA-168",
+      "SP-HA-300",
+      "SP-MP-62"
+    ]
+  },
+  {
+    "id": "MO-10",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Context window meter",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HE-10", "PH-34", "LP-293"]
+  },
+  {
+    "id": "MO-11a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A Harness writes titles, branch names, commit and pull request text",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "DL-01",
+      "GC-14",
+      "GC-61",
+      "SP-SC-61",
+      "SP-SC-62",
+      "SP-SC-63",
+      "SP-SC-67",
+      "SP-SC-70",
+      "SP-SC-72",
+      "SP-SC-73",
+      "SP-SC-74",
+      "SP-TH-121",
+      "SP-TH-67",
+      "SP-TH-68",
+      "SP-TH-69"
+    ]
+  },
+  {
+    "id": "MO-11b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A \"text generator\" API writes them",
+    "reason": "Model provider API",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": {
+      "none": "the answer is Out (map)"
+    },
+    "answer": "Out (map)",
+    "bears": ["DL-01"]
+  },
+  {
+    "id": "MO-12",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Model favourites (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "LP-284",
+      "SP-HA-312",
+      "SP-HA-149",
+      "SP-HA-152",
+      "SP-HA-153",
+      "SP-HA-157",
+      "SP-HA-158",
+      "SP-HA-300"
+    ]
+  },
+  {
+    "id": "MO-14",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "A mode that is not available shows the cause (N)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["HI-01", "SP-15", "SP-16", "PO-04"]
   }
 ]

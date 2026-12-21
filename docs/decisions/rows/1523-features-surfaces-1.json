@@ -10,7 +10,19 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["PM-28", "GC-01", "GC-06", "GC-19", "PF-05"]
+    "bears": [
+      "PM-28",
+      "GC-01",
+      "GC-06",
+      "GC-19",
+      "PF-05",
+      "SP-PR-24",
+      "SP-PR-25",
+      "SP-TH-23",
+      "SP-TH-24",
+      "GC-13",
+      "GC-02"
+    ]
   },
   {
     "id": "GI-02",
@@ -49,7 +61,20 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R1", "GC-14"]
+    "bears": [
+      "FS-R1",
+      "GC-14",
+      "SP-WT-11",
+      "SP-WT-12",
+      "SP-WT-13",
+      "SP-WT-14",
+      "SP-WT-15",
+      "SP-WT-16",
+      "SP-WT-18",
+      "SP-WT-19",
+      "SP-WT-83",
+      "SP-WT-101"
+    ]
   },
   {
     "id": "GI-05",
@@ -63,7 +88,19 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-D1", "GC-60", "GC-61", "GC-62", "GC-63"]
+    "bears": [
+      "FS-D1",
+      "GC-60",
+      "GC-61",
+      "GC-62",
+      "GC-63",
+      "SP-SC-12",
+      "SP-SC-13",
+      "SP-SC-14",
+      "SP-SC-15",
+      "SP-SC-16",
+      "PM-24"
+    ]
   },
   {
     "id": "GI-06",
@@ -76,7 +113,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-60", "GC-A1"]
+    "bears": ["GC-60", "GC-A1", "SP-SC-12", "SP-SC-13", "SP-SC-14"]
   },
   {
     "id": "GI-07",
@@ -89,7 +126,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-06", "GC-17", "NW-06"]
+    "bears": ["GC-06", "GC-17", "NW-06", "LP-242", "SP-07"]
   },
   {
     "id": "GI-08",
@@ -103,7 +140,20 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R3", "GC-10", "GC-31", "PF-05"]
+    "bears": [
+      "FS-R3",
+      "GC-10",
+      "GC-31",
+      "PF-05",
+      "SP-WT-3",
+      "SP-WT-4",
+      "SP-WT-5",
+      "SP-WT-8",
+      "SP-WT-9",
+      "SP-WT-10",
+      "SP-WT-82",
+      "SP-WT-80"
+    ]
   },
   {
     "id": "GI-09",
@@ -119,7 +169,44 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-30", "GC-31", "GC-32", "GC-34", "PF-06"]
+    "bears": [
+      "GC-30",
+      "GC-31",
+      "GC-32",
+      "GC-34",
+      "PF-06",
+      "SP-WT-86",
+      "SP-WT-88",
+      "SP-WT-25",
+      "SP-WT-26",
+      "SP-WT-28",
+      "SP-WT-29",
+      "SP-WT-30",
+      "SP-WT-31",
+      "SP-WT-32",
+      "SP-WT-33",
+      "SP-WT-34",
+      "SP-WT-35",
+      "SP-WT-36",
+      "SP-WT-37",
+      "SP-WT-38",
+      "SP-WT-39",
+      "SP-WT-40",
+      "SP-WT-41",
+      "SP-WT-42",
+      "SP-WT-43",
+      "SP-WT-44",
+      "SP-WT-45",
+      "SP-WT-46",
+      "SP-WT-47",
+      "SP-WT-48",
+      "SP-WT-49",
+      "SP-WT-50",
+      "SP-WT-51",
+      "SP-WT-52",
+      "SP-WT-53",
+      "GC-33"
+    ]
   },
   {
     "id": "GI-10",
@@ -149,7 +236,22 @@
       "PF-13",
       "PF-14",
       "PF-15",
-      "PF-18"
+      "PF-18",
+      "SP-PR-151",
+      "SP-PR-152",
+      "SP-PR-155",
+      "SP-PR-157",
+      "SP-PR-158",
+      "SP-PR-159",
+      "SP-PR-160",
+      "SP-PR-161",
+      "SP-PR-162",
+      "SP-PR-163",
+      "SP-PR-170",
+      "SP-PR-171",
+      "SP-PR-172",
+      "SP-PR-173",
+      "SP-D17"
     ]
   },
   {
@@ -163,7 +265,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-D1", "GC-02", "GC-11", "GC-22", "PM-28", "PM-32", "PF-08"]
+    "bears": ["FS-D1", "GC-02", "GC-11", "GC-22", "PM-28", "PM-32", "PF-08", "PM-31", "PM-20"]
   },
   {
     "id": "GI-12",
@@ -178,7 +280,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R2", "TO-11", "GC-21", "GC-A5"]
+    "bears": ["FS-R2", "TO-11", "GC-21", "GC-A5", "PO-23"]
   },
   {
     "id": "GI-13",
@@ -191,7 +293,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R1", "GC-15", "GC-A1"]
+    "bears": ["FS-R1", "GC-15", "GC-A1", "SP-SC-3", "SP-SC-4"]
   },
   {
     "id": "GI-14",
@@ -217,7 +319,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-A1"]
+    "bears": ["GC-A1", "SP-Q511"]
   },
   {
     "id": "GI-16",
@@ -230,7 +332,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-13"]
+    "bears": ["GC-13", "SP-WT-3", "SP-WT-7"]
   },
   {
     "id": "GI-17",
@@ -295,7 +397,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-18"]
+    "bears": ["GC-18", "LP-269"]
   },
   {
     "id": "GI-22",
@@ -336,7 +438,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23"]
+    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17"]
   },
   {
     "id": "GI-25",
@@ -349,6 +451,136 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["FS-R1", "GC-44", "GC-A1"]
+    "bears": [
+      "FS-R1",
+      "GC-44",
+      "GC-A1",
+      "SP-SC-3",
+      "SP-SC-5",
+      "SP-SC-6",
+      "SP-SC-7",
+      "SP-SC-8",
+      "SP-SC-9",
+      "SP-Q301"
+    ]
+  },
+  {
+    "id": "DI-01",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Diff pane with its sources",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-41", "GC-42", "GC-43", "GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-02",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Diff navigation",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-03",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Diff settings (S)",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": [
+      "FS-R1",
+      "GC-A1",
+      "SP-DI-1",
+      "SP-DI-2",
+      "SP-DI-3",
+      "SP-DI-4",
+      "SP-DI-5",
+      "SP-DI-6",
+      "SP-DI-7",
+      "SP-DI-8",
+      "SP-DI-9",
+      "SP-DI-10"
+    ]
+  },
+  {
+    "id": "DI-04",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Comments on diff lines and file lines",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-05",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "File viewer and editor",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-06",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "File browser and quick file picker",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-07a",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Views for Markdown, HTML, CSV, TSV, images, PDF",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": "scenario",
+    "answer": "In",
+    "bears": ["GC-A1"]
+  },
+  {
+    "id": "DI-07b",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Views for ZIP, Office, EPUB, notebooks, fonts",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "bears": []
   }
 ]

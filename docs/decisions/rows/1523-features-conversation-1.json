@@ -10,7 +10,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["LP-2", "LP-16", "LP-56", "LP-114", "LP-115", "LP-116", "LP-117", "PM-28", "SP-03"]
   },
   {
     "id": "TH-02",
@@ -23,7 +23,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-41", "PM-13"]
+    "bears": ["CM-41", "PM-13", "LP-117", "LP-118", "LP-119", "GC-01", "PM-16"]
   },
   {
     "id": "TH-03",
@@ -36,7 +36,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-41", "PM-14"]
+    "bears": ["CM-41", "PM-14", "LP-83", "PM-05"]
   },
   {
     "id": "TH-04",
@@ -64,7 +64,7 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
-    "bears": []
+    "bears": ["HA-03"]
   },
   {
     "id": "TH-06",
@@ -79,7 +79,7 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
-    "bears": []
+    "bears": ["LP-89", "PM-04"]
   },
   {
     "id": "TH-07",
@@ -92,7 +92,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["PM-09", "GC-12"]
+    "bears": ["PM-09", "GC-12", "GC-16"]
   },
   {
     "id": "TH-08",
@@ -105,7 +105,19 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "CM-21"]
+    "bears": [
+      "CM-40",
+      "CM-21",
+      "LP-31",
+      "LP-32",
+      "LP-34",
+      "LP-35",
+      "LP-36",
+      "LP-47",
+      "LP-55",
+      "LP-D5",
+      "HI-04"
+    ]
   },
   {
     "id": "TH-09",
@@ -118,7 +130,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["SET-07"]
+    "bears": ["SET-07", "LP-4", "LP-5", "LP-7"]
   },
   {
     "id": "TH-10",
@@ -131,7 +143,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "CM-21"]
+    "bears": ["CM-40", "CM-21", "LP-32", "LP-48", "LP-73", "LP-76", "SS-40"]
   },
   {
     "id": "TH-11",
@@ -144,7 +156,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["WM-46", "NW-05"]
+    "bears": ["WM-46", "NW-05", "LP-91", "LP-92", "LP-93", "LP-94", "LP-95", "WR-47", "WR-70", "SS-A5"]
   },
   {
     "id": "TH-12",
@@ -157,7 +169,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-21", "SS-40"]
+    "bears": ["CM-21", "SS-40", "LP-57", "LP-79", "LP-80", "LP-292", "SP-KB-111", "SP-TH-68", "SP-TH-73"]
   },
   {
     "id": "TH-13",
@@ -171,7 +183,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40"]
+    "bears": ["CM-40", "LP-33", "LP-34", "LP-37", "SP-GE-19", "HI-04"]
   },
   {
     "id": "TH-14",
@@ -187,7 +199,19 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
-    "bears": []
+    "bears": [
+      "LP-17",
+      "LP-38",
+      "LP-40",
+      "LP-41",
+      "LP-42",
+      "LP-43",
+      "LP-46",
+      "LP-50",
+      "LP-51",
+      "LP-165",
+      "LP-Q1"
+    ]
   },
   {
     "id": "TH-15",
@@ -200,7 +224,22 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "PO-03", "PO-43", "WM-46", "HI-07"]
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "PO-43",
+      "WM-46",
+      "HI-07",
+      "LP-34",
+      "LP-52",
+      "LP-68",
+      "LP-69",
+      "LP-70",
+      "LP-71",
+      "LP-77",
+      "LP-276",
+      "PO-02"
+    ]
   },
   {
     "id": "TH-16",
@@ -213,7 +252,21 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "PO-03", "PO-43"]
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "PO-43",
+      "LP-34",
+      "LP-52",
+      "LP-68",
+      "LP-69",
+      "LP-70",
+      "LP-71",
+      "LP-72",
+      "LP-78",
+      "LP-276",
+      "SP-TH-32"
+    ]
   },
   {
     "id": "TH-17",
@@ -226,7 +279,36 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "SS-01", "PO-03", "WM-60", "CS-11", "PO-43"]
+    "bears": [
+      "CM-40",
+      "SS-01",
+      "PO-03",
+      "WM-60",
+      "CS-11",
+      "PO-43",
+      "LP-86",
+      "LP-90",
+      "SP-AR-1",
+      "SP-AR-2",
+      "SP-AR-3",
+      "SP-AR-4",
+      "SP-AR-5",
+      "SP-AR-6",
+      "SP-AR-7",
+      "SP-AR-8",
+      "SP-AR-10",
+      "SP-AR-11",
+      "SP-AR-41",
+      "SP-AR-42",
+      "SP-AR-43",
+      "SP-AR-47",
+      "SP-AR-21",
+      "SP-AR-22",
+      "SP-AR-23",
+      "SP-AR-24",
+      "SP-AR-35",
+      "SP-AR-40"
+    ]
   },
   {
     "id": "TH-18",
@@ -239,7 +321,30 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["SS-03", "SS-A5", "PO-03", "GC-30", "GC-32", "GC-34"]
+    "bears": [
+      "SS-03",
+      "SS-A5",
+      "PO-03",
+      "GC-30",
+      "GC-32",
+      "GC-34",
+      "LP-87",
+      "LP-90",
+      "SP-AR-6",
+      "SP-AR-9",
+      "SP-AR-10",
+      "SP-AR-12",
+      "SP-AR-13",
+      "SP-AR-14",
+      "SP-AR-15",
+      "SP-AR-18",
+      "SP-AR-19",
+      "SP-AR-42",
+      "SP-AR-43",
+      "SP-AR-44",
+      "SP-AR-45",
+      "SP-AR-47"
+    ]
   },
   {
     "id": "TH-19",
@@ -252,7 +357,22 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40", "PO-03"]
+    "bears": [
+      "CM-40",
+      "PO-03",
+      "SP-TH-122",
+      "SP-TH-58",
+      "SP-TH-59",
+      "SP-TH-60",
+      "SP-TH-61",
+      "SP-TH-62",
+      "SP-TH-63",
+      "SP-TH-64",
+      "SP-TH-65",
+      "SP-TH-66",
+      "GC-71",
+      "GC-72"
+    ]
   },
   {
     "id": "TH-20",
@@ -280,7 +400,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-40"]
+    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37"]
   },
   {
     "id": "TH-22",
@@ -309,7 +429,28 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-04", "AM-10", "SS-56"]
+    "bears": [
+      "HI-04",
+      "AM-10",
+      "SS-56",
+      "LP-11",
+      "LP-41",
+      "LP-48",
+      "LP-49",
+      "LP-53",
+      "LP-54",
+      "LP-59",
+      "LP-60",
+      "LP-61",
+      "LP-62",
+      "LP-63",
+      "LP-66",
+      "LP-96",
+      "LP-97",
+      "LP-98",
+      "WR-46",
+      "SL-24"
+    ]
   },
   {
     "id": "TH-24",
@@ -322,7 +463,26 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": [
+      "LP-129",
+      "LP-139",
+      "LP-293",
+      "SP-AP-34",
+      "SP-AP-37",
+      "SP-AP-38",
+      "SP-AP-39",
+      "SP-AP-40",
+      "SP-AP-41",
+      "SP-AP-42",
+      "SP-AP-43",
+      "SP-AP-44",
+      "SP-AP-45",
+      "SP-AP-46",
+      "SP-AP-47",
+      "SP-AP-48",
+      "SP-AP-49",
+      "SP-AP-50"
+    ]
   },
   {
     "id": "TH-25",
@@ -335,7 +495,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["LP-1", "LP-129", "LP-147", "LP-148", "WR-67", "LP-D9"]
   },
   {
     "id": "TH-26",
@@ -348,7 +508,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["LP-149"]
   },
   {
     "id": "TH-27",
@@ -362,7 +522,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-30", "PH-81", "TO-11", "FS-D3"]
+    "bears": ["CM-30", "PH-81", "TO-11", "FS-D3", "LP-149", "LP-D9", "PH-80"]
   },
   {
     "id": "TH-28",
@@ -376,7 +536,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["CM-30", "PH-80", "PH-A3", "TO-11", "FS-D3"]
+    "bears": ["CM-30", "PH-80", "PH-A3", "TO-11", "FS-D3", "LP-236"]
   },
   {
     "id": "TH-29",
@@ -389,7 +549,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["SP-KB-311"]
   },
   {
     "id": "TH-30",
@@ -419,7 +579,7 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
-    "bears": []
+    "bears": ["PO-32"]
   },
   {
     "id": "TH-32",
@@ -433,7 +593,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": []
+    "bears": ["LP-138", "LP-225"]
   },
   {
     "id": "TH-33",
@@ -449,7 +609,7 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
-    "bears": []
+    "bears": ["LP-89"]
   },
   {
     "id": "TH-34",
@@ -466,128 +626,5 @@
     },
     "answer": "Later",
     "bears": []
-  },
-  {
-    "id": "TH-34a",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "The agent pins, snoozes, settles, archives, renames threads (T)",
-    "reason": "`t3_thread_organize`",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["TO-11", "FS-R2"]
-  },
-  {
-    "id": "TH-35",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Thread window that pops out (N)",
-    "reason": "Labs",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "bears": []
-  },
-  {
-    "id": "TH-36",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Send, then go to the next thread (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": []
-  },
-  {
-    "id": "TH-37",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Ask in a side chat about selected text (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["PH-81"]
-  },
-  {
-    "id": "TH-38",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Search field in the sidebar, with recent searches (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["SS-34"]
-  },
-  {
-    "id": "TH-39",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Project filter in the sidebar (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": []
-  },
-  {
-    "id": "TH-40",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Editor for what a thread row shows (N) (S)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": []
-  },
-  {
-    "id": "TH-41",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Setting that hides the sidebar links (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
-    "bears": []
-  },
-  {
-    "id": "TH-42",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Lineage: parent, forks, subagents, side chats (N)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "bears": ["CM-30", "CM-32"]
   }
 ]
