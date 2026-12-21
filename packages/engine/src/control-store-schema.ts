@@ -220,6 +220,7 @@ export const coordinationStackedOn = sqliteTable(
     headBranch: text("head_branch").notNull(),
     stack: integer("stack"),
     closedAtMillis: integer("closed_at_millis"),
+    mergedAtMillis: integer("merged_at_millis"),
   },
   (table) => [
     check("coordination_stacked_on_pull_request", sql`${table.pullRequest} > 0`),

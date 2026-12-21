@@ -116,9 +116,10 @@ export interface WorkflowPullRequestInput extends OpenPullRequestInput {
 }
 
 export interface StackedOnRecord {
-  readonly item: TrackerItem;
+  readonly item: Extract<TrackerItem, { readonly _tag: "Issue" }>;
   readonly stackedOn: StackedOn;
   readonly closedAtMillis: number | null;
+  readonly mergedAtMillis: number | null;
 }
 
 export interface SourceControlProviderService {
@@ -151,10 +152,10 @@ export interface SourceControlProviderService {
     number: number,
     base: string,
   ) => Effect.Effect<void, IssueTrackerError, RequestCaller>;
-  readonly pullRequestState: (
+  readonly pullRequestStates: (
     workspace: RegisteredWorkspace,
-    number: number,
-  ) => Effect.Effect<PullRequestState, IssueTrackerError, RequestCaller>;
+    numbers: ReadonlyArray<number>,
+  ) => Effect.Effect<ReadonlyMap<number, PullRequestState>, IssueTrackerError, RequestCaller>;
   readonly pullRequestBelow: (
     workspace: RegisteredWorkspace,
     pull: { readonly number: number; readonly stack: PullRequestStack | null },
@@ -241,7 +242,7 @@ export const emptyService: SourceControlProviderService = {
   placeInStack: unavailable,
   unstack: unavailable,
   changePullRequestBase: unavailable,
-  pullRequestState: unavailable,
+  pullRequestStates: unavailable,
   pullRequestBelow: () => Effect.succeed(null),
   resolvePullRequest: () => Effect.succeed(null),
   readPullRequest: () => Effect.succeed(null),

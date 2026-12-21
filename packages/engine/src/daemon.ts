@@ -72,14 +72,16 @@ const maintenanceTick = Effect.fn("Daemon.maintenanceHeartbeat")(
       (yield* WorkflowRun).refreshReviewPlans(),
       "review plan refresh failed",
     );
-    yield* continueAfterHeartbeatFailure(
-      checkStackedOnPullRequests(),
-      "stacked-on pull request check failed",
-    );
     yield* maintainWorktrees();
   },
   Effect.provideService(RequestCaller, "maintenance"),
 );
+
+const stackedOnHeartbeat = (pollIntervalMillis: number) =>
+  continueAfterHeartbeatFailure(checkStackedOnPullRequests(), "stacked-on pull request check failed").pipe(
+    Effect.repeat(Schedule.spaced(pollIntervalMillis)),
+    Effect.provideService(RequestCaller, "maintenance"),
+  );
 
 const maintenanceHeartbeat = (pollIntervalMillis: number) =>
   Effect.flatMap(Ref.make<ReadonlyArray<ActiveClaim>>([]), (unheldClaims) =>
@@ -108,9 +110,14 @@ export interface HeartbeatOptions {
 const activeHeartbeats = (options: HeartbeatOptions) =>
   continueAfterHeartbeatFailure(recoverCrashedRuns(), "crashed Run recovery failed").pipe(
     Effect.andThen(() =>
-      Effect.all([maintenanceHeartbeat(options.pollIntervalMillis), dispatchOnChange()], {
-        concurrency: "unbounded",
-      }),
+      Effect.all(
+        [
+          maintenanceHeartbeat(options.pollIntervalMillis),
+          stackedOnHeartbeat(options.pollIntervalMillis),
+          dispatchOnChange(),
+        ],
+        { concurrency: "unbounded" },
+      ),
     ),
     Effect.onInterrupt(() => Effect.flatMap(Scheduler, (scheduler) => scheduler.drain(options.drain))),
   );

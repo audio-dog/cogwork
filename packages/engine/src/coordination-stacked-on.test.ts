@@ -29,6 +29,7 @@ import {
 } from "./coordination-writes";
 import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
+import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { emptyService, type PullRequestState, SourceControlProvider } from "./source-control";
 import { StackSelection } from "./stack-selection";
@@ -40,6 +41,8 @@ class Probe extends Context.Service<
   {
     readonly notices: Queue.Queue<string>;
     readonly closeCalls: Ref.Ref<number>;
+    readonly reads: Ref.Ref<number>;
+    readonly openIssues: Ref.Ref<Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>>;
     readonly below: Ref.Ref<Effect.Effect<PullRequestState, IssueTrackerError>>;
   }
 >()("@cogwork/engine/coordination-stacked-on.test/Probe") {}
@@ -73,9 +76,23 @@ const tracker = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
     const empty = yield* makeEmpty;
-    const { notices } = yield* Probe;
+    const { notices, openIssues } = yield* Probe;
     return {
       ...empty,
+      observe: () =>
+        Ref.get(openIssues).pipe(
+          Effect.flatten,
+          Effect.map((ids) =>
+            ids.map((id) => ({
+              id,
+              title: id,
+              url: `https://github.com/colonylabs/cogwork/issues/${id.slice(1)}`,
+              assignees: [],
+              openBlockers: 0,
+              priority: "medium" as const,
+            })),
+          ),
+        ),
       commentIssue: (_binding, _item, body) => Queue.offer(notices, body).pipe(Effect.asVoid),
     };
   }),
@@ -83,9 +100,14 @@ const tracker = Layer.effect(
 
 const sourceControl = Layer.effect(
   SourceControlProvider,
-  Effect.map(Probe, ({ closeCalls, below }) => ({
+  Effect.map(Probe, ({ closeCalls, reads, below }) => ({
     ...emptyService,
-    pullRequestState: () => Effect.flatten(Ref.get(below)),
+    pullRequestStates: (_workspace: RegisteredWorkspace, pullRequests: ReadonlyArray<number>) =>
+      Ref.update(reads, (count) => count + 1).pipe(
+        Effect.andThen(Ref.get(below)),
+        Effect.flatten,
+        Effect.map((state) => new Map(pullRequests.map((number) => [number, state]))),
+      ),
     closePullRequest: () => Ref.update(closeCalls, (calls) => calls + 1),
   })),
 );
@@ -94,7 +116,15 @@ const probe = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
   Layer.effect(
     Probe,
     Effect.all(
-      { notices: Queue.unbounded<string>(), closeCalls: Ref.make(0), below: Ref.make(state) },
+      {
+        notices: Queue.unbounded<string>(),
+        closeCalls: Ref.make(0),
+        reads: Ref.make(0),
+        openIssues: Ref.make<Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>>(
+          Effect.succeed([WorkItemId.make("#1463"), WorkItemId.make("#1464")]),
+        ),
+        below: Ref.make(state),
+      },
       { concurrency: 1 },
     ),
   );
@@ -117,20 +147,34 @@ const environment = (state: Effect.Effect<PullRequestState, IssueTrackerError>) 
 
 const closed = Effect.succeed<PullRequestState>({ ...branches, state: "closed" });
 const open = Effect.succeed<PullRequestState>({ ...branches, state: "open" });
+const merged = Effect.succeed<PullRequestState>({
+  ...branches,
+  state: "merged",
+  mergeCommit: "abc",
+  mergedAtMillis: 1,
+});
 
-const claimStackedItem = () =>
+type ClaimLineage = typeof lineage;
+
+const claimStackedOn = (item: WorkItemRef, claimLineage: ClaimLineage, below: StackSelection) =>
   Effect.gen(function* () {
     yield* TestClock.setTime(1);
     const coordination = yield* Coordination;
-    yield* coordination.observe(issue, "issue:1463", Cause.cases.Unknown.make({}));
-    return yield* coordination.claim(issue, { operation, lineage, stackSelection });
+    yield* coordination.observe(item, claimLineage.root, Cause.cases.Unknown.make({}));
+    return yield* coordination.claim(item, { operation, lineage: claimLineage, stackSelection: below });
   });
 
-const releasedStackedItem = () =>
+const releasedStackedOn = (item: WorkItemRef, claimLineage: ClaimLineage, below: StackSelection) =>
   Effect.gen(function* () {
-    const claim = yield* claimStackedItem();
-    yield* (yield* Coordination).release(issue, claim);
+    const claim = yield* claimStackedOn(item, claimLineage, below);
+    yield* (yield* Coordination).release(item, claim);
   });
+
+const claimStackedItem = () => claimStackedOn(issue, lineage, stackSelection);
+const releasedStackedItem = () => releasedStackedOn(issue, lineage, stackSelection);
+
+const sibling = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1464") });
+const siblingLineage = { root: LineageId.make("issue:1464"), parent: null, hop: 0 };
 
 it.effect(
   "parks the item when the pull request below closes unmerged, keeps the Claim, and closes no pull request",
@@ -185,15 +229,7 @@ it.effect("posts one Park notice with the closed pull request and the two ways t
 );
 
 const noParkCases = [
-  {
-    name: "a merged pull request",
-    state: Effect.succeed<PullRequestState>({
-      ...branches,
-      state: "merged",
-      mergeCommit: "abc",
-      mergedAtMillis: 1,
-    }),
-  },
+  { name: "a merged pull request", state: merged },
   { name: "an open pull request", state: open },
   {
     name: "a failed read",
@@ -296,5 +332,76 @@ it.effect("keeps the park state across a daemon restart", () =>
       (yield* (yield* makeControlStoreCoordination).read(issue)).gate(operation)._tag,
       "Open",
     );
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("clears the park when the pull request below merges, and reads it no more", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* checkStackedOnPullRequests();
+
+    yield* setBelow(merged);
+    yield* checkStackedOnPullRequests();
+    yield* checkStackedOnPullRequests();
+
+    assert.strictEqual(yield* Ref.get((yield* Probe).reads), 2);
+    assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("reads every pull request below in a Workspace with one call", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* releasedStackedOn(
+      sibling,
+      siblingLineage,
+      StackSelection.cases.StackedOn.make({ pullRequest: 1451, headBranch: "1451", stack: null }),
+    );
+
+    yield* checkStackedOnPullRequests();
+
+    const coordination = yield* Coordination;
+    assert.strictEqual(yield* Ref.get((yield* Probe).reads), 1);
+    assert.deepStrictEqual((yield* coordination.read(issue)).gate(operation), stackedOnClosed);
+    assert.deepStrictEqual(
+      (yield* coordination.read(sibling)).gate(operation),
+      CoordinationGate.Parked({ reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1451 }) }),
+    );
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+const setOpenIssues = (ids: Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>) =>
+  Effect.flatMap(Probe, ({ openIssues }) => Ref.set(openIssues, ids));
+
+it.effect(
+  "reads no pull request below for an item that is no longer open, until the item is open again",
+  () =>
+    Effect.gen(function* () {
+      const { reads } = yield* Probe;
+      yield* releasedStackedItem();
+      yield* checkStackedOnPullRequests();
+
+      yield* setOpenIssues(Effect.succeed([]));
+      yield* checkStackedOnPullRequests();
+      const whileFinished = yield* Ref.get(reads);
+      yield* setOpenIssues(Effect.succeed([issue.id]));
+      yield* setBelow(open);
+      yield* checkStackedOnPullRequests();
+
+      assert.deepStrictEqual([whileFinished, yield* Ref.get(reads)], [1, 2]);
+      assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
+    }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("parks the item when the open items of the tracker cannot be read", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* setOpenIssues(
+      Effect.fail(new IssueTrackerError({ reason: "unavailable", retryable: true, message: "offline" })),
+    );
+
+    yield* checkStackedOnPullRequests();
+
+    assert.deepStrictEqual((yield* (yield* Coordination).read(issue)).gate(operation), stackedOnClosed);
   }).pipe(Effect.provide(environment(closed))),
 );

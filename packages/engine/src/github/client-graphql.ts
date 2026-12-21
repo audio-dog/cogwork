@@ -159,23 +159,37 @@ query ClosingReferences($owner: String!, $name: String!, $cursor: String) {
   }
 }`;
 
-export const pullClosingReferencesQuery = (count: number) => {
+export const pullAliasesPerQuery = 100;
+
+const pullRequestAliasesQuery = (operation: string, selection: string, count: number) => {
   const indexes = Array.from({ length: count }, (_, index) => index);
   const variables = indexes.map((index) => `, $number${index}: Int!`).join("");
   const pulls = indexes
-    .map(
-      (index) => `    pull${index}: pullRequest(number: $number${index}) {${closingReferencesFields}\n    }`,
-    )
+    .map((index) => `    pull${index}: pullRequest(number: $number${index}) {${selection}\n    }`)
     .join("\n");
   return `
-query PullClosingReferences($owner: String!, $name: String!${variables}) {
+query ${operation}($owner: String!, $name: String!${variables}) {
   repository(owner: $owner, name: $name) {
 ${pulls}
   }
 }`;
 };
 
-export const pullClosingReferencesVariables = (repo: GitHubRepoRef, numbers: ReadonlyArray<number>) =>
+export const pullClosingReferencesQuery = (count: number) =>
+  pullRequestAliasesQuery("PullClosingReferences", closingReferencesFields, count);
+
+const pullStateFields = `
+      number
+      state
+      headRefName
+      baseRefName
+      mergedAt
+      mergeCommit { oid }`;
+
+export const pullStatesQuery = (count: number) =>
+  pullRequestAliasesQuery("PullStates", pullStateFields, count);
+
+export const pullNumbersVariables = (repo: GitHubRepoRef, numbers: ReadonlyArray<number>) =>
   Object.fromEntries([
     ["owner", repo.owner],
     ["name", repo.name],
@@ -239,6 +253,30 @@ const closingReferencesOf = (
 
 export const closingReferencesFor = (repo: GitHubRepoRef, payload: typeof ClosingReferencesPayload.Type) =>
   closingReferencesOf(repo, payload.repository?.pullRequests.nodes ?? []);
+
+const PullStateBranches = {
+  number: Schema.Finite,
+  headRefName: Schema.String,
+  baseRefName: Schema.String,
+};
+
+export const PullStateNode = Schema.Union([
+  Schema.Struct({ ...PullStateBranches, state: Schema.Literal("OPEN") }),
+  Schema.Struct({ ...PullStateBranches, state: Schema.Literal("CLOSED") }),
+  Schema.Struct({
+    ...PullStateBranches,
+    state: Schema.Literal("MERGED"),
+    mergedAt: Schema.String,
+    mergeCommit: Schema.Struct({ oid: Schema.String }),
+  }),
+]).pipe(Schema.toTaggedUnion("state"));
+
+const PullStatesPayload = Schema.Struct({
+  repository: Schema.NullOr(Schema.Record(Schema.String, Schema.NullOr(PullStateNode))),
+});
+export type PullStateNode = typeof PullStateNode.Type;
+export type PullStatesPayload = typeof PullStatesPayload.Type;
+export const decodePullStates = Schema.decodeUnknownEffect(PullStatesPayload);
 
 export const pullClosingReferencesFor = (
   repo: GitHubRepoRef,
