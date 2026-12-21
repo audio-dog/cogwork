@@ -1,0 +1,145 @@
+packages/scenarios/AGENTS.md
+  s_a45bf6de1e677e::t_982e4deb03d8a9 102-137
+.github/workflows/prototype-states.yml
+  s_a45bf6de1e677e::t_d9e1423a1a84aa 1-56
+package.json
+  s_a45bf6de1e677e::t_43eefe0595ecfd 21
+packages/scenarios/package.json
+  s_a45bf6de1e677e::t_ab03d805f720b4 10-11
+packages/scenarios/playwright.config.mjs
+  s_a45bf6de1e677e::t_f89c8b9a0d8b2d 3-4,14-17
+packages/scenarios/src/cogwork.mjs
+  s_a45bf6de1e677e::t_2108bfc457bed3 26-31
+packages/scenarios/src/instance.mjs
+  s_a45bf6de1e677e::t_d56e2dcf6fcf50 80-82,96-97
+packages/scenarios/src/prototype-states-chat-home-home-and-panel.scenario.mjs
+  s_a45bf6de1e677e::t_901ff5888a9092 1-118
+packages/scenarios/src/prototype-states-chat-home-hover.scenario.mjs
+  s_a45bf6de1e677e::t_f838922dace423 1-71
+packages/scenarios/src/prototype-states-chat-home-row-controls.scenario.mjs
+  s_a45bf6de1e677e::t_0c450b9b174137 1-232
+packages/scenarios/src/prototype-states-chat-home-sidebar.scenario.mjs
+  s_a45bf6de1e677e::t_802cb057da2540 1-196
+packages/scenarios/src/prototype-states-chat-home-thread-list.scenario.mjs
+  s_a45bf6de1e677e::t_720772234fb078 1-267
+packages/scenarios/src/prototype-states-chat-thread-bar-states.scenario.mjs
+  s_a45bf6de1e677e::t_8f7bcc768db753 1-112
+packages/scenarios/src/prototype-states-chat-thread-composer-input.scenario.mjs
+  s_a45bf6de1e677e::t_d04be082292613 1-125
+packages/scenarios/src/prototype-states-chat-thread-composer.scenario.mjs
+  s_a45bf6de1e677e::t_2567267d4af70d 1-281
+packages/scenarios/src/prototype-states-chat-thread-formatting.scenario.mjs
+  s_a45bf6de1e677e::t_9fcf8bd310cd8d 1-202
+packages/scenarios/src/prototype-states-chat-thread-header.scenario.mjs
+  s_a45bf6de1e677e::t_f9068c8a658876 1-124
+packages/scenarios/src/prototype-states-chat-thread-messages.scenario.mjs
+  s_a45bf6de1e677e::t_b512c05d55889b 1-311
+packages/scenarios/src/prototype-states-chat-thread-notices.scenario.mjs
+  s_a45bf6de1e677e::t_d6f8b29047249b 1-3,5-6,8-12,14-15,17-21,23-27,29-189
+packages/scenarios/src/prototype-states-chat-thread-requests.scenario.mjs
+  s_a45bf6de1e677e::t_8264ed1fc6fc3e 1-179
+packages/scenarios/src/prototype-states-chat-thread-timeline.scenario.mjs
+  s_a45bf6de1e677e::t_77d0239282dc1f 1-334
+packages/scenarios/src/prototype-states-chat-thread.mjs
+  s_a45bf6de1e677e::t_67d1593738d918 1-121
+packages/scenarios/src/prototype-states-settings-about.scenario.mjs
+  s_a45bf6de1e677e::t_d30fae8dab1022 1-60
+packages/scenarios/src/prototype-states-settings-appearance-interface.scenario.mjs
+  s_a45bf6de1e677e::t_a197dcfa50ba12 1-160
+packages/scenarios/src/prototype-states-settings-appearance-sidebar-rows.scenario.mjs
+  s_a45bf6de1e677e::t_3e2ec5b5b53075 1-238
+packages/scenarios/src/prototype-states-settings-appearance-themes.scenario.mjs
+  s_a45bf6de1e677e::t_88aae8610d054c 1-153
+packages/scenarios/src/prototype-states-settings-appearance-typography.scenario.mjs
+  s_a45bf6de1e677e::t_0a39d913ca1d3a 1-172
+packages/scenarios/src/prototype-states-settings-archive.scenario.mjs
+  s_a45bf6de1e677e::t_de786603dc2898 1-161
+packages/scenarios/src/prototype-states-settings-chat.scenario.mjs
+  s_a45bf6de1e677e::t_6a022ab34098cc 1-100
+packages/scenarios/src/prototype-states-settings-diffs.scenario.mjs
+  s_a45bf6de1e677e::t_6d0e35cae015eb 1-60
+packages/scenarios/src/prototype-states-settings-frame.scenario.mjs
+  s_a45bf6de1e677e::t_ce1e4775f3d338 1-328
+packages/scenarios/src/prototype-states-settings-general.scenario.mjs
+  s_a45bf6de1e677e::t_cf944df3abc372 1-81
+packages/scenarios/src/prototype-states-settings-harnesses-add-dialog.scenario.mjs
+  s_a45bf6de1e677e::t_ac956ae5b72ecf 1-194
+packages/scenarios/src/prototype-states-settings-harnesses-editor.scenario.mjs
+  s_a45bf6de1e677e::t_69060ba87be516 1-169
+packages/scenarios/src/prototype-states-settings-harnesses-list.scenario.mjs
+  s_a45bf6de1e677e::t_63a2816c748e25 1-222
+packages/scenarios/src/prototype-states-settings-harnesses-models.scenario.mjs
+  s_a45bf6de1e677e::t_3f0e358c64bde4 1-252
+packages/scenarios/src/prototype-states-settings-harnesses-setup.scenario.mjs
+  s_a45bf6de1e677e::t_cd238f44bf87c4 1-242
+packages/scenarios/src/prototype-states-settings-keybindings-rows.scenario.mjs
+  s_a45bf6de1e677e::t_7aeb25cc579b09 1-294
+packages/scenarios/src/prototype-states-settings-keybindings-when.scenario.mjs
+  s_a45bf6de1e677e::t_41e944f3c6a614 1-183
+packages/scenarios/src/prototype-states-settings-keybindings.scenario.mjs
+  s_a45bf6de1e677e::t_50cbb10a9d2c17 1-256
+packages/scenarios/src/prototype-states-settings-model-picker.scenario.mjs
+  s_a45bf6de1e677e::t_7275c8f427a961 1-300
+packages/scenarios/src/prototype-states-settings-problems.scenario.mjs
+  s_a45bf6de1e677e::t_46cc9f1a8e3963 1-207
+packages/scenarios/src/prototype-states-settings-projects-actions.scenario.mjs
+  s_a45bf6de1e677e::t_e7ec4d5598388b 1-261
+packages/scenarios/src/prototype-states-settings-projects-icon.scenario.mjs
+  s_a45bf6de1e677e::t_0175d361274cbd 1-204
+packages/scenarios/src/prototype-states-settings-projects-repositories.scenario.mjs
+  s_a45bf6de1e677e::t_171803424ee65c 1-238
+packages/scenarios/src/prototype-states-settings-projects.scenario.mjs
+  s_a45bf6de1e677e::t_3f3475c0d99ae1 1-192
+packages/scenarios/src/prototype-states-settings-source-control.scenario.mjs
+  s_a45bf6de1e677e::t_77126e3e805cdb 1-383
+packages/scenarios/src/prototype-states-settings-threads-snooze.scenario.mjs
+  s_a45bf6de1e677e::t_dafc044c8f6bd7 1-163
+packages/scenarios/src/prototype-states-settings-threads.scenario.mjs
+  s_a45bf6de1e677e::t_de6e01269a269b 1-284
+packages/scenarios/src/prototype-states-settings-tools-dialog.scenario.mjs
+  s_a45bf6de1e677e::t_bc641453ed5181 1-287
+packages/scenarios/src/prototype-states-settings-tools.scenario.mjs
+  s_a45bf6de1e677e::t_3446787913fe8f 1-299
+packages/scenarios/src/prototype-states-settings-worktrees.scenario.mjs
+  s_a45bf6de1e677e::t_253e6fc037b58f 1-361
+packages/scenarios/src/prototype-states-workflow-editor-chat-and-import.scenario.mjs
+  s_a45bf6de1e677e::t_246d6213199ba4 1-275
+packages/scenarios/src/prototype-states-workflow-editor-composer.scenario.mjs
+  s_a45bf6de1e677e::t_1abade7cd9f7f9 1-297
+packages/scenarios/src/prototype-states-workflow-editor-page.scenario.mjs
+  s_a45bf6de1e677e::t_df5f52ad9437c3 1-301
+packages/scenarios/src/prototype-states-workflow-editor-text-and-agent.scenario.mjs
+  s_a45bf6de1e677e::t_4effcd1db77aef 1-185
+packages/scenarios/src/prototype-states-workflow-editor-triggers.scenario.mjs
+  s_a45bf6de1e677e::t_a87ee80727c862 1-248
+packages/scenarios/src/prototype-states-workflows-runs-main.scenario.mjs
+  s_a45bf6de1e677e::t_6669d72d0c4953 1-179
+packages/scenarios/src/prototype-states-workflows-runs-narrow.scenario.mjs
+  s_a45bf6de1e677e::t_9dd938418a8428 1-135
+packages/scenarios/src/prototype-states-workflows-runs-sidebar-lists.scenario.mjs
+  s_a45bf6de1e677e::t_a9b48c44280ead 1-143
+packages/scenarios/src/prototype-states-workflows-runs-sidebar.scenario.mjs
+  s_a45bf6de1e677e::t_38d3e84ee9f099 1-176
+packages/scenarios/src/prototype-states-workflows-runs-variants.scenario.mjs
+  s_a45bf6de1e677e::t_57a949d8146b1e 1-90
+packages/scenarios/src/prototype-states-workflows-runs.mjs
+  s_a45bf6de1e677e::t_247164b85ab779 1-80
+packages/scenarios/src/prototype-states.mjs
+  s_a45bf6de1e677e::t_ca6b5db93b5401 1-4,8-25,27-28,30-32,34-42,44-46,48-61,63-67,69-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c05db89d8c6da988a36bef7c6bb68304ac3ac875",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
