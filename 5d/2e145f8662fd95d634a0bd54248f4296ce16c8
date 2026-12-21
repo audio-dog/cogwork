@@ -1,0 +1,56 @@
+packages/engine/src/coordination-control-store.ts
+  s_4f967af826bd05::t_adf76fece997c7 201,211,261-264,408-419,444-445
+packages/engine/src/coordination-control-store.test.ts
+  s_4f967af826bd05::t_368fc9c4c4127d 87,275-276
+  s_4f967af826bd05::t_e311db8dae1339 305-307
+  s_4f967af826bd05::t_65710917477761 277-279
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_4f967af826bd05::t_65710917477761 209
+packages/engine/src/stack-state-tool.test.ts
+  s_4f967af826bd05::t_e311db8dae1339 276-283
+packages/engine/src/granola-source-fixtures.ts
+  s_4f967af826bd05::t_65710917477761 122
+packages/engine/src/control-store-schema.ts
+  s_4f967af826bd05::t_adf76fece997c7 223
+packages/engine/src/source-control.ts
+  s_4f967af826bd05::t_adf76fece997c7 122
+packages/engine/src/coordination-stacked-on.ts
+  s_4f967af826bd05::t_e249729ee09149 23-29
+  s_4f967af826bd05::t_31d6c000401862 41-42
+packages/engine/src/workflow-action-plan-fixtures.ts
+  s_4f967af826bd05::t_65710917477761 334
+packages/engine/src/trigger-observation-fixtures.ts
+  s_4f967af826bd05::t_65710917477761 388
+packages/engine/src/coordination.ts
+  s_4f967af826bd05::t_adf76fece997c7 336-340,388-392,484-485,502
+packages/engine/src/coordination-control-store-rows.ts
+  s_4f967af826bd05::t_adf76fece997c7 71,80,84
+packages/engine/src/trigger-observation-eligible-retry.test.ts
+  s_4f967af826bd05::t_65710917477761 61
+packages/engine/src/coordination-stacked-on.test.ts
+  s_4f967af826bd05::t_b20fcd672a24c4 307-310,312-314,316-318
+  s_4f967af826bd05::t_40c24cc616e006 89
+  s_4f967af826bd05::t_08891eae12a0df 43,87,127-132,201,306,311
+  s_4f967af826bd05::t_e311db8dae1339 90,99-104,315
+  s_4f967af826bd05::t_64c322534f55c0 319
+packages/engine/src/workflow-run-fixtures.ts
+  s_4f967af826bd05::t_65710917477761 149
+packages/engine/src/workflow-attention.test.ts
+  s_4f967af826bd05::t_65710917477761 126,307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5d2e145f8662fd95d634a0bd54248f4296ce16c8",
+  "prompts": {},
+  "sessions": {
+    "s_4f967af826bd05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df1f4ad4-d470-4274-a9a0-5525127495bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
