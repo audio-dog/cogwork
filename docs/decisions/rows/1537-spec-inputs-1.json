@@ -20,10 +20,11 @@
     "kind": "finding",
     "system": "shared",
     "words": "**Claude Code deletes a transcript that is older than 30 days** by default (read in docs and in source). So a thread that is idle for 30 days loses its native conversation, and the recovery of PH-03 is a usual event there.",
-    "reason": "Read in docs and in source. The origin: \"**Claude Code deletes a transcript** that is older than `cleanupPeriodDays`, 30 days by default (case 11) [D, S].\" The second sentence is an inference of the result note.",
+    "reason": "Read in docs and in source. The origin: \"**Claude Code deletes a transcript** that is older than `cleanupPeriodDays`, 30 days by default (case 11) [D, S].\" The second sentence is from the note of the prototype for other tickets, item 3, which has no label.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
-      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339"
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
     ],
     "proof": {
       "none": "a finding, no decision cites it"
@@ -35,10 +36,11 @@
     "kind": "finding",
     "system": "shared",
     "words": "**On Codex, a Cogwork Tool that only reads needs `readOnlyHint: true`.** With no hint, Codex refused each call of `thread-read`.",
-    "reason": "Ran. The origin: \"**`thread-read` on Codex and Cursor** (cases 16, 17) [R], with an image. On Codex, the tool needs `readOnlyHint: true`, or Codex refuses each call.\"",
+    "reason": "Ran for `thread-read` (case 16). The origin: \"**`thread-read` on Codex and Cursor** (cases 16, 17) [R], with an image. On Codex, the tool needs `readOnlyHint: true`, or Codex refuses each call.\" The words \"a Cogwork Tool that only reads\" are from the note of the prototype for other tickets, item 2, which has no label. TO-23 and AM-04 hold the rule. EN-17 holds a second way: `default_tools_approval_mode = \"approve\"` of the server.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
-      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339"
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md"
     ],
     "proof": {
       "none": "a finding, no decision cites it"
@@ -65,7 +67,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "**A thread of short visits gets no snapshot** (ran, and read in source): the limits of the snapshot start again each time a host opens the thread. Its open then reads each record: 2.4 ms for each MB, 123 ms at 50 MB, with no long block. If that is too slow, the host can keep an idle session for longer (`lifecycle.closeIdleSessionsAfterMs`). The measurement does not decide it.",
-    "reason": "Ran, and read in source. The origin: \"**The limits of the snapshot start again at each open [S, R].**\" and \"**The cost of no snapshot is time, not a block [R].**\" The report has `lifecycle.closeIdleSessionsAfterMs` [S].",
+    "reason": "Read in source and ran: the limits start again at each open (\"**The limits of the snapshot start again at each open [S, R].**\"). Inference: the result for a Cogwork thread (\"In Cogwork the live Session of ADR 0061 holds the package session only while its Harness process lives [I]. So a thread gets no snapshot when each visit writes less than 1 MB and ends less than 5 minutes after its first record.\"). Ran: the cost of the open (\"**The cost of no snapshot is time, not a block [R].**\"). The report has `lifecycle.closeIdleSessionsAfterMs` [S].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1729#issuecomment-7821743457",
       "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
@@ -128,11 +130,12 @@
     "ticket": 1750,
     "kind": "finding",
     "system": "shared",
-    "words": "**Each Harness takes a Skill from a folder of the Cogwork package (SK-01).** Claude Code: the `plugins` option. Codex: the request `skills/extraRoots/set`. Cursor: `local.dirs` with the `\"project\"` source.",
-    "reason": "Ran; Cursor to the request only on 2026-12-17, and with a turn on 2026-12-18 (SK-01). The origin is the table of the native options in the resolution, which SK-01 names as \"the table above\". The bullet of the comment has no label.",
+    "words": "**Each Harness takes a Skill from a folder of the Cogwork package (SK-01).** Claude Code: the `plugins` option. Codex: the request `skills/extraRoots/set`. Cursor: `local.dirs` with the `\"project\"` source. A Workflow needs no list of Skills (WM-25 stays).",
+    "reason": "Ran; Cursor to the request only on 2026-12-17, and with a turn on 2026-12-18 (SK-01). The origin is the table of the native options in the resolution, which SK-01 names as \"the table above\". The bullet of the comment has no label. SK-02 and SK-10 hold the folders; the new part is the name of each option. On Cursor the native option applies in Full access only (CD-02).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
-      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7822349336"
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7822349336",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
     ],
     "proof": {
       "none": "a finding, no decision cites it"

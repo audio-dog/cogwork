@@ -17,7 +17,10 @@
     "system": "shared",
     "words": "**The source of the move is the branch `prototype/1693-harness-recording` at `2ec362e5b`.** The build ports it with judgement and uses no name of the prototype (for example `cogwork.tool.started`). The two \"Input from\" comments on this ticket are its checklist.",
     "reason": "Each prototype file says \"not for a pull request\". | Evidence: S",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922471538"
+    ],
     "proof": "structure-check",
     "formerId": "RM-02"
   },
@@ -73,7 +76,7 @@
     "words": "**TS-23: a Scenario gets its first Recording in the first chat build ticket that runs the app on a rework adapter:** the thinnest full path (a person types a message, the daemon starts the CLI, the reply shows). The value that a Scenario scripts (FG-06) goes only into an `in` entry, never into an `out` entry. The file on disk does not change.",
     "reason": "A value in an `in` entry does not change what Cogwork must send, so the replay stays strict. The file stays `recorded`. | Evidence: I",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
-    "proof": "module-test",
+    "proof": "scenario",
     "formerId": "RM-07"
   },
   {

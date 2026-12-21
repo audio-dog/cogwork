@@ -5,8 +5,12 @@
     "kind": "finding",
     "system": "shared",
     "words": "**Where the fake stands (TS-22).** The Cursor program gets the SDK from one function. When `FAKE_HARNESS_RECORDING` names a Recording, that function gives the fake. So each line of the program that calls the SDK runs in a replay. One table lists the SDK members that the program uses: `Agent.create`, `agent.send`, `agent.close`, `run.wait`, `run.cancel`. The program cannot reach a member that is not in the table, also in a live run. So a Recording cannot miss a call.",
-    "reason": "R",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016"],
+    "reason": "R Change (2026-12-21): The build gets the module as a launch input (MV-05), and the table has more members: `run.steer`, `backgroundShells.watch`, `backgroundShells.stopAll` (FK-10, FK-16, FK-18).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883",
+      "https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"
+    ],
     "proof": {
       "none": "a finding, no decision cites it"
     }
@@ -112,14 +116,14 @@
     "ticket": 1781,
     "kind": "finding",
     "system": "shared",
-    "words": "**A Recording does not hold the answer of a callback.** `@cursor/sdk` 1.6.1 has an approval callback, `local.onToolApproval` [S]. The program rejects each request in this prototype, and HT-1 causes none. The case for an approval must add the answer to the format, as a thing that Cogwork sends.",
+    "words": "Replaced by FK-14.",
     "reason": "S, I Change (2026-12-21): The answer of a callback is in the Recording (FK-14) [R].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1781#issuecomment-7921061016",
       "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
     ],
     "proof": {
-      "none": "a finding, no decision cites it"
+      "none": "replaced by FK-14"
     }
   },
   {

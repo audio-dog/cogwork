@@ -5,10 +5,11 @@
     "kind": "feature",
     "system": "chat",
     "words": "Approval request: Approve, Always allow this session, Decline, Cancel",
-    "reason": "Claude, Codex. Cursor: not in the first build (#1521)",
+    "reason": "Claude, Codex. Cursor: not in the first build (#1521) Change (2026-12-21): Cursor gets the approval request in the first build (CU-04).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md",
-      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
     ],
     "proof": "scenario",
     "answer": "In",

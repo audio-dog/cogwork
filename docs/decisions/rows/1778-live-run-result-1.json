@@ -5,8 +5,11 @@
     "kind": "decision",
     "system": "shared",
     "words": "After a live run, `pnpm scenarios:live` writes or replaces one entry in `docs/decisions/results/<journey row ID>.json`. The file has one entry for each Harness. A new entry replaces the entry of its Harness in its place. The entry has the keys `kind`, `journey`, `harness`, `passed`, `commit`, `date` and `cliVersion`.",
-    "reason": "One file for each journey keeps each file small (the commit hook refuses a file of more than 20,000 bytes), and a diff shows one journey. The CLI changes outside the repository, so its version is part of the proof (TS-31).",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989"],
+    "reason": "One file for each journey keeps each file small (the commit hook refuses a file of more than 20,000 bytes), and a diff shows one journey. The CLI changes outside the repository, so its version is part of the proof (TS-31). Change (2026-12-21): A sign-in entry and a Ramp Router entry of `claude-code` stay in the file side by side, and that entry also has the key `authentication` (LJ-13).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7921340989",
+      "https://github.com/audio-dog/cogwork/issues/1778#issuecomment-7922061227"
+    ],
     "proof": "module-test"
   },
   {
