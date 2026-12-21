@@ -4,7 +4,7 @@ Part of [Rework deletion list](./rework-deletion-list.md). The verdicts and the 
 
 ## `features/`
 
-Paths are relative to `apps/desktop/src/renderer/src/`. `LP-n` is a row of the layout prototype catalog (`docs/research/chat-home-layout-prototype-catalog.md` on the branch `prototype/1535-chat-home-layout`). A test file follows its source file. A route composes features: when the body of a route moves, `Target` is the feature folder that gets it.
+Paths are relative to `apps/desktop/src/renderer/src/`. `LP-n` is a row of the layout prototype catalog (`docs/research/chat-home-layout-prototype-catalog.md`). A test file follows its source file. A route composes features: when the body of a route moves, `Target` is the feature folder that gets it.
 
 | File                                     | Lines | Verdict  | Target                 | Decision                               | Note                                                                                                                                              |
 | ---------------------------------------- | ----- | -------- | ---------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

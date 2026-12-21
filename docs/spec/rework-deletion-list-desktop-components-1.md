@@ -4,7 +4,7 @@ Part of [Rework deletion list](./rework-deletion-list.md). The verdicts and the 
 
 ## `components/` (1 of 2)
 
-Files are in `apps/desktop/src/renderer/src/components/`. `LP-n` is a row of the layout prototype catalog (`docs/research/chat-home-layout-prototype-catalog.md` on the branch `prototype/1535-chat-home-layout`). A test file follows its source file.
+Files are in `apps/desktop/src/renderer/src/components/`. `LP-n` is a row of the layout prototype catalog (`docs/research/chat-home-layout-prototype-catalog.md`). A test file follows its source file.
 
 | File                                | Lines | Verdict  | Target                 | Decision                        | Note                                                                                                                               |
 | ----------------------------------- | ----- | -------- | ---------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |

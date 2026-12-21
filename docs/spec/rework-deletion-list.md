@@ -6,7 +6,9 @@ file. [#1532](https://github.com/audio-dog/cogwork/issues/1532) decided it, and 
 and [0071](../adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md)
 record the target structure.
 
-This list describes the code on `main` at `533cd4dee`. The chat spec and the Workflows spec take
+This list describes the code on `main` at `533cd4dee`. The UI prototypes came to `main` after that
+commit ([#1771](https://github.com/audio-dog/cogwork/issues/1771)): their two parts describe them on
+2026-12-18, and the totals below do not count them. The chat spec and the Workflows spec take
 their deletion list from it. The build ticket that replaces a system deletes all that goes with it
 in the same change. After that, the root of `packages/engine/src` is the list of what is left.
 
@@ -71,6 +73,9 @@ in the same change. After that, the root of `packages/engine/src` is the list of
 - The desktop renderer, features, routes and state:
   [part 1](./rework-deletion-list-desktop-features-1.md),
   [part 2](./rework-deletion-list-desktop-features-2.md)
+- The UI prototypes: [part 1](./rework-deletion-list-prototypes-1.md) (the rule, the routes, the
+  fixture stores and the components), [part 2](./rework-deletion-list-prototypes-2.md) (the state
+  Scenarios and the other things that the prototypes added)
 
 ## The totals
 

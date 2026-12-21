@@ -10,7 +10,7 @@ export default defineConfig({
   sortPackageJson: true,
   overrides: [
     {
-      files: ["docs/research/settings-pages-*.md"],
+      files: ["docs/research/settings-pages-*.md", "docs/spec/prototype-ui-parts-list*.md"],
       options: { proseWrap: "never" },
     },
   ],
