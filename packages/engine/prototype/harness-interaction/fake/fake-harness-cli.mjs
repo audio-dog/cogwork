@@ -6,14 +6,14 @@ import { appendFileSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
 import { mcpSession } from "../endpoint/mcp-client.mjs";
-import { sameLine, toFixed, toMachine, volatilePairs } from "./format.mjs";
+import { markReached, sameLine, toFixed, toMachine, volatilePairs } from "./format.mjs";
 
 const folder = process.cwd();
 const entries = readFileSync(process.env.FAKE_HARNESS_RECORDING, "utf8")
   .split("\n")
   .filter((line) => line.trim() !== "")
   .map((line) => JSON.parse(line))
-  .filter((entry) => ["start", "in", "out", "exit", "call"].includes(entry.type));
+  .filter((entry) => ["start", "in", "out", "exit", "call", "mark"].includes(entry.type));
 
 // The cogwork entry that the adapter wrote: Claude Code gets it in the
 // initialize request, Codex in the config of thread/start.
@@ -83,6 +83,7 @@ const steps = {
     const reply = await endpoint.call(entry.tool, input, meta);
     report({ result: "called", tool: entry.tool, status: reply.status, answered: reply.message?.result !== undefined });
   },
+  mark: (entry) => markReached(process.env.FAKE_HARNESS_MARKS, entry.name),
   in: async (entry) => {
     process.stdout.write(`${toMachine(bound(entry.line), folder)}\n`);
   },

@@ -3,7 +3,7 @@
 // CLI (HARNESS_REPLAY=1). The live run gets a scratch Codex home with no MCP
 // server and no hook of the person (TS-27).
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -57,6 +57,13 @@ const cursorSignIn = (): { readonly apiKey: string; readonly email: string } =>
 /** TS-26: a live run uses the sign-in of the person. */
 export const cursorApiKey = () => (process.env.HARNESS_REPLAY === "1" ? FIXED_KEY : cursorSignIn().apiKey);
 
+/** The keys whose value changes between two live runs of one case, in what the adapter sends. */
+const VOLATILE_KEYS: Record<Harness, string> = {
+  claude: "request_id,uuid,session_id",
+  codex: "clientUserMessageId",
+  cursor: "",
+};
+
 const cliVersion = (command: string) => execFileSync(command, ["--version"], { encoding: "utf8" }).trim();
 
 const versionOf: Record<Harness, () => string> = {
@@ -71,12 +78,23 @@ const recordEnv: Record<Harness, (name: string, raw: string) => Record<string, s
   cursor: (_name, raw) => ({ CURSOR_SDK_RECORD_TO: raw }),
 };
 
-const holdsCursorSecret = (text: string) => {
+export const holdsCursorSecret = (text: string) => {
   const { apiKey, email } = cursorSignIn();
   return [apiKey, email].some((secret) => text.includes(secret));
 };
 
-export const recordingFor = (harness: Harness, name: string) => {
+type RecordingOutcome =
+  | { readonly saved: boolean; readonly reason?: string; readonly final?: string; readonly lines?: number }
+  | { readonly replayed: ReadonlyArray<Record<string, any>> }
+  | undefined;
+
+interface CaseRecording {
+  readonly env: Record<string, string>;
+  readonly mark: (mark: string) => void;
+  readonly finish: (passed: boolean) => RecordingOutcome;
+}
+
+export const recordingFor = (harness: Harness, name: string): CaseRecording => {
   const raw = join(outDir, "raw", `${harness}-${name}.ndjson`);
   const final = join(outDir, `${harness}-${name}.ndjson`);
   if (process.env.HARNESS_RECORD === "1") {
@@ -84,6 +102,7 @@ export const recordingFor = (harness: Harness, name: string) => {
     rmSync(raw, { force: true });
     return {
       env: recordEnv[harness](name, raw),
+      mark: (mark: string) => appendFileSync(raw, `${JSON.stringify({ type: "mark", name: mark })}\n`),
       finish: (passed: boolean) => {
         if (!passed) return { saved: false, reason: "the case did not pass" };
         const text = readFileSync(raw, "utf8");
@@ -105,19 +124,23 @@ export const recordingFor = (harness: Harness, name: string) => {
   }
   if (process.env.HARNESS_REPLAY === "1") {
     const report = join(outDir, "replay", `${harness}-${name}.jsonl`);
-    mkdirSync(join(outDir, "replay"), { recursive: true });
+    const marks = join(outDir, "replay", `${harness}-${name}.marks`);
+    rmSync(marks, { recursive: true, force: true });
+    mkdirSync(marks, { recursive: true });
     rmSync(report, { force: true });
     return {
       env: {
         PATH: `${shimDir}:${process.env.PATH}`,
         FAKE_HARNESS_RECORDING: final,
-        FAKE_HARNESS_VOLATILE_KEYS: harness === "claude" ? "request_id,uuid,session_id" : "",
+        FAKE_HARNESS_VOLATILE_KEYS: VOLATILE_KEYS[harness],
         FAKE_HARNESS_REPORT: report,
+        FAKE_HARNESS_MARKS: marks,
       },
+      mark: (mark: string) => writeFileSync(join(marks, mark), ""),
       finish: (_passed: boolean) => ({
         replayed: existsSync(report) ? readFileSync(report, "utf8").trim().split("\n").map((line) => JSON.parse(line)) : [],
       }),
     };
   }
-  return { env: {}, finish: (_passed: boolean) => undefined };
+  return { env: {}, mark: (_mark: string) => undefined, finish: (_passed: boolean) => undefined };
 };

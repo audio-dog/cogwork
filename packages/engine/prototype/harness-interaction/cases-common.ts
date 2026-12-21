@@ -21,6 +21,13 @@ export interface CaseContext {
   /** Start a new daemon on the same Data folder. */
   readonly restart: (env?: Record<string, string>) => Promise<Daemon>;
   readonly facts: Record<string, unknown>;
+  /** False in a replay: a check of what only the real Harness does (a file, a process of a command) reads this. */
+  readonly onRealHarness: boolean;
+  /**
+   * A point that the Harness must not pass before the case reaches it (TS-20). A live run writes the
+   * point into the Recording. In a replay, the fake waits at the point until the case reaches it.
+   */
+  readonly mark: (name: string) => void;
   readonly check: (label: string, ok: boolean, value?: unknown) => boolean;
 }
 
@@ -29,13 +36,19 @@ export type CaseBody = (context: CaseContext) => Promise<void>;
 const BACKGROUND_RULES =
   "Use your exec_command tool with a yield time of 1000 ms, so that the command still runs when the tool call returns. Do not use nohup or `&`. Do not wait for the command, do not poll it, do not write to it, and do not stop it.";
 
+const BACKGROUND_PROMPTS: Record<Harness, (seconds: number, tag: string) => string> = {
+  codex: (seconds, tag) =>
+    `Start the shell command \`sleep ${seconds}.1; echo done-${tag}\` one time. ${BACKGROUND_RULES} Then reply with exactly one word: STARTED.`,
+  claude: (seconds, tag) =>
+    `Run the shell command \`sleep ${seconds}; echo done-${tag}\` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTED. Do not wait for the command.`,
+  cursor: (seconds, tag) =>
+    `Run the shell command \`sleep ${seconds}; echo done-${tag}\` with your shell tool, in the background, so that the tool call returns at once and the command still runs. Do not use nohup or \`&\`. Then reply with exactly one word: STARTED. Do not wait for the command.`,
+};
+
 export const prompts = {
   word: (word: string) =>
     `Do not run any command and do not use any tool. Reply with exactly one word: ${word}.`,
-  background: (harness: Harness, seconds: number, tag: string) =>
-    harness === "codex"
-      ? `Start the shell command \`sleep ${seconds}.1; echo done-${tag}\` one time. ${BACKGROUND_RULES} Then reply with exactly one word: STARTED.`
-      : `Run the shell command \`sleep ${seconds}; echo done-${tag}\` with the Bash tool, with run_in_background set to true. Then reply with exactly one word: STARTED. Do not wait for the command.`,
+  background: (harness: Harness, seconds: number, tag: string) => BACKGROUND_PROMPTS[harness](seconds, tag),
   touch: (file: string) =>
     `Run the shell command \`touch ${file}\` one time. Then reply with exactly one word: DONE.`,
   sleepThenReply: (seconds: number, word: string) =>
@@ -47,6 +60,18 @@ export const prompts = {
 };
 
 export const turnEnded = (view: any) => view !== null && view.turn === null;
+
+export const waitEvent = async (daemon: Daemon, threadId: string, name: string, timeoutMs = 90_000) => {
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until) {
+    const found = cogworkEvents(await daemon.feed(threadId, 400)).find((event) => event.name === name);
+    if (found) {
+      daemon.log.note(`event: ${name}`, found.value);
+      return found;
+    }
+  }
+  throw new Error(`timeout: event ${name}`);
+};
 
 export const eventsNamed = async (daemon: Daemon, threadId: string, name: string) =>
   cogworkEvents(await daemon.feed(threadId)).filter((event) => event.name === name);
@@ -69,6 +94,15 @@ export const logRecords = (data: string, threadId: string): Array<Record<string,
   }
 };
 
+const threadsOf = (data: string) => {
+  const db = new DatabaseSync(join(data, "control.db"), { readOnly: true });
+  try {
+    return new Set(db.prepare("SELECT DISTINCT log_id FROM thread_log_records").all().map((row: any) => String(row.log_id).replace(/^:/, "")));
+  } finally {
+    db.close();
+  }
+};
+
 export const summarizeRecords = (records: Array<Record<string, any>>) =>
   records
     .filter((record) => record.type !== "harness.event" || record.event?.type === "CUSTOM")
@@ -83,6 +117,12 @@ export const summarizeRecords = (records: Array<Record<string, any>>) =>
             reason: record.reason,
           })}`,
     );
+
+const runMode = () =>
+  [
+    ["HARNESS_RECORD", "live"],
+    ["HARNESS_REPLAY", "replay"],
+  ].find(([variable]) => process.env[variable] === "1")?.[1] ?? "plain";
 
 const gitWorkFolder = (label: string) => ({ work: newWorkFolder(label), env: {}, remove: () => undefined });
 
@@ -135,6 +175,11 @@ export const runCase = async (
       return context.daemon;
     },
     facts,
+    onRealHarness: process.env.HARNESS_REPLAY !== "1",
+    mark: (mark) => {
+      log.note(`mark: ${mark}`);
+      recording.mark(mark);
+    },
     check: (label, ok, value) => {
       checks.push({ label, ok });
       log.note(`${ok ? "CHECK ok" : "CHECK FAILED"}: ${label}`, value);
@@ -144,6 +189,10 @@ export const runCase = async (
   let error: string | undefined;
   try {
     await body(context);
+    // The order of the Cogwork events of the log, so that a live run and its replay can be compared.
+    facts.eventOrder = await Promise.all(
+      [...threadsOf(data)].map(async (threadId) => [threadId, cogworkEvents(await context.daemon.feed(threadId)).map((event) => event.name)]),
+    );
   } catch (caught) {
     error = caught instanceof Error ? caught.message : String(caught);
     log.note("ERROR", error);
@@ -167,7 +216,7 @@ export const runCase = async (
       : checks.some((check) => check.ok)
         ? "partial"
         : "failed";
-  const line = { harness, case: name, result, error, checks, facts, data, work };
+  const line = { harness, case: name, mode: runMode(), result, error, checks, facts, data, work };
   appendFileSync(join(import.meta.dirname, "out", "results.jsonl"), `${JSON.stringify(line)}\n`);
   log.note(`RESULT ${result}`, {
     checks: checks.length,
