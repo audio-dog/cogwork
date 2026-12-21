@@ -6,7 +6,6 @@
 // and `useThreadLifecycle.tsx` of t3code.
 // Delete this file with the other layout-prototype files.
 
-import { Spinner } from "@cogwork/ui/components/spinner";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiFlashlightLine } from "@remixicon/react";
 
@@ -14,6 +13,7 @@ import { useChatSession } from "./layout-prototype-chat-context";
 import { chatLane, chatLaneContent } from "./layout-prototype-composer";
 import { usePrototype } from "./layout-prototype-context";
 import type { RunState } from "./layout-prototype-data";
+import { useNeedsYou, useNeedsYouVariant } from "./layout-prototype-needs-you-state";
 import { BackgroundWorkLine } from "./layout-prototype-notices-background-work";
 import { HarnessSetupBanner, ThreadErrorBanner } from "./layout-prototype-notices-banner-lane";
 import {
@@ -32,22 +32,30 @@ import {
   UnresponsiveStopLine,
 } from "./layout-prototype-notices-status-lines";
 import { pendingQuestions } from "./layout-prototype-pending";
+import { isPark, runStatusOf } from "./layout-prototype-runs-data";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 
 // ---------------------------------------------------------------------------------------------
 // E7: the Run of the thread
 // ---------------------------------------------------------------------------------------------
 
-const runStateLabel: Record<RunState, string> = {
-  working: "Running",
-  waiting: "Needs you",
-  queued: "Queued",
-  completed: "Completed",
-  cancelled: "Stopped",
-  failed: "Failed",
-};
-
 const runIsActive = (state: RunState) => state === "working" || state === "waiting";
+
+function ParkActions() {
+  const { meta } = usePrototype();
+  const { variant } = useNeedsYouVariant();
+  const { actions } = useNeedsYou();
+  const showsThePark = variant !== "off" && isPark(meta.thread);
+  if (!showsThePark) return null;
+  return (
+    <>
+      <span aria-hidden>·</span>
+      <span>{meta.thread.run?.parkCause}</span>
+      <span aria-hidden>·</span>
+      <InlineButton onClick={() => actions.tryAgain([meta.thread.id])}>Try again</InlineButton>
+    </>
+  );
+}
 
 /**
  * E7, CM-02, CM-03: the place where a person sees that the thread belongs to a Run, in the form of
@@ -58,6 +66,7 @@ export function RunBanner() {
   const { meta } = usePrototype();
   const editor = useWorkflowEditor();
   const { run } = meta.thread;
+  const status = runStatusOf(meta.thread);
   if (!run) return null;
   return (
     <div className="border-b">
@@ -78,10 +87,8 @@ export function RunBanner() {
             <span className="ms-0.5 text-muted-foreground/80">{run.trigger}</span>
           </span>
           <span className="ms-1.5 flex shrink-0 items-baseline gap-2.5">
-            <span className="flex items-center gap-1 self-center">
-              {run.state === "working" && <Spinner />}
-              {runStateLabel[run.state]}
-            </span>
+            <span>{status.bannerLabel ?? status.label}</span>
+            <ParkActions />
             {runIsActive(run.state) && (
               <>
                 <span aria-hidden>·</span>
