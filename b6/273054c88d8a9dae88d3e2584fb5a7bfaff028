@@ -1,0 +1,47 @@
+docs/research/workflows-runs-layout-prototype-catalog-open-filters.md
+  s_b5807af655de84::t_9a666552e7fd84 7-17
+  s_b5807af655de84::t_f761d8763686c3 1-6
+docs/research/workflows-runs-layout-prototype-catalog-sidebar.md
+  s_b5807af655de84::t_0bebdf0efb37fb 5-13
+docs/research/workflows-runs-layout-prototype-catalog-decisions.md
+  s_b5807af655de84::t_aa8e59baf42bd5 22-34,43-50
+  s_b5807af655de84::t_9a666552e7fd84 1,5
+  s_b5807af655de84::t_817e0af860d938 36-42
+  s_b5807af655de84::t_dc4861baf3a4fa 6,35
+docs/research/workflows-runs-layout-prototype-catalog.md
+  s_b5807af655de84::t_7866fd1c9e6ece 53-60,69
+  s_b5807af655de84::t_9a666552e7fd84 64-65
+docs/research/workflows-runs-layout-prototype-catalog-open-gaps.md
+  s_b5807af655de84::t_9a666552e7fd84 7-20
+  s_b5807af655de84::t_f761d8763686c3 1-6
+docs/research/workflows-runs-layout-prototype-catalog-main.md
+  s_b5807af655de84::t_7b1e509ee3d315 5-15
+docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md
+  s_b5807af655de84::t_4f1a018646ada1 71-81,93-103
+  s_b5807af655de84::t_8b4a57b9734f7a 5-19
+  s_b5807af655de84::t_aa8e59baf42bd5 82-92
+docs/research/workflows-runs-layout-prototype-catalog-open-rows.md
+  s_b5807af655de84::t_9a666552e7fd84 7-17
+  s_b5807af655de84::t_f761d8763686c3 1-6,18-32
+docs/research/workflows-runs-layout-prototype-catalog-assumptions.md
+  s_b5807af655de84::t_f761d8763686c3 1-20
+docs/research/workflows-runs-layout-prototype-catalog-open.md
+  s_b5807af655de84::t_ff24aec94cb358 1,5-7,9-14
+  s_b5807af655de84::t_f761d8763686c3 16,18-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6273054c88d8a9dae88d3e2584fb5a7bfaff028",
+  "prompts": {},
+  "sessions": {
+    "s_b5807af655de84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7245fa-eee1-4449-a1d1-71cc23c9052d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
