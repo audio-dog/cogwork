@@ -227,15 +227,14 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Does the dialog \"Add a theme\" have the search of community themes (\"Search community themes\", \"Find open-source themes from Open VSX.\")? It calls an outside service.\nNot decided here. The look and the features of the theme editor and of \"Add a theme\" belong to the prototype of custom themes (the map, \"Not yet specified\", \"Custom themes\"). The catalog rows SP-AP-198 to SP-AP-229 list the t3code features for that prototype.",
-    "reason": "Change (2026-12-18): The question is about a surface that this prototype did not make.",
+    "words": "Does the dialog \"Add a theme\" have the search of community themes (\"Search community themes\", \"Find open-source themes from Open VSX.\")? It calls an outside service.\nYes, as in t3code. The call to the outside service goes out only when the person searches.",
+    "reason": "Change (2026-12-18): The question is about a surface that this prototype did not make. Change (2026-12-21): The maintainer decided. FS-R5: the UI of t3code is the model. It spends no money (FS-R6).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md",
-      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
     ],
-    "proof": {
-      "none": "deferred to the prototype of custom themes"
-    }
+    "proof": "scenario"
   },
   {
     "id": "SP-AP-237",

@@ -153,12 +153,13 @@
     "system": "chat",
     "words": "The default view of the sidebar (TH-14, TH-47). | The View menu has Status, Project and Worktree. The default is Status.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md"
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
     ],
     "proof": {
       "none": "an open question: the prototype's behaviour is the default"
     },
-    "state": "open"
+    "state": "accepted"
   },
   {
     "id": "LP-Q2",

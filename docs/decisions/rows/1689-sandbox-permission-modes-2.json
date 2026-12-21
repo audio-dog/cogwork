@@ -14,10 +14,15 @@
     "ticket": 1689,
     "kind": "decision",
     "system": "chat",
-    "words": "For Cursor below Full access, the mode picker says \"blocks, does not ask\", until the approval wait for Cursor is built.",
-    "reason": "More than t3code: no misleading guarantee.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
-    "proof": "scenario"
+    "words": "Replaced by CU-04.",
+    "reason": "More than t3code: no misleading guarantee. Change (2026-12-21): The approval request for Cursor is in the first build (CU-04), so the mode picker has no note \"blocks, does not ask\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
+    ],
+    "proof": {
+      "none": "replaced by CU-04"
+    }
   },
   {
     "id": "SP-17",

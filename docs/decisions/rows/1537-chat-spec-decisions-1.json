@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CD-01",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A side chat goes with its parent. When a person deletes the parent thread, Cogwork deletes its side chats. When a person archives the parent thread, Cogwork archives its side chats. A fork is not changed by this.",
+    "reason": "The maintainer decided: as in t3code [S, https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662]. TH-27, TH-37, TH-17, TH-18.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"],
+    "proof": "scenario"
+  },
+  {
+    "id": "CD-02",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A Cursor thread gets the source `\"project\"` only in Full access. A thread below Full access does not get it, and it gets the Skills of Cogwork through a custom tool of the SDK.",
+    "reason": "The maintainer decided: as in t3code. `\"project\"` also loads the rules, the hooks and the MCP servers of the Project folder (SK-10). The custom tool loaded a Skill with the sandbox on and off [R, SK-10].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CD-03",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "chat",
+    "words": "A chat thread gets a short text of Cogwork that names the Cogwork Tools and the Skills. The text goes through the `instructions` field of the MCP `initialize` result of the Cogwork Tool endpoint. Cogwork changes no system prompt of a Harness. The spec holds the text.",
+    "reason": "The maintainer decided. t3code adds a text for its tools. The field reaches the model on each Harness (SK-12) [R].",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"],
+    "proof": "harness-case"
+  },
+  {
+    "id": "CD-04",
+    "ticket": 1537,
+    "kind": "decision",
+    "system": "shared",
+    "words": "A surface with no UI prototype gets no prototype before the build: the diff pane, the file browser and viewer, the terminal drawer, the Usage page, the import of Projects and threads with the welcome page, and the theme editor. For each one, an agent writes a catalog of the t3code UI from `.repos/t3code` (each control, word and state) as acceptance lines with a link to the source file, and a second agent compares the catalog with the t3code code. The build ticket starts from the t3code UI and uses the parts of `packages/ui`. No build ticket waits for a prototype.",
+    "reason": "The maintainer decided: each build ticket is `ready-for-agent` with no act of a person. This is an exception to DC-16 for these surfaces. FS-R5: the UI of t3code is the model.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"],
+    "proof": {
+      "none": "a rule for how the spec and the build tickets are written"
+    }
+  }
+]

@@ -74,9 +74,12 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "**The scan of `.agents/` goes,** with the Context assembler, the Customize page, and the switch for each contribution. Each Harness loads the skills, the rules and the subagents of the person itself. The contribution kinds `rules` and `subagent` go.",
-    "reason": "The maintainer. t3code has no such scan [source, docs]. The MCP server page, \"Found in your agents\", and the `/` and `$` menus are in the feature decisions (MS-07, MS-08, MS-06, CO-11). This answers PM-36.",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126"],
+    "words": "**The scan of `.agents/` goes,** with the Context assembler, the Customize page, and the switch for each contribution. Each Harness loads the skills, the rules and the subagents of the person itself. The contribution kinds `rules` and `subagent` go. One exception: the Cursor adapter reads the skill folders, only to fill the `/` menu and the `$` menu of the composer.",
+    "reason": "The maintainer. t3code has no such scan [source, docs]. The MCP server page, \"Found in your agents\", and the `/` and `$` menus are in the feature decisions (MS-07, MS-08, MS-06, CO-11). This answers PM-36. Change (2026-12-21): The maintainer decided. `@cursor/sdk` has no call that lists skills or commands (SK-04), and t3code reads the folders itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"
+    ],
     "proof": "structure-check"
   },
   {
