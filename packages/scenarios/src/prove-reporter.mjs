@@ -24,6 +24,7 @@ export default class ProveReporter {
     const message = result.error?.message;
     this.tests.set(test.id, {
       title: test.title,
+      tags: test.tags,
       status: result.status,
       failedExpectation: hasFailedExpectation(result.steps),
       message: message === undefined ? undefined : stripVTControlCharacters(message).trim(),

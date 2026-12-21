@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { buildLiveResult, type LiveOutcome, liveRunRefusal, reachesHost } from "./live-run.ts";
+import {
+  buildLiveResult,
+  type LiveOutcome,
+  liveRunRefusal,
+  reachesHost,
+  type ResultEntry,
+  resultEntryOf,
+  withResultEntry,
+} from "./live-run.ts";
 import type { ReportTest } from "./proof.ts";
 
 const harnesses = ["claude", "codex", "cursor"];
@@ -16,6 +24,7 @@ const run = {
 
 const testOf = (test: Partial<ReportTest>) => ({
   title: "The thread shows the reply",
+  tags: ["@JO-01"],
   failedExpectation: false,
   captures: [{ label: "reply", path: "/results/playwright/reply.png" }],
   ...test,
@@ -104,5 +113,83 @@ describe("a host that a live run reaches", () => {
     { host: ".cursor.sh", hostname: "cursor.sh.evil.example", reached: false },
   ])("$host and $hostname: $reached", ({ host, hostname, reached }) => {
     expect(reachesHost(host, hostname)).toBe(reached);
+  });
+});
+
+const rows = [
+  { id: "JO-01", kind: "journey" },
+  { id: "TH-27", kind: "feature" },
+];
+
+const entryOf = (outcome: LiveOutcome, candidate: Partial<typeof run> = {}) =>
+  resultEntryOf({ ...run, ...candidate }, outcome, rows);
+
+describe("the entry of a live run in the results of the decisions", () => {
+  it("holds the journey row, the Harness, the commit, the date and the CLI version of a pass", () => {
+    expect(entryOf(played([{ status: "passed" }]))).toEqual({
+      kind: "live-run",
+      journey: "JO-01",
+      harness: "codex",
+      passed: true,
+      commit: run.commit,
+      date: run.date,
+      cliVersion: run.cliVersion,
+    });
+  });
+
+  it("holds a failure as a result that did not pass", () => {
+    expect(entryOf(played([failedStep]))?.passed).toBe(false);
+  });
+
+  it.each([
+    { name: "a usage limit", outcome: played([failedStep], "You've hit your usage limit") },
+    { name: "a missing sign-in", outcome: { notRun: "Codex has no sign-in on this machine." } },
+  ])("writes no entry for $name", ({ outcome }) => {
+    expect(entryOf(outcome)).toBeUndefined();
+  });
+
+  it("writes no entry from a checkout with a change", () => {
+    expect(entryOf(played([{ status: "passed" }]), { uncommittedChanges: true })).toBeUndefined();
+  });
+
+  it("writes no entry for a Scenario with no tag of a journey row", () => {
+    expect(entryOf(played([{ status: "passed", tags: ["@TH-27"] }]))).toBeUndefined();
+  });
+
+  it("writes the Claude Code entry for Ramp Router until 2027-01-01, and none after", () => {
+    const before = { harness: "claude-ramp-router", date: "2026-12-31T23:59:59.000Z" };
+    const after = { harness: "claude-ramp-router", date: "2027-01-01T00:00:00.000Z" };
+
+    expect(entryOf(played([{ status: "passed" }]), before)?.harness).toBe("claude-code");
+    expect(entryOf(played([{ status: "passed" }]), after)).toBeUndefined();
+  });
+
+  it("writes the Claude Code entry for the Claude sign-in", () => {
+    expect(entryOf(played([{ status: "passed" }]), { harness: "claude" })?.harness).toBe("claude-code");
+  });
+});
+
+describe("the entries of one journey", () => {
+  const entryFor = (harness: ResultEntry["harness"], passed: boolean): ResultEntry => ({
+    kind: "live-run",
+    journey: "JO-01",
+    harness,
+    passed,
+    commit: run.commit,
+    date: run.date,
+    cliVersion: run.cliVersion,
+  });
+
+  it("replaces the entry of the same Harness in its place, and adds the entry of a new Harness", () => {
+    const entries = [entryFor("cursor", true), entryFor("codex", true)];
+
+    expect(withResultEntry(entries, entryFor("cursor", false))).toEqual([
+      entryFor("cursor", false),
+      entryFor("codex", true),
+    ]);
+    expect(withResultEntry(entries, entryFor("claude-code", true))).toEqual([
+      ...entries,
+      entryFor("claude-code", true),
+    ]);
   });
 });

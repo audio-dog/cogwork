@@ -7,6 +7,7 @@ const reportOf = (
 ): Report => ({
   tests: tests.map(({ status, failedExpectation = false, message }) => ({
     title: "The thread shows the reply",
+    tags: [],
     status,
     failedExpectation,
     message,

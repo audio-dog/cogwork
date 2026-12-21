@@ -75,6 +75,9 @@ export const Result = Schema.Union([
     journey: RowId,
     harness: Schema.Literals(harnesses),
     passed: Schema.Boolean,
+    commit: Schema.NonEmptyString,
+    date: Schema.NonEmptyString,
+    cliVersion: Schema.String,
   }),
   Schema.Struct({ kind: Schema.Literal("picture-compare"), row: RowId, agrees: Schema.Boolean }),
 ]).pipe(Schema.toTaggedUnion("kind"));
