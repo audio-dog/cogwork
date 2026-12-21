@@ -1,0 +1,34 @@
+packages/engine/prototype/harness-interaction/cases-common.ts
+  s_b0317ae40e88ee::t_d0dac4cb08d508 24-30,64-75,103-104,178-182
+  s_b0317ae40e88ee::t_570e31a65aaeed 121-125,219
+  s_b0317ae40e88ee::t_fbbe1a34a41a6c 97-100,192-195
+  s_b0317ae40e88ee::t_2d36fbf7b500fe 39-47,51
+  s_b0317ae40e88ee::t_00daa7f3ecba1e 101-102,105,126
+packages/engine/prototype/harness-interaction/fake/format.mjs
+  s_b0317ae40e88ee::t_a1cebae93e2ee5 12,15-16,19-20,34,36,47,49
+  s_b0317ae40e88ee::t_59d9e8683e9e29 17-18,35,48
+  s_b0317ae40e88ee::t_d0dac4cb08d508 3,5,96-108
+  s_b0317ae40e88ee::t_ce1579bfa04989 109
+packages/engine/prototype/harness-interaction/recordings.ts
+  s_b0317ae40e88ee::t_59d9e8683e9e29 81
+  s_b0317ae40e88ee::t_d0dac4cb08d508 6,60-66,105,127-129,135,137,139,145
+  s_b0317ae40e88ee::t_bd9d6c288741b3 86-97
+packages/engine/prototype/harness-interaction/fake/fake-harness-cli.mjs
+  s_b0317ae40e88ee::t_d0dac4cb08d508 9,16,86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "60162887ff06923867c42f3372114114f4d3deac",
+  "prompts": {},
+  "sessions": {
+    "s_b0317ae40e88ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14f97134-2f8c-4f1f-aa54-a90c7036c5a9",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
