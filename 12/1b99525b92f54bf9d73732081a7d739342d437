@@ -1,0 +1,25 @@
+packages/engine/src/github/pull-request-behind-merged.ts
+  s_9be2e86f337f3c::t_90f60c9bcdc7cc 8-13,72-103,112,116,118-144
+packages/engine/src/github/pull-request-read-plan.ts
+  s_9be2e86f337f3c::t_90f60c9bcdc7cc 24-35
+packages/engine/src/github/trigger-source-pull-request-conditions.test.ts
+  s_9be2e86f337f3c::t_90f60c9bcdc7cc 391-450
+packages/engine/src/github/pull-request-trigger-source.ts
+  s_9be2e86f337f3c::t_90f60c9bcdc7cc 209-217,227,251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "121b99525b92f54bf9d73732081a7d739342d437",
+  "prompts": {},
+  "sessions": {
+    "s_9be2e86f337f3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b72cd1cf-f64c-42e3-a964-9c51978d229f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
