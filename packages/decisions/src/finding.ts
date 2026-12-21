@@ -5,7 +5,10 @@ const groups = [
   { group: "merge", title: "In a build ticket, and in no merged pull request" },
   { group: "proof", title: "No proof of the kind that the row names" },
   { group: "ticket-ids", title: "A build ticket names no ID, or an ID that no row has" },
-  { group: "unlisted", title: "No feature lists the row, and it is not a rule for each ticket" },
+  {
+    group: "unlisted",
+    title: "No feature lists the row, no `rows` part names it, and it is not a rule for each ticket",
+  },
   { group: "prototype-line", title: "No acceptance line cites the prototype row of behaviour or state" },
   {
     group: "prototype-picture",

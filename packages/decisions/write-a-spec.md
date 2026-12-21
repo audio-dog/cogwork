@@ -41,7 +41,7 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
   `inference`, `finding`, `prototype-item` and `assumption` that no feature has in `bears`, whatever
   its state. So each such row is in the `bears` of each feature that it bears on. A row that bears on
   no feature goes into the `rows` part of the spec file of its area, and step 5 lists it for the
-  maintainer.
+  maintainer. The flag does not report a row that a `rows` part names.
 - **A deletion row** is in the `bears` of the feature whose build takes the job of the system, or
   removes its last user.
 - **A `rule`** is a rule for each ticket, and `print` writes it into each build ticket. Place it once,
