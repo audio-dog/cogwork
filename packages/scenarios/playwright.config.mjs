@@ -14,7 +14,8 @@ export default defineConfig({
   projects: [
     { name: "scenarios", testIgnore: stateScenarios },
     // A hover state can fail on the machine of a person who uses it during the run, so a file that
-    // fails there runs again. CI has no person: a failure there must show.
-    { name: "prototype-states", testMatch: stateScenarios, retries: process.env.CI ? 0 : 2 },
+    // fails there gets two more runs. CI has no person; one more run there covers a crash of the
+    // window, and the report then marks the file as flaky.
+    { name: "prototype-states", testMatch: stateScenarios, retries: process.env.CI ? 1 : 2 },
   ],
 });

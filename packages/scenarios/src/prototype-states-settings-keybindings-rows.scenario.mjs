@@ -7,8 +7,9 @@ import { prototypeStatesScenario } from "./prototype-states.mjs";
 const place = "/settings-prototype?page=keybindings";
 const rowWithNoCondition = "Editor: Open Favorite";
 const rowWithCondition = "Command Palette: Toggle";
-const chordWithNoRow = "ControlOrMeta+Shift+K";
-const chordOfThreeComposerRows = "ControlOrMeta+Enter";
+// The harness gives the window the platform of macOS, where the main modifier key is Meta.
+const chordWithNoRow = "Meta+Shift+K";
+const chordOfThreeComposerRows = "Meta+Enter";
 
 const button = (window, name) => window.getByRole("button", { name });
 const keyButton = (window, label) => button(window, `Edit shortcut for ${label}`);
