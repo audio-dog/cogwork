@@ -1,0 +1,21 @@
+.github/workflows/pull-request.yml
+  s_a45bf6de1e677e::t_ab5db800961a97 195-196,198
+docs/spec/rework-deletion-list-prototypes-2.md
+  s_a45bf6de1e677e::t_99f9b4cfe1317f 81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "716b05cd035f7cc5e836bf65733e76f39b948bc4",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
