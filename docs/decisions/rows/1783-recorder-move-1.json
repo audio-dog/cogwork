@@ -1,0 +1,101 @@
+[
+  {
+    "id": "MV-01",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The first build ticket that brings a rework adapter into `packages/harness` makes `packages/harness-testing`:** the format, the strict replay, the command that records, the fake of that adapter, and the cases of that adapter. Its Recordings go into its adapter package (TS-37). Each later adapter ticket adds its own fake. No ticket moves this code before an adapter exists.",
+    "reason": "See \"Why the move cannot happen now\". The maintainer chose this. | Evidence: R, S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "structure-check",
+    "formerId": "RM-01"
+  },
+  {
+    "id": "MV-02",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The source of the move is the branch `prototype/1693-harness-recording` at `2ec362e5b`.** The build ports it with judgement and uses no name of the prototype (for example `cogwork.tool.started`). The two \"Input from\" comments on this ticket are its checklist.",
+    "reason": "Each prototype file says \"not for a pull request\". | Evidence: S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "structure-check",
+    "formerId": "RM-02"
+  },
+  {
+    "id": "MV-03",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The live-run configuration is a launch input of the adapter.** The case sets it. A live run and its replay give the same value, so the Recording holds the arguments of that value. The app gives the configuration of the person (ADR 0071). No adapter reads `HARNESS_RECORD` or `HARNESS_REPLAY`. Claude Code: `settingSources` (`[]` in a case). Codex: the `CODEX_HOME` folder (a scratch folder in a case).",
+    "reason": "The prototype chooses `settingSources` from the record mode (`liveSettingSources` in `recordings.ts`) [S]. A Recording with `--setting-sources=` fails a strict replay of the app configuration `--setting-sources=user` (RC-05) [R]. | Evidence: R, S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "harness-case",
+    "formerId": "RM-03"
+  },
+  {
+    "id": "MV-04",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The arguments of the app configuration have a test of the adapter module, with no Harness:** a configuration goes in, the arguments come out. A Recording does not prove them.",
+    "reason": "Follows from RM-03. A test that needs no Harness is a test of its module (ADR 0072). | Evidence: I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "module-test",
+    "formerId": "RM-04"
+  },
+  {
+    "id": "MV-05",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**The Cursor program of Cogwork takes, as a launch input, the module that it loads in place of `@cursor/sdk`.** The default is `@cursor/sdk`. A test or a Scenario gives the replay module of `harness-testing`. No source file of the adapter imports a file of `harness-testing`.",
+    "reason": "The prototype seam imports `../fake/cursor-sdk-replay.mjs` when `FAKE_HARNESS_RECORDING` is set [S]. In the build, that is a source file that imports test code, which TS-36 forbids. Claude Code and Codex already get their fake by its path (`PATH`). | Evidence: S, I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "structure-check",
+    "formerId": "RM-05"
+  },
+  {
+    "id": "MV-06",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**TS-20: one fake program serves a test and a Scenario: yes.** The fake has no clock and does not wait for the times (45 replays, FK-01) [R]. **A case runs on the live clock (`it.live`), not on the test clock.** A test of a time limit of the adapter is a test of the module on the test clock, with the scripted adapter that ADR 0072 keeps as test support of `harness`.",
+    "reason": "A case starts a real process, reads real pipes, and waits by time (the reads every 300 ms, FK-02). `it.effect` runs on the test clock and does not move time by itself, so a wait of the case never ends and a time limit of the adapter never fires. Not ran. | Evidence: R, I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "module-test",
+    "formerId": "RM-06"
+  },
+  {
+    "id": "MV-07",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**TS-23: a Scenario gets its first Recording in the first chat build ticket that runs the app on a rework adapter:** the thinnest full path (a person types a message, the daemon starts the CLI, the reply shows). The value that a Scenario scripts (FG-06) goes only into an `in` entry, never into an `out` entry. The file on disk does not change.",
+    "reason": "A value in an `in` entry does not change what Cogwork must send, so the replay stays strict. The file stays `recorded`. | Evidence: I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "module-test",
+    "formerId": "RM-07"
+  },
+  {
+    "id": "MV-08",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**A Scenario gives the fake no marks folder,** so the fake does not hold at a `mark` entry.",
+    "reason": "With no folder the fake does not wait [S]. A Scenario waits for what the window shows; a hold is for a case that reads a short state (FK-02, FK-03). | Evidence: S, I",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "module-test",
+    "formerId": "RM-08"
+  },
+  {
+    "id": "MV-09",
+    "ticket": 1783,
+    "kind": "decision",
+    "system": "shared",
+    "words": "**TS-15: the fakes of `main` that print fixed output and the three live probes go in the build ticket that replaces the adapter that they test.** Each goes on the deletion list of the chat spec: `fake-claude.mjs`, `fake-claude-live.mjs` (`packages/claude-code`), `fake-codex.mjs` (`packages/codex-cli`), `fake-cursor-agent.mjs` (`packages/cursor-acp`), and `test:claude-live`, `test:codex-live`, `test:cursor-live`.",
+    "reason": "Each Scenario on `main` starts these fakes (`packages/scenarios/src/instance.mjs`, lines 14 to 16) [R]. The probes test the old adapters, which the rework deletes (ADR 0071). The ticket that replaces a system deletes it. | Evidence: R, S",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1783#issuecomment-7922859984"],
+    "proof": "structure-check",
+    "formerId": "RM-09"
+  }
+]

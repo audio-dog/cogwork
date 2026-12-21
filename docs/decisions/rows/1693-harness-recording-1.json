@@ -41,8 +41,11 @@
     "kind": "finding",
     "system": "shared",
     "words": "**Codex needs no field list.** Between two live runs, only the thread id changes in what the adapter sends, and the Harness made that id. The fake sends the recorded id, so the adapter sends it back unchanged.",
-    "reason": "R",
-    "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
+    "reason": "R Change (2026-12-21): The list of fields that the fake does not compare is: Claude Code `request_id`, `uuid`; Codex `clientUserMessageId` (new, only for a steer); Cursor none [R].",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
     "proof": {
       "none": "prototype finding"
     }
