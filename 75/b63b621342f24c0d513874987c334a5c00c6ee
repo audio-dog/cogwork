@@ -1,0 +1,121 @@
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-a.tsx
+  s_b5807af655de84::t_1bfeff58c4823f 36
+  s_b5807af655de84::t_60fb758e2fc7ec 1-7,9-11,13,15-25,27-35,37-48,50-51,53-58
+  s_b5807af655de84::t_094ab19b61dd3a 8,12,14,26,49,52
+packages/scenarios/src/prototype-states-needs-you.scenario.mjs
+  s_b5807af655de84::t_669a603b7bc69e 1-5,7-18,21-23,25-55,61-74,81-95,97-100,107-127,134-136
+  s_b5807af655de84::t_4f4794e7656850 6,19-20,24,56-60,75-80,96,101-106,128-133
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-data.ts
+  s_b5807af655de84::t_a0bc6ac3b64b2c 41
+  s_b5807af655de84::t_57ffbe32fff539 230
+  s_b5807af655de84::t_28ab9192289d5c 285-287
+  s_b5807af655de84::t_227f3c4843b65a 94,143,229,231,233-251,253,261,289,301,317
+  s_b5807af655de84::t_5a661b0051d698 288,290-291,293
+  s_b5807af655de84::t_e9c26ac8367452 1-40,42-93,95-142,144-228,232,252,254-260,262-284,292,294-300,302-316,318-323
+apps/desktop/src/renderer/src/components/layout-prototype-sidebar-rows.tsx
+  s_b5807af655de84::t_747fdbadf3d057 25,50-113,121-123,133-135,137-144
+  s_b5807af655de84::t_cccf1ad4a34cbe 14,16
+  s_b5807af655de84::t_227f3c4843b65a 32
+  s_b5807af655de84::t_f8aedb9fc4a8af 114-120
+docs/spec/rework-deletion-list-prototypes-2.md
+  s_b5807af655de84::t_d8e48c90d42097 25
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-bar.tsx
+  s_b5807af655de84::t_6ec0a49fab4d45 1-6,8-10,16-17,19-22,24-51,53-58,60-69
+  s_b5807af655de84::t_cccf1ad4a34cbe 7,18,23
+  s_b5807af655de84::t_57ffbe32fff539 11-15,52,59
+apps/desktop/src/renderer/src/store/layout-prototype.ts
+  s_b5807af655de84::t_094ab19b61dd3a 8,31-34,43
+  s_b5807af655de84::t_d6f33531ce4fe0 11,13
+packages/scenarios/src/prototype-states-workflows-runs-main.scenario.mjs
+  s_b5807af655de84::t_669a603b7bc69e 28
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-c.tsx
+  s_b5807af655de84::t_cccf1ad4a34cbe 10,197-200
+  s_b5807af655de84::t_6ec0a49fab4d45 102,115,121-132,146-157,189,196,204,225
+  s_b5807af655de84::t_f8aedb9fc4a8af 11,23,26,39,63,83-84,91,94,136,229,240-251
+  s_b5807af655de84::t_25ec2c013b403e 1-9,12-22,24-25,27-38,40-62,64-82,85-90,92-93,95-101,103-114,116-120,133-135,137-145,158-188,190-195,201-203,205-224,226-228,230-239,252
+apps/desktop/src/renderer/src/components/layout-prototype-runs-strip.tsx
+  s_b5807af655de84::t_227f3c4843b65a 13,22
+  s_b5807af655de84::t_cccf1ad4a34cbe 7
+  s_b5807af655de84::t_28ef81bce72929 9-12,32-34,38,40
+docs/spec/rework-deletion-list-prototypes-1.md
+  s_b5807af655de84::t_2c4730d12f93d7 19-22,38,60,85
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you.tsx
+  s_b5807af655de84::t_094ab19b61dd3a 7,11,16-17,25,41,48,52,54
+  s_b5807af655de84::t_6ec0a49fab4d45 1-6,8,10,12-15,18-24,28-29,31-35,37-40,42-47,49-51,53,55-58
+  s_b5807af655de84::t_57ffbe32fff539 9,26-27,30,36
+apps/desktop/src/renderer/src/components/layout-prototype-data.ts
+  s_b5807af655de84::t_1b3bfa5f3f0bf8 24-31,346,367,388,409
+apps/desktop/src/renderer/src/components/layout-prototype-frame.tsx
+  s_b5807af655de84::t_28ef81bce72929 192
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-rows.tsx
+  s_b5807af655de84::t_28ab9192289d5c 17-20,23-24
+  s_b5807af655de84::t_551bdb78f0cf2c 84-89,96,106-107
+  s_b5807af655de84::t_61bf581781f6a2 1,5-7,9-12,16,21,25-28,33-40,43-55,58-70,72,74,82-83,90-95,97-104,108-115
+  s_b5807af655de84::t_094ab19b61dd3a 2-4,8,13,15,22,29-32,41-42,56-57,71,73,81,105
+  s_b5807af655de84::t_1bfeff58c4823f 14,75-80
+apps/desktop/src/renderer/src/components/layout-prototype-provider.tsx
+  s_b5807af655de84::t_21cddc77d023f0 9-15,19,21,34-37,58,102,127
+  s_b5807af655de84::t_57ffbe32fff539 16
+apps/desktop/src/renderer/src/components/layout-prototype-runs-list.tsx
+  s_b5807af655de84::t_094ab19b61dd3a 187
+  s_b5807af655de84::t_227f3c4843b65a 26,100-121,129,139-147,151,167,169,172-186,191,193
+apps/desktop/src/renderer/src/components/layout-prototype-notices.tsx
+  s_b5807af655de84::t_28ef81bce72929 35,44,50-54,56-59,91
+  s_b5807af655de84::t_21cddc77d023f0 16,45,47,55,69,90
+  s_b5807af655de84::t_57ffbe32fff539 46,48-49
+apps/desktop/src/renderer/src/store/layout-prototype-needs-you.ts
+  s_b5807af655de84::t_094ab19b61dd3a 3-4,8-9,14-17
+  s_b5807af655de84::t_57ffbe32fff539 10
+  s_b5807af655de84::t_233e74f0ab386c 1-2,5-7,11-13,18-21
+docs/spec/prototype-states-with-no-picture-workflows-runs.md
+  s_b5807af655de84::t_2c4730d12f93d7 7-14
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-variant-b.tsx
+  s_b5807af655de84::t_60fb758e2fc7ec 1-15,17-26,28,30-44,46-100,102-131,133-152,154-160
+  s_b5807af655de84::t_f8aedb9fc4a8af 16,27,29,45,101,132,153
+apps/desktop/src/renderer/src/components/layout-prototype-runs-variant-d.tsx
+  s_b5807af655de84::t_f8aedb9fc4a8af 19,21,158-162,166-167,191-194,198-199
+  s_93b4757799d3bb::t_2bf4781863eb18 195
+  s_b5807af655de84::t_28ef81bce72929 32,34,123,163,165,168-169,186
+  s_b5807af655de84::t_57ffbe32fff539 33,121-122,125,164
+apps/desktop/src/renderer/src/components/layout-prototype-bar.tsx
+  s_b5807af655de84::t_21cddc77d023f0 20,87
+apps/desktop/src/renderer/src/components/layout-prototype-runs-bar.tsx
+  s_b5807af655de84::t_f8aedb9fc4a8af 41-43
+  s_b5807af655de84::t_28ef81bce72929 6
+  s_b5807af655de84::t_21cddc77d023f0 39-40,44-46,52,81-83,91
+  s_93b4757799d3bb::t_8a46476f43fed9 84-85
+apps/desktop/src/renderer/src/components/layout-prototype-runs-data.ts
+  s_b5807af655de84::t_f8aedb9fc4a8af 82-84,86-87
+  s_b5807af655de84::t_96e9a346e63681 9,11,27,32-42,58-59,69-70,76-77,100,106,110-124,128,134,147,151
+  s_b5807af655de84::t_747fdbadf3d057 6,43-52,56-57,61,64-67,73,80,89-91,94,104
+apps/desktop/src/renderer/src/components/layout-prototype-needs-you-state.ts
+  s_b5807af655de84::t_57ffbe32fff539 32-33
+  s_b5807af655de84::t_094ab19b61dd3a 17,19,22,24-31,40,42,46-48,50-55,62-65
+  s_b5807af655de84::t_233e74f0ab386c 1-16,18,20-21,23,34-39,41,43-45,49,56-61,66-78
+apps/desktop/src/renderer/src/routes/layout-prototype.tsx
+  s_b5807af655de84::t_d6f33531ce4fe0 12-13,32-34,36-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "75b63b621342f24c0d513874987c334a5c00c6ee",
+  "prompts": {},
+  "sessions": {
+    "s_93b4757799d3bb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3bfc3e15-d5a8-4321-ac37-1a859a51c1b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    },
+    "s_b5807af655de84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b7245fa-eee1-4449-a1d1-71cc23c9052d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": null
+    }
+  }
+}
