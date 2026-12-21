@@ -9,7 +9,10 @@ const groups = [
     group: "unlisted",
     title: "No feature lists the row, no `rows` part names it, and it is not a rule for each ticket",
   },
-  { group: "prototype-line", title: "No acceptance line cites the prototype row of behaviour or state" },
+  {
+    group: "prototype-line",
+    title: "No acceptance line cites the row: a prototype row of behaviour or state, or a reference row",
+  },
   {
     group: "prototype-picture",
     title: "The prototype row of words or layout has no picture compare that agrees",

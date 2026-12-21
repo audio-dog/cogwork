@@ -66,17 +66,17 @@ the spec files, and the body of each open issue that has a `Serves:` line.
 
 Each row has these keys:
 
-| Key        | Value                                                                                                                      |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `id`       | One format: `TH-27`, `SC-11a`, `LP-D4`, `SP-KB-Q1`. An acceptance line can take the ID of its feature and `.n`: `TH-27.1`. |
-| `ticket`   | The number of the ticket that the row came from.                                                                           |
-| `kind`     | `feature`, `decision`, `rule`, `inference`, `finding`, `prototype-item`, `acceptance-line`, `journey`, `assumption`.       |
-| `system`   | `shared`, `chat`, or `afk`.                                                                                                |
-| `words`    | The words of the decision.                                                                                                 |
-| `reason`   | Optional.                                                                                                                  |
-| `sources`  | The links to the source comments.                                                                                          |
-| `proof`    | `scenario`, `harness-case`, `module-test`, `structure-check`, `document`, or `{ "none": "<the reason>" }`.                 |
-| `formerId` | Optional. The old ID, when the row got a new one.                                                                          |
+| Key        | Value                                                                                                                                  |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`       | One format: `TH-27`, `SC-11a`, `LP-D4`, `SP-KB-Q1`. An acceptance line can take the ID of its feature and `.n`: `TH-27.1`.             |
+| `ticket`   | The number of the ticket that the row came from.                                                                                       |
+| `kind`     | `feature`, `decision`, `rule`, `inference`, `finding`, `prototype-item`, `reference-item`, `acceptance-line`, `journey`, `assumption`. |
+| `system`   | `shared`, `chat`, or `afk`.                                                                                                            |
+| `words`    | The words of the decision.                                                                                                             |
+| `reason`   | Optional.                                                                                                                              |
+| `sources`  | The links to the source comments.                                                                                                      |
+| `proof`    | `scenario`, `harness-case`, `module-test`, `structure-check`, `document`, or `{ "none": "<the reason>" }`.                             |
+| `formerId` | Optional. The old ID, when the row got a new one.                                                                                      |
 
 Some kinds have more keys:
 
@@ -89,6 +89,11 @@ Some kinds have more keys:
 | `assumption`      | `state`: `open`, `accepted`, or `rejected`.                                                     |
 
 A `rule` is a rule for each ticket: `print` writes each rule into each build ticket.
+
+A `reference-item` is one behaviour of t3code that Cogwork takes and that no other row holds: a
+control, a state, an error, a key, or a thing that does not happen. Its `sources` are links to the
+t3code source or to the feature inventory. An acceptance line cites it, as for a prototype row of
+behaviour.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
@@ -200,8 +205,9 @@ The report also shows these flags:
 - the data: a link to a row that does not exist, two rows with one ID, a proof that the kind does not permit;
 - a `Serves:` line with no ID, or with an ID that no row has;
 - a row that no feature has in `bears`, that no `rows` part names, and that is not a `rule`;
-- a prototype row of behaviour or state that no acceptance line cites;
+- a prototype row of behaviour or state, or a reference row, that no acceptance line cites;
 - a prototype row of words or layout with no picture compare that agrees;
+- the two flags above do not report a row whose words start with "Replaced by";
 - an assumption that is open;
 - a journey whose features are all merged, with no live run that passed on one of the three Harnesses
   on a commit whose history holds each merged pull request of each ticket that serves a feature of

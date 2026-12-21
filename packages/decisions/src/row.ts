@@ -1,7 +1,7 @@
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
-export const rowIdSource = String.raw`[A-Z]{1,3}(?:-[A-Z]{1,3})?-[A-Z]?\d{1,4}[a-z]?(?:\.\d{1,2})?`;
+export const rowIdSource = String.raw`[A-Z]{1,3}(?:-[A-Z]{1,3})?-[A-Z]?\d{1,4}[a-z]?(?:\.\d{1,3})?`;
 
 export const RowId = Schema.String.check(Schema.isPattern(new RegExp(`^${rowIdSource}$`))).pipe(
   Schema.brand("RowId"),
@@ -46,6 +46,7 @@ export const Row = Schema.Union([
     ...common,
     aspect: Schema.Literals(["behaviour", "state", "words", "layout"]),
   }),
+  Schema.Struct({ kind: Schema.Literal("reference-item"), ...common }),
   Schema.Struct({
     kind: Schema.Literal("acceptance-line"),
     ...common,

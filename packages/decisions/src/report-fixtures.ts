@@ -81,7 +81,7 @@ export const nameDecision: Row = {
   proof: "module-test",
 };
 
-const editItem: Row = {
+export const editItem: Row = {
   kind: "prototype-item",
   id: id("LP-44"),
   ticket: 1535,
@@ -92,7 +92,7 @@ const editItem: Row = {
   proof: { none: "The acceptance line TH-27.1 checks it." },
 };
 
-const labelItem: Row = {
+export const labelItem: Row = {
   kind: "prototype-item",
   id: id("LP-45"),
   ticket: 1535,
