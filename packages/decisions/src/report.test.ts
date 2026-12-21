@@ -6,6 +6,7 @@ import {
   chatSpecTemplate,
   completeEvidence,
   emptyNameAssumption,
+  liveRunOn,
   liveRuns,
   nameDecision,
   pictureAgrees,
@@ -41,7 +42,7 @@ const withTicket = (evidence: Evidence, number: number, change: Partial<Ticket>)
 const groupsFor = (findings: ReturnType<typeof reportAll>, subject: string) =>
   findings.filter((finding) => finding.subject === subject).map(({ group }) => group);
 
-const failedRun = { kind: "live-run", journey: RowId.make("JO-01"), harness: "claude-code" } as const;
+const failedRun = liveRunOn("claude-code", false);
 
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
 
@@ -148,7 +149,7 @@ describe("the report of all rows", () => {
     {
       name: "a journey with a live run that did not pass",
       evidence: withChange(complete, {
-        results: [{ ...failedRun, passed: false }, ...liveRuns.slice(1), pictureAgrees],
+        results: [failedRun, ...liveRuns.slice(1), pictureAgrees],
       }),
       subject: "JO-01",
       groups: ["live-run"],

@@ -198,10 +198,20 @@ export const pictureAgrees: Extract<Result, { readonly kind: "picture-compare" }
   agrees: true,
 };
 
+export const liveRunOn = (harness: "claude-code" | "codex" | "cursor", passed = true) => ({
+  kind: "live-run" as const,
+  journey: id("JO-01"),
+  harness,
+  passed,
+  commit: "0123456789abcdef",
+  date: "2026-12-21T10:00:00.000Z",
+  cliVersion: "1.0.0",
+});
+
 export const liveRuns: ReadonlyArray<Result> = [
-  { kind: "live-run", journey: id("JO-01"), harness: "claude-code", passed: true },
-  { kind: "live-run", journey: id("JO-01"), harness: "codex", passed: true },
-  { kind: "live-run", journey: id("JO-01"), harness: "cursor", passed: true },
+  liveRunOn("claude-code"),
+  liveRunOn("codex"),
+  liveRunOn("cursor"),
 ];
 
 export const completeEvidence = (ofRows: ReadonlyArray<Row> = rows): Evidence => {
