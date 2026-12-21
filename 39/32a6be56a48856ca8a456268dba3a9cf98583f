@@ -1,0 +1,32 @@
+packages/engine/src/daemon-composition-worktree-maintenance.test.ts
+  s_4f967af826bd05::t_0e423991bdc67c 63-64
+  s_4f967af826bd05::t_caea0ccb1ce66b 116
+  s_4f967af826bd05::t_1fa4c32c4fda56 1-11,16,19,26,31-52,59-62,65-69,75,86,93-96,98-115,117-120,122
+  s_4f967af826bd05::t_79b88048adacfc 53-58,97,121,123
+packages/engine/src/coordination-stacked-on.ts
+  s_4f967af826bd05::t_98b11312293515 36-43,45-48,54
+  s_4f967af826bd05::t_8bfc21c8accc68 44
+  s_4f967af826bd05::t_b5d1ab783437f2 1
+  s_4f967af826bd05::t_16b6b63379c36d 6,53,55
+packages/engine/src/coordination-stacked-on.test.ts
+  s_4f967af826bd05::t_f57e11b9c94203 79,82,95,372,374-375,383,390
+  s_4f967af826bd05::t_8e57a879120b33 45,123-125,373,384,387,394-407
+  s_4f967af826bd05::t_f4d53950c91813 83-94
+  s_4f967af826bd05::t_16b6b63379c36d 376-382,385-386,388-389,391-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3932a6be56a48856ca8a456268dba3a9cf98583f",
+  "prompts": {},
+  "sessions": {
+    "s_4f967af826bd05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df1f4ad4-d470-4274-a9a0-5525127495bd",
+        "model": "claude-haiku-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
