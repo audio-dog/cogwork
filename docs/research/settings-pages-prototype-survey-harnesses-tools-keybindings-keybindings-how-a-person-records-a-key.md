@@ -4,13 +4,13 @@
 
 States of the key control:
 
-| State | What shows | How it starts |
-| --- | --- | --- |
-| Rest | The key caps as a button, or the word "Unassigned" | No draft, not recording |
-| Recording | An empty mono text field, 11 rem wide, with the placeholder "Press shortcut". The aria-label is "Keybinding for {command}" | A click on the key caps, or focus on the field |
-| Draft | The same field with the stored form of the new key, such as `mod+shift+k`. A "Save" button shows left of the field | A key press during Recording |
-| Saving | The button shows "Saving" and is disabled. The row menu is disabled | A click on "Save" |
-| Field with no key, no focus | The field with the placeholder "Unassigned" | A draft that is empty text |
+| State                       | What shows                                                                                                                 | How it starts                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Rest                        | The key caps as a button, or the word "Unassigned"                                                                         | No draft, not recording                        |
+| Recording                   | An empty mono text field, 11 rem wide, with the placeholder "Press shortcut". The aria-label is "Keybinding for {command}" | A click on the key caps, or focus on the field |
+| Draft                       | The same field with the stored form of the new key, such as `mod+shift+k`. A "Save" button shows left of the field         | A key press during Recording                   |
+| Saving                      | The button shows "Saving" and is disabled. The row menu is disabled                                                        | A click on "Save"                              |
+| Field with no key, no focus | The field with the placeholder "Unassigned"                                                                                | A draft that is empty text                     |
 
 Rules:
 

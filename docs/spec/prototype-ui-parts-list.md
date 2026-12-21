@@ -14,13 +14,13 @@ This is the list for step 5 of [Merge the UI prototype branches into main as rou
 
 ## Counts
 
-| Prototype | Ticket | `.tsx` files read | Files with one row or more | Rows | Scroll regions | Rows with "Doubt" |
-| --- | --- | --- | --- | --- | --- | --- |
-| Chat home layout | #1535 | 64 | 44 | 95 | 17 | 28 |
-| Workflows and Runs layout, and `prototype-switcher.tsx` | #1755 | 9 | 4 | 6 | 2 | 0 |
-| Workflow editor | #1536 | 62 | 36 | 75 | 7 | 20 |
-| Settings pages | #1739 | 58 | 31 | 88 | 10 | 22 |
-| Total |  | 193 | 115 | 264 | 36 | 70 |
+| Prototype                                               | Ticket | `.tsx` files read | Files with one row or more | Rows | Scroll regions | Rows with "Doubt" |
+| ------------------------------------------------------- | ------ | ----------------- | -------------------------- | ---- | -------------- | ----------------- |
+| Chat home layout                                        | #1535  | 64                | 44                         | 95   | 17             | 28                |
+| Workflows and Runs layout, and `prototype-switcher.tsx` | #1755  | 9                 | 4                          | 6    | 2              | 0                 |
+| Workflow editor                                         | #1536  | 62                | 36                         | 75   | 7              | 20                |
+| Settings pages                                          | #1739  | 58                | 31                         | 88   | 10             | 22                |
+| Total                                                   |        | 193               | 115                        | 264  | 36             | 70                |
 
 Rows of the Settings pages by sub-table: frame 3, About 1, Appearance 10, Archive 3, Chat 0, Diffs 0, General 0, Harnesses 21, Keybindings 6, Model 0, Projects 24, Source control 5, Threads 2, Tools 12, Worktrees 1.
 
@@ -30,19 +30,19 @@ Rows by the first part that the row names: `field.tsx` 40, `empty.tsx` 24, `item
 
 ## The files
 
-| File | Contents | Rows |
-| --- | --- | --- |
-| [prototype-ui-parts-list-chat-home-chrome-composer.md](./prototype-ui-parts-list-chat-home-chrome-composer.md) | Chat home layout: header, details card, minimap, composer | 31 |
-| [prototype-ui-parts-list-chat-home-markdown-messages-notices.md](./prototype-ui-parts-list-chat-home-markdown-messages-notices.md) | Chat home layout: Markdown renderer, messages, notices, shared parts | 31 |
-| [prototype-ui-parts-list-chat-home-requests-sidebar-work-log.md](./prototype-ui-parts-list-chat-home-requests-sidebar-work-log.md) | Chat home layout: requests, sidebar, timeline, tool cards, work log | 33 |
-| [prototype-ui-parts-list-workflows-runs.md](./prototype-ui-parts-list-workflows-runs.md) | Workflows and Runs layout, `prototype-switcher.tsx` | 6 |
-| [prototype-ui-parts-list-workflow-editor-a.md](./prototype-ui-parts-list-workflow-editor-a.md) | Workflow editor: list, chat, import, variants A and D | 30 |
-| [prototype-ui-parts-list-workflow-editor-b.md](./prototype-ui-parts-list-workflow-editor-b.md) | Workflow editor: variant B | 22 |
-| [prototype-ui-parts-list-workflow-editor-c.md](./prototype-ui-parts-list-workflow-editor-c.md) | Workflow editor: variant C | 23 |
-| [prototype-ui-parts-list-settings-frame-appearance.md](./prototype-ui-parts-list-settings-frame-appearance.md) | Settings: frame, About, Appearance, Archive, Chat, Diffs, General | 17 |
-| [prototype-ui-parts-list-settings-harnesses-keybindings.md](./prototype-ui-parts-list-settings-harnesses-keybindings.md) | Settings: Harnesses, Keybindings, Model | 27 |
-| [prototype-ui-parts-list-settings-projects.md](./prototype-ui-parts-list-settings-projects.md) | Settings: Projects | 24 |
-| [prototype-ui-parts-list-settings-source-tools.md](./prototype-ui-parts-list-settings-source-tools.md) | Settings: Source control, Threads, Tools, Worktrees | 20 |
+| File                                                                                                                               | Contents                                                             | Rows |
+| ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---- |
+| [prototype-ui-parts-list-chat-home-chrome-composer.md](./prototype-ui-parts-list-chat-home-chrome-composer.md)                     | Chat home layout: header, details card, minimap, composer            | 31   |
+| [prototype-ui-parts-list-chat-home-markdown-messages-notices.md](./prototype-ui-parts-list-chat-home-markdown-messages-notices.md) | Chat home layout: Markdown renderer, messages, notices, shared parts | 31   |
+| [prototype-ui-parts-list-chat-home-requests-sidebar-work-log.md](./prototype-ui-parts-list-chat-home-requests-sidebar-work-log.md) | Chat home layout: requests, sidebar, timeline, tool cards, work log  | 33   |
+| [prototype-ui-parts-list-workflows-runs.md](./prototype-ui-parts-list-workflows-runs.md)                                           | Workflows and Runs layout, `prototype-switcher.tsx`                  | 6    |
+| [prototype-ui-parts-list-workflow-editor-a.md](./prototype-ui-parts-list-workflow-editor-a.md)                                     | Workflow editor: list, chat, import, variants A and D                | 30   |
+| [prototype-ui-parts-list-workflow-editor-b.md](./prototype-ui-parts-list-workflow-editor-b.md)                                     | Workflow editor: variant B                                           | 22   |
+| [prototype-ui-parts-list-workflow-editor-c.md](./prototype-ui-parts-list-workflow-editor-c.md)                                     | Workflow editor: variant C                                           | 23   |
+| [prototype-ui-parts-list-settings-frame-appearance.md](./prototype-ui-parts-list-settings-frame-appearance.md)                     | Settings: frame, About, Appearance, Archive, Chat, Diffs, General    | 17   |
+| [prototype-ui-parts-list-settings-harnesses-keybindings.md](./prototype-ui-parts-list-settings-harnesses-keybindings.md)           | Settings: Harnesses, Keybindings, Model                              | 27   |
+| [prototype-ui-parts-list-settings-projects.md](./prototype-ui-parts-list-settings-projects.md)                                     | Settings: Projects                                                   | 24   |
+| [prototype-ui-parts-list-settings-source-tools.md](./prototype-ui-parts-list-settings-source-tools.md)                             | Settings: Source control, Threads, Tools, Worktrees                  | 20   |
 
 One prototype is larger than the 20,000-byte limit for a Markdown file, so the chat home layout, the Workflow editor and the Settings pages each have more than one file.
 
@@ -63,12 +63,12 @@ No prototype file imports these parts: `trace.tsx`, `progress.tsx`, `sheet.tsx`,
 
 All commands ran in `apps/desktop/src/renderer/src/components/`. `$G` is `-g 'layout-prototype*' -g 'workflow-editor-prototype*' -g 'settings-prototype*' -g 'prototype-switcher.tsx'`.
 
-| Pass | Command | Hits |
-| --- | --- | --- |
-| 1 | `rg -n "<(button\|input\|select\|textarea\|label\|table\|hr\|kbd\|dialog\|progress\|details\|fieldset)\b" $G .` | 100 hits in 60 files. With `thead`, `tbody`, `tr`, `td`, `th`, `summary`, `meter`, `legend` added: 109 hits in 60 files |
-| 2 | `rg -n "role=" $G .` | 16 hits in 14 files: `alert` 6, `presentation` 4, `toolbar` 2, `note` 1, and 3 CSS selector strings |
-| 3 | `rg -n "aria-(pressed\|expanded\|selected\|checked)" $G .` | 45 hits in 31 files |
-| 3 | `rg -n "overflow-(y-\|x-)?(auto\|scroll)" $G .` | 58 hits in 42 files |
+| Pass | Command                                                                                                         | Hits                                                                                                                    |
+| ---- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| 1    | `rg -n "<(button\|input\|select\|textarea\|label\|table\|hr\|kbd\|dialog\|progress\|details\|fieldset)\b" $G .` | 100 hits in 60 files. With `thead`, `tbody`, `tr`, `td`, `th`, `summary`, `meter`, `legend` added: 109 hits in 60 files |
+| 2    | `rg -n "role=" $G .`                                                                                            | 16 hits in 14 files: `alert` 6, `presentation` 4, `toolbar` 2, `note` 1, and 3 CSS selector strings                     |
+| 3    | `rg -n "aria-(pressed\|expanded\|selected\|checked)" $G .`                                                      | 45 hits in 31 files                                                                                                     |
+| 3    | `rg -n "overflow-(y-\|x-)?(auto\|scroll)" $G .`                                                                 | 58 hits in 42 files                                                                                                     |
 
 Each hit of pass 1 and pass 2 is in a row or in a "does not fit" table. A hit in a `.ts` file or in a comment is text, not an element. Pass 3 was a full read of each `.tsx` file. The two pass 3 searches and a search for the native `title` attribute (8 places: 5 rows and 1 "does not fit" line) were a check of that read.
 

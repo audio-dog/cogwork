@@ -60,14 +60,14 @@ Other: `useHotkeyHint` (a label that shows while a modifier is held), `useHeldKe
 
 ## The fit with ADR 0062
 
-| ADR 0062 | The library | Result |
-| --- | --- | --- |
-| One list of App command ids in `packages/contracts` | `defineAppHotkeys` is a list of ids with one default each | Keep the list of Cogwork. See below. |
-| `keybindings.jsonc` holds only the rules of the person | `CustomHotkeys` also holds only the changes | The idea is the same. The shape is different. |
-| A rule is `{ key, command, when }` | A hotkey has `enabled` and `scope`. It has no condition text. | Cogwork owns `when`. |
-| Many rules for one command, and many commands for one key | One hotkey for each id | Does not fit. |
-| A later rule has priority | No order. Two equal hotkeys in one scope are a conflict. | Cogwork owns the order. |
-| A rule can remove a default | `null` for an id removes all its keys | Cogwork owns the removal of one rule. |
+| ADR 0062                                                  | The library                                                   | Result                                        |
+| --------------------------------------------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| One list of App command ids in `packages/contracts`       | `defineAppHotkeys` is a list of ids with one default each     | Keep the list of Cogwork. See below.          |
+| `keybindings.jsonc` holds only the rules of the person    | `CustomHotkeys` also holds only the changes                   | The idea is the same. The shape is different. |
+| A rule is `{ key, command, when }`                        | A hotkey has `enabled` and `scope`. It has no condition text. | Cogwork owns `when`.                          |
+| Many rules for one command, and many commands for one key | One hotkey for each id                                        | Does not fit.                                 |
+| A later rule has priority                                 | No order. Two equal hotkeys in one scope are a conflict.      | Cogwork owns the order.                       |
+| A rule can remove a default                               | `null` for an id removes all its keys                         | Cogwork owns the removal of one rule.         |
 
 The list of app hotkeys does not fit. [source, inference] The reasons:
 
@@ -91,15 +91,15 @@ Sequences are not in this list. The library has them: a sequence is an array of 
 
 ## The key text: t3code against the library
 
-| Part | t3code | The library | Proof |
-| --- | --- | --- | --- |
-| Modifiers | `mod`, `ctrl`, `cmd`, `meta`, `alt`, `shift` | Reads those words in any case. Writes `Mod`, `Control`, `Meta`, `Alt`, `Shift`. | [ran] |
-| The order | `mod`, `meta`, `ctrl`, `alt`, `shift` | `Mod`, `Alt`, `Shift`, or `Control`, `Alt`, `Shift`, `Meta` | [source] |
-| A letter | `k` | Reads `k`. Writes `K`. | [ran] |
-| A named key | `enter`, `arrowup`, `f6`, `space`, `esc` | `Enter`, `ArrowUp`, `F6`, `Space`, `Escape`. The names are case-sensitive. | [ran] |
-| Shift with a symbol | `mod+shift+[` | The recorder writes `Mod+{`. | [ran] |
-| A position on the keyboard | none | `Mod+[KeyS]` | [source] |
-| A sequence | none | An array: `["Mod+K", "Mod+S"]` | [ran] |
+| Part                       | t3code                                       | The library                                                                     | Proof    |
+| -------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- | -------- |
+| Modifiers                  | `mod`, `ctrl`, `cmd`, `meta`, `alt`, `shift` | Reads those words in any case. Writes `Mod`, `Control`, `Meta`, `Alt`, `Shift`. | [ran]    |
+| The order                  | `mod`, `meta`, `ctrl`, `alt`, `shift`        | `Mod`, `Alt`, `Shift`, or `Control`, `Alt`, `Shift`, `Meta`                     | [source] |
+| A letter                   | `k`                                          | Reads `k`. Writes `K`.                                                          | [ran]    |
+| A named key                | `enter`, `arrowup`, `f6`, `space`, `esc`     | `Enter`, `ArrowUp`, `F6`, `Space`, `Escape`. The names are case-sensitive.      | [ran]    |
+| Shift with a symbol        | `mod+shift+[`                                | The recorder writes `Mod+{`.                                                    | [ran]    |
+| A position on the keyboard | none                                         | `Mod+[KeyS]`                                                                    | [source] |
+| A sequence                 | none                                         | An array: `["Mod+K", "Mod+S"]`                                                  | [ran]    |
 
 Three facts make a problem for a file in the t3code form:
 

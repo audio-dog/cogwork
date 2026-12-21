@@ -6,15 +6,15 @@
 
 Step 1, "Provider". [S] `APD:503-527`.
 
-| Part | Exact words | Answer | Proposal | Source |
-| --- | --- | --- | --- | --- |
-| Heading | "Provider" | In | Add | `APD:505` |
-| Option grid | One radio card for each featured driver: "Codex", "Claude", "Grok Build", "OpenCode", "Antigravity", "Muse Code", "Pi" (registry order) | In for the three; Later for the others (R4, PS-09) | Add three; Defer the others | `APD:72-76`, `:507-513`; `providerClients.ts:50-79` |
-| Note | "We do not recommend managing multiple {Codex or Claude} accounts in T3 Code. More info" (link to the FAQ) | — | Reject | `MultipleAccountsNote.tsx:38-47` |
-| Link button | "Connect a ChatGPT account instead" (Codex only) | Later (PS-03b) | Defer | `APD:515-526` |
-| Fold | "Show more" / "Show less". It holds the other drivers ("fx", "Kiro" with the badge "Early Access"), the divider "Or choose from ACP Registry", and the registry search. | Later (PS-08, PS-09) | Defer | `APD:529-623` |
-| Footer, Codex | "Cancel", "Configure manually", "Sign in to Codex" (busy "Adding...") | In | Add | `APD:782-796` |
-| Footer, other drivers | "Cancel", "Next" | In | Add | `APD:797-804` |
+| Part                  | Exact words                                                                                                                                                             | Answer                                             | Proposal                    | Source                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | --------------------------- | --------------------------------------------------- |
+| Heading               | "Provider"                                                                                                                                                              | In                                                 | Add                         | `APD:505`                                           |
+| Option grid           | One radio card for each featured driver: "Codex", "Claude", "Grok Build", "OpenCode", "Antigravity", "Muse Code", "Pi" (registry order)                                 | In for the three; Later for the others (R4, PS-09) | Add three; Defer the others | `APD:72-76`, `:507-513`; `providerClients.ts:50-79` |
+| Note                  | "We do not recommend managing multiple {Codex or Claude} accounts in T3 Code. More info" (link to the FAQ)                                                              | —                                                  | Reject                      | `MultipleAccountsNote.tsx:38-47`                    |
+| Link button           | "Connect a ChatGPT account instead" (Codex only)                                                                                                                        | Later (PS-03b)                                     | Defer                       | `APD:515-526`                                       |
+| Fold                  | "Show more" / "Show less". It holds the other drivers ("fx", "Kiro" with the badge "Early Access"), the divider "Or choose from ACP Registry", and the registry search. | Later (PS-08, PS-09)                               | Defer                       | `APD:529-623`                                       |
+| Footer, Codex         | "Cancel", "Configure manually", "Sign in to Codex" (busy "Adding...")                                                                                                   | In                                                 | Add                         | `APD:782-796`                                       |
+| Footer, other drivers | "Cancel", "Next"                                                                                                                                                        | In                                                 | Add                         | `APD:797-804`                                       |
 
 - The note shows only when the environment already has a signed-in account of the same driver. [S] `MultipleAccountsNote.tsx:27-32`.
 - Cogwork change: D5, HA-01. Many accounts for one Harness are In. So the note is rejected.
@@ -23,11 +23,11 @@ Step 1, "Provider". [S] `APD:503-527`.
 
 Step 2, "Identity". [S] `APD:662-744`.
 
-| # | Row title (exact t3code words) | Description (exact words) | Control (kind; options with their labels; default) | t3code setting key | Project can override (yes/no) | Feature ID | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 27 | "Label" | "Shown in the provider list." | Text input. Placeholder "e.g. Work". Default: the driver label. | `providerInstances.{id}.displayName` | no | PS-05, PS-06 | In | Add | `APD:666-689`, `:223-227` |
-| 28 | "Instance ID" | "Letters, digits, '-', or '_'." | Text input. Placeholder "{driver}_work". Default: an id from the driver and the label, made free of a conflict. | the key of `providerInstances` | no | PS-05 | In | Add | `APD:690-731`, `:229-239` |
-| 29 | "Accent color" | "Optional marker shown in the picker." | Colour picker (same as row 5). Default none. | `providerInstances.{id}.accentColor` | no | PS-06 | In | Add | `APD:732-743` |
+| #   | Row title (exact t3code words) | Description (exact words)              | Control (kind; options with their labels; default)                                                              | t3code setting key                   | Project can override (yes/no) | Feature ID   | Answer (In/Later/Never/Out) | Proposal (Add/Defer/Reject) | Source (file:line)        |
+| --- | ------------------------------ | -------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------- | ------------ | --------------------------- | --------------------------- | ------------------------- |
+| 27  | "Label"                        | "Shown in the provider list."          | Text input. Placeholder "e.g. Work". Default: the driver label.                                                 | `providerInstances.{id}.displayName` | no                            | PS-05, PS-06 | In                          | Add                         | `APD:666-689`, `:223-227` |
+| 28  | "Instance ID"                  | "Letters, digits, '-', or '_'."        | Text input. Placeholder "{driver}_work". Default: an id from the driver and the label, made free of a conflict. | the key of `providerInstances`       | no                            | PS-05        | In                          | Add                         | `APD:690-731`, `:229-239` |
+| 29  | "Accent color"                 | "Optional marker shown in the picker." | Colour picker (same as row 5). Default none.                                                                    | `providerInstances.{id}.accentColor` | no                            | PS-06        | In                          | Add                         | `APD:732-743`             |
 
 - Errors of "Instance ID": "Instance ID is required.", "Instance ID must be 64 characters or fewer.", "Instance ID must start with a letter and use only letters, digits, '-', or '_'.", "An instance named '{id}' already exists." [S] `APD:78-92`.
 - The ids `codex` and `claudeAgent` are always reserved. [S] `APD:205-211`.

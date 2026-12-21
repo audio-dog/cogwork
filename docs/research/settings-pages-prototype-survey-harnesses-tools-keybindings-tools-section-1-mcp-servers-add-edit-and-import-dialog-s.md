@@ -2,11 +2,11 @@
 
 One dialog has three modes. `Dialog:36-39`
 
-| Mode | Title | Description | Submit button |
-| --- | --- | --- | --- |
-| add | "Add an MCP server" | "Every agent in this environment gets it." | "Add server" |
-| edit | "Edit ${server}" | "Every agent in this environment gets it." | "Save" |
-| import | "Add ${server} to T3 Code" | "Every agent gets it from T3 Code. The agent's own config stays as it is." | "Add server" |
+| Mode   | Title                      | Description                                                                | Submit button |
+| ------ | -------------------------- | -------------------------------------------------------------------------- | ------------- |
+| add    | "Add an MCP server"        | "Every agent in this environment gets it."                                 | "Add server"  |
+| edit   | "Edit ${server}"           | "Every agent in this environment gets it."                                 | "Save"        |
+| import | "Add ${server} to T3 Code" | "Every agent gets it from T3 Code. The agent's own config stays as it is." | "Add server"  |
 
 Source: `Dialog:170-183`, `Dialog:421-423`.
 
@@ -27,18 +27,18 @@ Source: `Dialog:170-183`, `Dialog:421-423`.
 
 Validation messages. Each shows below its field after the first submit. Only the first problem shows. [S] `Dialog:447-484`, `form.logic:122-162`
 
-| Field | Condition | Message |
-| --- | --- | --- |
-| Name | does not match `^[a-z][a-z0-9_-]*$`, is longer than 48 characters, or is `t3-code` or `t3-code-direct` | "Use lowercase letters, digits, - and _, starting with a letter." |
-| Name | a different server has the name | "T3 Code already has a server with this name." |
-| Command | empty | "Enter the command that starts the server." |
-| URL | empty | "Enter the server's URL." |
-| URL | not an http or https URL | "Enter an http:// or https:// URL." |
-| Client ID | empty in Manual | "Enter the client ID you registered." |
-| Issuer, Token endpoint | not empty and not an http or https URL | "Enter an http:// or https:// URL." |
-| Variable or header | the name is empty or has a space, "=" or ":" | "Give it a name without spaces." |
-| Variable or header | the name is used two times (headers ignore case) | "This name is already used above." |
-| Variable or header | "Secret" is on, the value is empty, and no saved value exists | "Enter a value, or remove it." |
+| Field                  | Condition                                                                                              | Message                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| Name                   | does not match `^[a-z][a-z0-9_-]*$`, is longer than 48 characters, or is `t3-code` or `t3-code-direct` | "Use lowercase letters, digits, - and _, starting with a letter." |
+| Name                   | a different server has the name                                                                        | "T3 Code already has a server with this name."                    |
+| Command                | empty                                                                                                  | "Enter the command that starts the server."                       |
+| URL                    | empty                                                                                                  | "Enter the server's URL."                                         |
+| URL                    | not an http or https URL                                                                               | "Enter an http:// or https:// URL."                               |
+| Client ID              | empty in Manual                                                                                        | "Enter the client ID you registered."                             |
+| Issuer, Token endpoint | not empty and not an http or https URL                                                                 | "Enter an http:// or https:// URL."                               |
+| Variable or header     | the name is empty or has a space, "=" or ":"                                                           | "Give it a name without spaces."                                  |
+| Variable or header     | the name is used two times (headers ignore case)                                                       | "This name is already used above."                                |
+| Variable or header     | "Secret" is on, the value is empty, and no saved value exists                                          | "Enter a value, or remove it."                                    |
 
 Error states of the dialog. [S]
 

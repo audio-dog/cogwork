@@ -4,10 +4,10 @@ Panel: `SecretsSettingsPanel`, `S/SecretsSettings.tsx:38-285`. The page shows in
 
 ### Section "Secret providers"
 
-| Row title | Description | Control | t3code setting key | Project can override | Feature ID | Answer | Proposal | Source |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| No secret providers configured. | Add a 1Password account, then pick it as the source of a provider variable. | none | `secretProviders` (empty) | no | SE-02 | Later | Defer | `S/SecretsSettings.tsx:126-129`, `K/settings.ts:1707` |
-| (one for each provider) the 1Password icon and `${config.label}` | `${kind.name} ·` then the account, hidden until a click. For an unknown kind: "Unsupported provider (${{ kind }})". | Buttons "Edit" and "Remove". | `secretProviders[id]` | no | SE-02, SE-03 | Later | Defer | `S/SecretsSettings.tsx:136-200` |
+| Row title                                                        | Description                                                                                                         | Control                      | t3code setting key        | Project can override | Feature ID   | Answer | Proposal | Source                                                |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------- | -------------------- | ------------ | ------ | -------- | ----------------------------------------------------- |
+| No secret providers configured.                                  | Add a 1Password account, then pick it as the source of a provider variable.                                         | none                         | `secretProviders` (empty) | no                   | SE-02        | Later  | Defer    | `S/SecretsSettings.tsx:126-129`, `K/settings.ts:1707` |
+| (one for each provider) the 1Password icon and `${config.label}` | `${kind.name} ·` then the account, hidden until a click. For an unknown kind: "Unsupported provider (${{ kind }})". | Buttons "Edit" and "Remove". | `secretProviders[id]`     | no                   | SE-02, SE-03 | Later  | Defer    | `S/SecretsSettings.tsx:136-200`                       |
 
 - Header action: an outline button "Add provider" with a plus icon.
 - Text when a Project is selected: "Environment-wide setting. Select an environment to change it."

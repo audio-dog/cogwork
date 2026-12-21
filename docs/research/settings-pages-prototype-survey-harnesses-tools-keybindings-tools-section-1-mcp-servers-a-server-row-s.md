@@ -12,18 +12,18 @@
 
 Status notes. Each note is a coloured dot, a label, and a tooltip. [S] `Tools:675-729`, `tools.logic:59-98`
 
-| Condition | Label | Tooltip | Dot |
-| --- | --- | --- | --- |
-| Signed in, and turned off | "Turned off" | "Turned off in settings. T3 Code still holds its sign-in." | warning |
-| Signed in, and a command server | "Local" | "Runs on this machine. T3 Code still holds its sign-in." | warning |
-| Signed in, and plain HTTP to a different machine | "Plain HTTP" | "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in." | warning |
-| Not signed in, and turned off | "Turned off" | "Turned off in settings." | muted |
-| Not signed in, and a command server | "Local" | "Runs on this machine; agents start it themselves." | ready |
-| Not signed in, and plain HTTP to a different machine | "Plain HTTP" | "Plain HTTP to another machine; T3 Code won't send it a sign-in." | warning |
-| The server did not answer | "Unreachable" | "Couldn't reach it to check for a sign-in." | error |
-| No OAuth sign-in, a URL server with one header or more | "Uses headers" | "Uses the headers set here. Every agent gets it." | ready |
-| No OAuth sign-in, other | "No sign-in" | "Needs no sign-in. Every agent gets it." | ready |
-| Signed in and usable, or in the group "Needs sign-in" | no note | — | — |
+| Condition                                              | Label          | Tooltip                                                                                            | Dot     |
+| ------------------------------------------------------ | -------------- | -------------------------------------------------------------------------------------------------- | ------- |
+| Signed in, and turned off                              | "Turned off"   | "Turned off in settings. T3 Code still holds its sign-in."                                         | warning |
+| Signed in, and a command server                        | "Local"        | "Runs on this machine. T3 Code still holds its sign-in."                                           | warning |
+| Signed in, and plain HTTP to a different machine       | "Plain HTTP"   | "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in." | warning |
+| Not signed in, and turned off                          | "Turned off"   | "Turned off in settings."                                                                          | muted   |
+| Not signed in, and a command server                    | "Local"        | "Runs on this machine; agents start it themselves."                                                | ready   |
+| Not signed in, and plain HTTP to a different machine   | "Plain HTTP"   | "Plain HTTP to another machine; T3 Code won't send it a sign-in."                                  | warning |
+| The server did not answer                              | "Unreachable"  | "Couldn't reach it to check for a sign-in."                                                        | error   |
+| No OAuth sign-in, a URL server with one header or more | "Uses headers" | "Uses the headers set here. Every agent gets it."                                                  | ready   |
+| No OAuth sign-in, other                                | "No sign-in"   | "Needs no sign-in. Every agent gets it."                                                           | ready   |
+| Signed in and usable, or in the group "Needs sign-in"  | no note        | —                                                                                                  | —       |
 
 Actions of a row. They show only with `canManage`. [S] `Tools:511-543`
 
