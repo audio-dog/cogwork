@@ -1,0 +1,24 @@
+packages/engine/src/coordination-stacked-on.ts
+  s_4f967af826bd05::t_aae518cc9b4427 43
+packages/engine/src/source-control.ts
+  s_4f967af826bd05::t_ad72d0b559c905 119
+packages/engine/src/coordination-control-store-rows.ts
+  s_4f967af826bd05::t_aae518cc9b4427 82
+  s_4f967af826bd05::t_6ec1ece3bedcd3 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d80e2a1f95fc0b04af658e90fb1508224a31bfc9",
+  "prompts": {},
+  "sessions": {
+    "s_4f967af826bd05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df1f4ad4-d470-4274-a9a0-5525127495bd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
