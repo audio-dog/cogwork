@@ -89,6 +89,11 @@ export const codexDriver: HarnessDriver = {
           }
         | undefined;
       const commands = new Map<string, { id: string; processId: string | null }>();
+      const steers = new Map<string, PromiseWithResolvers<void>>();
+      const failSteers = (reason: string) => {
+        steers.forEach((taken) => taken.reject(new Error(reason)));
+        steers.clear();
+      };
       const subagents = new Map<string, { turnId?: string; running: boolean }>();
 
       const onRequest = async (message: RpcMessage) => {
@@ -167,6 +172,7 @@ export const codexDriver: HarnessDriver = {
         if (status === "completed") active.out.push(chunks.finished(active.input));
         else if (status !== "interrupted") active.out.push(chunks.error(error ?? `Codex turn ${status}`));
         active.out.close();
+        failSteers("The Codex turn ended before Codex took the steer.");
       };
 
       const dispatch = (raw: unknown) => {
@@ -201,7 +207,9 @@ export const codexDriver: HarnessDriver = {
               const id = String(item.processId ?? item.id);
               commands.set(item.id, { id, processId: item.processId ?? null });
               sink.fact({ type: "background.started", id, kind: "command", label: item.command });
+              active?.out.push(chunks.toolStarted(item.id, "command"));
             } else {
+              active?.out.push(chunks.toolEnded(item.id, item.exitCode === 0));
               const known = commands.get(item.id);
               if (known) {
                 commands.delete(item.id);
@@ -213,7 +221,13 @@ export const codexDriver: HarnessDriver = {
               }
             }
           }
-          if (active && item.type === "userMessage" && method === "item/started" && active.input.inputId) {
+          const steer = item.type === "userMessage" ? steers.get(item.clientId) : undefined;
+          if (steer) {
+            // Codex wrote the steer into the turn (HI-20).
+            steers.delete(item.clientId);
+            steer.resolve();
+          }
+          if (active && !steer && item.type === "userMessage" && method === "item/started" && active.input.inputId) {
             // Codex recorded the input of the turn (PO-44).
             sink.fact({ type: "input.taken", inputId: active.input.inputId });
             active.out.push(chunks.custom("cogwork.input.taken", { inputId: active.input.inputId }));
@@ -254,6 +268,7 @@ export const codexDriver: HarnessDriver = {
 
       const onProcessEnded = (reason: string) => {
         ended = reason;
+        failSteers(`The Harness process ended: ${reason}`);
         for (const waiter of pending.values()) waiter.reject(new Error(`The app-server ended: ${reason}`));
         pending.clear();
         if (turn && !turn.done) {
@@ -386,6 +401,23 @@ export const codexDriver: HarnessDriver = {
         runTurn: runTurn as HarnessConnection["runTurn"],
         change: async (next) => {
           current = next;
+        },
+        steer: async ({ id, text }) => {
+          const active = turn;
+          if (!active || active.done || !active.turnId) throw new Error("No Codex turn takes a steer now.");
+          const taken = Promise.withResolvers<void>();
+          steers.set(id, taken);
+          const answer = await call("turn/steer", {
+            threadId: codexThreadId,
+            expectedTurnId: active.turnId,
+            clientUserMessageId: id,
+            input: [textInput(text)],
+          });
+          if (answer?.turnId !== active.turnId) {
+            steers.delete(id);
+            throw new Error(`turn/steer answered turn ${answer?.turnId}, not ${active.turnId}.`);
+          }
+          return taken.promise;
         },
         interrupt,
         stopItem: async (id) => {

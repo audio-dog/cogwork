@@ -72,6 +72,32 @@ export const commandLoop =
             });
             continue;
           }
+          case "Steer": {
+            const view = yield* SubscriptionRef.get(live.state);
+            if (view.turn === null) {
+              yield* Deferred.fail(command.reply, new InteractionError("failed", "No turn runs, so no turn takes a steer."));
+              continue;
+            }
+            emit(live.threadId, "cogwork.steer.sent", { inputId: command.inputId });
+            // Not awaited here: the Harness takes a steer at its next tool result, and a Stop must not wait for that.
+            yield* Effect.tryPromise({
+              try: () => live.connection!.steer({ id: command.inputId, text: command.text }),
+              catch: (error) => (error instanceof Error ? error.message : String(error)),
+            }).pipe(
+              Effect.matchEffect({
+                onSuccess: () => {
+                  emit(live.threadId, "cogwork.steer.taken", { inputId: command.inputId });
+                  return Deferred.succeed(command.reply, { inputId: command.inputId, taken: true as const });
+                },
+                onFailure: (reason) => {
+                  emit(live.threadId, "cogwork.steer.not-taken", { inputId: command.inputId, reason });
+                  return Deferred.fail(command.reply, new InteractionError("failed", reason));
+                },
+              }),
+              Effect.forkScoped,
+            );
+            continue;
+          }
           case "Stop": {
             // HI-02 and BG-15: each open request ends, the turn is cancelled,
             // then each item of background work stops.

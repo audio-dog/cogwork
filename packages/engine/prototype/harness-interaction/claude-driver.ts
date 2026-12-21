@@ -56,6 +56,9 @@ const openInput = () => {
   };
 };
 
+/** The `command_lifecycle` states of a message that the CLI does not run. */
+const REMOVED_STATES = new Set(["cancelled", "discarded", "refused"]);
+
 export const claudeDriver: HarnessDriver = {
   name: "claude",
   // `setPermissionMode` changes each mode in a live process [R, #1718 PO-22].
@@ -83,6 +86,18 @@ export const claudeDriver: HarnessDriver = {
       const items = new Map<string, { kind: string }>();
       const foreground = new Map<string, Record<string, any>>();
       const toolNames = new Map<string, string>();
+      const steers = new Map<string, PromiseWithResolvers<void>>();
+      const settleSteer = (id: string, error?: Error) => {
+        const taken = steers.get(id);
+        steers.delete(id);
+        if (error) return taken?.reject(error);
+        taken?.resolve();
+      };
+      const onLifecycle = (message: Record<string, any>) => {
+        if (message.state === "started") return settleSteer(message.command_uuid);
+        if (REMOVED_STATES.has(message.state))
+          settleSteer(message.command_uuid, new Error(`Claude Code did not take the steer: ${message.state}`));
+      };
 
       const canUseTool = async (
         toolName: string,
@@ -200,9 +215,18 @@ export const claudeDriver: HarnessDriver = {
         const message = raw as Record<string, any>;
         sink.wire("in", message);
         const active = turn && !turn.done ? turn : undefined;
+        if (message.type === "command_lifecycle" && steers.has(message.command_uuid)) return onLifecycle(message);
+        const ofRootAgent = message.parent_tool_use_id == null;
         if (message.type === "assistant") {
           for (const part of message.message?.content ?? []) {
-            if (part.type === "tool_use") toolNames.set(part.id, part.name);
+            if (part.type !== "tool_use") continue;
+            toolNames.set(part.id, part.name);
+            if (active && ofRootAgent) active.out.push(chunks.toolStarted(part.id, part.name));
+          }
+        }
+        if (active && ofRootAgent && message.type === "user" && Array.isArray(message.message?.content)) {
+          for (const part of message.message.content) {
+            if (part.type === "tool_result") active.out.push(chunks.toolEnded(part.tool_use_id, part.is_error !== true));
           }
         }
         if (message.type === "system") {
@@ -262,6 +286,7 @@ export const claudeDriver: HarnessDriver = {
 
       const onProcessEnded = (reason: string) => {
         input.end();
+        for (const id of [...steers.keys()]) settleSteer(id, new Error(`The Harness process ended: ${reason}`));
         if (turn && !turn.done) {
           turn.done = true;
           turn.out.fail(new Error(`The Harness process ended: ${reason}`));
@@ -345,6 +370,19 @@ export const claudeDriver: HarnessDriver = {
             await claude.setPermissionMode(next.permissionMode);
           if (next.model !== inputs.model) await claude.setModel(next.model);
           Object.assign(inputs, next);
+        },
+        steer: ({ id, text }) => {
+          const taken = Promise.withResolvers<void>();
+          steers.set(id, taken);
+          // `priority: "next"`: the CLI takes the message at its next tool result, in the turn that runs.
+          input.push({
+            type: "user",
+            message: { role: "user", content: text },
+            parent_tool_use_id: null,
+            uuid: id,
+            priority: "next",
+          } as SDKUserMessage);
+          return taken.promise;
         },
         interrupt,
         stopItem: async (id) => {

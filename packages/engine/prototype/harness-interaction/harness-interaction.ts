@@ -32,6 +32,7 @@ import {
   InteractionError,
   type LiveSession,
   type Receipt,
+  type SteerReceipt,
   type ThreadView,
 } from "./harness-interaction-state";
 
@@ -193,6 +194,8 @@ export const make = Effect.gen(function* () {
 
   return {
     send,
+    steer: (threadId: string, text: string, inputId: string = randomUUID()) =>
+      command<SteerReceipt, InteractionError>(threadId, (reply) => ({ _tag: "Steer", text, inputId, reply })),
     stop: (threadId: string) => command<void, never>(threadId, (reply) => ({ _tag: "Stop", reply })),
     answer: (threadId: string, requestId: string, answer: RequestAnswer) =>
       command<void, InteractionError>(threadId, (reply) => ({ _tag: "Answer", requestId, answer, reply })),

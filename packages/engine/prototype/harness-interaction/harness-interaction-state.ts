@@ -68,6 +68,11 @@ export interface Receipt {
   readonly pid: number;
 }
 
+export interface SteerReceipt {
+  readonly inputId: string;
+  readonly taken: true;
+}
+
 export class InteractionError extends Error {
   constructor(
     readonly reason: "busy" | "no-live-session" | "unknown-request" | "timeout" | "failed",
@@ -89,6 +94,12 @@ export type Command =
       readonly inputId: string;
       readonly inputs: LaunchInputs;
       readonly reply: Deferred.Deferred<Receipt | "restart", InteractionError>;
+    }
+  | {
+      readonly _tag: "Steer";
+      readonly text: string;
+      readonly inputId: string;
+      readonly reply: Deferred.Deferred<SteerReceipt, InteractionError>;
     }
   | { readonly _tag: "Stop"; readonly reply: Deferred.Deferred<void> }
   | {

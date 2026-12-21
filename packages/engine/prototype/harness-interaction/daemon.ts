@@ -67,6 +67,8 @@ const handle = (interaction: Interaction.HarnessInteraction["Service"], command:
   switch (command.op) {
     case "send":
       return interaction.send(threadId, command.text, command.inputs, command.inputId);
+    case "steer":
+      return interaction.steer(threadId, command.text, command.inputId);
     case "stop":
       return interaction.stop(threadId);
     case "answer":

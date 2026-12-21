@@ -56,6 +56,11 @@ export interface RequestAnswer {
   readonly text?: string;
 }
 
+export interface SteerInput {
+  readonly id: string;
+  readonly text: string;
+}
+
 export class RequestEnded extends Error {
   constructor(readonly reason: string) {
     super(`The request ended: ${reason}`);
@@ -92,6 +97,8 @@ export interface HarnessConnection {
   readonly dispatch: (message: unknown) => void;
   readonly runTurn: (turn: TurnInput) => AsyncIterable<StreamChunk>;
   readonly change: (next: LaunchInputs) => Promise<void>;
+  /** It resolves when the Harness took the steer into the turn that runs (HI-20). */
+  readonly steer: (steer: SteerInput) => Promise<void>;
   readonly interrupt: () => Promise<void>;
   readonly stopItem: (id: string) => Promise<void>;
   readonly stopAllItems: () => Promise<ReadonlyArray<string>>;
@@ -180,6 +187,8 @@ export const chunks = {
     threadId: turn.threadId,
     finishReason: "stop",
   }),
+  toolStarted: (id: string, name: string): StreamChunk => chunks.custom("cogwork.tool.started", { id, name }),
+  toolEnded: (id: string, ok: boolean): StreamChunk => chunks.custom("cogwork.tool.ended", { id, ok }),
   error: (message: string): StreamChunk =>
     ({ type: EventType.RUN_ERROR, message, error: { message } }) as StreamChunk,
 };
