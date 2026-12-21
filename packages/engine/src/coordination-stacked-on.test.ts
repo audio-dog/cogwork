@@ -42,6 +42,7 @@ class Probe extends Context.Service<
     readonly notices: Queue.Queue<string>;
     readonly closeCalls: Ref.Ref<number>;
     readonly reads: Ref.Ref<number>;
+    readonly openIssues: Ref.Ref<Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>>;
     readonly below: Ref.Ref<Effect.Effect<PullRequestState, IssueTrackerError>>;
   }
 >()("@cogwork/engine/coordination-stacked-on.test/Probe") {}
@@ -75,9 +76,23 @@ const tracker = Layer.effect(
   IssueTracker,
   Effect.gen(function* () {
     const empty = yield* makeEmpty;
-    const { notices } = yield* Probe;
+    const { notices, openIssues } = yield* Probe;
     return {
       ...empty,
+      observe: () =>
+        Ref.get(openIssues).pipe(
+          Effect.flatten,
+          Effect.map((ids) =>
+            ids.map((id) => ({
+              id,
+              title: id,
+              url: `https://github.com/colonylabs/cogwork/issues/${id.slice(1)}`,
+              assignees: [],
+              openBlockers: 0,
+              priority: "medium" as const,
+            })),
+          ),
+        ),
       commentIssue: (_binding, _item, body) => Queue.offer(notices, body).pipe(Effect.asVoid),
     };
   }),
@@ -105,6 +120,9 @@ const probe = (state: Effect.Effect<PullRequestState, IssueTrackerError>) =>
         notices: Queue.unbounded<string>(),
         closeCalls: Ref.make(0),
         reads: Ref.make(0),
+        openIssues: Ref.make<Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>>(
+          Effect.succeed([WorkItemId.make("#1463"), WorkItemId.make("#1464")]),
+        ),
         below: Ref.make(state),
       },
       { concurrency: 1 },
@@ -349,5 +367,41 @@ it.effect("reads every pull request below in a Workspace with one call", () =>
       (yield* coordination.read(sibling)).gate(operation),
       CoordinationGate.Parked({ reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1451 }) }),
     );
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+const setOpenIssues = (ids: Effect.Effect<ReadonlyArray<WorkItemId>, IssueTrackerError>) =>
+  Effect.flatMap(Probe, ({ openIssues }) => Ref.set(openIssues, ids));
+
+it.effect(
+  "reads no pull request below for an item that is no longer open, until the item is open again",
+  () =>
+    Effect.gen(function* () {
+      const { reads } = yield* Probe;
+      yield* releasedStackedItem();
+      yield* checkStackedOnPullRequests();
+
+      yield* setOpenIssues(Effect.succeed([]));
+      yield* checkStackedOnPullRequests();
+      const whileFinished = yield* Ref.get(reads);
+      yield* setOpenIssues(Effect.succeed([issue.id]));
+      yield* setBelow(open);
+      yield* checkStackedOnPullRequests();
+
+      assert.deepStrictEqual([whileFinished, yield* Ref.get(reads)], [1, 2]);
+      assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
+    }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("parks the item when the open items of the tracker cannot be read", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* setOpenIssues(
+      Effect.fail(new IssueTrackerError({ reason: "unavailable", retryable: true, message: "offline" })),
+    );
+
+    yield* checkStackedOnPullRequests();
+
+    assert.deepStrictEqual((yield* (yield* Coordination).read(issue)).gate(operation), stackedOnClosed);
   }).pipe(Effect.provide(environment(closed))),
 );

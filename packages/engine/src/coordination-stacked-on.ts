@@ -1,8 +1,9 @@
+import { WorkItemRef } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
 import { Coordination, type CoordinationError } from "./coordination";
-import type { IssueTrackerError } from "./issue-tracker";
+import { IssueTracker, type IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { type PullRequestState, SourceControlProvider, type StackedOnRecord } from "./source-control";
@@ -32,11 +33,26 @@ const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
   (effect, pullRequest) => Effect.annotateLogs(effect, "pullRequest", pullRequest),
 );
 
+const everyItemCountsAsOpen = (error: IssueTrackerError) =>
+  Effect.logWarning("open items not read; every stacked item counts as open", {
+    message: error.message,
+  }).pipe(Effect.as((_record: StackedOnRecord) => true));
+
+const isOpenItemIn = Effect.fn("CoordinationStackedOn.isOpenItemIn")(
+  function* (workspace: RegisteredWorkspace) {
+    const openIssues = new Set((yield* (yield* IssueTracker).observe(workspace)).map(({ id }) => id));
+    return ({ item }: StackedOnRecord) => !WorkItemRef.guards.Issue(item) || openIssues.has(item.id);
+  },
+  (effect) => Effect.catchTag(effect, "IssueTrackerError", everyItemCountsAsOpen),
+);
+
 const checkWorkspaceItems = Effect.fn("CoordinationStackedOn.checkWorkspaceItems")(
   function* (workspace: RegisteredWorkspace) {
     const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
     const unmerged = records.filter(({ mergedAtMillis }) => mergedAtMillis === null);
-    const byPullRequest = Map.groupBy(unmerged, ({ stackedOn }) => stackedOn.pullRequest);
+    if (unmerged.length === 0) return;
+    const ofOpenItems = unmerged.filter(yield* isOpenItemIn(workspace));
+    const byPullRequest = Map.groupBy(ofOpenItems, ({ stackedOn }) => stackedOn.pullRequest);
     if (byPullRequest.size === 0) return;
     const states = yield* (yield* SourceControlProvider).pullRequestStates(workspace, [
       ...byPullRequest.keys(),
