@@ -1,0 +1,23 @@
+packages/ui/package.json
+  s_a45bf6de1e677e::t_79d20c58beee85 24
+packages/ui/src/components/command.tsx
+  s_a45bf6de1e677e::t_b7922a02e3454d 1-157
+pnpm-lock.yaml
+  s_a45bf6de1e677e::t_e3445435d10677 959-961,2705-2880,4216-4221,4396-4398,4925-4928,6024-6043,6054-6063,6564-6583,8202-8350,9604-9615,9747-9748,10266-10267,11204-11222,11230-11237,11774-11788
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5da5082f909baf665c6509010b731b66d1e61127",
+  "prompts": {},
+  "sessions": {
+    "s_a45bf6de1e677e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cf4edbb1-d103-4d01-aa83-3f29a61f1282",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
