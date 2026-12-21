@@ -60,13 +60,13 @@
     "ticket": 1536,
     "kind": "decision",
     "system": "afk",
-    "words": "**The Workflows page has only the Workflows.** The tabs \"Needs you\", \"All runs\" and \"Definitions\" go. The Runs are in the main view, and a person finds them with filters.",
+    "words": "Replaced by WR-D6 and WR-D7.",
     "reason": "The maintainer: \"actual running workflows are going to live in the main view.\"",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md"
     ],
     "proof": {
-      "none": "a decision of the catalog: its item rows carry the proof (DC-15)"
+      "none": "replaced by WR-D6 and WR-D7"
     }
   },
   {
@@ -426,6 +426,7 @@
     ],
     "proof": {
       "none": "a fact of the prototype that a build ticket cites"
-    }
+    },
+    "reason": "Answered by WR-D6 and WR-D7 (#1755)."
   }
 ]

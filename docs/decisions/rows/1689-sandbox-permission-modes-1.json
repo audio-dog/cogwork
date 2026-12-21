@@ -88,7 +88,7 @@
     "ticket": 1689,
     "kind": "decision",
     "system": "afk",
-    "words": "Each agent step of a Workflow stores a Permission mode. With no value: the default of the Project, then of the app.",
+    "words": "Each Workflow stores a Permission mode (WM-20). With no value: the default of the Project, then of the app.",
     "reason": "Exact copy.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
     "proof": "module-test"

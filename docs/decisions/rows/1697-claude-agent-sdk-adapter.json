@@ -42,7 +42,7 @@
     "ticket": 1697,
     "kind": "decision",
     "system": "shared",
-    "words": "**Write again**: the start of the process on `sandbox.process.spawn`, the live turn, the policy map, the instructions, the file diff, and the two security corrections of the approval message.",
+    "words": "**Write again**: the start of the process on `ChildProcessSpawner`, the live turn, the policy map, the instructions, the file diff, and the two security corrections of the approval message.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238"],
     "proof": "structure-check"
   },

@@ -163,7 +163,7 @@
     "ticket": 1698,
     "kind": "decision",
     "system": "shared",
-    "words": "**The launch inputs of a process are data:** the Harness, the working folder, the environment, the `cogwork` MCP entry, and each input that the adapter cannot change in a live process. Each adapter declares what it can change: Codex the Permission mode and the model on each turn [S]; Claude plan mode with `setPermissionMode` [S, not run]. **Claude: `setPermissionMode` changes each Permission mode in the live process, not only plan mode.** A change of the mode on Claude Code needs no new process, when the process started with the permission to skip.",
+    "words": "**The launch inputs of a process are data:** the Harness, the working folder, the environment, the `cogwork` MCP entry, and each input that the adapter cannot change in a live process. Each adapter declares what it can change: Codex the Permission mode and the model on each turn [S]; Claude plan mode with `setPermissionMode` [S, run]. **Claude: `setPermissionMode` changes each Permission mode in the live process, not only plan mode.** A change of the mode on Claude Code needs no new process, when the process started with the permission to skip.",
     "reason": "HI-12. **Declared is not reachable:** each declared change has a case in the test set. Change (2026-12-16): `default`, `plan` and `bypassPermissions` ran in one process, and the next turn used each mode [R].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",

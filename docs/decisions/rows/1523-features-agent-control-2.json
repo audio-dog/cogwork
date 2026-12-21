@@ -247,7 +247,7 @@
     "ticket": 1523,
     "kind": "feature",
     "system": "chat",
-    "words": "Settings of a Harness instance",
+    "words": "Settings of a Harness account",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
     ],

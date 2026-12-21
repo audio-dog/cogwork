@@ -4,7 +4,7 @@
     "ticket": 1527,
     "kind": "decision",
     "system": "shared",
-    "words": "The endpoint is HTTP on the loopback address. Each Harness process of a thread gets one token, in memory only. The token tells the Tool host which thread calls. **The token of ADR 0058 is made when the process starts and revoked when it ends.** It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon.",
+    "words": "The endpoint is HTTP on the loopback address. Each Harness process of a thread gets one token, in memory only, except the Cursor adapter, which writes no `mcpServers` entry for `cogwork` and needs no token (EN-02). The token tells the Tool host which thread calls. **The token of ADR 0058 is made when the process starts and revoked when it ends.** It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon.",
     "reason": "t3code [S]. A handler read the bearer token as a service [R]. **Secure the channel, not the payload.** Change (2026-12-15): The Tool gate of today makes its tokens the same way [S].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928",

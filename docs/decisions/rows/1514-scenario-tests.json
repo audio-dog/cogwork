@@ -84,7 +84,7 @@
     "ticket": 1514,
     "kind": "decision",
     "system": "shared",
-    "words": "**The rule \"Never start the dev server\" stays.** A Scenario instance is the exception, and a Scenario is the only way that an agent starts the app.",
+    "words": "**The rule \"Never start the dev server\" stays.** A Scenario instance is the exception, and a Scenario is one way that an agent starts the app. `pnpm scenarios:open` builds the desktop app, starts one instance with the debug port 9334, and keeps it open until it gets Ctrl+C or SIGTERM.",
     "reason": "One path for a test and for an agent means one thing to keep correct.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1514#issuecomment-7560965365"],
     "proof": "document"

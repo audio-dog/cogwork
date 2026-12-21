@@ -209,7 +209,7 @@
     "ticket": 1523,
     "kind": "feature",
     "system": "chat",
-    "words": "The agent reads, opens, updates pull requests; replies; reads CI logs; runs checks again (T)",
+    "words": "The agent reads, opens, updates pull requests; replies; reads CI logs; runs checks again",
     "reason": "Change (2026-12-14): The agent does them with `gh` and `git`. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
@@ -224,8 +224,8 @@
     "ticket": 1523,
     "kind": "feature",
     "system": "chat",
-    "words": "The agent merges a pull request or submits a review (T)",
-    "reason": "#1524, AM-06: the Tools check the host, the write access, and the head. Change (2026-12-14): The merge Tool and the review Tool go. An agent merges a pull request and submits a review with `gh`; `gh pr merge --match-head-commit` does the check that the head did not move. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
+    "words": "The agent merges a pull request or submits a review",
+    "reason": "Change (2026-12-14): The merge Tool and the review Tool go. An agent merges a pull request and submits a review with `gh`; `gh pr merge --match-head-commit` does the check that the head did not move. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",
       "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",

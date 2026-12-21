@@ -97,7 +97,7 @@
     "ticket": 1698,
     "kind": "decision",
     "system": "shared",
-    "words": "**The token of ADR 0058 is made when the process starts and revoked when it ends.** It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon. No process lives longer than the daemon, so no process has an old address.",
+    "words": "**The token of ADR 0058 is made when the process starts and revoked when it ends.** The Cursor adapter writes no entry and needs no token (EN-02). It is in the scope of the live Session. A new process gets a new token, and the address stays for the life of the daemon. No process lives longer than the daemon, so no process has an old address.",
     "reason": "TO-20. The Tool gate of today makes its tokens the same way [S].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907"],
     "proof": "module-test"

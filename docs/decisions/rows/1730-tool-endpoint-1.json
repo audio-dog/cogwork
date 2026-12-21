@@ -219,7 +219,7 @@
     "ticket": 1730,
     "kind": "finding",
     "system": "shared",
-    "words": "An image reaches the agent (PH-24): Codex [R], Cursor on the two routes [R, before TE-01], Claude Code as an image part for the model [R, host call]. A custom tool of Cursor gives `thread-read` below Full access (PH-92).",
+    "words": "An image reaches the agent (PH-24): Codex [R], Cursor on the two routes [R], Claude Code as an image part for the model [R, host call]. A custom tool of Cursor gives `thread-read` below Full access (PH-92).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015"],
     "proof": {
       "none": "a finding of the prototype"

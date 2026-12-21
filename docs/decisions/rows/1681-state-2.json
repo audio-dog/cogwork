@@ -54,7 +54,7 @@
     "ticket": 1681,
     "kind": "decision",
     "system": "afk",
-    "words": "A fact that Cogwork cannot read at this moment is \"not known\". It is not \"false\". The item waits in the queue with that reason.",
+    "words": "A fact that Cogwork cannot read at this moment is \"not known\". It is not \"false\". For an account with an API key, a limit read that is \"not known\" counts as usage (HA-18). The item waits in the queue with that reason.",
     "reason": "GitHub does not always have the mergeability. A read that failed was only a log line: 1,012 warnings in 3 days [R]. A Kubernetes condition has `Unknown` [D].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
     "proof": "module-test"

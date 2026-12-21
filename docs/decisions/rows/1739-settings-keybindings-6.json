@@ -125,7 +125,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "**A way to drop a `when` draft.** Escape resets only the key (SP-KB-58). Escape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
+    "words": "**A way to drop a `when` draft.** Escape discards the full draft of a row: the key and the \"When\". No more control, and no warning. A Project change does not lose a draft, because it does not make the page again (SP-KB-202).",
     "reason": "`KS:896-944`\nt3code has none, and the prototype copies it.\nChange (2026-12-18): t3code has no control. The gap was that Escape kept a \"When\" draft that nothing could discard.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",

@@ -45,7 +45,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The proxy of the instance lets only the hosts of the model through. Each other host stays refused.",
-    "reason": "The agent has a shell. The fake GitHub holds only when the real one is not in reach.",
+    "reason": "The agent has a shell. The fake GitHub holds only when the real one is not in reach. Codex: the Engine gives no proxy variable yet; the build gives it one (a gap, not a change of the decision).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1772#issuecomment-7853088181"],
     "proof": "module-test"
   },

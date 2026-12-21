@@ -118,7 +118,7 @@
     "ticket": 1712,
     "kind": "inference",
     "system": "shared",
-    "words": "Cogwork does not call `host.fork`. The new thread of a fork starts as each other thread. Its timeline, its selection, `thread-read` and its search read the log of the parent up to the fork point, and then its own log. A chain of forks reads each ancestor. The read stops at a `/clear` of an ancestor. The read of the log of the parent applies to the timeline and the search of a fork only. For a side chat, it applies to the selection and to `thread-read` only.",
+    "words": "Cogwork does not call `host.fork`. The new thread of a fork starts as each other thread. Its timeline, its selection, `thread-read` and its search read the log of the parent up to the fork point, and then its own log. A chain of forks reads each ancestor. The read stops at a `/clear` of an ancestor. A fork reads the log of the parent for all four reads. For a side chat, it applies to the selection and to `thread-read` only.",
     "reason": "Change (2026-12-17): The maintainer decided: copy the model of t3code. `host.fork` copies the messages as one record, `harness.transcript`. The feed of the fork has no event of the earlier part [R, case 14]. The fold of SS-52 reads the feed, so it gives no item for the earlier part, and the selection of PH-20 has nothing to select. `host.fork` also refuses a second harness definition [R], so it cannot serve a fork to a different Harness (PH-80). Change (2026-12-17): The maintainer decided: as in t3code.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",

@@ -37,7 +37,7 @@
     "ticket": 1689,
     "kind": "decision",
     "system": "shared",
-    "words": "**Cogwork holds no rule about what an agent may do.** A person who wants a rule puts it in the settings of the Harness, in the instructions, or in the system that owns the thing (for a branch: the branch protection of GitHub). The heuristic **A rule lives in the system that owns the thing** records it.",
+    "words": "**Cogwork holds no rule about what an agent may do, except two pushes that it asks about (AQ-07, GC-62).** A person who wants a rule puts it in the settings of the Harness, in the instructions, or in the system that owns the thing (for a branch: the branch protection of GitHub). The heuristic **A rule lives in the system that owns the thing** records it.",
     "reason": "t3code has no such rule [R][S]. A copy of a rule in the engine has gaps, differs for each Harness, and gets a new exception for each tool.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
     "proof": "document"
@@ -57,7 +57,7 @@
     "ticket": 1689,
     "kind": "decision",
     "system": "shared",
-    "words": "Cogwork has no push rule of its own. An agent pushes with the person's Git sign-in, inside what GitHub permits. This answers the option that ADR 0045 deferred.",
+    "words": "Cogwork has no push rule of its own, except that it asks before a push that runs local Git hooks, below Full access (AQ-07), and before a push to the default branch from a Git action of the chat (GC-62). An agent pushes with the person's Git sign-in, inside what GitHub permits. This answers the option that ADR 0045 deferred.",
     "reason": "SP-18. A push from the shell in t3code follows only the rules of the provider and of GitHub [D].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"],
     "proof": "structure-check"
@@ -103,7 +103,7 @@
     "ticket": 1689,
     "kind": "inference",
     "system": "shared",
-    "words": "On Codex, an approval goes to the person. It goes to the reviewer agent of Codex only in Auto, also when the person's Codex configuration names the reviewer.",
+    "words": "On Codex, an approval goes to the person. It goes to the reviewer agent of Codex only in Auto, also when the person's Codex configuration names the reviewer. In Full access, the adapter accepts each request for a Cogwork Tool that is not read-only, and no person sees it.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574",
       "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7568645432"

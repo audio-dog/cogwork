@@ -5,7 +5,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The **Project file** is `.cogwork/settings.jsonc` in the Project folder. When the `.cogwork` folder of a Project folder is the Data folder (a person added the home folder), that Project has no Project file.",
-    "reason": "The machine file is `settings.json` in `.cogwork`, and the three files have one form (SET-02). A dot-folder is the more common place in other tools [D]: a convergence. The root file `t3.json` is a borrow. The folder also holds the sparse pattern file. Change (2026-12-17): in a `.json` file, an editor shows an error for a comment unless a `$schema` key loads the schema of Cogwork. A list, such as the keybindings, cannot hold that key, and the Project file is in Git, so its key cannot be a path on one machine.",
+    "reason": "The machine file is `settings.jsonc` in `.cogwork`, and the three files have one form (SET-02). A dot-folder is the more common place in other tools [D]: a convergence. The root file `t3.json` is a borrow. The folder also holds the sparse pattern file. Change (2026-12-17): in a `.json` file, an editor shows an error for a comment unless a `$schema` key loads the schema of Cogwork. A list, such as the keybindings, cannot hold that key, and the Project file is in Git, so its key cannot be a path on one machine.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768",
       "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7821174706",

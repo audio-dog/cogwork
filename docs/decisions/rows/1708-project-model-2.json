@@ -73,8 +73,8 @@
     "ticket": 1708,
     "kind": "decision",
     "system": "shared",
-    "words": "Where Cogwork or a Harness reads committed files of a Project, the start is the working folder of the thread. A Repository below it adds nothing of its own. Cogwork reads the Project file only from the Project folder, not from the working folder of a thread. The rule \"the start is the working folder of the thread\" is for the files that a Harness reads, such as Skills. Each Harness loads the skills, the rules and the subagents of the person itself.",
-    "reason": "The maintainer. t3code reads only `.agents/skills`, from the working folder, to show the skills of a provider [S]. ADR 0050 has the same rule for the settings file. Change (2026-12-16): t3code has no such scan [source, docs].",
+    "words": "Where a Harness reads committed files of a Project, the start is the working folder of the thread. A Repository below it adds nothing of its own. Cogwork reads the Project file only from the Project folder, not from the working folder of a thread. The rule \"the start is the working folder of the thread\" is for the files that a Harness reads, such as Skills. Each Harness loads the skills, the rules and the subagents of the person itself.",
+    "reason": "The maintainer. t3code reads only `.agents/skills`, from the working folder, to show the skills of a provider [S]. Change (2026-12-16): t3code has no such scan [source, docs].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
       "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100",

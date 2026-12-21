@@ -4,7 +4,7 @@
     "ticket": 1705,
     "kind": "decision",
     "system": "shared",
-    "words": "Yes. The adapter starts a program of 247 lines with `sandbox.process.spawn`. The adapter and the program exchange JSON-RPC 2.0 messages, one on each line of stdio.",
+    "words": "Yes. The adapter starts a program of 247 lines with `ChildProcessSpawner`. The adapter and the program exchange JSON-RPC 2.0 messages, one on each line of stdio.",
     "reason": "The local runtime of `@cursor/sdk` has no agent process. It runs the agent loop and its tools in the process that loads the SDK. In Cogwork, the engine starts each Harness process through the sandbox of `@tanstack/ai-sandbox`, and the sandbox sets the working folder and the environment. So the Cursor adapter must start a small program through the sandbox, and that program loads the SDK.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
     "proof": "harness-case"
@@ -47,7 +47,7 @@
     "ticket": 1705,
     "kind": "decision",
     "system": "shared",
-    "words": "A program that loads the SDK, started with `sandbox.process.spawn`, and JSON-RPC lines on its stdio. stdout carries the lines only.",
+    "words": "A program that loads the SDK, started with `ChildProcessSpawner`, and JSON-RPC lines on its stdio. stdout carries the lines only.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1705#issuecomment-7745235493"],
     "proof": "structure-check"
   },

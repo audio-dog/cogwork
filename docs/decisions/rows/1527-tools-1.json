@@ -122,7 +122,7 @@
     "ticket": 1527,
     "kind": "decision",
     "system": "shared",
-    "words": "**A Cogwork Tool is an Effect value, and the daemon serves all of them from one MCP endpoint on `effect/ai`.** TanStack AI stays the machinery for chat, the adapters, the session, persistence and the client. This changes one line of the map Notes.",
+    "words": "**A Cogwork Tool is an Effect value, and the daemon serves all of them from one MCP endpoint on `effect/ai`. The Cursor adapter gives one custom tool for each Cogwork Tool, in each Permission mode (EN-02).** TanStack AI stays the machinery for chat, the adapters, the session, persistence and the client. This changes one line of the map Notes.",
     "reason": "The tool bridge cannot be the path (facts below). The engine is all Effect. The Tool list can differ for each thread [R]. t3code runs 102 tools on this module [S].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
     "proof": "structure-check"

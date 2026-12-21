@@ -17,7 +17,7 @@
     "kind": "finding",
     "system": "shared",
     "words": "**One folder can serve the three adapters.** The folder holds `.claude-plugin/plugin.json` with `{ \"name\": \"cogwork\", \"skills\": \"./.agents/skills\" }`, and `.agents/skills/<name>/SKILL.md`. Claude Code gets the folder as a plugin. Codex gets `<folder>/.agents/skills` as an extra root. Cursor gets the folder in `dirs`. Claude Code and Codex then list the same name, `cogwork:<name>`. **SK-02 is proven with a turn on each Harness.** Codex takes the input item `{ type: \"skill\" }` with the name `cogwork:<name>`.",
-    "reason": "[R] listing, Claude Code and Codex; Cursor [R] for the layout, [I] with the manifest",
+    "reason": "[R] listing, Claude Code and Codex; Cursor [R] for the layout, [I] with the manifest Change (2026-12-18): Yes on each Harness [R] (#1761).",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
       "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199"
@@ -82,7 +82,7 @@
     "ticket": 1750,
     "kind": "finding",
     "system": "shared",
-    "words": "**A person who selects the Skill does not depend on the model.** Claude Code: the message `/cogwork:<name>` loads it. Codex: an input item `{ type: \"skill\", name, path }` puts the text in the turn; the path must be one that `skills/list` gave, or Codex drops the item with no error. Cursor: `/<name>` in a message is text for the model. The Cursor adapter sends `/<name>`, as t3code does. For a Skill that the model must not choose by itself, it adds the text of the `SKILL.md` to the message",
+    "words": "**A person who selects the Skill does not depend on the model.** Claude Code: the message `/cogwork:<name>` loads it. Codex: an input item `{ type: \"skill\", name, path }` puts the text in the turn; the path must be one that `skills/list` gave, or Codex drops the item with no error. Cursor: `/<name>` in a message is text for the model. For Cursor, `/<name>` is text for the model, so it does not load the Skill for a person. For a Skill that the model must not choose by itself, it adds the text of the `SKILL.md` to the message",
     "reason": "[R]. Change (2026-12-18): Cursor: `/<name>` in a message is text for the model. It loaded a Skill in 1 of 1 turn. It does not load a Skill that has `disable-model-invocation`",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",

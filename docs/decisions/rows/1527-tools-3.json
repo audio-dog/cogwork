@@ -139,7 +139,7 @@
     "ticket": 1527,
     "kind": "inference",
     "system": "shared",
-    "words": "`verify-publication` goes, because `result` does that check.",
+    "words": "`verify-publication` goes.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7717873928"],
     "proof": "structure-check"
   },

@@ -137,7 +137,7 @@
     "ticket": 1523,
     "kind": "decision",
     "system": "shared",
-    "words": "**Fallback model (PJ-17).** In, and the maintainer wants it much. A new chat thread uses the fallback model when the default has no usage left and the person chose no model. More than t3code: a thread with a person that stops at a limit offers \"Continue on (fallback model)\". One switch, \"Runs use the fallback model\", off by default: a setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority. With the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread.",
+    "words": "**Fallback model (PJ-17).** In, and the maintainer wants it much. A new chat thread uses the fallback model when the default has no usage left and the person chose no model. More than t3code: a thread with a person that stops at a limit offers \"Continue on (model)\". One switch, \"Runs use the fallback model\", off by default: a setting for the machine, a Project can replace it, and the Workflow field `fallback: on | off` has priority. With the switch on, a Run that would wait starts on the fallback model, and a Run that stops in the middle continues on it immediately, in the same thread.",
     "reason": "Change (2026-12-16): t3code has no switch: a workflow step with no model uses the fallback model [S].",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",

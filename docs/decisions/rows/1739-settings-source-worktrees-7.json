@@ -94,10 +94,11 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Start from remote\" with a switch\nTitle: \"Start from remote\". Description: \"Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.\" Aria label of the switch: \"Start new worktrees from remote by default\".\nDefault: on. Hidden search words: \"new worktrees start remote origin latest fetched branch local\". Fixture: the Project file of \"cogwork\" sets it to off, so the switch is off for that Project with no reset button.",
+    "words": "Row \"Start from remote\" with a switch\nTitle: \"Start from remote\". Description: \"Uses the latest commit of the base branch’s tracked remote branch, even if its name differs. Otherwise uses the same-named branch on origin. Uses your local branch if that remote branch is missing.\" Aria label of the switch: \"Start new worktrees from remote by default\".\nDefault: on. Hidden search words: \"new worktrees start remote origin latest fetched branch local\".",
     "reason": "`settings/WorktreesSettings.tsx` (`worktrees-data.ts`)\nW\nServes: GI-16, GC-13, SET-20",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md"
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md",
+      "https://github.com/audio-dog/cogwork/issues/1764#issuecomment-7849488052"
     ],
     "proof": {
       "none": "an acceptance line must cite it (DC-15)"

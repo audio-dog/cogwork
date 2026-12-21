@@ -4,7 +4,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A way for a person to see that a Project file gives a value (for example \"Start from remote\" is off for \"cogwork\" because of its Project file). After SP-D1 nothing shows it. The maintainer did not confirm this consequence.",
+    "words": "A way for a person to see that a Project file gives a value (for example \"Start from remote\" is off for \"cogwork\" because of its Project file). With a Project selected, a row whose value comes from the Project file shows the small muted text \"Project file\" after its title (SP-D19). The maintainer did not confirm this consequence.",
     "reason": "Review 1, \"What SP-D1 changes for a person\"\nSP-D1 removed the mark; no decision replaces it.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
@@ -162,7 +162,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "\"Submodules\" has one description. t3code has a machine text (\"… Projects and their t3.json can override it.\") and a Project text.",
-    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1).",
+    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1), except the Project file mark (SP-D19).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md"
     ],

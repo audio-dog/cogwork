@@ -64,7 +64,7 @@
     "ticket": 1531,
     "kind": "decision",
     "system": "shared",
-    "words": "A live run starts no MCP server and no hook of the person, and it uses the Model level `light`.",
+    "words": "A live run starts no MCP server and no hook of the person, and it uses the Model level `light` where the Harness has a mapping for it (RC-11: Codex has none yet).",
     "reason": "An earlier probe turn with each approval on could reach the connectors of the person.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
     "proof": "harness-case"

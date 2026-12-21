@@ -274,7 +274,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Conflicts of the defaults on macOS\n\"Conflicts with Terminal: Next.\" and three more\nOn macOS four default rows show the warning at rest: \"Thread: Next\" (`Mod+}`, Always) with \"Terminal: Next\" (`Meta+}`), and \"Thread: Previous\" (`Mod+{`, Always) with \"Terminal: Previous\" (`Meta+{`). On other systems no default row has a warning. This was computed with the library for the platform `mac`; no person saw it in the window. No default shows a warning. Two rules whose `when` conditions cannot be true at the same time (`terminalFocus` and `!terminalFocus`) are not a conflict. A check in the tests fails when two defaults conflict on a platform.",
+    "words": "No default shows a warning.",
     "reason": "Cogwork (`D:191-194`)\nW\nServes: ST-03\nChange (2026-12-18): **Fix the class, not the instance.** A default that warns teaches a person to ignore the warning.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-70.md",

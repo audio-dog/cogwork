@@ -430,7 +430,7 @@
     "ticket": 1523,
     "kind": "feature",
     "system": "chat",
-    "words": "The agent reads its worktree and lists branches (N) (T)",
+    "words": "The agent reads its worktree and lists branches (N)",
     "reason": "Change (2026-12-14): The agent does them with `gh` and `git`. They get no Cogwork Tool. Reason: the reason of R2 is that the chat agent must control the app, and `gh` is not the app.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md",

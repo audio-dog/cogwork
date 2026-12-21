@@ -258,7 +258,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "\"Automatically pull\" has one description. t3code has a machine text (\"… Projects can override it.\") and a Project text.",
-    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1).",
+    "reason": "The frame gives one description to a setting. No mark shows the source (SP-D1), except the Project file mark (SP-D19).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md"
     ],

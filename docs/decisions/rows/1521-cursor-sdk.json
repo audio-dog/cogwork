@@ -37,7 +37,7 @@
     "kind": "decision",
     "system": "shared",
     "words": "The approval wait through a hook is not in the first build.",
-    "reason": "The SDK reads a project hook only from `.cursor/hooks.json` in the working folder of the agent [R], and t3code has no approvals on this Harness.",
+    "reason": "The SDK reads a project hook only from `.cursor/hooks.json` in the working folder of the agent [R], and t3code has no approvals on this Harness. SDK 1.6.0 has `local.onToolApproval`, not run; the SDK version that CU-05 pins decides.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580"],
     "proof": {
       "none": "deferred: not in the first build"

@@ -89,7 +89,7 @@
     "ticket": 1525,
     "kind": "decision",
     "system": "shared",
-    "words": "**The package word \"operation\" is not a Cogwork term.** The Workflow model owns the **Operation** of a Workflow. \"Workflow Run\" is no longer a separate term.",
+    "words": "**The package word \"operation\" is not a Cogwork term.** \"Workflow Run\" is no longer a separate term.",
     "reason": "One word, two meanings.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",

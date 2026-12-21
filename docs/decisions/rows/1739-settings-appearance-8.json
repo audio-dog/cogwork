@@ -196,7 +196,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "\"Interface font\" and \"Prompt font\" are two settings that always show.\nThe code font and the terminal font keep the t3code behaviour: one \"Monospace font\", or two rows when \"Separate fonts\" is on.\nYes, as SP-AP-124.",
+    "words": "\"Interface font\" and \"Prompt font\" are two settings that always show.",
     "reason": "The maintainer. Review 2.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7848045640",

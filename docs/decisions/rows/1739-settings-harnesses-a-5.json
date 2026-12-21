@@ -91,7 +91,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Only the switch of an account is a setting. The label, the colour, the folder, the binary path, the launch arguments and the variables are a record. In t3code each is a settings key.",
+    "words": "The switch of an account and its model choices are settings (SP-HA-300). The label, the colour, the folder, the binary path, the launch arguments and the variables are a record. In t3code each is a settings key.",
     "reason": "SET-06, SET-07, HA-04",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"

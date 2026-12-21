@@ -67,7 +67,7 @@
     "ticket": 1528,
     "kind": "inference",
     "system": "afk",
-    "words": "\"Try again\" and \"Dismiss\", and the hold after a Stop (WM-46).",
+    "words": "\"Try again\", and the Settle or Archive of the thread of the Run as the dismiss, and the hold after a Stop (WM-46).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7746790474"],
     "proof": "scenario"
   },

@@ -61,7 +61,7 @@
     "ticket": 1526,
     "kind": "decision",
     "system": "afk",
-    "words": "**A thread that an agent starts**\nChat\n—\nAFK\nThe parent sets the limits. The child cannot have more than the parent [S, t3code `delegatedTaskModes.ts`].",
+    "words": "**A thread that an agent starts**\nChat\n—\nAFK\nIts only limit is AM-03. The child cannot have more than the parent [S, t3code `delegatedTaskModes.ts`].",
     "reason": "A: Tools",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
     "proof": {

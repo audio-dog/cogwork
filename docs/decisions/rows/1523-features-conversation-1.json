@@ -191,14 +191,12 @@
     "kind": "feature",
     "system": "chat",
     "words": "Group threads in folders for each Project",
-    "reason": "Labs. #1535 can try it",
+    "reason": "A choice of the person, not a Labs setting (#1535 LP-165).",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
     ],
-    "proof": {
-      "none": "the answer is Later"
-    },
-    "answer": "Later",
+    "proof": "scenario",
+    "answer": "In",
     "bears": [
       "LP-17",
       "LP-38",

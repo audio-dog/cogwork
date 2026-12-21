@@ -205,7 +205,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "\"Open settings file\" is a row inside Settings (section \"Files\" on General and on Projects), not a button in a header.\nWhere is \"Open keybindings.jsonc\"?\nIn the toolbar of this page, as in t3code. SP-D4 moved only the button of `settings.jsonc` out of the header.",
+    "words": "\"Open settings file\" is a row inside Settings (section \"Files\" on General and on Projects), not a button in a header.",
     "reason": "The maintainer. Review 1.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",

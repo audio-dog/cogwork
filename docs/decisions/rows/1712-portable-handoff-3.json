@@ -112,7 +112,7 @@
     "ticket": 1712,
     "kind": "decision",
     "system": "shared",
-    "words": "**One line in the timeline (TL-7), at the start of the turn, with the two models and no counts.** Its title is \"Context handoff\" for a change of the Harness. Its title is \"Recovered context\" for a lost native conversation. **PH-60, PH-61:** \"Continue on (model)\" uses them when the Harness changes. Each thread that changes model also gets one line with the cause and the reset time (HA-25, HA-32).",
+    "words": "**One line in the timeline (TL-7), at the start of the turn, with the two models and no counts.** Its title is \"Context handoff\" for a change of the Harness. Its title is \"Recovered context\" for a lost native conversation. **PH-60, PH-61:** \"Continue on (model)\" uses them when the Harness changes.",
     "reason": "The maintainer: only the line of t3code [S, the `handoff` item, and the title in `ProviderTurnStartService.ts` 1846].",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",

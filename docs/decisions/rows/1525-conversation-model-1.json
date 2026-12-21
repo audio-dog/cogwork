@@ -94,7 +94,7 @@
     "ticket": 1525,
     "kind": "decision",
     "system": "afk",
-    "words": "**A Run always has its own thread. A chat thread never has a Run.** A message that a Trigger sends to a chat thread (AU-03) is only a message, and its sender is the Trigger. \"Try again\" continues the thread of the Run that ended. A new Trigger event gets a new thread, and its first message lists the earlier Runs for the item. One thread can have more than one Run in sequence: \"Try again\" (WM-07) and a retry time (WM-43) start a new Run in the same thread.",
+    "words": "**A Run has a thread. A chat thread never has a Run.** A message that a Trigger sends to a chat thread (AU-03) is only a message, and its sender is the Trigger. \"Try again\" continues the thread of the Run that ended. A new Trigger event gets a new thread, and its first message lists the earlier Runs for the item. One thread can have more than one Run in sequence: \"Try again\" (WM-07) and a retry time (WM-43) start a new Run in the same thread.",
     "reason": "The maintainer: simple design is good. A t3code scheduled task has no run record [S]. With a Run inside a chat thread, a Stop in the person's own thread cancels a Run.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7607521082",

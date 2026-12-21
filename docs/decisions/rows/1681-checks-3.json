@@ -48,8 +48,8 @@
     "ticket": 1681,
     "kind": "decision",
     "system": "afk",
-    "words": "The test must fail on three bugs that `main` had and corrected. An agent puts each one back in a copy and runs the test.",
-    "reason": "A test that cannot fail proves nothing. The three: the same check fails again on the same commit (`62cb5a624`), a Claim with no job (`e8e73aa15`), and a Run that ends with the condition still true.",
+    "words": "The test must fail on two bugs that `main` had and corrected. An agent puts each one back in a copy and runs the test.",
+    "reason": "A test that cannot fail proves nothing. The two: the same check fails again on the same commit (`62cb5a624`), a Claim with no job (`e8e73aa15`).",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
     "proof": "module-test"
   },
@@ -150,7 +150,7 @@
     "ticket": 1681,
     "kind": "inference",
     "system": "afk",
-    "words": "\"After the retries\" in the tables: a Run that fails gets retries before a Park. A continuation in the same Run is the retry, at most 3 in a row.",
+    "words": "\"After the retries\" in the tables: a Run that fails after a Harness failure gets continuations before a Park (WM-42); a failed result gets no retry. A continuation in the same Run is the retry, at most 3 in a row.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926",
       "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7746840963"

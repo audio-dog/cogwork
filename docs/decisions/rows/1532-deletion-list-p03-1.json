@@ -208,7 +208,7 @@
     "ticket": 1532,
     "kind": "decision",
     "system": "shared",
-    "words": "`rpc.ts` | 487 | Reworked | same | CS-05, SS-51 | 14 RPCs go, 25 change and 17 stay: see [the RPC contract](./rework-deletion-list-contracts-rpc.md). Three read calls of a thread come.",
+    "words": "`rpc.ts` | 487 | Reworked | same | CS-05, SS-51 | 14 RPCs go, 26 change and 16 stay: see [the RPC contract](./rework-deletion-list-contracts-rpc.md). Three read calls of a thread come.",
     "reason": "Files of `packages/contracts/src`",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md"

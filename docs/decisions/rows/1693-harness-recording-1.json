@@ -62,9 +62,9 @@
   {
     "id": "RC-06",
     "ticket": 1693,
-    "kind": "finding",
+    "kind": "decision",
     "system": "shared",
-    "words": "A recording holds the arguments of the Harness process, so the configuration of a live run is part of what Cogwork sends. A live run loads no settings file (TS-27), and the app loads the configuration of the person (ADR 0071). So a recording does not replay the app configuration.",
+    "words": "A recording holds the arguments of the Harness process, so the configuration of a live run is part of what Cogwork sends. A live run starts no MCP server and no hook of the person (TS-27), and the app loads the configuration of the person (ADR 0071). So a recording does not replay the app configuration.",
     "reason": "R, then I",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1693#issuecomment-7919780245"],
     "proof": {

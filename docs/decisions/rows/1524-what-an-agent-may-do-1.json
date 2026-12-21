@@ -148,7 +148,7 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "shared",
-    "words": "**Cogwork reads the Harness configuration of the person and never writes it.**",
+    "words": "**Cogwork reads the Harness configuration of the person and never writes it. The CLI that Cogwork starts for a second account writes its sign-in into the person's own folder (HA-08).**",
     "reason": "Exact copy [D]. HI-43.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
     "proof": "structure-check"

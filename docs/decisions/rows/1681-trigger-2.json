@@ -57,7 +57,7 @@
     "ticket": 1681,
     "kind": "decision",
     "system": "afk",
-    "words": "A daemon restart during that wait follows CM-04. The old request shows as ended, and the agent asks again.",
+    "words": "A daemon restart during that wait is a continuation (WM-42): at most 3 in a row, after waits of 1 and then 2 minutes. The old request shows as ended, and the agent asks again.",
     "reason": "t3code shows such a request as \"not resumable\" [S].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"],
     "proof": "harness-case"
