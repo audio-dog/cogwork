@@ -46,9 +46,11 @@
     "ticket": 1537,
     "kind": "decision",
     "system": "shared",
-    "words": "A `rows` part of a spec file can name an acceptance line or a row of the `bears` of a feature. `pnpm decisions print` then writes the words of that row only in the `rows` part. Under each feature of the same spec, it writes the ID and a link to the file of the part. So the rows of one large feature can be in more than one file, and each file stays below the limit of the commit hook (20,000 bytes).",
+    "words": "A `rows` part of a spec file can name an acceptance line or a row of the `bears` of a feature. `pnpm decisions print` then writes the words of that row in the `rows` part. Under each feature of the same spec, it writes one line for the file of the part, with a link and the IDs. So the rows of one large feature can be in more than one file, and each file stays below the limit of the commit hook (20,000 bytes).",
     "reason": "The maintainer decided (2026-12-21): split in print, and keep the file limit for the spec files. `print` wrote a feature with each row of its `bears` as one block that no author could split: ST-03 was 54,000 bytes with 102 rows [R].",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547"],
-    "proof": "module-test"
+    "proof": {
+      "none": "a rule of the decisions script; the tests of the script check it, and the proof scan does not read them"
+    }
   }
 ]
