@@ -1,0 +1,58 @@
+packages/engine/src/source-control.ts
+  s_4f967af826bd05::t_fda4a5c81ddb22 151,153-154,240
+packages/engine/src/github/performance-issue-filer.test.ts
+  s_4f967af826bd05::t_1fa5107eb8b022 339
+packages/engine/src/daemon.ts
+  s_4f967af826bd05::t_79bbda24dd6ccb 80-85,113-120
+packages/engine/src/github/client-graphql.ts
+  s_4f967af826bd05::t_94d8b1cc57bd87 162-163
+  s_4f967af826bd05::t_b862f531930bcb 277-278
+  s_4f967af826bd05::t_91e05a9d2df6a3 181,187-188
+  s_4f967af826bd05::t_3be2aaaf630f38 257,261-262,266-271
+  s_4f967af826bd05::t_9aa0ac02d69ab3 164,168,171,178-180,182-186,191-192,258-260,273-276,279
+  s_4f967af826bd05::t_a1384c506592d4 189-190
+  s_4f967af826bd05::t_a495dd9e28dc21 263-265,272
+  s_4f967af826bd05::t_4e81eb913d6a91 280
+packages/engine/src/github/client-pulls.test.ts
+  s_4f967af826bd05::t_66e5714e74fdf0 291-292,296-297
+  s_4f967af826bd05::t_834fd5d0a1d3f9 253-254,261-264,266-290,293-295,298-327
+  s_4f967af826bd05::t_94d8b1cc57bd87 255-260,265
+packages/engine/src/github/client-pulls.ts
+  s_4f967af826bd05::t_442a75faf8836b 65-80
+  s_4f967af826bd05::t_834a0a3e6979b4 1,23,27,30,90,383-388,390-395,400-403,454
+  s_4f967af826bd05::t_b862f531930bcb 10,29,81,83,85,88-89
+  s_4f967af826bd05::t_94d8b1cc57bd87 26,84,86,389
+  s_4f967af826bd05::t_a495dd9e28dc21 28,64,82
+  s_4f967af826bd05::t_3be2aaaf630f38 87,396-399
+packages/engine/src/github/provider.ts
+  s_4f967af826bd05::t_834a0a3e6979b4 425-426
+packages/engine/src/workflow-run-publish-pull-request.test.ts
+  s_4f967af826bd05::t_24df2a6ec521d9 27
+packages/engine/src/coordination-stacked-on.test.ts
+  s_4f967af826bd05::t_a399cbdc09e222 32,90
+  s_4f967af826bd05::t_5e05d9108fe5bf 91-95,333-336,342-351
+  s_4f967af826bd05::t_211a1e78055f9b 139-141,145-146,149,151-152,155-160,337-341
+  s_4f967af826bd05::t_9705eb6e1558d3 352-353
+packages/engine/src/github/client-pull-closing-references.ts
+  s_4f967af826bd05::t_94d8b1cc57bd87 14,91
+  s_4f967af826bd05::t_324838489226bc 17,70
+packages/engine/src/coordination-stacked-on.ts
+  s_4f967af826bd05::t_fda4a5c81ddb22 8,14,40-43
+  s_4f967af826bd05::t_c66d68287ec393 2,31-32,46-50,54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c5506a6cb46f1e6aaa8c9a100ac9f4c17daae768",
+  "prompts": {},
+  "sessions": {
+    "s_4f967af826bd05": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "df1f4ad4-d470-4274-a9a0-5525127495bd",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
