@@ -410,7 +410,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["GC-A1"]
+    "bears": ["GC-A1", "GC-15"]
   },
   {
     "id": "GI-23",

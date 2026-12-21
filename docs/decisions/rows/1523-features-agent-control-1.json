@@ -223,7 +223,7 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["HI-52", "LP-240", "FS-D6"]
+    "bears": ["HI-52", "LP-240"]
   },
   {
     "id": "PL-03",
