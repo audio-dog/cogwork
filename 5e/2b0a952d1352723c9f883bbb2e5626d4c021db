@@ -1,0 +1,21 @@
+.github/workflows/debug-window-crash.yml
+  s_b0317ae40e88ee::t_d9a131cf785486 19,35,40-45
+packages/scenarios/src/instance.mjs
+  s_b0317ae40e88ee::t_c83f872cf4872f 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5e2b0a952d1352723c9f883bbb2e5626d4c021db",
+  "prompts": {},
+  "sessions": {
+    "s_b0317ae40e88ee": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "14f97134-2f8c-4f1f-aa54-a90c7036c5a9",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
