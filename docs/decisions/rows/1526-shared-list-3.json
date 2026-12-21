@@ -49,7 +49,7 @@
     "ticket": 1526,
     "kind": "decision",
     "system": "afk",
-    "words": "**Where the session shows**\nChat\nThe sidebar\nAFK\nWith no filter on, the list has the thread of each Run that has a thread.\nA Run opens its thread in the main view, below the Run banner. No page, no table and no tab of Runs.\nt3code hides the thread of a workflow step and opens it from the run [S].",
+    "words": "**Where the session shows**\nChat\nThe sidebar\nAFK\nWith no filter on, the list has the thread of each Run that has a thread.\nA Run opens its thread in the main view, below the Run banner. No page, no table and no tab of Runs.",
     "reason": "A: conversation model, layout prototype Change (2026-12-18): WR-D2: a list that holds the Runs cannot hide a Run until a person takes part.",
     "sources": [
       "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229",

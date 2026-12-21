@@ -4,7 +4,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "**The layout is variant D, \"Combined\".** It takes the one list of B and the Workflows mode of A.",
+    "words": "The layout is D, \"Combined\": the one list of B and the Workflows mode of A.",
     "reason": "The maintainer, after A, B and C: \"I actually quite like the layout of option B of them being in one list\", and \"we kind of have that idea already in Layout A where if I click 'Workflows' … the workflows take over the main page\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -18,7 +18,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "**One list in the left sidebar holds the chat threads and the threads of the Runs.** Filters find a Run: Chats, Runs, Needs you. No filter on shows all.",
+    "words": "One list in the left sidebar holds the chat threads and the threads of the Runs. Filters find a Run: Chats, Runs, Needs you. No filter on shows all.",
     "reason": "The maintainer chose B: \"them being in one list and you can toggle between chats, runs, and needs you\". This applies WE-D5: \"the Runs are in the main view, and a person finds them with filters\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -32,7 +32,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "**The filter row is one line.** The Workflow filter is an icon with no text.",
+    "words": "The filter row is one line. The Workflow filter is an icon with no word.",
     "reason": "The maintainer: \"this filtering dropdown needs to be all on the same line, we can probably drop the text 'Workflow' and just have an icon\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -46,7 +46,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "**A narrow sidebar changes the filter chips to one menu.** The menu button names the filter that is on. The row stays one line at each width.",
+    "words": "A narrow sidebar changes the filter chips to one menu that names the filter that is on. The row stays one line at each width.",
     "reason": "The maintainer asked for a solution for a narrow sidebar. The agent proposed this; the maintainer accepted it (\"this is looking really good\").",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -60,7 +60,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "shared",
-    "words": "**No chip for \"All\".** No chip on is All. A click on the chip that is on turns it off.",
+    "words": "No chip for \"All\". No chip on is All; a click on the chip that is on turns it off.",
     "reason": "Agent decision for WR-D3: without an \"All\" chip the row fits the sidebar: 217 px of 228 px at the width that the maintainer set, and about 239 px at the default width of 16rem. The maintainer accepted the result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -74,7 +74,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "afk",
-    "words": "**A button at the bottom of the left sidebar opens the Workflows.** The sidebar lists the Workflows, the main view is the editor, and the chat agent is at the right. The same button closes them.",
+    "words": "A button at the bottom of the left sidebar opens the Workflows: the sidebar lists the Workflows, the main view is the editor, the chat agent is at the right. The same button, and \"Threads\" at the top, close them.",
     "reason": "The maintainer: \"I liked how workflows had its own page before … where you would click a button on the bottom left sidebar\", \"I think it should be a button, I liked placing this button at the bottom of the left sidebar\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -88,7 +88,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "afk",
-    "words": "**A Run opens its thread in the main view, below the Run banner.** No page, no table and no tab of Runs.",
+    "words": "A Run opens its thread in the main view, below the Run banner. No page, no table and no tab of Runs.",
     "reason": "WE-D5. The maintainer rejected the Runs page of C and the Runs tab of A by the choice of D.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md"
@@ -102,7 +102,7 @@
     "ticket": 1755,
     "kind": "decision",
     "system": "afk",
-    "words": "**The list shows the thread of each Run that has a thread, when no filter is on.** The rule \"the thread of a Run goes into the sidebar when a person sends a message in it or pins it\" (CM-A3, LP-45) goes.",
+    "words": "With no filter on, the list has the thread of each Run that has a thread. The rule \"the thread of a Run goes into the sidebar when a person sends a message in it or pins it\" (CM-A3, LP-45, LP-Q2) goes.",
     "reason": "The maintainer confirmed it on 2026-12-18: \"this should overwrite the old rule. I quite like this experience of being able to see runs in the sidebar much more, it's much more intuitive.\" This answers LP-Q2, which the Workflow editor prototype opened again.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",

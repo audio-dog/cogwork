@@ -304,7 +304,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Recording: Escape with no modifier\nCancels. In a row: the key draft goes back to the saved key, the key button comes back and gets focus. When the row also has a draft of the `when`, that draft stays: the field stays with the saved key text, and it loses focus. Settings does not close. Escape with a modifier is recorded as a key (`Mod+Escape`).",
+    "words": "Recording: Escape with no modifier\nCancels. In a row: the key draft goes back to the saved key, the key button comes back and gets focus. Escape discards the full draft of a row: the key and the \"When\" (SP-KB-Q8). Settings does not close. Escape with a modifier is recorded as a key (`Mod+Escape`).",
     "reason": "`KS:810-827` (`R:158-165`; `T:129-131`, `:162-169`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md"

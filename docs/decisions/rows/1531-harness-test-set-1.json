@@ -47,7 +47,7 @@
     "words": "An adapter declares a capability only when its case passed on the real Harness. Until then, the app does not show the control.",
     "reason": "Some capabilities come only from a read of the source of a Harness. A wrong one gives a control that fails.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"],
-    "proof": "module-test"
+    "proof": "scenario"
   },
   {
     "id": "TS-06",

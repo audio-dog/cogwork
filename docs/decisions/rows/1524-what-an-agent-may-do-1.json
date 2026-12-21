@@ -82,7 +82,7 @@
     "ticket": 1524,
     "kind": "decision",
     "system": "shared",
-    "words": "**A thread that an agent starts gets the same Cogwork Tools as its parent.** Its only limit is AM-03. The depth and count limits of `main` go. Work that an agent starts is the choice of the person who started that agent (R6): no confirmation, no cap.",
+    "words": "**A thread that an agent starts gets the same Cogwork Tools as its parent.** Its only limit is AM-03. The depth and count limits of `main` go. Work that an agent starts is the choice of the person who started that agent (R6): no confirmation, no cap. A child thread also gets `result`, to return its value to its parent, also below a chat thread.",
     "reason": "Exact copy [S]. The controls of the person are Stop (HI-02), the Subagents tab, and the Usage page.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332"],
     "proof": "module-test"

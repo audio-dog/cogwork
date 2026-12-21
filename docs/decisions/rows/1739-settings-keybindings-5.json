@@ -139,13 +139,13 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture row in the group \"Project scripts\"\nTitle \"Run Script: Dev\". Tooltip `script.dev.run`. Badge \"Project\". Key `Mod+Shift+R`. \"When\" \"Always\"\nIt is a rule of the person from the start of the prototype. A `script.*` command has no default rule, so it has a row only while a rule exists.",
+    "words": "Replaced by SP-KB-Q1.",
     "reason": "`KL:164-167`, `:590-606` (`D:82`, `:218-221`)\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
     ],
     "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
+      "none": "replaced by SP-KB-Q1"
     },
     "aspect": "state"
   },
@@ -154,13 +154,13 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Fixture row in the group \"Project scripts\"\nTitle \"Run Script: Test\". Tooltip `script.test.run`. Badge \"Project\". Key `Mod+Alt+T`. \"When\" \"Always\"\nThe same.",
+    "words": "Replaced by SP-KB-Q1.",
     "reason": "same\nW\nServes: PJ-08",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-98-to-sp-kb-74.md"
     ],
     "proof": {
-      "none": "an acceptance line must cite it (DC-15)"
+      "none": "replaced by SP-KB-Q1"
     },
     "aspect": "state"
   },

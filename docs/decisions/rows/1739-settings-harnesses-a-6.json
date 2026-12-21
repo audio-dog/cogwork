@@ -139,7 +139,7 @@
     "ticket": 1739,
     "kind": "decision",
     "system": "shared",
-    "words": "Where is \"Harness update checks\"? In the section \"Advanced\" of this page, with the t3code description. Does Cogwork fetch a model catalog, as the description of \"Harness update checks\" says? No. The models of an account come from its Harness. The description of \"Harness update checks\" names only the versions of the CLIs.",
+    "words": "Where is \"Harness update checks\"? In the section \"Advanced\" of this page. Does Cogwork fetch a model catalog, as the description of \"Harness update checks\" says? No. The models of an account come from its Harness. The description of \"Harness update checks\" names only the versions of the CLIs.",
     "reason": "The maintainer accepted the prototype as a whole. Change (2026-12-18): The adapters give the models. No decision gives Cogwork a model catalog of its own. This is an inference.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",

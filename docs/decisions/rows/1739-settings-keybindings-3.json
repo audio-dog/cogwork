@@ -94,7 +94,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "A draft has no \"Cancel\" button\nEscape in the field resets only the key. No control resets a `when` draft: the person changes it back, or leaves the page.",
+    "words": "A draft has no \"Cancel\" button\nEscape discards the full draft of a row: the key and the \"When\". No more control, and no warning (SP-KB-Q8).",
     "reason": "`KS:896-944` (`R:158-165`)\nW\nServes: ST-03",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-52-to-sp-kb-69.md"

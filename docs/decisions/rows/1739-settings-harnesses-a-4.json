@@ -379,7 +379,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "Row \"Harness update checks\": title and description\n\"Harness update checks\" / \"Check installed Harness CLIs for newer available versions and fetch model catalog updates. When off, new models may not appear.\"",
+    "words": "Row \"Harness update checks\": title and description\n\"Harness update checks\" / \"Check installed Harness CLIs for newer available versions.\"",
     "reason": "`SP` (page Maintenance, \"Provider update checks\") (data)\nW\nServes: PS-07, ST-14a",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md"

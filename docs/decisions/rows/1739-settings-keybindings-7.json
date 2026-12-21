@@ -34,7 +34,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "**Turn a chord off when no rule applies.** The library stops the usual effect of a key before it calls the callback. Thus Cogwork sets `enabled` of each chord to \"one rule of this chord has a true condition\", each time a context key changes. Without this a key such as `Mod+W` is lost when no rule applies.",
+    "words": "**Turn a chord off when no rule applies.** The library stops the usual effect of a key before it calls the callback. Thus Cogwork sets `enabled` of each chord to \"one rule of this chord has a true condition\", each time a context key changes. Without this a key such as `Mod+W` is lost when no rule applies. Into one store of Cogwork. It gives `enabled` for each chord from the `when` of its rules. Cogwork does not use the scopes of the library (SP-KB-Q6).",
     "reason": "The assessment, item 5\nNo dispatch exists.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
@@ -49,7 +49,7 @@
     "ticket": 1739,
     "kind": "prototype-item",
     "system": "shared",
-    "words": "**The desktop menu accelerators.** The Electron menu is in the main process, and the library runs in a window. Cogwork needs a function from a chord to an Electron accelerator, an update of the menu when the rules change, and a rule for which key a menu item shows when a command has many rules.",
+    "words": "**The desktop menu accelerators.** The Electron menu is in the main process, and the library runs in a window. Cogwork needs a function from a chord to an Electron accelerator, an update of the menu when the rules change, and a rule for which key a menu item shows when a command has many rules. The key of the last rule of that command that has no condition. With none, the key of its last rule (SP-KB-Q5).",
     "reason": "The assessment, item 7\nNo menu work in the prototype.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md"
