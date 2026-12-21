@@ -1,0 +1,81 @@
+docs/decisions/rows/1523-features-appearance-1.json
+  s_c8d82926218d7d::t_8e29d97400e689 1-114
+docs/decisions/rows/1523-features-approvals-plan-2.json
+  s_c8d82926218d7d::t_cec667a9840fdd 1-70
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_7b9b178771c20f 2-15
+docs/decisions/rows/1523-features-automation-model-2.json
+  s_c8d82926218d7d::t_daf43615a694a1 1-121
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_4412a1202040c4 1-201
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_6004c279bb481e 1-231
+docs/decisions/rows/1523-features-diff-files-2.json
+  s_c8d82926218d7d::t_d313371cc01547 1-43
+docs/decisions/rows/1523-features-git-1.json
+  s_c8d82926218d7d::t_d626b421e8782f 1-257
+docs/decisions/rows/1523-features-harness-setup-2.json
+  s_c8d82926218d7d::t_7a4d8e5cca67ff 1-156
+docs/decisions/rows/1523-features-keybindings-1.json
+  s_c8d82926218d7d::t_c442984bcbd9e8 1-119
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_92ab6ffa57f261 1-268
+docs/decisions/rows/1523-features-models-2.json
+  s_c8d82926218d7d::t_a3be92a228a531 1-63
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_50c8302d66ba7d 1-279
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_9c7250ad9ffa4a 1-194
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_b53d66cf90358d 1-189
+docs/decisions/rows/1523-features-settings-frame-1.json
+  s_c8d82926218d7d::t_00f006599909ae 1-264
+docs/decisions/rows/1523-features-settings-frame-3.json
+  s_c8d82926218d7d::t_e765a942392dd3 1-52
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_92faec1409360c 1-158
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_445529cdd6bdac 1-222
+docs/decisions/rows/1523-features-source-control-3.json
+  s_c8d82926218d7d::t_01fd02ab0f7e8e 1-123
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_60ac10d77eaf0c 1-168
+docs/decisions/rows/1523-features-terminal-1.json
+  s_c8d82926218d7d::t_0d2e2f8e95d595 1-173
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_3dd27c4d655199 226-255
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_9be64a36c20e12 1-214
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_b9ae58231520a8 1-191
+docs/decisions/rows/1523-features-timeline-2.json
+  s_c8d82926218d7d::t_c0d4df7153930d 3,7-8,10,14,17,21-22,24,33,37,39,43
+docs/decisions/rows/1523-features-timeline-3.json
+  s_c8d82926218d7d::t_457219b34904f0 1-62
+docs/decisions/rows/1523-features-tools-skills-secrets-2.json
+  s_c8d82926218d7d::t_d73c4ed9a4b74b 1-122
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_51232cb02b6f49 1-232
+docs/decisions/rows/1523-features-turn-control-2.json
+  s_c8d82926218d7d::t_8b40e60b7cb1e3 3,7,9,13,16,20-21,23,27,198-229
+docs/decisions/rows/1523-features-turn-control-4.json
+  s_c8d82926218d7d::t_5bd8458ee1d447 1-104
+docs/decisions/rows/1523-features-usage-1.json
+  s_c8d82926218d7d::t_56530faf54ec4a 1-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "931f245ba32f19efaabdaf31d909d7f191e202fa",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
