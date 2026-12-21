@@ -5,7 +5,9 @@ import {
   chatSpecPath,
   chatSpecTemplate,
   completeEvidence,
+  editItem,
   emptyNameAssumption,
+  labelItem,
   liveRunEvidence,
   liveRunOn,
   liveRuns,
@@ -172,6 +174,16 @@ describe("the report of all rows", () => {
       groups: ["prototype-line"],
     },
     {
+      name: "a reference row that no acceptance line cites",
+      evidence: completeEvidence(
+        rowsWith({ ...renameLine, cites: [] }).map((row) =>
+          row.id === editItem.id ? { ...row, kind: "reference-item" as const } : row,
+        ),
+      ),
+      subject: "LP-44",
+      groups: ["prototype-line"],
+    },
+    {
       name: "a prototype row of words whose picture compare does not agree",
       evidence: withChange(complete, { results: [...liveRuns, { ...pictureAgrees, agrees: false }] }),
       subject: "LP-45",
@@ -320,6 +332,18 @@ describe("the report of one spec", () => {
 
     expect(groupsFor(reportSpec(noAutomation, "chat"), "AU-03")).toEqual([]);
     expect(groupsFor(reportSpec(noAutomation, "workflows"), "AU-03")).toEqual(["spec"]);
+  });
+
+  it("asks no line and no picture compare for a prototype row that a later row replaced", () => {
+    const replaced = completeEvidence(
+      rowsWith({ ...renameLine, cites: [] }).map((row) =>
+        row.id === editItem.id || row.id === labelItem.id ? { ...row, words: "Replaced by CM-12." } : row,
+      ),
+    );
+    const noPicture = withChange(replaced, { results: liveRuns });
+
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-44")).toEqual([]);
+    expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-45")).toEqual([]);
   });
 
   it("accepts a row that no feature lists when a `rows` part names it", () => {

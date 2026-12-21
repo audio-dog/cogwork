@@ -176,7 +176,19 @@ const isBehaviourOrState = (row: Row) =>
 
 const isWordsOrLayout = (row: Row) => Row.guards["prototype-item"](row) && !isBehaviourOrState(row);
 
-const needsListing = Row.isAnyOf(["decision", "inference", "finding", "prototype-item", "assumption"]);
+const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
+
+const needsLine = (row: Row) =>
+  (isBehaviourOrState(row) || Row.guards["reference-item"](row)) && !isReplaced(row);
+
+const needsListing = Row.isAnyOf([
+  "decision",
+  "inference",
+  "finding",
+  "prototype-item",
+  "reference-item",
+  "assumption",
+]);
 
 const specStageFlags = ({ index, specFiles }: Evidence) => {
   const placements = placementsOf(specFiles);
@@ -188,7 +200,7 @@ const specStageFlags = ({ index, specFiles }: Evidence) => {
     ),
     flag(
       "prototype-line",
-      (row) => isBehaviourOrState(row) && !index.isCited(row.id),
+      (row) => needsLine(row) && !index.isCited(row.id),
       "no acceptance line has it in `cites`",
     ),
     flag(
@@ -205,7 +217,7 @@ const pictureFlag = (results: ReadonlyArray<Result>) => {
   );
   return flag(
     "prototype-picture",
-    (row) => isWordsOrLayout(row) && !agreed.has(row.id),
+    (row) => isWordsOrLayout(row) && !isReplaced(row) && !agreed.has(row.id),
     "no result of a picture compare says that the built screen agrees",
   );
 };
