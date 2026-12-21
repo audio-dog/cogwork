@@ -33,6 +33,7 @@ This section is temporary. It goes with `packages/decisions` when the chat spec 
 are fully built.
 
 A row is one decision of the map with its ID. The rows are in the data files of `docs/decisions/rows`.
+Read `packages/decisions/write-a-spec.md` before you write a spec. Read `packages/decisions/split-into-tickets.md` before you split a spec into tickets. Read `packages/decisions/build-a-ticket.md` before you build a ticket with a `Serves:` line.
 
 - A build ticket names the rows that it builds in one line: `Serves: TH-27, CM-12`.
 - A proof of a row names the row: a Scenario, a test, or a document.
