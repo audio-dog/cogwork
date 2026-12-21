@@ -422,8 +422,8 @@ const make = (
     changePullRequestBase: Effect.fn("github.changePullRequestBase")(function* (workspace, number, base) {
       yield* client.updatePullBase(yield* sourceControlTarget(workspace), number, base);
     }),
-    pullRequestState: Effect.fn("github.pullRequestState")(function* (workspace, number) {
-      return yield* client.getPullState(yield* sourceControlTarget(workspace), number);
+    pullRequestStates: Effect.fn("github.pullRequestStates")(function* (workspace, numbers) {
+      return yield* client.getPullStates(yield* sourceControlTarget(workspace), numbers);
     }),
     pullRequestBelow: Effect.fn("github.pullRequestBelow")(function* (workspace, pull) {
       const below = yield* pullRequestBelowOf(client, yield* sourceControlTarget(workspace), pull);

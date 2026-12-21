@@ -1,18 +1,18 @@
 import * as Effect from "effect/Effect";
+import * as Option from "effect/Option";
 
 import { Coordination, type CoordinationError } from "./coordination";
 import type { IssueTrackerError } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
-import { SourceControlProvider, type StackedOnRecord } from "./source-control";
+import { type PullRequestState, SourceControlProvider, type StackedOnRecord } from "./source-control";
 
 const logUnchanged = (error: IssueTrackerError | CoordinationError) =>
   Effect.logWarning("stacked-on pull request not checked", { message: error.message });
 
 const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
-  function* (workspace: RegisteredWorkspace, pullRequest: number, records: ReadonlyArray<StackedOnRecord>) {
+  function* (pullRequest: number, below: PullRequestState, records: ReadonlyArray<StackedOnRecord>) {
     const coordination = yield* Coordination;
-    const below = yield* (yield* SourceControlProvider).pullRequestState(workspace, pullRequest);
     const isClosed = below.state === "closed";
     const writeClosedFact = isClosed ? coordination.recordStackedOnClosed : coordination.clearStackedOnClosed;
     const behind = records.filter(({ closedAtMillis }) => (closedAtMillis !== null) !== isClosed);
@@ -28,11 +28,8 @@ const checkPullRequest = Effect.fn("CoordinationStackedOn.checkPullRequest")(
       { concurrency: 1, discard: true },
     );
   },
-  (effect, _workspace, pullRequest) =>
-    effect.pipe(
-      Effect.catchTags({ IssueTrackerError: logUnchanged, CoordinationError: logUnchanged }),
-      Effect.annotateLogs("pullRequest", pullRequest),
-    ),
+  (effect) => Effect.catchTag(effect, "CoordinationError", logUnchanged),
+  (effect, pullRequest) => Effect.annotateLogs(effect, "pullRequest", pullRequest),
 );
 
 const checkWorkspaceItems = Effect.fn("CoordinationStackedOn.checkWorkspaceItems")(
@@ -40,12 +37,21 @@ const checkWorkspaceItems = Effect.fn("CoordinationStackedOn.checkWorkspaceItems
     const records = yield* (yield* Coordination).stackedOnIn(workspace.config.id);
     const unmerged = records.filter(({ mergedAtMillis }) => mergedAtMillis === null);
     const byPullRequest = Map.groupBy(unmerged, ({ stackedOn }) => stackedOn.pullRequest);
+    if (byPullRequest.size === 0) return;
+    const states = yield* (yield* SourceControlProvider).pullRequestStates(workspace, [
+      ...byPullRequest.keys(),
+    ]);
     yield* Effect.forEach(
       byPullRequest,
-      ([pullRequest, stacked]) => checkPullRequest(workspace, pullRequest, stacked),
+      ([pullRequest, stacked]) =>
+        Option.match(Option.fromNullishOr(states.get(pullRequest)), {
+          onNone: () => Effect.logWarning("stacked-on pull request not found", { pullRequest }),
+          onSome: (below) => checkPullRequest(pullRequest, below, stacked),
+        }),
       { concurrency: 1, discard: true },
     );
   },
+  (effect) => Effect.catchTag(effect, "IssueTrackerError", logUnchanged),
   (effect, workspace) => Effect.annotateLogs(effect, "workspace", workspace.config.id),
 );
 

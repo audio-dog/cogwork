@@ -11,9 +11,10 @@ import {
   closingReferencesQuery,
   decodeClosingReferences,
   decodePullClosingReferences,
+  pullAliasesPerQuery,
   pullClosingReferencesFor,
   pullClosingReferencesQuery,
-  pullClosingReferencesVariables,
+  pullNumbersVariables,
 } from "./client-graphql";
 import type { PullSchema } from "./client-responses";
 import { type GitHubTransport, toUnavailable, withPaginationDeadline } from "./client-transport";
@@ -25,8 +26,6 @@ interface KnownClosingReferences {
   readonly references: ClosingReferences;
   readonly rollingCursor: string | null;
 }
-
-const pullsPerRead = 100;
 
 const repositoryKey = (repo: GitHubRepoRef) => `${repo.owner}/${repo.name}`.toLowerCase();
 
@@ -68,7 +67,7 @@ export const make = ({ graphql }: GitHubTransport) => {
     const data = yield* graphql(
       repo,
       pullClosingReferencesQuery(numbers.length),
-      pullClosingReferencesVariables(repo, numbers),
+      pullNumbersVariables(repo, numbers),
     );
     const payload = yield* Effect.mapError(decodePullClosingReferences(data), toUnavailable);
     return pullClosingReferencesFor(repo, payload);
@@ -89,7 +88,7 @@ export const make = ({ graphql }: GitHubTransport) => {
     const byNumber = yield* Effect.forEach(
       Arr.chunksOf(
         changed.map(({ number }) => number),
-        pullsPerRead,
+        pullAliasesPerQuery,
       ),
       (numbers) => readClosingReferencesOf(repo, numbers),
       { concurrency: 1 },

@@ -29,6 +29,7 @@ import {
 } from "./coordination-writes";
 import { IssueTracker, IssueTrackerError, makeEmpty } from "./issue-tracker";
 import { withParkNotices } from "./park-notice";
+import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry, WorkspaceRegistry } from "./registry-service";
 import { emptyService, type PullRequestState, SourceControlProvider } from "./source-control";
 import { StackSelection } from "./stack-selection";
@@ -86,8 +87,12 @@ const sourceControl = Layer.effect(
   SourceControlProvider,
   Effect.map(Probe, ({ closeCalls, reads, below }) => ({
     ...emptyService,
-    pullRequestState: () =>
-      Ref.update(reads, (count) => count + 1).pipe(Effect.andThen(Ref.get(below)), Effect.flatten),
+    pullRequestStates: (_workspace: RegisteredWorkspace, pullRequests: ReadonlyArray<number>) =>
+      Ref.update(reads, (count) => count + 1).pipe(
+        Effect.andThen(Ref.get(below)),
+        Effect.flatten,
+        Effect.map((state) => new Map(pullRequests.map((number) => [number, state]))),
+      ),
     closePullRequest: () => Ref.update(closeCalls, (calls) => calls + 1),
   })),
 );
@@ -131,19 +136,27 @@ const merged = Effect.succeed<PullRequestState>({
   mergedAtMillis: 1,
 });
 
-const claimStackedItem = () =>
+type ClaimLineage = typeof lineage;
+
+const claimStackedOn = (item: WorkItemRef, claimLineage: ClaimLineage, below: StackSelection) =>
   Effect.gen(function* () {
     yield* TestClock.setTime(1);
     const coordination = yield* Coordination;
-    yield* coordination.observe(issue, "issue:1463", Cause.cases.Unknown.make({}));
-    return yield* coordination.claim(issue, { operation, lineage, stackSelection });
+    yield* coordination.observe(item, claimLineage.root, Cause.cases.Unknown.make({}));
+    return yield* coordination.claim(item, { operation, lineage: claimLineage, stackSelection: below });
   });
 
-const releasedStackedItem = () =>
+const releasedStackedOn = (item: WorkItemRef, claimLineage: ClaimLineage, below: StackSelection) =>
   Effect.gen(function* () {
-    const claim = yield* claimStackedItem();
-    yield* (yield* Coordination).release(issue, claim);
+    const claim = yield* claimStackedOn(item, claimLineage, below);
+    yield* (yield* Coordination).release(item, claim);
   });
+
+const claimStackedItem = () => claimStackedOn(issue, lineage, stackSelection);
+const releasedStackedItem = () => releasedStackedOn(issue, lineage, stackSelection);
+
+const sibling = WorkItemRef.cases.Issue.make({ workspace, id: WorkItemId.make("#1464") });
+const siblingLineage = { root: LineageId.make("issue:1464"), parent: null, hop: 0 };
 
 it.effect(
   "parks the item when the pull request below closes unmerged, keeps the Claim, and closes no pull request",
@@ -315,5 +328,26 @@ it.effect("clears the park when the pull request below merges, and reads it no m
 
     assert.strictEqual(yield* Ref.get((yield* Probe).reads), 2);
     assert.strictEqual((yield* (yield* Coordination).read(issue)).gate(operation)._tag, "Open");
+  }).pipe(Effect.provide(environment(closed))),
+);
+
+it.effect("reads every pull request below in a Workspace with one call", () =>
+  Effect.gen(function* () {
+    yield* releasedStackedItem();
+    yield* releasedStackedOn(
+      sibling,
+      siblingLineage,
+      StackSelection.cases.StackedOn.make({ pullRequest: 1451, headBranch: "1451", stack: null }),
+    );
+
+    yield* checkStackedOnPullRequests();
+
+    const coordination = yield* Coordination;
+    assert.strictEqual(yield* Ref.get((yield* Probe).reads), 1);
+    assert.deepStrictEqual((yield* coordination.read(issue)).gate(operation), stackedOnClosed);
+    assert.deepStrictEqual(
+      (yield* coordination.read(sibling)).gate(operation),
+      CoordinationGate.Parked({ reason: ParkReason.cases.StackedOnClosed.make({ pullRequest: 1451 }) }),
+    );
   }).pipe(Effect.provide(environment(closed))),
 );
