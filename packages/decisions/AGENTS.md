@@ -200,6 +200,12 @@ The report also shows these flags:
 and of a printed view, and the flags of the data. A merged pull request counts only when its base is
 `main`.
 
+## The procedures
+
+- [write-a-spec.md](write-a-spec.md): the spec tickets, `/to-spec` is not used.
+- [split-into-tickets.md](split-into-tickets.md): the ticket split, with the rules that `/to-tickets` lacks.
+- [build-a-ticket.md](build-a-ticket.md): the proof and the live run of a build ticket.
+
 ## The code
 
 - `src/report.ts` holds the chain and the flags as functions of data. `src/printed-view.ts` holds the
