@@ -1,7 +1,19 @@
 // PROTOTYPE (#1781), not for a pull request.
 import { appendFileSync } from "node:fs";
 
-import { CALLS, FIELDS, SdkObject, SdkValue, deepMap, errorOf, recorded, sdkModule, sdkObject, toJson } from "./sdk-surface.mjs";
+import {
+  CALLS,
+  FIELDS,
+  SdkObject,
+  SdkValue,
+  answerSender,
+  deepMap,
+  errorOf,
+  recorded,
+  sdkModule,
+  sdkObject,
+  toJson,
+} from "./sdk-surface.mjs";
 
 export const recordingWriter = (path, toFixed) => {
   if (!path) return () => undefined;
@@ -13,6 +25,7 @@ export const recordingWriter = (path, toFixed) => {
 export const recordedSdk = (real, write) => {
   const targets = new Map();
   let nextId = 1;
+  const answered = answerSender((answer) => write({ type: "out", ...answer }));
 
   const realArgs = (id, args) =>
     deepMap(args, (value, key) => {
@@ -21,7 +34,7 @@ export const recordedSdk = (real, write) => {
       if (typeof value !== "function") return value;
       return (...eventArgs) => {
         write({ type: "in", of: id, event: key, args: eventArgs });
-        return value(...recorded(eventArgs));
+        return answered(id, key, value(...recorded(eventArgs)));
       };
     });
 

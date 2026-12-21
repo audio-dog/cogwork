@@ -7,8 +7,8 @@ import { appendFileSync, readFileSync, writeSync } from "node:fs";
 import { PassThrough } from "node:stream";
 import { setImmediate as nextTurn } from "node:timers/promises";
 
-import { CALLS, callbacksOf, cursorSdkVersion, sdkModule, sdkObject, toJson } from "../cursor/sdk-surface.mjs";
-import { sameLine } from "./format.mjs";
+import { CALLS, answerSender, callbacksOf, cursorSdkVersion, sdkModule, sdkObject, toJson } from "../cursor/sdk-surface.mjs";
+import { markReached, sameLine } from "./format.mjs";
 
 const MISMATCH_EXIT_CODE = 3;
 
@@ -39,34 +39,44 @@ export const replayedSdk = (path, { toFixed, toMachine }) => {
   const calls = new PassThrough({ objectMode: true });
   const arrivals = calls[Symbol.asyncIterator]();
   const machine = (value) => (value === undefined ? undefined : JSON.parse(toMachine(JSON.stringify(value))));
-  const textOf = ({ call, on, args }) => JSON.stringify({ call, on, args }, toJson);
+  /** A call of the program, or the answer of a callback. */
+  const textOf = ({ call, on, args, of, event, n, answer, throw: thrown }) =>
+    JSON.stringify({ call, on, args, of, event, n, answer, throw: thrown }, toJson);
+  const answered = answerSender((answer) => calls.write(answer));
 
   const invoke = (name, on, args) => {
-    const answer = Promise.withResolvers();
-    calls.write({ call: name, on, args, answer });
-    return answer.promise;
+    const settle = Promise.withResolvers();
+    calls.write({ call: name, on, args, settle });
+    return settle.promise;
   };
 
   const steps = {
+    mark: (entry) => markReached(process.env.FAKE_HARNESS_MARKS, entry.name),
     out: async (expected) => {
       const { value: arrived } = await arrivals.next();
       const actual = toFixed(textOf(arrived));
       if (!sameLine(textOf(expected), actual)) fail("a different call", { expected: textOf(expected), actual });
+      if (arrived.call === undefined) return;
       open.set(expected.id, {
         gives: CALLS[arrived.call].gives,
         callbacks: new Map(callbacksOf(arrived.args)),
-        answer: arrived.answer,
+        settle: arrived.settle,
       });
     },
     // Each return and each event gets its own turn of the event loop, as from
     // the real SDK: the program reacts to one before the next comes.
     in: async (entry) => {
       await nextTurn();
-      if ("event" in entry) return open.get(entry.of).callbacks.get(entry.event)(...machine(entry.args));
-      const { gives, answer } = open.get(entry.id);
-      if ("throw" in entry) return answer.reject(errorFrom(entry.throw));
+      if ("event" in entry) {
+        const callback = open.get(entry.of).callbacks.get(entry.event);
+        // The answer goes to `calls`. A rejected answer is a `throw` entry there, not a failure of the fake.
+        answered(entry.of, entry.event, callback(...machine(entry.args)))?.catch(() => undefined);
+        return;
+      }
+      const { gives, settle } = open.get(entry.id);
+      if ("throw" in entry) return settle.reject(errorFrom(entry.throw));
       const value = machine(entry.return);
-      answer.resolve(gives ? sdkObject(gives, `${gives}#${entry.id}`, value, invoke) : value);
+      settle.resolve(gives ? sdkObject(gives, `${gives}#${entry.id}`, value, invoke) : value);
     },
   };
 

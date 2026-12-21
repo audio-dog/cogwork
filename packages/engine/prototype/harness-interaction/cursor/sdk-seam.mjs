@@ -1,5 +1,6 @@
 // PROTOTYPE (#1781), not for a pull request.
 import { toFixed, toMachine } from "../fake/format.mjs";
+import { patchSdkSource } from "./sdk-background-patch.mjs";
 import { recordedSdk, recordingWriter } from "./sdk-recorder.mjs";
 import { FIXED_KEY } from "./sdk-surface.mjs";
 
@@ -20,5 +21,6 @@ export const loadSdk = async (machine) => {
   const fixed = fixedValues(machine);
   const recording = process.env.FAKE_HARNESS_RECORDING;
   if (recording) return (await import("../fake/cursor-sdk-replay.mjs")).replayedSdk(recording, fixed);
+  patchSdkSource();
   return recordedSdk(await import("@cursor/sdk"), recordingWriter(process.env.CURSOR_SDK_RECORD_TO, fixed.toFixed));
 };

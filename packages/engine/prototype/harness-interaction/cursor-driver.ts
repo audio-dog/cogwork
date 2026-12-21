@@ -15,7 +15,9 @@ import {
   chunks,
   type HarnessConnection,
   type HarnessDriver,
+  type HarnessRequest,
   type LaunchInputs,
+  RequestEnded,
   type TurnInput,
 } from "./driver";
 import { type HarnessProcess, spawnHarness } from "./harness-process";
@@ -28,13 +30,34 @@ interface RunResult {
   readonly error?: { readonly message: string };
 }
 
+interface ToolCallUpdate {
+  readonly type: string;
+  readonly text?: string;
+  readonly callId?: string;
+  readonly toolCall?: { readonly type?: string; readonly result?: { readonly status?: string } };
+}
+
+interface ApprovalRequest {
+  readonly kind: string;
+  readonly toolCallId?: string;
+  readonly command?: string;
+  readonly path?: string;
+  readonly toolName?: string;
+}
+
 interface RpcMessage {
-  readonly id?: number;
+  readonly id?: number | string;
   readonly method?: string;
   readonly params?: {
-    readonly update?: { readonly type: string; readonly text?: string };
+    readonly update?: ToolCallUpdate;
     readonly result?: RunResult;
     readonly error?: { readonly message: string };
+    readonly request?: ApprovalRequest;
+    readonly event?: "started" | "ended";
+    readonly id?: string;
+    readonly command?: string;
+    readonly stopped?: boolean;
+    readonly exitCode?: number;
   };
   readonly result?: unknown;
   readonly error?: { readonly message: string };
@@ -52,6 +75,21 @@ const END_CHUNKS: Record<string, (input: TurnInput, result: RunResult) => Readon
   cancelled: () => [],
   error: (_input, result) => [failure(result.error)],
 };
+
+const TOOL_CHUNKS: Record<string, (update: ToolCallUpdate) => StreamChunk> = {
+  "tool-call-started": (update) => chunks.toolStarted(update.callId ?? "", update.toolCall?.type ?? "tool"),
+  "tool-call-completed": (update) => chunks.toolEnded(update.callId ?? "", update.toolCall?.result?.status === "success"),
+};
+
+const exitOutcome = (exitCode: number | undefined) => (exitCode === 0 ? "completed" : "failed");
+
+const approvalOf = (request: ApprovalRequest, id: string, inTurn: boolean): HarnessRequest => ({
+  id: `cursor-${request.toolCallId ?? id}`,
+  kind: "approval",
+  message: `Approve ${request.kind}: ${request.command ?? request.path ?? request.toolName ?? ""}`,
+  origin: inTurn ? "turn" : "no-turn",
+  detail: { kind: request.kind },
+});
 
 const hasSameAgentSetup = (live: LaunchInputs, next: LaunchInputs) => live.cwd === next.cwd && live.model === next.model;
 
@@ -91,12 +129,44 @@ export const cursorDriver: HarnessDriver = {
         active.out.close();
       };
 
+      const respond = (id: RpcMessage["id"], result: unknown) =>
+        program.write(`${JSON.stringify({ jsonrpc: "2.0", id, result })}\n`);
+
+      const onApproval = async (id: string, request: ApprovalRequest) => {
+        const active = turn;
+        const asked = approvalOf(request, id, active !== undefined);
+        active?.out.push(chunks.custom("cogwork.request.opened", asked));
+        const outcome = await sink.request(asked).then(
+          (answer) => ({ approved: answer.approved, reason: "answered" }),
+          (error) => ({ approved: false, reason: error instanceof RequestEnded ? error.reason : String(error) }),
+        );
+        const ended = { id: asked.id, reason: outcome.reason };
+        if (active && !active.out.isEnded) active.out.push(chunks.custom("cogwork.request.ended", ended));
+        else if (active) sink.fact({ type: "request.ended", ...ended });
+        respond(id, {
+          approved: outcome.approved,
+          reason: outcome.reason === "answered" ? "The person denied this action." : "The turn stopped.",
+        });
+      };
+
+      const asks: Record<string, (id: string, params: NonNullable<RpcMessage["params"]>) => void> = {
+        approval: (id, { request }) => {
+          if (request) onApproval(id, request);
+        },
+      };
+
       const notices: Record<string, (params: NonNullable<RpcMessage["params"]>) => void> = {
         delta: ({ update }) => {
           const active = turn;
-          const isReplyText = active !== undefined && update?.type === "text-delta";
-          if (!isReplyText) return;
+          if (!active || !update) return;
+          const toolChunk = TOOL_CHUNKS[update.type]?.(update);
+          if (toolChunk) return active.out.push(toolChunk);
+          if (update.type !== "text-delta") return;
           chunks.text(active.input.runId, update.text ?? "").forEach((chunk) => active.out.push(chunk));
+        },
+        background: ({ event, id = "", command, stopped, exitCode }) => {
+          if (event === "started") return sink.fact({ type: "background.started", id, kind: "command", label: command });
+          sink.fact({ type: "background.ended", id, outcome: stopped ? "stopped" : exitOutcome(exitCode) });
         },
         runDone: ({ result, error }) => {
           if (!turn) return;
@@ -115,6 +185,7 @@ export const cursorDriver: HarnessDriver = {
       const dispatch = (raw: unknown) => {
         const message = raw as RpcMessage;
         sink.wire("in", message);
+        if (typeof message.id === "string") return asks[message.method ?? ""]?.(message.id, message.params ?? {});
         if (message.id !== undefined) return answered(message.id, message);
         notices[message.method ?? ""]?.(message.params ?? {});
       };
@@ -159,14 +230,20 @@ export const cursorDriver: HarnessDriver = {
             model: inputs.model,
             cwd: inputs.cwd,
             stateDir: env.COGWORK_CURSOR_STATE,
+            permissionMode: inputs.permissionMode,
           })) as { readonly agentId: string };
           sink.fact({ type: "native.session", id: opened.agentId });
         },
         dispatch,
         runTurn,
         change: async () => undefined,
+        steer: async ({ text }) => {
+          const { outcome } = (await call("steer", { text })) as { readonly outcome: unknown };
+          if (outcome !== "complete_delivered")
+            throw new Error(`Cursor did not take the steer into the turn: ${JSON.stringify(outcome)}`);
+        },
         interrupt,
-        // The published SDK stops each background shell with its run and gives no event (BG-01).
+        // The prototype stops the kept shells only at the close of the program.
         stopItem: async () => undefined,
         stopAllItems: async () => [],
         closeInput: async () => {
