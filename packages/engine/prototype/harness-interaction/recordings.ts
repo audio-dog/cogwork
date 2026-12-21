@@ -25,7 +25,7 @@ const keptCodexLines = (text: string) => {
   return [...top, "", ...tables].join("\n");
 };
 
-const scratchCodexHome = (name: string) => {
+export const scratchCodexHome = (name: string) => {
   const home = join(outDir, "codex-home", name);
   mkdirSync(home, { recursive: true });
   writeFileSync(join(home, "config.toml"), keptCodexLines(readFileSync(join(process.env.HOME!, ".codex", "config.toml"), "utf8")));
@@ -44,7 +44,7 @@ const GATEWAY_KEYS = [
   "CLAUDE_CODE_GATEWAY_HINT_HEADERS",
 ];
 
-const claudeGatewayEnv = (): Record<string, string> => {
+export const claudeGatewayEnv = (): Record<string, string> => {
   const settings = JSON.parse(readFileSync(join(process.env.HOME!, ".claude", "settings.json"), "utf8"));
   return Object.fromEntries(GATEWAY_KEYS.map((key) => [key, settings.env[key]]));
 };
