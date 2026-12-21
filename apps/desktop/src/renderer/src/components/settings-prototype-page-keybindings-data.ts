@@ -14,7 +14,7 @@ const jumpNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 const threadJumpCommands = jumpNumbers.map((n) => `thread.jump.${n}`);
 const modelPickerJumpCommands = jumpNumbers.map((n) => `modelPicker.jump.${n}`);
 
-const commandLabels: Readonly<Record<string, string>> = {
+const commandLabels = {
   "workspace.focusNext": "Focus Next Workspace Area",
   "workspace.focusPrevious": "Focus Previous Workspace Area",
   "composer.sendAlternate": "Composer: Opposite Queue or Steer Action",
@@ -79,10 +79,12 @@ const commandLabels: Readonly<Record<string, string>> = {
   "view.reopenClosed": "Reopen Closed Tab",
 };
 
+const commandLabelByCommand = new Map(Object.entries(commandLabels));
+
 export const projectActionCommands = ["script.dev.run", "script.test.run"];
 
 export const staticKeybindingCommands: ReadonlyArray<string> = [
-  ...Object.keys(commandLabels),
+  ...commandLabelByCommand.keys(),
   ...threadJumpCommands,
   ...modelPickerJumpCommands,
 ];
@@ -126,7 +128,7 @@ const patternLabels: ReadonlyArray<{
 ];
 
 export const commandLabel = (command: string) =>
-  commandLabels[command] ??
+  commandLabelByCommand.get(command) ??
   patternLabels.find((pattern) => pattern.matches(command))?.label(command) ??
   command.split(".").map(titleCaseCommandSegment).join(": ");
 
@@ -268,21 +270,22 @@ export const keybindingSectionId = (groupId: string) => `keybindings-${groupId}`
 export const keybindingSearchAnchorId = (command: string) => `keybinding-${command}`;
 
 const defaultKeysOf = (command: string) =>
-  defaultKeybindings
-    .filter((rule) => rule.command === command)
-    .map((rule) => rule.key)
-    .join(" ");
+  defaultKeybindings.flatMap((rule) => (rule.command === command ? [rule.key] : [])).join(" ");
 
 export const keybindingsSections: ReadonlyArray<SettingsSectionLayout> = allKeybindingGroups.map((group) => ({
   id: keybindingSectionId(group.id),
   title: group.title,
-  customTargets: [...staticKeybindingCommands, ...projectActionCommands]
-    .filter((command) => keybindingGroupFor(command).id === group.id)
-    .map((command) => ({
-      id: keybindingSearchAnchorId(command),
-      title: commandLabel(command),
-      searchTerms: `${command} ${defaultKeysOf(command)}`,
-    })),
+  customTargets: [...staticKeybindingCommands, ...projectActionCommands].flatMap((command) =>
+    keybindingGroupFor(command).id === group.id
+      ? [
+          {
+            id: keybindingSearchAnchorId(command),
+            title: commandLabel(command),
+            searchTerms: `${command} ${defaultKeysOf(command)}`,
+          },
+        ]
+      : [],
+  ),
 }));
 
 export const keybindingsDefinitions: ReadonlyArray<SettingDefinition> = [];

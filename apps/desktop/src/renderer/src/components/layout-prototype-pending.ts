@@ -26,7 +26,6 @@ function toolCallsOf(messages: ReadonlyArray<UIMessage>) {
 const isApproval = (call: AnyToolCall): call is ToolCall<"request_approval"> =>
   call.name === "request_approval";
 const isQuestion = (call: AnyToolCall): call is ToolCall<"ask_user"> => call.name === "ask_user";
-const isSecret = (call: AnyToolCall): call is ToolCall<"request_secret"> => call.name === "request_secret";
 const isCommand = (call: AnyToolCall): call is ToolCall<"bash"> => call.name === "bash";
 const isSubagent = (call: AnyToolCall): call is ToolCall<"subagent"> => call.name === "subagent";
 
@@ -41,12 +40,6 @@ export const pendingQuestions = (messages: ReadonlyArray<UIMessage>, meta: Meta)
   toolCallsOf(messages)
     .filter(isQuestion)
     .filter((call) => meta.questionResponseOf(call) === undefined);
-
-/** SE-01 */
-export const pendingSecrets = (messages: ReadonlyArray<UIMessage>, meta: Meta) =>
-  toolCallsOf(messages)
-    .filter(isSecret)
-    .filter((call) => meta.secretResponseOf(call) === undefined);
 
 export type BackgroundWorkItem =
   | { readonly kind: "command"; readonly id: string; readonly command: string }

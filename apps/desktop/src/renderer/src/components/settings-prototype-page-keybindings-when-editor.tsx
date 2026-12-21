@@ -13,6 +13,7 @@ import {
 import { Toggle } from "@cogwork/ui/components/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import {
   RiAddLine,
   RiAlertLine,
@@ -20,7 +21,8 @@ import {
   RiCloseCircleLine,
   RiSubtractLine,
 } from "@remixicon/react";
-import { type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ReactNode, useId } from "react";
 
 import {
   defaultWhenVariable,
@@ -66,9 +68,9 @@ export function WarningTooltipIcon({
   return (
     <Tooltip>
       <TooltipTrigger
+        tabIndex={focusable ? 0 : undefined}
         render={
           <span
-            tabIndex={focusable ? 0 : undefined}
             aria-label={label}
             className={cn(
               "inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-warning transition-colors outline-none hover:bg-warning/10 focus-visible:ring-3 focus-visible:ring-warning/25 focus-visible:ring-inset",
@@ -93,7 +95,6 @@ function UnknownWhenVariableWarning({
   identifiers: ReadonlyArray<string>;
   focusable?: boolean;
 }) {
-  if (identifiers.length === 0) return null;
   const label =
     identifiers.length === 1
       ? `Unknown condition: ${identifiers[0]}`
@@ -111,17 +112,17 @@ function WhenVariableSelect({ value, onChange }: { value: string; onChange: (val
   const options = isKnown ? whenVariableOptions : [value, ...whenVariableOptions];
   return (
     <Select
+      items={options.map((option) => ({ value: option, label: option }))}
       value={value}
       onValueChange={(next) => {
-        if (typeof next === "string" && next.length > 0) onChange(next);
+        if (next) onChange(next);
       }}
     >
       <SelectTrigger size="sm" className="min-w-0 flex-1">
         <SelectValue placeholder="Condition" />
-        <UnknownWhenVariableWarning
-          identifiers={isKnownWhenVariable(value) ? [] : [value]}
-          focusable={false}
-        />
+        {isKnownWhenVariable(value) ? null : (
+          <UnknownWhenVariableWarning identifiers={[value]} focusable={false} />
+        )}
       </SelectTrigger>
       <SelectContent
         alignItemWithTrigger={false}
@@ -232,9 +233,13 @@ function NotToggle({
   );
 }
 
-function ConditionEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
-  const condition = conditionParts(node);
-  if (!condition) return null;
+function ConditionEditor({
+  node,
+  condition,
+  depth = 0,
+  onChange,
+  onRemove,
+}: NodeEditorProps & { readonly condition: NonNullable<ReturnType<typeof conditionParts>> }) {
   return (
     <div className="flex items-center gap-2 rounded-md border border-border/70 bg-background/60 px-2 py-2">
       <NotToggle
@@ -263,8 +268,12 @@ function TreeLines({ depth }: { depth: number }) {
   );
 }
 
-function NegatedGroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
-  if (node.type !== "not") return null;
+function NegatedGroupEditor({
+  node,
+  depth = 0,
+  onChange,
+  onRemove,
+}: NodeEditorProps & { readonly node: Extract<KeybindingWhenNode, { readonly type: "not" }> }) {
   return (
     <div
       className={cn(
@@ -298,6 +307,11 @@ function NegatedGroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorP
   );
 }
 
+const operatorItems = [
+  { value: "and", label: "and" },
+  { value: "or", label: "or" },
+] as const;
+
 function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
   const operator: BooleanOperator = node.type === "or" ? "or" : "and";
   const children = flattenWhenChildren(node, operator);
@@ -317,6 +331,7 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <Select
+          items={operatorItems}
           value={operator}
           onValueChange={(value) => {
             if (value === "and" || value === "or") changeTo(children, value);
@@ -327,8 +342,11 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={false} align="start">
             <SelectGroup>
-              <SelectItem value="and">and</SelectItem>
-              <SelectItem value="or">or</SelectItem>
+              {operatorItems.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -362,10 +380,13 @@ function GroupEditor({ node, depth = 0, onChange, onRemove }: NodeEditorProps) {
 }
 
 function WhenExpressionNodeEditor(props: NodeEditorProps) {
-  if (conditionParts(props.node)) return <ConditionEditor {...props} />;
-  if (props.node.type === "not") return <NegatedGroupEditor {...props} />;
+  const condition = conditionParts(props.node);
+  if (condition) return <ConditionEditor {...props} condition={condition} />;
+  if (props.node.type === "not") return <NegatedGroupEditor {...props} node={props.node} />;
   return <GroupEditor {...props} />;
 }
+
+const expressionDraftAtom = Atom.family((_instance: string) => Atom.make(""));
 
 function WhenExpressionBuilder({
   value,
@@ -376,7 +397,9 @@ function WhenExpressionBuilder({
   onChange: (value: KeybindingWhenNode | undefined) => void;
   onValidityChange: (valid: boolean) => void;
 }) {
-  const [expressionDraft, setExpressionDraft] = useState(whenAstToExpression(value));
+  const instance = useId();
+  useAtomInitialValues([[expressionDraftAtom(instance), whenAstToExpression(value)]]);
+  const [expressionDraft, setExpressionDraft] = useAtom(expressionDraftAtom(instance));
   const parseResult = parseWhenExpressionDraft(expressionDraft);
   const parseError = parseResult.ok ? null : parseResult.message;
   const hasParseError = parseError !== null;
@@ -463,6 +486,8 @@ function WhenExpressionBuilder({
   );
 }
 
+const openCountAtom = Atom.family((_instance: string) => Atom.make(0));
+
 export function WhenClauseControl({
   editLabel,
   expression,
@@ -476,7 +501,7 @@ export function WhenClauseControl({
   onChange: (value: KeybindingWhenNode | undefined) => void;
   onValidityChange: (valid: boolean) => void;
 }) {
-  const [openCount, setOpenCount] = useState(0);
+  const [openCount, setOpenCount] = useAtom(openCountAtom(useId()));
   const handleOpenChange = (open: boolean) => {
     if (open) setOpenCount((count) => count + 1);
     else onValidityChange(true);

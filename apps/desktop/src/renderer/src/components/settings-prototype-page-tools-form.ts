@@ -1,4 +1,6 @@
 // PROTOTYPE — throwaway (#1739).
+import * as SecureRandom from "effect/crypto/SecureRandom";
+
 import {
   type McpOAuthClient,
   type McpServer,
@@ -36,7 +38,7 @@ export interface McpServerDraft {
 }
 
 export const newVariableDraft = (): McpVariableDraft => ({
-  id: crypto.randomUUID(),
+  id: SecureRandom.uuidV4Unsafe(),
   name: "",
   value: "",
   sensitive: true,
@@ -62,7 +64,7 @@ export function draftOf(name: string, transport?: McpTransport): McpServerDraft 
     args: stdio?.args.join("\n") ?? "",
     url: http?.url ?? "",
     variables: (transport ? variablesOf(transport) : []).map((variable) => ({
-      id: crypto.randomUUID(),
+      id: SecureRandom.uuidV4Unsafe(),
       name: variable.name,
       value: variable.value,
       sensitive: variable.sensitive,
@@ -133,13 +135,17 @@ const variableReasons: ReadonlyArray<{
   },
 ];
 
+function variableProblems(
+  draft: McpServerDraft,
+  variable: McpVariableDraft,
+  index: number,
+): ReadonlyArray<McpDraftProblem> {
+  const failed = variableReasons.find((rule) => rule.fails(draft, variable, index));
+  return failed ? [{ field: "variable", reason: failed.reason, variableId: variable.id }] : [];
+}
+
 const variableCheck: DraftCheck = (draft) =>
-  draft.variables
-    .flatMap((variable, index): ReadonlyArray<McpDraftProblem> => {
-      const failed = variableReasons.find((rule) => rule.fails(draft, variable, index));
-      return failed ? [{ field: "variable", reason: failed.reason, variableId: variable.id }] : [];
-    })
-    .at(0);
+  draft.variables.flatMap((variable, index) => variableProblems(draft, variable, index)).at(0);
 
 const draftChecks: ReadonlyArray<DraftCheck> = [
   (draft) => (isServerName(draft.name.trim()) ? undefined : { field: "name", reason: "invalid" }),
@@ -167,7 +173,9 @@ const draftChecks: ReadonlyArray<DraftCheck> = [
 export const draftProblem = (draft: McpServerDraft, taken: ReadonlySet<string>) =>
   draftChecks.reduce<McpDraftProblem | undefined>((found, check) => found ?? check(draft, taken), undefined);
 
-const problemMessages: Readonly<Record<string, string>> = {
+type McpDraftProblemKind = `${McpDraftProblemField}:${McpDraftProblem["reason"]}`;
+
+const problemMessages: Readonly<Partial<Record<McpDraftProblemKind, string>>> = {
   "name:invalid": "Use lowercase letters, digits, - and _, starting with a letter.",
   "name:taken": "Cogwork already has a server with this name.",
   "command:missing": "Enter the command that starts the server.",
@@ -210,8 +218,7 @@ function transportOf(draft: McpServerDraft): McpTransport {
       args: draft.args.split("\n").filter((arg) => arg.trim().length > 0),
       env: variables,
     };
-  const oauth = oauthOf(draft.oauth);
-  return { type: "http", url: draft.url.trim(), headers: variables, ...(oauth ? { oauth } : {}) };
+  return { type: "http", url: draft.url.trim(), headers: variables, oauth: oauthOf(draft.oauth) };
 }
 
 export function serverOf(draft: McpServerDraft, previous: McpServer | undefined): McpServer {

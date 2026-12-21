@@ -23,7 +23,7 @@ import { cn } from "@cogwork/ui/lib/utils";
 import { useAtom } from "@effect/atom-react";
 import { RiArchiveLine, RiDeleteBinLine, RiFolderLine, RiInboxUnarchiveLine } from "@remixicon/react";
 import * as Atom from "effect/reactivity/Atom";
-import { type ComponentType, type ReactNode, useState } from "react";
+import { type ComponentType, type ReactNode, useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import {
@@ -141,6 +141,8 @@ function ArchivedThreadRow({
   );
 }
 
+const deletesWorktreeAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function DeleteThreadDialog({
   thread,
   onDelete,
@@ -150,7 +152,9 @@ function DeleteThreadDialog({
   onDelete: () => void;
   onClose: () => void;
 }) {
-  const [deletesWorktree, setDeletesWorktree] = useState(false);
+  const instance = useId();
+  const [deletesWorktree, setDeletesWorktree] = useAtom(deletesWorktreeAtom(instance));
+  const worktreeCheckboxId = `${instance}-deletes-worktree`;
   return (
     <AlertDialog
       open
@@ -165,8 +169,12 @@ function DeleteThreadDialog({
             This permanently clears conversation history for this thread.
           </AlertDialogDescription>
           {thread.lastThreadOfWorktree ? (
-            <label className="flex w-full items-start gap-2 pt-2 text-start text-sm">
+            <label
+              htmlFor={worktreeCheckboxId}
+              className="flex w-full items-start gap-2 pt-2 text-start text-sm"
+            >
               <Checkbox
+                id={worktreeCheckboxId}
                 className="mt-0.5"
                 checked={deletesWorktree}
                 onCheckedChange={(checked) => setDeletesWorktree(checked === true)}
@@ -191,10 +199,12 @@ function DeleteThreadDialog({
   );
 }
 
+const deletingThreadAtom = Atom.family((_instance: string) => Atom.make<ArchivedThread | null>(null));
+
 export function ArchiveSettingsPage() {
   const { meta, state } = useSettingsPrototype();
   const [threads, setThreads] = useAtom(archivedThreadsAtom);
-  const [deleting, setDeleting] = useState<ArchivedThread | null>(null);
+  const [deleting, setDeleting] = useAtom(deletingThreadAtom(useId()));
   const remove = (thread: ArchivedThread) =>
     setThreads(threads.filter((candidate) => candidate.id !== thread.id));
   const runAction: Readonly<Record<ArchiveAction, (thread: ArchivedThread) => void>> = {

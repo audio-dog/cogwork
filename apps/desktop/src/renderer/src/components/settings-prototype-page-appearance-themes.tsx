@@ -3,8 +3,10 @@ import { Button } from "@cogwork/ui/components/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@cogwork/ui/components/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiBrushLine, RiFileCopyLine, RiMoonLine, RiSunLine } from "@remixicon/react";
-import { type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ReactNode, useId } from "react";
 
 import { useSettingsSearchTarget } from "./settings-prototype-layout";
 import { colorSchemeTargetId, themesTargetId } from "./settings-prototype-page-appearance-data";
@@ -139,7 +141,7 @@ function ModeTiles({
   onModeChange: (mode: ThemeMode) => void;
 }) {
   return (
-    <div aria-label="Appearance mode" className="grid w-full grid-cols-3 gap-3" role="group">
+    <fieldset aria-label="Appearance mode" className="grid w-full min-w-0 grid-cols-3 gap-3">
       {modeTiles.map((tile) => (
         <button
           aria-label={tile.ariaLabel}
@@ -176,7 +178,7 @@ function ModeTiles({
           </span>
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }
 
@@ -231,6 +233,7 @@ function ThemeLibraryCard({
       <TooltipTrigger
         render={
           <div
+            role="presentation"
             className="cursor-pointer overflow-hidden rounded-xl border border-border/70 bg-card/60 transition-colors hover:bg-accent/10"
             onClick={onUse}
           />
@@ -332,12 +335,20 @@ function SearchTargetBlock({ id, children }: { id: string; children: ReactNode }
   );
 }
 
+const themeModeAtom = Atom.family((_instance: string) => Atom.make<ThemeMode>("system"));
+const themeOwnersAtom = Atom.family((_instance: string) =>
+  Atom.make<ThemeOwners>({ light: standardThemeId, dark: standardThemeId }),
+);
+const openThemeDialogAtom = Atom.family((_instance: string) => Atom.make<ThemeDialog | null>(null));
+const shownThemeDialogAtom = Atom.family((_instance: string) => Atom.make<ThemeDialog>("editor"));
+
 export function ColorsAndThemesSection() {
   const targetRef = useSettingsSearchTarget<HTMLElement>("colors-themes");
-  const [mode, setMode] = useState<ThemeMode>("system");
-  const [owners, setOwners] = useState<ThemeOwners>({ light: standardThemeId, dark: standardThemeId });
-  const [openDialog, setOpenDialog] = useState<ThemeDialog | null>(null);
-  const [shownDialog, setShownDialog] = useState<ThemeDialog>("editor");
+  const instance = useId();
+  const [mode, setMode] = useAtom(themeModeAtom(instance));
+  const [owners, setOwners] = useAtom(themeOwnersAtom(instance));
+  const [openDialog, setOpenDialog] = useAtom(openThemeDialogAtom(instance));
+  const [shownDialog, setShownDialog] = useAtom(shownThemeDialogAtom(instance));
   const showDialog = (dialog: ThemeDialog) => {
     setShownDialog(dialog);
     setOpenDialog(dialog);

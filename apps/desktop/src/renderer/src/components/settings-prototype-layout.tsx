@@ -3,9 +3,11 @@ import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { useTimeoutEffect } from "@react-hookz/web";
 import { RiArrowGoBackLine, RiArrowRightSLine, RiResetLeftLine } from "@remixicon/react";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentProps, type ReactNode, useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { settingsPages } from "./settings-prototype-pages";
@@ -27,11 +29,6 @@ function scrollAndFocusSettingsTarget(target: HTMLElement) {
   target.getBoundingClientRect();
   target.classList.add(pulseClass);
   target.addEventListener("blur", () => target.classList.remove(pulseClass), { once: true });
-}
-
-export function scrollToSettingsTarget(targetId: string) {
-  const target = document.getElementById(targetId);
-  if (target) scrollAndFocusSettingsTarget(target);
 }
 
 export function useSettingsSearchTarget<Target extends HTMLElement>(id: string | undefined) {
@@ -160,11 +157,9 @@ export function SettingsInertControl({ message, children }: { message: string; c
   return (
     <Tooltip>
       <TooltipTrigger
+        tabIndex={0}
         render={
-          <span
-            tabIndex={0}
-            className="flex w-full items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset @min-[32rem]/settings-row:w-auto"
-          />
+          <span className="flex w-full items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset @min-[32rem]/settings-row:w-auto" />
         }
       >
         <div inert className="flex w-full items-center gap-2 opacity-50 @min-[32rem]/settings-row:w-auto">
@@ -211,6 +206,18 @@ export function SettingResetButton({
   );
 }
 
+const foldToggleAtom = Atom.family((_instance: string) => Atom.make({ open: false, at: 0 }));
+
+export function useFoldOpenedByJump(targetIds: ReadonlyArray<string | undefined>) {
+  const { state } = useSettingsPrototype();
+  const [toggle, setToggle] = useAtom(foldToggleAtom(useId()));
+  const lastJumpInside = state.jumps.findLastIndex((id) => targetIds.includes(id));
+  const isOpenedByJump = lastJumpInside >= toggle.at;
+  const open = isOpenedByJump || toggle.open;
+  const setOpen = (next: boolean) => setToggle({ open: next, at: state.jumps.length });
+  return [open, setOpen] as const;
+}
+
 export function AdvancedSettings({
   targetIds,
   children,
@@ -218,13 +225,7 @@ export function AdvancedSettings({
   targetIds: ReadonlyArray<string>;
   children: ReactNode;
 }) {
-  const { state } = useSettingsPrototype();
-  const [open, setOpen] = useState(false);
-  const [seenJumpTargetId, setSeenJumpTargetId] = useState<string | null>(null);
-  if (seenJumpTargetId !== state.jumpTargetId) {
-    setSeenJumpTargetId(state.jumpTargetId);
-    if (state.jumpTargetId !== null && targetIds.includes(state.jumpTargetId)) setOpen(true);
-  }
+  const [open, setOpen] = useFoldOpenedByJump(targetIds);
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <CollapsibleTrigger className="group flex min-h-10 w-full items-center gap-1.5 rounded-b-xl px-3 text-left text-xs font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-panel-open:rounded-none sm:px-4">
@@ -255,14 +256,12 @@ function NoticeShown({ text }: { text: string }) {
 
 function Notice() {
   const { state } = useSettingsPrototype();
-  if (state.notice === null) return null;
-  return <NoticeShown key={state.notice.id} text={state.notice.text} />;
+  return state.notice === null ? null : <NoticeShown key={state.notice.id} text={state.notice.text} />;
 }
 
 function RestoreDefaultsButton() {
   const { actions, meta, state } = useSettingsPrototype();
-  if (state.page !== "general") return null;
-  return (
+  return state.page === "general" ? (
     <Button
       size="sm"
       variant="outline"
@@ -272,7 +271,7 @@ function RestoreDefaultsButton() {
       <RiResetLeftLine data-icon="inline-start" />
       {settingsWords.restoreDefaults}
     </Button>
-  );
+  ) : null;
 }
 
 function PageHeader() {

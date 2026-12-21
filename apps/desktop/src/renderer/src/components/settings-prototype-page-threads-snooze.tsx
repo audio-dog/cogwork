@@ -9,8 +9,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cogwork/ui/components/select";
+import { useAtom, useAtomInitialValues, useAtomValue } from "@effect/atom-react";
 import { RiAddLine, RiCloseLine, RiSubtractLine } from "@remixicon/react";
-import { useState } from "react";
+import * as DateTime from "effect/DateTime";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { snoozeOptionsTargetId } from "./settings-prototype-page-threads-data";
@@ -19,7 +22,6 @@ import {
   type DurationUnit,
   durationUnits,
   isDurationUnit,
-  isSnoozeDay,
   maxSnoozeMinutes,
   maxSnoozeOptions,
   nextCandidate,
@@ -29,6 +31,7 @@ import {
   type SnoozePreview,
   snoozePreviews,
   type SnoozeRow,
+  type SnoozeWhen,
   sortSnoozeRows,
   splitMinutes,
   unitLabel,
@@ -43,17 +46,20 @@ interface KindMemory {
   readonly time: string;
 }
 
-function withWhen(option: SnoozeOption, when: unknown, memory: KindMemory): SnoozeOption | null {
+function withWhen(option: SnoozeOption, when: SnoozeWhen, memory: KindMemory): SnoozeOption {
   if (when === "after") return option.kind === "after" ? option : { kind: "after", minutes: memory.minutes };
-  if (!isSnoozeDay(when)) return null;
   return { kind: "at", day: when, time: option.kind === "at" ? option.time : memory.time };
 }
 
 const rememberOption = (memory: KindMemory, option: SnoozeOption): KindMemory =>
   option.kind === "after" ? { ...memory, minutes: option.minutes } : { ...memory, time: option.time };
 
+const chosenUnitAtom = Atom.family((_instance: string) => Atom.make<DurationUnit>("minutes"));
+
 function DurationFields({ minutes, onChange }: { minutes: number; onChange: (minutes: number) => void }) {
-  const [chosenUnit, setChosenUnit] = useState<DurationUnit>(() => splitMinutes(minutes).unit);
+  const instance = useId();
+  useAtomInitialValues([[chosenUnitAtom(instance), splitMinutes(minutes).unit]]);
+  const [chosenUnit, setChosenUnit] = useAtom(chosenUnitAtom(instance));
   const unit = minutes % unitMinutes[chosenUnit] === 0 ? chosenUnit : splitMinutes(minutes).unit;
   const amount = minutes / unitMinutes[unit];
   const maxAmount = Math.floor(maxSnoozeMinutes / unitMinutes[unit]);
@@ -140,6 +146,10 @@ function TimeField({ time, onChange }: { time: string; onChange: (time: string) 
   );
 }
 
+const kindMemoryAtom = Atom.family((_instance: string) =>
+  Atom.make<KindMemory>({ minutes: 60, time: "09:00" }),
+);
+
 function SnoozeOptionFields({
   option,
   onChange,
@@ -148,14 +158,14 @@ function SnoozeOptionFields({
   onChange: (option: SnoozeOption) => void;
 }) {
   const when = option.kind === "after" ? "after" : option.day;
-  const [memory, setMemory] = useState<KindMemory>({ minutes: 60, time: "09:00" });
+  const [memory, setMemory] = useAtom(kindMemoryAtom(useId()));
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <Select
+      <Select<SnoozeWhen>
         value={when}
         onValueChange={(value) => {
+          if (value === null) return;
           const next = withWhen(option, value, memory);
-          if (!next) return;
           if (next.kind !== option.kind) setMemory(rememberOption(memory, option));
           onChange(next);
         }}
@@ -199,7 +209,7 @@ function SnoozeOptionList({
   onSettle,
 }: {
   rows: ReadonlyArray<SnoozeRow>;
-  now: Date;
+  now: DateTime.Zoned;
   onChange: (rows: ReadonlyArray<SnoozeRow>) => void;
   onSettle: () => void;
 }) {
@@ -218,11 +228,10 @@ function SnoozeOptionList({
       }}
     >
       {rows.map((row, index) => (
-        <div
+        <fieldset
           key={row.key}
-          role="group"
           aria-label={`Snooze option ${index + 1}`}
-          className="flex flex-wrap items-center gap-2"
+          className="flex min-w-0 flex-wrap items-center gap-2"
         >
           <SnoozeOptionFields
             option={row.option}
@@ -244,7 +253,7 @@ function SnoozeOptionList({
               <RiCloseLine />
             </Button>
           </div>
-        </div>
+        </fieldset>
       ))}
       <p className="text-xs text-muted-foreground">
         {rows.length === 0
@@ -272,15 +281,27 @@ function SnoozeOptionList({
   );
 }
 
-const defaultRows = (now: Date) =>
+const defaultRows = (now: DateTime.Zoned) =>
   sortSnoozeRows(
     defaultSnoozeOptions.map((option, key) => ({ key, option })),
     now,
   );
 
+const mountTimeAtom = Atom.family((_instance: string) =>
+  Atom.readable(() => DateTime.setZone(DateTime.nowUnsafe(), DateTime.zoneMakeLocal())),
+);
+
+const snoozeRowsAtom = Atom.family((instance: string) =>
+  Atom.writable(
+    (get) => defaultRows(get(mountTimeAtom(instance))),
+    (ctx, rows: ReadonlyArray<SnoozeRow>) => ctx.setSelf(rows),
+  ),
+);
+
 export function SnoozeOptionsRow() {
-  const [now] = useState(() => new Date());
-  const [rows, setRows] = useState(() => defaultRows(now));
+  const instance = useId();
+  const now = useAtomValue(mountTimeAtom(instance));
+  const [rows, setRows] = useAtom(snoozeRowsAtom(instance));
   const isDefault = sameSnoozeOptions(
     rows.map((row) => row.option),
     defaultSnoozeOptions,

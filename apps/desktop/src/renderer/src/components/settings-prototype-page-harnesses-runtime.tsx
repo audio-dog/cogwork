@@ -10,8 +10,11 @@ import {
   SelectValue,
 } from "@cogwork/ui/components/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiCloseLine, RiLockLine, RiLockUnlockLine } from "@remixicon/react";
-import { useState } from "react";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { SettingsRow } from "./settings-prototype-layout";
 import type { EnvironmentVariable, HarnessAccount } from "./settings-prototype-page-harnesses-accounts";
@@ -32,7 +35,7 @@ function ConfigSelect({ field, value, inputId, onCommit }: ConfigFieldProps) {
     <Select
       value={value}
       onValueChange={(next) => {
-        if (typeof next === "string") onCommit(next);
+        if (next !== null) onCommit(next);
       }}
     >
       <SelectTrigger id={inputId} size="sm" aria-label={field.title}>
@@ -51,8 +54,10 @@ function ConfigSelect({ field, value, inputId, onCommit }: ConfigFieldProps) {
   );
 }
 
+const configRejectedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function ConfigTextInput({ field, value, inputId, placeholder, onCommit }: ConfigFieldProps) {
-  const [isRejected, setRejected] = useState(false);
+  const [isRejected, setRejected] = useAtom(configRejectedAtom(useId()));
   return (
     <div className="flex w-full min-w-0 flex-col gap-1 @min-[32rem]/settings-row:w-56">
       <Input
@@ -80,6 +85,17 @@ function ConfigTextInput({ field, value, inputId, placeholder, onCommit }: Confi
   );
 }
 
+function ConfigFieldRow(props: ConfigFieldProps) {
+  const FieldControl = props.field.options ? ConfigSelect : ConfigTextInput;
+  return (
+    <SettingsRow
+      title={<label htmlFor={props.inputId}>{props.field.title}</label>}
+      description={props.field.description}
+      control={<FieldControl {...props} />}
+    />
+  );
+}
+
 export function ConfigFieldRows({
   fields,
   config,
@@ -93,26 +109,16 @@ export function ConfigFieldRows({
   placeholders: Readonly<Record<string, string>>;
   onChange: (config: Readonly<Record<string, string>>) => void;
 }) {
-  return fields.map((field) => {
-    const FieldControl = field.options ? ConfigSelect : ConfigTextInput;
-    const inputId = `${idPrefix}-${field.key}`;
-    return (
-      <SettingsRow
-        key={field.key}
-        title={<label htmlFor={inputId}>{field.title}</label>}
-        description={field.description}
-        control={
-          <FieldControl
-            field={field}
-            value={config[field.key] ?? ""}
-            inputId={inputId}
-            placeholder={placeholders[field.key] ?? field.placeholder}
-            onCommit={(value) => onChange({ ...config, [field.key]: value })}
-          />
-        }
-      />
-    );
-  });
+  return fields.map((field) => (
+    <ConfigFieldRow
+      key={field.key}
+      field={field}
+      value={config[field.key] ?? ""}
+      inputId={`${idPrefix}-${field.key}`}
+      placeholder={placeholders[field.key] ?? field.placeholder}
+      onCommit={(value) => onChange({ ...config, [field.key]: value })}
+    />
+  ));
 }
 
 export function AccountRuntimeRows({ account }: { account: HarnessAccount }) {
@@ -141,9 +147,9 @@ export function InstallRow({ account }: { account: HarnessAccount }) {
       }
       control={
         <div className="flex w-full min-w-0 flex-col gap-2 text-xs @min-[32rem]/settings-row:w-56 @min-[32rem]/settings-row:text-right">
-          <p role="status" className="min-h-4 text-muted-foreground tabular-nums">
+          <output className="min-h-4 text-muted-foreground tabular-nums">
             {account.installed ? "Installed." : "Not installed."}
-          </p>
+          </output>
           {account.installed || usesCustomBinary ? null : (
             <Button
               size="sm"
@@ -257,7 +263,7 @@ export function EnvironmentVariablesRow({ account }: { account: HarnessAccount }
           onClick={() =>
             setVariables([
               ...variables,
-              { id: crypto.randomUUID(), name: "", value: "", sensitive: true, saved: false },
+              { id: SecureRandom.uuidV4Unsafe(), name: "", value: "", sensitive: true, saved: false },
             ])
           }
         >

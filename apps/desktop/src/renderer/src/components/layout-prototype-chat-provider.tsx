@@ -3,11 +3,13 @@
 // scripted connection, and that the other state is in atoms.
 // Delete this file with the other layout-prototype files.
 
-import { useAtom } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import type { ConnectConnectionAdapter, UIMessage } from "@tanstack/ai-client";
 import { useChat } from "@tanstack/ai-react";
+import { useSearch } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
 import * as Predicate from "effect/Predicate";
+import * as Struct from "effect/Struct";
 import type { ReactNode } from "react";
 
 import { layoutPrototypeChatAtoms as atoms } from "../store/layout-prototype-chat";
@@ -73,6 +75,11 @@ const sampleNotices: SampleNotices = {
 
 const sampleNotice = (kind: NoticeKind, thread: Thread): ThreadNotice => sampleNotices[kind](thread);
 
+const noticesAtStart = (kinds: string | undefined) => {
+  const named = `${kinds ?? ""}`.split(",");
+  return Struct.keys(sampleNotices).filter((kind) => named.includes(kind));
+};
+
 const textOf = (message: UIMessage) =>
   message.parts.map((part) => (part.type === "text" ? part.content : "")).join("");
 
@@ -133,6 +140,9 @@ export function ChatSessionProvider({ children }: { children: ReactNode }) {
   const [mcpSignIns, setMcpSignIns] = useAtom(atoms.mcpSignIns);
   const [worktreeSetups, setWorktreeSetups] = useAtom(atoms.worktreeSetups);
   const [stoppedSubagents, setStoppedSubagents] = useAtom(atoms.stoppedSubagents);
+  useAtomInitialValues([
+    [atoms.addedNotices, noticesAtStart(useSearch({ from: "/layout-prototype" }).notices)],
+  ]);
   const [addedNotices, setAddedNotices] = useAtom(atoms.addedNotices);
   const [dismissedNotices, setDismissedNotices] = useAtom(atoms.dismissedNotices);
   const [shownTurns, setShownTurns] = useAtom(atoms.shownTurns);

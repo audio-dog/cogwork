@@ -18,7 +18,7 @@ export const initialMcpEnabledValues: McpEnabledValues = {
   projects: { prj_docs: { playwright: false }, prj_billing: { postgres: true } },
 };
 
-const projectFileValues: Readonly<Record<string, ValuesByServer>> = { prj_cogwork: { sentry: false } };
+const projectFileValues = new Map([["prj_cogwork", new Map([["sentry", false]])]]);
 
 const enabledByDefault = true;
 
@@ -31,7 +31,7 @@ export function resolveMcpEnabled(values: McpEnabledValues, name: string, level:
   const projectId = level.projectId;
   const valuesFromNearest: ReadonlyArray<boolean | undefined> = [
     projectId === null ? undefined : values.projects[projectId]?.[name],
-    projectId !== null && level.hasProjectFile ? projectFileValues[projectId]?.[name] : undefined,
+    projectId !== null && level.hasProjectFile ? projectFileValues.get(projectId)?.get(name) : undefined,
     values.machine[name],
   ];
   return { value: valuesFromNearest.find((value) => value !== undefined) ?? enabledByDefault };
@@ -74,7 +74,7 @@ export function useMcpEnabled(name: string) {
   const level = useMcpEnabledLevel();
   const writable = level.projectId === null ? store.values.machine : store.values.projects[level.projectId];
   return {
-    ...resolveMcpEnabled(store.values, name, level),
+    value: resolveMcpEnabled(store.values, name, level).value,
     isSetAtLevel: writable?.[name] !== undefined,
     set: (value: boolean) => store.change(level.projectId, name, value),
     reset: () => store.change(level.projectId, name, undefined),

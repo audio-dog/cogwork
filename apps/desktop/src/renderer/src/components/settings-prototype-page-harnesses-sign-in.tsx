@@ -10,8 +10,10 @@ import {
   SelectValue,
 } from "@cogwork/ui/components/select";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiCloseLine, RiFileCopyLine } from "@remixicon/react";
-import { type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ReactNode, useId } from "react";
 
 import { SettingsRow } from "./settings-prototype-layout";
 import { accountDisplayName, type HarnessAccount } from "./settings-prototype-page-harnesses-accounts";
@@ -20,15 +22,16 @@ import { useAccountEnabled, useHarnessAccounts } from "./settings-prototype-page
 
 const defaultMethod = "Harness default";
 
+const signInMethodAtom = Atom.family((_instance: string) => Atom.make(defaultMethod));
+
 function SignInMethodSelect({ account }: { account: HarnessAccount }) {
-  const [method, setMethod] = useState(defaultMethod);
+  const [method, setMethod] = useAtom(signInMethodAtom(useId()));
   const methods = harnessOf(account.harness).signInMethods;
-  if (methods.length < 2) return null;
-  return (
+  return methods.length < 2 ? null : (
     <Select
       value={method}
       onValueChange={(next) => {
-        if (typeof next === "string") setMethod(next);
+        if (next !== null) setMethod(next);
       }}
     >
       <SelectTrigger size="sm" aria-label="Sign-in method" className="w-44">
@@ -128,12 +131,13 @@ function IdleControls({ account }: { account: HarnessAccount }) {
   );
 }
 
+const pastedCallbackAtom = Atom.family((_instance: string) => Atom.make(""));
+
 function PasteForm({ account }: { account: HarnessAccount }) {
   const { actions } = useHarnessAccounts();
-  const [callback, setCallback] = useState("");
+  const [callback, setCallback] = useAtom(pastedCallbackAtom(useId()));
   const harness = harnessOf(account.harness);
-  if (harness.pasteLabel === null) return null;
-  return (
+  return harness.pasteLabel === null ? null : (
     <form
       className="grid gap-2 py-2 text-sm leading-normal"
       onSubmit={(event) => {
@@ -165,14 +169,14 @@ const descriptions: ReadonlyArray<{
 }> = [
   {
     applies: (account) => account.signInPhase === "waiting",
-    content: () => <span role="status">Finish signing in in your browser.</span>,
+    content: () => <output>Finish signing in in your browser.</output>,
   },
   {
     applies: (account) => account.signedIn && Boolean(account.email),
     content: (account) => <span>Signed in as {account.email}</span>,
   },
-  { applies: (account) => account.signedIn, content: () => <span role="status">Signed in.</span> },
-  { applies: () => true, content: () => <span role="status">Sign in.</span> },
+  { applies: (account) => account.signedIn, content: () => <output>Signed in.</output> },
+  { applies: () => true, content: () => <output>Sign in.</output> },
 ];
 
 export function AccountSignInRow({ account }: { account: HarnessAccount }) {

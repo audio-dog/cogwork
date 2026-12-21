@@ -13,8 +13,10 @@ import {
 import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
 import { Switch } from "@cogwork/ui/components/switch";
+import { useAtom } from "@effect/atom-react";
 import { RiDeleteBinLine, RiInformationLine } from "@remixicon/react";
-import { type ComponentType, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import type { PrototypeProject } from "./settings-prototype-data";
@@ -66,11 +68,13 @@ const iconDialogs: Readonly<
   ),
 };
 
+const iconDialogAtom = Atom.family((_instance: string) => Atom.make<IconDialog | null>(null));
+
 function ProjectIconRow({ project }: ProjectProps) {
   const prototype = useProjectsPrototype();
-  const [dialog, setDialog] = useState<IconDialog | null>(null);
+  const [dialog, setDialog] = useAtom(iconDialogAtom(useId()));
   const record = prototype.recordOf(project.id);
-  const projectFileIconPath = projectFileIconPathByProject[project.id];
+  const projectFileIconPath = projectFileIconPathByProject.get(project.id);
   const usesProjectFileIcon = record.icon.kind === "automatic" && projectFileIconPath !== undefined;
   const shownIcon: ProjectIcon = usesProjectFileIcon
     ? { kind: "file", path: projectFileIconPath }
@@ -191,11 +195,13 @@ function ProjectOverviewSection({ project }: ProjectProps) {
   );
 }
 
+const confirmsRemovalAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function ProjectDangerSection({ project }: ProjectProps) {
   const prototype = useProjectsPrototype();
-  const [confirms, setConfirms] = useState(false);
+  const [confirms, setConfirms] = useAtom(confirmsRemovalAtom(useId()));
   const name = prototype.recordOf(project.id).name ?? project.name;
-  const threadCount = threadCountByProject[project.id] ?? 0;
+  const threadCount = threadCountByProject.get(project.id) ?? 0;
   return (
     <SettingsLayoutSection id="project-danger">
       <SettingsRow

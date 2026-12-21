@@ -7,6 +7,8 @@
 // id), for example `/layout-prototype?surface=workflows&editor=B&workflow=review`.
 // Wayfinder ticket #1755 adds `layout`: the variant of the place of the Workflows and the Runs in
 // the main layout (A to D; D is the default), and the surface `runs`.
+// The prototype reads four more search params one time, when it starts: `thread`, `notices`,
+// `toolCalls` and `state`.
 // Delete this route with components/layout-prototype*.{ts,tsx,css}, store/layout-prototype*.ts,
 // components/workflow-editor-prototype*.{ts,tsx}, store/workflow-editor-prototype*.ts,
 // components/prototype-switcher.tsx, and the dependencies `@shadcn/helpers`, `@tanstack/ai-client`,
@@ -34,6 +36,16 @@ const PrototypeSearch = Schema.Struct({
     Schema.Literals(["A", "B", "C", "D"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
   ),
   workflow: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+  state: Schema.optionalKey(
+    Schema.Literals(["newer-revision", "agent-change"]).pipe(Schema.catchDecoding(() => Effect.succeedNone)),
+  ),
+  thread: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+  notices: Schema.optionalKey(Schema.String.pipe(Schema.catchDecoding(() => Effect.succeedNone))),
+  toolCalls: Schema.optionalKey(
+    Schema.Literals(["showAll", "hideSuccessful", "hideAll", "zen"]).pipe(
+      Schema.catchDecoding(() => Effect.succeedNone),
+    ),
+  ),
 });
 
 function LayoutPrototypePage() {

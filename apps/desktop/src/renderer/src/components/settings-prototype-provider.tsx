@@ -1,12 +1,18 @@
 // PROTOTYPE — throwaway (#1739).
-import { useAtom } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { settingsPrototypeAtoms } from "../store/settings-prototype";
 import { SettingsPrototypeContext, type SettingsPrototypeContextValue } from "./settings-prototype-context";
-import { prototypeProjects, settingsFilePath } from "./settings-prototype-data";
-import { settingDefinitions } from "./settings-prototype-definitions";
+import {
+  type FixtureProblem,
+  fixtureProblems,
+  initialSettingsFiles,
+  prototypeProjects,
+  settingsFilePath,
+} from "./settings-prototype-data";
+import { settingDefinitions, type SettingsPageId } from "./settings-prototype-definitions";
 import { pageOf, settingsPages } from "./settings-prototype-pages";
 import {
   isSetInWritableFile,
@@ -20,19 +26,51 @@ import { settingsWords } from "./settings-prototype-words";
 const removeFromMachine = (files: SettingsFiles, keys: ReadonlyArray<string>) =>
   keys.reduce((next, key) => removeSetting(next, null, key), files);
 
-export function SettingsPrototypeProvider({ children }: { children: ReactNode }) {
-  const [files, setFiles] = useAtom(settingsPrototypeAtoms.files);
-  const [notice, setNotice] = useAtom(settingsPrototypeAtoms.notice);
-  const search = useSearch({ from: "/settings-prototype" });
-  const navigate = useNavigate({ from: "/settings-prototype" });
+const turnedOn = (files: SettingsFiles, problem: FixtureProblem) =>
+  problem.isOn(files) ? files : problem.toggle(files);
 
+const filesWithProblems = (ids: string | undefined) => {
+  const named = `${ids ?? ""}`.split(",");
+  return fixtureProblems
+    .filter((problem) => named.includes(problem.id))
+    .reduce(turnedOn, initialSettingsFiles);
+};
+
+const levelProjectIdOf = (page: SettingsPageId, projectId: string | null) =>
+  settingsPages[page].hasProjectSelector ? projectId : null;
+
+const pageKeyOf = (page: SettingsPageId, projectId: string | null) =>
+  `${page}:${levelProjectIdOf(page, projectId)}`;
+
+export function SettingsPrototypeProvider({ children }: { children: ReactNode }) {
+  const search = useSearch({ from: "/settings-prototype" });
   const page = pageOf(search.page);
   const selectedProject = prototypeProjects.find((project) => project.id === search.project) ?? null;
   const selectedProjectId = selectedProject?.id ?? null;
-  const levelProjectId = settingsPages[page].hasProjectSelector ? selectedProjectId : null;
+  const pageKey = pageKeyOf(page, selectedProjectId);
+  useAtomInitialValues([
+    [settingsPrototypeAtoms.files, filesWithProblems(search.problems)],
+    [settingsPrototypeAtoms.jumpsByPage, search.jump === undefined ? {} : { [pageKey]: [search.jump] }],
+  ]);
+  const [files, setFiles] = useAtom(settingsPrototypeAtoms.files);
+  const [notice, setNotice] = useAtom(settingsPrototypeAtoms.notice);
+  const [jumpsByPage, setJumpsByPage] = useAtom(settingsPrototypeAtoms.jumpsByPage);
+  const navigate = useNavigate({ from: "/settings-prototype" });
+
+  const levelProjectId = levelProjectIdOf(page, selectedProjectId);
   const pageSettingKeysSetOnMachine = settingDefinitions
     .filter((definition) => definition.page === page && isSetInWritableFile(files, null, definition.key))
     .map((definition) => definition.key);
+  const jumps = jumpsByPage[pageKey] ?? [];
+  const recordArrival = (
+    next: SettingsPageId,
+    projectId: string | null,
+    targetIds: ReadonlyArray<string>,
+  ) => {
+    const nextKey = pageKeyOf(next, projectId);
+    const earlierJumps = nextKey === pageKey ? jumps : [];
+    setJumpsByPage({ ...jumpsByPage, [nextKey]: [...earlierJumps, ...targetIds] });
+  };
 
   const value: SettingsPrototypeContextValue = {
     state: {
@@ -40,19 +78,32 @@ export function SettingsPrototypeProvider({ children }: { children: ReactNode })
       selectedProjectId,
       levelProjectId,
       jumpTargetId: search.jump ?? null,
+      jumps,
       notice,
     },
     actions: {
-      openPage: (next) =>
-        navigate({ search: (current) => ({ ...current, page: next, jump: undefined }), replace: true }),
-      selectProject: (projectId) =>
-        navigate({
+      openPage: (next) => {
+        recordArrival(next, selectedProjectId, []);
+        return navigate({
+          search: (current) => ({ ...current, page: next, jump: undefined }),
+          replace: true,
+        });
+      },
+      selectProject: (projectId) => {
+        recordArrival(page, projectId, []);
+        return navigate({
           search: (current) => ({ ...current, project: projectId ?? undefined, jump: undefined }),
           replace: true,
           resetScroll: false,
-        }),
-      jumpTo: (next, targetId) =>
-        navigate({ search: (current) => ({ ...current, page: next, jump: targetId }), replace: true }),
+        });
+      },
+      jumpTo: (next, targetId) => {
+        recordArrival(next, selectedProjectId, [targetId]);
+        return navigate({
+          search: (current) => ({ ...current, page: next, jump: targetId }),
+          replace: true,
+        });
+      },
       clearJump: () =>
         navigate({
           search: (current) => ({ ...current, jump: undefined }),

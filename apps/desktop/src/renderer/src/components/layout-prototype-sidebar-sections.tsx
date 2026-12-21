@@ -11,7 +11,7 @@ import { RiAddLine, RiArrowRightSLine, RiFolderLine, RiGitBranchLine } from "@re
 
 import { usePrototype } from "./layout-prototype-context";
 import type { Thread } from "./layout-prototype-data";
-import { ProjectMonogram } from "./layout-prototype-sidebar";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { motionStyle, Rows } from "./layout-prototype-sidebar-rows";
 import { isWorking, type SidebarSection } from "./layout-prototype-sidebar-views";
 

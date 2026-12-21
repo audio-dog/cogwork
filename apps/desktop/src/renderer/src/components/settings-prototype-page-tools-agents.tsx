@@ -9,12 +9,15 @@ import {
   SelectValue,
 } from "@cogwork/ui/components/select";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiCheckLine } from "@remixicon/react";
-import { type ComponentType, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, useId } from "react";
 
 import { SettingsRow, SettingsSection } from "./settings-prototype-layout";
 import { agentMcpServersSectionId } from "./settings-prototype-page-tools-data";
 import {
+  type AgentDriver,
   type AgentMcpServer,
   agentMcpServerState,
   type AgentMcpServerState,
@@ -137,6 +140,10 @@ function AgentMcpServerRow({
   );
 }
 
+type AgentFilter = "all" | AgentDriver;
+
+const agentFilterAtom = Atom.family((_instance: string) => Atom.make<AgentFilter>("all"));
+
 export function AgentMcpServersSection({
   found,
   servers,
@@ -148,7 +155,7 @@ export function AgentMcpServersSection({
   editDisabledReason: string | undefined;
   onImport: (server: AgentMcpServer, name: string) => void;
 }) {
-  const [agentFilter, setAgentFilter] = useState("all");
+  const [agentFilter, setAgentFilter] = useAtom(agentFilterAtom(useId()));
   const agents = agentsOf(found.flatMap((server) => server.sources));
   const shown = agents.some((source) => source.driver === agentFilter) ? agentFilter : "all";
   const rows = sortAgentMcpServers(
@@ -161,7 +168,7 @@ export function AgentMcpServersSection({
       <Select
         value={shown}
         onValueChange={(value) => {
-          if (typeof value === "string") setAgentFilter(value);
+          if (value !== null) setAgentFilter(value);
         }}
       >
         <SelectTrigger aria-label="Show servers from" className="min-w-40" size="sm">

@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 // PROTOTYPE — throwaway (#1739).
 
+import { useAtom } from "@effect/atom-react";
+import { afterEach, assert, describe, expect, it } from "@effect/vitest";
 import {
   areHotkeysEqual,
   createSequenceMatcher,
@@ -12,10 +14,12 @@ import {
   normalizeHotkey,
   validateHotkey,
 } from "@tanstack/react-hotkeys";
-import { act, useState } from "react";
+import * as Effect from "effect/Effect";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 import { createRoot } from "react-dom/client";
-import { afterEach, describe, expect, it } from "vitest";
 
+import { settle } from "../testing/settle";
 import { KeybindingCaptureField, useKeybindingRecorder } from "./settings-prototype-page-keybindings-row";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
@@ -43,8 +47,10 @@ const recordOn = (platform: "mac" | "windows", presses: ReadonlyArray<KeyboardEv
   return log;
 };
 
+const probeKeyDraftAtom = Atom.family((_instance: string) => Atom.make(""));
+
 function CaptureFieldProbe({ cancels }: { cancels: Array<string> }) {
-  const [keyDraft, setKeyDraft] = useState("");
+  const [keyDraft, setKeyDraft] = useAtom(probeKeyDraftAtom(useId()));
   const cancel = () => cancels.push(keyDraft);
   const recorder = useKeybindingRecorder({ onRecord: setKeyDraft, onCancel: cancel });
   return (
@@ -59,7 +65,7 @@ function CaptureFieldProbe({ cancels }: { cancels: Array<string> }) {
 }
 
 const press = (field: HTMLInputElement, init: KeyboardEventInit) =>
-  act(() => field.dispatchEvent(keydown(init)));
+  settle(() => field.dispatchEvent(keydown(init)));
 
 afterEach(() => {
   HotkeyManager.resetInstance();
@@ -151,36 +157,40 @@ describe("TanStack Hotkeys 1.0.0: the calls the Keybindings design depends on", 
     expect(areHotkeysEqual("Mod+{", normalizeHotkey("mod+shift+["), "mac")).toBe(false);
   });
 
-  it("records in the key field of a row: focus starts, a chord ends, Escape cancels in each state", async () => {
-    const cancels: Array<string> = [];
-    const container = document.createElement("div");
-    document.body.append(container);
-    await act(() => createRoot(container).render(<CaptureFieldProbe cancels={cancels} />));
-    const field = container.querySelector<HTMLInputElement>(
-      'input[aria-label="Keybinding for Sidebar: Toggle"]',
-    );
-    if (!field) throw new Error("The key field did not render");
-    expect(field.placeholder).toBe("Unassigned");
+  it.effect(
+    "records in the key field of a row: focus starts, a chord ends, Escape cancels in each state",
+    () =>
+      Effect.gen(function* () {
+        const cancels: Array<string> = [];
+        const container = document.createElement("div");
+        document.body.append(container);
+        yield* settle(() => createRoot(container).render(<CaptureFieldProbe cancels={cancels} />));
+        const field = container.querySelector<HTMLInputElement>(
+          'input[aria-label="Keybinding for Sidebar: Toggle"]',
+        );
+        assert.isNotNull(field, "The key field did not render");
+        assert.strictEqual(field.placeholder, "Unassigned");
 
-    await act(() => field.focus());
-    expect(field.placeholder).toBe("Press shortcut");
+        yield* settle(() => field.focus());
+        assert.strictEqual(field.placeholder, "Press shortcut");
 
-    await press(field, { key: "Shift", code: "ShiftLeft", shiftKey: true });
-    expect(field.placeholder).toBe("Press shortcut");
+        yield* press(field, { key: "Shift", code: "ShiftLeft", shiftKey: true });
+        assert.strictEqual(field.placeholder, "Press shortcut");
 
-    await press(field, { key: "K", code: "KeyK", shiftKey: true });
-    expect(field.value).toBe("Shift+K");
-    expect(field.placeholder).toBe("Unassigned");
+        yield* press(field, { key: "K", code: "KeyK", shiftKey: true });
+        assert.strictEqual(field.value, "Shift+K");
+        assert.strictEqual(field.placeholder, "Unassigned");
 
-    await press(field, { key: "Escape", code: "Escape" });
-    expect(cancels).toEqual(["Shift+K"]);
+        yield* press(field, { key: "Escape", code: "Escape" });
+        assert.deepStrictEqual(cancels, ["Shift+K"]);
 
-    await press(field, { key: "j", code: "KeyJ" });
-    expect(field.placeholder).toBe("Press shortcut");
-    await press(field, { key: "Escape", code: "Escape" });
-    expect(cancels).toEqual(["Shift+K", "Shift+K"]);
-    expect(field.placeholder).toBe("Unassigned");
-  });
+        yield* press(field, { key: "j", code: "KeyJ" });
+        assert.strictEqual(field.placeholder, "Press shortcut");
+        yield* press(field, { key: "Escape", code: "Escape" });
+        assert.deepStrictEqual(cancels, ["Shift+K", "Shift+K"]);
+        assert.strictEqual(field.placeholder, "Unassigned");
+      }),
+  );
 
   it("matches a sequence of two chords", () => {
     const matcher = createSequenceMatcher(["Mod+K", "Mod+S"], { platform: "mac" });

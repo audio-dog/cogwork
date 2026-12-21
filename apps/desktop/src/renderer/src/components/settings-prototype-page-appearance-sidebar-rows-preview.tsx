@@ -1,6 +1,7 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import {
   RiCpuLine,
   RiGitBranchLine,
@@ -10,7 +11,8 @@ import {
   RiShuffleLine,
   RiTerminalBoxLine,
 } from "@remixicon/react";
-import { type ComponentType, type ReactNode, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, type ReactNode, useId, useRef } from "react";
 
 import {
   type SampleThread,
@@ -35,16 +37,17 @@ function IconFact({
   );
 }
 
-const titleClassByForm: Readonly<Record<string, string>> = {
-  truncate: "truncate",
-  wrap: "line-clamp-2",
-};
-
 const tokenFaces: Readonly<
   Record<SidebarRowItemId, (thread: SampleThread, token: SidebarRowToken) => ReactNode>
 > = {
   title: (thread, token) => (
-    <span className={cn("min-w-0 text-foreground", titleClassByForm[token.form ?? "truncate"])}>
+    <span
+      className={cn(
+        "min-w-0 text-foreground",
+        (token.form ?? "truncate") === "truncate" && "truncate",
+        token.form === "wrap" && "line-clamp-2",
+      )}
+    >
       {thread.title}
     </span>
   ),
@@ -70,8 +73,8 @@ function PreviewLine({ thread, tokens }: { thread: SampleThread; tokens: Readonl
   const { state } = useSidebarRowLayout();
   const faces = tokens.map((token) => ({ token, face: tokenFaces[token.id](thread, token) }));
   const hasContent = faces.some((entry) => entry.token.id !== "spacer" && entry.face !== null);
-  if (!hasContent && !state.layout.sameHeight) return null;
-  return (
+  const showsLine = hasContent || state.layout.sameHeight;
+  return showsLine ? (
     <span className="flex min-h-4 items-center gap-1.5">
       {faces.map((entry) => (
         <span key={entry.token.key} className="contents">
@@ -79,12 +82,15 @@ function PreviewLine({ thread, tokens }: { thread: SampleThread; tokens: Readonl
         </span>
       ))}
     </span>
-  );
+  ) : null;
 }
 
 const previewMinWidth = 13 * 16;
 const previewDefaultWidth = 16 * 16;
-const widthStepByKey: Readonly<Record<string, number>> = { ArrowLeft: -16, ArrowRight: 16 };
+const widthStepByKey = new Map([
+  ["ArrowLeft", -16],
+  ["ArrowRight", 16],
+]);
 
 function PreviewWidthHandle({
   width,
@@ -103,13 +109,10 @@ function PreviewWidthHandle({
     dragRef.current = null;
   };
   return (
-    <div
-      role="separator"
-      aria-orientation="vertical"
+    <button
+      type="button"
       aria-label="Preview width"
-      aria-valuenow={width}
-      tabIndex={0}
-      className="absolute inset-y-0 -end-2 w-3 cursor-col-resize touch-none rounded-sm outline-none after:absolute after:inset-y-2 after:start-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-border hover:after:bg-primary/60 focus-visible:after:bg-primary"
+      className="absolute inset-y-0 -end-2 h-full w-3 cursor-col-resize touch-none rounded-sm outline-none after:absolute after:inset-y-2 after:start-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-border hover:after:bg-primary/60 focus-visible:after:bg-primary"
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
         dragRef.current = { x: event.clientX, width };
@@ -122,7 +125,7 @@ function PreviewWidthHandle({
       onPointerCancel={endDrag}
       onDoubleClick={() => onWidthChange(previewDefaultWidth)}
       onKeyDown={(event) => {
-        const step = widthStepByKey[event.key];
+        const step = widthStepByKey.get(event.key);
         if (step === undefined) return;
         event.preventDefault();
         fit(event.currentTarget, width + step);
@@ -131,11 +134,16 @@ function PreviewWidthHandle({
   );
 }
 
+const firstSampleAtom = Atom.family((_instance: string) => Atom.make(0));
+const selectedThreadIdAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const previewWidthAtom = Atom.family((_instance: string) => Atom.make(previewDefaultWidth));
+
 export function SidebarRowsPreview() {
   const { state } = useSidebarRowLayout();
-  const [firstSample, setFirstSample] = useState(0);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [width, setWidth] = useState(previewDefaultWidth);
+  const instance = useId();
+  const [firstSample, setFirstSample] = useAtom(firstSampleAtom(instance));
+  const [selectedId, setSelectedId] = useAtom(selectedThreadIdAtom(instance));
+  const [width, setWidth] = useAtom(previewWidthAtom(instance));
   const threads = [...sampleThreads.slice(firstSample), ...sampleThreads.slice(0, firstSample)];
   return (
     <section className="flex flex-col gap-2">

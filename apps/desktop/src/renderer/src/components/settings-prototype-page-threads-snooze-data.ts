@@ -1,4 +1,6 @@
 // PROTOTYPE — throwaway (#1739).
+import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
 
 export const weekdays = [
   "sunday",
@@ -11,6 +13,7 @@ export const weekdays = [
 ] as const;
 export type Weekday = (typeof weekdays)[number];
 export type SnoozeDay = "today" | "tomorrow" | Weekday;
+export type SnoozeWhen = "after" | SnoozeDay;
 
 export type SnoozeOption =
   | { readonly kind: "after"; readonly minutes: number }
@@ -39,7 +42,7 @@ export const unitLabel = (unit: DurationUnit, count: number) => unitNames[unit][
 export const isDurationUnit = (value: unknown): value is DurationUnit =>
   durationUnits.some((unit) => unit === value);
 
-export const whenValues: ReadonlyArray<"after" | SnoozeDay> = [
+export const whenValues: ReadonlyArray<SnoozeWhen> = [
   "after",
   "today",
   "tomorrow",
@@ -52,7 +55,7 @@ export const whenValues: ReadonlyArray<"after" | SnoozeDay> = [
   "sunday",
 ];
 
-const fixedWhenLabels: Readonly<Record<string, string>> = {
+const fixedWhenLabels: Readonly<Partial<Record<SnoozeWhen, string>>> = {
   after: "In",
   today: "Today",
   tomorrow: "Tomorrow",
@@ -60,10 +63,7 @@ const fixedWhenLabels: Readonly<Record<string, string>> = {
 
 const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-export const whenLabel = (value: string) => fixedWhenLabels[value] ?? capitalized(value);
-
-export const isSnoozeDay = (value: unknown): value is SnoozeDay =>
-  whenValues.some((candidate) => candidate !== "after" && candidate === value);
+export const whenLabel = (value: SnoozeWhen) => fixedWhenLabels[value] ?? capitalized(value);
 
 export const defaultSnoozeOptions: ReadonlyArray<SnoozeOption> = [
   { kind: "after", minutes: 60 },
@@ -95,7 +95,7 @@ export function sameSnoozeOptions(left: ReadonlyArray<SnoozeOption>, right: Read
   return ids(left) === ids(right);
 }
 
-export function splitMinutes(minutes: number): { readonly amount: number; readonly unit: DurationUnit } {
+export function splitMinutes(minutes: number) {
   const unit =
     durationUnits.toReversed().find((candidate) => minutes % unitMinutes[candidate] === 0) ?? "minutes";
   return { amount: minutes / unitMinutes[unit], unit };
@@ -106,10 +106,11 @@ function durationLabel(minutes: number) {
   return `In ${amount} ${unitLabel(unit, amount)}`;
 }
 
-const daysAheadByDay: Readonly<Record<string, number>> = { today: 0, tomorrow: 1 };
+const daysAheadByDay: Readonly<Partial<Record<SnoozeDay, number>>> = { today: 0, tomorrow: 1 };
 
-const daysAheadOf = (day: SnoozeDay, now: Date) =>
-  daysAheadByDay[day] ?? ((weekdays.findIndex((weekday) => weekday === day) - now.getDay() + 7) % 7 || 7);
+const daysAheadOf = (day: SnoozeDay, now: DateTime.Zoned) =>
+  daysAheadByDay[day] ??
+  ((weekdays.findIndex((weekday) => weekday === day) - DateTime.getPart(now, "weekDay") + 7) % 7 || 7);
 
 const partsOfDay: ReadonlyArray<{ readonly before: number; readonly label: string }> = [
   { before: 12, label: "This morning" },
@@ -131,7 +132,7 @@ const dayLabels: ReadonlyArray<{
   { applies: () => true, label: (day) => capitalized(day) },
 ];
 
-const timeLabel = (date: Date) => date.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+const timeLabel = (at: DateTime.Zoned) => DateTime.formatLocal(at, { hour: "2-digit", minute: "2-digit" });
 
 export interface ResolvedSnooze {
   readonly id: string;
@@ -140,19 +141,19 @@ export interface ResolvedSnooze {
   readonly wakeMinute: number;
 }
 
-function wakeOf(option: SnoozeOption, now: Date) {
-  if (option.kind === "after")
-    return { wake: new Date(now.getTime() + option.minutes * 60_000), daysAhead: 0 };
+function wakeOf(option: SnoozeOption, now: DateTime.Zoned) {
+  if (option.kind === "after") return { wake: DateTime.add(now, { minutes: option.minutes }), daysAhead: 0 };
   const daysAhead = daysAheadOf(option.day, now);
-  const wake = new Date(now);
-  wake.setDate(wake.getDate() + daysAhead);
-  wake.setHours(Number(option.time.slice(0, 2)), Number(option.time.slice(3)), 0, 0);
+  const wake = DateTime.mutate(now, (wallClock) => {
+    wallClock.setUTCDate(wallClock.getUTCDate() + daysAhead);
+    wallClock.setUTCHours(Number(option.time.slice(0, 2)), Number(option.time.slice(3)), 0, 0);
+  });
   return { wake, daysAhead };
 }
 
-export function resolveSnooze(option: SnoozeOption, now: Date): ResolvedSnooze | null {
+export function resolveSnooze(option: SnoozeOption, now: DateTime.Zoned): Option.Option<ResolvedSnooze> {
   const { wake, daysAhead } = wakeOf(option, now);
-  if (wake.getTime() <= now.getTime()) return null;
+  if (DateTime.isLessThanOrEqualTo(wake, now)) return Option.none();
   const label =
     option.kind === "after"
       ? durationLabel(option.minutes)
@@ -161,49 +162,61 @@ export function resolveSnooze(option: SnoozeOption, now: Date): ResolvedSnooze |
           ?.label(option.day, Number(option.time.slice(0, 2))) ?? "");
   const labelNamesDay = option.kind === "at" && !(daysAhead > 1 && option.day === "monday");
   const time = timeLabel(wake);
-  const sameDay = wake.toDateString() === now.toDateString();
-  return {
+  const sameDay = DateTime.formatIsoDate(wake) === DateTime.formatIsoDate(now);
+  return Option.some({
     id: snoozeOptionId(option),
     label,
-    when:
-      labelNamesDay || sameDay ? time : `${wake.toLocaleDateString(undefined, { weekday: "short" })} ${time}`,
-    wakeMinute: Math.floor(wake.getTime() / 60_000),
-  };
+    when: labelNamesDay || sameDay ? time : `${DateTime.formatLocal(wake, { weekday: "short" })} ${time}`,
+    wakeMinute: Math.floor(DateTime.toEpochMillis(wake) / 60_000),
+  });
 }
 
-export function sortSnoozeRows(rows: ReadonlyArray<SnoozeRow>, now: Date): ReadonlyArray<SnoozeRow> {
+const compareWakeOrder = (leftWake: number, rightWake: number) =>
+  leftWake === rightWake ? 0 : leftWake - rightWake;
+
+export function sortSnoozeRows(
+  rows: ReadonlyArray<SnoozeRow>,
+  now: DateTime.Zoned,
+): ReadonlyArray<SnoozeRow> {
   const wakeOrder = (row: SnoozeRow) =>
-    resolveSnooze(row.option, now)?.wakeMinute ?? Number.POSITIVE_INFINITY;
-  return rows.toSorted((left, right) => {
-    const leftWake = wakeOrder(left);
-    const rightWake = wakeOrder(right);
-    return leftWake === rightWake ? 0 : leftWake - rightWake;
-  });
+    Option.match(resolveSnooze(row.option, now), {
+      onNone: () => Number.POSITIVE_INFINITY,
+      onSome: (resolved) => resolved.wakeMinute,
+    });
+  return rows.toSorted((left, right) => compareWakeOrder(wakeOrder(left), wakeOrder(right)));
 }
 
 export type SnoozePreview =
   | { readonly tone: "muted"; readonly text: string }
   | { readonly tone: "menu"; readonly label: string; readonly when: string };
 
-export function snoozePreviews(
-  options: ReadonlyArray<SnoozeOption>,
-  now: Date,
-): ReadonlyArray<SnoozePreview> {
-  const resolved = options.map((option) => resolveSnooze(option, now));
-  return resolved.map((current, index): SnoozePreview => {
-    if (current === null) return { tone: "muted", text: "Passed for today" };
-    const earlier = resolved.slice(0, index).flatMap((candidate) => (candidate ? [candidate] : []));
-    if (earlier.some((candidate) => candidate.id === current.id))
-      return { tone: "muted", text: "Duplicate of an option above" };
-    if (earlier.some((candidate) => candidate.wakeMinute === current.wakeMinute))
-      return { tone: "muted", text: "Same time as an option above" };
-    return { tone: "menu", label: current.label, when: current.when };
-  });
+function previewAmong(
+  current: Option.Option<ResolvedSnooze>,
+  index: number,
+  resolved: ReadonlyArray<Option.Option<ResolvedSnooze>>,
+): SnoozePreview {
+  if (Option.isNone(current)) return { tone: "muted", text: "Passed for today" };
+  const earlier = resolved.slice(0, index).flatMap(Option.toArray);
+  if (earlier.some((candidate) => candidate.id === current.value.id))
+    return { tone: "muted", text: "Duplicate of an option above" };
+  if (earlier.some((candidate) => candidate.wakeMinute === current.value.wakeMinute))
+    return { tone: "muted", text: "Same time as an option above" };
+  return { tone: "menu", label: current.value.label, when: current.value.when };
 }
 
-export function snoozeMenuOrder(options: ReadonlyArray<SnoozeOption>, now: Date): ReadonlyArray<string> {
+export function snoozePreviews(
+  options: ReadonlyArray<SnoozeOption>,
+  now: DateTime.Zoned,
+): ReadonlyArray<SnoozePreview> {
+  return options.map((option) => resolveSnooze(option, now)).map(previewAmong);
+}
+
+export function snoozeMenuOrder(
+  options: ReadonlyArray<SnoozeOption>,
+  now: DateTime.Zoned,
+): ReadonlyArray<string> {
   const menu = options
-    .flatMap((option) => resolveSnooze(option, now) ?? [])
+    .flatMap((option) => Option.toArray(resolveSnooze(option, now)))
     .toSorted((left, right) => left.wakeMinute - right.wakeMinute)
     .filter(
       (preset, index, sorted) =>

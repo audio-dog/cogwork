@@ -27,10 +27,10 @@ import { RiFilter3Line } from "@remixicon/react";
 import type { Surface } from "../store/layout-prototype";
 import { usePrototype } from "./layout-prototype-context";
 import type { Thread } from "./layout-prototype-data";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { runGroups, runsInGroup, workflowsWithRuns } from "./layout-prototype-runs-data";
 import { useRunFilters } from "./layout-prototype-runs-state";
 import { RunStatusLabel } from "./layout-prototype-runs-strip";
-import { ProjectMonogram } from "./layout-prototype-sidebar";
 
 const allWorkflows = "all";
 

@@ -3,10 +3,9 @@ import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent } from "@cogwork/ui/components/collapsible";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowDownSLine, RiExternalLinkLine } from "@remixicon/react";
-import { type ComponentType, type ReactNode, useState } from "react";
+import type { ComponentType, ReactNode } from "react";
 
-import { useSettingsPrototype } from "./settings-prototype-context";
-import { useSettingsSearchTarget } from "./settings-prototype-layout";
+import { useFoldOpenedByJump, useSettingsSearchTarget } from "./settings-prototype-layout";
 
 export const inlineCodeClassName = "rounded bg-muted px-1 py-px text-[0.625rem]";
 
@@ -53,14 +52,8 @@ export function DiscoveryRow({
   control?: ReactNode;
   children?: ReactNode;
 }) {
-  const { state } = useSettingsPrototype();
   const targetRef = useSettingsSearchTarget<HTMLDivElement>(id);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [seenJumpTargetId, setSeenJumpTargetId] = useState<string | null>(null);
-  if (seenJumpTargetId !== state.jumpTargetId) {
-    setSeenJumpTargetId(state.jumpTargetId);
-    if (id !== undefined && state.jumpTargetId === id) setIsExpanded(true);
-  }
+  const [isExpanded, setIsExpanded] = useFoldOpenedByJump([id]);
   const hasDetails = children !== undefined;
   return (
     <div

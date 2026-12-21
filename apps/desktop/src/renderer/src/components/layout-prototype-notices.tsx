@@ -6,7 +6,6 @@
 // and `useThreadLifecycle.tsx` of t3code.
 // Delete this file with the other layout-prototype files.
 
-import { Badge } from "@cogwork/ui/components/badge";
 import { Spinner } from "@cogwork/ui/components/spinner";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiFlashlightLine } from "@remixicon/react";
@@ -47,21 +46,6 @@ const runStateLabel: Record<RunState, string> = {
   cancelled: "Stopped",
   failed: "Failed",
 };
-
-export function RunStateBadge({ state }: { state: RunState }) {
-  if (state === "working") {
-    return (
-      <Badge variant="secondary">
-        <Spinner data-icon="inline-start" />
-        {runStateLabel[state]}
-      </Badge>
-    );
-  }
-  if (state === "waiting" || state === "cancelled") return <Badge>{runStateLabel[state]}</Badge>;
-  if (state === "failed") return <Badge variant="destructive">{runStateLabel[state]}</Badge>;
-  if (state === "queued") return <Badge variant="outline">{runStateLabel[state]}</Badge>;
-  return <Badge variant="secondary">{runStateLabel[state]}</Badge>;
-}
 
 const runIsActive = (state: RunState) => state === "working" || state === "waiting";
 

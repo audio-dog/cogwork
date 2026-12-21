@@ -11,6 +11,7 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { ToggleGroup, ToggleGroupItem } from "@cogwork/ui/components/toggle-group";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import {
   RiBookOpenLine,
   RiBox3Line,
@@ -31,7 +32,8 @@ import {
   RiStarLine,
   RiTerminalBoxLine,
 } from "@remixicon/react";
-import { type ComponentType, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, useId, useRef } from "react";
 
 import type { PrototypeProject } from "./settings-prototype-data";
 import type { ProjectIcon } from "./settings-prototype-page-projects-state";
@@ -126,17 +128,16 @@ interface PreviewProps {
 
 const monogramClass = "flex size-full items-center justify-center rounded-md text-[0.625rem] font-semibold";
 
-function PickedIconPreview({ icon }: PreviewProps) {
-  if (icon.kind !== "icon") return null;
-  const Icon = pickerIcons.find((entry) => entry.name === icon.name)?.Icon ?? RiFolderLine;
-  return <Icon className={cn("size-full", textClassOf(icon.color))} />;
+function PickedIcon({ name, color }: { name: string; color: string }) {
+  const Icon = pickerIcons.find((entry) => entry.name === name)?.Icon ?? RiFolderLine;
+  return <Icon className={cn("size-full", textClassOf(color))} />;
 }
 
 const iconPreviews: Readonly<Record<ProjectIcon["kind"], ComponentType<PreviewProps>>> = {
   automatic: ({ projectName }) => (
     <span className={cn(monogramClass, "bg-muted text-muted-foreground")}>{monogramOf(projectName)}</span>
   ),
-  icon: PickedIconPreview,
+  icon: ({ icon }) => (icon.kind === "icon" ? <PickedIcon name={icon.name} color={icon.color} /> : null),
   monogram: ({ icon }) =>
     icon.kind === "monogram" ? (
       <span className={cn(monogramClass, "text-white", swatchClassOf(icon.color))}>{icon.text}</span>
@@ -192,7 +193,7 @@ function ColorPicker({ color, onChange }: { color: string; onChange: (color: str
   return (
     <div>
       <div className="mb-2 text-xs font-medium text-muted-foreground">Color</div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Icon color">
+      <fieldset className="flex min-w-0 flex-wrap gap-1.5" aria-label="Icon color">
         {iconColors.map((option) => (
           <button
             key={option.value}
@@ -208,10 +209,19 @@ function ColorPicker({ color, onChange }: { color: string; onChange: (color: str
             <span className={cn("size-4 rounded-full", option.swatchClassName)} />
           </button>
         ))}
-      </div>
+      </fieldset>
     </div>
   );
 }
+
+const pickedModeAtom = Atom.family((_instance: string) => Atom.make<IconMode | undefined>(undefined));
+const pickedColorAtom = Atom.family((_instance: string) => Atom.make<string | undefined>(undefined));
+const pickedIconNameAtom = Atom.family((_instance: string) => Atom.make<string | undefined>(undefined));
+const iconQueryAtom = Atom.family((_instance: string) => Atom.make(""));
+const pickedEmojiAtom = Atom.family((_instance: string) => Atom.make<string | undefined>(undefined));
+const customEmojiAtom = Atom.family((_instance: string) => Atom.make(""));
+const typedLettersAtom = Atom.family((_instance: string) => Atom.make<string | undefined>(undefined));
+const imageFileQueryAtom = Atom.family((_instance: string) => Atom.make(""));
 
 export function ProjectIconPickerDialog({
   project,
@@ -224,17 +234,19 @@ export function ProjectIconPickerDialog({
   onSelect: (icon: ProjectIcon) => void;
   onClose: () => void;
 }) {
-  const [mode, setMode] = useState<IconMode>(
-    iconModes.find((candidate) => candidate.value === current.kind)?.value ?? "icon",
-  );
-  const [color, setColor] = useState("color" in current ? current.color : "blue");
-  const [iconName, setIconName] = useState(current.kind === "icon" ? current.name : "folder");
-  const [query, setQuery] = useState("");
-  const [emoji, setEmoji] = useState(current.kind === "emoji" ? current.emoji : projectEmojis[0]);
-  const [customEmoji, setCustomEmoji] = useState("");
-  const [letters, setLetters] = useState(
-    current.kind === "monogram" ? current.text : monogramOf(project.name),
-  );
+  const instance = useId();
+  const [pickedMode, setMode] = useAtom(pickedModeAtom(instance));
+  const mode = pickedMode ?? iconModes.find((candidate) => candidate.value === current.kind)?.value ?? "icon";
+  const [pickedColor, setColor] = useAtom(pickedColorAtom(instance));
+  const color = pickedColor ?? ("color" in current ? current.color : "blue");
+  const [pickedIconName, setIconName] = useAtom(pickedIconNameAtom(instance));
+  const iconName = pickedIconName ?? (current.kind === "icon" ? current.name : "folder");
+  const [query, setQuery] = useAtom(iconQueryAtom(instance));
+  const [pickedEmoji, setEmoji] = useAtom(pickedEmojiAtom(instance));
+  const emoji = pickedEmoji ?? (current.kind === "emoji" ? current.emoji : projectEmojis[0]);
+  const [customEmoji, setCustomEmoji] = useAtom(customEmojiAtom(instance));
+  const [typedLetters, setLetters] = useAtom(typedLettersAtom(instance));
+  const letters = typedLetters ?? (current.kind === "monogram" ? current.text : monogramOf(project.name));
   const monogram = letters.normalize("NFKC").trim().toUpperCase();
   const validMonogram = isValidMonogram(monogram);
   const icons = pickerIcons.filter((entry) => entry.name.includes(query.trim().toLowerCase()));
@@ -278,8 +290,8 @@ export function ProjectIconPickerDialog({
           {mode === "icon" ? (
             <>
               <Input
-                type="text"
-                role="searchbox"
+                type="search"
+                className="[&::-webkit-search-cancel-button]:hidden"
                 value={query}
                 aria-label="Search icons"
                 placeholder="Search all icons"
@@ -395,7 +407,8 @@ export function ProjectIconFileDialog({
   onSelect: (path: string) => void;
   onClose: () => void;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useAtom(imageFileQueryAtom(useId()));
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const matches = imageFiles.filter((path) => path.toLowerCase().includes(query.trim().toLowerCase()));
   const select = (path: string) => {
     onSelect(path);
@@ -411,6 +424,7 @@ export function ProjectIconFileDialog({
       <DialogContent
         aria-label="Choose project icon"
         showCloseButton={false}
+        initialFocus={searchInputRef}
         className="gap-0 p-0 sm:max-w-lg"
       >
         <DialogTitle className="sr-only">Choose project icon</DialogTitle>
@@ -421,7 +435,7 @@ export function ProjectIconFileDialog({
           }}
         >
           <Input
-            autoFocus
+            ref={searchInputRef}
             value={query}
             placeholder="Search image files…"
             className="h-11 rounded-none border-0 border-b px-4 shadow-none focus-visible:ring-0"

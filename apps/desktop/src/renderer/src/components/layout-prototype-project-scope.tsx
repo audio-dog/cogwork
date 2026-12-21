@@ -27,8 +27,8 @@ import {
 import { type KeyboardEvent, type ReactNode, type SyntheticEvent, useRef } from "react";
 
 import { projects } from "./layout-prototype-data";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { useProjectScope } from "./layout-prototype-project-scope-context";
-import { ProjectMonogram } from "./layout-prototype-sidebar";
 
 const addProject = "add-project";
 const allProjects = "all";

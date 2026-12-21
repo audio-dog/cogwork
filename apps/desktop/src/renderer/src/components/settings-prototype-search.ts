@@ -61,23 +61,30 @@ const titleRanks: ReadonlyArray<{
 const titleMatchRank = (title: string, query: string, tokens: ReadonlyArray<string>) =>
   titleRanks.find((candidate) => candidate.matches(title, query, tokens))?.rank ?? 0;
 
+function rankedMatch(
+  item: SettingsSearchItem,
+  index: number,
+  normalizedQuery: string,
+  tokens: ReadonlyArray<string>,
+) {
+  const title = normalizeSearchText(item.title);
+  const fields = [
+    title,
+    normalizeSearchText(settingsPages[item.page].label),
+    normalizeSearchText(item.sectionTitle),
+    ...item.searchTerms.map(normalizeSearchText),
+  ];
+  if (!tokens.every((token) => fields.some((field) => field.includes(token)))) return [];
+  const fieldRank = fields.some((field) => field.includes(normalizedQuery)) ? 1 : 0;
+  return [{ item, index, rank: Math.max(titleMatchRank(title, normalizedQuery, tokens), fieldRank) }];
+}
+
 export function searchSettings(query: string): ReadonlyArray<SettingsSearchItem> {
   const normalizedQuery = normalizeSearchText(query);
   if (normalizedQuery.length === 0) return [];
   const tokens = normalizedQuery.split(" ");
   return settingsSearchItems
-    .flatMap((item, index) => {
-      const title = normalizeSearchText(item.title);
-      const fields = [
-        title,
-        normalizeSearchText(settingsPages[item.page].label),
-        normalizeSearchText(item.sectionTitle),
-        ...item.searchTerms.map(normalizeSearchText),
-      ];
-      if (!tokens.every((token) => fields.some((field) => field.includes(token)))) return [];
-      const fieldRank = fields.some((field) => field.includes(normalizedQuery)) ? 1 : 0;
-      return [{ item, index, rank: Math.max(titleMatchRank(title, normalizedQuery, tokens), fieldRank) }];
-    })
+    .flatMap((item, index) => rankedMatch(item, index, normalizedQuery, tokens))
     .toSorted((left, right) => right.rank - left.rank || left.index - right.index)
     .map(({ item }) => item);
 }

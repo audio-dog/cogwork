@@ -24,9 +24,10 @@ import {
 import type { CSSProperties, DragEvent, ReactNode } from "react";
 
 import { usePrototype } from "./layout-prototype-context";
-import type { Thread } from "./layout-prototype-data";
-import { harnessGlyph, ProjectMonogram, threadDragType } from "./layout-prototype-sidebar";
+import { harnessGlyph, type Thread } from "./layout-prototype-data";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { isWorking, type RowVariant, type Zone } from "./layout-prototype-sidebar-views";
+import { threadDragType } from "./layout-prototype-thread-actions";
 import {
   hiddenWhenHot,
   PinToggle,

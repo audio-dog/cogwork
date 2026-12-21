@@ -20,6 +20,9 @@ export const toolCallVisibilities: ReadonlyArray<{
   { value: "zen", label: "Zen" },
 ];
 
-const toolCallVisibilityAtom = Atom.make<ToolCallVisibility>("showAll").pipe(Atom.keepAlive);
+export const toolCallVisibilityOf = (value: string | undefined) =>
+  toolCallVisibilities.find((option) => option.value === value)?.value ?? "showAll";
+
+export const toolCallVisibilityAtom = Atom.make<ToolCallVisibility>("showAll").pipe(Atom.keepAlive);
 
 export const useToolCallVisibility = () => useAtom(toolCallVisibilityAtom);

@@ -105,24 +105,30 @@ export interface PrototypeRepository {
 
 export const repositoriesMaximum = 128;
 
-export const repositoriesByProject: Readonly<Record<string, ReadonlyArray<PrototypeRepository>>> = {
-  prj_cogwork: [
-    { path: ".repos/t3code", name: "t3code", state: "git", discovered: true },
-    { path: "vendor/sdk", name: "sdk", state: "git", discovered: true },
-    { path: "~/sites/design-tokens", name: "design-tokens", state: "git", discovered: false },
-    { path: "~/Documents/cogwork-notes", name: "cogwork-notes", state: "plain", discovered: false },
+export const repositoriesByProject = new Map<string, ReadonlyArray<PrototypeRepository>>([
+  [
+    "prj_cogwork",
+    [
+      { path: ".repos/t3code", name: "t3code", state: "git", discovered: true },
+      { path: "vendor/sdk", name: "sdk", state: "git", discovered: true },
+      { path: "~/sites/design-tokens", name: "design-tokens", state: "git", discovered: false },
+      { path: "~/Documents/cogwork-notes", name: "cogwork-notes", state: "plain", discovered: false },
+    ],
   ],
-  prj_docs: [],
-  prj_billing: [
-    { path: "services/invoices", name: "invoices", state: "git", discovered: true },
-    { path: "~/work/legacy-invoices", name: "legacy-invoices", state: "missing", discovered: false },
+  ["prj_docs", []],
+  [
+    "prj_billing",
+    [
+      { path: "services/invoices", name: "invoices", state: "git", discovered: true },
+      { path: "~/work/legacy-invoices", name: "legacy-invoices", state: "missing", discovered: false },
+    ],
   ],
-};
+]);
 
-export const suggestedRepositoriesByProject: Readonly<Record<string, ReadonlyArray<PrototypeRepository>>> = {
-  prj_cogwork: [{ path: "~/sites/cogwork-site", name: "cogwork-site", state: "git", discovered: false }],
-  prj_billing: [{ path: "~/work/billing-web", name: "billing-web", state: "git", discovered: false }],
-};
+export const suggestedRepositoriesByProject = new Map<string, ReadonlyArray<PrototypeRepository>>([
+  ["prj_cogwork", [{ path: "~/sites/cogwork-site", name: "cogwork-site", state: "git", discovered: false }]],
+  ["prj_billing", [{ path: "~/work/billing-web", name: "billing-web", state: "git", discovered: false }]],
+]);
 
 export const browseFolders: ReadonlyArray<string> = [
   "~/sites/cogwork",
@@ -140,7 +146,7 @@ export const repositoryIgnoredKey = (path: string) => `repository.${path}.ignore
 
 const repositoryPaths = [
   ...new Set(
-    [...Object.values(repositoriesByProject), ...Object.values(suggestedRepositoriesByProject)]
+    [...repositoriesByProject.values(), ...suggestedRepositoriesByProject.values()]
       .flat()
       .map((repository) => repository.path),
   ),

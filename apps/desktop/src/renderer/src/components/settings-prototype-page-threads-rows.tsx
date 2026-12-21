@@ -2,6 +2,7 @@
 import { Input } from "@cogwork/ui/components/input";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Textarea } from "@cogwork/ui/components/textarea";
+import * as Predicate from "effect/Predicate";
 import type { ReactNode } from "react";
 
 import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
@@ -14,14 +15,20 @@ import { isSetInWritableFile } from "./settings-prototype-resolve";
 import { SettingRow, SettingValueControl, useSettingReadOnlyReason } from "./settings-prototype-row";
 import { settingsWords } from "./settings-prototype-words";
 
-function LevelSettingRow({ settingKey, control }: { settingKey: string; control?: ReactNode }) {
+function LevelSettingRow({
+  settingKey,
+  control,
+}: {
+  settingKey: keyof typeof machineDescriptions;
+  control?: ReactNode;
+}) {
   const { meta, state } = useSettingsPrototype();
   const setting = useSetting(settingKey);
   const readOnlyReason = useSettingReadOnlyReason(settingKey);
   const { definition } = setting;
   const valueKey = String(setting.value);
   const machineDescription =
-    state.levelProjectId === null ? machineDescriptions[settingKey]?.(valueKey) : undefined;
+    state.levelProjectId === null ? machineDescriptions[settingKey](valueKey) : undefined;
   const ownStatus = definition.statusByValue?.[valueKey];
   const showsProblemStatus = setting.problems.length > 0;
   const canReset =
@@ -133,7 +140,7 @@ function AutoSettleDaysRow({ days, onCommit }: { days: number; onCommit: (days: 
 
 export function AutoSettleRows() {
   const afterDays = useSetting("threads.autoSettleAfterDays");
-  const days = typeof afterDays.value === "number" ? afterDays.value : null;
+  const days = Predicate.isNumber(afterDays.value) ? afterDays.value : null;
   return (
     <>
       <SettingRow settingKey="threads.autoSettleOnMerge" />

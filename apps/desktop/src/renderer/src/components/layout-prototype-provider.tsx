@@ -2,13 +2,14 @@
 // It is the only file that knows that the state is in atoms, and that the surface is in the search
 // params of the route. Delete it with the other layout-prototype files.
 
-import { useAtom } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
-import { layoutPrototypeAtoms, type Surface, surfaceOf } from "../store/layout-prototype";
+import { firstThreadId, layoutPrototypeAtoms, type Surface, surfaceOf } from "../store/layout-prototype";
+import { toolCallVisibilityAtom, toolCallVisibilityOf } from "../store/layout-prototype-work-log";
 import { PrototypeContext, type PrototypeContextValue } from "./layout-prototype-context";
-import { conversationOf, threadById } from "./layout-prototype-data";
+import { conversationOf, threadById, threads as threadsAtStart } from "./layout-prototype-data";
 import { withListMotion } from "./layout-prototype-motion";
 import {
   applyThreadAction,
@@ -21,6 +22,13 @@ const toggled = (list: ReadonlyArray<string>, item: string) =>
   list.includes(item) ? list.filter((candidate) => candidate !== item) : [...list, item];
 
 export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
+  const search = useSearch({ from: "/layout-prototype" });
+  const threadAtStart = threadsAtStart.find((candidate) => candidate.id === search.thread);
+  useAtomInitialValues([
+    [layoutPrototypeAtoms.home, threadAtStart === undefined],
+    [layoutPrototypeAtoms.threadId, threadAtStart?.id ?? firstThreadId],
+    [toolCallVisibilityAtom, toolCallVisibilityOf(search.toolCalls)],
+  ]);
   const [home, setHome] = useAtom(layoutPrototypeAtoms.home);
   const [draftProject, setDraftProject] = useAtom(layoutPrototypeAtoms.draftProject);
   const [threadId, setThreadId] = useAtom(layoutPrototypeAtoms.threadId);
@@ -35,7 +43,7 @@ export function LayoutPrototypeProvider({ children }: { children: ReactNode }) {
   const [undo, setUndo] = useAtom(layoutPrototypeAtoms.undo);
   const thread = threads.find((candidate) => candidate.id === threadId) ?? threadById(threadId);
   const undoId = undo?.id ?? 0;
-  const surface = surfaceOf(useSearch({ from: "/layout-prototype" }).surface);
+  const surface = surfaceOf(search.surface);
   const navigate = useNavigate({ from: "/layout-prototype" });
 
   // The chat surface has no search param, so the prototype opens on it with a plain URL.

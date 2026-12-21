@@ -12,8 +12,10 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { Label } from "@cogwork/ui/components/label";
 import { Switch } from "@cogwork/ui/components/switch";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiFolderLine } from "@remixicon/react";
-import { type ReactNode, useId, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ReactNode, useId } from "react";
 
 import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
 import type { PrototypeProject } from "./settings-prototype-data";
@@ -63,10 +65,12 @@ function RepositoryRow({
   ignore: IgnoreControl;
   onRemove: () => void;
 }) {
+  const ignoreSwitchId = useId();
   const ignoreSwitch = (
-    <label className="flex items-center gap-2 text-xs text-muted-foreground">
+    <label htmlFor={ignoreSwitchId} className="flex items-center gap-2 text-xs text-muted-foreground">
       Ignore
       <Switch
+        id={ignoreSwitchId}
         checked={ignore.checked}
         onCheckedChange={ignore.onChange}
         aria-label={`Ignore ${folder.name}`}
@@ -229,6 +233,8 @@ const nameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 const withoutTrailingSlash = (path: string) =>
   path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 
+const folderQueryAtom = Atom.family((_instance: string) => Atom.make<string | undefined>(undefined));
+
 function AddFolderDialog({
   project,
   onAdd,
@@ -239,7 +245,8 @@ function AddFolderDialog({
   onClose: () => void;
 }) {
   const inputId = useId();
-  const [query, setQuery] = useState(`${parentPathOf(project.folder) ?? project.folder}/`);
+  const [typedQuery, setQuery] = useAtom(folderQueryAtom(inputId));
+  const query = typedQuery ?? `${parentPathOf(project.folder) ?? project.folder}/`;
   const path = withoutTrailingSlash(query.trim());
   const parentPath = parentPathOf(path);
   const visibleEntries = browseFolders.filter((entry) => entry.startsWith(query.trim()) && entry !== path);
@@ -325,12 +332,14 @@ function AddFolderDialog({
   );
 }
 
+const isAddingFolderAtom = Atom.family((_instance: string) => Atom.make(false));
+
 export function ProjectRepositoriesSection({ project }: { project: PrototypeProject }) {
   const { meta } = useSettingsPrototype();
   const prototype = useProjectsPrototype();
-  const [isAddingFolder, setIsAddingFolder] = useState(false);
-  const folders = prototype.state.repositories[project.id] ?? repositoriesByProject[project.id] ?? [];
-  const suggested = (suggestedRepositoriesByProject[project.id] ?? []).filter(
+  const [isAddingFolder, setIsAddingFolder] = useAtom(isAddingFolderAtom(useId()));
+  const folders = prototype.state.repositories[project.id] ?? repositoriesByProject.get(project.id) ?? [];
+  const suggested = (suggestedRepositoriesByProject.get(project.id) ?? []).filter(
     (candidate) => !folders.some((folder) => folder.path === candidate.path),
   );
   const saveFolders = (next: ReadonlyArray<PrototypeRepository>) =>

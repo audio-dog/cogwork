@@ -18,10 +18,11 @@ const closesSettings = (event: KeyboardEvent) =>
 
 function CloseOnEscape() {
   const navigate = useNavigate();
-  useKeyboardEvent(closesSettings, () => {
+  function leaveSettings() {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     return navigate({ to: settingsChatRoute });
-  });
+  }
+  useKeyboardEvent(closesSettings, leaveSettings);
   return null;
 }
 

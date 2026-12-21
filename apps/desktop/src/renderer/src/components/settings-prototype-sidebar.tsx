@@ -1,11 +1,12 @@
 // PROTOTYPE — throwaway (#1739).
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@cogwork/ui/components/input-group";
-import { Kbd } from "@cogwork/ui/components/kbd";
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@cogwork/ui/components/command";
 import {
   Sidebar,
   SidebarContent,
@@ -18,12 +19,15 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@cogwork/ui/components/sidebar";
+import { useAtom } from "@effect/atom-react";
 import { useKeyboardEvent } from "@react-hookz/web";
-import { RiArrowLeftLine, RiCloseLine, RiSearchLine } from "@remixicon/react";
+import { RiArrowLeftLine } from "@remixicon/react";
 import { Link } from "@tanstack/react-router";
-import { type KeyboardEvent as ReactKeyboardEvent, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type KeyboardEvent as ReactKeyboardEvent, useId, useRef } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
+import type { SettingsPageId } from "./settings-prototype-definitions";
 import { type SettingsNavGroup, settingsNavGroups, settingsPages } from "./settings-prototype-pages";
 import { searchResultBreadcrumb, searchSettings, type SettingsSearchItem } from "./settings-prototype-search";
 
@@ -31,15 +35,15 @@ export const settingsChatRoute = "/layout-prototype";
 
 const sectionSelector = "[data-settings-section]";
 
-const sectionMoves: Readonly<Record<string, (index: number, last: number) => number>> = {
-  ArrowDown: (index, last) => Math.min(index + 1, last),
-  ArrowUp: (index) => Math.max(index - 1, 0),
-  Home: () => 0,
-  End: (_index, last) => last,
-};
+const sectionMoves = new Map<string, (index: number, last: number) => number>([
+  ["ArrowDown", (index, last) => Math.min(index + 1, last)],
+  ["ArrowUp", (index) => Math.max(index - 1, 0)],
+  ["Home", () => 0],
+  ["End", (_index, last) => last],
+]);
 
 function handleSettingsSectionKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
-  const move = sectionMoves[event.key];
+  const move = sectionMoves.get(event.key);
   const usesModifier = event.altKey || event.ctrlKey || event.metaKey;
   if (!move || event.defaultPrevented || usesModifier) return;
   if (!(event.target instanceof HTMLElement) || !event.target.matches(sectionSelector)) return;
@@ -63,41 +67,40 @@ function isSearchShortcut(event: KeyboardEvent) {
   return isFind || (isSlash && !target?.matches(typingTargets));
 }
 
-function scrollResultIntoView(row: HTMLElement | null) {
-  row?.scrollIntoView({ block: "nearest" });
+function PageIcon({ page }: { page: SettingsPageId }) {
+  const Icon = settingsPages[page].icon;
+  return <Icon />;
 }
 
 function PageNavGroup({ group, labelId }: { group: SettingsNavGroup; labelId: string }) {
   const { actions, state } = useSettingsPrototype();
   return (
-    <SidebarGroup
-      role="group"
+    <fieldset
+      className="min-w-0"
       aria-label={group.headingHidden ? group.heading : undefined}
       aria-labelledby={group.headingHidden ? undefined : labelId}
     >
-      {group.headingHidden ? null : <SidebarGroupLabel id={labelId}>{group.heading}</SidebarGroupLabel>}
-      <SidebarGroupContent>
-        <SidebarMenu>
-          {group.pages.map((page) => {
-            const isActive = state.page === page;
-            const Icon = settingsPages[page].icon;
-            return (
+      <SidebarGroup>
+        {group.headingHidden ? null : <SidebarGroupLabel id={labelId}>{group.heading}</SidebarGroupLabel>}
+        <SidebarGroupContent>
+          <SidebarMenu>
+            {group.pages.map((page) => (
               <SidebarMenuItem key={page}>
                 <SidebarMenuButton
                   data-settings-section={page}
-                  aria-current={isActive ? "page" : undefined}
-                  isActive={isActive}
+                  aria-current={state.page === page ? "page" : undefined}
+                  isActive={state.page === page}
                   onClick={() => actions.openPage(page)}
                 >
-                  <Icon />
+                  <PageIcon page={page} />
                   <span className="truncate">{settingsPages[page].label}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            );
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
+            ))}
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </fieldset>
   );
 }
 
@@ -111,26 +114,15 @@ function PageNav() {
   );
 }
 
-function SearchResultIcon({ item }: { item: SettingsSearchItem }) {
-  const Icon = settingsPages[item.page].icon;
-  return <Icon />;
-}
+const searchQueryAtom = Atom.family((_instance: string) => Atom.make(""));
 
 export function SettingsSidebar() {
   const { actions } = useSettingsPrototype();
   const { setOpen } = useSidebar();
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
-  const [activeResultIndex, setActiveResultIndex] = useState(0);
-  const [scrollActiveResult, setScrollActiveResult] = useState(true);
+  const [query, setQuery] = useAtom(searchQueryAtom(useId()));
   const results = searchSettings(query);
   const isSearching = query.trim().length > 0;
-  const hasResults = results.length > 0;
-  const maxResultIndex = Math.max(results.length - 1, 0);
-  if (activeResultIndex > maxResultIndex) {
-    setScrollActiveResult(true);
-    setActiveResultIndex(maxResultIndex);
-  }
 
   useKeyboardEvent(isSearchShortcut, (event) => {
     event.preventDefault();
@@ -139,43 +131,21 @@ export function SettingsSidebar() {
     searchInputRef.current?.select();
   });
 
-  const resultRefAt = (index: number) =>
-    scrollActiveResult && index === activeResultIndex ? scrollResultIntoView : undefined;
-  const highlightResult = (index: number) => {
-    setScrollActiveResult(true);
-    setActiveResultIndex(index);
-  };
-  const clearSearch = () => {
-    setQuery("");
-    highlightResult(0);
-  };
   const openResult = (item: SettingsSearchItem) => {
-    clearSearch();
+    setQuery("");
     actions.jumpTo(item.page, item.targetId);
   };
-  const searchKeys: Readonly<Record<string, () => void>> = {
-    ArrowDown: () => highlightResult((activeResultIndex + 1) % results.length),
-    ArrowUp: () => highlightResult((activeResultIndex - 1 + results.length) % results.length),
-    Enter: () => openResult(results[activeResultIndex]),
-  };
-  const handleSearchKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
-    if (event.nativeEvent.isComposing) return;
-    if (event.key === "Escape" && query) {
-      event.preventDefault();
-      event.stopPropagation();
-      clearSearch();
-      return;
-    }
-    const act = searchKeys[event.key];
-    if (!act || results.length === 0) return;
+  const clearOnEscape = (event: ReactKeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Escape" || !query || event.nativeEvent.isComposing) return;
     event.preventDefault();
-    act();
+    event.stopPropagation();
+    setQuery("");
   };
 
   return (
     <Sidebar collapsible="offcanvas">
       <div className="h-13 min-h-13 shrink-0 [-webkit-app-region:drag]" />
-      <SidebarHeader className="pt-0">
+      <SidebarHeader className="py-0">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton render={<Link to={settingsChatRoute} />}>
@@ -184,97 +154,41 @@ export function SettingsSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <InputGroup>
-          <InputGroupAddon>
-            <RiSearchLine />
-          </InputGroupAddon>
-          <InputGroupInput
-            ref={searchInputRef}
-            type="text"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.currentTarget.value);
-              highlightResult(0);
-            }}
-            onKeyDown={handleSearchKeyDown}
-            placeholder="Search"
-            aria-label="Search settings"
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={isSearching && hasResults}
-            aria-controls={isSearching && hasResults ? "settings-search-results" : undefined}
-            aria-activedescendant={
-              isSearching && hasResults
-                ? `settings-search-result-${results[activeResultIndex]?.id}`
-                : undefined
-            }
-          />
-          <InputGroupAddon align="inline-end">
-            {isSearching ? (
-              <InputGroupButton
-                size="icon-xs"
-                aria-label="Clear settings search"
-                onClick={() => {
-                  clearSearch();
-                  searchInputRef.current?.focus();
-                }}
-              >
-                <RiCloseLine />
-              </InputGroupButton>
-            ) : (
-              <Kbd>/</Kbd>
-            )}
-          </InputGroupAddon>
-        </InputGroup>
       </SidebarHeader>
-      <nav aria-label="Settings sections" className="flex min-h-0 flex-1 flex-col">
-        <SidebarContent onKeyDown={handleSettingsSectionKeyDown}>
-          {isSearching ? (
-            <SidebarGroup>
-              <SidebarGroupContent>
-                {hasResults ? null : (
-                  <p role="status" className="px-2 py-6 text-center text-xs text-muted-foreground">
-                    No settings found
-                  </p>
-                )}
-                <SidebarMenu
-                  id={hasResults ? "settings-search-results" : undefined}
-                  role={hasResults ? "listbox" : undefined}
-                  aria-label={hasResults ? "Settings search results" : undefined}
-                >
-                  {results.map((item, index) => (
-                    <SidebarMenuItem key={item.id} role="presentation" ref={resultRefAt(index)}>
-                      <SidebarMenuButton
-                        id={`settings-search-result-${item.id}`}
-                        role="option"
-                        aria-selected={index === activeResultIndex}
-                        tabIndex={-1}
-                        size="lg"
-                        isActive={index === activeResultIndex}
-                        onMouseMove={() => {
-                          setScrollActiveResult(false);
-                          setActiveResultIndex(index);
-                        }}
-                        onClick={() => openResult(item)}
-                      >
-                        <SearchResultIcon item={item} />
-                        <span className="flex min-w-0 flex-col">
-                          <span className="truncate font-medium">{item.title}</span>
-                          <span className="truncate text-xs text-muted-foreground">
-                            {searchResultBreadcrumb(item)}
-                          </span>
-                        </span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          ) : (
+      <Command
+        label="Search settings"
+        shouldFilter={false}
+        loop
+        className="h-auto shrink-0"
+        onKeyDown={clearOnEscape}
+      >
+        <CommandInput ref={searchInputRef} value={query} onValueChange={setQuery} placeholder="Search" />
+        {isSearching ? (
+          <CommandList label="Settings search results">
+            <CommandEmpty>No settings found</CommandEmpty>
+            <CommandGroup value="settings">
+              {results.map((item) => (
+                <CommandItem key={item.id} value={item.id} onSelect={() => openResult(item)}>
+                  <PageIcon page={item.page} />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate font-medium">{item.title}</span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {searchResultBreadcrumb(item)}
+                    </span>
+                  </span>
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        ) : null}
+      </Command>
+      {isSearching ? null : (
+        <nav aria-label="Settings sections" className="flex min-h-0 flex-1 flex-col">
+          <SidebarContent onKeyDown={handleSettingsSectionKeyDown}>
             <PageNav />
-          )}
-        </SidebarContent>
-      </nav>
+          </SidebarContent>
+        </nav>
+      )}
     </Sidebar>
   );
 }

@@ -9,8 +9,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiArrowDownSLine, RiSettings3Line } from "@remixicon/react";
-import { useState } from "react";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingResetButton, SettingsRow } from "./settings-prototype-layout";
@@ -64,13 +67,15 @@ function ActionsList({
         <span className="flex min-w-0 items-center gap-2">
           <ActionIconGlyph icon={action.icon} className="size-4 shrink-0 text-muted-foreground" />
           <span className="min-w-0 truncate">{action.name}</span>
-          {actionBadges
-            .filter((badge) => badge.applies(action))
-            .map((badge) => (
-              <span key={badge.label} className={badgeClass}>
-                {badge.label}
-              </span>
-            ))}
+          {actionBadges.flatMap((badge) =>
+            badge.applies(action)
+              ? [
+                  <span key={badge.label} className={badgeClass}>
+                    {badge.label}
+                  </span>,
+                ]
+              : [],
+          )}
         </span>
       }
       description={<code className="block max-w-full truncate font-mono">{action.command}</code>}
@@ -103,7 +108,6 @@ function ImportMenu({
   importable: ReadonlyArray<ProjectFileAction>;
   onImport: (fileAction: ProjectFileAction) => void;
 }) {
-  if (importable.length === 0) return null;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button id="import-scripts" size="xs" variant="ghost" type="button" />}>
@@ -137,9 +141,8 @@ function ImportMenu({
   );
 }
 
-function ProjectFileProblemRows({ projectId }: { projectId: string | null }) {
+function ProjectFileProblemRows({ projectId }: { projectId: string }) {
   const { meta } = useSettingsPrototype();
-  if (projectId === null) return null;
   const problems = fileProblems(meta.files, { kind: "projectFile", projectId });
   const doesNotParse = problems.some((problem) => problem.kind === "parse");
   const keysTheFileCannotHold = problems.filter((problem) => problem.kind === "cannotHold");
@@ -189,10 +192,12 @@ const inputOfFileAction = (fileAction: ProjectFileAction): ActionInput => ({
 const replaceAction = (actions: ReadonlyArray<ProjectAction>, actionId: string, input: ActionInput) =>
   actions.map((action) => (action.id === actionId ? { ...input, id: actionId } : action));
 
+const editorRequestAtom = Atom.family((_instance: string) => Atom.make<ActionEditorRequest | null>(null));
+
 export function ProjectActionsSection() {
   const { meta, state } = useSettingsPrototype();
   const prototype = useProjectsPrototype();
-  const [request, setRequest] = useState<ActionEditorRequest | null>(null);
+  const [request, setRequest] = useAtom(editorRequestAtom(useId()));
   const projectId = state.levelProjectId;
   const levelKey = projectId ?? machineLevel;
   const ownActions = prototype.state.actionsByLevel[levelKey];
@@ -201,7 +206,7 @@ export function ProjectActionsSection() {
   const fileActions =
     projectId === null || projectFile === null || projectFile.parseError !== null
       ? []
-      : (projectFileActionsByProject[projectId] ?? []);
+      : (projectFileActionsByProject.get(projectId) ?? []);
   const importable = fileActions.filter((fileAction) => !hasAction(actions, fileAction));
   const overridesMachineList = projectId !== null && ownActions !== undefined;
 
@@ -210,7 +215,7 @@ export function ProjectActionsSection() {
   const submit = (actionId: string | null, input: ActionInput) => {
     saveList(
       actionId === null
-        ? [...actions, { ...input, id: crypto.randomUUID() }]
+        ? [...actions, { ...input, id: SecureRandom.uuidV4Unsafe() }]
         : replaceAction(actions, actionId, input),
     );
     setRequest(null);
@@ -233,10 +238,12 @@ export function ProjectActionsSection() {
         }
         control={
           <div className="flex flex-wrap items-center gap-1.5">
-            <ImportMenu
-              importable={importable}
-              onImport={(fileAction) => submit(null, inputOfFileAction(fileAction))}
-            />
+            {importable.length === 0 ? null : (
+              <ImportMenu
+                importable={importable}
+                onImport={(fileAction) => submit(null, inputOfFileAction(fileAction))}
+              />
+            )}
             <Button
               size="xs"
               variant="outline"
@@ -252,7 +259,7 @@ export function ProjectActionsSection() {
         actions={actions}
         onEdit={(action) => setRequest({ actionId: action.id, initial: action })}
       />
-      <ProjectFileProblemRows projectId={projectId} />
+      {projectId === null ? null : <ProjectFileProblemRows projectId={projectId} />}
       <ActionEditorDialog
         request={request}
         onSubmit={submit}

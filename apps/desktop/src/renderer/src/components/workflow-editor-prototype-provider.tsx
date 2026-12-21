@@ -2,7 +2,7 @@
 // is the only file that knows that the Workflows are in atoms and that the place is in the search
 // params of the route. Delete this file with the other workflow-editor-prototype files.
 
-import { useAtom } from "@effect/atom-react";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -13,6 +13,7 @@ import {
   type SaveOutcome,
   workflowEditorAtoms,
   type WorkflowRecord,
+  workflowRecordsAtStart,
 } from "../store/workflow-editor-prototype";
 import type { WorkflowForm } from "./workflow-editor-prototype-catalog";
 import {
@@ -116,9 +117,41 @@ const textOfAgent = (text: string, view: WorkflowView | null) => {
 
 const withUnixLineEnds = (text: string) => text.replaceAll("\r\n", "\n");
 
+const withNewerRevision = (record: WorkflowRecord) => ({
+  ...record,
+  newer: { revision: record.revision + 1, text: textOfOtherSession(record.text) },
+});
+
+const replacedByAgent = (record: WorkflowRecord, replaced: string) => ({
+  ...record,
+  text: withUnixLineEnds(replaced),
+  revision: record.revision + 1,
+  newer: null,
+  agentChange: { previousRevision: record.revision, previousText: record.text },
+});
+
+const startStates: ReadonlyArray<{
+  readonly state: string;
+  readonly change: (record: WorkflowRecord) => WorkflowRecord;
+}> = [
+  { state: "newer-revision", change: withNewerRevision },
+  {
+    state: "agent-change",
+    change: (record) => replacedByAgent(record, textOfAgent(record.text, readWorkflow(record.text).view)),
+  },
+];
+
+const recordsAtStart = (workflowId: string | undefined, state: string | undefined) => {
+  const change = startStates.find((candidate) => candidate.state === state)?.change;
+  if (change === undefined) return workflowRecordsAtStart;
+  const open = workflowRecordsAtStart.find((record) => record.id === workflowId) ?? workflowRecordsAtStart[0];
+  return workflowRecordsAtStart.map((record) => (record === open ? change(record) : record));
+};
+
 export function WorkflowEditorProvider({ children }: { children: ReactNode }) {
   const search = useSearch({ from: "/layout-prototype" });
   const navigate = useNavigate({ from: "/layout-prototype" });
+  useAtomInitialValues([[workflowEditorAtoms.records, recordsAtStart(search.workflow, search.state)]]);
   const [records, setRecords] = useAtom(workflowEditorAtoms.records);
   const [drafts, setDrafts] = useAtom(workflowEditorAtoms.drafts);
   const [outcomes, setOutcomes] = useAtom(workflowEditorAtoms.outcomes);
@@ -197,12 +230,7 @@ export function WorkflowEditorProvider({ children }: { children: ReactNode }) {
   const replaceFromAgent = (id: string, replaced: string) => {
     const record = recordOf(id);
     if (record === undefined) return;
-    changeRecord(id, {
-      text: withUnixLineEnds(replaced),
-      revision: record.revision + 1,
-      newer: null,
-      agentChange: { previousRevision: record.revision, previousText: record.text },
-    });
+    changeRecord(id, replacedByAgent(record, replaced));
     dropDraft(id);
   };
 
@@ -264,10 +292,7 @@ export function WorkflowEditorProvider({ children }: { children: ReactNode }) {
       replaceFromAgent,
       undoAgentChange,
       acceptAgentChange: (id = open.id) => changeRecord(id, { agentChange: null }),
-      simulateNewerRevision: () =>
-        changeRecord(open.id, {
-          newer: { revision: open.revision + 1, text: textOfOtherSession(open.text) },
-        }),
+      simulateNewerRevision: () => changeRecord(open.id, withNewerRevision(open)),
       simulateAgentChange: () => replaceFromAgent(open.id, textOfAgent(open.text, reading.view)),
       reloadNewest,
     },

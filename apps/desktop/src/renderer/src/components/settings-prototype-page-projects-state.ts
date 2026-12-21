@@ -47,25 +47,31 @@ export const emptyActionInput: ActionInput = {
 
 export const machineLevel = "machine";
 
-export const projectFileActionsByProject: Readonly<Record<string, ReadonlyArray<ProjectFileAction>>> = {
-  prj_cogwork: [
-    {
-      name: "Install",
-      command: "pnpm install --frozen-lockfile",
-      icon: "configure",
-      runOnWorktreeCreate: true,
-      async: false,
-    },
-    { name: "test", command: "pnpm vitest run", icon: "test" },
-    {
-      name: "Storybook",
-      command: "pnpm --filter @cogwork/ui storybook",
-      previewUrl: "http://localhost:6006",
-    },
-    { name: "Clean", command: "pnpm clean", icon: "build", runOnSettle: true, stopOnSettle: true },
+export const projectFileActionsByProject = new Map<string, ReadonlyArray<ProjectFileAction>>([
+  [
+    "prj_cogwork",
+    [
+      {
+        name: "Install",
+        command: "pnpm install --frozen-lockfile",
+        icon: "configure",
+        runOnWorktreeCreate: true,
+        async: false,
+      },
+      { name: "test", command: "pnpm vitest run", icon: "test" },
+      {
+        name: "Storybook",
+        command: "pnpm --filter @cogwork/ui storybook",
+        previewUrl: "http://localhost:6006",
+      },
+      { name: "Clean", command: "pnpm clean", icon: "build", runOnSettle: true, stopOnSettle: true },
+    ],
   ],
-  prj_billing: [{ name: "Migrate", command: "make migrate", icon: "configure", runOnWorktreeCreate: true }],
-};
+  [
+    "prj_billing",
+    [{ name: "Migrate", command: "make migrate", icon: "configure", runOnWorktreeCreate: true }],
+  ],
+]);
 
 export type ProjectIcon =
   | { readonly kind: "automatic" }
@@ -90,15 +96,13 @@ export const defaultProjectRecord: ProjectRecord = {
   icon: { kind: "automatic" },
 };
 
-export const projectFileIconPathByProject: Readonly<Record<string, string>> = {
-  prj_cogwork: "apps/desktop/resources/icon.png",
-};
+export const projectFileIconPathByProject = new Map([["prj_cogwork", "apps/desktop/resources/icon.png"]]);
 
-export const threadCountByProject: Readonly<Record<string, number>> = {
-  prj_cogwork: 42,
-  prj_docs: 1,
-  prj_billing: 7,
-};
+export const threadCountByProject = new Map([
+  ["prj_cogwork", 42],
+  ["prj_docs", 1],
+  ["prj_billing", 7],
+]);
 
 export type LayoutCommandKind = "create" | "remove";
 
@@ -107,19 +111,23 @@ export interface LayoutCommand {
   readonly command: string;
 }
 
-export const layoutCommandsByProject: Readonly<Record<string, ReadonlyArray<LayoutCommand>>> = {
-  prj_cogwork: [
-    {
-      kind: "create",
-      command:
-        'git worktree add "$COGWORK_WORKTREE_PATH" -b "$COGWORK_BRANCH" "$COGWORK_BASE_REF"\ncp .env.local "$COGWORK_WORKTREE_PATH/.env.local"\npnpm --dir "$COGWORK_WORKTREE_PATH" install --frozen-lockfile',
-    },
-    { kind: "remove", command: 'git worktree remove --force "$COGWORK_WORKTREE_PATH"' },
+export const layoutCommandsByProject = new Map<string, ReadonlyArray<LayoutCommand>>([
+  [
+    "prj_cogwork",
+    [
+      {
+        kind: "create",
+        command:
+          'git worktree add "$COGWORK_WORKTREE_PATH" -b "$COGWORK_BRANCH" "$COGWORK_BASE_REF"\ncp .env.local "$COGWORK_WORKTREE_PATH/.env.local"\npnpm --dir "$COGWORK_WORKTREE_PATH" install --frozen-lockfile',
+      },
+      { kind: "remove", command: 'git worktree remove --force "$COGWORK_WORKTREE_PATH"' },
+    ],
   ],
-  prj_billing: [
-    { kind: "create", command: './scripts/new-worktree.sh "$COGWORK_WORKTREE_PATH" "$COGWORK_BRANCH"' },
+  [
+    "prj_billing",
+    [{ kind: "create", command: './scripts/new-worktree.sh "$COGWORK_WORKTREE_PATH" "$COGWORK_BRANCH"' }],
   ],
-};
+]);
 
 interface ProjectsPrototypeState {
   readonly records: Readonly<Record<string, ProjectRecord>>;
@@ -163,7 +171,9 @@ export function useProjectsPrototype() {
     state,
     patch,
     recordOf,
-    patchRecord: (projectId: string, change: Partial<ProjectRecord>) =>
-      patch({ records: { ...state.records, [projectId]: { ...recordOf(projectId), ...change } } }),
+    patchRecord: (projectId: string, change: Partial<ProjectRecord>) => {
+      const record = recordOf(projectId);
+      patch({ records: { ...state.records, [projectId]: { ...record, ...change } } });
+    },
   };
 }

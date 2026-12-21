@@ -13,12 +13,14 @@ import { settingsWords } from "./settings-prototype-words";
 const rowPageOf = (problem: SettingsProblem) =>
   problem.key === null ? undefined : findDefinition(problem.key)?.page;
 
+function fileGroup(problems: ReadonlyArray<SettingsProblem>, fileId: string) {
+  const ofFile = problems.filter((problem) => settingsFileRefId(problem.file) === fileId);
+  return { fileId, file: ofFile[0].file, problems: ofFile };
+}
+
 function groupByFile(problems: ReadonlyArray<SettingsProblem>) {
   const fileIds = [...new Set(problems.map((problem) => settingsFileRefId(problem.file)))];
-  return fileIds.map((fileId) => {
-    const ofFile = problems.filter((problem) => settingsFileRefId(problem.file) === fileId);
-    return { fileId, file: ofFile[0].file, problems: ofFile };
-  });
+  return fileIds.map((fileId) => fileGroup(problems, fileId));
 }
 
 export function OpenSettingsFileButton({ file }: { file: SettingsFileRef }) {

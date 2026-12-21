@@ -15,6 +15,7 @@ import type { ComponentType, ReactNode } from "react";
 import { useSetting, useSettingsPrototype } from "./settings-prototype-context";
 import { settingsFilePath } from "./settings-prototype-data";
 import {
+  isNumberSettingValue,
   settingDefinitions,
   type SettingControl,
   type SettingDefinition,
@@ -87,7 +88,7 @@ function SelectControl({ definition, value, onChange }: ControlProps) {
       items={options}
       value={String(value)}
       onValueChange={(next) => {
-        if (typeof next === "string") onChange(next);
+        if (next !== null) onChange(next);
       }}
     >
       <SelectTrigger size="sm" className={triggerClassName} aria-label={labelOf(definition)}>
@@ -139,7 +140,7 @@ function NumberControl({ definition, value, onChange }: ControlProps) {
   };
   return (
     <div className="flex items-center gap-3">
-      {typeof value === "number" ? (
+      {isNumberSettingValue(value) ? (
         <span className="flex items-center gap-2">
           <Input
             key={value}

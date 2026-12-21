@@ -16,8 +16,7 @@ import type { ReactNode } from "react";
 
 import { noProject } from "../store/layout-prototype";
 import { usePrototype } from "./layout-prototype-context";
-import { type Harness, projects } from "./layout-prototype-data";
-import { harnessGlyph } from "./layout-prototype-sidebar";
+import { type Harness, harnessGlyph, projects } from "./layout-prototype-data";
 import { ProviderGlyphIcon } from "./provider-glyph";
 
 function ComposerCard({ placeholder, children }: { placeholder: string; children: ReactNode }) {

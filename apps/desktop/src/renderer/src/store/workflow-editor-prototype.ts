@@ -57,8 +57,10 @@ export const nextWorkflowId = (records: ReadonlyArray<WorkflowRecord>) => {
   return `workflow-${Math.max(0, ...numbers) + 1}`;
 };
 
+export const workflowRecordsAtStart: ReadonlyArray<WorkflowRecord> = workflowFixtures.map(recordOf);
+
 export const workflowEditorAtoms = {
-  records: Atom.make<ReadonlyArray<WorkflowRecord>>(workflowFixtures.map(recordOf)),
+  records: Atom.make(workflowRecordsAtStart),
   /** The text of each Workflow that has a change with no save, by the id of the Workflow. */
   drafts: Atom.make<Readonly<Record<string, string>>>({}),
   outcomes: Atom.make<Readonly<Record<string, SaveOutcome>>>({}),

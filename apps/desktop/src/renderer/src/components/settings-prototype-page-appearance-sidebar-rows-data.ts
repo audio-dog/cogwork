@@ -89,10 +89,12 @@ export const defaultSidebarRowLayout: SidebarRowLayout = {
 };
 
 const serializeLayout = (layout: SidebarRowLayout) =>
-  JSON.stringify([
-    sidebarRowLines.map((line) => layout.lines[line].map((entry) => `${entry.id}:${entry.form}`)),
+  [
+    ...sidebarRowLines.map((line) =>
+      layout.lines[line].map((entry) => `${entry.id}:${entry.form}`).join(","),
+    ),
     layout.sameHeight,
-  ]);
+  ].join("|");
 
 const defaultSerialized = serializeLayout(defaultSidebarRowLayout);
 
@@ -136,11 +138,12 @@ export function moveSidebarRowToken(
   const found = findSidebarRowToken(layout, key);
   if (!found || !canPlaceSidebarRowItem(found.token.id, targetLine)) return layout;
   const dropsSpacer = found.token.id === "spacer" && targetLine === "hidden";
-  return mapLines(layout, (tokens, line) => {
-    const others = tokens.filter((entry) => entry.key !== key);
-    if (line !== targetLine || dropsSpacer) return others;
-    return [...others.slice(0, targetIndex), found.token, ...others.slice(targetIndex)];
-  });
+  const receivesToken = (line: SidebarRowLine) => line === targetLine && !dropsSpacer;
+  const withoutToken = (tokens: ReadonlyArray<SidebarRowToken>) =>
+    tokens.filter((entry) => entry.key !== key);
+  return mapLines(layout, (tokens, line) =>
+    receivesToken(line) ? withoutToken(tokens).toSpliced(targetIndex, 0, found.token) : withoutToken(tokens),
+  );
 }
 
 export function addSidebarRowSpacer(layout: SidebarRowLayout) {

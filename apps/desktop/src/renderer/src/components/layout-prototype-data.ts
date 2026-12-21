@@ -3,6 +3,8 @@
 
 export type Harness = "claude" | "codex" | "cursor";
 
+export const harnessGlyph = { claude: "claude", codex: "openai", cursor: "cursor" } as const;
+
 /** The status of a thread row, with the names that t3code gives them. */
 export type ThreadActivity = "working" | "waiting" | "approval" | "input" | "failed" | "idle";
 
@@ -439,20 +441,7 @@ export const threads: ReadonlyArray<Thread> = [
 
 export const threadById = (id: string) => threads.find((thread) => thread.id === id) ?? threads[0];
 
-export const needsPerson = (thread: Thread) =>
-  thread.activity === "approval" || thread.activity === "input" || thread.run?.state === "cancelled";
-
 export const chatThreads = threads.filter((thread) => !thread.run);
-export const runThreads = threads.filter((thread) => thread.run);
-/** CM-A3: the sidebar holds the threads in which a person took part. */
-export const runThreadsOfThePerson = runThreads.filter((thread) => thread.run?.personTookPart);
-export const attentionThreads = threads.filter(needsPerson);
-
-export const attentionReason = (thread: Thread) => {
-  if (thread.run?.state === "cancelled") return "Stopped";
-  if (thread.activity === "approval") return "Needs approval";
-  return "Needs input";
-};
 
 export interface TraceStep {
   readonly title: string;

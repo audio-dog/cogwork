@@ -11,11 +11,17 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { RadioGroup, RadioGroupItem } from "@cogwork/ui/components/radio-group";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiCheckLine } from "@remixicon/react";
-import { type ComponentType, createContext, use, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, createContext, use, useId } from "react";
 
 import { SettingsGroup, SettingsRow } from "./settings-prototype-layout";
-import { defaultAccountLabel, newAccount } from "./settings-prototype-page-harnesses-accounts";
+import {
+  defaultAccountLabel,
+  type HarnessAccount,
+  newAccount,
+} from "./settings-prototype-page-harnesses-accounts";
 import { AccentColorPicker } from "./settings-prototype-page-harnesses-color";
 import { type HarnessId, harnessOf, harnesses } from "./settings-prototype-page-harnesses-data";
 import { AccountIcon } from "./settings-prototype-page-harnesses-list";
@@ -329,8 +335,7 @@ function SignInStep({ accountId }: { accountId: string }) {
   const { state } = useHarnessAccounts();
   const { actions } = useAddAccount();
   const account = state.accounts.find((candidate) => candidate.id === accountId);
-  if (!account) return null;
-  return (
+  return account ? (
     <>
       <div className="-mx-4 bg-background/80 px-6 py-5 ring-1 ring-black/5 dark:bg-white/2 dark:ring-white/5">
         <SettingsGroup>
@@ -343,18 +348,27 @@ function SignInStep({ accountId }: { accountId: string }) {
         </Button>
       </DialogFooter>
     </>
-  );
+  ) : null;
 }
+
+const wizardStepAtom = Atom.family((_instance: string) => Atom.make(0));
+const wizardHarnessIdAtom = Atom.family((_instance: string) => Atom.make<HarnessId>("codex"));
+const wizardTypedLabelAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const wizardAccentColorAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const wizardConfigAtom = Atom.family((_instance: string) => Atom.make<HarnessAccount["config"]>({}));
+const wizardApiKeyAtom = Atom.family((_instance: string) => Atom.make(""));
+const wizardCreatedIdAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
 
 function AddAccountWizard() {
   const { state: accountsState, actions: accountsActions } = useHarnessAccounts();
-  const [step, setStep] = useState(0);
-  const [harnessId, setHarnessId] = useState<HarnessId>("codex");
-  const [typedLabel, setLabel] = useState<string | null>(null);
-  const [accentColor, setAccentColor] = useState<string | null>(null);
-  const [config, setConfig] = useState<Readonly<Record<string, string>>>({});
-  const [apiKey, setApiKey] = useState("");
-  const [createdId, setCreatedId] = useState<string | null>(null);
+  const instance = useId();
+  const [step, setStep] = useAtom(wizardStepAtom(instance));
+  const [harnessId, setHarnessId] = useAtom(wizardHarnessIdAtom(instance));
+  const [typedLabel, setLabel] = useAtom(wizardTypedLabelAtom(instance));
+  const [accentColor, setAccentColor] = useAtom(wizardAccentColorAtom(instance));
+  const [config, setConfig] = useAtom(wizardConfigAtom(instance));
+  const [apiKey, setApiKey] = useAtom(wizardApiKeyAtom(instance));
+  const [createdId, setCreatedId] = useAtom(wizardCreatedIdAtom(instance));
   const label = typedLabel ?? defaultAccountLabel(harnessId, accountsState.accounts);
   const close = () => accountsActions.setAddDialogOpen(false);
   const value: AddAccountContextValue = {

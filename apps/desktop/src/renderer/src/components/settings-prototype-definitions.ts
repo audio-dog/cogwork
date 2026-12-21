@@ -1,3 +1,4 @@
+import * as Predicate from "effect/Predicate";
 import type { ComponentType } from "react";
 
 import { aboutDefinitions } from "./settings-prototype-page-about-data";
@@ -101,19 +102,22 @@ export function definitionOf(key: string) {
 
 export const settingRowId = (key: string) => `setting-${key}`;
 
-const kindChecks: Record<SettingControl["kind"], (control: SettingControl, value: unknown) => boolean> = {
-  switch: (_control, value) => typeof value === "boolean",
-  select: (control, value) =>
-    control.kind === "select" && control.options.some((option) => option.value === value),
-  number: (control, value) =>
-    value === null ||
-    (control.kind === "number" &&
-      typeof value === "number" &&
-      Number.isInteger(value) &&
-      value >= control.minimum &&
-      value <= control.maximum),
-  text: (_control, value) => typeof value === "string",
-};
+export const isNumberSettingValue = (value: SettingValue): value is number => Predicate.isNumber(value);
+
+const kindChecks: Record<SettingControl["kind"], (control: SettingControl, value: SettingValue) => boolean> =
+  {
+    switch: (_control, value) => Predicate.isBoolean(value),
+    select: (control, value) =>
+      control.kind === "select" && control.options.some((option) => option.value === value),
+    number: (control, value) =>
+      value === null ||
+      (control.kind === "number" &&
+        isNumberSettingValue(value) &&
+        Number.isInteger(value) &&
+        value >= control.minimum &&
+        value <= control.maximum),
+    text: (_control, value) => Predicate.isString(value),
+  };
 
 const kindExpectations: Record<SettingControl["kind"], (control: SettingControl) => string> = {
   switch: () => "true or false",
@@ -124,7 +128,7 @@ const kindExpectations: Record<SettingControl["kind"], (control: SettingControl)
   text: () => "a text",
 };
 
-export const isValidSettingValue = (definition: SettingDefinition, value: unknown): value is SettingValue =>
+export const isValidSettingValue = (definition: SettingDefinition, value: SettingValue) =>
   kindChecks[definition.control.kind](definition.control, value);
 
 export const expectedSettingValue = (definition: SettingDefinition) =>

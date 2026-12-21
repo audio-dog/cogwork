@@ -3,10 +3,10 @@ import { Button } from "@cogwork/ui/components/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@cogwork/ui/components/collapsible";
 import { cn } from "@cogwork/ui/lib/utils";
 import { RiArrowRightSLine } from "@remixicon/react";
-import { useState } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
-import { SettingsRow, useSettingsSearchTarget } from "./settings-prototype-layout";
+import type { SettingValue } from "./settings-prototype-definitions";
+import { SettingsRow, useFoldOpenedByJump, useSettingsSearchTarget } from "./settings-prototype-layout";
 import {
   cleanupRuleKeys,
   deleteNowTargetId,
@@ -95,14 +95,13 @@ function lastRunDescription(report: CleanupReport | null) {
   return `Last run ${report.finished}. ${report.recovered} recovered.${failedSentence}`;
 }
 
+const isCleanupRuleOn = (value: SettingValue) => value !== null && value !== false;
+
 function useHasCleanupRule() {
   const { meta } = useSettingsPrototype();
   const levels = [null, ...meta.projects.map((project) => project.id)];
   return levels.some((projectId) =>
-    cleanupRuleKeys.some((key) => {
-      const { value } = resolveSetting(meta.files, key, projectId);
-      return value !== null && value !== false;
-    }),
+    cleanupRuleKeys.some((key) => isCleanupRuleOn(resolveSetting(meta.files, key, projectId).value)),
   );
 }
 
@@ -151,16 +150,9 @@ function CleanupResult({ entry }: { entry: CleanupEntry }) {
 }
 
 export function LastRunFold({ report }: { report: CleanupReport | null }) {
-  const { state } = useSettingsPrototype();
   const targetRef = useSettingsSearchTarget<HTMLDivElement>(lastRunTargetId);
-  const [open, setOpen] = useState(false);
-  const [seenJumpTargetId, setSeenJumpTargetId] = useState<string | null>(null);
-  if (seenJumpTargetId !== state.jumpTargetId) {
-    setSeenJumpTargetId(state.jumpTargetId);
-    if (state.jumpTargetId === lastRunTargetId) setOpen(true);
-  }
-  if (report === null) return null;
-  return (
+  const [open, setOpen] = useFoldOpenedByJump([lastRunTargetId]);
+  return report === null ? null : (
     <div id={lastRunTargetId} ref={targetRef} tabIndex={-1} className="outline-none">
       <Collapsible open={open} onOpenChange={setOpen}>
         <div className="flex flex-wrap items-center gap-x-4 px-3 sm:px-4">

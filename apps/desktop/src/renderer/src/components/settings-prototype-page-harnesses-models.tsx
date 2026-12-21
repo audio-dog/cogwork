@@ -4,6 +4,7 @@ import { Input } from "@cogwork/ui/components/input";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import {
   RiAddLine,
   RiArrowDownLine,
@@ -13,7 +14,8 @@ import {
   RiStarFill,
   RiStarLine,
 } from "@remixicon/react";
-import { type ComponentType, type ReactNode, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, type ReactNode, useId } from "react";
 
 import type { CustomModel, HarnessAccount } from "./settings-prototype-page-harnesses-accounts";
 import { harnessOf } from "./settings-prototype-page-harnesses-data";
@@ -69,11 +71,7 @@ function movedOrder(models: ReadonlyArray<ListedModel>, slug: string, direction:
   const from = slugs.indexOf(slug);
   const neighbour = slugs[from + direction];
   if (neighbour === undefined) return slugs;
-  return slugs.map((candidate, index) => {
-    if (index === from) return neighbour;
-    if (index === from + direction) return slug;
-    return candidate;
-  });
+  return slugs.with(from, neighbour).with(from + direction, slug);
 }
 
 const countLabel = (count: number, one: string, other: string) => `${count} ${count === 1 ? one : other}`;
@@ -236,6 +234,8 @@ function ModelRow({
   );
 }
 
+const customModelNameAtom = Atom.family((_instance: string) => Atom.make(""));
+
 function CustomModelNameEditor({
   model,
   onSave,
@@ -245,12 +245,15 @@ function CustomModelNameEditor({
   onSave: (name: string) => void;
   onCancel: () => void;
 }) {
-  const [name, setName] = useState(model.name === model.slug ? "" : model.name);
+  const inputId = useId();
+  useAtomInitialValues([[customModelNameAtom(inputId), model.name === model.slug ? "" : model.name]]);
+  const [name, setName] = useAtom(customModelNameAtom(inputId));
   return (
     <div className="mx-2 my-1 grid gap-2 rounded-lg border p-2">
-      <label className="grid gap-1 text-xs">
+      <label htmlFor={inputId} className="grid gap-1 text-xs">
         Display name
         <Input
+          id={inputId}
           className="h-7"
           value={name}
           placeholder={model.slug}
@@ -288,10 +291,14 @@ const slugErrors: ReadonlyArray<{
   },
 ];
 
+const customSlugInputAtom = Atom.family((_instance: string) => Atom.make(""));
+const customSlugErrorAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 function AddCustomModel({ account, onClose }: { account: HarnessAccount; onClose: () => void }) {
   const { actions } = useHarnessAccounts();
-  const [input, setInput] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const instance = useId();
+  const [input, setInput] = useAtom(customSlugInputAtom(instance));
+  const [error, setError] = useAtom(customSlugErrorAtom(instance));
   const add = () => {
     const slug = input.trim();
     const failure = slugErrors.find((candidate) => candidate.fails(slug, account));
@@ -302,7 +309,10 @@ function AddCustomModel({ account, onClose }: { account: HarnessAccount; onClose
     actions.patch(account.id, { customModels: [...account.customModels, { slug, name: slug }] });
     onClose();
   };
-  const keyHandlers: Readonly<Record<string, () => void>> = { Enter: add, Escape: onClose };
+  const keyHandlers = new Map([
+    ["Enter", add],
+    ["Escape", onClose],
+  ]);
   return (
     <>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -316,7 +326,7 @@ function AddCustomModel({ account, onClose }: { account: HarnessAccount; onClose
             setError(null);
           }}
           onKeyDown={(event) => {
-            const handler = keyHandlers[event.key];
+            const handler = keyHandlers.get(event.key);
             if (!handler) return;
             event.preventDefault();
             event.stopPropagation();
@@ -346,11 +356,16 @@ const groupLabels: Readonly<Record<ModelGroup, string>> = {
   hidden: "Hidden from picker",
 };
 
+const modelFilterAtom = Atom.family((_instance: string) => Atom.make(""));
+const addingCustomModelAtom = Atom.family((_instance: string) => Atom.make(false));
+const editingSlugAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function AccountModels({ account }: { account: HarnessAccount }) {
   const { actions } = useHarnessAccounts();
-  const [filter, setFilter] = useState("");
-  const [isAdding, setAdding] = useState(false);
-  const [editingSlug, setEditingSlug] = useState<string | null>(null);
+  const instance = useId();
+  const [filter, setFilter] = useAtom(modelFilterAtom(instance));
+  const [isAdding, setAdding] = useAtom(addingCustomModelAtom(instance));
+  const [editingSlug, setEditingSlug] = useAtom(editingSlugAtom(instance));
   const models = listedModels(account);
   const builtInSlugs = harnessOf(account.harness).models.map((model) => model.slug);
   const query = filter.trim().toLowerCase();

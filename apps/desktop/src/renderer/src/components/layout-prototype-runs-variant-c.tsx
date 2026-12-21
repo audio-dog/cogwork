@@ -43,13 +43,14 @@ import {
   ThreadMain,
   WorkflowMain,
 } from "./layout-prototype-frame";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { PlacePrototypeBar } from "./layout-prototype-runs-bar";
 import type { RunGroupId } from "./layout-prototype-runs-data";
 import { needsYou, runGroups, runsInGroup } from "./layout-prototype-runs-data";
 import { WorkflowFilterMenu } from "./layout-prototype-runs-list";
 import { useRunFilters } from "./layout-prototype-runs-state";
 import { RunStatusLabel } from "./layout-prototype-runs-strip";
-import { ProjectMonogram, ThreadList } from "./layout-prototype-sidebar";
+import { ThreadList } from "./layout-prototype-sidebar";
 import { ListHeader } from "./layout-prototype-sidebar-header";
 import { useWorkflowEditor } from "./workflow-editor-prototype-context";
 

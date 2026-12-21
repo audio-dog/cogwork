@@ -1,7 +1,9 @@
 // PROTOTYPE — throwaway (#1739).
 import { Button } from "@cogwork/ui/components/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
-import { useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { SettingsPageContainer, SettingsRow } from "./settings-prototype-layout";
 import {
@@ -47,8 +49,10 @@ const cliCommandStates = {
   },
 } as const;
 
+const cliInstalledAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function CliCommandRow() {
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useAtom(cliInstalledAtom(useId()));
   const { description, action } = cliCommandStates[installed ? "installed" : "notInstalled"];
   return (
     <SettingsRow

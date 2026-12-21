@@ -42,7 +42,7 @@ import { ThreadTitle } from "./layout-prototype-chrome";
 import { HomeBody } from "./layout-prototype-composer";
 import { usePrototype } from "./layout-prototype-context";
 import { type BackgroundWorkItem, type Thread, threadById } from "./layout-prototype-data";
-import { ProjectMonogram } from "./layout-prototype-sidebar";
+import { ProjectMonogram } from "./layout-prototype-project-monogram";
 import { OpenThread } from "./layout-prototype-timeline";
 
 // ---------------------------------------------------------------------------------------------

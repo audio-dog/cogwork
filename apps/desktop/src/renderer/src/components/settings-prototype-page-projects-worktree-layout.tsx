@@ -11,7 +11,9 @@ import {
 } from "@cogwork/ui/components/alert-dialog";
 import { Badge } from "@cogwork/ui/components/badge";
 import { Button } from "@cogwork/ui/components/button";
-import { useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import type { PrototypeProject } from "./settings-prototype-data";
 import { SettingsRow } from "./settings-prototype-layout";
@@ -130,27 +132,31 @@ function ApprovalPrompt({
   );
 }
 
-export function ProjectWorktreeLayoutSection({ project }: { project: PrototypeProject }) {
-  const prototype = useProjectsPrototype();
-  const [showsLoadError, setShowsLoadError] = useState(false);
-  const [showsPrompt, setShowsPrompt] = useState(false);
-  const commands = layoutCommandsByProject[project.id] ?? [];
-  if (commands.length === 0) return null;
+const showsLoadErrorAtom = Atom.family((_instance: string) => Atom.make(false));
+const showsPromptAtom = Atom.family((_instance: string) => Atom.make(false));
 
+function WorktreeLayoutCommands({
+  project,
+  commands,
+}: {
+  project: PrototypeProject;
+  commands: ReadonlyArray<LayoutCommand>;
+}) {
+  const prototype = useProjectsPrototype();
+  const instance = useId();
+  const [showsLoadError, setShowsLoadError] = useAtom(showsLoadErrorAtom(instance));
+  const [showsPrompt, setShowsPrompt] = useAtom(showsPromptAtom(instance));
   const approvedText = prototype.state.approvedCommandText;
   const isApproved = (command: LayoutCommand) =>
     approvedText[approvalKey(project.id, command.kind)] === command.command;
   const approve = (approvals: ReadonlyArray<LayoutCommand>, approved: boolean) =>
     prototype.patch({
-      approvedCommandText: {
-        ...approvedText,
-        ...Object.fromEntries(
-          approvals.map((command) => [
-            approvalKey(project.id, command.kind),
-            approved ? command.command : "",
-          ]),
+      approvedCommandText: Object.fromEntries([
+        ...Object.entries(approvedText),
+        ...approvals.map(
+          (command) => [approvalKey(project.id, command.kind), approved ? command.command : ""] as const,
         ),
-      },
+      ]),
     });
   const unapproved = commands.filter((command) => !isApproved(command));
   const promptCommands = unapproved.length > 0 ? unapproved : commands;
@@ -204,4 +210,9 @@ export function ProjectWorktreeLayoutSection({ project }: { project: PrototypePr
       ) : null}
     </SettingsLayoutSection>
   );
+}
+
+export function ProjectWorktreeLayoutSection({ project }: { project: PrototypeProject }) {
+  const commands = layoutCommandsByProject.get(project.id) ?? [];
+  return commands.length === 0 ? null : <WorktreeLayoutCommands project={project} commands={commands} />;
 }

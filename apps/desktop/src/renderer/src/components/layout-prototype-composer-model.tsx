@@ -25,8 +25,7 @@ import type { ReactNode } from "react";
 import type { Effort, PermissionMode } from "../store/layout-prototype-chat";
 import { useModelSettings } from "./layout-prototype-composer-model-context";
 import { useComposerUi } from "./layout-prototype-composer-ui";
-import type { Harness } from "./layout-prototype-data";
-import { harnessGlyph } from "./layout-prototype-sidebar";
+import { type Harness, harnessGlyph } from "./layout-prototype-data";
 import { ProviderGlyphIcon } from "./provider-glyph";
 
 interface EffortLevel {

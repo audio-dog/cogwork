@@ -1,4 +1,7 @@
 // PROTOTYPE — throwaway (#1739).
+import * as Option from "effect/Option";
+import * as Schema from "effect/Schema";
+
 import {
   definitionOf,
   expectedSettingValue,
@@ -14,7 +17,7 @@ export interface SettingsFileParseError {
 }
 
 export interface SettingsFile {
-  readonly entries: Readonly<Record<string, unknown>>;
+  readonly entries: Readonly<Record<string, SettingValue>>;
   readonly parseError: SettingsFileParseError | null;
 }
 
@@ -81,9 +84,15 @@ const fileCanHold: Record<SettingsFileRef["kind"], (definition: SettingDefinitio
 
 interface EntryCheck {
   readonly kind: SettingsProblemKind;
-  readonly fails: (ref: SettingsFileRef, definition: SettingDefinition | undefined, raw: unknown) => boolean;
-  readonly message: (definition: SettingDefinition | undefined, raw: unknown) => string;
+  readonly fails: (
+    ref: SettingsFileRef,
+    definition: SettingDefinition | undefined,
+    raw: SettingValue,
+  ) => boolean;
+  readonly message: (definition: SettingDefinition | undefined, raw: SettingValue) => string;
 }
+
+const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
 const entryChecks: ReadonlyArray<EntryCheck> = [
   {
@@ -100,12 +109,27 @@ const entryChecks: ReadonlyArray<EntryCheck> = [
     kind: "value",
     fails: (_ref, definition, raw) => definition !== undefined && !isValidSettingValue(definition, raw),
     message: (definition, raw) =>
-      `${JSON.stringify(raw)} is not valid. Expected ${definition ? expectedSettingValue(definition) : ""}. The value is ignored.`,
+      `${Option.getOrElse(encodeJson(raw), () => "")} is not valid. Expected ${definition ? expectedSettingValue(definition) : ""}. The value is ignored.`,
   },
 ];
 
-const failedEntryCheck = (ref: SettingsFileRef, key: string, raw: unknown) =>
+const failedEntryCheck = (ref: SettingsFileRef, key: string, raw: SettingValue) =>
   entryChecks.find((check) => check.fails(ref, findDefinition(key), raw));
+
+function entryProblems(ref: SettingsFileRef, key: string, raw: SettingValue) {
+  const check = failedEntryCheck(ref, key, raw);
+  if (!check) return [];
+  return [
+    {
+      id: `${settingsFileRefId(ref)}:${key}`,
+      file: ref,
+      kind: check.kind,
+      key,
+      line: null,
+      message: check.message(findDefinition(key), raw),
+    } satisfies SettingsProblem,
+  ];
+}
 
 export function fileProblems(files: SettingsFiles, ref: SettingsFileRef): ReadonlyArray<SettingsProblem> {
   const file = readSettingsFile(files, ref);
@@ -123,21 +147,10 @@ export function fileProblems(files: SettingsFiles, ref: SettingsFileRef): Readon
         },
       ]
     : [];
-  const entryProblems = Object.entries(file.entries).flatMap(([key, raw]) => {
-    const check = failedEntryCheck(ref, key, raw);
-    if (!check) return [];
-    return [
-      {
-        id: `${fileId}:${key}`,
-        file: ref,
-        kind: check.kind,
-        key,
-        line: null,
-        message: check.message(findDefinition(key), raw),
-      } satisfies SettingsProblem,
-    ];
-  });
-  return [...parseProblems, ...entryProblems];
+  return [
+    ...parseProblems,
+    ...Object.entries(file.entries).flatMap(([key, raw]) => entryProblems(ref, key, raw)),
+  ];
 }
 
 export const levelFileRefs = (projectId: string | null): ReadonlyArray<SettingsFileRef> =>
@@ -154,7 +167,7 @@ function fileLayer(files: SettingsFiles, ref: SettingsFileRef, definition: Setti
   return {
     source: ref.kind,
     set,
-    value: set && isValidSettingValue(definition, raw) ? raw : definition.default,
+    value: set ? raw : definition.default,
   };
 }
 

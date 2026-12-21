@@ -100,6 +100,21 @@ export function buildKeybindingRows(
     defaultBindings.find((entry) => entry.command === command && isRemoved(entry)) ??
     defaultBindings.find((entry) => entry.command === command);
 
+  const personRowOf = ({ binding, ruleIndex }: (typeof person)[number]): KeybindingRow => {
+    const removedDefault = removedDefaultOf(binding);
+    const ownDefault = removedDefault ?? defaultOfCommand(binding.command);
+    return {
+      ...binding,
+      id: rowId(binding),
+      source: sourceOfPersonRule(binding.command),
+      isUnassigned: removedDefault !== undefined,
+      defaultKey: ownDefault?.key ?? null,
+      defaultWhen: ownDefault?.when ?? "",
+      chord: keybindingChordOf(binding.key),
+      ruleIndex,
+    };
+  };
+
   const defaultRows = defaultBindings
     .filter((entry) => !isRemoved(entry))
     .map((entry): KeybindingRow => ({
@@ -112,22 +127,8 @@ export function buildKeybindingRows(
       chord: keybindingChordOf(entry.key),
       ruleIndex: null,
     }));
-  const personRows = person
-    .filter((entry) => !removals.includes(entry) || !isReplaced(entry))
-    .map(({ binding, ruleIndex }): KeybindingRow => {
-      const removedDefault = removedDefaultOf(binding);
-      const ownDefault = removedDefault ?? defaultOfCommand(binding.command);
-      return {
-        ...binding,
-        id: rowId(binding),
-        source: sourceOfPersonRule(binding.command),
-        isUnassigned: removedDefault !== undefined,
-        defaultKey: ownDefault?.key ?? null,
-        defaultWhen: ownDefault?.when ?? "",
-        chord: keybindingChordOf(binding.key),
-        ruleIndex,
-      };
-    });
+  const isReplacedRemoval = (entry: (typeof person)[number]) => removals.includes(entry) && isReplaced(entry);
+  const personRows = person.flatMap((entry) => (isReplacedRemoval(entry) ? [] : [personRowOf(entry)]));
   const rowsById = new Map([...defaultRows, ...personRows].map((row) => [row.id, row]));
   return [...rowsById.values()].toSorted(
     (left, right) =>
@@ -135,11 +136,11 @@ export function buildKeybindingRows(
   );
 }
 
-const ruleOf = (command: string, key: string, when: string): KeybindingRule => ({
-  key: canonicalKey(key),
-  command,
-  ...(when.trim().length > 0 ? { when: when.trim() } : {}),
-});
+const ruleOf = (command: string, key: string, when: string): KeybindingRule => {
+  const rule = { key: canonicalKey(key), command };
+  const condition = when.trim();
+  return condition.length > 0 ? { ...rule, when: condition } : rule;
+};
 
 function withoutRulesEqualToDefaults(rules: ReadonlyArray<KeybindingRule>): ReadonlyArray<KeybindingRule> {
   const bindings = rules.map(bindingOf);
@@ -151,10 +152,7 @@ function withoutRulesEqualToDefaults(rules: ReadonlyArray<KeybindingRule>): Read
     const restores = defaultBindings.some((entry) => isSameBinding(entry, binding));
     return restores || (removedDefault !== undefined && restoredDefaults.includes(removedDefault));
   };
-  return rules.filter((_rule, index) => {
-    const binding = bindings[index];
-    return binding !== undefined && !isObsolete(binding);
-  });
+  return rules.filter((rule) => !isObsolete(bindingOf(rule)));
 }
 
 export const addKeybindingRule = (
@@ -218,15 +216,14 @@ export function keybindingConflictLabels(
 ): ReadonlyArray<string> {
   const chord = keybindingChordOf(input.key);
   if (!chord) return [];
-  const labels = rows
-    .filter(
-      (candidate) =>
-        candidate.id !== input.rowId &&
-        candidate.chord !== null &&
-        areHotkeysEqual(candidate.chord, chord) &&
-        conflictsWithWhen(candidate.when, input.when),
-    )
-    .map((candidate) => commandLabel(candidate.command));
+  const conflictsWith = (candidate: KeybindingRow) =>
+    candidate.id !== input.rowId &&
+    candidate.chord !== null &&
+    areHotkeysEqual(candidate.chord, chord) &&
+    conflictsWithWhen(candidate.when, input.when);
+  const labels = rows.flatMap((candidate) =>
+    conflictsWith(candidate) ? [commandLabel(candidate.command)] : [],
+  );
   return [...new Set(labels)].toSorted();
 }
 

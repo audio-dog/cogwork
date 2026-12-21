@@ -5,6 +5,9 @@
 
 import type { Thread } from "./layout-prototype-data";
 
+/** G5, CO-06: the composer takes a thread as context when a row is dropped on it. */
+export const threadDragType = "application/x-cogwork-thread";
+
 export type ThreadAction =
   | { readonly kind: "pin" }
   | { readonly kind: "unpin" }

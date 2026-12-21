@@ -36,7 +36,7 @@ export function HintedText({
 }) {
   return (
     <Tooltip>
-      <TooltipTrigger render={<span tabIndex={focusable ? 0 : undefined} className={className} />}>
+      <TooltipTrigger tabIndex={focusable ? 0 : undefined} render={<span className={className} />}>
         {children}
       </TooltipTrigger>
       <TooltipContent side="top" className="whitespace-pre-line">
@@ -91,10 +91,9 @@ export function EditControl({
   return (
     <Tooltip>
       <TooltipTrigger
+        tabIndex={0}
         render={
-          <span
-            tabIndex={0}
-            role="group"
+          <fieldset
             aria-disabled="true"
             aria-label={disabledReason}
             className="inline-flex rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"

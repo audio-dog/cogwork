@@ -1,5 +1,7 @@
 // PROTOTYPE — throwaway (#1739).
-import { createContext, type ReactNode, use, useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { createContext, type ReactNode, use, useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { findDefinition } from "./settings-prototype-definitions";
@@ -79,12 +81,19 @@ const signedIn = (account: HarnessAccount): HarnessAccount => ({
   signInExpiresOn: signInExpiryAfterSignIn[account.harness],
 });
 
+const accountsAtom = Atom.family((_instance: string) => Atom.make(sortedAccounts(fixtureAccounts)));
+const selectedIdAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const addDialogOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const lastCheckedAtom = Atom.family((_instance: string) => Atom.make("2m ago"));
+const confirmationAtom = Atom.family((_instance: string) => Atom.make<AccountConfirmation | null>(null));
+
 export function HarnessAccountsProvider({ children }: { children: ReactNode }) {
-  const [accounts, setAccounts] = useState(() => sortedAccounts(fixtureAccounts));
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [isAddDialogOpen, setAddDialogOpen] = useState(false);
-  const [lastChecked, setLastChecked] = useState("2m ago");
-  const [confirmation, setConfirmation] = useState<AccountConfirmation | null>(null);
+  const instance = useId();
+  const [accounts, setAccounts] = useAtom(accountsAtom(instance));
+  const [selectedId, setSelectedId] = useAtom(selectedIdAtom(instance));
+  const [isAddDialogOpen, setAddDialogOpen] = useAtom(addDialogOpenAtom(instance));
+  const [lastChecked, setLastChecked] = useAtom(lastCheckedAtom(instance));
+  const [confirmation, setConfirmation] = useAtom(confirmationAtom(instance));
 
   const change = (accountId: string, next: (account: HarnessAccount) => HarnessAccount) =>
     setAccounts((current) => current.map((account) => (account.id === accountId ? next(account) : account)));

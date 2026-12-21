@@ -12,8 +12,11 @@ import {
 import { Input } from "@cogwork/ui/components/input";
 import { Textarea } from "@cogwork/ui/components/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@cogwork/ui/components/toggle-group";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiCloseLine } from "@remixicon/react";
-import { type ReactNode, useId, useState } from "react";
+import * as SecureRandom from "effect/crypto/SecureRandom";
+import * as Atom from "effect/reactivity/Atom";
+import { type ReactNode, useId } from "react";
 
 import {
   draftOf,
@@ -38,6 +41,7 @@ export type McpDialogMode =
 export interface McpDialogSession {
   readonly id: string;
   readonly mode: McpDialogMode;
+  readonly initialDraft: McpServerDraft;
 }
 
 const everyAgentGetsIt = "Every agent gets it.";
@@ -61,6 +65,15 @@ function subjectOf(mode: McpDialogMode) {
   if (mode.kind === "add") return { name: "", transport: undefined };
   if (mode.kind === "edit") return { name: mode.server.name, transport: mode.server.transport };
   return { name: mode.name, transport: mode.server.transport };
+}
+
+export function newMcpDialogSession(mode: McpDialogMode) {
+  const subject = subjectOf(mode);
+  return {
+    id: SecureRandom.uuidV4Unsafe(),
+    mode,
+    initialDraft: draftOf(subject.name, subject.transport),
+  };
 }
 
 function ProblemText({ problem }: { problem: McpDraftProblem }) {
@@ -125,6 +138,7 @@ function VariableRow({
 }) {
   const words = variableWords[kind];
   const saved = keepsSavedValue(variable);
+  const secretId = useId();
   return (
     <div className="grid gap-1">
       <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap">
@@ -149,8 +163,9 @@ function VariableRow({
           aria-invalid={problem?.reason === "value"}
           onChange={(event) => onChange({ value: event.target.value })}
         />
-        <label className="flex shrink-0 items-center gap-2 text-sm">
+        <label htmlFor={secretId} className="flex shrink-0 items-center gap-2 text-sm">
           <Checkbox
+            id={secretId}
             checked={variable.sensitive}
             disabled={saved}
             onCheckedChange={(checked) => onChange({ sensitive: checked })}
@@ -308,13 +323,18 @@ function AddressFields({
   );
 }
 
+const editedDraftAtom = Atom.family((_instance: string) => Atom.make<McpServerDraft | undefined>(undefined));
+const attemptedAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function McpServerForm({
   mode,
+  initialDraft,
   names,
   onClose,
   onSave,
 }: {
   mode: McpDialogMode;
+  initialDraft: McpServerDraft;
   names: ReadonlySet<string>;
   onClose: () => void;
   onSave: (server: McpServer) => void;
@@ -322,12 +342,14 @@ function McpServerForm({
   const formId = useId();
   const words = modeWords[mode.kind];
   const subject = subjectOf(mode);
-  const [draft, setDraft] = useState(() => draftOf(subject.name, subject.transport));
-  const [attempted, setAttempted] = useState(false);
+  const [editedDraft, setDraft] = useAtom(editedDraftAtom(formId));
+  const [attempted, setAttempted] = useAtom(attemptedAtom(formId));
+  const draft = editedDraft ?? initialDraft;
   const editedName = mode.kind === "edit" ? mode.server.name : null;
   const taken = new Set([...names].filter((name) => name !== editedName));
   const problem = attempted ? draftProblem(draft, taken) : undefined;
-  const update = (patch: Partial<McpServerDraft>) => setDraft((current) => ({ ...current, ...patch }));
+  const update = (patch: Partial<McpServerDraft>) =>
+    setDraft((current) => ({ ...(current ?? initialDraft), ...patch }));
   const updateVariable = (id: string, patch: Partial<McpVariableDraft>) =>
     update({
       variables: draft.variables.map((variable) =>
@@ -459,6 +481,7 @@ export function McpServerDialog({
           <McpServerForm
             key={session.id}
             mode={session.mode}
+            initialDraft={session.initialDraft}
             names={names}
             onClose={onClose}
             onSave={onSave}

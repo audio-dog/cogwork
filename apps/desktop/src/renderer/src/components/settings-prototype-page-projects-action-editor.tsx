@@ -24,6 +24,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/
 import { Switch } from "@cogwork/ui/components/switch";
 import { Textarea } from "@cogwork/ui/components/textarea";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import {
   RiBugLine,
   RiFlaskLine,
@@ -32,7 +33,8 @@ import {
   RiPlayLine,
   RiToolsLine,
 } from "@remixicon/react";
-import { type ComponentType, type FormEvent, type KeyboardEvent, useId, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, type FormEvent, type KeyboardEvent, type RefObject, useId, useRef } from "react";
 
 import type { ActionIcon, ActionInput } from "./settings-prototype-page-projects-state";
 
@@ -81,29 +83,35 @@ const validations: ReadonlyArray<{
 const switchRowClass =
   "flex items-center justify-between gap-3 rounded-md border border-border/70 px-3 py-2 text-sm dark:border-transparent dark:bg-white/[0.035]";
 
+const draftAtom = Atom.family((_instance: string) => Atom.make<ActionInput | undefined>(undefined));
+const iconPickerOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+const validationErrorAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+const confirmsDeleteAtom = Atom.family((_instance: string) => Atom.make(false));
+
 function ActionEditorForm({
   request,
+  nameInputRef,
   onSubmit,
   onRequestDelete,
   onClose,
 }: {
   request: ActionEditorRequest;
+  nameInputRef: RefObject<HTMLInputElement | null>;
   onSubmit: (actionId: string | null, input: ActionInput) => void;
   onRequestDelete: () => void;
   onClose: () => void;
 }) {
   const formId = useId();
   const isEditing = request.actionId !== null;
-  const [draft, setDraft] = useState(request.initial);
-  const [iconPickerOpen, setIconPickerOpen] = useState(false);
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const [editedDraft, setDraft] = useAtom(draftAtom(formId));
+  const draft = editedDraft ?? request.initial;
+  const [iconPickerOpen, setIconPickerOpen] = useAtom(iconPickerOpenAtom(formId));
+  const [validationError, setValidationError] = useAtom(validationErrorAtom(formId));
   const change = (next: Partial<ActionInput>) => setDraft({ ...draft, ...next });
 
   const captureKeybinding = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Tab") return;
-    const heldModifiers = keyModifiers
-      .filter((modifier) => modifier.held(event))
-      .map((modifier) => modifier.label);
+    const heldModifiers = keyModifiers.flatMap((modifier) => (modifier.held(event) ? [modifier.label] : []));
     if (event.key === "Escape" && heldModifiers.length === 0) return;
     event.preventDefault();
     event.stopPropagation();
@@ -179,7 +187,7 @@ function ActionEditorForm({
             </Popover>
             <Input
               id="script-name"
-              autoFocus
+              ref={nameInputRef}
               placeholder="Test"
               value={draft.name}
               onChange={(event) => change({ name: event.target.value })}
@@ -221,31 +229,38 @@ function ActionEditorForm({
             Open this URL in your browser when this action runs.
           </p>
         </div>
-        <label className={switchRowClass}>
+        <label htmlFor="script-run-on-worktree-create" className={switchRowClass}>
           <span>Run automatically on worktree creation</span>
           <Switch
+            id="script-run-on-worktree-create"
             checked={draft.runOnWorktreeCreate}
             onCheckedChange={(checked) => change({ runOnWorktreeCreate: checked })}
           />
         </label>
-        <label className={cn(switchRowClass, !draft.runOnWorktreeCreate && "opacity-60")}>
+        <label
+          htmlFor="script-wait-for-setup"
+          className={cn(switchRowClass, !draft.runOnWorktreeCreate && "opacity-60")}
+        >
           <span>Wait for it to finish before the agent starts</span>
           <Switch
+            id="script-wait-for-setup"
             checked={draft.waitForSetup}
             disabled={!draft.runOnWorktreeCreate}
             onCheckedChange={(checked) => change({ waitForSetup: checked })}
           />
         </label>
-        <label className={switchRowClass}>
+        <label htmlFor="script-run-on-settle" className={switchRowClass}>
           <span>Run in the thread's worktree when the thread settles</span>
           <Switch
+            id="script-run-on-settle"
             checked={draft.runOnSettle}
             onCheckedChange={(checked) => change({ runOnSettle: checked })}
           />
         </label>
-        <label className={switchRowClass}>
+        <label htmlFor="script-stop-on-settle" className={switchRowClass}>
           <span>Stop this action when the thread settles</span>
           <Switch
+            id="script-stop-on-settle"
             checked={draft.stopOnSettle}
             onCheckedChange={(checked) => change({ stopOnSettle: checked })}
           />
@@ -280,7 +295,8 @@ export function ActionEditorDialog({
   onDelete: (actionId: string) => void;
   onClose: () => void;
 }) {
-  const [confirmsDelete, setConfirmsDelete] = useState(false);
+  const [confirmsDelete, setConfirmsDelete] = useAtom(confirmsDeleteAtom(useId()));
+  const nameInputRef = useRef<HTMLInputElement>(null);
   const close = () => {
     setConfirmsDelete(false);
     onClose();
@@ -293,10 +309,14 @@ export function ActionEditorDialog({
           if (!open && !confirmsDelete) close();
         }}
       >
-        <DialogContent className="max-h-[calc(100dvh-4rem)] overflow-y-auto sm:max-w-lg">
+        <DialogContent
+          initialFocus={nameInputRef}
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto sm:max-w-lg"
+        >
           {request ? (
             <ActionEditorForm
               request={request}
+              nameInputRef={nameInputRef}
               onSubmit={onSubmit}
               onRequestDelete={() => setConfirmsDelete(true)}
               onClose={close}

@@ -79,8 +79,8 @@ const permissionModes: ReadonlyArray<SettingOption> = [
   },
 ];
 
-export const machineDescriptions: Readonly<Record<string, (value: string) => string>> = {
-  "threads.defaultModel": (value) =>
+export const machineDescriptions = {
+  "threads.defaultModel": (value: string) =>
     value === "automatic"
       ? "Default model for new threads, selected automatically. Projects can override it."
       : "Default model for new threads. Projects can override it.",

@@ -114,7 +114,7 @@ function badEntriesProblem(
   id: string,
   label: string,
   ref: SettingsFileRef,
-  entries: Readonly<Record<string, unknown>>,
+  entries: SettingsFile["entries"],
 ): FixtureProblem {
   const keys = Object.keys(entries);
   const isOn = (files: SettingsFiles) =>

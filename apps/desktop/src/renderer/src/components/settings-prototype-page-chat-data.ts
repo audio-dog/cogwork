@@ -15,11 +15,16 @@ const machineOnly = { projectCanOverride: false, page: "chat" } as const;
 
 const followUpLead = "Queue follow-ups while the agent runs or steer the current run.";
 
-export const followUpDescriptionBySendShortcut: Readonly<Record<string, string>> = {
-  enter: `${followUpLead} Press ${modifierLabel} + Enter to do the opposite for one message.`,
-  "mod-enter-multiline": `${followUpLead} Press ${modifierLabel} + Enter for single-line prompts or ${modifierLabel} + Shift + Enter for multiline prompts to do the opposite for one message.`,
-  "mod-enter": `${followUpLead} Press ${modifierLabel} + Shift + Enter to do the opposite for one message.`,
-};
+const followUpDescriptionForEnter = `${followUpLead} Press ${modifierLabel} + Enter to do the opposite for one message.`;
+
+export const followUpDescriptionBySendShortcut = new Map([
+  ["enter", followUpDescriptionForEnter],
+  [
+    "mod-enter-multiline",
+    `${followUpLead} Press ${modifierLabel} + Enter for single-line prompts or ${modifierLabel} + Shift + Enter for multiline prompts to do the opposite for one message.`,
+  ],
+  ["mod-enter", `${followUpLead} Press ${modifierLabel} + Shift + Enter to do the opposite for one message.`],
+]);
 
 const sideThreadLead = "Where a click opens a subagent or a side chat.";
 
@@ -67,7 +72,7 @@ export const chatDefinitions: ReadonlyArray<SettingDefinition> = [
     key: "followUps.behavior",
     section: "follow-ups",
     title: "Follow-up behavior",
-    description: followUpDescriptionBySendShortcut.enter ?? "",
+    description: followUpDescriptionForEnter,
     control: {
       kind: "select",
       triggerClassName: "w-auto min-w-0",

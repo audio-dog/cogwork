@@ -172,6 +172,7 @@ const sortRank = (facts: ServerFacts) => sortRanks[mcpServerNote(facts)?.kind ??
 
 export function groupMcpServers(servers: ReadonlyArray<ServerFacts>) {
   const groups = groupOrder
+    .values()
     .map((group) => ({
       group,
       servers: servers
@@ -181,7 +182,8 @@ export function groupMcpServers(servers: ReadonlyArray<ServerFacts>) {
             sortRank(left) - sortRank(right) || left.server.name.localeCompare(right.server.name),
         ),
     }))
-    .filter((entry) => entry.servers.length > 0);
+    .filter((entry) => entry.servers.length > 0)
+    .toArray();
   const showGroupHeaders = groups.length > 1 || groups[0]?.group === "needs-sign-in";
   return { groups, showGroupHeaders };
 }

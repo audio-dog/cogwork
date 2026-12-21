@@ -20,11 +20,13 @@ import {
 } from "@cogwork/ui/components/select";
 import { Slider } from "@cogwork/ui/components/slider";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowDownSLine } from "@remixicon/react";
-import { type CSSProperties, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { useSetting } from "./settings-prototype-context";
-import { formatSettingValue, settingRowId } from "./settings-prototype-definitions";
+import { formatSettingValue, type SettingOption, settingRowId } from "./settings-prototype-definitions";
 import { AdvancedSettings, SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { threadDetailsTargetId } from "./settings-prototype-page-appearance-data";
 import { SidebarThreadRowsRow } from "./settings-prototype-page-appearance-sidebar-rows";
@@ -44,10 +46,9 @@ function SliderControl({
 }) {
   const setting = useSetting(settingKey);
   const control = setting.definition.control;
-  if (control.kind !== "number") return null;
   const value = Number(setting.value);
   const inputId = `${settingRowId(settingKey)}-slider`;
-  return (
+  return control.kind === "number" ? (
     <div className="flex w-full items-center gap-3">
       <output
         className={cn(
@@ -70,7 +71,7 @@ function SliderControl({
         value={[value]}
       />
     </div>
-  );
+  ) : null;
 }
 
 function PercentSliderRow({ settingKey }: { settingKey: string }) {
@@ -89,13 +90,14 @@ function PercentSliderRow({ settingKey }: { settingKey: string }) {
 function DefaultMarkedSelect({ settingKey }: { settingKey: string }) {
   const setting = useSetting(settingKey);
   const control = setting.definition.control;
-  if (control.kind !== "select") return null;
-  return (
+  const defaultMarkedLabel = (option: SettingOption) =>
+    option.value === setting.definition.default ? `${option.label} (default)` : option.label;
+  return control.kind === "select" ? (
     <div className="w-full sm:w-40">
       <Select
         value={String(setting.value)}
         onValueChange={(next) => {
-          if (typeof next === "string") setting.set(next);
+          if (next !== null) setting.set(next);
         }}
       >
         <SelectTrigger size="sm" className="w-full min-w-0" aria-label={setting.definition.title}>
@@ -105,22 +107,24 @@ function DefaultMarkedSelect({ settingKey }: { settingKey: string }) {
           <SelectGroup>
             {control.options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
-                {option.value === setting.definition.default ? `${option.label} (default)` : option.label}
+                {defaultMarkedLabel(option)}
               </SelectItem>
             ))}
           </SelectGroup>
         </SelectContent>
       </Select>
     </div>
-  );
+  ) : null;
 }
 
 function DefaultMarkedSelectRow({ settingKey }: { settingKey: string }) {
   return <SettingRow settingKey={settingKey} control={<DefaultMarkedSelect settingKey={settingKey} />} />;
 }
 
+const panelsOpenAtom = Atom.family((_instance: string) => Atom.make(true));
+
 function PanelAnimationsPreview({ durationMs }: { durationMs: number }) {
-  const [panelsOpen, setPanelsOpen] = useState(true);
+  const [panelsOpen, setPanelsOpen] = useAtom(panelsOpenAtom(useId()));
   const transitionClass =
     "transition-[width,height,border-width] duration-(--preview-duration) ease-out motion-reduce:transition-none";
   return (
@@ -129,7 +133,7 @@ function PanelAnimationsPreview({ durationMs }: { durationMs: number }) {
       aria-label="Replay panel animation preview"
       className="flex h-10 w-full cursor-pointer overflow-hidden rounded-lg border border-border bg-background p-1 shadow-xs/5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       onClick={() => setPanelsOpen(!panelsOpen)}
-      style={{ "--preview-duration": `${durationMs}ms` } as CSSProperties}
+      style={{ "--preview-duration": `${durationMs}ms` }}
     >
       <span
         aria-hidden
@@ -201,8 +205,14 @@ const threadDetailsItems = [
   { id: "context", label: "Context window", defaultVisible: false },
 ] as const;
 
+type ThreadDetailsItemId = (typeof threadDetailsItems)[number]["id"];
+
+const changedThreadDetailsAtom = Atom.family((_instance: string) =>
+  Atom.make<Readonly<Partial<Record<ThreadDetailsItemId, boolean>>>>({}),
+);
+
 function ThreadDetailsItemsRow() {
-  const [changed, setChanged] = useState<Readonly<Record<string, boolean>>>({});
+  const [changed, setChanged] = useAtom(changedThreadDetailsAtom(useId()));
   const isVisible = (item: (typeof threadDetailsItems)[number]) => changed[item.id] ?? item.defaultVisible;
   const enabled = threadDetailsItems.filter(isVisible).length;
   const isDefault = threadDetailsItems.every((item) => isVisible(item) === item.defaultVisible);

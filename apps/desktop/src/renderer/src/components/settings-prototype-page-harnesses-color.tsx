@@ -2,8 +2,10 @@
 import { Button } from "@cogwork/ui/components/button";
 import { Input } from "@cogwork/ui/components/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/popover";
+import { useAtom, useAtomInitialValues } from "@effect/atom-react";
 import { RiAddLine, RiCloseLine } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 const fallbackAccentColor = "#3b82f6";
 const hexPattern = /^#[\da-f]{6}$/i;
@@ -24,6 +26,9 @@ function hueToHex(hue: number) {
   return `#${channelHex(channel(0))}${channelHex(channel(8))}${channelHex(channel(4))}`;
 }
 
+const hueAtom = Atom.family((_instance: string) => Atom.make(217));
+const draftColorAtom = Atom.family((_instance: string) => Atom.make(fallbackAccentColor));
+
 export function AccentColorPicker({
   displayName,
   value,
@@ -33,8 +38,10 @@ export function AccentColorPicker({
   value: string | null;
   onCommit: (value: string | null) => void;
 }) {
-  const [hue, setHue] = useState(217);
-  const [draft, setDraft] = useState(value ?? fallbackAccentColor);
+  const instance = useId();
+  useAtomInitialValues([[draftColorAtom(instance), value ?? fallbackAccentColor]]);
+  const [hue, setHue] = useAtom(hueAtom(instance));
+  const [draft, setDraft] = useAtom(draftColorAtom(instance));
   const preview = (color: string) => {
     setDraft(color);
     if (value !== null && hexPattern.test(color)) onCommit(color);

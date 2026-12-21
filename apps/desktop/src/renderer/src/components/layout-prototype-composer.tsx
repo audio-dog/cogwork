@@ -35,7 +35,7 @@ import {
 import { queuedText, useComposerUi } from "./layout-prototype-composer-ui";
 import { usePrototype } from "./layout-prototype-context";
 import { threadById } from "./layout-prototype-data";
-import { threadDragType } from "./layout-prototype-sidebar";
+import { threadDragType } from "./layout-prototype-thread-actions";
 
 /** The width of the chat lane of t3code: `--chat-content-max-width` in a lane with a 3rem inset. */
 export const chatLane = "w-full px-12";

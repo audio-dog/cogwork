@@ -25,11 +25,13 @@ export interface UndoRecord {
   readonly threads: ReadonlyArray<Thread>;
 }
 
+export const firstThreadId = "t-layout";
+
 export const layoutPrototypeAtoms = {
   /** The home screen: no thread is open, and the composer starts a new thread. */
   home: Atom.make(true),
   draftProject: Atom.make("cogwork"),
-  threadId: Atom.make("t-layout"),
+  threadId: Atom.make(firstThreadId),
   panelOpen: Atom.make(false),
   panelTab: Atom.make<PanelTab>("diff"),
   detailsOpen: Atom.make(false),

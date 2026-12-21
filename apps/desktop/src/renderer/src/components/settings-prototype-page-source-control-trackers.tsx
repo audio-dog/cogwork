@@ -11,10 +11,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@cogwork/ui/components/select";
+import { useAtom } from "@effect/atom-react";
 import { RiCloseLine } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
+import type { PrototypeProject } from "./settings-prototype-data";
 import { SettingsRow } from "./settings-prototype-layout";
 import { DiscoveryRow, ExternalInlineLink } from "./settings-prototype-page-source-control-row";
 
@@ -60,6 +63,42 @@ const summaries: Readonly<Record<ConnectionState, (linked: number) => string>> =
 const teamNames = (keys: ReadonlyArray<string>) =>
   keys.map((key) => linearTeams.find((team) => team.key === key)?.name ?? key).join(", ");
 
+function ProjectBindingRow({
+  project,
+  teams,
+  onChange,
+}: {
+  project: PrototypeProject;
+  teams: ReadonlyArray<string>;
+  onChange: (teams: ReadonlyArray<string>) => void;
+}) {
+  return (
+    <SettingsRow
+      title={project.name}
+      control={
+        <Select multiple value={[...teams]} onValueChange={onChange}>
+          <SelectTrigger
+            aria-label={`Linear team for ${project.name}`}
+            className="w-full @min-[32rem]/settings-row:w-56"
+            size="sm"
+          >
+            <SelectValue>{teams.length === 0 ? "Not bound" : teamNames(teams)}</SelectValue>
+          </SelectTrigger>
+          <SelectContent className="w-auto min-w-(--anchor-width)">
+            <SelectGroup>
+              {linearTeams.map((team) => (
+                <SelectItem key={team.key} value={team.key}>
+                  {team.name} ({team.key})
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      }
+    />
+  );
+}
+
 function ProjectBindings({
   bindings,
   onChange,
@@ -74,46 +113,25 @@ function ProjectBindings({
         title="Projects"
         description="Pick one or more Linear teams for each project. Their issues list beside the repository's own, and agents file new issues in the first one unless asked for another."
       />
-      {meta.projects.map((project) => {
-        const value = bindings[project.id] ?? [];
-        return (
-          <SettingsRow
-            key={project.id}
-            title={project.name}
-            control={
-              <Select
-                multiple
-                value={[...value]}
-                onValueChange={(next) => onChange({ ...bindings, [project.id]: next })}
-              >
-                <SelectTrigger
-                  aria-label={`Linear team for ${project.name}`}
-                  className="w-full @min-[32rem]/settings-row:w-56"
-                  size="sm"
-                >
-                  <SelectValue>{value.length === 0 ? "Not bound" : teamNames(value)}</SelectValue>
-                </SelectTrigger>
-                <SelectContent className="w-auto min-w-(--anchor-width)">
-                  <SelectGroup>
-                    {linearTeams.map((team) => (
-                      <SelectItem key={team.key} value={team.key}>
-                        {team.name} ({team.key})
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            }
-          />
-        );
-      })}
+      {meta.projects.map((project) => (
+        <ProjectBindingRow
+          key={project.id}
+          project={project}
+          teams={bindings[project.id] ?? []}
+          onChange={(teams) => onChange({ ...bindings, [project.id]: teams })}
+        />
+      ))}
     </>
   );
 }
 
+const connectionAtom = Atom.family((_instance: string) => Atom.make<ConnectionState>("connected"));
+const bindingsAtom = Atom.family((_instance: string) => Atom.make<TeamBindings>({ prj_cogwork: ["ENG"] }));
+
 export function LinearTrackerRow() {
-  const [connection, setConnection] = useState<ConnectionState>("connected");
-  const [bindings, setBindings] = useState<TeamBindings>({ prj_cogwork: ["ENG"] });
+  const instance = useId();
+  const [connection, setConnection] = useAtom(connectionAtom(instance));
+  const [bindings, setBindings] = useAtom(bindingsAtom(instance));
   const linked = Object.values(bindings).filter((teams) => teams.length > 0).length;
   const connected = connection !== "disconnected";
   const commit = (text: string) => {

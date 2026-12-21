@@ -17,6 +17,7 @@ export interface SettingsPrototypeContextValue {
     readonly selectedProjectId: string | null;
     readonly levelProjectId: string | null;
     readonly jumpTargetId: string | null;
+    readonly jumps: ReadonlyArray<string>;
     readonly notice: SettingsNotice | null;
   };
   readonly actions: {
@@ -50,8 +51,12 @@ export function useSettingsPrototype() {
 
 export function useSetting(key: string) {
   const { state, actions, meta } = useSettingsPrototype();
+  const resolved = resolveSetting(meta.files, key, state.levelProjectId);
   return {
-    ...resolveSetting(meta.files, key, state.levelProjectId),
+    definition: resolved.definition,
+    value: resolved.value,
+    source: resolved.source,
+    problems: resolved.problems,
     set: (value: SettingValue) => actions.setSetting(key, value),
     reset: () => actions.resetSetting(key),
   };

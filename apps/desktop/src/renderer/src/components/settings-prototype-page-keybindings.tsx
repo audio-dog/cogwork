@@ -5,9 +5,13 @@ import { Empty, EmptyDescription, EmptyHeader } from "@cogwork/ui/components/emp
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@cogwork/ui/components/input-group";
 import { Skeleton } from "@cogwork/ui/components/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiAddLine, RiArrowRightSLine, RiFileCodeLine, RiSearchLine } from "@remixicon/react";
 import { matchesKeyboardEvent } from "@tanstack/react-hotkeys";
-import { useDeferredValue, useState } from "react";
+import * as Option from "effect/Option";
+import * as Atom from "effect/reactivity/Atom";
+import * as Schema from "effect/Schema";
+import { useDeferredValue, useId } from "react";
 
 import { useSettingsPrototype } from "./settings-prototype-context";
 import { SettingsGroup, SettingsPageContainer, SettingsSection } from "./settings-prototype-layout";
@@ -40,9 +44,9 @@ function KeybindingsSearchInput({ query, onChange }: { query: string; onChange: 
         <RiSearchLine aria-hidden />
       </InputGroupAddon>
       <InputGroupInput
-        type="text"
-        role="searchbox"
+        type="search"
         enterKeyHint="search"
+        className="[&::-webkit-search-cancel-button]:hidden"
         value={query}
         onChange={(event) => onChange(event.currentTarget.value)}
         onKeyDown={(event) => {
@@ -121,6 +125,8 @@ function KeybindingsGroups({
   ));
 }
 
+const encodeKeybindingsFile = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown, { space: 2 }));
+
 function KeybindingsFilePreview({ rules }: { rules: ReadonlyArray<KeybindingRule> }) {
   return (
     <SettingsGroup className="sticky bottom-0 z-10 bg-background">
@@ -143,7 +149,7 @@ function KeybindingsFilePreview({ rules }: { rules: ReadonlyArray<KeybindingRule
             aria-label={`${keybindingsFileName}, read-only`}
             className="max-h-64 overflow-auto border-t border-border/50 px-3 py-3 font-mono text-xs leading-relaxed text-foreground sm:px-4"
           >
-            {JSON.stringify(rules, null, 2)}
+            {Option.getOrElse(encodeKeybindingsFile(rules), () => "")}
           </pre>
         </CollapsibleContent>
       </Collapsible>
@@ -151,17 +157,23 @@ function KeybindingsFilePreview({ rules }: { rules: ReadonlyArray<KeybindingRule
   );
 }
 
+const isKeybindingTarget = (targetId: string) => targetId.startsWith("keybinding-");
+
+const rulesAtom = Atom.family((_instance: string) => Atom.make(initialPersonKeybindingRules));
+const searchAtom = Atom.family((_instance: string) => Atom.make({ query: "", at: 0 }));
+const isAddingBindingAtom = Atom.family((_instance: string) => Atom.make(false));
+const fileOpenCountAtom = Atom.family((_instance: string) => Atom.make(0));
+
 export function KeybindingsSettingsPage() {
   const { state } = useSettingsPrototype();
-  const [rules, setRules] = useState(initialPersonKeybindingRules);
-  const [query, setQuery] = useState("");
-  const [isAddingBinding, setIsAddingBinding] = useState(false);
-  const [fileOpenCount, setFileOpenCount] = useState(0);
-  const [handledJumpTargetId, setHandledJumpTargetId] = useState(state.jumpTargetId);
-  if (state.jumpTargetId !== handledJumpTargetId) {
-    setHandledJumpTargetId(state.jumpTargetId);
-    if (state.jumpTargetId?.startsWith("keybinding-")) setQuery("");
-  }
+  const instance = useId();
+  const [rules, setRules] = useAtom(rulesAtom(instance));
+  const [search, setSearch] = useAtom(searchAtom(instance));
+  const [isAddingBinding, setIsAddingBinding] = useAtom(isAddingBindingAtom(instance));
+  const [fileOpenCount, setFileOpenCount] = useAtom(fileOpenCountAtom(instance));
+  const isClearedByJump = state.jumps.findLastIndex(isKeybindingTarget) >= search.at;
+  const query = isClearedByJump ? "" : search.query;
+  const setQuery = (next: string) => setSearch({ query: next, at: state.jumps.length });
   const isListReady = useDeferredValue(true, false);
   const shownQuery = useDeferredValue(query);
   const allRows = buildKeybindingRows(rules);
@@ -207,9 +219,9 @@ export function KeybindingsSettingsPage() {
           </div>
         </SettingsGroup>
         {fileOpenCount > 0 ? (
-          <p key={fileOpenCount} role="status" className="px-3 text-xs text-muted-foreground sm:px-4">
+          <output key={fileOpenCount} className="px-3 text-xs text-muted-foreground sm:px-4">
             Opened {keybindingsFileName}
-          </p>
+          </output>
         ) : null}
       </div>
 

@@ -24,7 +24,7 @@ function FollowUpBehaviorRow() {
       id={settingRowId(followUpKey)}
       title={followUp.definition.title}
       description={
-        followUpDescriptionBySendShortcut[String(sendShortcut.value)] ?? followUp.definition.description
+        followUpDescriptionBySendShortcut.get(String(sendShortcut.value)) ?? followUp.definition.description
       }
       reset={
         canReset ? (

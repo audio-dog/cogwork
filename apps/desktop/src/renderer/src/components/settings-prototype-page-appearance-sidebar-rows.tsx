@@ -22,6 +22,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@cogwork/ui/components/radio-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import {
   RiAddLine,
   RiArrowDownSLine,
@@ -37,7 +38,8 @@ import {
   RiText,
   RiTimeLine,
 } from "@remixicon/react";
-import { type ComponentType, type KeyboardEvent, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type ComponentType, type KeyboardEvent, useId } from "react";
 
 import { SettingResetButton, SettingsRow } from "./settings-prototype-layout";
 import { sidebarRowLayoutTargetId } from "./settings-prototype-page-appearance-data";
@@ -89,21 +91,25 @@ interface KeyMoveFacts {
 
 const neighborLineTarget = (facts: KeyMoveFacts, offset: number) => {
   const line = sidebarRowLines[sidebarRowLines.indexOf(facts.line) + offset];
-  if (!line || !canPlaceSidebarRowItem(facts.token.id, line)) return null;
-  return { line, index: Math.min(facts.index, facts.layout.lines[line].length) };
+  const canMoveToLine = line !== undefined && canPlaceSidebarRowItem(facts.token.id, line);
+  return canMoveToLine ? { line, index: Math.min(facts.index, facts.layout.lines[line].length) } : null;
 };
 
-const keyMoveTargets: Readonly<
-  Record<string, (facts: KeyMoveFacts) => { line: SidebarRowLine; index: number } | null>
-> = {
-  ArrowLeft: (facts) => (facts.index > 0 ? { line: facts.line, index: facts.index - 1 } : null),
-  ArrowRight: (facts) =>
-    facts.index < facts.layout.lines[facts.line].length - 1
-      ? { line: facts.line, index: facts.index + 1 }
-      : null,
-  ArrowUp: (facts) => neighborLineTarget(facts, -1),
-  ArrowDown: (facts) => neighborLineTarget(facts, 1),
-};
+const keyMoveTargets = new Map([
+  [
+    "ArrowLeft",
+    (facts: KeyMoveFacts) => (facts.index > 0 ? { line: facts.line, index: facts.index - 1 } : null),
+  ],
+  [
+    "ArrowRight",
+    (facts: KeyMoveFacts) =>
+      facts.index < facts.layout.lines[facts.line].length - 1
+        ? { line: facts.line, index: facts.index + 1 }
+        : null,
+  ],
+  ["ArrowUp", (facts: KeyMoveFacts) => neighborLineTarget(facts, -1)],
+  ["ArrowDown", (facts: KeyMoveFacts) => neighborLineTarget(facts, 1)],
+]);
 
 function ItemFormMenu({ token }: { token: SidebarRowToken }) {
   const { state, actions } = useSidebarRowLayout();
@@ -180,7 +186,7 @@ function DraggableChip({
   const name = sidebarRowItemLabels[token.id];
   const dragging = state.draggingKey === token.key;
   const moveWithKey = (event: KeyboardEvent) => {
-    const targetOf = keyMoveTargets[event.key];
+    const targetOf = keyMoveTargets.get(event.key);
     if (!targetOf) return;
     event.preventDefault();
     const target = targetOf({ layout: state.layout, line, index, token });
@@ -195,10 +201,9 @@ function DraggableChip({
     actions.setDraggingKey(null);
   };
   const chip = (
-    <span
+    <button
+      type="button"
       draggable
-      role="button"
-      tabIndex={0}
       aria-label={`Move ${name}`}
       onDragStart={() => actions.setDraggingKey(token.key)}
       onDragEnd={() => actions.setDraggingKey(null)}
@@ -216,7 +221,7 @@ function DraggableChip({
       )}
     >
       <ItemFace token={token} />
-    </span>
+    </button>
   );
   if (token.id === "spacer") return chip;
   const withTooltip = (
@@ -254,32 +259,33 @@ function Lane({ line }: { line: SidebarRowLine }) {
     actions.setDraggingKey(null);
   };
   return (
-    <div
-      role="group"
-      aria-label={sidebarRowLineLabels[line]}
-      onDragOver={(event) => {
-        if (!refusesDrag) event.preventDefault();
-      }}
-      onDrop={(event) => {
-        event.preventDefault();
-        dropAtEnd();
-      }}
-      className={cn(
-        "flex min-h-11 items-center gap-3 rounded-lg px-3 py-1.5",
-        hidden ? "border border-dashed border-border" : "bg-muted/50",
-        refusesDrag && "opacity-50",
-      )}
-    >
-      <span className="w-14 shrink-0 text-xs text-muted-foreground">{sidebarRowLineLabels[line]}</span>
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-        {tokens.map((token, index) => (
-          <DraggableChip key={token.key} token={token} line={line} index={index} />
-        ))}
-        {hidden && tokens.length === 0 ? (
-          <span className="text-xs text-muted-foreground/70">Drop an item here to hide it.</span>
-        ) : null}
+    <fieldset aria-label={sidebarRowLineLabels[line]} className="min-w-0">
+      <div
+        role="presentation"
+        onDragOver={(event) => {
+          if (!refusesDrag) event.preventDefault();
+        }}
+        onDrop={(event) => {
+          event.preventDefault();
+          dropAtEnd();
+        }}
+        className={cn(
+          "flex min-h-11 items-center gap-3 rounded-lg px-3 py-1.5",
+          hidden ? "border border-dashed border-border" : "bg-muted/50",
+          refusesDrag && "opacity-50",
+        )}
+      >
+        <span className="w-14 shrink-0 text-xs text-muted-foreground">{sidebarRowLineLabels[line]}</span>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+          {tokens.map((token, index) => (
+            <DraggableChip key={token.key} token={token} line={line} index={index} />
+          ))}
+          {hidden && tokens.length === 0 ? (
+            <span className="text-xs text-muted-foreground/70">Drop an item here to hide it.</span>
+          ) : null}
+        </div>
       </div>
-    </div>
+    </fieldset>
   );
 }
 
@@ -305,18 +311,16 @@ function HeightSketch({ same }: { same: boolean }) {
           key={row.key}
           className="flex flex-col gap-1 rounded-sm bg-background px-2 py-1.5 ring-1 ring-border/70"
         >
-          {sketchLines
-            .filter((_line, index) => row.lines[index] || same)
-            .map((line) => (
-              <span
-                key={line.name}
-                className={cn(
-                  "h-1 rounded-full",
-                  line.width,
-                  row.lines[sketchLines.indexOf(line)] && line.fill,
-                )}
-              />
-            ))}
+          {sketchLines.flatMap((line, index) =>
+            row.lines[index] || same
+              ? [
+                  <span
+                    key={line.name}
+                    className={cn("h-1 rounded-full", line.width, row.lines[index] && line.fill)}
+                  />,
+                ]
+              : [],
+          )}
         </span>
       ))}
     </span>
@@ -385,9 +389,13 @@ function LayoutLanes() {
   );
 }
 
+const sidebarRowLayoutAtom = Atom.family((_instance: string) => Atom.make(defaultSidebarRowLayout));
+const draggingKeyAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
 export function SidebarThreadRowsRow() {
-  const [layout, setLayout] = useState(defaultSidebarRowLayout);
-  const [draggingKey, setDraggingKey] = useState<string | null>(null);
+  const instance = useId();
+  const [layout, setLayout] = useAtom(sidebarRowLayoutAtom(instance));
+  const [draggingKey, setDraggingKey] = useAtom(draggingKeyAtom(instance));
   const isDefault = isDefaultSidebarRowLayout(layout);
   const reset = () => setLayout(defaultSidebarRowLayout);
   return (

@@ -12,6 +12,7 @@ import { Input } from "@cogwork/ui/components/input";
 import { Kbd, KbdGroup } from "@cogwork/ui/components/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
 import { cn } from "@cogwork/ui/lib/utils";
+import { useAtom } from "@effect/atom-react";
 import { RiMoreLine } from "@remixicon/react";
 import {
   type HotkeyChord,
@@ -20,7 +21,8 @@ import {
   useFormatForDisplay,
   useHotkeyRecorder,
 } from "@tanstack/react-hotkeys";
-import { type Ref, useReducer, useRef } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { type Ref, useId, useRef } from "react";
 import { flushSync } from "react-dom";
 
 import { SettingsRow } from "./settings-prototype-layout";
@@ -58,10 +60,9 @@ const conflictDescriptions: ReadonlyArray<{
 ];
 
 export function KeybindingConflictWarning({ labels }: { labels: ReadonlyArray<string> }) {
-  if (labels.length === 0) return null;
   const description =
     conflictDescriptions.find((candidate) => candidate.applies(labels.length))?.text(labels) ?? "";
-  return (
+  return labels.length === 0 ? null : (
     <WarningTooltipIcon label={description}>
       {description} The most recent matching binding wins when both conditions can apply.
     </WarningTooltipIcon>
@@ -74,10 +75,16 @@ export interface KeybindingDraftState {
   readonly isWhenDraftValid: boolean;
 }
 
-export const keybindingDraftReducer = (
-  state: KeybindingDraftState,
-  patch: Partial<KeybindingDraftState>,
-): KeybindingDraftState => ({ ...state, ...patch });
+const keybindingDraftAtom = Atom.family((_instance: string) =>
+  Atom.make<KeybindingDraftState | undefined>(undefined),
+);
+
+export function useKeybindingDraft(initialDraft: KeybindingDraftState) {
+  const [changedDraft, setChangedDraft] = useAtom(keybindingDraftAtom(useId()));
+  const setDraft = (patch: Partial<KeybindingDraftState>) =>
+    setChangedDraft((current) => ({ ...(current ?? initialDraft), ...patch }));
+  return [changedDraft ?? initialDraft, setDraft] as const;
+}
 
 const whenNodeOf = (when: string) => parseKeybindingWhenExpression(when) ?? undefined;
 
@@ -121,7 +128,6 @@ export function KeybindingCaptureField({
     <Input
       ref={ref}
       data-keybinding-capture=""
-      autoFocus={recorder.isRecording}
       aria-label={`Keybinding for ${label}`}
       value={recorder.isRecording ? "" : keyDraft}
       placeholder={recorder.isRecording ? "Press shortcut" : "Unassigned"}
@@ -144,7 +150,7 @@ export function KeybindingCaptureField({
 }
 
 function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: KeybindingRowActions) {
-  const [draft, setDraft] = useReducer(keybindingDraftReducer, row, createKeybindingRowDraft);
+  const [draft, setDraft] = useKeybindingDraft(createKeybindingRowDraft(row));
   const pillRef = useRef<HTMLButtonElement>(null);
   const fieldRef = useRef<HTMLInputElement>(null);
   const { keyDraft, whenDraft, isWhenDraftValid } = draft;
@@ -159,11 +165,15 @@ function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: Keybind
   const dropsDefaultWhen = row.isUnassigned && whenDraftExpression === row.defaultWhen;
 
   const setKeyDraft = (next: string) =>
-    setDraft({ keyDraft: next, ...(restoresDefaultWhen ? { whenDraft: whenNodeOf(row.defaultWhen) } : {}) });
+    setDraft(
+      restoresDefaultWhen ? { keyDraft: next, whenDraft: whenNodeOf(row.defaultWhen) } : { keyDraft: next },
+    );
 
   const cancelKeyDraft = () => {
     flushSync(() =>
-      setDraft({ keyDraft: row.key, ...(dropsDefaultWhen ? { whenDraft: whenNodeOf(row.when) } : {}) }),
+      setDraft(
+        dropsDefaultWhen ? { keyDraft: row.key, whenDraft: whenNodeOf(row.when) } : { keyDraft: row.key },
+      ),
     );
     const pill = pillRef.current;
     if (pill) pill.focus();
@@ -171,6 +181,11 @@ function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: Keybind
   };
 
   const recorder = useKeybindingRecorder({ onRecord: setKeyDraft, onCancel: cancelKeyDraft });
+
+  const startKeyCapture = () => {
+    flushSync(recorder.startRecording);
+    fieldRef.current?.focus();
+  };
 
   return {
     keyDraft,
@@ -182,6 +197,7 @@ function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: Keybind
     setDraft,
     setKeyDraft,
     cancelKeyDraft,
+    startKeyCapture,
     save: () => onSave(row, keyDraft, whenDraftExpression),
     recorder,
     pillRef,
@@ -192,7 +208,16 @@ function useKeybindingRowEditor(row: KeybindingRow, { allRows, onSave }: Keybind
 type KeybindingRowEditor = ReturnType<typeof useKeybindingRowEditor>;
 
 function KeybindingKeyControl({ row, editor }: { row: KeybindingRow; editor: KeybindingRowEditor }) {
-  const { keyDraft, isDirty, isWhenDraftValid, setKeyDraft, cancelKeyDraft, save, recorder } = editor;
+  const {
+    keyDraft,
+    isDirty,
+    isWhenDraftValid,
+    setKeyDraft,
+    cancelKeyDraft,
+    startKeyCapture,
+    save,
+    recorder,
+  } = editor;
   const formatForDisplay = useFormatForDisplay();
   const label = commandLabel(row.command);
   const shownChord = row.isUnassigned ? null : row.chord;
@@ -211,7 +236,7 @@ function KeybindingKeyControl({ row, editor }: { row: KeybindingRow; editor: Key
           variant="ghost"
           size="sm"
           className="-mr-1.5 px-1.5"
-          onClick={recorder.startRecording}
+          onClick={startKeyCapture}
           aria-label={`Edit shortcut for ${label}: ${shownChord ? formatForDisplay(shownChord) : "Unassigned"}`}
         >
           {shownChord ? (

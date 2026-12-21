@@ -1,4 +1,7 @@
 // PROTOTYPE — throwaway (#1739).
+import * as DateTime from "effect/DateTime";
+import * as Option from "effect/Option";
+
 import { type HarnessId, harnessOf, harnesses } from "./settings-prototype-page-harnesses-data";
 
 export interface EnvironmentVariable {
@@ -49,7 +52,7 @@ export interface HarnessAccount {
   readonly customModels: ReadonlyArray<CustomModel>;
 }
 
-export const fixtureToday = new Date("2026-12-17T10:00:00");
+export const fixtureToday = DateTime.makeUnsafe("2026-12-17T10:00:00");
 export const signInExpiryNoticeDays = 7;
 
 const accountDefaults = {
@@ -155,14 +158,15 @@ export function accountIdFromLabel(harness: HarnessId, label: string, takenIds: 
 export const defaultAccountLabel = (harness: HarnessId, accounts: ReadonlyArray<HarnessAccount>) =>
   `Account ${accounts.filter((account) => account.harness === harness).length + 1}`;
 
+const firstAccountLeading = (ofHarness: ReadonlyArray<HarnessAccount>) => [
+  ...ofHarness.filter((account) => account.isFirst),
+  ...ofHarness.filter((account) => !account.isFirst),
+];
+
 export const sortedAccounts = (accounts: ReadonlyArray<HarnessAccount>) =>
-  harnesses.flatMap((harness) => {
-    const ofHarness = accounts.filter((account) => account.harness === harness.id);
-    return [
-      ...ofHarness.filter((account) => account.isFirst),
-      ...ofHarness.filter((account) => !account.isFirst),
-    ];
-  });
+  harnesses.flatMap((harness) =>
+    firstAccountLeading(accounts.filter((account) => account.harness === harness.id)),
+  );
 
 export type StatusTone = "none" | "warning" | "error";
 
@@ -214,15 +218,21 @@ export function accountStatus(account: HarnessAccount, enabled: boolean): Accoun
 }
 
 const dayMilliseconds = 86_400_000;
-const expiryDateFormat = new Intl.DateTimeFormat("en", { day: "numeric", month: "short" });
 
-export function signInExpiry(account: HarnessAccount) {
-  if (!account.signedIn || account.signInExpiresOn === null) return null;
-  const expiresOn = new Date(`${account.signInExpiresOn}T00:00:00`);
-  const days = Math.ceil((expiresOn.getTime() - fixtureToday.getTime()) / dayMilliseconds);
-  if (days > signInExpiryNoticeDays) return null;
-  return { days, dateLabel: expiryDateFormat.format(expiresOn) };
+function expiryOn(signInExpiresOn: string) {
+  const expiresOn = DateTime.makeUnsafe(`${signInExpiresOn}T00:00:00`);
+  return {
+    days: Math.ceil((expiresOn.epochMilliseconds - fixtureToday.epochMilliseconds) / dayMilliseconds),
+    dateLabel: DateTime.format(expiresOn, { locale: "en", day: "numeric", month: "short" }),
+  };
 }
+
+export const signInExpiry = (account: HarnessAccount) =>
+  Option.fromNullOr(account.signedIn ? account.signInExpiresOn : null).pipe(
+    Option.map(expiryOn),
+    Option.filter((expiry) => expiry.days <= signInExpiryNoticeDays),
+    Option.getOrNull,
+  );
 
 const usageWords: Readonly<Record<UsageState, (usage: AccountUsage) => string>> = {
   hasUsage: () => "Has usage",

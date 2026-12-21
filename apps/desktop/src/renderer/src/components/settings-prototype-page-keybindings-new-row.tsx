@@ -11,16 +11,18 @@ import {
 } from "@cogwork/ui/components/combobox";
 import { Kbd } from "@cogwork/ui/components/kbd";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiCloseLine } from "@remixicon/react";
 import { useFormatForDisplay } from "@tanstack/react-hotkeys";
-import { useReducer, useRef, useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId, useRef } from "react";
 
 import { SettingsRow } from "./settings-prototype-layout";
 import { commandLabel } from "./settings-prototype-page-keybindings-data";
 import {
   KeybindingCaptureField,
   KeybindingConflictWarning,
-  keybindingDraftReducer,
+  useKeybindingDraft,
   useKeybindingRecorder,
   WhenLine,
 } from "./settings-prototype-page-keybindings-row";
@@ -67,7 +69,7 @@ function NewKeybindingCommandSelect({
         <span className="truncate">{command ? commandLabel(command) : "Command"}</span>
       </ComboboxTrigger>
       <ComboboxContent aria-label="Command" align="end" className="w-96">
-        <ComboboxInput autoFocus showTrigger={false} placeholder="Search" aria-label="Search" />
+        <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search" />
         <ComboboxEmpty>No results found.</ComboboxEmpty>
         <ComboboxList>
           {(option: string) => (
@@ -90,6 +92,10 @@ function NewKeybindingCommandSelect({
   );
 }
 
+const commandDraftAtom = Atom.family((_instance: string) => Atom.make<string | null>(null));
+
+const emptyKeybindingDraft = { keyDraft: "", whenDraft: undefined, isWhenDraftValid: true };
+
 export function NewKeybindingSettingsRow({
   allRows,
   onSave,
@@ -99,12 +105,8 @@ export function NewKeybindingSettingsRow({
   onSave: (command: string, key: string, when: string) => void;
   onCancel: () => void;
 }) {
-  const [commandDraft, setCommandDraft] = useState<string | null>(null);
-  const [draft, setDraft] = useReducer(keybindingDraftReducer, {
-    keyDraft: "",
-    whenDraft: undefined,
-    isWhenDraftValid: true,
-  });
+  const [commandDraft, setCommandDraft] = useAtom(commandDraftAtom(useId()));
+  const [draft, setDraft] = useKeybindingDraft(emptyKeybindingDraft);
   const whenDraftExpression = whenAstToExpression(draft.whenDraft);
   const conflictLabels = keybindingConflictLabels(allRows, {
     rowId: "new",

@@ -1,6 +1,8 @@
 // PROTOTYPE — throwaway (#1739).
 import { Textarea } from "@cogwork/ui/components/textarea";
-import { type ComponentType, useState } from "react";
+import { useAtom } from "@effect/atom-react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { useSetting } from "./settings-prototype-context";
 import { settingRowId } from "./settings-prototype-definitions";
@@ -40,24 +42,26 @@ function BranchInstructionsRow() {
   );
 }
 
-const branchRowsByNaming: Readonly<Record<string, ComponentType>> = {
-  static: BranchPrefixRow,
-  custom: BranchInstructionsRow,
-};
+const branchRowsByNaming = new Map(
+  Object.entries({ static: <BranchPrefixRow />, custom: <BranchInstructionsRow /> }),
+);
 
 function BranchNamingRows() {
   const naming = useSetting("worktrees.branchNaming");
-  const DependentRow = branchRowsByNaming[String(naming.value)];
   return (
     <>
       <SettingRow settingKey="worktrees.branchNaming" />
-      {DependentRow ? <DependentRow /> : null}
+      {branchRowsByNaming.get(String(naming.value))}
     </>
   );
 }
 
+const cleanupReportAtom = Atom.family((_instance: string) =>
+  Atom.make<CleanupReport | null>(initialCleanupReport),
+);
+
 export function WorktreesSettingsPage() {
-  const [cleanupReport, setCleanupReport] = useState<CleanupReport | null>(initialCleanupReport);
+  const [cleanupReport, setCleanupReport] = useAtom(cleanupReportAtom(useId()));
   return (
     <SettingsPageContainer>
       <SettingsLayoutSection id="worktree-creation">

@@ -12,6 +12,7 @@ const SettingsPrototypeSearch = Schema.Struct({
   page: optionalText,
   project: optionalText,
   jump: optionalText,
+  problems: optionalText,
 });
 
 function SettingsPrototypePage() {

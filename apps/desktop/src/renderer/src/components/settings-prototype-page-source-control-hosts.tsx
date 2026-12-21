@@ -14,8 +14,10 @@ import {
 } from "@cogwork/ui/components/select";
 import { Switch } from "@cogwork/ui/components/switch";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@cogwork/ui/components/tooltip";
+import { useAtom } from "@effect/atom-react";
 import { RiGitBranchLine, RiRefreshLine } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { githubHostTargetId } from "./settings-prototype-page-source-control-data";
 import {
@@ -35,6 +37,8 @@ interface HostChoice {
   readonly enabled: boolean;
   readonly account: string | null;
 }
+
+type HostChoices = Readonly<Record<string, HostChoice>>;
 
 const githubHosts: ReadonlyArray<GithubHostLogins> = [
   { host: "github.com", activeAccount: "octocat", accounts: ["octocat", "octo-work"] },
@@ -78,6 +82,9 @@ export function GitRow() {
   );
 }
 
+const tokenHostAtom = Atom.family((_instance: string) => Atom.make(publicHost));
+const tokenDraftAtom = Atom.family((_instance: string) => Atom.make(""));
+
 function TokenSettings({
   savedHosts,
   onChange,
@@ -85,8 +92,9 @@ function TokenSettings({
   savedHosts: ReadonlyArray<string>;
   onChange: (savedHosts: ReadonlyArray<string>) => void;
 }) {
-  const [host, setHost] = useState(publicHost);
-  const [draft, setDraft] = useState("");
+  const instance = useId();
+  const [host, setHost] = useAtom(tokenHostAtom(instance));
+  const [draft, setDraft] = useAtom(tokenDraftAtom(instance));
   const normalizedHost = host.trim().toLowerCase();
   const isSaved = savedHosts.includes(normalizedHost);
   const withoutHost = savedHosts.filter((saved) => saved !== normalizedHost);
@@ -177,6 +185,10 @@ function HostAccounts({
 }) {
   const pinned = choice.account ?? activeAccountValue;
   const onlyAccount = group.accounts.length === 1 ? group.accounts[0] : undefined;
+  const pinAccount = (value: string | null) => {
+    if (value === null) return;
+    onChange({ ...choice, account: value === activeAccountValue ? null : value });
+  };
   return (
     <div className="grid gap-2">
       <div className="flex items-center justify-between gap-3">
@@ -199,14 +211,7 @@ function HostAccounts({
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">Account</span>
           <div className="w-64 max-w-full">
-            <Select
-              value={pinned}
-              disabled={!choice.enabled}
-              onValueChange={(value) => {
-                if (typeof value !== "string") return;
-                onChange({ ...choice, account: value === activeAccountValue ? null : value });
-              }}
-            >
+            <Select value={pinned} disabled={!choice.enabled} onValueChange={pinAccount}>
               <SelectTrigger size="sm" className="w-full" aria-label={`GitHub account for ${group.host}`}>
                 <SelectValue>
                   {pinned === activeAccountValue ? (
@@ -244,8 +249,8 @@ function AccountSettings({
   choices,
   onChange,
 }: {
-  choices: Readonly<Record<string, HostChoice>>;
-  onChange: (choices: Readonly<Record<string, HostChoice>>) => void;
+  choices: HostChoices;
+  onChange: (choices: HostChoices) => void;
 }) {
   return (
     <div className="grid gap-4">
@@ -275,10 +280,15 @@ function GithubSummary({ account, authenticated }: { account: string | null; aut
   );
 }
 
+const offeredAtom = Atom.family((_instance: string) => Atom.make(true));
+const savedTokenHostsAtom = Atom.family((_instance: string) => Atom.make<ReadonlyArray<string>>([]));
+const hostChoicesAtom = Atom.family((_instance: string) => Atom.make<HostChoices>({}));
+
 export function GithubRow() {
-  const [offered, setOffered] = useState(true);
-  const [savedTokenHosts, setSavedTokenHosts] = useState<ReadonlyArray<string>>([]);
-  const [choices, setChoices] = useState<Readonly<Record<string, HostChoice>>>({});
+  const instance = useId();
+  const [offered, setOffered] = useAtom(offeredAtom(instance));
+  const [savedTokenHosts, setSavedTokenHosts] = useAtom(savedTokenHostsAtom(instance));
+  const [choices, setChoices] = useAtom(hostChoicesAtom(instance));
   const enabledHost = githubHosts.find((group) => (choices[group.host] ?? defaultChoice).enabled);
   const account = enabledHost ? (choices[enabledHost.host]?.account ?? enabledHost.activeAccount) : null;
   const authenticated = enabledHost !== undefined || savedTokenHosts.length > 0;

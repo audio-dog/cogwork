@@ -9,37 +9,11 @@
 import { Button } from "@cogwork/ui/components/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader } from "@cogwork/ui/components/empty";
 import { SidebarContent, SidebarGroup } from "@cogwork/ui/components/sidebar";
-import type { CSSProperties } from "react";
 
 import { usePrototype } from "./layout-prototype-context";
-import { projects, projectMonogram, type Thread } from "./layout-prototype-data";
+import type { Thread } from "./layout-prototype-data";
 import { OpenSection, Shelf } from "./layout-prototype-sidebar-sections";
 import { inProjectScope, sidebarSections } from "./layout-prototype-sidebar-views";
-
-export const harnessGlyph = { claude: "claude", codex: "openai", cursor: "cursor" } as const;
-
-const hueOf = (project: string) => projects.find((candidate) => candidate.name === project)?.hue ?? 0;
-
-/**
- * The mark of a Project: its monogram in its colour, as `ProjectMonogram` of t3code. `@cogwork/ui`
- * has no set of Project colours, so the colour is the lightness of the muted text at the hue of the
- * Project. It follows the theme.
- */
-export function ProjectMonogram({ project }: { project: string }) {
-  const hue = { "--project-hue": hueOf(project) } satisfies CSSProperties;
-  return (
-    <span
-      aria-hidden
-      style={hue}
-      className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-[oklch(from_var(--muted-foreground)_l_0.13_var(--project-hue)_/_0.16)] text-[8px] leading-none font-bold text-[oklch(from_var(--muted-foreground)_l_0.13_var(--project-hue))]"
-    >
-      {projectMonogram(project)}
-    </span>
-  );
-}
-
-/** G5, CO-06: the composer takes a thread as context when a row is dropped on it. */
-export const threadDragType = "application/x-cogwork-thread";
 
 /** The words of t3code for a list with no open thread. */
 const emptyText = (scope: ReadonlyArray<string>, hasShelved: boolean) => {

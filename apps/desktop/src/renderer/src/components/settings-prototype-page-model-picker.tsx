@@ -11,13 +11,15 @@ import {
   DropdownMenuTrigger,
 } from "@cogwork/ui/components/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@cogwork/ui/components/popover";
+import { useAtom } from "@effect/atom-react";
 import { RiArrowDownSLine, RiDashboard3Line } from "@remixicon/react";
-import { useState } from "react";
+import * as Atom from "effect/reactivity/Atom";
+import { useId } from "react";
 
 import { harnessModels, harnessOfModel, ModelList, PickerRail } from "./layout-prototype-composer-model";
 import { type ModelSettings, ModelSettingsContext } from "./layout-prototype-composer-model-context";
 import { useComposerUi } from "./layout-prototype-composer-ui";
-import { harnessGlyph } from "./layout-prototype-sidebar";
+import { harnessGlyph } from "./layout-prototype-data";
 import { ProviderGlyphIcon } from "./provider-glyph";
 import { useSetting } from "./settings-prototype-context";
 import { formatSettingValue, type SettingValue } from "./settings-prototype-definitions";
@@ -30,10 +32,12 @@ const harnessOfValue = (value: SettingValue) => {
   return model ? harnessOfModel(model.pickerName, "claude") : undefined;
 };
 
+const pickerOpenAtom = Atom.family((_instance: string) => Atom.make(false));
+
 export function SettingsModelPicker({ settingKey }: { settingKey: string }) {
   const setting = useSetting(settingKey);
   const ui = useComposerUi();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useAtom(pickerOpenAtom(useId()));
   const picked = pickerModelOf(setting.value);
   const harness = harnessOfValue(setting.value);
   const tab = ui.pickerTab ?? harness ?? "favorites";
@@ -88,14 +92,22 @@ export function SettingsModelPicker({ settingKey }: { settingKey: string }) {
   );
 }
 
+type EffortLevel = (typeof harnessModels)[keyof typeof harnessModels]["efforts"][number];
+
+const effortLevelItem = (level: EffortLevel) => (
+  <DropdownMenuRadioItem key={level.value} value={level.value}>
+    {level.label}
+    {level.isDefault ? <Badge variant="outline">Default</Badge> : null}
+  </DropdownMenuRadioItem>
+);
+
 export function SettingsEffortPicker({ modelKey, effortKey }: { modelKey: string; effortKey: string }) {
   const model = useSetting(modelKey);
   const effort = useSetting(effortKey);
   const harness = harnessOfValue(model.value);
   const efforts = harness ? harnessModels[harness].efforts : [];
-  if (efforts.length === 0) return null;
   const shownLabel = efforts.find((level) => level.value === effort.value)?.label ?? "Effort";
-  return (
+  return efforts.length === 0 ? null : (
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
@@ -115,12 +127,7 @@ export function SettingsEffortPicker({ modelKey, effortKey }: { modelKey: string
               if (level) effort.set(level.value);
             }}
           >
-            {efforts.map((level) => (
-              <DropdownMenuRadioItem key={level.value} value={level.value}>
-                {level.label}
-                {level.isDefault ? <Badge variant="outline">Default</Badge> : null}
-              </DropdownMenuRadioItem>
-            ))}
+            {efforts.map(effortLevelItem)}
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
       </DropdownMenuContent>
