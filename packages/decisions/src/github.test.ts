@@ -14,9 +14,9 @@ const page = (
 }] } } } }]`;
 
 const pullRequests = `
-  { "number": 11, "merged": true, "baseRefName": "main" },
-  { "number": 12, "merged": false, "baseRefName": "main" },
-  { "number": 13, "merged": true, "baseRefName": "stack/part-1" }`;
+  { "number": 11, "merged": true, "baseRefName": "main", "mergeCommit": { "oid": "merge-11" } },
+  { "number": 12, "merged": false, "baseRefName": "main", "mergeCommit": null },
+  { "number": 13, "merged": true, "baseRefName": "stack/part-1", "mergeCommit": { "oid": "merge-13" } }`;
 
 describe("the answer of GitHub", () => {
   it.effect("gives a ticket only the pull requests that are merged into main", () =>
@@ -24,7 +24,12 @@ describe("the answer of GitHub", () => {
       const tickets = yield* ticketsOfIssuePages(page(pullRequests, 3));
 
       assert.deepStrictEqual(tickets, [
-        { number: 10, open: false, body: "Serves: TH-27\n\nText.", mergedPullRequests: [11] },
+        {
+          number: 10,
+          open: false,
+          body: "Serves: TH-27\n\nText.",
+          mergedPullRequests: [{ number: 11, mergeCommit: "merge-11" }],
+        },
       ]);
     }),
   );

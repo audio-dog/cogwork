@@ -55,13 +55,16 @@ pnpm scenarios:live packages/scenarios/src/<journey>.scenario.mjs --harness clau
 ```
 
 - **The Claude Code run uses `claude-ramp-router` until 2027-01-01** (`packages/scenarios/AGENTS.md`).
-  The result names the Harness that the schema names: `"harness": "claude-code"`.
-- **Each run writes one result** to `docs/decisions/results/*.json` with `{ "kind": "live-run",
-  "journey": "<ID>", "harness": "<name>", "passed": true|false }`, in a pull request of its own, merged
-  into `main`. A run with status `passed` gives `true`. A run with status `failed` gives `false`, and the
-  agent reads the events of the Run (`packages/scenarios/AGENTS.md`, "A failed run") before it reports
-  the cause on the journey's ticket. A run with status `not-run` writes no result: the journey stays open
-  in `pnpm decisions report`, and the agent says so on the journey's ticket.
+  Its entry is `"harness": "claude-code"` with `"authentication": "ramp-router"`, and `pnpm decisions
+  report` stops counting it on 2027-01-01.
+- **Each run writes its entry** to `docs/decisions/results/<journey ID>.json` ("The result" in
+  `packages/scenarios/AGENTS.md`): the commit, the date, the CLI version and `passed`. Run the journey
+  on `main`, after the merge: a pass counts only on a commit whose history holds each merged pull
+  request of the features of the journey. Commit the changed files in a pull request of their own,
+  merged into `main`. A `failed` run writes `passed: false`, and the agent reads the events of the Run
+  (`packages/scenarios/AGENTS.md`, "A failed run") before it reports the cause on the journey's ticket.
+  A `not-run` run writes no entry: the journey stays open in `pnpm decisions report`, and the agent
+  says so on the journey's ticket.
 - **A live run needs the sign-in of the person.** An agent that does not have it reports "not run" and
   does not start a sign-in (`packages/scenarios/AGENTS.md`).
 

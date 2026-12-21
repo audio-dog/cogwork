@@ -196,11 +196,13 @@ the status, the reason, and the pictures. A result with `uncommittedChanges: tru
 about the commit. The pictures are in the `playwright` folder beside the result.
 
 The command also writes the entry of the decisions: `docs/decisions/results/<journey row ID>.json`,
-with one entry for each Harness. A new entry replaces the entry of its Harness in that file. The
+with one entry for each Harness and sign-in. A new entry replaces the entry of its Harness and
+sign-in in that file. The
 journey row is the `journey` row whose ID is a tag of the Scenario (`@JO-01`). The entry holds the
 Harness of the decisions, `passed`, the commit, the date and the CLI version. `claude` and
-`claude-ramp-router` are `claude-code`; a run on `claude-ramp-router` writes an entry only when it
-runs before 2027-01-01. A `failed` result writes `passed: false`, so it replaces an earlier pass.
+`claude-ramp-router` are `claude-code`; the entry of `claude-ramp-router` has `authentication:
+"ramp-router"`, and the report stops counting it on 2027-01-01. A `failed` result writes
+`passed: false`, so it replaces an earlier pass.
 These write no entry:
 
 - a run on a checkout with a change outside `docs/decisions/results`;

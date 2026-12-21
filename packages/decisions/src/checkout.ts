@@ -140,6 +140,28 @@ export const readProofNames = Effect.fn("Decisions.readProofNames")(function* (r
   return [...scenarioNames, ...textNames.flat()];
 });
 
+export const readCommitsHeldBy = Effect.fn("Decisions.readCommitsHeldBy")(function* (
+  root: string,
+  runs: ReadonlyArray<{ readonly journey: string; readonly commit: string }>,
+) {
+  const run = runCommandWith(yield* ChildProcessSpawner.ChildProcessSpawner);
+  const historyOf = ([commit, ofCommit]: readonly [string, ReadonlyArray<{ readonly journey: string }>]) => {
+    const journeys = ofCommit.map(({ journey }) => journey).join(", ");
+    const label = `git rev-list ${commit} (a live run of ${journeys} in docs/decisions/results; \`git fetch\`, or run the journey again)`;
+    return run(label, "git", ["rev-list", commit], root).pipe(
+      Effect.map((listed) => [commit, new Set(listed.split("\n").filter((line) => line !== ""))] as const),
+    );
+  };
+  const histories = yield* Effect.forEach(
+    Map.groupBy(runs, ({ commit }) => commit),
+    historyOf,
+    {
+      concurrency: 4,
+    },
+  );
+  return new Map(histories);
+});
+
 export const writeFile = Effect.fn("Decisions.writeFile")(function* (
   root: string,
   file: string,

@@ -19,7 +19,7 @@ export class GitHub extends Context.Service<GitHub, GitHubService>()("@cogwork/d
 const linkLimit = 20;
 
 const issueFields = `number state body closedByPullRequestsReferences(first: ${linkLimit}, includeClosedPrs: true) {
-  totalCount nodes { number merged baseRefName }
+  totalCount nodes { number merged baseRefName mergeCommit { oid } }
 }`;
 
 const issuesQuery = `query($owner: String!, $name: String!, $endCursor: String) {
@@ -44,7 +44,12 @@ const Issue = Schema.Struct({
   state: Schema.Literals(["OPEN", "CLOSED"]),
   body: Schema.String,
   closedByPullRequestsReferences: links(
-    Schema.Struct({ number: Schema.Int, merged: Schema.Boolean, baseRefName: Schema.String }),
+    Schema.Struct({
+      number: Schema.Int,
+      merged: Schema.Boolean,
+      baseRefName: Schema.String,
+      mergeCommit: Schema.NullOr(Schema.Struct({ oid: Schema.String })),
+    }),
   ),
 });
 
@@ -77,19 +82,19 @@ const cannotReadAnswer = (cause: { readonly message: string }) =>
 const hasEachLink = ({ totalCount, nodes }: { totalCount: number; nodes: ReadonlyArray<unknown> }) =>
   totalCount === nodes.length;
 
-const isMergedIntoMain = ({ merged, baseRefName }: { merged: boolean; baseRefName: string }) =>
-  merged && baseRefName === "main";
+type PullRequestLink = (typeof Issue.Type)["closedByPullRequestsReferences"]["nodes"][number];
+
+const mergedIntoMain = ({ number, merged, baseRefName, mergeCommit }: PullRequestLink) => {
+  const isMergedIntoMain = merged && baseRefName === "main" && mergeCommit !== null;
+  return isMergedIntoMain ? [{ number, mergeCommit: mergeCommit.oid }] : [];
+};
 
 const ticketOf = ({ number, state, body, closedByPullRequestsReferences }: typeof Issue.Type): Ticket => ({
   number,
   open: state === "OPEN",
   // An issue that a person edits on the web site has the line ends of Windows.
   body: body.replaceAll("\r\n", "\n"),
-  mergedPullRequests: closedByPullRequestsReferences.nodes
-    .values()
-    .filter(isMergedIntoMain)
-    .map((pullRequest) => pullRequest.number)
-    .toArray(),
+  mergedPullRequests: closedByPullRequestsReferences.nodes.flatMap(mergedIntoMain),
 });
 
 const ticketsOf = Effect.fn("GitHub.ticketsOf")(function* (issues: ReadonlyArray<typeof Issue.Type>) {
