@@ -1,0 +1,33 @@
+docs/decisions/rows/1523-features-approvals-plan-1.json
+  s_c8d82926218d7d::t_bb8c186fec9d93 8,11-12
+docs/decisions/rows/1526-harness-interaction-2.json
+  s_c8d82926218d7d::t_3be76934c97e30 109-117
+docs/decisions/rows/1532-deletion-list-p19-1.json
+  s_c8d82926218d7d::t_1c6c8302341923 19-20,22-23,104-105,107-108,165-166,168-169
+docs/decisions/rows/1537-spec-inputs-1.json
+  s_c8d82926218d7d::t_1e4689525087be 23,26-27,39,42-43,70,133-134,137-138
+docs/decisions/rows/1693-harness-recording-1.json
+  s_c8d82926218d7d::t_18a84b972cf6e1 43-44
+docs/decisions/rows/1778-live-run-result-1.json
+  s_c8d82926218d7d::t_69e37c9ed1fc50 8-12
+docs/decisions/rows/1781-cursor-fake-replay-1.json
+  s_c8d82926218d7d::t_30684075344b10 8-13,119,126
+docs/decisions/rows/1783-recorder-move-1.json
+  s_c8d82926218d7d::t_c28b7e37114c83 20-23,79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f4bc9a1ad579a43adb7ac1968e3e3e7a276bdfe",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
