@@ -1,0 +1,25 @@
+docs/spec/customizable-workflows-trigger-observation.md
+  s_9be2e86f337f3c::t_23ed262c053335 8
+  s_9be2e86f337f3c::t_1a15a30a93f935 10
+  s_9be2e86f337f3c::t_4bcb879964ceca 9,11-12,14
+docs/adr/0043-trigger-observation-holds-condition-state-and-writes-only-decisions.md
+  s_9be2e86f337f3c::t_434a7b540704ba 217-235,242-257,264-265
+  s_9be2e86f337f3c::t_1a15a30a93f935 236-241,262-263
+  s_9be2e86f337f3c::t_84586fee1c6f28 258-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a7da533c50654ba6b4be8b6e118e59a9086b23a1",
+  "prompts": {},
+  "sessions": {
+    "s_9be2e86f337f3c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b72cd1cf-f64c-42e3-a964-9c51978d229f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
