@@ -1,4 +1,3 @@
-import { WorkItemRef } from "@cogwork/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
@@ -41,7 +40,7 @@ const everyItemCountsAsOpen = (error: IssueTrackerError) =>
 const isOpenItemIn = Effect.fn("CoordinationStackedOn.isOpenItemIn")(
   function* (workspace: RegisteredWorkspace) {
     const openIssues = new Set((yield* (yield* IssueTracker).observe(workspace)).map(({ id }) => id));
-    return ({ item }: StackedOnRecord) => !WorkItemRef.guards.Issue(item) || openIssues.has(item.id);
+    return ({ item }: StackedOnRecord) => openIssues.has(item.id);
   },
   (effect) => Effect.catchTag(effect, "IssueTrackerError", everyItemCountsAsOpen),
 );

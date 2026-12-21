@@ -1,11 +1,11 @@
 import {
   AttemptOutcome,
   type Claim,
-  isTrackerItem,
   ParkReason,
   refOfKey,
   StackedOn,
   TrimmedNonEmptyString,
+  WorkItemRef,
   type WorkspaceId,
 } from "@cogwork/contracts";
 import * as Arr from "effect/Array";
@@ -79,7 +79,7 @@ export const stackedOnRecordIn =
   (workspace: WorkspaceId) =>
   ({ workItem, stackedOn, closedAtMillis, mergedAtMillis }: typeof StoredStackedOn.Type) =>
     Option.fromNullOr(refOfKey(workItem)).pipe(
-      Option.filter(isTrackerItem),
+      Option.filter(WorkItemRef.guards.Issue),
       Option.filter((item) => item.workspace === workspace),
       Option.map((item): StackedOnRecord => ({ item, stackedOn, closedAtMillis, mergedAtMillis })),
     );
