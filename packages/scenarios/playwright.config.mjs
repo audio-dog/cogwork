@@ -13,8 +13,8 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   projects: [
     { name: "scenarios", testIgnore: stateScenarios },
-    // A hover that comes before a tooltip listens for the pointer opens nothing. A person cannot
-    // hover a control that fast, so a prototype Scenario that fails gets two more runs.
-    { name: "prototype-states", testMatch: stateScenarios, retries: 2 },
+    // A hover state can fail on the machine of a person who uses it during the run, so a file that
+    // fails there runs again. CI has no person: a failure there must show.
+    { name: "prototype-states", testMatch: stateScenarios, retries: process.env.CI ? 0 : 2 },
   ],
 });
