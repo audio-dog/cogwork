@@ -1,0 +1,128 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  h_46518a29d4dd91 148-159
+docs/decisions/rows/1523-features-composer-1.json
+  h_46518a29d4dd91 78,242
+docs/decisions/rows/1523-features-models-1.json
+  h_46518a29d4dd91 54
+docs/decisions/rows/1523-features-projects-1.json
+  h_46518a29d4dd91 13,114-125
+docs/decisions/rows/1523-features-projects-2.json
+  h_46518a29d4dd91 48-49,146
+docs/decisions/rows/1523-features-search-handoff-1.json
+  h_46518a29d4dd91 14-35,49
+docs/decisions/rows/1523-features-subagents-1.json
+  h_46518a29d4dd91 14-26,93-97,188-193
+docs/decisions/rows/1523-features-threads-detail-1.json
+  h_46518a29d4dd91 121-125,394-396,530-533,616-618,717-738,784-847,863
+docs/decisions/rows/1523-features-threads-detail-2.json
+  h_46518a29d4dd91 13-40,91-172,208-246,317-382,426-471,500-545,624-657,674-705
+docs/decisions/rows/1523-features-threads-list-1.json
+  h_46518a29d4dd91 91-92,428-429,554-556,610-611,670-674,777-781
+docs/decisions/rows/1523-features-threads-list-2.json
+  h_46518a29d4dd91 102-105,208-214,312-315,395-398,536-538
+docs/decisions/rows/chat-threads-sidebar-tools-1.json
+  h_46518a29d4dd91 1-453
+docs/decisions/rows/chat-threads-sidebar-tools-10.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-sidebar-tools-11.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-sidebar-tools-12.json
+  h_46518a29d4dd91 1-409
+docs/decisions/rows/chat-threads-sidebar-tools-13.json
+  h_46518a29d4dd91 1-431
+docs/decisions/rows/chat-threads-sidebar-tools-14.json
+  h_46518a29d4dd91 1-448
+docs/decisions/rows/chat-threads-sidebar-tools-15.json
+  h_46518a29d4dd91 1-453
+docs/decisions/rows/chat-threads-sidebar-tools-16.json
+  h_46518a29d4dd91 1-427
+docs/decisions/rows/chat-threads-sidebar-tools-17.json
+  h_46518a29d4dd91 1-453
+docs/decisions/rows/chat-threads-sidebar-tools-18.json
+  h_46518a29d4dd91 1-411
+docs/decisions/rows/chat-threads-sidebar-tools-19.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-sidebar-tools-2.json
+  h_46518a29d4dd91 1-409
+docs/decisions/rows/chat-threads-sidebar-tools-20.json
+  h_46518a29d4dd91 1-339
+docs/decisions/rows/chat-threads-sidebar-tools-21.json
+  h_46518a29d4dd91 1-324
+docs/decisions/rows/chat-threads-sidebar-tools-22.json
+  h_46518a29d4dd91 1-343
+docs/decisions/rows/chat-threads-sidebar-tools-23.json
+  h_46518a29d4dd91 1-364
+docs/decisions/rows/chat-threads-sidebar-tools-24.json
+  h_46518a29d4dd91 1-377
+docs/decisions/rows/chat-threads-sidebar-tools-25.json
+  h_46518a29d4dd91 1-362
+docs/decisions/rows/chat-threads-sidebar-tools-26.json
+  h_46518a29d4dd91 1-127
+docs/decisions/rows/chat-threads-sidebar-tools-3.json
+  h_46518a29d4dd91 1-376
+docs/decisions/rows/chat-threads-sidebar-tools-4.json
+  h_46518a29d4dd91 1-400
+docs/decisions/rows/chat-threads-sidebar-tools-5.json
+  h_46518a29d4dd91 1-402
+docs/decisions/rows/chat-threads-sidebar-tools-6.json
+  h_46518a29d4dd91 1-457
+docs/decisions/rows/chat-threads-sidebar-tools-7.json
+  h_46518a29d4dd91 1-466
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-sidebar-tools-9.json
+  h_46518a29d4dd91 1-459
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-1.json
+  h_46518a29d4dd91 1-149
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-2.json
+  h_46518a29d4dd91 1-35
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-3.json
+  h_46518a29d4dd91 1-90
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-4.json
+  h_46518a29d4dd91 1-167
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-5.json
+  h_46518a29d4dd91 1-136
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-6.json
+  h_46518a29d4dd91 1-134
+docs/decisions/rows/chat-threads-sidebar-tools-reference-1.json
+  h_46518a29d4dd91 1-217
+docs/decisions/rows/chat-threads-sidebar-tools-reference-10.json
+  h_46518a29d4dd91 1-78
+docs/decisions/rows/chat-threads-sidebar-tools-reference-11.json
+  h_46518a29d4dd91 1-209
+docs/decisions/rows/chat-threads-sidebar-tools-reference-12.json
+  h_46518a29d4dd91 1-239
+docs/decisions/rows/chat-threads-sidebar-tools-reference-13.json
+  h_46518a29d4dd91 1-158
+docs/decisions/rows/chat-threads-sidebar-tools-reference-2.json
+  h_46518a29d4dd91 1-288
+docs/decisions/rows/chat-threads-sidebar-tools-reference-3.json
+  h_46518a29d4dd91 1-248
+docs/decisions/rows/chat-threads-sidebar-tools-reference-4.json
+  h_46518a29d4dd91 1-265
+docs/decisions/rows/chat-threads-sidebar-tools-reference-5.json
+  h_46518a29d4dd91 1-253
+docs/decisions/rows/chat-threads-sidebar-tools-reference-6.json
+  h_46518a29d4dd91 1-266
+docs/decisions/rows/chat-threads-sidebar-tools-reference-7.json
+  h_46518a29d4dd91 1-217
+docs/decisions/rows/chat-threads-sidebar-tools-reference-8.json
+  h_46518a29d4dd91 1-249
+docs/decisions/rows/chat-threads-sidebar-tools-reference-9.json
+  h_46518a29d4dd91 1-263
+docs/spec/chat/threads-sidebar-tools-2.md
+  h_46518a29d4dd91 1-55
+docs/spec/chat/threads-sidebar-tools.md
+  h_46518a29d4dd91 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f20194bf90d388de5e82763abf4a08683534cb73",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
