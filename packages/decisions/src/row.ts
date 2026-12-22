@@ -58,6 +58,7 @@ export const Row = Schema.Union([
     kind: Schema.Literal("assumption"),
     ...common,
     state: Schema.Literals(["open", "accepted", "rejected"]),
+    cites: Schema.optionalKey(Schema.Array(RowId)),
   }),
 ]).pipe(Schema.toTaggedUnion("kind"));
 export type Row = typeof Row.Type;

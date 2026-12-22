@@ -86,7 +86,12 @@ Some kinds have more keys:
 | `acceptance-line` | `feature`: the ID of its feature. `cites`: the IDs of the rows that are its source.             |
 | `journey`         | `features`: the IDs of its features, one or more.                                               |
 | `prototype-item`  | `aspect`: `behaviour`, `state`, `words`, or `layout`.                                           |
-| `assumption`      | `state`: `open`, `accepted`, or `rejected`.                                                     |
+| `assumption`      | `state`: `open`, `accepted`, or `rejected`. Optional `cites`: see below.                        |
+
+A behaviour that no Scenario can reach has no acceptance line: a fault inside Cogwork, a state that
+lasts for an instant. An assumption whose proof is not `scenario` holds it, with its exact words, and
+names in `cites` the prototype rows and the reference rows that it covers. The report then asks no
+acceptance line for those rows.
 
 A `rule` is a rule for each ticket: `print` writes each rule into each build ticket.
 
