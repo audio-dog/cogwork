@@ -255,7 +255,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No Settings file has a value for the default Permission mode. A person starts a thread from the home screen, and the agent runs a shell command. The command runs, and the timeline shows no approval request.",
+    "words": "No Settings file has a value for the default Permission mode. A person opens the home screen. The controls of the home composer show \"Full access\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-01",
@@ -323,17 +323,6 @@
     "cites": ["PM-28"]
   },
   {
-    "id": "TH-01.29",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The home screen shows a Project that has the Repositories \"api\" and \"web\". A person selects \"New worktree\", selects only the Repository \"api\", and sends a message. The new worktree folder has a worktree of \"api\" and no worktree of \"web\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-01",
-    "cites": ["PM-28"]
-  },
-  {
     "id": "TH-01.30",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -342,7 +331,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["AS-103", "LP-119"]
+    "cites": ["LP-114", "LP-119"]
   },
   {
     "id": "TH-02.1",

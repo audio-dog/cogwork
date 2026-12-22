@@ -59,7 +59,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A chat thread is open. Its agent calls the Tool `thread-start`. The thread list has no row for the thread that the agent started.",
+    "words": "A chat thread is open. Its agent calls the Tool `thread-start`, and the call does not ask for a fork. The thread list has no row for the thread that the agent started.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",

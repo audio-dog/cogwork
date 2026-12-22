@@ -29,7 +29,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The home screen shows the Project picker \"No project\", and the date is 16 December 2026. A person sends the message \"Plan the release notes\". The folder `scratch/` in the Data folder has one new folder, and its name starts with `2026-12-16-`, then has words, then an id.",
+    "words": "The home screen shows the Project picker \"No project\". A person sends the message \"Plan the release notes\". The folder `scratch/` in the Data folder has one new folder. Its name starts with the date of that day in the form `YYYY-MM-DD`, then has words, then an id.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
     ],
@@ -300,9 +300,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The home screen shows the Project \"cogwork\", and a person selected a model, \"Supervised\", \"New worktree\" and the base branch \"develop\". The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The empty home composer shows the same Project, model, Permission mode, \"New worktree\" and base branch.",
+    "words": "The home screen shows the Project \"cogwork\", and a person selected \"New worktree\" and the base branch \"develop\". The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The home screen with the empty composer shows the same Project, \"New worktree\" and the base branch \"develop\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.logic.ts#L773-L789"
     ],
     "proof": "scenario",
     "feature": "TH-04",

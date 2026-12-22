@@ -1,0 +1,331 @@
+[
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-01",
+    "read": "ca159c87",
+    "listed": 31,
+    "covered": 27,
+    "items": [
+      {
+        "words": "SP-03: the default of a new thread is \"Full access\". No line of TH-01 starts with no setting and reads \"Full access\" in the controls of the home composer. TH-01.23 does not quote the label.",
+        "source": "SP-03",
+        "verdict": "in-part",
+        "rows": ["TH-01.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.23"]
+        }
+      },
+      {
+        "words": "SP-TH-81: the model is a first value of a new thread for the machine and for the Project of the thread. TH-01.19 sets it for all Projects only. No line has a value of one Project for the model.",
+        "source": "SP-TH-81",
+        "verdict": "in-part",
+        "rows": ["TH-01.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.32"]
+        }
+      },
+      {
+        "words": "SP-TH-81: the effort is a first value for the machine and for the Project of the thread. No line has an effort value of one Project.",
+        "source": "SP-TH-81",
+        "verdict": "in-part",
+        "rows": ["TH-01.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.32"]
+        }
+      },
+      {
+        "words": "SP-TH-81: \"Workspace\" is a first value for the machine and for the Project of the thread. TH-01.21 sets it for all Projects only.",
+        "source": "SP-TH-81",
+        "verdict": "in-part",
+        "rows": ["TH-01.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.33"]
+        }
+      },
+      {
+        "words": "TH-01.23 cannot prove the default. The fake Harness replays a Recording, so \"the command runs, and the timeline shows no approval request\" holds for each Permission mode when the Recording has no approval request. The result to check is the label \"Full access\" in the composer, or the mode that the fake Harness got.",
+        "source": "SP-03",
+        "verdict": "wrong",
+        "rows": ["TH-01.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.23"]
+        }
+      },
+      {
+        "words": "TH-01.29 says \"selects only the Repository \\\"api\\\"\" and names no control, menu or label. A Scenario has no start for this step, and no cited row gives the control (the control is the work of GI-11).",
+        "source": "PM-28",
+        "verdict": "wrong",
+        "rows": ["TH-01.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      },
+      {
+        "words": "AS-103 is a case that the rules decide: LP-114 keeps the composer (CD-06), and for the rest, no row says how a person adds a Project on the home screen of an app with no Project, so CD-07 applies. t3code NoProjectsHero.tsx has \"Add a project, or start without one.\", the button \"Add project\" and \"Start without a project\". TH-01.30 and AS-103 drop \"Add project\" from this screen, and the menu of TH-01.9 has no \"Add project\" item. A person with no Project finds no way to add one on the home screen.",
+        "source": "CD-07",
+        "verdict": "wrong",
+        "rows": ["AS-103", "TH-01.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-01.30", "TH-01.31"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-02",
+    "read": "0cc2417c",
+    "listed": 16,
+    "covered": 15,
+    "items": [
+      {
+        "words": "LP-49: line 3 of a card is a branch icon and the branch, \"main\" with no worktree. LP-49 is not in the bears of TH-02. No line and no assumption says what line 3 of the card of a thread with no Project shows, while Git controls are hidden (the feature row) and t3code shows no branch there. A build from LP-49 shows \"main\".",
+        "source": "LP-49",
+        "verdict": "not-covered",
+        "rows": ["TH-02.10", "TH-08.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-104", "TH-02.19"]
+        }
+      },
+      {
+        "words": "TH-02.6 starts from \"the date is 16 December 2026\" and checks a folder name that starts with `2026-12-16-`. A Scenario can only move the clock of the instance forward from the real date, which is after that day. The result to check is the date of the day of the send.",
+        "source": "PM-13",
+        "verdict": "wrong",
+        "rows": ["TH-02.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-02.6"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-03",
+    "read": "fb2bb14d",
+    "listed": 7,
+    "covered": 7,
+    "items": []
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-04",
+    "read": "d2031148",
+    "listed": 11,
+    "covered": 6,
+    "items": [
+      {
+        "words": "The background send has no prototype row and no prototype component, so task 4 applies, and no line has its one visible result in t3code: the toast \"Started in background\" (useComposerSend.ts:1745-1759).",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["TH-04.1", "TH-04.2"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The surface of TH-04 is the home composer, which has a prototype (LP-114, `layout-prototype-composer-home.tsx`), so CD-04 does not apply. No row gives this toast, so CD-07 and CD-08 take it, with its words, from `useComposerSend.ts`, which is in `files` of TH-04."
+        }
+      },
+      {
+        "words": "The toast \"Started in background\" has the button \"Open\", and a click opens the thread that was sent. No line has the button.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["TH-04.1"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The surface of TH-04 is the home composer, which has a prototype (LP-114, `layout-prototype-composer-home.tsx`), so CD-04 does not apply. No row gives this toast, so CD-07 and CD-08 take it, with its words, from `useComposerSend.ts`, which is in `files` of TH-04."
+        }
+      },
+      {
+        "words": "When the background send fails after the new draft is open, t3code shows the toast \"Background task failed\" with the error and the button \"Open draft\" (useComposerSend.ts:1915-1940). No line has it.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["TH-04.1"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The surface of TH-04 is the home composer, which has a prototype (LP-114, `layout-prototype-composer-home.tsx`), so CD-04 does not apply. No row gives this toast, so CD-07 and CD-08 take it, with its words, from `useComposerSend.ts`, which is in `files` of TH-04."
+        }
+      },
+      {
+        "words": "The command \"Composer: Send and Start New Thread\" (`composer.sendAndNewThread`, Mod+Alt+Enter in a thread that is not a draft) has no acceptance line in TH-04 or in any other feature. A search of all lines for the key and the command finds only TH-04.4, which is the draft case. If TH-36 owns it, it needs a toOthers entry.",
+        "source": "SP-KB-224",
+        "verdict": "not-covered",
+        "rows": ["TH-04.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.7", "TH-04.8"]
+        }
+      },
+      {
+        "words": "SP-KB-217 applies when the send shortcut uses Mod+Enter. This includes \"{mod} + Enter for multiline prompts\" with a message of more than one line: then background send is Mod+Shift+Enter. TH-04.5 and TH-04.6 have only \"{mod} + Enter always\".",
+        "source": "SP-KB-217",
+        "verdict": "in-part",
+        "rows": ["TH-04.5", "TH-04.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.9", "TH-04.10"]
+        }
+      },
+      {
+        "words": "TH-04.3 says that the empty composer keeps the Permission mode \"Supervised\" and the model. No cited row says it. The source is only the words \"same settings\" of the inventory. t3code passes only the workspace mode, the base branch and \"start from origin\" (ChatView.logic.ts:773-789), and a new draft gets the default Permission mode (useHandleNewThread.ts:427, `runtimeMode: defaultRuntimeMode`). docs/user/thread-sidebar.md says \"same workspace mode and base branch\". Read in source, not run.",
+        "source": "SP-KB-224",
+        "verdict": "wrong",
+        "rows": ["TH-04.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-04.3"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-07",
+    "read": "090b5de6",
+    "listed": 26,
+    "covered": 23,
+    "items": [
+      {
+        "words": "t3code shows only \"Check again\" in the warning of an archived thread and of a Subagent thread: \"Change project folder\" and \"Continue without project\" do not show (ChatView.tsx canMove). TH-07 is a task 4 feature, and no line has this state.",
+        "source": "CD-04",
+        "verdict": "not-covered",
+        "rows": ["TH-07.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-07.29"]
+        }
+      },
+      {
+        "words": "GC-06: \"Work locally\" changes the thread to Local mode. TH-07.28 shows the card and its controls, and no line says what \"Work locally\" or \"Retry\" do after the branch is gone. GC-06 is also in the bears of GI-07, so that feature can own the line.",
+        "source": "GC-06",
+        "verdict": "in-part",
+        "rows": ["TH-07.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-07.31", "TH-07.32"]
+        }
+      },
+      {
+        "words": "PM-05: Cogwork refuses a folder that is a Project already, and a worktree folder that Cogwork made. TH-07.17 has only the Project case. No line refuses a worktree folder of Cogwork in \"Change project folder\".",
+        "source": "PM-05",
+        "verdict": "in-part",
+        "rows": ["TH-07.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-07.30"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-08",
+    "read": "e35e1a12",
+    "listed": 50,
+    "covered": 47,
+    "items": [
+      {
+        "words": "WR-3: the lists of Runs, Needs you and the Workflows have no fade in the prototype, and \"The build gives each list the same fade\". TH-08.21 to TH-08.23 have only the thread list. No line of any feature has the fade of the other three lists.",
+        "source": "WR-3",
+        "verdict": "not-covered",
+        "rows": ["TH-08.21", "TH-08.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.43", "TH-08.44", "WR-3"]
+        }
+      },
+      {
+        "words": "LP-106: a row that goes into or out of a shelf fades out at its old place and in at its new place, and does not slide. It is not in the bears of TH-08, and threads-lifecycle says that it bears on TH-08 (the stage check shows this gap). TH-15.29 has the state after it.",
+        "source": "LP-106",
+        "verdict": "not-covered",
+        "rows": ["TH-15.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-106", "TH-08.45"]
+        }
+      },
+      {
+        "words": "SP-GE-19: the switch \"Working section\" decides if the shelf \"Working\" exists. It is not in the bears of TH-08. TH-13.11 has the line, so only the link is lost: the agent that builds the sections does not get the row.",
+        "source": "SP-GE-19",
+        "verdict": "not-covered",
+        "rows": ["TH-13.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-GE-19", "TH-13.11"]
+        }
+      },
+      {
+        "words": "TH-08.42 says that the list has no row for any thread that the agent starts with `thread-start`. `thread-start` can also make a fork (TO-11: \"also in plan mode or as a fork\"), and a fork has a row (LP-39). The line needs the condition that the call is not a fork.",
+        "source": "WR-Q3",
+        "verdict": "wrong",
+        "rows": ["TH-08.42"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-08.42"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-start",
+    "round": 1,
+    "feature": "TH-09",
+    "read": "11f6ace4",
+    "listed": 23,
+    "covered": 19,
+    "items": [
+      {
+        "words": "SP-FR-10 gives the resize handle the aria label \"Resize sidebar\". No line has the label. TH-09.15 has the title only.",
+        "source": "SP-FR-10",
+        "verdict": "in-part",
+        "rows": ["TH-09.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.25"]
+        }
+      },
+      {
+        "words": "SP-FR-10: the handle is not in the tab order, and no key changes the width. No line and no assumption has it.",
+        "source": "SP-FR-10",
+        "verdict": "not-covered",
+        "rows": ["TH-09.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.25", "TH-09.26"]
+        }
+      },
+      {
+        "words": "SP-FR-7: the settings sidebar has no toggle button. TH-09.19 and TH-09.20 test the key and the open state only.",
+        "source": "SP-FR-7",
+        "verdict": "not-covered",
+        "rows": ["TH-09.19", "TH-09.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-09.27"]
+        }
+      },
+      {
+        "words": "SP-FR-7: a window less than 768 px wide is the exception to \"always open\" (SP-FR-259: the sidebar is a sheet, it starts closed, Cmd+B or Ctrl+B opens and closes it, the handle does not show). No line of TH-09 has the narrow window, and SP-FR-259 is only in toOthers for ST-01.",
+        "source": "SP-FR-7",
+        "verdict": "not-covered",
+        "rows": ["TH-09.19"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-FR-7 and SP-FR-259 state the narrow form for the settings sidebar, which ST-01 builds, and `toOthers` gives ST-01 the two rows. SP-FR-259 says that this form is against SP-D14, and that the build must keep the sidebar open or give the window a minimum width, so ST-01 decides it. No row gives the narrow form of the chat sidebar, so CD-07 takes it from `ui/sidebar.tsx`, which is in `files` of TH-09."
+        }
+      }
+    ]
+  }
+]

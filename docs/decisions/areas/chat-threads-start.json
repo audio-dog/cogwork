@@ -566,6 +566,14 @@
       {
         "row": "RD-639",
         "feature": "TH-29"
+      },
+      {
+        "row": "WR-3",
+        "feature": "AU-06"
+      },
+      {
+        "row": "AS-104",
+        "feature": "TH-23"
       }
     ]
   }

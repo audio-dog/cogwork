@@ -23,12 +23,12 @@
     "cites": ["LP-6"]
   },
   {
-    "id": "AS-103",
+    "id": "AS-104",
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "No row says what the home screen shows when the app has no Project. LP-114 puts the composer on the home screen each time that no thread is open, and LP-119 gives the home screen with no Project. t3code shows a screen with no composer and with the buttons \"Add project\" and \"Start without a project\". The home screen shows the form of LP-119: the headline \"What should we work on?\", the Project picker \"No project\", and the composer. The other choice: the screen of t3code with its two buttons.",
-    "reason": "LP-114 and LP-119 are from the prototype that the maintainer accepted, and \"Add project\" is in the Projects menu (LP-20).",
+    "words": "LP-49 gives the third line of each card a branch icon and the branch, with \"main\" for a thread with no worktree. A thread with no Project works in a Scratch folder, which is not a Repository (GC-41), so it has no branch. The third line of its card shows only the icon of the Harness at the right, with no branch icon and no branch. The other choice: the line shows a branch icon and \"main\".",
+    "reason": "The feature TH-02 hides the Git controls of such a thread, and t3code shows the branch of a card only when the thread has one. The prototype has no open card of a thread with no Project.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

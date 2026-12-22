@@ -1,0 +1,212 @@
+[
+  {
+    "id": "TH-01.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project, and the home screen shows the Project picker \"No project\". A person clicks the Project picker. The Add Project browser opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/DraftHeroHeadline.tsx#L203-L211"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-119"]
+  },
+  {
+    "id": "TH-01.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has the effort \"High\" in the row \"Model\" for all Projects, and a different model with the effort \"Low\" for the Project \"docs-site\". A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The model button of the composer shows the model of \"docs-site\" and \"Low\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "TH-01.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has \"Current checkout\" in the row \"Workspace\" for all Projects and \"New worktree\" for the Project \"docs-site\", which has a Repository. A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The row below the composer card shows \"New worktree\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "TH-02.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in the open list. A person looks at its card. The third line of the card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["AS-104", "LP-49"]
+  },
+  {
+    "id": "TH-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread of the Project \"cogwork\" is open, and the composer has the text \"Fix the test\". A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux) in the composer. The main view shows the home screen with an empty composer and the headline \"What should we build in cogwork?\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L108-L109",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1419-L1421"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread is open, and the composer has the text \"Fix the test\". A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux) in the composer. The agent of that thread gets the message \"Fix the test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composer-logic.ts#L108-L109"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" on the page Chat of Settings is \"⌘ + Enter for multiline prompts\". A person types a message of two lines in the composer of the home screen and presses Cmd+Shift+Enter. The main view shows the home screen with an empty composer, and the sidebar has a row for a new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-217", "SP-CH-3"]
+  },
+  {
+    "id": "TH-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" on the page Chat of Settings is \"⌘ + Enter for multiline prompts\". A person types a message of two lines in the composer of the home screen and presses Cmd+Enter. The main view shows the new thread with the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-217", "SP-CH-3"]
+  },
+  {
+    "id": "TH-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread started a Subagent with the Tool `thread-start`, and the folder of the two threads is not on the disk. A person opens the thread of the Subagent in the main view and sends a message. The warning \"Workspace folder missing\" has only the button \"Check again\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L62-L88",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L1399-L1404"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" is not on the disk, and Cogwork made a worktree folder for a different thread. A person selects that worktree folder in the folder picker of \"Change project folder\" and clicks \"Use folder\". The picker stays open with the error \"Could not change the project folder.\", and the Project folder does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ThreadWorkspaceService.ts#L295-L302"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "TH-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a thread shows its failure, because the worktree folder and its local branch are gone. A person clicks \"Work locally\" and sends a message. The agent starts in the Project folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["GC-06", "GC-16"]
+  },
+  {
+    "id": "TH-07.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a thread shows its failure, because the worktree folder and its local branch are gone. A person makes the branch again with Git and clicks \"Retry\". The worktree folder is on the disk again on that branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["GC-06", "GC-16"]
+  },
+  {
+    "id": "TH-08.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and its list has more rows than the sidebar can show. A person looks at the start of the list. The bottom edge of the list fades into the footer, and the top edge has no fade.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-3"]
+  },
+  {
+    "id": "TH-08.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" is on, and its list has more rows than the sidebar can show. A person looks at the start of the list. The bottom edge of the list fades into the footer, and the top edge has no fade.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-3"]
+  },
+  {
+    "id": "TH-08.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open, and an active thread is in the open list. The agent of the thread starts to work. The shelf \"Working\" has the card of the thread, and the open list does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-106", "LP-33"]
+  },
+  {
+    "id": "TH-09.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is open, and the keyboard focus is in the search field \"Search\". A person presses Tab again and again until the focus is in the chat column. The focus never goes to the resize handle, which has the accessible name \"Resize sidebar\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is 256 px wide. A person clicks its right edge one time and presses the Right arrow key. The sidebar is 256 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-10"]
+  },
+  {
+    "id": "TH-09.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chat sidebar is open. A person opens Settings. The window shows no sidebar toggle.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-09",
+    "cites": ["SP-FR-7"]
+  }
+]

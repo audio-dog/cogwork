@@ -53,8 +53,7 @@
       "RD-908",
       "LP-D3",
       "LP-D4",
-      "LP-D8",
-      "AS-103"
+      "LP-D8"
     ]
   },
   {
@@ -101,7 +100,9 @@
       "RD-410",
       "LP-D3",
       "LP-D4",
-      "LP-D8"
+      "LP-D8",
+      "LP-49",
+      "AS-104"
     ]
   },
   {
@@ -150,7 +151,7 @@
       "apps/web/src/hooks/useHandleNewThread.ts",
       "apps/web/src/composerDraftStore.ts"
     ],
-    "bears": ["SP-KB-224", "SP-KB-217", "LP-D3", "LP-D4", "LP-D8"]
+    "bears": ["SP-KB-224", "SP-KB-217", "LP-D3", "LP-D4", "LP-D8", "SP-CH-3"]
   },
   {
     "id": "TH-05",
@@ -314,7 +315,9 @@
       "RD-2101",
       "LP-D3",
       "LP-D4",
-      "LP-D8"
+      "LP-D8",
+      "LP-106",
+      "SP-GE-19"
     ]
   },
   {
