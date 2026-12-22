@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "For each thread the person selects Local (the main checkout) or New worktree (its own branch and folder).",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/BranchToolbarEnvModeSelector.tsx"],
     "bears": [
       "PM-28",
       "GC-01",
@@ -35,6 +37,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects the branch of the thread and the base branch of a new worktree.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/BranchPicker.tsx"],
     "bears": ["GC-13", "GC-60", "GC-A1"]
   },
   {
@@ -48,6 +52,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "\"New thread in this worktree\" , and `mod+shift+l` for the previous worktree.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/PreviousWorktreeItemContent.tsx"],
     "bears": ["GC-03", "GC-05"]
   },
   {
@@ -61,6 +67,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A fixed prefix (`t3/`), a prefix that the model selects (`feat/`, `fix/`), or custom instructions.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/BranchNamingSettings.tsx"],
     "bears": [
       "FS-R1",
       "GC-14",
@@ -88,6 +96,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "From the thread the person commits, pushes, and opens a pull request. A model writes the messages. Each repository has its own actions.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/GitActionsControl.tsx"],
     "bears": [
       "FS-D1",
       "GC-60",
@@ -113,6 +123,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A button runs `git init` in a folder that is not a repository.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/GitActionsControl.tsx"],
     "bears": ["GC-60", "GC-A1", "SP-SC-12", "SP-SC-13", "SP-SC-14"]
   },
   {
@@ -126,6 +138,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread shows the progress of the setup actions for a new worktree. The agent starts at once or waits.",
+    "files": ["docs/user/t3-json.md", "apps/web/src/components/chat/WorktreeSetupCard.tsx"],
     "bears": ["GC-06", "GC-17", "NW-06", "LP-242", "SP-07"]
   },
   {
@@ -140,6 +154,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Location of worktrees, submodules, sparse checkout, fast checkout on macOS (Labs).",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/WorktreesSettings.tsx"],
     "bears": [
       "FS-R3",
       "GC-10",
@@ -169,6 +185,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Rules delete old worktrees (inactive days, merged pull request, settled thread). Delete now shows what it removed and kept. Local changes are safe.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/worktreeCleanup.ts"],
     "bears": [
       "GC-30",
       "GC-31",
@@ -222,6 +240,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`t3.json` gives `create` and `remove` commands. The person approves the exact command text first.",
+    "files": [
+      "docs/user/multi-repo-projects.md",
+      "apps/web/src/components/WorktreeLayoutApprovalDialogHost.tsx"
+    ],
     "bears": [
       "PJ-09",
       "FS-D2",

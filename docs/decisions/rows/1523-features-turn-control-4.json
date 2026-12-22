@@ -14,6 +14,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The WSL backend runs alongside the Windows backend, or alone (\"WSL only\"). Each is an environment in the pickers.",
+    "files": [
+      "apps/web/src/components/settings/ConnectionsSettings.tsx",
+      "apps/desktop/src/backend/DesktopBackendPool.ts"
+    ],
     "bears": ["RM-12"]
   },
   {
@@ -31,6 +36,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The app cannot use a T3 home that the background service owns. The message tells the person to stop the service, or to set a different `T3CODE_HOME` and pair with the server that runs.",
+    "files": ["apps/desktop/src/backend/DesktopHomeOwner.ts", "docs/user/remote-access.md"],
     "bears": []
   },
   {
@@ -48,6 +55,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`t3 up`, `t3 connect`, `t3 status`, `t3 pair`, `t3 auth`, `t3 environment link`.",
+    "files": ["docs/user/cli.md", "apps/server/src/cli/up.ts", "apps/server/src/cli/connect.ts"],
     "bears": []
   },
   {
@@ -65,6 +74,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "\"Add source → Expo Simulators\" takes an Expo access token, a project, and session limits.",
+    "files": ["apps/web/src/components/settings/EasDeviceHostEditor.tsx"],
     "bears": []
   },
   {
@@ -82,6 +93,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A switch makes T3 Connect keep webhook requests for 24 hours at most while the machine is offline.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/SavedEnvironmentRows.tsx"],
     "bears": []
   },
   {
@@ -99,6 +112,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`apps/mobile-nitro` is a port of the mobile client to Nitro UI.",
+    "files": ["apps/mobile-nitro/README.md"],
     "bears": []
   }
 ]

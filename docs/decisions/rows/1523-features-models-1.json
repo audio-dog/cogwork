@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A picker lists providers and models, with search and keyboard control. The person changes the model in the middle of a thread.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/chat/ProviderModelPicker.tsx"],
     "bears": [
       "HA-03",
       "HA-14",
@@ -38,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects a different provider. t3code gives the new session a part of the history.",
+    "files": ["docs/user/portable-handoffs.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["PH-01", "PH-05", "PH-10", "PH-11", "PH-60", "PH-61", "FS-D3", "HA-10", "PH-70"]
   },
   {
@@ -51,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A picker and two shortcuts set the effort level.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/chat/ComposerModelEffort.tsx"],
     "bears": ["CA-08", "MO-15", "LP-280", "LP-284", "SP-KB-111", "SP-MP-43", "SP-MP-29"]
   },
   {
@@ -64,6 +70,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The Traits control sets the service tier and other options that the model has (for example Codex Cyber Access).",
+    "files": ["docs/user/providers-codex.md", "apps/web/src/components/chat/TraitsPicker.tsx"],
     "bears": ["HA-03", "SP-MP-42"]
   },
   {
@@ -79,6 +87,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Four modes: Supervised, Auto-accept edits, Auto, Full access. `mod+shift+a` opens the picker. Changed: Muse Code now has Auto (D `user/permission-modes.md`).",
+    "files": ["docs/user/permission-modes.md", "apps/web/src/components/ComposerContextPermissions.tsx"],
     "bears": [
       "SP-02",
       "SP-03",
@@ -107,6 +117,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting gives the mode for new threads. A project can override it. The default is Full access.",
+    "files": [
+      "docs/user/permission-modes.md",
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx"
+    ],
     "bears": [
       "SP-03",
       "AM-03",
@@ -131,6 +146,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A new thread uses the last provider, model, and options, unless the project sets a model.",
+    "files": ["docs/user/composer.md", "apps/web/src/modelSelection.ts"],
     "bears": ["SP-PR-23", "SP-TH-119", "SP-TH-13", "SP-TH-14"]
   },
   {
@@ -144,6 +161,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person adds a model id that the list does not have, or renames a built-in model.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/settings/CustomModelEditor.tsx"],
     "bears": [
       "SET-06",
       "HA-04",
@@ -180,6 +199,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person hides models from the picker and changes their order.",
+    "files": ["apps/web/src/modelPickerVisibility.ts", "apps/web/src/modelOrdering.ts"],
     "bears": [
       "SET-06",
       "HA-04",
@@ -218,6 +239,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread details show how much of the context window is in use. Changed: Cursor SDK does not declare `reportsContextWindow`, and the web has no reader of the flag. I could not confirm if the meter shows for Cursor SDK.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ThreadDetailsUsage.tsx"],
     "bears": ["HE-10", "PH-34", "LP-293"]
   },
   {
@@ -231,6 +254,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A second model writes thread titles, branch names, commit messages, and pull request text. It is a coding agent, or a \"text generator\" API (OpenAI, Anthropic, OpenRouter, OpenAI-compatible).",
+    "files": ["docs/user/text-generation.md", "apps/web/src/components/settings/TextGeneratorsSettings.tsx"],
     "bears": [
       "DL-01",
       "GC-14",
@@ -263,6 +288,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A second model writes thread titles, branch names, commit messages, and pull request text. It is a coding agent, or a \"text generator\" API (OpenAI, Anthropic, OpenRouter, OpenAI-compatible).",
+    "files": ["docs/user/text-generation.md", "apps/web/src/components/settings/TextGeneratorsSettings.tsx"],
     "bears": ["DL-01"]
   }
 ]

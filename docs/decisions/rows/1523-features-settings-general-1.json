@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Render math, panel animation time, rows of the thread details card, branch controls that stay under the composer.",
+    "files": ["docs/user/appearance.md", "apps/web/src/components/settings/AppearanceSettingsPanel.tsx"],
     "bears": [
       "SET-01",
       "SP-AP-34",
@@ -41,6 +43,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Tool calls in chat, rich text, follow-up behaviour, send shortcut, where subagents open.",
+    "files": ["docs/user/activity-log.md", "apps/web/src/routes/_chat.settings.chat.tsx"],
     "bears": ["SET-01", "SP-CH-9", "SP-CH-10", "SP-CH-11"]
   },
   {
@@ -55,6 +59,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "One Update button in the sidebar updates providers, servers, and the desktop app. A Stable or Nightly track. Release notes. Changed: I found no tray icon. `desk/` has no `Tray` use (S, search). Updates are in the menu and the sidebar only.",
+    "files": ["docs/user/updating.md", "apps/web/src/components/sidebar/UpdateEverythingDialog.tsx"],
     "bears": ["SP-HA-45", "SP-HA-69", "SP-HA-212", "SP-HA-213", "SP-HA-13", "SP-HA-301"]
   },
   {
@@ -69,6 +75,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Contrast, glass opacity, chat width, HTML preview width, effort as a name or as bars, Dev / Nightly identification, word wrap, font smoothing (macOS), time format.",
+    "files": [
+      "apps/web/src/components/settings/AppearanceSettingsPanel.tsx",
+      "apps/web/src/components/settings/TypographySettings.tsx",
+      "apps/web/src/components/settings/SettingsPanels.tsx"
+    ],
     "bears": [
       "SET-01",
       "SP-AP-25",
@@ -94,6 +106,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting selects \"Show finished paragraphs\" (default) or \"Wait for the full response\". A project can override it.",
+    "files": ["packages/contracts/src/settings.ts", "apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["SS-53", "SP-TH-76", "SP-TH-77"]
   },
   {
@@ -108,6 +122,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The desktop or the browser shows a system alert when a thread finishes, fails, or needs input or approval. A setting selects alerts, sound only, or off.",
+    "files": [
+      "apps/web/src/components/settings/NotificationSettings.tsx",
+      "apps/web/src/components/ThreadNotificationCoordinator.tsx"
+    ],
     "bears": ["SP-12", "TO-A6", "WM-51", "SP-GE-14", "SP-GE-15", "SL-37", "SL-24"]
   },
   {
@@ -122,6 +141,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The app icon shows the count of notifications that the person did not read.",
+    "files": [
+      "apps/desktop/src/ipc/methods/notificationBadge.ts",
+      "apps/web/src/components/ThreadNotificationCoordinator.tsx"
+    ],
     "bears": []
   },
   {
@@ -139,6 +163,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The phone gets push alerts, iOS Live Activities, Android Live Updates, and widgets.",
+    "files": ["docs/user/mobile-notifications.md", "packages/contracts/src/relay.ts"],
     "bears": []
   },
   {
@@ -153,6 +179,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A toast shows when a different thread finishes, fails, or needs input or approval while the app has focus. A switch turns it off.",
+    "files": [
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/components/ThreadNotificationCoordinator.tsx"
+    ],
     "bears": ["SET-01", "SP-GE-16"]
   }
 ]

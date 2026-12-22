@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A page lists each command and its shortcut. The person changes or removes a shortcut. `keybindings.json` has `when` conditions.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/settings/KeybindingsSettings.tsx"],
     "bears": [
       "SET-11",
       "SET-12",

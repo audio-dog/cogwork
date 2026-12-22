@@ -14,6 +14,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A map shows the machines and their links. The person drags from one machine to another to link them.",
+    "files": ["apps/web/src/components/settings/EnvironmentsMap.tsx"],
     "bears": []
   },
   {
@@ -31,6 +33,14 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "On Windows, the person selects a WSL distribution. Agents and projects run in it.",
+    "files": [
+      "docs/user/install.md",
+      "apps/desktop/src/wsl/DesktopWslBackend.ts",
+      "apps/desktop/src/wsl/DesktopWslEnvironment.ts",
+      "apps/desktop/src/wsl/DesktopWslServerTree.ts",
+      "apps/desktop/src/wsl/wslPathParsing.ts"
+    ],
     "bears": []
   },
   {
@@ -48,6 +58,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "iOS and Android apps drive a server on a second machine: threads, approvals, pull requests, settings. Drafts and queued messages work offline.",
+    "files": ["docs/user/install.md"],
     "bears": []
   },
   {
@@ -65,6 +77,41 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "An iOS Simulator, an Android Emulator, or an Android phone shows live beside the thread. The person clicks and types on it. Agents drive it with `device_*` tools.",
+    "files": [
+      "docs/user/devices.md",
+      "apps/web/src/components/device/DeviceAndroidFoldControls.tsx",
+      "apps/web/src/components/device/DeviceControlsRail.tsx",
+      "apps/web/src/components/device/DeviceDuoControls.tsx",
+      "apps/web/src/components/device/DeviceDuoGlyph.tsx",
+      "apps/web/src/components/device/DeviceDuoViewport.tsx",
+      "apps/web/src/components/device/DeviceHostAvailability.tsx",
+      "apps/web/src/components/device/DeviceHostUpdates.tsx",
+      "apps/web/src/components/device/DeviceLoadingView.tsx",
+      "apps/web/src/components/device/DevicePanel.tsx",
+      "apps/web/src/components/device/DevicePhoneViewport.tsx",
+      "apps/web/src/components/device/DeviceSetup.tsx",
+      "apps/web/src/components/device/DeviceStreamView.tsx",
+      "apps/web/src/components/device/DeviceToolVersions.tsx",
+      "apps/web/src/components/device/DeviceToolsPanel.tsx",
+      "apps/web/src/components/device/DeviceWorkspace.tsx",
+      "apps/web/src/components/device/deviceFold.ts",
+      "apps/web/src/components/device/deviceFrameLayout.ts",
+      "apps/web/src/components/device/deviceHubApi.ts",
+      "apps/web/src/components/device/deviceHubAtoms.ts",
+      "apps/web/src/components/device/deviceModels.ts",
+      "apps/web/src/components/device/deviceStreamScreen.ts",
+      "apps/web/src/components/device/deviceStreamSession.ts",
+      "apps/web/src/components/device/models/ipad-pro-13-m5-magic-keyboard.glb",
+      "apps/web/src/components/device/models/ipad-pro-13-m5.glb",
+      "apps/web/src/components/device/models/iphone-18-pro-max.glb",
+      "apps/web/src/components/device/models/iphone-18-pro.glb",
+      "apps/web/src/components/device/models/iphone-duo.glb",
+      "apps/web/src/components/device/models/sources.json",
+      "apps/web/src/components/device/mountDeviceViewer.ts",
+      "apps/web/src/components/device/phoneTrackpad.ts",
+      "apps/web/src/components/device/useDeviceControls.ts"
+    ],
     "bears": []
   },
   {
@@ -82,6 +129,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Simulators on a second machine over SSH, or from a Simlock pool (alpha).",
+    "files": ["docs/user/devices.md", "apps/web/src/components/settings/DeviceSourcesSettings.tsx"],
     "bears": []
   },
   {
@@ -99,6 +148,12 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`t3 connect --for <email>` prints a code. Within 7 days, the person approves the machine under \"Machines waiting to join\" on a signed-in device.",
+    "files": [
+      "docs/user/remote-access.md",
+      "apps/server/src/cli/connectRequest.ts",
+      "apps/web/src/components/cloud/HostRequests.tsx"
+    ],
     "bears": []
   },
   {
@@ -116,6 +171,12 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "\"Rename…\", `t3 environment name`, or `environmentName` in `settings.json` names a machine on all devices. A menu sets the machine icon.",
+    "files": [
+      "docs/user/remote-access.md",
+      "apps/web/src/components/settings/RenameEnvironmentDialog.tsx",
+      "apps/web/src/components/settings/EnvironmentIconPicker.tsx"
+    ],
     "bears": []
   },
   {
@@ -133,6 +194,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "On a route that T3 Code found for a T3 Connect machine, a button makes the route independent of T3 Connect.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/settings/EnvironmentRoutesList.tsx"],
     "bears": []
   },
   {
@@ -150,6 +213,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A server measures its uptime. Below 22 hours on most days, clients do not wait for it, and load balancing selects it last. No setting.",
+    "files": ["docs/user/remote-access.md", "apps/server/src/cloud/alwaysOn.ts"],
     "bears": []
   },
   {
@@ -167,6 +232,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A delegated task or a thread link on a linked machine opens read-only in the right panel. \"Connect to interact\" pairs the client.",
+    "files": [
+      "docs/user/remote-access.md",
+      "apps/web/src/routes/_chat.linked.$viaEnvironmentId.$linkedEnvironmentId.$linkedThreadId.tsx"
+    ],
     "bears": []
   },
   {
@@ -184,6 +254,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "\"Details\" on an environment shows which of four stages failed, \"What to try\", \"Retry now\", and \"Copy diagnostics\". `t3 connect status` on the host.",
+    "files": [
+      "docs/user/t3-connect-troubleshooting.md",
+      "apps/web/src/components/settings/ConnectionDiagnosisDetails.tsx"
+    ],
     "bears": []
   },
   {
@@ -201,6 +276,12 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "For one device: switch an environment off, remove it, or pin it.",
+    "files": [
+      "docs/user/remote-access.md",
+      "apps/web/src/components/settings/SavedEnvironmentRows.tsx",
+      "apps/web/src/hooks/useEnvironmentPin.ts"
+    ],
     "bears": []
   },
   {
@@ -218,6 +299,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The thread details show memory, CPU, and disk load of the machine. The agent reads the same data with `t3_environment_read` and changes machine preferences with `t3_environment_preferences_update`.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsMachineLoad.tsx",
+      "apps/server/src/mcp/toolkits/environment/tools.ts"
+    ],
     "bears": ["TH-31"]
   }
 ]

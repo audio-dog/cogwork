@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A subagent that the provider starts shows as a card and a read-only child thread. The person messages the parent.",
+    "files": ["docs/user/subagents.md", "apps/web/src/components/chat/ProviderSubagentBar.tsx"],
     "bears": ["CM-30", "HE-03", "HI-60", "HI-61", "PO-12", "BG-23", "LP-223", "TO-10"]
   },
   {
@@ -26,6 +28,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent calls a t3code tool. A child thread starts with its own composer. The agent can select a different provider, model, or worktree.",
+    "files": ["docs/user/subagents.md", "apps/server/src/mcp/delegatedTaskModes.ts"],
     "bears": ["AM-03", "AM-08", "CM-30", "PO-12", "TO-11", "CM-12", "CM-31", "TO-60", "GC-20"]
   },
   {
@@ -41,6 +45,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An Agents list in the thread opens the timeline of each subagent, in the right panel or the main view.",
+    "files": ["docs/user/subagents.md", "apps/web/src/components/chat/NativeChildWorkDialog.tsx"],
     "bears": ["SA-08", "TH-42", "CM-30"]
   },
   {
@@ -55,6 +61,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Stop on the parent stops its delegated subagents. One subagent can stop alone .",
+    "files": ["docs/user/subagents.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["HI-02", "HI-30", "BG-16", "TO-11", "LP-140", "LP-223", "LP-273", "LP-294", "PO-11"]
   },
   {
@@ -70,6 +78,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A delegated subagent cannot have more permission than its parent.",
+    "files": ["docs/user/subagents.md", "apps/server/src/mcp/delegatedTaskModes.ts"],
     "bears": ["AM-03", "AM-08", "SP-11", "TO-11"]
   },
   {
@@ -86,6 +96,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread stays in a waiting state while background tasks or monitors run. The person sees the list and cancels it.",
+    "files": [
+      "apps/web/src/components/chat/BackgroundWorkDetails.tsx",
+      "packages/contracts/src/orchestrationV2.ts"
+    ],
     "bears": ["HI-11", "HI-60", "HI-61", "HI-64", "HI-65", "PO-31", "BG-11", "LP-273", "HI-04"]
   },
   {
@@ -118,6 +133,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`delegate_task` starts the child thread on a second machine.",
+    "files": ["docs/user/subagents.md", "packages/contracts/src/peerLink.ts"],
     "bears": []
   },
   {
@@ -132,6 +149,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A tab in the right panel shows a tree of subagents with status and time. The person opens one, stops one, or stops a workflow. The tab opens automatically when proactive panels are on.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/ThreadSubagentsPanel.tsx"],
     "bears": ["CM-30", "CM-31", "LP-140", "LP-148", "LP-151", "HE-03"]
   },
   {
@@ -146,6 +165,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent marks a background wait that only a person can end (a sign-in link). The thread asks for input, not Working. The wake stays automatic.",
+    "files": [
+      "packages/shared/src/orchestrationV2PendingBackgroundWork.ts",
+      "apps/server/src/mcp/toolkits/orchestrator/tools.ts"
+    ],
     "bears": ["AM-10", "HI-62", "BG-12", "BG-19", "TO-11", "LP-60", "LP-140", "LP-274", "PO-05"]
   },
   {
@@ -163,6 +187,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A native Claude workflow shows as phases with member agents. The person, or the agent (`t3_workflow_stop`), stops the entire workflow.",
+    "files": [
+      "apps/web/src/components/chat/ThreadLineageWorkflowRow.tsx",
+      "packages/contracts/src/orchestrationV2.ts"
+    ],
     "bears": []
   }
 ]

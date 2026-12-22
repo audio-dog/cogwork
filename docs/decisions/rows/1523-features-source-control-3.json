@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "GitHub, GitLab, Azure DevOps, and Forgejo issues.",
+    "files": ["docs/user/source-control.md", "packages/contracts/src/issue.ts"],
     "bears": ["PM-22", "PM-23", "FS-A6", "PM-A1", "SP-Q305"]
   },
   {
@@ -25,6 +27,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "GitHub, GitLab, Azure DevOps, and Forgejo issues.",
+    "files": ["docs/user/source-control.md", "packages/contracts/src/issue.ts"],
     "bears": ["PM-22"]
   },
   {
@@ -38,6 +42,21 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person connects an API key and binds teams to a project. More than one account is possible.",
+    "files": [
+      "docs/user/source-control.md",
+      "packages/issue-tracker-linear/graphql.config.ts",
+      "packages/issue-tracker-linear/package.json",
+      "packages/issue-tracker-linear/schema/linear.graphql",
+      "packages/issue-tracker-linear/schema/linear.graphql.ts",
+      "packages/issue-tracker-linear/src/server/LinearApi.graphql",
+      "packages/issue-tracker-linear/src/server/LinearApi.graphql.ts",
+      "packages/issue-tracker-linear/src/server/LinearApi.ts",
+      "packages/issue-tracker-linear/src/server/LinearIssueTracker.ts",
+      "packages/issue-tracker-linear/src/server/driver.ts",
+      "packages/issue-tracker-linear/src/shared/issueUrl.ts",
+      "packages/issue-tracker-linear/tsconfig.json"
+    ],
     "bears": [
       "PM-22",
       "PM-23",
@@ -76,6 +95,16 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person connects a site, an email, and an API token, then binds Jira projects.",
+    "files": [
+      "docs/user/source-control.md",
+      "packages/issue-tracker-jira/package.json",
+      "packages/issue-tracker-jira/src/server/JiraApi.ts",
+      "packages/issue-tracker-jira/src/server/JiraIssueTracker.ts",
+      "packages/issue-tracker-jira/src/server/adf.ts",
+      "packages/issue-tracker-jira/src/server/driver.ts",
+      "packages/issue-tracker-jira/tsconfig.json"
+    ],
     "bears": []
   },
   {
@@ -89,6 +118,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "\"Link to this thread\" on an issue, or the agent calls `link_issue`. Linked items lists it.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/issue/IssueThreadLinks.tsx"],
     "bears": ["CM-07", "CM-42", "TO-11", "SP-SC-47", "SP-SC-57", "SP-SC-58", "SP-SC-59", "SP-SC-60"]
   },
   {
@@ -105,6 +136,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent lists, reads, creates, and comments on issues, and sets their state.",
+    "files": [
+      "apps/server/src/mcp/toolkits/issues/handlers.ts",
+      "apps/server/src/mcp/toolkits/issues/tools.ts",
+      "docs/user/source-control.md"
+    ],
     "bears": ["FS-R2", "TO-01", "TO-02", "TO-03", "TO-11", "GC-32"]
   },
   {
@@ -118,6 +155,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A panel lists the pull requests and issues that are linked to the thread.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx"
+    ],
     "bears": ["CM-07", "CM-42", "LP-148", "LP-152"]
   }
 ]

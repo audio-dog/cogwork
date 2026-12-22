@@ -12,6 +12,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person selects more than one thread and applies one action to all. Changed: A selection of threads can now join a group (",
+    "files": ["apps/web/src/threadSelectionStore.ts", "apps/web/src/components/Sidebar.tsx"],
     "bears": []
   },
   {
@@ -26,6 +28,25 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each row shows working, needs approval, needs input, plan ready, limited, and pull request state. Changed: An agent can mark a wait as one that needs the person, for example a sign-in link. The thread then asks for input and does not show Working.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/ThreadStatusIndicators.tsx",
+      "packages/contracts/src/orchestrationV2.ts",
+      "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+      "packages/provider-acp/package.json",
+      "packages/provider-acp/src/server/AcpSessionRuntime.ts",
+      "packages/provider-acp/src/server/adapter.ts",
+      "packages/provider-acp/src/server/clientPolicy.ts",
+      "packages/provider-acp/src/server/clientTerminals.ts",
+      "packages/provider-acp/src/server/elicitationForm.ts",
+      "packages/provider-acp/src/server/mcpOverAcpBridge.ts",
+      "packages/provider-acp/src/server/nativeLogging.ts",
+      "packages/provider-acp/src/server/runtimeModel.ts",
+      "packages/provider-acp/src/server/sessionConfig.ts",
+      "packages/provider-acp/src/server/stderr.ts",
+      "packages/provider-acp/tsconfig.json"
+    ],
     "bears": [
       "HI-04",
       "AM-10",
@@ -60,6 +81,13 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A card shows pull requests, issues, usage, tasks, servers, and the context window. The person selects the rows. Changed: The card also has Repositories, Automations, Lineage, Side chats, and Machine load (off by default).",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/chat/ThreadDetailsCard.tsx",
+      "apps/web/src/components/chat/threadDetailsItems.ts",
+      "apps/web/src/threadDetailsExpandedStore.ts"
+    ],
     "bears": [
       "LP-129",
       "LP-139",
@@ -92,6 +120,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A panel beside the thread has tabs: Browser, Terminal, Files, Diff, Pull request, Linked items, Device, Side chat. `mod+shift+t` opens the last closed tab again. Changed: New tab kind Subagents. New tab action \"Keep open\" for a file preview tab.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/RightPanelTabs.tsx"],
     "bears": ["LP-1", "LP-129", "LP-147", "LP-148", "WR-67", "LP-D9"]
   },
   {
@@ -105,6 +135,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A subagent or a second thread opens as a tab in the right panel.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/SideThreadPane.tsx"],
     "bears": ["LP-149"]
   },
   {
@@ -119,6 +151,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/side` or `/btw` asks a question with the context of the thread. The main history does not change.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/useSideChat.ts"],
     "bears": ["CM-30", "PH-81", "TO-11", "FS-D3", "LP-149", "LP-D9", "PH-80"]
   },
   {
@@ -133,6 +167,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A button under a reply starts a new thread from that point. Changed: Confirmed for Cursor SDK: \"Cursor Agent SDK does not expose native agent forks\" (`pkg/provider-cursor/src/server/adapter.ts`).",
+    "files": [
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "docs/user/portable-handoffs.md",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
     "bears": ["CM-30", "PH-80", "PH-A3", "TO-11", "FS-D3", "LP-236"]
   },
   {
@@ -146,6 +186,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Next and previous thread, `mod+1` to `mod+9`, back and forward.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/navigationHistory.ts"],
     "bears": ["SP-KB-311"]
   },
   {
@@ -161,6 +203,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Files dropped on a row open the thread and attach to its composer.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/sidebarPendingFileDropStore.ts"],
     "bears": []
   },
   {
@@ -176,6 +220,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The sidebar says when memory, disk, or CPU is low. On Linux the person can force stop an agent. Changed: The notice can now be hidden until the problem clears, for an hour, or until tomorrow. Evidence: D `user/background-service.md`. Changed: Text change only: \"Low on memory\". Changed: I did not confirm in source that force stop is for Linux only. The docs heading says Linux.",
+    "files": [
+      "docs/user/background-service.md",
+      "apps/web/src/components/sidebar/SidebarHostPressureWarning.tsx"
+    ],
     "bears": ["PO-32"]
   },
   {
@@ -190,6 +239,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A small map of the conversation lets the person jump to a message.",
+    "files": ["apps/web/src/components/chat/TimelineMinimap.tsx"],
     "bears": ["LP-138", "LP-225"]
   },
   {
@@ -206,6 +257,13 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A group keeps related threads together in the sidebar, across projects and machines. Agents can read and change groups. A Labs switch for each machine, off by default. The person puts threads in a named group from the thread menu, by drag, or for many selected threads. The group heading collapses and has a menu: new thread in group, rename, ungroup, pin, settle, snooze, wake.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "packages/contracts/src/settings.ts",
+      "packages/contracts/src/orchestrationV2.ts",
+      "apps/web/src/components/sidebar/SidebarThreadGroup.tsx"
+    ],
     "bears": ["LP-89"]
   },
   {
@@ -222,6 +280,13 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "**Pop out into window** opens a thread in its own window. **Bring back here** returns it. A thread that an agent starts joins the group of its parent. A fork joins the group of its source. An agent adds or removes threads with `t3_thread_group`.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/threadPopoutStore.ts",
+      "apps/server/src/mcp/toolkits/thread/tools.ts",
+      "apps/server/src/mcp/spawnGroup.ts"
+    ],
     "bears": []
   },
   {
@@ -252,6 +317,12 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Desktop only. A Labs switch, then \"Pop out into window\" in the thread menu. The window has the chat and the composer only. \"Return to main window\" brings it back.",
+    "files": [
+      "apps/web/src/threadPopoutStore.ts",
+      "apps/desktop/src/ipc/methods/window.ts",
+      "packages/contracts/src/settings.ts"
+    ],
     "bears": []
   }
 ]

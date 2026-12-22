@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A thread has an interaction mode: `default` or `plan`. `/plan` and `/default` are t3code slash commands. In plan mode the agent makes a plan and does not edit. I did not find the control that sets it (see the notes). Changed: `/plan` and `/default` are not offered in a client. No web or mobile control sets `plan`. CO-10 names the same two commands.",
+    "files": ["packages/contracts/src/providerPolicy.ts", "packages/shared/src/composerTrigger.ts"],
     "bears": ["HI-50", "HI-51", "FS-D6"]
   },
   {
@@ -25,6 +27,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The plan shows as a card. The person expands it, copies it, downloads it as Markdown, saves it to the workspace, or quotes from it.",
+    "files": ["apps/web/src/components/chat/ProposedPlanCard.tsx"],
     "bears": ["HI-52", "LP-240"]
   },
   {
@@ -39,6 +43,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread row shows that a plan waits for the person. Changed: \"Plan Ready\" needs the mode `plan` (S `web/components/Sidebar.logic.ts:1348`). A person cannot set it, so the status shows only for PL-05 threads. I did not confirm this in a running app.",
+    "files": ["apps/web/src/components/Sidebar.logic.ts"],
     "bears": ["HI-52"]
   },
   {
@@ -52,6 +58,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread details show the todo list of the agent and how many items are done.",
+    "files": ["docs/user/providers-claude.md", "apps/web/src/components/chat/ThreadDetailsTasks.tsx"],
     "bears": ["PH-70", "TH-24", "LP-293"]
   },
   {
@@ -65,6 +73,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An agent starts a thread in plan mode, or a workflow step sets it.",
+    "files": ["docs/user/workflows.md"],
     "bears": ["HI-50", "SP-14", "WM-06", "TO-11", "FS-D6", "SL-16"]
   }
 ]

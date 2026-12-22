@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person sends a message. The reply, the reasoning, and the tool activity stream in. A \"Starting\" phase shows before the first output.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerSend.ts"],
     "bears": ["SS-52", "LP-235", "SS-53"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A message sent while the agent works stays on the server for the next turn.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/QueuedRunsControl.tsx"],
     "bears": ["HI-02", "HI-23", "HI-24", "HI-25", "HI-26", "HI-A8", "LP-282", "SS-43"]
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A message goes into the running turn.",
+    "files": ["docs/user/composer.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": [
       "HI-01",
       "HI-02",
@@ -62,6 +68,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting selects Queue or Steer as the default. `mod+Enter` does the other one.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ComposerPrimaryActions.tsx"],
     "bears": ["HI-01", "HI-A1", "LP-281", "LP-282", "SP-CH-6", "SP-CH-7", "SP-CH-8"]
   },
   {
@@ -75,6 +83,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each queued message has Send now, Edit, and Remove. `mod+Shift+Enter` steers the oldest one.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useQueuedRunEdit.ts"],
     "bears": ["HI-24", "LP-283"]
   },
   {
@@ -88,6 +98,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Stop interrupts the agent. It also stops delegated subagents.",
+    "files": ["docs/user/keybindings.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["HI-02", "HI-10", "HI-30", "HI-32", "LP-272", "LP-281", "SP-KB-111", "PO-14", "BG-16"]
   },
   {
@@ -101,6 +113,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "When a thread does not react to Stop, a second action ends it.",
+    "files": [
+      "apps/web/src/components/chat/useForceStopThread.ts",
+      "packages/contracts/src/orchestrationV2.ts"
+    ],
     "bears": ["HI-31", "HI-A6", "PO-33", "LP-272", "PO-34"]
   },
   {
@@ -114,6 +131,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "After a stop or a server restart, queued messages pause. Resume in an empty composer continues.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerResume.ts"],
     "bears": ["HI-02", "HI-53", "PO-23", "PO-06", "PO-44"]
   },
   {
@@ -127,6 +146,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "After an update, a crash, or a reboot, active threads continue with no action from the person. Threads that wait for the person do not.",
+    "files": ["docs/user/updating.md", "apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.ts"],
     "bears": ["CM-04", "HI-06", "HI-24", "HI-54", "SP-TH-34", "SP-TH-35", "SP-TH-36", "SL-32", "PO-43"]
   },
   {
@@ -141,6 +162,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A row in the timeline has a Retry button when a turn did not start.",
+    "files": ["apps/web/src/components/chat/V2LifecycleRow.tsx", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["HI-56", "GC-06", "GC-13"]
   },
   {
@@ -155,6 +178,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/goal <criteria>` makes the agent work across turns until the goal is met. `/goal clear`, `pause`, and `resume` control it.",
+    "files": ["docs/user/composer.md", "apps/server/src/orchestration-v2/ProviderTurnStartService.ts"],
     "bears": ["HI-55", "HE-13", "PH-70", "LP-275", "PH-A6", "SL-15"]
   },
   {
@@ -169,6 +194,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/compact` makes the context smaller. Claude also has an auto-compact threshold and a Compact chip for idle threads.",
+    "files": ["docs/user/providers-claude.md", "apps/web/src/components/chat/compaction.logic.ts"],
     "bears": ["HI-55", "LP-221", "LP-288", "SL-14"]
   },
   {
@@ -182,6 +209,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/clear` starts a new provider session. Earlier messages stay above a \"New session\" line.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ComposerFreshSession.tsx"],
     "bears": ["HI-55", "CM-05", "CM-22", "PH-12", "PO-04", "PO-33", "LP-270", "SL-15"]
   },
   {
@@ -196,6 +225,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "When the provider is at its limit, the thread shows Resume, Resume at reset, and Snooze until reset. Settings can make these automatic.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx"],
     "bears": [
       "HA-19",
       "HA-24",
@@ -227,6 +258,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A line shows what the agent does now and the elapsed time.",
+    "files": ["docs/user/activity-log.md", "apps/web/src/components/chat/ThreadNow.tsx"],
     "bears": ["LP-208"]
   }
 ]

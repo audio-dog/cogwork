@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Markdown shows styled while the person types. Lists, quotes, and code blocks have keyboard rules. A setting turns it off.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/ComposerPromptEditorTiptap.tsx"],
     "bears": ["SP-CH-1", "SP-CH-2"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A message holds 120,000 characters. A paste of 32 KiB or more becomes a text-file attachment.",
+    "files": ["docs/user/composer.md", "apps/web/src/composer-logic.ts"],
     "bears": ["PH-33"]
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Drag, paste, or pick up to 100 files. Images show as thumbnails. Files upload to the machine of the thread.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerAttachmentIntake.ts"],
     "bears": ["SS-21", "LP-232", "LP-286"]
   },
   {
@@ -49,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "On desktop, a dropped folder adds its path. Nothing uploads.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/folderDrop.ts"],
     "bears": []
   },
   {
@@ -62,6 +70,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`@` and part of a file name searches the workspace and inserts a file chip.",
+    "files": ["apps/web/src/components/chat/FileSearchResults.tsx", "packages/shared/src/composerTrigger.ts"],
     "bears": ["LP-289"]
   },
   {
@@ -75,6 +85,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`@` and part of a title, a dragged thread, or a pasted link adds a thread chip. The agent reads the thread on demand.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/ThreadLinkPicker.tsx"],
     "bears": ["PH-A5", "LP-252", "LP-291"]
   },
   {
@@ -88,6 +100,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`@` and part of a project name inserts the project folder path.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useComposerMenuItems.ts"],
     "bears": []
   },
   {
@@ -103,6 +117,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "`@opus` names a model in the prompt (for delegation). The thread model does not change.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ModelMentionChip.tsx"],
     "bears": ["HA-03"]
   },
   {
@@ -116,6 +132,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`#` lists recent pull requests. Digits match a number. A word searches.",
+    "files": ["docs/user/composer.md", "packages/contracts/src/composerContext.ts"],
     "bears": []
   },
   {
@@ -130,6 +148,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/` lists t3code commands (`/model`, `/plan`, `/default`) and the commands of the provider (`/compact`, `/clear`, `/context`).",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ComposerCommandMenu.tsx"],
     "bears": ["HI-A1", "PH-42", "SK-04", "LP-289", "HI-55"]
   },
   {
@@ -143,6 +163,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`$` lists the Skills of the selected provider. A Skill chip goes in the message.",
+    "files": ["docs/user/composer.md", "apps/web/src/providerSkillSearch.ts"],
     "bears": ["DL-08", "SK-04", "LP-253", "LP-289", "SK-07"]
   },
   {
@@ -156,6 +178,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Terminal text, review comments, browser annotations, pull requests, and threads show as chips at the cursor. Copy and paste keep them.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/ContextChip.tsx"],
     "bears": ["LP-233", "LP-290", "SP-D10"]
   },
   {
@@ -169,6 +193,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects text in a reply or a plan and clicks Cite. A quote chip with an optional comment goes in the composer.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/AssistantSelectionToolbar.tsx"],
     "bears": ["LP-239", "LP-290"]
   },
   {
@@ -182,6 +208,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`ArrowUp` in an empty composer brings back earlier prompts.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/composerPromptHistory.ts"],
     "bears": ["LP-289"]
   },
   {
@@ -198,6 +226,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "After a turn, a predicted next message shows. `Tab` accepts it.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/usePromptSuggestion.ts"],
     "bears": []
   },
   {
@@ -213,6 +243,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "`mod+S` puts the draft and its attachments in a stash. The same shortcut brings it back.",
+    "files": ["docs/user/composer.md", "apps/web/src/promptStashStore.ts"],
     "bears": []
   },
   {
@@ -229,6 +261,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A microphone button or `mod+shift+d` dictates into the draft. Audio goes on-device, to a machine, or to a cloud provider that the person selects.",
+    "files": ["docs/user/voice-input.md", "apps/web/src/components/chat/ComposerSpeechButton.tsx"],
     "bears": []
   },
   {
@@ -243,6 +277,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file chip opens a preview: code, Markdown, CSV, PDF, ZIP, audio. A password prompt unlocks protected files.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/files/AttachmentFilePreview.tsx"],
     "bears": ["DI-07a"]
   }
 ]

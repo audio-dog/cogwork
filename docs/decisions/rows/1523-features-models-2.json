@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A star on a model, in the picker and in Settings → Providers → Models. The picker has a Favorites group.",
+    "files": ["apps/web/src/components/chat/ModelListRow.tsx", "packages/contracts/src/settings.ts"],
     "bears": [
       "LP-284",
       "SP-HA-312",
@@ -32,6 +34,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The picker shows a mode as unavailable and gives the cause: Claude settings turn auto mode off, or the managed policy limit.",
+    "files": [],
     "bears": ["HI-01", "SP-15", "SP-16", "PO-04"]
   },
   {
@@ -45,6 +49,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An Appearance setting shows the effort as a label or as bars.",
+    "files": [],
     "bears": ["MO-03", "CA-08", "LP-280", "SP-AP-56", "SP-AP-237"]
   },
   {
@@ -58,6 +64,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A new model has a badge. Older models are in a group that the person opens.",
+    "files": [],
     "bears": []
   }
 ]

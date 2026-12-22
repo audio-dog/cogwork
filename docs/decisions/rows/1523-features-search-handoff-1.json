@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The command palette searches threads by title, branch, pull request, project, and message text. Quotes give an exact phrase.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/threadSearch.ts"],
     "bears": ["SS-30", "SS-34", "WR-Q4"]
   },
   {
@@ -25,6 +27,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`mod+f` searches the messages and plans of the open thread. `Enter` moves to the next match.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/chat/ThreadFindBar.tsx"],
     "bears": ["SS-34", "LP-226"]
   },
   {
@@ -39,6 +43,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A dialog searches the content of the project files.",
+    "files": [
+      "apps/web/src/components/search/ProjectContentSearchDialog.tsx",
+      "packages/contracts/src/keybindings.ts"
+    ],
     "bears": []
   },
   {
@@ -55,6 +64,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A shortcut captures a desktop window, with its title and accessibility text, and attaches it to the draft.",
+    "files": ["docs/user/snap-shot.md"],
     "bears": []
   },
   {
@@ -70,6 +81,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "When the provider changes, or a fork or a restart cannot continue the native session, t3code gives the new session a selection of the history within a token budget. The agent can read the rest with a tool.",
+    "files": ["docs/user/portable-handoffs.md", "packages/provider-core/src/server/handoffBudget.ts"],
     "bears": [
       "PH-01",
       "PH-02",
@@ -136,6 +149,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`mod+shift+c` copies the pull request URL or a thread link. The menu also copies the thread id. A pasted thread link becomes a chip.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/keybindings.ts"],
     "bears": ["LP-84", "PH-A5"]
   },
   {
@@ -153,6 +168,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A URL opens t3code with a draft that holds a prompt, and optionally a repository, provider, model, or pull request. It does not send. The person copies such a link from the composer or a sent message.",
+    "files": ["docs/user/prompt-links.md", "apps/web/src/components/promptLinks/copyPromptLink.ts"],
     "bears": []
   },
   {
@@ -170,6 +187,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The person shares one thread with a second person in a browser, with no account. The guest sees the thread live. A guest message waits for approval.",
+    "files": ["docs/user/guest-links.md", "apps/web/src/components/chat/GuestShareControls.tsx"],
     "bears": []
   },
   {
@@ -184,6 +203,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent searches threads by title, branch, pull request, project, then message text, with `t3_thread_search`.",
+    "files": ["apps/server/src/mcp/toolkits/thread/tools.ts"],
     "bears": ["SS-34", "TO-11", "TO-10"]
   }
 ]

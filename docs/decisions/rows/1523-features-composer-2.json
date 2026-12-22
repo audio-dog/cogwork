@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A click opens media. The person saves it or copies its path.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ExpandedImageDialog.tsx"],
     "bears": ["LP-232", "LP-249"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each thread keeps its draft. A new thread is a draft with its own route until the first send.",
+    "files": ["apps/web/src/composerDraftStore.ts", "apps/web/src/routes/_chat.draft.$draftId.tsx"],
     "bears": []
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Pickers for model, effort, permissions, workspace mode, branch, and machine sit under the composer. Each has a shortcut.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/chat/ComposerControlsBar.tsx"],
     "bears": ["LP-278", "LP-D10", "SP-AP-237"]
   },
   {
@@ -49,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`Enter` sends, or `mod+Enter` sends. `Shift+Enter` is a new line.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["SP-CH-3", "SP-CH-8"]
   },
   {
@@ -62,6 +70,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Under a sent message: Edit from here and Copy prompt link. Context chips stay visible.",
+    "files": ["apps/web/src/components/chat/TimelineUserMessageRow.tsx"],
     "bears": ["PH-82", "PH-04", "LP-230", "GC-52", "GC-A6"]
   },
   {
@@ -94,6 +104,12 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Settings select where the audio goes, download a local transcription model, hold a dictionary of terms, clean the transcript with a model, and set the order of microphones. Changed: Settings → Voice now has a Read aloud section also. Evidence: S `web/components/settings/ReadAloudSettingsSection.tsx`.",
+    "files": [
+      "docs/user/voice-input.md",
+      "apps/web/src/components/settings/VoiceSettingsPanel.tsx",
+      "apps/web/src/components/settings/ReadAloudSettingsSection.tsx"
+    ],
     "bears": []
   },
   {
@@ -110,6 +126,12 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A Read aloud button is beside a completed reply. The spoken word is highlighted. A small player pauses, stops, and sets the speed. A click on a word, or \"Read from here\" on a selection, starts there. Voices: system, local model, Grok TTS, OpenRouter, ElevenLabs. **Read aloud** below a reply speaks it. A player above the composer has pause, speed, and stop, and the word that is read is highlighted. Settings → Voice selects System voices, a local model, Grok TTS, OpenRouter, or ElevenLabs.",
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/ReadAloudBar.tsx",
+      "packages/contracts/src/readAloud.ts"
+    ],
     "bears": []
   },
   {
@@ -123,6 +145,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`mod+alt+Enter` in an existing thread sends, then opens a new draft.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/composer-logic.ts"],
     "bears": []
   },
   {
@@ -136,6 +160,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A Reply button below a reply adds a response chip to the composer. The agent reads that response again by its id.",
+    "files": [
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "packages/contracts/src/composerContext.ts"
+    ],
     "bears": ["LP-236", "LP-271"]
   },
   {
@@ -152,6 +181,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`@` and a machine name adds a machine chip, when linked environments are available.",
+    "files": ["apps/web/src/components/chat/useComposerMenuItems.ts", "docs/user/composer.md"],
     "bears": []
   },
   {
@@ -167,6 +198,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "In the preview of a draft image, \"Draw on image\" adds freehand lines, arrows, and text labels.",
+    "files": [
+      "apps/web/src/components/chat/ImageAnnotationOverlay.tsx",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx"
+    ],
     "bears": []
   },
   {
@@ -180,6 +216,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A character typed, or text pasted, outside a text field goes to the composer.",
+    "files": [
+      "apps/web/src/components/chat/composerFocusRedirect.ts",
+      "apps/web/src/components/chat/usePasteToFocusComposer.ts"
+    ],
     "bears": []
   },
   {
@@ -196,6 +237,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A reply shows a template card (document, presentation, spreadsheet, and more). \"Use template\" adds its prompt to the composer.",
+    "files": ["apps/web/src/components/ChatMarkdown.tsx", "packages/shared/src/codexArtifactTemplates.ts"],
     "bears": []
   }
 ]

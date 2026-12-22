@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A drawer holds terminals that run on the machine of the thread. The person adds, splits, and closes them.",
+    "files": ["docs/user/terminal.md", "apps/web/src/components/ThreadTerminalDrawer.tsx"],
     "bears": ["SP-A3", "GC-06", "TH-25", "TH-27"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each terminal keeps 5,000 lines on the server. They are there after a reconnect.",
+    "files": ["docs/user/terminal.md", "apps/server/src/terminal/Manager.ts"],
     "bears": []
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A terminal also opens as a tab in the right panel.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/RightPanelTabs.tsx"],
     "bears": ["TH-25", "LP-148", "LP-153"]
   },
   {
@@ -49,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects terminal output and adds it to the composer as a chip.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/TerminalContextInlineChip.tsx"],
     "bears": []
   },
   {
@@ -63,6 +71,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A URL or a file path in the terminal opens in the browser panel or the file viewer.",
+    "files": ["apps/web/src/terminal-links.ts"],
     "bears": ["FS-A2"]
   },
   {
@@ -77,6 +87,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread details list the local servers that the terminals or the agent started, with ports. A click opens one in the browser panel. Stop ends it.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/ThreadServersPanel.tsx"],
     "bears": ["FS-A2", "PO-31"]
   },
   {
@@ -90,6 +102,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`T3CODE_TERMINAL_SHELL` sets the shell of new terminals.",
+    "files": ["docs/user/terminal.md", "apps/server/src/terminal/Manager.ts"],
     "bears": []
   },
   {
@@ -103,6 +117,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A code block in a message has \"Run in terminal\". The command runs in a terminal of the thread.",
+    "files": [
+      "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts"
+    ],
     "bears": ["SP-A3", "TL-4", "LP-245"]
   },
   {
@@ -116,6 +135,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "t3code asks before it closes a terminal and stops its process. A setting turns this off.",
+    "files": [
+      "apps/web/src/lib/terminalCloseConfirm.ts",
+      "apps/web/src/components/settings/SettingsPanels.tsx"
+    ],
     "bears": ["FS-R1", "SP-GE-24"]
   },
   {
@@ -129,6 +153,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread row shows \"Terminal process running\". The terminal label is the name of the running command.",
+    "files": ["apps/web/src/components/ThreadStatusIndicators.tsx", "apps/server/src/terminal/Manager.ts"],
     "bears": ["BG-16"]
   },
   {
@@ -142,6 +168,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settle closes idle terminals and the terminals of actions with `stopOnSettle`. A terminal that runs a program holds back automatic settlement.",
+    "files": ["docs/user/thread-sidebar.md", "apps/server/src/orchestration-v2/ThreadSettlementService.ts"],
     "bears": ["PO-02", "PO-03"]
   },
   {
@@ -155,6 +183,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Menu: Add to chat, Copy, Paste, Jump to latest. Keys scroll by page, jump to start or latest, select all, go to the next terminal. A split group holds 4 terminals.",
+    "files": ["docs/user/terminal.md", "apps/web/src/components/ThreadTerminalDrawer.tsx"],
     "bears": ["SET-11", "SET-12", "SP-KB-Q4"]
   },
   {
@@ -168,6 +198,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each terminal has `T3CODE_THREAD_ID` and `TERM_PROGRAM=t3code`. Project actions also get `T3CODE_PROJECT_ROOT` and `T3CODE_WORKTREE_PATH`.",
+    "files": ["apps/server/src/terminal/Manager.ts", "packages/shared/src/projectScripts.ts"],
     "bears": ["DA-02"]
   }
 ]

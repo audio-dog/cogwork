@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings connect GitHub, GitLab, Forgejo, Gitea, Bitbucket, Azure DevOps, GitCafe, Cursor Origin, and TanStack Source (beta), through a host CLI login or a token. Rescan finds logins.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/settings/SourceControlSettings.tsx"],
     "bears": [
       "FS-A3",
       "FS-A6",
@@ -53,6 +55,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Settings connect GitHub, GitLab, Forgejo, Gitea, Bitbucket, Azure DevOps, GitCafe, Cursor Origin, and TanStack Source (beta), through a host CLI login or a token. Rescan finds logins.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/settings/SourceControlSettings.tsx"],
     "bears": ["FS-A3"]
   },
   {
@@ -66,6 +70,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Git actions commit, push, and open the pull request. A model writes the title and the description. Settings give the writing style.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/settings/SourceControlWritingSettings.tsx"
+    ],
     "bears": [
       "FS-R1",
       "GC-60",
@@ -96,6 +105,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A page lists pull requests with filters, sort, and saved views. `Shift`-drag closes many (GitHub).",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/pullRequest/PullRequestsPage.tsx"],
     "bears": []
   },
   {
@@ -112,6 +123,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Summary, timeline, code, checks, and commits. The person comments on lines, submits a review, requests reviewers, sets labels, and edits the title.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/pullRequest/PullRequestDetailPanel.tsx"
+    ],
     "bears": []
   },
   {
@@ -128,6 +144,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Merge, auto-merge, open a revert pull request, approve fork workflows.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/pullRequest/PullRequestDetailActions.tsx"
+    ],
     "bears": []
   },
   {
@@ -144,6 +165,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The person checks off files in the code tab.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/pullRequest/filesViewedStore.ts"],
     "bears": []
   },
   {
@@ -160,6 +183,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "An agent reads the pull request in a read-only checkout and writes an ordered tour of the change.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/pullRequest/PullRequestGuideTab.tsx"],
     "bears": []
   },
   {
@@ -176,6 +201,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The page shows the layers of a stack. Merge stack merges a pull request and the layers below. Rebase stack updates the remote branches.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/pullRequest/PullRequestStackMenu.tsx"],
     "bears": []
   },
   {
@@ -189,6 +216,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The server links an open pull request that matches the branch of the thread. The person links or unlinks by hand. A Linked items panel lists them.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx"
+    ],
     "bears": ["CM-07", "CM-42", "GC-71", "TO-11"]
   },
   {
@@ -202,6 +234,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person asks the agent to watch a pull request. The server polls each 2 minutes and wakes the agent on a failed check, a new review, a conflict, or a merge.",
+    "files": ["docs/user/source-control.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["GC-72", "GC-73", "TO-11"]
   },
   {
@@ -217,6 +251,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent reads, opens, updates, comments on, and merges pull requests, and reads CI logs, with the sign-in of the person.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
+      "apps/server/src/mcp/toolkits/pullRequests/tools.ts"
+    ],
     "bears": ["FS-R2", "TO-01", "TO-03", "NW-52", "SP-17"]
   }
 ]

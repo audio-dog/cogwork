@@ -15,6 +15,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent reads, opens, updates, comments on, and merges pull requests, and reads CI logs, with the sign-in of the person.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/server/src/mcp/toolkits/pullRequests/handlers.ts",
+      "apps/server/src/mcp/toolkits/pullRequests/tools.ts"
+    ],
     "bears": ["AM-06", "FS-R2", "TO-01", "TO-03", "SP-17"]
   },
   {
@@ -28,6 +34,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A dialog starts a worktree thread on the branch of a pull request.",
+    "files": ["apps/web/src/components/PullRequestThreadDialog.tsx"],
     "bears": ["GC-03", "GC-A1"]
   },
   {
@@ -41,6 +49,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread row and the details card show the state and the checks of the linked pull request.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/ThreadDetailsPrRow.tsx"],
     "bears": ["GC-72", "GC-A1"]
   },
   {
@@ -57,6 +67,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A setting opens pull request and commit links in t3code, not in the external browser.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/settings/SettingsPanels.logic.ts"],
     "bears": []
   },
   {
@@ -73,6 +85,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A setting removes agent co-author trailers from GitHub merge commits.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/settings/ProjectDefaultsSettings.tsx"],
     "bears": []
   },
   {
@@ -89,6 +103,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "One machine reads or acts on pull requests through a second machine that has the sign-in.",
+    "files": [
+      "docs/user/source-control.md",
+      "apps/web/src/components/settings/PullRequestRoutingSettings.tsx"
+    ],
     "bears": []
   },
   {
@@ -104,6 +123,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A button starts a device-code sign-in (**Copy code & open GitHub**). The person installs the app on an organization and signs out. The text promises a higher API rate limit than a token.",
+    "files": [
+      "apps/web/src/components/settings/SourceControlAppSignInSettings.tsx",
+      "packages/source-control-github/src/server/GitHubAppSignIn.ts"
+    ],
     "bears": ["GC-70"]
   },
   {
@@ -117,6 +141,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The row shows one action for the state: **Resolve** (conflicts), **Ready**, **Fix** (failed checks), **Merge** (with confirm). Resolve and Fix put a task in the composer of the thread, or start a thread. A popover lists the checks. An eye icon stops the watch.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts"
+    ],
     "bears": ["GC-72", "GC-A1", "LP-139", "LP-293"]
   },
   {
@@ -133,6 +162,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The row shows one action for the state: **Resolve** (conflicts), **Ready**, **Fix** (failed checks), **Merge** (with confirm). Resolve and Fix put a task in the composer of the thread, or start a thread. A popover lists the checks. An eye icon stops the watch.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts"
+    ],
     "bears": []
   },
   {
@@ -149,6 +183,13 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "On the pull request: **Ask a question**, **Explain this PR**, fix the findings, **Resolve conflicts**. On a comment: **Fix in a thread**, **Add to chat**. On diff lines: **Add to agent**. On a guide stop: **Ask agent**. Each opens a thread with the context, or fills the composer.",
+    "files": [
+      "apps/web/src/components/pullRequest/PullRequestActionsMenu.tsx",
+      "apps/web/src/components/pullRequest/PullRequestReviewAnnotation.tsx",
+      "apps/web/src/components/pullRequest/PullRequestCodeTab.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts"
+    ],
     "bears": []
   },
   {
@@ -162,6 +203,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A pull request link or an issue link in a message shows a card with its state. A click opens it in the app.",
+    "files": [
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx",
+      "apps/web/src/components/issue/IssueLinkPreview.tsx"
+    ],
     "bears": ["GC-A1"]
   },
   {
@@ -177,6 +224,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The agent links a custom HTTP(S) review URL with a repository path and a number. The link is saved. No status shows.",
+    "files": ["docs/user/source-control.md", "apps/server/src/pullRequest/pullRequestTarget.ts"],
     "bears": []
   },
   {
@@ -193,6 +242,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A setting gives the default (merge, squash, rebase, fast-forward) for an environment, with a project override.",
+    "files": [
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx",
+      "packages/contracts/src/settings.ts"
+    ],
     "bears": []
   },
   {
@@ -208,6 +262,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A page lists issues from all connected trackers, with filters, search, and saved views.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/issue/IssuesPage.tsx"],
     "bears": []
   },
   {
@@ -223,6 +279,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person reads an issue, comments, edits it, and moves it to a new state.",
+    "files": ["docs/user/source-control.md", "apps/web/src/components/issue/IssueDetailPanel.tsx"],
     "bears": []
   }
 ]

@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A button or shortcut opens a draft. The person selects a project when more than one is open.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/routes/_chat.new.tsx"],
     "bears": ["LP-2", "LP-16", "LP-56", "LP-114", "LP-115", "LP-116", "LP-117", "PM-28", "SP-03"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`mod+alt+n` starts a thread in a scratch folder. Git controls are hidden.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/hooks/useScratchProject.ts"],
     "bears": ["CM-41", "PM-13", "LP-117", "LP-118", "LP-119", "GC-01", "PM-16"]
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread menu makes the scratch folder a project.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/threadActionMenu.logic.ts"],
     "bears": ["CM-41", "PM-14", "LP-83", "PM-05"]
   },
   {
@@ -49,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`Cmd/Ctrl+Enter` sends the new thread and opens a new draft with the same settings.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/keybindings.ts"],
     "bears": []
   },
   {
@@ -64,6 +72,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person `Shift`-clicks models. One thread and one worktree start for each model.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/useMultipleModelSend.ts"],
     "bears": ["HA-03"]
   },
   {
@@ -79,6 +89,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The menu moves an idle thread. The next message runs in the new folder.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": ["LP-89", "PM-04"]
   },
   {
@@ -92,6 +104,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A turn fails because its folder is gone. The thread shows Check again, Change project folder, Continue without project.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/ThreadWorkspaceDialog.tsx"],
     "bears": ["PM-09", "GC-12", "GC-16"]
   },
   {
@@ -105,6 +119,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Threads are in Pinned, Active, Working, Snoozed, and Settled groups.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/Sidebar.tsx"],
     "bears": [
       "CM-40",
       "CM-21",
@@ -130,6 +146,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person drags the edge. A handle brings the sidebar back.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/threadSidebarWidth.ts"],
     "bears": ["SET-07", "LP-4", "LP-5", "LP-7"]
   },
   {
@@ -143,6 +161,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person pins a thread and drags threads between groups. The order syncs. Changed: Manual order in Active now works while the Working section is on. A thread that returns from Working goes to the top. Threads in a group stay with their group.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/Sidebar.drag.ts",
+      "packages/contracts/src/orchestrationV2.ts"
+    ],
     "bears": ["CM-40", "CM-21", "LP-32", "LP-48", "LP-73", "LP-76", "SS-40"]
   },
   {
@@ -156,6 +180,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A 5-second Undo toast follows unpin, settle, snooze, archive, and discard draft.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/sidebar/SidebarThreadUndoNotice.tsx"],
     "bears": ["WM-46", "NW-05", "LP-91", "LP-92", "LP-93", "LP-94", "LP-95", "WR-47", "WR-70", "SS-A5"]
   },
   {
@@ -169,6 +195,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`F2` renames. The menu makes a new title with the text generation model.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/threadTitle.ts"],
     "bears": ["CM-21", "SS-40", "LP-57", "LP-79", "LP-80", "LP-292", "SP-KB-111", "SP-TH-68", "SP-TH-73"]
   },
   {
@@ -183,6 +211,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Threads that run or wait on background work move to a Working group. Changed: The Working section is not beta now. It is on by default, at Settings → General. Evidence: D `user/thread-sidebar.md`. Changed: Manual order in Active now works while the Working section is on. A thread that returns from Working goes to the top. Threads in a group stay with their group.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "packages/contracts/src/orchestrationV2.ts"
+    ],
     "bears": ["CM-40", "LP-33", "LP-34", "LP-37", "SP-GE-19", "HI-04"]
   },
   {
@@ -197,6 +231,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Active threads show in project folders that collapse. Changed: The switch is now on mobile also (",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/sidebarProjectGrouping.ts",
+      "apps/web/src/components/settings/LabsSettingsPanel.tsx"
+    ],
     "bears": [
       "LP-17",
       "LP-38",

@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent makes a chart, a diagram, or a mockup as an HTML page. The page shows above the reply in a sandbox, and opens full size.",
+    "files": ["docs/user/html-renders.md", "apps/web/src/components/chat/HtmlRenderFrame.tsx"],
     "bears": ["TO-11", "FS-R2", "LP-241"]
   },
   {
@@ -27,6 +29,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "An MCP server shows an interactive UI under its tool call. t3code asks before the app runs a tool that writes, posts a message, or saves a file.",
+    "files": ["docs/user/html-renders.md", "apps/web/src/components/chat/McpAppFrame.tsx"],
     "bears": []
   },
   {
@@ -40,6 +44,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Mermaid code blocks show as diagrams . A setting renders LaTeX math.",
+    "files": ["docs/user/appearance.md", "apps/web/src/components/chat/MermaidDiagram.tsx"],
     "bears": ["LP-248", "SP-AP-57"]
   },
   {
@@ -55,6 +61,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A browser tab opens beside the thread. It has an address bar, find on page, zoom, a search engine setting, and an \"open links in\" setting.",
+    "files": ["docs/user/browser.md", "apps/web/src/components/preview/PreviewPanel.tsx"],
     "bears": ["FS-A2"]
   },
   {
@@ -70,6 +78,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Profiles keep cookies apart. On desktop the person copies signed-in cookies from Chrome, Safari, Firefox, Zen, or Helium.",
+    "files": ["docs/user/browser-import.md", "apps/web/src/components/settings/BrowserImportWizard.tsx"],
     "bears": []
   },
   {
@@ -85,6 +95,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Fill, freeform, or phone and tablet sizes with rotation. Light, dark, or system.",
+    "files": ["docs/user/browser.md", "apps/web/src/browser/BrowserDeviceToolbar.tsx"],
     "bears": []
   },
   {
@@ -100,6 +112,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person picks an element or marks an area of the page. It goes to the composer as a chip.",
+    "files": ["docs/user/browser.md", "apps/desktop/src/preview/PickPreload.ts"],
     "bears": []
   },
   {
@@ -115,6 +129,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A toolbar button records the browser tab. Settings set the frame rate and show key and mouse presses.",
+    "files": ["docs/user/browser.md", "apps/web/src/browser/browserRecording.ts"],
     "bears": []
   },
   {
@@ -130,6 +146,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The agent opens tabs, navigates, clicks, types, reads a snapshot, and takes screenshots with `preview_*` tools. The person clicks Take control before they use the tab of the agent.",
+    "files": ["docs/user/browser.md", "apps/server/src/mcp/PreviewAutomationBroker.ts"],
     "bears": ["TO-11"]
   },
   {
@@ -145,6 +163,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A tab that the agent opens floats over the chat as a small player.",
+    "files": ["docs/user/browser.md", "apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx"],
     "bears": []
   },
   {
@@ -161,6 +181,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Web and mobile get a video stream of a headless Chromium on the host. Desktop loads the page locally through a preview tunnel. The person forwards ports.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/browser/ServerBrowserSurface.tsx"],
     "bears": []
   },
   {
@@ -176,6 +198,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The desktop app can be the default web browser. A link opens in the browser panel of the active thread or in a new thread.",
+    "files": ["docs/user/default-browser.md", "apps/desktop/src/ipc/methods/preview.ts"],
     "bears": ["FS-A2"]
   },
   {
@@ -191,6 +215,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A camera button captures the tab. A toast gives **Attach to chat** and **Copy path**. `Shift`-click records.",
+    "files": [
+      "apps/web/src/components/preview/PreviewChromeRow.tsx",
+      "apps/web/src/components/preview/PreviewView.tsx"
+    ],
     "bears": []
   },
   {
@@ -206,6 +235,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The annotation editor (desktop) changes font, colours, opacity, radius, border, size, padding, margin and gap of the element live. The changes go with the annotation (`styleChanges`).",
+    "files": ["apps/desktop/src/preview/PickPreload.ts", "apps/desktop/src/preview/PickedElementPayload.ts"],
     "bears": []
   },
   {
@@ -221,6 +252,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Tools Select, Region, Draw (freehand), Erase. The comment can be dictated. `Enter` attaches the annotation and a screenshot. `Cmd/Ctrl+Enter` sends.",
+    "files": [
+      "apps/desktop/src/preview/PickPreload.ts",
+      "apps/web/src/components/preview/PreviewAnnotationSpeech.tsx"
+    ],
     "bears": []
   },
   {
@@ -236,6 +272,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The **⋮** menu has Hard reload, Open DevTools, Clear cookies, Clear cache, zoom, and the profile name. Commands `preview.toggle`, `.refresh`, `.focusUrl`, `.zoomIn/Out`, `.resetZoom` have keybindings.",
+    "files": ["apps/web/src/components/preview/PreviewMoreMenu.tsx", "packages/contracts/src/keybindings.ts"],
     "bears": []
   },
   {
@@ -251,6 +289,12 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A tab or the floating preview moves into its own window (**Open separate preview window**, **Pop into separate window**).",
+    "files": [
+      "apps/web/src/components/preview/PreviewMoreMenu.tsx",
+      "apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx",
+      "apps/web/src/browser/serverPictureInPicture.ts"
+    ],
     "bears": []
   }
 ]

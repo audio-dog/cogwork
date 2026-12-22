@@ -14,6 +14,8 @@
       "none": "the answer is Never"
     },
     "answer": "Never",
+    "does": "First start of version 2 copies and migrates the old database. Messages migrate; sessions, diffs, and tool activity do not.",
+    "files": ["docs/user/thread-migration.md"],
     "bears": []
   },
   {
@@ -30,6 +32,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Settings → About → View licenses, with search.",
+    "files": [
+      "docs/user/open-source-licenses.md",
+      "apps/web/src/routes/_chat.settings.open-source-licenses.tsx"
+    ],
     "bears": []
   },
   {
@@ -47,6 +54,8 @@
       "none": "the answer is Never"
     },
     "answer": "Never",
+    "does": "A prompt asks the person to star the repository.",
+    "files": ["apps/web/src/components/GitHubStarPrompt.tsx"],
     "bears": []
   },
   {

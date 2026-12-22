@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings have sections, a search field, and a breadcrumb.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/SettingsSidebarNav.tsx"],
     "bears": [
       "SET-09",
       "UP-10",
@@ -102,6 +104,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Appearance and keybinding preferences stay on the device. Provider, thread, and worktree settings stay on the server.",
+    "files": ["docs/user/project-settings.md", "packages/contracts/src/settings.ts"],
     "bears": []
   },
   {
@@ -116,6 +120,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`Cmd/Ctrl+K` searches threads, projects, actions, settings, and themes.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/CommandPalette.tsx"],
     "bears": ["SET-11", "LP-9", "WR-Q11"]
   },
   {
@@ -130,6 +136,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`F6` moves between the sidebar, the conversation, the composer, and the panels. Arrow keys move in lists.",
+    "files": ["docs/user/keyboard-focus.md", "packages/contracts/src/keybindings.ts"],
     "bears": []
   },
   {
@@ -146,6 +154,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The UI has 11 languages: de, en, es, fr, ja, ko, pl, pt-BR, ru, sv, zh. A Language setting selects one.",
+    "files": ["apps/web/src/i18n/locales.ts", "docs/internals/14_i18n.md"],
     "bears": []
   },
   {
@@ -163,6 +173,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "An administrator sets defaults, locks settings, limits the permission mode, and limits the providers for each person on a machine.",
+    "files": ["docs/user/managed-policy.md", "apps/web/src/components/ManagedPolicy.tsx"],
     "bears": []
   },
   {
@@ -179,6 +191,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "One Update button in the sidebar updates providers, servers, and the desktop app. A Stable or Nightly track. Release notes. Changed: I found no tray icon. `desk/` has no `Tray` use (S, search). Updates are in the menu and the sidebar only.",
+    "files": ["docs/user/updating.md", "apps/web/src/components/sidebar/UpdateEverythingDialog.tsx"],
     "bears": []
   },
   {
@@ -195,6 +209,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Background activity profile (Balanced, Performance, Battery saver), reclaim database space, and retention for captures and logs.",
+    "files": ["docs/user/diagnostics.md", "apps/web/src/routes/_chat.settings.maintenance.tsx"],
     "bears": []
   },
   {
@@ -211,6 +227,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Live server logs, trace spans, CPU and memory history, child processes with stop controls, and export to OpenTelemetry. `t3 trace summary` on the host.",
+    "files": ["docs/user/diagnostics.md", "apps/web/src/components/settings/DiagnosticsSettings.tsx"],
     "bears": []
   },
   {
@@ -227,6 +245,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Product usage events go to t3code unless the person opts out. Agent feedback (Labs) lets an agent send a bug report after the person approves a card.",
+    "files": ["docs/user/telemetry.md", "apps/web/src/components/chat/FeedbackRequestCard.tsx"],
     "bears": []
   },
   {
@@ -243,6 +263,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Quit needs a hold of 1.2 seconds or two presses. A setting changes it.",
+    "files": ["docs/user/keybindings.md", "apps/web/src/components/QuitHoldOverlay.tsx"],
     "bears": []
   },
   {
@@ -259,6 +281,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Switches for features that are not final: Workflows, guest links, linked environments, suggested prompt, and more.",
+    "files": ["docs/user/workflows.md", "apps/web/src/components/settings/LabsSettingsPanel.tsx"],
     "bears": []
   }
 ]

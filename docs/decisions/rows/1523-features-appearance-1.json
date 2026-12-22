@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Built-in themes, and light, dark, or system. A theme picker opens from each page.",
+    "files": ["docs/user/appearance.md", "apps/web/src/components/settings/ThemeSettings.tsx"],
     "bears": [
       "SET-23",
       "SP-AP-1",
@@ -48,6 +50,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A theme editor changes the palette, imports a VS Code theme, exports JSON, and holds custom CSS and a background image.",
+    "files": ["docs/user/appearance.md", "apps/web/src/components/settings/ThemeEditorPanel.tsx"],
     "bears": ["ST-08", "SP-AP-11", "SP-AP-12", "SP-AP-24", "SP-AP-194"]
   },
   {
@@ -63,6 +67,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The server publishes themes. `t3 theme set` changes connected clients. An agent in Full access can restyle the app.",
+    "files": ["docs/user/appearance.md", "apps/server/src/environmentTheme.ts"],
     "bears": ["SET-23", "TO-11", "SP-AP-10", "SP-AP-22", "SP-AP-23", "SP-Q106", "AM-02"]
   },
   {
@@ -77,6 +83,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings select the font for the UI, the code, and the terminal.",
+    "files": ["apps/web/src/components/settings/TypographySettings.tsx"],
     "bears": [
       "SET-01",
       "SP-AP-123",

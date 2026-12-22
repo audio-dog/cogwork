@@ -56,7 +56,7 @@
   {
     "id": "CD-06",
     "ticket": 1537,
-    "kind": "decision",
+    "kind": "rule",
     "system": "shared",
     "words": "When a row or a UI prototype states a behaviour of a feature, and t3code does a different thing, the row or the prototype wins. The spec writes the acceptance line from the row or the prototype, and writes no assumption for the difference. An assumption stays for two rows that contradict, and for a row and a prototype that contradict.",
     "reason": "The maintainer decided (2026-12-22): standing rules for the classes of assumption, so that an area does not ask the same question for each feature. The re-run of the thread areas wrote 51 assumptions of this class for 36 features. The rows and the prototypes are the later decisions. t3code is the model where they are silent (FS-R5).",
@@ -68,7 +68,7 @@
   {
     "id": "CD-07",
     "ticket": 1537,
-    "kind": "decision",
+    "kind": "rule",
     "system": "shared",
     "words": "When the rows and the UI prototype leave a detail of an In feature open, Cogwork does it as t3code does at the commit of the reference. The spec holds the detail as a reference row with a link to the t3code source, and writes no assumption.",
     "reason": "The maintainer decided (2026-12-22): standing rules for the classes of assumption, so that an area does not ask the same question for each feature. The re-run of the thread areas wrote 26 assumptions of this class for 36 features.",
@@ -80,7 +80,7 @@
   {
     "id": "CD-08",
     "ticket": 1537,
-    "kind": "decision",
+    "kind": "rule",
     "system": "shared",
     "words": "A text that no row and no UI prototype gives has the words of t3code: a fault message, a tooltip, an empty state, a dialog text. \"Cogwork\" replaces the name of the t3code app in the text. A fault text that no Scenario can reach is a reference row with the proof `module-test`.",
     "reason": "The maintainer decided (2026-12-22): standing rules for the classes of assumption, so that an area does not ask the same question for each feature. The re-run of the thread areas wrote 25 assumptions of this class for 36 features.",

@@ -10,6 +10,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "\"Done for now\". The thread moves to Settled. A new message makes it active again. Changed: Settle of the open thread opens the next thread. Not in the row; in the old commit also.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "packages/contracts/src/orchestrationV2.ts",
+      "apps/web/src/settleAndAdvance.ts"
+    ],
     "bears": [
       "CM-40",
       "PO-03",
@@ -38,6 +44,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person hides a thread until a time. Presets, a custom time, and Wake are available. It wakes early on an approval, a question, or an error.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/CustomSnoozeDialog.tsx"],
     "bears": [
       "CM-40",
       "PO-03",
@@ -65,6 +73,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The thread leaves the sidebar and search. Settings has an Archive list.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/settings/ArchivedThreadsPanel.tsx"],
     "bears": [
       "CM-40",
       "SS-01",
@@ -107,6 +117,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The menu deletes a thread.",
+    "files": ["apps/web/src/hooks/useThreadActions.ts"],
     "bears": [
       "SS-03",
       "SS-A5",
@@ -143,6 +155,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The server settles a thread after 7 days with no activity, or when its pull request merges or closes. One thread can be exempt.",
+    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/orchestrationV2.ts"],
     "bears": [
       "CM-40",
       "PO-03",
@@ -173,6 +187,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person drags from one Settle button across more threads.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/Sidebar.drag.ts"],
     "bears": []
   },
   {
@@ -186,6 +202,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The menu marks a thread unread. The thread shows a line where new content starts.",
+    "files": [
+      "apps/web/src/hooks/useThreadActions.ts",
+      "apps/web/src/components/chat/ThreadVisitWatermark.tsx"
+    ],
     "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37"]
   }
 ]

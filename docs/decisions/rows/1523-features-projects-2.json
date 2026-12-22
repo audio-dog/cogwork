@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A selector sets the machine and the project that the person edits. A layers icon shows where a value comes from.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/SettingInheritance.tsx"],
     "bears": [
       "SET-02",
       "SET-04",
@@ -48,6 +50,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A project can disable a provider that the machine enables.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/ProviderSettingsPanel.tsx"],
     "bears": ["SET-06", "HA-04", "SP-HA-277"]
   },
   {
@@ -62,6 +66,13 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "First run scans the folders of Claude Code, Codex, and Pi. It imports recent projects and up to 200 messages for each conversation. ACP agents have List sessions. Changed: Import sources are Claude, Codex, and Pi. Cursor SDK is not a source. Changed: \"ACP agents have List sessions\" is not in `user/welcome-page.md`. `web/components/settings/AcpSessionManagementSection.tsx` exists. I did not read it.",
+    "files": [
+      "docs/user/welcome-page.md",
+      "apps/web/src/components/onboarding/WelcomePage.tsx",
+      "apps/server/src/project/AgentSessionScanner.ts",
+      "apps/web/src/components/settings/AcpSessionManagementSection.tsx"
+    ],
     "bears": ["PH-A4", "FS-A4", "SP-PR-3", "SP-PR-4"]
   },
   {
@@ -75,6 +86,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings → Projects → Danger removes the project entry and its threads. Files stay. One checkout can be removed alone. Also `t3 project remove` and the `t3_project_delete` tool.",
+    "files": [
+      "apps/web/src/components/settings/ProjectSettingsPanel.tsx",
+      "apps/server/src/cli/project.ts",
+      "apps/server/src/mcp/toolkits/project/tools.ts"
+    ],
     "bears": [
       "PM-12",
       "SP-PR-26",
@@ -101,6 +118,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A name field in the project settings. Also `t3 project rename`.",
+    "files": [],
     "bears": ["PM-11", "SP-PR-2", "SP-PR-8", "SP-PR-9", "SP-PR-257"]
   },
   {
@@ -117,6 +136,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A setting, and a rule for each project: group by repository, group by repository path, or keep separate.",
+    "files": ["apps/web/src/sidebarProjectGrouping.ts", "packages/contracts/src/settings.ts"],
     "bears": []
   },
   {
@@ -130,6 +151,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting orders projects in the pickers: last update, creation, or manual.",
+    "files": ["packages/contracts/src/settings.ts", "apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["SP-GE-17", "SP-GE-18"]
   },
   {
@@ -144,6 +167,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A model for new threads when the provider of the default model is out of usage. A project can override it.",
+    "files": ["apps/web/src/components/settings/ProjectDefaultsSettings.tsx"],
     "bears": [
       "HA-03",
       "HA-22",
@@ -173,6 +198,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A base folder for the Add Project browser, and \"Clone into host folders\" (`host/owner/repo`, as ghq).",
+    "files": ["apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["SP-TH-7", "SP-TH-8", "SP-TH-9", "SP-TH-10", "SP-TH-11"]
   },
   {
@@ -189,6 +216,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A dialog clones the project on a second machine and can copy ignored files.",
+    "files": ["apps/web/src/components/AddProjectToMachineDialog.tsx"],
     "bears": []
   }
 ]

@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings make a task: a prompt, a schedule (recurring or once), and a destination (new thread each run, one thread, or one thread with a new session). The person pauses, resumes, runs now, or deletes it.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/settings/ScheduledTasksSettings.tsx"],
     "bears": ["WM-04", "WM-36", "WM-60", "WM-32"]
   },
   {
@@ -28,6 +30,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A task runs when an HTTP request arrives. It has a URL that rotates, prompt placeholders, a signature check, filters, duplicate keys, and a deliveries log.",
+    "files": ["docs/user/project-settings.md", "apps/server/src/scheduledTasks/webhookRoute.ts"],
     "bears": []
   },
   {
@@ -42,6 +46,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A panel in the thread lists the scheduled tasks that send to this thread.",
+    "files": ["apps/web/src/components/chat/ThreadAutomationsPanel.tsx"],
     "bears": ["CM-08", "HI-26", "WM-04", "WM-60", "LP-132", "LP-234", "WE-106", "SL-10", "CM-11"]
   },
   {
@@ -59,6 +65,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent makes, lists, runs, and deletes scheduled tasks with tools (`schedule_task`).",
+    "files": [
+      "apps/server/src/scheduledTasks/ScheduledTaskService.ts",
+      "apps/server/src/mcp/OrchestratorMcpService.ts"
+    ],
     "bears": ["TO-09", "TO-11", "WM-04", "WM-60", "WM-A13", "WM-70", "SP-11"]
   },
   {
@@ -75,6 +86,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "TypeScript files in `~/.t3/workflows` chain agent steps, code steps, and questions to a person. Each step is saved, so a run continues after a restart. An agent can write the file with the `t3-workflows` skill.",
+    "files": ["docs/user/workflows.md", "apps/server/src/workflows/WorkflowEngine.ts"],
     "bears": ["CM-01", "TO-07", "WM-01", "WM-02", "WM-03"]
   },
   {
@@ -89,6 +102,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A page lists runs under Needs you, Running, and All. The person opens the agent threads, answers questions, resumes, cancels, and edits definitions.",
+    "files": ["docs/user/workflows.md", "apps/web/src/components/workflows/WorkflowsPage.tsx"],
     "bears": ["WM-51", "WM-55", "WM-A9", "LP-155", "LP-157", "WE-D5", "WR-D2"]
   },
   {
@@ -103,6 +118,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A workflow starts on an interval, at a time of day, on a webhook, or on a new issue or pull request.",
+    "files": ["docs/user/workflows.md", "apps/server/src/workflows/triggers.ts"],
     "bears": ["WM-32", "NW-30", "WM-36", "SP-08"]
   },
   {
@@ -119,6 +136,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A workflow starts on an interval, at a time of day, on a webhook, or on a new issue or pull request.",
+    "files": ["docs/user/workflows.md", "apps/server/src/workflows/triggers.ts"],
     "bears": []
   },
   {
@@ -133,6 +152,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`t3 workflow start`, `list`, `show`, `resume`, `cancel`, `questions`, `signal`, `withdraw`, `hooks`, `store`.",
+    "files": ["docs/user/workflows.md", "apps/server/src/cli/workflow.ts"],
     "bears": ["WM-70", "CS-06"]
   },
   {
@@ -149,6 +170,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Claude Code, Codex, ChatGPT, or a bot connects to `/mcp` with OAuth. It reads projects and threads, and starts, messages, and stops threads up to the permission that the person grants.",
+    "files": ["docs/user/outside-agents.md", "apps/server/src/mcp/McpHttpServer.ts"],
     "bears": []
   },
   {
@@ -165,6 +188,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A bot polls, streams, or gets webhooks for turn, approval, and workflow events.",
+    "files": ["docs/user/outside-agents.md", "apps/server/src/mcp/McpWebhookTransport.ts"],
     "bears": []
   },
   {
@@ -181,6 +206,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A palette command shows the steps to connect each app to the MCP server.",
+    "files": ["docs/user/outside-agents.md", "apps/web/src/components/mcp/UseInAnotherAppDialog.tsx"],
     "bears": []
   },
   {
@@ -195,6 +222,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "On the host: `t3 thread start`, `send`, `show`, `list`, with `--wait`, `--json`, `--worktree`, `--provider`, `--model`.",
+    "files": ["docs/user/outside-agents.md", "apps/server/src/cli/thread.ts"],
     "bears": ["CS-06"]
   }
 ]

@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects a folder, drops a folder on the sidebar, or runs `t3 app <path>`.",
+    "files": ["docs/user/install.md", "apps/web/src/components/CommandPaletteAddProject.tsx"],
     "bears": ["PM-05", "FS-D1", "PM-01", "PM-06"]
   },
   {
@@ -24,6 +26,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The app makes a Git repository with a README and a first commit. A private GitHub repository is optional.",
+    "files": ["docs/user/source-control.md", "apps/web/src/hooks/useNewProject.ts"],
     "bears": ["PM-08", "FS-A3"]
   },
   {
@@ -38,6 +42,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects a host or pastes a URL. The clone runs in the background while the person writes the first prompt. Changed: `ProjectCloneStartInput` has a new `subdirectory` field. I did not find a control for it.",
+    "files": ["docs/user/source-control.md", "packages/contracts/src/projectClone.ts"],
     "bears": ["PM-08", "FS-A3"]
   },
   {
@@ -52,6 +58,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "For a local repository with no remote, the app makes the remote and pushes.",
+    "files": ["docs/user/source-control.md", "apps/web/src/hooks/useNewProject.ts"],
     "bears": ["PM-08", "FS-A3"]
   },
   {
@@ -66,6 +74,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "One project covers more than one Git repository. The person adds folders or ignores a repository.",
+    "files": [
+      "docs/user/multi-repo-projects.md",
+      "apps/web/src/components/settings/ProjectRepositoriesSettings.tsx"
+    ],
     "bears": [
       "PM-29",
       "FS-A6",
@@ -111,6 +124,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Pinned projects sort first. Archived projects leave the pickers.",
+    "files": ["docs/user/project-settings.md", "apps/web/src/components/ProjectPinButton.tsx"],
     "bears": ["SP-PR-17", "SP-PR-18", "SP-PR-19", "SP-PR-20", "SP-AR-35"]
   },
   {
@@ -124,6 +139,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person sets an icon, an emoji, a monogram, or an image.",
+    "files": [
+      "docs/user/project-settings.md",
+      "apps/web/src/components/settings/ProjectIconPickerDialog.tsx"
+    ],
     "bears": [
       "PF-19",
       "SET-07",
@@ -180,6 +200,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Named shell commands (setup, dev, test). The person runs them from the thread, the palette, or a shortcut. An action can run when a worktree is made or when a thread settles, and can open a preview URL.",
+    "files": ["docs/user/t3-json.md", "apps/web/src/components/ProjectScriptsControl.tsx"],
     "bears": [
       "PF-05",
       "PF-09",
@@ -255,6 +277,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file in the repository gives actions, worktree defaults, and an icon to each person who opens it.",
+    "files": ["docs/user/t3-json.md", "packages/contracts/src/t3ProjectFile.ts"],
     "bears": [
       "PF-01",
       "PF-02",

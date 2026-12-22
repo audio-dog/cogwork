@@ -13,6 +13,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Settings make the app speak turn progress, and put the thread status in the window title. The app also speaks status changes of threads that are not open .",
+    "files": ["docs/user/activity-log.md", "apps/web/src/components/BackgroundThreadAnnouncer.tsx"],
     "bears": []
   },
   {
@@ -27,6 +29,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Menus: Settings (`Cmd/Ctrl+,`), Paste as Text, Reload, Developer Tools, Zoom In / Out / Actual Size, Full Screen, Check for Updates (a dialog offers Download or Restart). A tap on `Alt` shows the menu on Windows and Linux (new). The right-click menu has spelling suggestions and Copy Image. I found no tray icon.",
+    "files": [
+      "apps/desktop/src/window/DesktopApplicationMenu.ts",
+      "apps/desktop/src/window/AltMenuTap.ts",
+      "apps/desktop/src/window/DesktopWindow.ts"
+    ],
     "bears": ["SET-11", "SP-KB-Q5"]
   },
   {
@@ -41,6 +49,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "About → \"t3 command\" installs the CLI and adds it to PATH (desktop).",
+    "files": [
+      "apps/web/src/components/settings/CliCommandSettingsRow.tsx",
+      "apps/desktop/src/ipc/methods/cliCommand.ts"
+    ],
     "bears": ["SP-AB-3", "SP-AB-8", "SP-AB-9", "SP-AB-10", "SP-AB-11", "CS-06"]
   },
   {
@@ -57,6 +70,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "When the desktop app cannot start, a window offers Update, the last version that worked, and Copy details.",
+    "files": ["docs/user/updating.md", "apps/desktop/src/backend/DesktopBackendRecovery.ts"],
     "bears": []
   },
   {
@@ -73,6 +88,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An agent reads and changes machine preferences: default workspace mode, start from remote, provider update checks, background activity profile, commit writing style (`t3_environment_preferences_update`; \"live full-access or default caller thread only\").",
+    "files": ["apps/server/src/mcp/toolkits/environment/tools.ts"],
     "bears": ["SET-13", "SET-21", "TO-11", "SP-TH-16", "AM-02", "AM-03", "SET-01", "AM-07"]
   },
   {
@@ -126,6 +143,12 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "**View → Use Custom Frontend…**. The person pastes a dev server URL (live edits) or a build folder (reload on change), then **Trust and Use**. The device remembers it. Servers and agents continue.",
+    "files": [
+      "docs/user/custom-frontends.md",
+      "apps/desktop/src/app/DesktopCustomFrontend.ts",
+      "apps/desktop/src/window/DesktopFrontendPicker.ts"
+    ],
     "bears": []
   },
   {
@@ -142,6 +165,11 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "**View → Restore Bundled Frontend**. The error page and the crash screen have Try again and Use bundled frontend. The window reloads when the source returns. Startup uses the bundled frontend if the source is missing or its identity changed.",
+    "files": [
+      "apps/desktop/src/window/DesktopFrontendPages.ts",
+      "apps/desktop/src/window/DesktopApplicationMenu.ts"
+    ],
     "bears": []
   },
   {
@@ -158,6 +186,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The doc gives a prompt for an agent to show its UI edits live, the steps to build a fork, and a prompt for an agent to rebase the fork on the tag of the installed version.",
+    "files": [],
     "bears": []
   },
   {
@@ -175,6 +205,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The person pastes a Tailscale or LAN URL and compares a fingerprint.",
+    "files": [],
     "bears": []
   },
   {
@@ -192,6 +224,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The sign-in stays when the frontend changes.",
+    "files": [],
     "bears": []
   },
   {
@@ -206,6 +240,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "\"Something went wrong\" with Copy error, Try again, Reload app, **Use bundled frontend**. Also \"Page not found\" with Go home.",
+    "files": ["apps/web/src/routes/__root.tsx"],
     "bears": []
   }
 ]

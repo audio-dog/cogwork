@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A panel shows changes from one of four sources: one turn, uncommitted, the branch against its base, or one of the last 100 commits.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/DiffPanel.tsx"],
     "bears": ["GC-41", "GC-42", "GC-43", "GC-44", "GC-A1"]
   },
   {
@@ -23,6 +25,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file tree, `mod+f` to find in the diff, and a filter that hides test files .",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/diffs/DiffFileTree.tsx"],
     "bears": ["GC-A1"]
   },
   {
@@ -36,6 +40,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Unified or split layout, colour set, hide whitespace, files open or closed, open panels when a turn ends.",
+    "files": ["docs/user/diffs.md", "apps/web/src/routes/_chat.settings.diffs.tsx"],
     "bears": [
       "FS-R1",
       "GC-A1",
@@ -62,6 +68,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects lines in a diff or a file and writes a comment. The comments go to the composer as chips, and one message sends them all.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/diffs/DiffCommentAnnotation.tsx"],
     "bears": ["GC-A1"]
   },
   {
@@ -75,6 +83,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file opens beside the conversation. The person reads it or edits it. Files outside the workspace are read-only.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/files/FilePreviewPanel.tsx"],
     "bears": ["GC-A1"]
   },
   {
@@ -88,6 +98,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A tree of the workspace, and a quick picker by name.",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/files/FileBrowserPanel.tsx"],
     "bears": ["GC-A1"]
   },
   {
@@ -101,6 +113,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Rendered and raw views for Markdown, HTML, CSV, TSV; PDF; ZIP. Also Office files, EPUB, notebooks, fonts, Mermaid .",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/files/OfficeViewer.tsx"],
     "bears": ["GC-A1"]
   },
   {
@@ -116,6 +130,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Rendered and raw views for Markdown, HTML, CSV, TSV; PDF; ZIP. Also Office files, EPUB, notebooks, fonts, Mermaid .",
+    "files": ["docs/user/diffs.md", "apps/web/src/components/files/OfficeViewer.tsx"],
     "bears": []
   },
   {
@@ -129,6 +145,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "t3code saves the workspace state at each turn in a hidden Git ref. The person sees the diff of that turn.",
+    "files": ["docs/internals/01_architecture.md", "apps/server/src/checkpointing/CheckpointStore.ts"],
     "bears": ["GC-34", "GC-40", "GC-41", "GC-42"]
   },
   {
@@ -144,6 +162,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Under a sent message, the person rewinds the conversation to that point and gets the message back in the composer. \"Revert files too\" also restores the files.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/chat/useTimelineRewind.ts"],
     "bears": [
       "GC-50",
       "GC-51",
@@ -173,6 +193,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A rewind restores each repository that has an earlier snapshot and reports the ones it skipped.",
+    "files": ["docs/user/multi-repo-projects.md", "apps/server/src/checkpointing/Diffs.ts"],
     "bears": ["FS-D1", "GC-54", "PH-41", "GC-41"]
   },
   {
@@ -186,6 +208,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file change in the activity log has Open diff.",
+    "files": ["docs/user/activity-log.md", "apps/web/src/components/chat/V2ItemInspector.tsx"],
     "bears": ["GC-A1", "HE-04", "HE-07", "LP-214"]
   },
   {
@@ -200,6 +224,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each turn shows lines added and removed.",
+    "files": ["apps/web/src/components/chat/DiffStatLabel.tsx"],
     "bears": ["GC-43", "LP-214"]
   },
   {
@@ -213,6 +239,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "In Changes, the person selects the ref to compare with: Automatic, a local branch, or its remote version.",
+    "files": ["apps/web/src/components/DiffPanel.tsx"],
     "bears": ["GC-44", "GC-A1"]
   },
   {
@@ -226,6 +254,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Refresh, collapse or expand all files, line wrap, copy the file path, open the file in the editor. A large file shows a partial diff with a note.",
+    "files": ["apps/web/src/components/DiffPanel.tsx", "apps/web/src/components/diffs/DiffFileStatus.tsx"],
     "bears": ["GC-A1"]
   }
 ]

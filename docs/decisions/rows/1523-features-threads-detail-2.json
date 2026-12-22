@@ -10,6 +10,13 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "In an idle thread, `mod+Enter` sends and opens the next thread of the list. After the last thread, a new thread opens.",
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "docs/user/keybindings.md",
+      "packages/contracts/src/keybindings.ts",
+      "apps/web/src/advanceToNextThread.ts"
+    ],
     "bears": []
   },
   {
@@ -23,6 +30,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects text in a reply and clicks \"Ask in side chat\". A side chat opens with the quote in its composer. Nothing sends.",
+    "files": ["apps/web/src/components/chat/AssistantSelectionToolbar.tsx"],
     "bears": ["PH-81", "LP-239"]
   },
   {
@@ -36,6 +45,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A Search field above the thread list finds threads by title, branch, pull request, and message text. A history button lists recent searches and clears them.",
+    "files": [
+      "apps/web/src/components/sidebar/SidebarThreadHeader.tsx",
+      "apps/web/src/searchQueryHistoryStore.ts"
+    ],
     "bears": ["SS-34", "LP-13", "LP-14", "WR-2"]
   },
   {
@@ -49,6 +63,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A Projects button filters the thread list to one project. `Shift`-click selects more. The thread menu has \"Filter by <project>\" and \"Show all projects\".",
+    "files": [
+      "apps/web/src/components/sidebar/SidebarProjectScopeMenu.tsx",
+      "apps/web/src/components/threadActionMenu.logic.ts"
+    ],
     "bears": [
       "LP-13",
       "LP-15",
@@ -80,6 +99,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Settings → Appearance → \"Sidebar thread rows\". The person drags items (title, project, machine, branch, terminals, pull request, issues, agents, subagents, time) to one of three lines or hides them, and sets the row height.",
+    "files": [
+      "apps/web/src/components/settings/SidebarRowLayoutRow.tsx",
+      "packages/client-runtime/src/threadRowLayout.ts"
+    ],
     "bears": [
       "SP-AP-53",
       "SP-AP-54",
@@ -153,6 +177,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "A setting hides the Pull requests, Issues, and Usage links of the sidebar.",
+    "files": ["apps/web/src/components/settings/SidebarNavigationSettings.tsx"],
     "bears": []
   },
   {
@@ -166,6 +192,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A row in the thread details lists related threads: parent, forks, subagents, side chats, earlier agents. A click opens one.",
+    "files": [
+      "apps/web/src/components/chat/ThreadRelationshipsControl.tsx",
+      "apps/web/src/components/chat/threadDetailsItems.ts"
+    ],
     "bears": ["CM-30", "CM-32", "LP-128", "LP-139", "LP-207", "LP-294", "CM-31", "CM-12"]
   },
   {
@@ -181,6 +212,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "In a fork, \"Merge back to <parent>\" puts the conversation of the fork into the source thread. An agent does it with `t3_thread_transfer`. Changed: I did not confirm which agents can receive a merge back.",
+    "files": ["packages/contracts/src/orchestrationV2.ts"],
     "bears": []
   },
   {
@@ -194,6 +227,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Switches: confirm before unpin, archive, or delete of a thread, and before close of a terminal.",
+    "files": ["packages/contracts/src/settings.ts", "apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["SS-A5", "SP-GE-20", "SP-GE-21", "SP-GE-22", "SP-GE-23"]
   },
   {
@@ -210,6 +245,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The action waits locally (\"Pending\", \"Waiting to sync\") and syncs on reconnect.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/connection/threadTriageOutboxStore.ts"],
     "bears": []
   },
   {

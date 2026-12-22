@@ -10,6 +10,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The work of a completed turn folds below one line: \"Worked for 2m\" or \"You stopped after 40s\". A click opens it and loads the work. Work after a steer folds below \"Continued for…\". An attempt that a steer stopped shows as \"Superseded attempt\".",
+    "files": [
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "apps/web/src/components/chat/MessagesTimeline.tsx"
+    ],
     "bears": ["LP-201", "LP-217", "LP-218", "HE-18"]
   },
   {
@@ -23,6 +28,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "\"Load earlier turns\" and \"Load skipped turns\" load the older parts of a long thread.",
+    "files": ["apps/web/src/components/chat/MessagesTimeline.tsx"],
     "bears": ["SS-51", "LP-205"]
   },
   {
@@ -36,6 +43,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The timeline follows new output until the person scrolls away. A \"Scroll to end\" button says what waits there. A thread opens at the position where the person left it.",
+    "files": [
+      "apps/web/src/components/chat/useTimelineFollow.ts",
+      "apps/web/src/components/chat/TimelineOverlays.tsx",
+      "apps/web/src/components/chat/useTimelinePositionRestore.ts"
+    ],
     "bears": ["SS-50", "SS-51", "SS-55", "LP-202", "LP-203", "LP-204"]
   },
   {
@@ -49,6 +62,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A code block shows its language or file name, with Wrap lines, Copy code, and, for a shell block, Run in terminal. A Markdown block changes between source and rendered view.",
+    "files": [
+      "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
+      "apps/web/src/components/ChatMarkdown.tsx"
+    ],
     "bears": ["LP-245", "SP-A3"]
   },
   {
@@ -63,6 +81,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A file link opens the file viewer. Its menu opens the editor, shows the file in the file manager, and copies the path. The menu of a web link opens the built-in browser or the system browser, or links a pull request to the thread. A thread link shows as a chip.",
+    "files": [
+      "apps/web/src/components/chat/MarkdownFileLink.tsx",
+      "apps/web/src/components/chat/externalLinkContextMenu.ts",
+      "apps/web/src/components/chat/MarkdownThreadLink.tsx"
+    ],
     "bears": ["FS-A2", "LP-250", "LP-251", "LP-252"]
   },
   {
@@ -76,6 +100,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Replies show callouts (Note, Tip, Important, Warning, Caution, Insight), sections that collapse, and tables with Copy table.",
+    "files": [
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/chat/MarkdownDetails.tsx",
+      "apps/web/src/components/chat/MarkdownTable.tsx"
+    ],
     "bears": ["LP-243", "LP-244", "LP-246", "LP-247"]
   },
   {
@@ -89,6 +119,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Lines mark: Run interrupted (with the reason), a model or effort change, Context handoff, Forked from conversation, Created thread, Thread moved, and Context compacted with token counts.",
+    "files": [
+      "apps/web/src/components/chat/V2LifecycleRow.tsx",
+      "apps/web/src/components/chat/MessagesTimeline.tsx"
+    ],
     "bears": ["HA-32", "PH-61", "LP-222", "PH-A1", "PH-A2"]
   },
   {
@@ -102,6 +137,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An open tool row shows a result for its type: a file read with line numbers and syntax colours, search hits grouped by file, web results as links, tool images, and a strip of the images that the agent looked at.",
+    "files": [
+      "apps/web/src/components/chat/V2ItemInspector.tsx",
+      "apps/web/src/components/chat/FileReadResult.tsx"
+    ],
     "bears": ["HE-08", "LP-210", "LP-212", "LP-213", "LP-215", "LP-216", "HE-07", "SS-21"]
   },
   {
@@ -115,6 +155,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A long sent message folds (\"Show full message\"). An automation prompt folds with \"Open automation\". A steer shows \"Steer · waiting to be read\". A review comment shows as a card with its diff lines.",
+    "files": [
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/UserMessageReviewCommentCard.tsx"
+    ],
     "bears": ["LP-227", "LP-228", "CM-11"]
   },
   {
@@ -129,6 +174,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent calls `send_to_user`. The text shows as a reply before the turn ends.",
+    "files": [
+      "apps/server/src/mcp/toolkits/message/tools.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx"
+    ],
     "bears": ["TO-11", "FS-R2", "LP-238"]
   },
   {
@@ -142,6 +192,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A failed turn shows an error row with the message. A usage limit row gives the reset time.",
+    "files": ["apps/web/src/components/chat/TimelineWorkEntryRow.tsx"],
     "bears": ["PO-06", "LP-265", "HA-19"]
   },
   {
@@ -155,6 +207,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Chat width, time format, and word wrap for code.",
+    "files": ["packages/contracts/src/settings.ts"],
     "bears": ["LP-231", "SP-AP-32", "SP-AP-152", "SP-GE-27"]
   },
   {
@@ -168,6 +222,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Commands, file edits, searches, and tool calls show as groups that expand. A running command streams its output. A tool call shows its input, status, and exit code.",
+    "files": ["docs/user/activity-log.md", "apps/web/src/components/chat/WorkLog.tsx"],
     "bears": ["SS-21", "LP-210", "LP-211", "HE-06", "SS-A4"]
   },
   {
@@ -181,6 +237,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting selects Show all, Hide successful, Hide all, or Zen (only the prompt and the final reply). Approvals, questions, and errors always show.",
+    "files": ["docs/user/activity-log.md", "apps/web/src/components/settings/SettingsPanels.tsx"],
     "bears": ["LP-224", "SP-CH-12", "SP-CH-13"]
   },
   {
@@ -194,6 +252,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The reasoning of the agent streams into the timeline.",
+    "files": ["apps/web/src/components/chat/TimelineWorkEntryRow.tsx"],
     "bears": ["HE-12", "LP-209"]
   },
   {
@@ -207,6 +267,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A button copies a message. A table exports as an image. A formula copies as TeX.",
+    "files": [
+      "apps/web/src/components/chat/MessageCopyButton.tsx",
+      "apps/web/src/components/chat/tablePng.ts"
+    ],
     "bears": ["LP-231", "LP-236", "LP-246"]
   }
 ]

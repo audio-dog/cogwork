@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A page lists each provider with its status. The person enables, disables, and refreshes it.",
+    "files": ["docs/user/install.md", "apps/web/src/components/settings/ProviderSettingsPanel.tsx"],
     "bears": [
       "HA-13",
       "HA-14",
@@ -54,6 +56,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "First run finds installed agents, helps the person install and sign in, and starts when one agent is ready.",
+    "files": ["docs/user/welcome-page.md", "apps/web/src/components/onboarding/WelcomePage.tsx"],
     "bears": ["SP-AB-3", "SP-AB-13", "SP-AB-14"]
   },
   {
@@ -68,6 +72,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Codex: ChatGPT sign-in with a runtime that t3code manages. Claude Code: a setup terminal runs the vendor installer. Cursor SDK: browser sign-in or `CURSOR_API_KEY`. Changed: See special item 3. The row is stale for Claude and Codex. Changed: See section 2.",
+    "files": [
+      "docs/user/providers-codex.md",
+      "apps/web/src/components/settings/ProviderAuthenticationSection.tsx"
+    ],
     "bears": [
       "HA-08",
       "HA-08a",
@@ -149,6 +158,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A banner in the thread says when the provider is not ready. Changed: The banner has \"Set up X\". It opens the Welcome page with the setup started.",
+    "files": ["docs/user/faq.md", "apps/web/src/components/chat/ProviderStatusBanner.tsx"],
     "bears": ["HA-13", "HA-15", "LP-265", "HA-11"]
   },
   {
@@ -164,6 +175,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person adds a second instance with its own login.",
+    "files": [
+      "docs/user/providers-claude.md",
+      "apps/web/src/components/settings/AddProviderInstanceDialog.tsx"
+    ],
     "bears": [
       "HA-01",
       "HA-02",
@@ -227,6 +243,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Each instance has a binary path, launch arguments, environment variables (some marked sensitive), and an accent colour.",
+    "files": ["docs/user/install.md", "apps/web/src/components/settings/ProviderSettingsForm.tsx"],
     "bears": [
       "HA-04",
       "SET-06",
@@ -283,6 +301,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Update now on one provider, or Update all. Running chats keep their version.",
+    "files": ["docs/user/updating.md", "apps/web/src/components/ProviderUpdatesAction.tsx"],
     "bears": [
       "ST-14a",
       "PS-14",

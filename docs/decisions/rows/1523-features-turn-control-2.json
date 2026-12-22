@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A palette command starts the provider session again, so new Skills and MCP servers load.",
+    "files": ["docs/user/composer.md", "apps/web/src/components/CommandPalette.tsx"],
     "bears": ["HI-55", "PO-04", "PO-33", "SL-15"]
   },
   {
@@ -24,6 +26,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An agent lists, edits, cancels, reorders, and promotes queued messages with the `t3_queue` tool. `mod+Enter` in an idle thread sends, then opens the next thread.",
+    "files": [
+      "apps/server/src/mcp/toolkits/thread/tools.ts",
+      "docs/user/keybindings.md",
+      "packages/contracts/src/keybindings.ts"
+    ],
     "bears": ["HI-24", "TO-11", "FS-R2", "SL-09"]
   },
   {
@@ -41,6 +49,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A relay links the host to the other devices of the person with no port forwarding. Free for 3 hosts.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/routes/connect.tsx"],
     "bears": []
   },
   {
@@ -58,6 +68,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A one-time pairing link or QR code connects a second device.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/routes/pair.tsx"],
     "bears": []
   },
   {
@@ -75,6 +87,18 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The desktop app installs and starts a server on an SSH host and forwards its port.",
+    "files": [
+      "docs/user/remote-access.md",
+      "packages/ssh/package.json",
+      "packages/ssh/src/auth.ts",
+      "packages/ssh/src/command.ts",
+      "packages/ssh/src/config.ts",
+      "packages/ssh/src/errors.ts",
+      "packages/ssh/src/launcherTestHarness.ts",
+      "packages/ssh/src/tunnel.ts",
+      "packages/ssh/tsconfig.json"
+    ],
     "bears": []
   },
   {
@@ -92,6 +116,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "The person connects to more than one server. A picker under the composer selects the machine for a new thread. Routes fail over.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/BranchToolbarEnvironmentSelector.tsx"],
     "bears": []
   },
   {
@@ -109,6 +135,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "New threads in shared projects go to a machine that the app selects.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/settings/LoadBalancingSettings.tsx"],
     "bears": []
   },
   {
@@ -126,6 +154,11 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Agents on one machine start, message, and read threads on a second machine.",
+    "files": [
+      "docs/user/remote-access.md",
+      "apps/web/src/components/settings/LinkedEnvironmentsSettings.tsx"
+    ],
     "bears": []
   },
   {
@@ -143,6 +176,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A thread moves to a linked machine with its conversation, its commits, and its uncommitted files.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/chat/ThreadHandoffDialog.tsx"],
     "bears": []
   },
   {
@@ -160,6 +195,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "Settings list paired sessions and devices. The person revokes them, requires approval for new devices, and makes tokens with limited scopes.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/settings/AuthorizedClientsSettings.tsx"],
     "bears": []
   },
   {
@@ -194,6 +231,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "`app.t3.codes` is the web client for a server on the machine of the person.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/HostedEmptyState.tsx"],
     "bears": []
   },
   {
@@ -211,6 +250,8 @@
       "none": "the answer is Out (map)"
     },
     "answer": "Out (map)",
+    "does": "A switch turns off the local server. The app then drives remote hosts only.",
+    "files": ["docs/user/remote-access.md", "apps/web/src/components/settings/LocalEnvironmentSetting.tsx"],
     "bears": []
   },
   {

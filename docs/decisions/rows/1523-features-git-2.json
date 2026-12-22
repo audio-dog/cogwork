@@ -10,6 +10,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "In a project with many repositories, the person selects which ones get a worktree.",
+    "files": ["docs/user/multi-repo-projects.md", "apps/web/src/components/WorktreeRepositoriesControl.tsx"],
     "bears": ["FS-D1", "GC-02", "GC-11", "GC-22", "PM-28", "PM-32", "PF-08", "PM-31", "PM-20"]
   },
   {
@@ -25,6 +27,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An agent moves its thread into a worktree and merges back (`t3_worktree_handoff`, `merge_back`).",
+    "files": ["apps/server/src/mcp/WorktreeMcpService.ts", "packages/contracts/src/worktreeMcp.ts"],
     "bears": ["FS-R2", "TO-11", "GC-21", "GC-A5", "PO-23"]
   },
   {
@@ -38,6 +42,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting fast-forwards a clean default-branch checkout from its upstream.",
+    "files": [
+      "docs/user/project-settings.md",
+      "apps/web/src/components/settings/ProjectDefaultsSettings.tsx"
+    ],
     "bears": ["FS-R1", "GC-15", "GC-A1", "SP-SC-3", "SP-SC-4"]
   },
   {
@@ -51,6 +60,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "Threads that share a checkout share its branch. t3code blocks a branch switch while one runs.",
+    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/BranchToolbar.logic.ts"],
     "bears": ["GC-18"]
   },
   {
@@ -64,6 +75,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A picker opens the folder or a file in an installed editor or the file manager. A shortcut opens the favourite editor.",
+    "files": ["apps/web/src/components/chat/OpenInPicker.tsx", "packages/contracts/src/editor.ts"],
     "bears": ["GC-A1", "SP-Q511"]
   },
   {
@@ -77,6 +90,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A \"Start from remote\" switch on a base branch, and a setting \"Start new worktrees from remote by default\".",
+    "files": [
+      "apps/web/src/components/BranchPicker.tsx",
+      "apps/web/src/components/settings/WorktreesSettings.tsx"
+    ],
     "bears": ["GC-13", "SP-WT-3", "SP-WT-7"]
   },
   {
@@ -90,6 +108,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A new name creates a branch and switches to it. A pull request reference shows \"Checkout PR\". The menu copies the branch name.",
+    "files": ["apps/web/src/components/BranchToolbarBranchSelector.tsx"],
     "bears": ["GC-60", "GC-A1"]
   },
   {
@@ -103,6 +123,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person selects the files, writes a message or leaves it empty for a generated one, then selects Commit or \"Commit on new branch\".",
+    "files": ["apps/web/src/components/GitActionsControl.tsx"],
     "bears": ["GC-60", "GC-61"]
   },
   {
@@ -116,6 +138,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "When the branch is behind its upstream, the Git action is Pull. A diverged branch shows a hint only.",
+    "files": ["apps/web/src/components/GitActionsControl.logic.ts"],
     "bears": ["GC-60", "GC-A1"]
   },
   {
@@ -129,6 +153,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A commit, push, or pull request on the default branch asks first. The person continues, or selects \"Check out feature branch & continue\".",
+    "files": [],
     "bears": ["GC-62"]
   },
   {
@@ -142,6 +168,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A Local thread shows \"Branch changed from X\" when the checkout is on a different branch. \"Restore branch\" switches back after a warning about uncommitted changes.",
+    "files": [
+      "apps/web/src/components/chat/ThreadActivityBanners.tsx",
+      "apps/web/src/components/chat/ChatOverlayHosts.tsx"
+    ],
     "bears": ["GC-18", "LP-269"]
   },
   {
@@ -155,6 +186,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A linked pull request with conflicts shows Resolve. The tooltip says the conflicts are resolved in this thread, or the branch is checked out in a new thread.",
+    "files": [
+      "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
+      "apps/web/src/components/pullRequest/PullRequestDetailActions.tsx"
+    ],
     "bears": ["GC-A1", "GC-15"]
   },
   {
@@ -168,6 +204,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "After cleanup removed a worktree, the next turn or terminal makes it again from its branch.",
+    "files": ["apps/server/src/workspace/restoreMissingWorktree.ts"],
     "bears": ["GC-16"]
   },
   {
@@ -183,6 +221,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The agent reads the worktree of its thread (`t3_worktree_status`) and lists branches and checkouts (`t3_worktree_list`).",
+    "files": ["apps/server/src/mcp/toolkits/worktree/tools.ts"],
     "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17"]
   },
   {
@@ -196,6 +236,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A setting gives the interval, in seconds, at which t3code refreshes remote branch status. ST-15 has the profile only.",
+    "files": ["apps/web/src/components/settings/BackgroundActivitySettings.tsx"],
     "bears": [
       "FS-R1",
       "GC-44",

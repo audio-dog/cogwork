@@ -12,6 +12,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A page shows tokens, cache hit rate, and API-equivalent cost for each provider and model, for 24 hours to 90 days. Shortcuts change the view.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/usage/UsagePage.tsx"],
     "bears": ["HA-05", "LP-9", "SS-03"]
   },
   {
@@ -26,6 +28,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "t3code reads the local history of an agent only after the person allows it for that agent.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/usage/UsageAccessDialog.tsx"],
     "bears": [
       "HA-16",
       "HA-17",
@@ -51,6 +55,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "The person sets a price for a model, or maps one model id to another.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/usage/UsagePriceOverrides.tsx"],
     "bears": ["HA-05"]
   },
   {
@@ -66,6 +72,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A Limits view shows the quota windows of each account, pooled across machines.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/usage/UsageLimitsPooled.tsx"],
     "bears": ["HA-16", "HA-17", "HA-18", "HA-19", "HA-20", "HA-21", "HA-13"]
   },
   {
@@ -80,6 +88,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`/usage-limits` shows the limits of the current model with no agent run. A row in the thread details shows them also.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/chat/useUsageLimitsPanel.ts"],
     "bears": ["HA-21", "HA-24", "LP-293", "HA-25", "HA-26"]
   },
   {
@@ -96,6 +106,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "The person uses a banked reset credit from the Limits view.",
+    "files": ["docs/user/usage.md", "apps/server/src/provider/resetCreditCoordinator.ts"],
     "bears": []
   },
   {
@@ -112,6 +124,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Settings add a CLIProxyAPI hub or an HTTP endpoint that reports quota windows.",
+    "files": ["docs/user/usage.md", "apps/web/src/components/settings/AddUsageLimitSourceDialog.tsx"],
     "bears": []
   },
   {
@@ -126,6 +140,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "When a turn stops at a limit, the thread names the window and the reset time.",
+    "files": ["docs/user/providers-codex.md", "apps/web/src/components/chat/ThreadErrorBanner.tsx"],
     "bears": ["HA-21", "HA-24", "HE-11", "HA-19"]
   },
   {
@@ -140,6 +156,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A switch makes each limit bar show \"% used\", not \"% left\".",
+    "files": [
+      "packages/contracts/src/settings.ts",
+      "apps/web/src/components/usage/UsageLimits.tsx",
+      "apps/web/src/components/chat/ThreadDetailsUsage.tsx"
+    ],
     "bears": ["HA-21", "SP-GE-25", "SP-GE-26"]
   },
   {
@@ -155,6 +177,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`usageModelFilter` (include, exclude) and `usageHistoryRetentionDays` (default 92) in `settings.json`. No UI.",
+    "files": ["docs/user/usage.md", "packages/contracts/src/settings.ts"],
     "bears": ["SET-17", "SS-03"]
   }
 ]

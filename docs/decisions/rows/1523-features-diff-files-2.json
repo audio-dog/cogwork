@@ -10,6 +10,11 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "File tree menu: Open preview, Copy path, Copy mention, Add to chat. Viewer: word wrap, copy contents, save a copy, open in the browser panel.",
+    "files": [
+      "apps/web/src/components/files/FileBrowserPanel.tsx",
+      "apps/web/src/components/files/FilePreviewPanel.tsx"
+    ],
     "bears": ["GC-A1"]
   },
   {
@@ -23,6 +28,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`mod+f` searches a rendered Markdown file and a PDF.",
+    "files": ["apps/web/src/components/files/RenderedMarkdownFind.tsx", "docs/user/keybindings.md"],
     "bears": ["GC-A1"]
   },
   {
@@ -38,6 +45,13 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "Images, video, audio; SQLite databases (tables, rows by page); TAR, GZ, JAR; OpenDocument, RTF; a password prompt for protected files; Read aloud for an EPUB.",
+    "files": [
+      "packages/shared/src/filePreview.ts",
+      "apps/web/src/components/files/BinaryViewer.tsx",
+      "apps/web/src/components/files/FilePasswordPrompt.tsx",
+      "apps/web/src/components/files/EpubNarration.tsx"
+    ],
     "bears": []
   }
 ]

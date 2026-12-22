@@ -11,6 +11,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`t3`, `t3 serve`, `t3 app <path>`, `t3 project add`, `t3 doctor`, `t3 update`. Changed: `t3 project` also has `remove` and `rename`. They were in the old commit. Evidence: S `srv/cli/project.ts`.",
+    "files": ["docs/user/cli.md", "apps/server/src/cli/server.ts", "apps/server/src/cli/project.ts"],
     "bears": ["CS-06"]
   },
   {
@@ -26,6 +28,12 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "An agent in a thread makes and reads threads, updates projects, changes the theme, and changes MCP servers, through tools such as `create_threads`, `t3_thread_send`, `t3_project_update`, `t3_theme_set`.",
+    "files": [
+      "apps/server/src/mcp/OrchestratorMcpService.ts",
+      "apps/server/src/mcp/toolkits/project/handlers.ts",
+      "apps/server/src/mcp/toolkits/project/tools.ts"
+    ],
     "bears": ["TO-01", "TO-03", "TO-09", "TO-11", "WM-35", "FS-R2", "AM-03"]
   },
   {
@@ -41,6 +49,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "A palette command, or `t3 triage`, starts an agent with a playbook that reads the logs and drafts a bug report for t3code.",
+    "files": ["docs/user/triage.md", "apps/server/src/cli/triage.ts"],
     "bears": ["FS-A5"]
   },
   {
@@ -55,6 +65,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`t3 service install` runs the server with no window. A setting keeps the machine awake while an agent works.",
+    "files": ["docs/user/background-service.md", "apps/server/src/background/KeepAwake.ts"],
     "bears": ["CS-06", "SP-GE-28", "SP-GE-29", "SP-Q107"]
   },
   {
@@ -69,6 +81,8 @@
     ],
     "proof": "scenario",
     "answer": "In",
+    "does": "`t3 thread start` or `send` with `--output-schema <file>` gives a JSON Schema. The agent returns data with `t3_submit_output`. `--wait --json` prints it.",
+    "files": ["apps/server/src/cli/thread.ts", "apps/server/src/mcp/toolkits/thread/tools.ts"],
     "bears": ["HI-05", "TO-08", "TO-11", "TO-50", "WM-34", "TO-A1"]
   },
   {
@@ -85,6 +99,8 @@
       "none": "the answer is Later"
     },
     "answer": "Later",
+    "does": "An outside MCP client force stops a run that ignored Stop (`t3_thread_force_stop`).",
+    "files": ["apps/server/src/mcp/toolkits/orchestrator/tools.ts"],
     "bears": []
   },
   {
