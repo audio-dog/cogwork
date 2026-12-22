@@ -19,13 +19,13 @@ An **area** is a set of features. Its record is in `docs/decisions/areas/*.json`
 - Do not run `pnpm decisions print` with no `--drafts`: it writes issue bodies on GitHub.
 - Do not start a dev server or the app (`pnpm dev`, `electron-vite dev`, a Scenario).
 - Do not change the `words`, the `reason`, the `proof` or the `answer` of a row that existed before this work. A row that looks wrong goes into your report. The keys of such a row that you change are `bears` and `files` of a feature of your area.
-- Do not write into the `bears` of a feature of a different area, and do not change the record of a different area. A row that bears on a feature of a different area is a line in your report.
+- Do not write into the `bears` of a feature of a different area, and do not change the record of a different area. A row that bears on a feature of a different area goes into `toOthers` of your area record ("`notHere` and `toOthers`" below).
 - An assumption of your own area (an ID in `assumptionIds` of your area record) is work of this run, not a decision of the maintainer. You can correct it.
 
 ## Read first
 
 1. `packages/decisions/AGENTS.md`: the keys of a row, the kinds, the marks of a spec file, an area record. `packages/decisions/src/row.ts` and `src/area.ts` are the schemas; a key that they do not have is an error.
-2. Your area record. `features` are your features: the answer of each is in its row. `rows` are the rows that your area places and that no feature lists yet. `assumptionIds` is your range for new IDs. `reads` are the sources (a catalog, a comment of a grill) whose rows your area places, each one. You write `notHere`.
+2. Your area record. `features` are your features: the answer of each is in its row. `rows` are the rows that your area places and that no feature lists yet. `assumptionIds` is your range for new IDs. `reads` are the sources (a catalog, a comment of a grill) whose rows your area places, each one. You write `notHere` and `toOthers`.
 3. `GLOSSARY-MAP.md` and the glossaries that it names. Use their terms. Do not make a new domain noun. **Project** replaces Workspace in new text (ADR 0049).
 
 Find a row with `jq`, for example `jq -s 'add | map(select(.id=="CO-12"))' docs/decisions/rows/*.json`.
@@ -117,9 +117,11 @@ A line cannot start from a fault inside Cogwork ("Cogwork cannot store it", "the
 
 A line about a row of a list names where the row is: the list, or the shelf, and if the shelf is open or closed. The start of a line is a control that exists in that state.
 
-## `notHere`
+## `notHere` and `toOthers`
 
 The check lists each row that comes from a source of `reads`, and each row whose words name a feature of your area, when no feature of your area has it in `bears`. Read the words of each one. Do not decide by its ID prefix: a row of the Workflows prototype can put a rule on a thread surface. Then link it, or add `{ "row": "<ID>", "reason": "<one sentence: what the row is about, and why no feature of the area needs it>" }` to `notHere` of your area record.
+
+A row can bear on a feature of a different area: a row of your `rows`, a row that you put into `notHere`, or a row that your feature lists and that a second feature also needs. For each such feature that does not list the row, add `{ "row": "<ID>", "feature": "<feature ID>" }` to `toOthers`. The check of that area then lists the row, and its agent links it and writes the line. A row of your `rows` that you give to a different area needs no `rows` part: a `rows` part brings no row into the ticket of a feature.
 
 ## Check, commit and report
 

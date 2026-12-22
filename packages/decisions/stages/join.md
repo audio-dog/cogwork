@@ -6,7 +6,7 @@ You can change each row that this work wrote: each acceptance line, and each ass
 
 ## What to do
 
-1. **The rows that an area left for a different area.** The session gives you the list `row -> feature` of the reports. For each one: read the row, and put it into the `bears` of the feature when it bears on it. Then the feature needs a line for it (`write.md`, task 3).
+1. **The rows that an area gave to a different area.** `pnpm decisions area <slug> --stage link` lists each row that a different area gives to a feature of the area. For each one: read the row, and put it into the `bears` of the feature when it bears on it, or into `notHere` with the reason. A row in `bears` then needs a line (`write.md`, task 3).
 
 2. **One assumption for one question.** Compare the assumptions of all areas. For two that are about the same question: keep one, with the features of both, and change each `cites` and `bears`. For two that take opposite choices: make one assumption that states the choice that the sources support best and the other choice, and change the lines of both areas so that each line agrees with the kept choice. Do not turn an assumption into a statement of fact: only a row, a rule of the sources or the maintainer decides it. List each assumption that you removed because a rule decides it.
 
