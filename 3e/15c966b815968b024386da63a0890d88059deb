@@ -1,0 +1,55 @@
+docs/decisions/areas/chat-threads-sidebar-tools.json
+  s_c8d82926218d7d::t_890804dab87217 326-349
+docs/decisions/audits/chat-threads-sidebar-tools-1-2.json
+  s_c8d82926218d7d::t_83e1fa14234001 1-282
+docs/decisions/audits/chat-threads-sidebar-tools-1.json
+  s_c8d82926218d7d::t_bf14a8e89eef7f 1-221
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_44a3b48a2718c4 536-537
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_d503f6b99620d8 87-88,161-163,282-284,413-414,455,457,532-534,584-587
+docs/decisions/rows/1523-features-threads-detail-3.json
+  s_c8d82926218d7d::t_6d8011b3ae6514 1-24
+docs/decisions/rows/chat-threads-sidebar-tools-1.json
+  s_c8d82926218d7d::t_3a54760542ca85 209,408,419
+docs/decisions/rows/chat-threads-sidebar-tools-10.json
+  s_c8d82926218d7d::t_c694393c04070e 112,171
+docs/decisions/rows/chat-threads-sidebar-tools-11.json
+  s_c8d82926218d7d::t_348cefda654d4d 53,59,72
+docs/decisions/rows/chat-threads-sidebar-tools-12.json
+  s_c8d82926218d7d::t_b70dda23a47e84 1-283
+docs/decisions/rows/chat-threads-sidebar-tools-2.json
+  s_c8d82926218d7d::t_e265ee9fd8a0d0 18,317,324,327-328,339,341-342,353,355-356,367
+docs/decisions/rows/chat-threads-sidebar-tools-3.json
+  s_c8d82926218d7d::t_5ddc98b7e050fc 7,11
+docs/decisions/rows/chat-threads-sidebar-tools-4.json
+  s_c8d82926218d7d::t_758ed24f03ee2b 178,200,251
+docs/decisions/rows/chat-threads-sidebar-tools-6.json
+  s_c8d82926218d7d::t_b779ada1fbd4d2 29,128,139,143
+docs/decisions/rows/chat-threads-sidebar-tools-7.json
+  s_c8d82926218d7d::t_3a6930d9c1de10 55,90,101
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  s_c8d82926218d7d::t_4f7f53bbe5b4c4 100
+docs/decisions/rows/chat-threads-sidebar-tools-9.json
+  s_c8d82926218d7d::t_030cbd4777da3f 154
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-1.json
+  s_c8d82926218d7d::t_2b626e60bde7d8 7-8,117,144-177
+docs/spec/chat/threads-sidebar-tools.md
+  s_c8d82926218d7d::t_bf9136423660d5 18,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e15c966b815968b024386da63a0890d88059deb",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
