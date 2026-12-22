@@ -1,0 +1,52 @@
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 11,61
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_9d59443dfd14cd 202-203,206,209-210
+packages/decisions/src/area-plan.ts
+  s_c8d82926218d7d::t_5f2a95d2d8a53a 1-2,7,70-80,95,97-99,111-112
+  s_c8d82926218d7d::t_9d59443dfd14cd 113-115
+packages/decisions/src/row-index.ts
+  s_c8d82926218d7d::t_118f93d61248e7 16-20,29
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_9d59443dfd14cd 55-76
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_118f93d61248e7 45-50
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 103-104,142-144
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_9d59443dfd14cd 152
+  s_c8d82926218d7d::t_5f2a95d2d8a53a 3-12,14,35-37,54-57,63-65,67,78,80-81,84-85,87-88,91,93,103,113,116,118-121,147,151,153-154,159,172-175,177,186,188-190,192-194,198-203,207,221-223
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 52
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_5f2a95d2d8a53a 33-34,119,154,207
+packages/decisions/stages/enumerate.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 3
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 3,29,61,145
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_118f93d61248e7 49,52,88-91,127,135
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_9d59443dfd14cd 114
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_9d59443dfd14cd 13,34
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_5f2a95d2d8a53a 11,30-31,147-148
+  s_c8d82926218d7d::t_9d59443dfd14cd 26,60-62,65,129-130,133,154-155,162,168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "270ef5ebc0463e375115eb320159e2676b4879e7",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
