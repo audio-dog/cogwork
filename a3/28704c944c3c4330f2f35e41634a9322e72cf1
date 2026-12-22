@@ -1,0 +1,19 @@
+docs/decisions/rows/chat-threads-lifecycle-7.json
+  s_c8d82926218d7d::t_742d9bd3006a32 205
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a328704c944c3c4330f2f35e41634a9322e72cf1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
