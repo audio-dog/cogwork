@@ -112,7 +112,7 @@
       },
       {
         "row": "LP-168",
-        "reason": "The words on the buttons of a row in the shelves Snoozed and Settled (TH-15, TH-16). The rows part of the spec file names it."
+        "reason": "The words on the buttons of a row in the shelves Snoozed and Settled (TH-15, TH-16)."
       },
       {
         "row": "LP-G1",
@@ -127,6 +127,203 @@
         "reason": "One tooltip provider at the root of the app: a change of the frame that no feature of the area makes."
       }
     ],
-    "toOthers": []
+    "toOthers": [
+      {
+        "row": "LP-168",
+        "feature": "TH-15"
+      },
+      {
+        "row": "LP-168",
+        "feature": "TH-16"
+      },
+      {
+        "row": "LP-164",
+        "feature": "AU-06"
+      },
+      {
+        "row": "LP-164",
+        "feature": "US-01"
+      },
+      {
+        "row": "LP-10",
+        "feature": "US-01"
+      },
+      {
+        "row": "LP-58",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-163",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-167",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-170",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-G4",
+        "feature": "TH-23"
+      },
+      {
+        "row": "WR-44",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-169",
+        "feature": "CO-21"
+      },
+      {
+        "row": "LP-162",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-30",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-31",
+        "feature": "TH-08"
+      },
+      {
+        "row": "CD-01",
+        "feature": "TH-17"
+      },
+      {
+        "row": "CD-01",
+        "feature": "TH-18"
+      },
+      {
+        "row": "CD-01",
+        "feature": "TH-27"
+      },
+      {
+        "row": "SP-AR-16",
+        "feature": "TH-18"
+      },
+      {
+        "row": "SP-AR-17",
+        "feature": "TH-18"
+      },
+      {
+        "row": "SP-AR-20",
+        "feature": "TH-18"
+      },
+      {
+        "row": "SP-AR-37",
+        "feature": "TH-18"
+      },
+      {
+        "row": "SP-AR-55",
+        "feature": "TH-18"
+      },
+      {
+        "row": "SP-Q235",
+        "feature": "TH-18"
+      },
+      {
+        "row": "WR-47",
+        "feature": "TH-15"
+      },
+      {
+        "row": "WR-47",
+        "feature": "TH-16"
+      },
+      {
+        "row": "WR-47",
+        "feature": "TH-17"
+      },
+      {
+        "row": "WR-Q6",
+        "feature": "TH-15"
+      },
+      {
+        "row": "WR-Q6",
+        "feature": "TH-16"
+      },
+      {
+        "row": "WR-Q6",
+        "feature": "TH-17"
+      },
+      {
+        "row": "SP-TH-99",
+        "feature": "TH-16"
+      },
+      {
+        "row": "AS-409",
+        "feature": "TH-16"
+      },
+      {
+        "row": "AS-410",
+        "feature": "TH-16"
+      },
+      {
+        "row": "AS-403",
+        "feature": "TH-23"
+      },
+      {
+        "row": "AS-404",
+        "feature": "TH-14"
+      },
+      {
+        "row": "AS-413",
+        "feature": "GI-03"
+      },
+      {
+        "row": "LP-42",
+        "feature": "GI-03"
+      },
+      {
+        "row": "LP-75",
+        "feature": "GI-03"
+      },
+      {
+        "row": "SP-TH-89",
+        "feature": "TH-12"
+      },
+      {
+        "row": "SP-TH-89",
+        "feature": "MO-11a"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "TH-04"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-PR-200",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "LP-25",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "LP-26",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "LP-20",
+        "feature": "PJ-01"
+      },
+      {
+        "row": "WR-23",
+        "feature": "AU-06"
+      }
+    ]
   }
 ]

@@ -82,11 +82,3 @@ These features have a different answer than In.
 
 <!-- decisions:out-of-scope TH-30, TH-31, TH-33, TH-34, TH-35, TH-41, TH-43, TH-45 -->
 <!-- decisions:end -->
-
-## Rows with no feature of this area
-
-LP-164 is about the footer of the sidebar. LP-168 is about the buttons of a row in the shelves "Snoozed"
-and "Settled".
-
-<!-- decisions:rows LP-164, LP-168 -->
-<!-- decisions:end -->
