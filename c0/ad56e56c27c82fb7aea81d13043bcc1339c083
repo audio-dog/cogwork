@@ -1,0 +1,41 @@
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_d8ca94ce7fe478 109-111
+docs/decisions/rows/1523-features-projects-2.json
+  s_c8d82926218d7d::t_a27e3e1a968c9e 134
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_8ca6052b6f1550 205-217
+docs/decisions/rows/chat-threads-sidebar-tools-10.json
+  s_c8d82926218d7d::t_1a8c20b3eced21 7,11,18,22,29,33,172,293,297
+docs/decisions/rows/chat-threads-sidebar-tools-22.json
+  s_c8d82926218d7d::t_009eb310e3f86b 187-341
+docs/decisions/rows/chat-threads-sidebar-tools-23.json
+  s_c8d82926218d7d::t_3adca09138ed83 1-35
+docs/decisions/rows/chat-threads-sidebar-tools-9.json
+  s_c8d82926218d7d::t_8cf94b9661b137 7,11,161,205-208,218,229-232,242,275,279,286,290,319-322,332,442,453
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-3.json
+  s_c8d82926218d7d::t_ae07143f79da5c 51
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-5.json
+  s_c8d82926218d7d::t_125c326720ea98 58-68
+docs/decisions/rows/chat-threads-sidebar-tools-reference-12.json
+  s_c8d82926218d7d::t_aa16e1446e30e1 124-125
+docs/decisions/rows/chat-threads-sidebar-tools-reference-13.json
+  s_c8d82926218d7d::t_e33a3cd23c1a8c 45-61
+docs/decisions/rows/chat-threads-sidebar-tools-reference-6.json
+  s_c8d82926218d7d::t_f2a28b93f18b8e 38-39,55,160,191,194,208,211
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c0ad56e56c27c82fb7aea81d13043bcc1339c083",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
