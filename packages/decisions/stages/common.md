@@ -1,6 +1,6 @@
 # What each agent of an area must know
 
-Cogwork is a desktop app in which a person talks to a coding agent (Claude Code, Codex or Cursor; each is a **Harness**) in a **thread**. The maintainer chose its features from the reference app **t3code**, and made about 5,000 planning decisions. Each decision is a **row** with an ID in `docs/decisions/rows/*.json`. A spec names rows and adds acceptance lines: the chat spec ([issue 1537](https://github.com/audio-dog/cogwork/issues/1537)) and the Workflows spec ([issue 1538](https://github.com/audio-dog/cogwork/issues/1538)). Later, agents that build with no person present get tickets that are cut from the spec. **A thing that the spec does not hold is not built.** The purpose of your work is that nothing is lost: each behaviour that was decided, each behaviour of the reference that Cogwork takes, each word, state, error and key.
+Cogwork is a desktop app in which a person talks to a coding agent (Claude Code, Codex or Cursor; each is a **Harness**) in a **thread**. The maintainer chose its features from the reference app **t3code**, and made about 5,000 planning decisions. Each decision is a **row** with an ID in `docs/decisions/rows/*.json`. A spec names rows and adds acceptance lines: the chat spec ([issue 1537](https://github.com/audio-dog/cogwork/issues/1537)) and the Workflows spec ([issue 1538](https://github.com/audio-dog/cogwork/issues/1538)). Later, agents that build with no person present get tickets that are cut from the spec. **No agent builds a thing that the spec does not hold.** The purpose of your work is that nothing is lost: each behaviour that the maintainer decided, each behaviour of the reference that Cogwork takes, each word, state, error and key.
 
 An **area** is a set of features with the files that hold their behaviour. Its record is in `docs/decisions/areas/*.json`. Agents work on an area one after the other, each with its own brief in this folder: one enumerates, one writes, one audits, one fixes. The session that started you gives you your stage, the slug of your area, the path of your Git worktree, and the path of a scratch folder.
 
@@ -26,7 +26,7 @@ Find a row with `jq`, for example `jq -s 'add | map(select(.id=="CO-12"))' docs/
 
 1. **The rows.** A row wins over each other source.
 2. **The UI prototypes on `main`:** routes, components and stores named `*-prototype*` under `apps/desktop/src/renderer/src/`, their catalogs in `docs/research/*catalog*.md`, and `docs/spec/prototype-ui-parts-list*.md`.
-3. **What the features were decided to be.** On the Git branch `origin/research/feature-inventory` (read with `git show origin/research/feature-inventory:<path>`): `docs/research/t3code-feature-inventory*.md`, `docs/research/feature-inventory-audit/*.md`, `docs/research/t3code-feature-inventory-notes.md`, and `docs/research/feature-decisions*.md`. The table of the grill that decided each feature: `gh api repos/audio-dog/cogwork/issues/comments/7597054697 --jq .body`, and the other comments of issue 1523.
+3. **What the maintainer decided for each feature.** On the Git branch `origin/research/feature-inventory` (read with `git show origin/research/feature-inventory:<path>`): `docs/research/t3code-feature-inventory*.md`, `docs/research/feature-inventory-audit/*.md`, `docs/research/t3code-feature-inventory-notes.md`, and `docs/research/feature-decisions*.md`. The table of the grill that decided each feature: `gh api repos/audio-dog/cogwork/issues/comments/7597054697 --jq .body`, and the other comments of issue 1523.
 4. **The reference.** `docs/decisions/reference/*.json` names each root: its name, the start of its links, and its checkout. A file in `reads` has the form `<root>:<path>`. t3code is at `.repos/t3code` of the main checkout (read only). A link to it has the form `<url of the root><path>#L<line>`. Open the file and read the function before you cite a line: a link to the wrong line is an error.
 
 The maintainer set these rules for the sources (CD-04, CD-06, CD-07, CD-08). Apply them. Do not write an assumption for a case that a rule decides.
@@ -58,7 +58,7 @@ A file of rows is a JSON array, below 18,000 bytes. `ticket` is the number of th
   "sources": [
     "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/Composer.tsx#L412"
   ],
-  "proof": { "none": "an acceptance line must cite it" }
+  "proof": { "none": "an acceptance line cites it" }
 }
 ```
 
@@ -142,6 +142,6 @@ Other areas run at the same time, each in its own worktree. You do not see their
 
 `pnpm decisions area <slug> --stage <enumerate | write | audit>` shows what your area lacks to complete the stage. Exit 0 is done. It reads only files. `pnpm decisions areas` shows the plan and the stage of each area.
 
-Commit on your branch. The subject has the form `docs(spec): <what> of the <slug> area`, and the body has `Refs #<the spec ticket>`. The commit hooks must pass: no file above 20,000 bytes. Do not skip a hook. If a feature file `1523-features-*.json` grows above 18,000 bytes, move its last feature rows, whole and unchanged, into a new file with the next number.
+Commit on your branch. The subject has the form `docs(spec): <what> of the <slug> area`, and the body has `Refs #<the spec ticket>`. The commit hooks pass only with no file above 20,000 bytes. Do not skip a hook. If a feature file `1523-features-*.json` grows above 18,000 bytes, move its last feature rows, whole and unchanged, into a new file with the next number.
 
 Your final message is your report. It is all that the session sees. Label each claim: ran, read in source, or inference.

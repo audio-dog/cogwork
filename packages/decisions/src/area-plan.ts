@@ -1,10 +1,10 @@
-import { type Area, type IdRange, isNewRowOf, type SourceFiles } from "./area.ts";
-import type { Finding } from "./finding.ts";
+import { type Area, type IdRange, isNewRowIn, type SourceFiles } from "./area.ts";
+import { finding } from "./finding.ts";
 import { type Evidence, isUnlistedIn } from "./report.ts";
 import { rowsOf, specOfFeature } from "./row-index.ts";
 import { type Feature, Row } from "./row.ts";
 
-const planFinding = (subject: string, message: string): Finding => ({ group: "plan", subject, message });
+const planFinding = (subject: string, message: string) => finding("plan", subject, message);
 
 const slugsOf = (areas: ReadonlyArray<Area>) => areas.map(({ slug }) => slug).join(", ");
 
@@ -67,14 +67,17 @@ const sharedRanges = (areas: ReadonlyArray<Area>) =>
       ),
   );
 
-const emptyReads = (files: SourceFiles, area: Area) => [
-  ...area.reads
-    .filter((glob) => files.matching(glob).length === 0)
-    .map((glob) => planFinding(area.slug, `reads ${glob}, and no file has this path`)),
-  ...area.noRow
-    .filter(({ file }) => !area.reads.some((glob) => files.matching(glob).includes(file)))
-    .map(({ file }) => planFinding(area.slug, `gives a reason for ${file}, and does not read it`)),
-];
+const emptyReads = (files: SourceFiles, area: Area) => {
+  const read = files.matchingAll(area.reads);
+  return [
+    ...area.reads
+      .filter((glob) => files.matching(glob).length === 0)
+      .map((glob) => planFinding(area.slug, `reads ${glob}, and no file has this path`)),
+    ...area.noRow
+      .filter(({ file }) => !read.has(file))
+      .map(({ file }) => planFinding(area.slug, `gives a reason for ${file}, and does not read it`)),
+  ];
+};
 
 const unknownRows = ({ index }: Evidence, area: Area) =>
   [
@@ -86,22 +89,14 @@ const unknownRows = ({ index }: Evidence, area: Area) =>
     index.byId.has(id) ? [] : [planFinding(area.slug, `names ${id}, and no row has this ID`)],
   );
 
-const rowOwnerFindings =
-  (owners: (id: Row["id"]) => ReadonlyArray<Area>, needsAnOwner: (row: Row) => boolean) => (row: Row) => {
-    const ofRow = owners(row.id);
-    const needsNoOwner = ofRow.length === 0 && !needsAnOwner(row);
-    return needsNoOwner
-      ? []
-      : ownerFinding(row.id, ofRow, "no feature lists it, and no area has it in `rows`");
-  };
-
 export const planFindings = (evidence: Evidence, areas: ReadonlyArray<Area>, files: SourceFiles) => {
   const featureOwners = ownersBy(areas, ({ features }) => features);
   const rowOwners = ownersBy(areas, ({ rows }) => rows);
-  const readers = ownersBy(areas, ({ reads }) => reads.flatMap(files.matching));
+  const readers = ownersBy(areas, ({ reads }) => [...files.matchingAll(reads)]);
   const isUnlisted = isUnlistedIn(evidence);
-  const isNewRow = (id: string) => areas.some((area) => isNewRowOf(area)(id));
-  const needsAnOwner = (row: Row) => isUnlisted(row) && !isNewRow(row.id);
+  const isNewRow = isNewRowIn(areas);
+  const hasOrNeedsAnOwner = (row: Row) =>
+    rowOwners(row.id).length > 0 || (isUnlisted(row) && !isNewRow(row.id));
   return [
     ...sameSlug(areas),
     ...areas.flatMap((area) => [
@@ -113,7 +108,11 @@ export const planFindings = (evidence: Evidence, areas: ReadonlyArray<Area>, fil
     ...evidence.index.rows
       .filter(Row.guards.feature)
       .flatMap(({ id }) => ownerFinding(id, featureOwners(id), "no area has this feature")),
-    ...evidence.index.rows.flatMap(rowOwnerFindings(rowOwners, needsAnOwner)),
+    ...evidence.index.rows
+      .filter(hasOrNeedsAnOwner)
+      .flatMap(({ id }) =>
+        ownerFinding(id, rowOwners(id), "no feature lists it, and no area has it in `rows`"),
+      ),
     ...files.checkedOut.flatMap((file) =>
       ownerFinding(file, readers(file), "no area reads it, and no pattern excludes it"),
     ),

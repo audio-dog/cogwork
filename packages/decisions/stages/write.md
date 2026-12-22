@@ -49,7 +49,7 @@ A row with the aspect `words` or `layout` needs no line, but cite it where the l
 **What is not a line of your feature.**
 
 - A step that needs a Workflow, a Trigger or a Park belongs to an automation feature (`AU-`) of the Workflows spec: write a handoff. A thread of a Run is data that exists before the step, so a line of a chat feature can start from it.
-- A behaviour that sits between two features is written one time, in the feature of the act that the person does. If the other feature is in a different area, write a handoff.
+- Write a behaviour that sits between two features one time, in the feature of the act that the person does. If the other feature is in a different area, write a handoff.
 
 ## Task 3: write the assumptions
 

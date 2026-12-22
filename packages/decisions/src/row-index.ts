@@ -13,6 +13,11 @@ const areaOf = (id: string) => id.slice(0, id.indexOf("-"));
 export const specOfFeature = (feature: Feature): SpecName =>
   areaOf(feature.id) === "AU" ? "workflows" : "chat";
 
+export const citedOutsideAScenario = (rows: ReadonlyArray<Row>) =>
+  rows
+    .filter(Row.guards.assumption)
+    .flatMap((assumption) => (proofKindOf(assumption) === "scenario" ? [] : (assumption.cites ?? [])));
+
 export const indexRows = (rows: ReadonlyArray<Row>) => {
   const byId = new Map<string, Row>(rows.map((row) => [row.id, row]));
   const lines = rows.filter(Row.guards["acceptance-line"]);
@@ -21,10 +26,7 @@ export const indexRows = (rows: ReadonlyArray<Row>) => {
     rows.filter(Row.guards.feature).flatMap((feature) => feature.bears.map((id) => ({ id, feature }))),
     ({ id }): string => id,
   );
-  const citedOutsideAScenario = rows
-    .filter(Row.guards.assumption)
-    .flatMap((assumption) => (proofKindOf(assumption) === "scenario" ? [] : (assumption.cites ?? [])));
-  const citedIds = new Set<string>([...lines.flatMap((line) => line.cites), ...citedOutsideAScenario]);
+  const citedIds = new Set<string>([...lines.flatMap((line) => line.cites), ...citedOutsideAScenario(rows)]);
   const idByFormerId = new Map(
     rows.flatMap((row) => (row.formerId === undefined ? [] : [[row.formerId, row.id] as const])),
   );

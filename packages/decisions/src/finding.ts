@@ -42,6 +42,12 @@ export interface Finding {
   readonly message: string;
 }
 
+export const finding = (group: FindingGroup, subject: string, message: string) => ({
+  group,
+  subject,
+  message,
+});
+
 const renderGroup = (title: string, findings: ReadonlyArray<Finding>) => {
   if (findings.length === 0) return [];
   const width = Math.max(...findings.map(({ subject }) => subject.length));

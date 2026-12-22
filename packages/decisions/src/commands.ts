@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import * as Stdio from "effect/Stdio";
 import * as Stream from "effect/Stream";
 
-import { areaCheckOf, type Stage, stages, stopOf, textReadOf } from "./area-check.ts";
+import { areaCheckOf, inFeaturesOf, type Stage, stages, stopOf, textReadOf } from "./area-check.ts";
 import { planFindings } from "./area-plan.ts";
 import { sourceFilesOf } from "./area.ts";
 import {
@@ -23,14 +23,12 @@ import {
   writeFile,
 } from "./checkout.ts";
 import { DecisionsError, GapsFound } from "./decisions-error.ts";
-import { type Finding, renderFindings } from "./finding.ts";
+import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
 import { printSpecFiles, printTicketBody } from "./printed-view.ts";
 import { reportAll, reportPullRequest, reportSpec } from "./report.ts";
-import { rowsOf, type SpecName, specNames } from "./row-index.ts";
-import { type Feature, Result, Row } from "./row.ts";
-
-const isInFeature = (row: Row): row is Feature => Row.guards.feature(row) && row.answer === "In";
+import { type SpecName, specNames } from "./row-index.ts";
+import { Result } from "./row.ts";
 
 // `console.log` does not wait for a pipe. The exit of the process then drops the end of a long report.
 const writeOut = Effect.fn("Decisions.writeOut")(function* (text: string) {
@@ -59,10 +57,12 @@ const allRows = Effect.fn("Decisions.allRows")(function* (root: string) {
   return { title: "All rows", evidence, findings: reportAll(evidence, { commitsHeldBy, now }) };
 });
 
+const readFileEvidence = (root: string) =>
+  Effect.map(readLocalEvidence(root), (local) => ({ ...local, proofNames: [], tickets: [] }));
+
 const oneSpec = (spec: SpecName) =>
   Effect.fn("Decisions.oneSpec")(function* (root: string) {
-    const local = yield* readLocalEvidence(root);
-    const evidence = { ...local, proofNames: [], tickets: [] };
+    const evidence = yield* readFileEvidence(root);
     return { title: `The ${spec} spec`, evidence, findings: reportSpec(evidence, spec) };
   });
 
@@ -126,16 +126,11 @@ export const print = Effect.fn("Decisions.print")(function* (root: string) {
 });
 
 const readAreaEvidence = Effect.fn("Decisions.readAreaEvidence")(function* (root: string) {
-  const [local, areas, audits, roots] = yield* Effect.all(
-    [readLocalEvidence(root), readAreas(root), readAudits(root), readRootFiles(root)],
+  const [evidence, areas, audits, roots] = yield* Effect.all(
+    [readFileEvidence(root), readAreas(root), readAudits(root), readRootFiles(root)],
     { concurrency: "unbounded" },
   );
-  return {
-    evidence: { ...local, proofNames: [], tickets: [] },
-    areas,
-    audits,
-    files: sourceFilesOf(roots, local.index.rows),
-  };
+  return { evidence, areas, audits, files: sourceFilesOf(roots, evidence.index.rows) };
 });
 
 export const area = Effect.fn("Decisions.area")(function* (root: string, slug: string, stage: Stage) {
@@ -145,35 +140,32 @@ export const area = Effect.fn("Decisions.area")(function* (root: string, slug: s
   const findings = areaCheckOf(areaEvidence)(named, stage);
   const { index } = areaEvidence.evidence;
   const textRead = textReadOf(index, areaEvidence.areas);
-  const inFeatures = rowsOf(index, named.features).filter(isInFeature);
   yield* writeOut(
     [
       renderFindings(`The area ${slug}, to the stage ${stage}`, findings),
       "",
-      "The text of each In feature, for the key `read` of an audit record:",
-      ...inFeatures.map((feature) => `  ${feature.id}  ${textRead(feature)}`),
+      "The digest of the text of each In feature, for the key `read` of an audit record:",
+      ...inFeaturesOf(index, named).map((feature) => `  ${feature.id}  ${textRead(feature)}`),
     ].join("\n"),
   );
   if (findings.length > 0) return yield* new GapsFound();
 });
 
-const renderStop =
-  (width: number) =>
-  (slug: string, stop: { readonly stage: Stage; readonly findings: ReadonlyArray<Finding> } | undefined) =>
-    `  ${slug.padEnd(width)}  ${stop === undefined ? "closed" : `stops at ${stop.stage}: ${stop.findings.length} finding(s)`}`;
+const stopText = (stop: ReturnType<typeof stopOf>) =>
+  stop === undefined ? "closed" : `stops at ${stop.stage}: ${stop.findings.length} finding(s)`;
 
 export const areas = Effect.fn("Decisions.areas")(function* (root: string) {
   const areaEvidence = yield* readAreaEvidence(root);
   const plan = planFindings(areaEvidence.evidence, areaEvidence.areas, areaEvidence.files);
   const check = areaCheckOf(areaEvidence);
   const stops = areaEvidence.areas.map((each) => ({ slug: each.slug, stop: stopOf(check, each) }));
-  const render = renderStop(Math.max(0, ...stops.map(({ slug }) => slug.length)));
+  const width = Math.max(0, ...stops.map(({ slug }) => slug.length));
   yield* writeOut(
     [
       renderFindings(`The plan of ${areaEvidence.areas.length} area(s)`, plan),
       "",
       "The stage at which each area stops:",
-      ...stops.map(({ slug, stop }) => render(slug, stop)),
+      ...stops.map(({ slug, stop }) => `  ${slug.padEnd(width)}  ${stopText(stop)}`),
     ].join("\n"),
   );
   const isOpen = plan.length > 0 || stops.some(({ stop }) => stop !== undefined);
