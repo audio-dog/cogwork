@@ -202,7 +202,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a side chat. A person deletes the thread, and the side chat is in no search result and on no page.",
+    "words": "The thread \"Fix the login\" has a side chat with the message \"What does this test do?\". A person deletes \"Fix the login\", and then the agent of a different thread calls the Tool `thread-read` with the side chat. The Tool result does not have \"What does this test do?\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-18",
