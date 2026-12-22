@@ -1,0 +1,45 @@
+docs/decisions/rows/chat-threads-lifecycle-assumptions-4.json
+  s_c8d82926218d7d::t_48412d8063a801 66-95
+docs/decisions/rows/chat-threads-lifecycle-18.json
+  s_c8d82926218d7d::t_48412d8063a801 378-410
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_48412d8063a801 191-200
+docs/decisions/rows/chat-threads-lifecycle-8.json
+  s_c8d82926218d7d::t_48412d8063a801 249
+docs/decisions/rows/chat-threads-lifecycle-11.json
+  s_c8d82926218d7d::t_48412d8063a801 7,11,18,62
+docs/decisions/rows/chat-threads-lifecycle-assumptions-1.json
+  s_c8d82926218d7d::t_48412d8063a801 24
+docs/decisions/rows/chat-threads-lifecycle-20.json
+  s_c8d82926218d7d::t_48412d8063a801 1-94
+docs/decisions/rows/chat-threads-lifecycle-assumptions-2.json
+  s_c8d82926218d7d::t_48412d8063a801 141-142,145-147
+docs/decisions/rows/chat-threads-lifecycle-reference-11.json
+  s_c8d82926218d7d::t_48412d8063a801 1-33
+docs/decisions/rows/chat-threads-lifecycle-reference-10.json
+  s_c8d82926218d7d::t_48412d8063a801 167-244
+docs/decisions/rows/chat-threads-lifecycle-reference-5.json
+  s_c8d82926218d7d::t_48412d8063a801 21-22,26-27,53,58-59,128-129,132-135,177-178,181-182,208-209,215-217
+docs/decisions/rows/chat-threads-lifecycle-10.json
+  s_c8d82926218d7d::t_48412d8063a801 7-10,13,31-34,37,121,154-157,167,180,261,323,422,426,444,448
+docs/decisions/rows/chat-threads-lifecycle-19.json
+  s_c8d82926218d7d::t_48412d8063a801 1-382
+docs/decisions/rows/chat-threads-lifecycle-9.json
+  s_c8d82926218d7d::t_48412d8063a801 40-43,46,53,64-68,71,78-81,91-94,104,159,170,174,181,185,203,225,269,273,302,306,313-316,319
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88f0b65b4ba9feebcc78ad41730df72ab48a309e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
