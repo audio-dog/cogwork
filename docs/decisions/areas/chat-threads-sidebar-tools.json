@@ -126,6 +126,7 @@
         "row": "LP-G8",
         "reason": "One tooltip provider at the root of the app: a change of the frame that no feature of the area makes."
       }
-    ]
+    ],
+    "toOthers": []
   }
 ]
