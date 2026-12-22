@@ -228,7 +228,12 @@ describe("a row that an area gives to a feature of a different area", () => {
   const toOthers = [{ row: forTheRuns.id, feature: id("AU-03") }];
   const unlisted = [...areaRows, forTheRuns];
   const automationCheck = (areaEvidence: AreaEvidence) =>
-    messagesOf(areaCheckOf(areaEvidence)(automation, "link"));
+    messagesOf(
+      areaCheckOf(areaEvidence)(
+        areaEvidence.areas.find(({ slug }) => slug === "automation") ?? automation,
+        "link",
+      ),
+    );
 
   it("is the work of that area, until its feature lists the row", () => {
     const given = evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id], toOthers }));
