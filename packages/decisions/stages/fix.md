@@ -20,7 +20,7 @@ Read [common.md](common.md) first, then [write.md](write.md) for the form of a l
    "resolution": { "kind": "rejected", "reason": "<what the source says, with the file and the line or the row ID>" }
    ```
 
-5. Do not change the `words`, the `source`, the `verdict` or the counts of the record.
+5. Do not change the `words`, the `source`, the `verdict`, the counts or `read` of the record.
 6. Add each new behaviour to the enumeration file `<scratch folder>/enumeration/<slug>.md`, with the mark "(added by the audit, round <n>)".
 
 ## Check and commit

@@ -115,8 +115,9 @@ const filesOfRoot = Effect.fn("Decisions.filesOfRoot")(function* (run: RunComman
       message: `${folder} is at ${head.trim()}, and ${each.name} names the commit ${commit}`,
     });
   }
-  const listed = yield* run(`git ls-files in ${folder}`, "git", ["ls-files"], place);
-  return { root: each, files: linesOf(listed) };
+  // With `-z`, Git does not put a path with a special character into quotation marks.
+  const listed = yield* run(`git ls-files in ${folder}`, "git", ["ls-files", "-z"], place);
+  return { root: each, files: listed.split("\0").filter((file) => file !== "") };
 });
 
 export const readRootFiles = Effect.fn("Decisions.readRootFiles")(function* (root: string) {

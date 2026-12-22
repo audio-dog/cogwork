@@ -38,7 +38,7 @@ maintainer approves them there ([split-into-tickets.md](split-into-tickets.md)).
 ## Where a row goes
 
 - **The rows that a feature must list.** The `unlisted` flag reports each row of the kinds `decision`,
-  `inference`, `finding`, `prototype-item` and `assumption` that no feature has in `bears`, whatever
+  `inference`, `finding`, `prototype-item`, `reference-item` and `assumption` that no feature has in `bears`, whatever
   its state. So each such row is in the `bears` of each feature that it bears on. A row that bears on
   no feature goes into the `rows` part of the spec file of its area, and step 5 lists it for the
   maintainer. The flag does not report a row that a `rows` part names.
@@ -138,7 +138,8 @@ of the reference into `docs/decisions/reference`.
    Tools (the statement and the description of each Tool), the abilities of a Scenario, and the parts
    of the app shell (the menu, the window, the title bar).
 
-Write the list of areas into a comment on the spec ticket.
+The plan holds the two specs: a feature of the other spec goes into an area of that spec, which that
+spec runs later. Write the list of areas into a comment on the spec ticket.
 
 Done when `pnpm decisions areas` shows no gap in the plan.
 
@@ -195,11 +196,10 @@ Done when `pnpm decisions areas` shows each area of the spec as closed, and
 
 ### 7. Get the answers of the maintainer
 
-Open the pull request of the spec. Its body holds four lists:
+Open the pull request of the spec. Its body holds three lists:
 
 - each open assumption, with its words, in classes: two rows contradict; a row and the prototype
   contradict; only Cogwork has the thing; the acts of a person with no Tool; each other open choice;
-- each acceptance line with no source: its `cites` and its `sources` are empty;
 - the journeys, with their features;
 - each row that bears on no feature, from "Where a row goes".
 
@@ -209,4 +209,4 @@ assumption. Change or remove an acceptance line, and change the journeys. An ans
 changes the text of its feature: run a round of step 5 for it. Then run `pnpm decisions print`.
 
 Done when `pnpm decisions report --spec <spec>` exits 0, `pnpm decisions areas` shows each area as
-closed, and the maintainer answered each item of the four lists.
+closed, and the maintainer answered each item of the three lists.

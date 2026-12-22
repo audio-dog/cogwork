@@ -127,16 +127,16 @@ with this package.
   looks for the folder in this checkout, then in the main checkout of a Git worktree.
 - `docs/decisions/audits/*.json`: each file is a JSON array of audit records.
 
-| Key of an area                  | Value                                                                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `slug`, `spec`, `about`         | The name in file names and commands, `chat` or `workflows`, and one sentence.                     |
-| `features`                      | The IDs of its features, with each answer. Each feature is in one area.                           |
-| `rows`                          | The IDs of the rows that no feature lists yet and that the area places.                           |
-| `referenceIds`, `assumptionIds` | `{ "prefix": "RF-TH", "from": 1001, "to": 1999 }`: the IDs that the area gives to its new rows.   |
-| `reads`                         | The files that hold its behaviour, as `<root>:<path>`. `**` and `*` match as in a glob.           |
-| `noRow`                         | `{ "file", "reason" }`: a file of `reads` that holds no behaviour.                                |
-| `notHere`                       | `{ "row", "reason" }`: a row from a file of `reads` that bears on no feature of the area.         |
-| `handoffs`                      | `{ "row", "to" }`: a reference row of the area for a feature of a different area, which lists it. |
+| Key of an area                  | Value                                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `slug`, `spec`, `about`         | The name in file names and commands (it ends with a letter), `chat` or `workflows`, and one sentence.           |
+| `features`                      | The IDs of its features, with each answer. Each feature is in one area.                                         |
+| `rows`                          | The IDs of the rows that no feature lists yet and that the area places.                                         |
+| `referenceIds`, `assumptionIds` | `{ "prefix": "RF-TH", "from": 1001, "to": 1999 }`: the IDs that the area gives to its new rows.                 |
+| `reads`                         | The files that hold its behaviour, as `<root>:<path>`. `*` is a part of a name, and `**/` is no folder or more. |
+| `noRow`                         | `{ "file", "reason" }`: a file of `reads` that holds no behaviour.                                              |
+| `notHere`                       | `{ "row", "reason" }`: a row from a file of `reads` that bears on no feature of the area.                       |
+| `handoffs`                      | `{ "row", "to" }`: a reference row of the area for a feature of a different area, which lists it.               |
 
 An audit record is one read of one feature by an agent that did not write it:
 `{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is a digest of the text
@@ -152,13 +152,15 @@ reads and no pattern excludes, or that two areas read. `pnpm decisions area` sho
 
 - **enumerate:** a file of `reads` with no row of the area and no reason; a row from a file of `reads`
   that no feature of the area lists and that `notHere` does not name; a reference row of the area that
-  none of its features lists; a row that a different area hands to a feature of the area;
+  none of its features lists, or with no link to a line of a file of `reads`; a row that a different
+  area hands to a feature of the area;
 - **write:** a row in the `bears` of an In feature that a Scenario shows, with no acceptance line of
   that feature; a line with no source, with a row that its feature does not list, or with a form that
   no Scenario runs; each gap of `report --spec` for the rows of the area, but not an open assumption
   and not a view that `print` did not write yet;
 - **audit:** an In feature with no audit round; an item with no resolution; a feature whose newest
-  round had an item to fix, or read a text that changed after it.
+  round had an item to fix, or read a text that changed after it; a record whose counts cannot be true,
+  two records of one round, and a record of a feature that is not an In feature of the area.
 
 ## A spec file
 
