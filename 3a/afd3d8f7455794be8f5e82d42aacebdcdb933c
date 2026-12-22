@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-threads-start.json
+  s_c8d82926218d7d::t_974fe223a19459 569-576
+docs/decisions/audits/chat-threads-start-1.json
+  s_c8d82926218d7d::t_9e251e688d7e63 1-331
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_223254c0b80bc4 56,103-105,154,318-320
+docs/decisions/rows/chat-threads-start-1.json
+  s_c8d82926218d7d::t_28075d2c56baae 258,334
+docs/decisions/rows/chat-threads-start-2.json
+  s_c8d82926218d7d::t_18a0d4492bad43 32,303,305-307
+docs/decisions/rows/chat-threads-start-5.json
+  s_c8d82926218d7d::t_b3b81eb48bff60 62
+docs/decisions/rows/chat-threads-start-6.json
+  s_c8d82926218d7d::t_f8496a02ccf81e 1-212
+docs/decisions/rows/chat-threads-start-assumptions-1.json
+  s_c8d82926218d7d::t_f4021744461294 26,30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3aafd3d8f7455794be8f5e82d42aacebdcdb933c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
