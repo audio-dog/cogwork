@@ -10,7 +10,7 @@ You edit no row. You write two things: scratch files in `<scratch folder>/audit/
 
 Before you read a line of a feature, write your own list of what the rows decide for it. Take the rows from three places: the `bears` of the feature; each row that names the feature ID; and each row that you find with a search by the subject of the feature (its controls, its settings, its list). Leave out the acceptance lines and the assumptions of this work.
 
-For each row, list each thing that it decides and that a person or the agent can see: one item for each clause. "A snoozed thread: a button "Wake" ("Wake thread now")" has three items: the button, its label, its tooltip. Number the items, with the row ID of each. Write the list to `my-list-<feature>.md` in your scratch folder before you go on.
+For each row, list each thing that it decides and that a person or the agent can see: one item for each clause. Read the `reason` of the row also: it can hold a condition that the `words` do not have. "A snoozed thread: a button "Wake" ("Wake thread now")" has three items: the button, its label, its tooltip. Number the items, with the row ID of each. Write the list to `my-list-<feature>.md` in your scratch folder before you go on.
 
 ## Part B: compare
 
@@ -25,7 +25,7 @@ For each item of your list, give it one of four marks:
 
 Read each line of the feature against each row in its `cites`:
 
-1. **True.** The same label, the same words, the same order, the same condition. A line that states more than its rows (a number, a label, a condition that no cited row has) is wrong.
+1. **True.** The same label, the same words, the same order, the same condition. A line that states more than its rows (a number, a label, a condition that no cited row has, in `words` or in `reason`) is wrong.
 2. **A Scenario can do it** ("What a Scenario can do" in `common.md`): a start that exists in that state, a result that it can check, one behaviour.
 3. **Exact words.** A label, a message or a button that the line describes and does not quote.
 4. **No two lines contradict,** in this feature, and against each line of a different feature that cites the same row.
