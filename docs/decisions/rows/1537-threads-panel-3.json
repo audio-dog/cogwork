@@ -1,0 +1,402 @@
+[
+  {
+    "id": "TH-25.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is closed, and a person clicks \"Toggle right panel\" in the top bar. The right panel opens beside the chat column with the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-1", "LP-147", "LP-148", "WR-60"]
+  },
+  {
+    "id": "TH-25.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open, and a person clicks \"Toggle right panel\" in the top bar. The panel goes, and the chat column takes its width.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L40"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-1"]
+  },
+  {
+    "id": "TH-25.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses `Mod+Alt+B` while the right panel is closed. The right panel opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": []
+  },
+  {
+    "id": "TH-25.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open on the tab \"Diff\", and a person clicks the tab \"Files\". The tab \"Files\" has the underline, and the panel shows the files of the working folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-148"]
+  },
+  {
+    "id": "TH-25.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of the chat column and the right panel is 1,400 px wide, and a person opens the right panel for the first time. The panel is 540 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-147"]
+  },
+  {
+    "id": "TH-25.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of the chat column and the right panel is 1,000 px wide, and a person opens the right panel for the first time. The panel is 450 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-147"]
+  },
+  {
+    "id": "TH-25.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open at 540 px. A person drags its left edge 100 px to the right. The panel is 440 px wide.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-147", "RD-706", "RD-932"]
+  },
+  {
+    "id": "TH-25.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the width of the right panel to 440 px, and starts the app again. The right panel is 440 px wide when it is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["RD-706", "RD-932"]
+  },
+  {
+    "id": "TH-25.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open, and a person presses `Mod+Alt+E`. The panel covers the chat column.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": []
+  },
+  {
+    "id": "TH-25.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel covers the chat column, and a person presses `Mod+Alt+E`. The chat column shows again beside the panel.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": []
+  },
+  {
+    "id": "TH-25.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"Add panel surface\" at the right of the tabs. A menu opens with \"Thread\", \"Side chat\", \"Terminal\" and \"File\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-25.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open, and the focus is not in a terminal. A person presses `Mod+T`. The menu with \"Thread\", \"Side chat\", \"Terminal\" and \"File\" opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-25.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Terminal\" in the menu of \"Add panel surface\". The right panel shows a new tab with a new terminal.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-149", "AS-304"]
+  },
+  {
+    "id": "TH-25.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"File\" in the menu of \"Add panel surface\". The file picker opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-149", "AS-306"]
+  },
+  {
+    "id": "TH-25.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"File\" in the menu of \"Add panel surface\", and selects `README.md` in the file picker. The right panel shows a new tab \"README.md\" with the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-149", "AS-306"]
+  },
+  {
+    "id": "TH-25.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is open. The tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\" have no close button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-148", "AS-304"]
+  },
+  {
+    "id": "TH-25.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"README.md\", which a person added, is active in the right panel. The person presses `Mod+W`. The tab goes, and the panel stays open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["AS-304"]
+  },
+  {
+    "id": "TH-25.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" is active in the right panel, and the focus is not in a terminal. A person presses `Mod+W`. The tab \"Diff\" stays, and the window stays open.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["LP-148", "AS-304"]
+  },
+  {
+    "id": "TH-25.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person closed the tab \"README.md\" of the right panel, and presses `Mod+Shift+T`. The right panel shows the tab \"README.md\" again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L40",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["AS-304"]
+  },
+  {
+    "id": "TH-25.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked `a.ts` in the tab \"Files\", so that a preview tab shows it, and then clicks `b.ts` there. The preview tab shows `b.ts`, and no tab shows `a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": []
+  },
+  {
+    "id": "TH-25.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the preview tab of `a.ts`, clicks \"Keep open\", and then clicks `b.ts` in the tab \"Files\". The right panel has a tab \"a.ts\" and a tab \"b.ts\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L38",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L1509"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": []
+  },
+  {
+    "id": "TH-25.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the thread of a Run and clicks \"Toggle right panel\" in the top bar. The right panel shows the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["WR-67"]
+  },
+  {
+    "id": "TH-25.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the setting \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits 3 files ends in the open thread. The right panel stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "TH-25.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits 3 files ends in the open thread. The right panel opens on the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "TH-25.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that changes 50 lines of one file ends in the open thread. The right panel opens on the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "TH-25.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that changes 10 lines of one file ends in the open thread. The right panel stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "TH-25.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits 3 files ends in the open thread while a Subagent works. The right panel opens on the tab \"Subagents\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11", "SP-DI-15"]
+  },
+  {
+    "id": "TH-25.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that edits 3 files ends in the open thread, and the thread gets a link to a pull request in that turn. The right panel opens on the tab \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["SP-DI-10", "SP-DI-11", "AS-307"]
+  },
+  {
+    "id": "TH-26.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a Subagent, and a person did not change \"Open subagents and side chats in\". The person clicks the Subagent in the section \"Lineage\" of the details card. The right panel shows a tab with the title of the Subagent and its timeline, and the chat column continues to show the open thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L41"
+    ],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-26.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent in the section \"Lineage\" of the details card with `Mod` held. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-26.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent in the section \"Lineage\" of the details card with the middle button of the mouse. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-26.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent in the section \"Lineage\" of the details card. The main view shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-26.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent in the section \"Lineage\" of the details card with `Mod` held. The right panel shows a tab with the timeline of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-26.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Thread\" in the menu of \"Add panel surface\". A list of the other threads opens with a search field, and the open thread is not in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-26",
+    "cites": ["LP-149", "AS-305"]
+  }
+]

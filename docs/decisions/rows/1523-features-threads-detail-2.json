@@ -31,8 +31,15 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The person selects text in a reply and clicks \"Ask in side chat\". A side chat opens with the quote in its composer. Nothing sends.",
-    "files": ["apps/web/src/components/chat/AssistantSelectionToolbar.tsx"],
-    "bears": ["PH-81", "LP-239"]
+    "files": [
+      "apps/web/src/components/chat/AssistantSelectionToolbar.tsx",
+      "apps/web/src/lib/assistantTextSelection.ts",
+      "apps/web/src/lib/selectionActions.ts",
+      "apps/web/src/components/chat/useSideChat.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/composer-logic.ts"
+    ],
+    "bears": ["PH-81", "LP-239", "CD-01", "LP-290"]
   },
   {
     "id": "TH-38",

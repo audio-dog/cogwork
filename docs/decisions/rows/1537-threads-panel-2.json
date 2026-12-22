@@ -1,0 +1,415 @@
+[
+  {
+    "id": "TH-23.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread, a different thread is open, and the Working shelf is open. The card of the thread in the shelf has 70% opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-54"]
+  },
+  {
+    "id": "TH-23.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of a thread that works is in the open Working shelf, and a person puts the pointer on it. The card has full opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-54"]
+  },
+  {
+    "id": "TH-23.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the row of a thread of the Project \"cogwork\" on the branch `fix/login`. A card shows at the right of the row with the title, \"cogwork\", \"fix/login\", and the name of the model with the icon of the Harness, one below the other.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-96", "LP-97", "LP-98"]
+  },
+  {
+    "id": "TH-23.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread changed its Harness from Codex to Claude Code, and a person puts the pointer on its row. The card at the right of the row shows \"Handed off from Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TH-23.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One process runs in a terminal of a thread, and a person puts the pointer on the row of the thread. The card at the right of the row shows \"1 terminal process running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TH-23.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two processes run in the terminals of a thread, and a person puts the pointer on the row of the thread. The card at the right of the row shows \"2 terminal processes running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TH-23.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of a thread failed, and a person puts the pointer on its row. The card at the right of the row shows \"Error occurred\" in the destructive colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TH-23.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode worked on the branch `fix/login`, and the Project folder is now on the branch `main`. A person puts the pointer on the row of the thread. The card at the right of the row shows \"You're currently checked out on another branch.\" in the warning colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-98"]
+  },
+  {
+    "id": "TH-23.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the row of the thread of a Run of the Workflow \"Fix bugs\" for the item \"#12\". The card at the right of the row shows \"Fix bugs · #12\" with a flash icon, after the line of the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["WR-45", "LP-98"]
+  },
+  {
+    "id": "TH-23.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of a row shows, and a person moves the pointer to the button \"Snooze thread\" of that row. The card goes, and the tooltip \"Snooze thread\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-100", "LP-102"]
+  },
+  {
+    "id": "TH-23.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of a row shows, and a person moves the pointer to the next row of the list. The card of the next row shows with no new wait, and the card of the first row goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["LP-101", "LP-102", "LP-170", "LP-D7"]
+  },
+  {
+    "id": "TH-24.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows. A person clicks \"Toggle thread details\" in the top bar. The card goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L39",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["WR-60"]
+  },
+  {
+    "id": "TH-24.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread does not show. A person clicks \"Toggle thread details\" in the top bar. The card shows at the top right of the chat column.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["WR-60", "LP-293"]
+  },
+  {
+    "id": "TH-24.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card of the open thread shows, and the focus is not in a terminal. A person presses `Mod+Shift+B`. The card goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": []
+  },
+  {
+    "id": "TH-24.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode of a Project with a Git Repository on the branch `main` is open. The details card shows \"Current checkout\", the row that opens the working folder in an editor, the button \"Choose editor\", the branch \"main\", and \"Changes\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["LP-293", "SP-AP-37", "SP-AP-38", "SP-AP-40", "SP-AP-43"]
+  },
+  {
+    "id": "TH-24.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that works in a worktree folder on the branch `fix/login` is open. The first row of the details card shows \"fix/login\", and not \"Current checkout\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["LP-293", "SP-AP-37"]
+  },
+  {
+    "id": "TH-24.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Changes\" in the details card. The right panel opens on the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "TH-24.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change what the details card shows, and right-clicks the card. A menu opens with the heading \"Show in thread details\" and 14 items: \"Worktree\", \"Open in editor\", \"Project scripts\", \"Branch and pull request\", \"Git actions\", \"Repositories\", \"Changes\", \"Servers\", \"Automations\", \"Lineage\", \"Side chats\", \"Agent tasks\", \"Usage limits\", \"Context window\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": [
+      "LP-293",
+      "SP-AP-34",
+      "SP-AP-36",
+      "SP-AP-37",
+      "SP-AP-38",
+      "SP-AP-39",
+      "SP-AP-40",
+      "SP-AP-41",
+      "SP-AP-42",
+      "SP-AP-43",
+      "SP-AP-44",
+      "SP-AP-45",
+      "SP-AP-46",
+      "SP-AP-47",
+      "SP-AP-48",
+      "SP-AP-49",
+      "SP-AP-50",
+      "SP-AP-171",
+      "SP-AP-190",
+      "SP-Q104"
+    ]
+  },
+  {
+    "id": "TH-24.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change what the details card shows, and right-clicks the card. The first 11 items of the menu have a check, and \"Agent tasks\", \"Usage limits\" and \"Context window\" have no check.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["LP-293", "SP-AP-48", "SP-AP-49", "SP-AP-50"]
+  },
+  {
+    "id": "TH-24.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the details card and clicks \"Changes\", which has a check. The row \"Changes\" goes from the card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-43", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent completed a turn in the open thread. A person right-clicks the details card and clicks \"Context window\", which has no check. The card shows the row \"Context\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-50", "SP-AP-171", "LP-293"]
+  },
+  {
+    "id": "TH-24.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off \"Changes\" on the details card of one thread, and opens a different thread. The details card of the second thread does not show \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-Q106", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off \"Changes\" on the details card, and starts the app again. The details card does not show \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-Q106", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off \"Changes\" on the details card, and opens the page \"Appearance\" of Settings. The menu button of the row \"Thread details\" shows \"10 of 14 on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-35", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch row of the details card is below the row that opens the editor. A person drags the branch row above the editor row. The branch row is above the editor row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-34", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moved the branch row of the details card above the editor row, and starts the app again. The branch row is above the editor row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-171", "SP-Q106"]
+  },
+  {
+    "id": "TH-24.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each item of the details card is on or off as at the start, and the sequence is the sequence of the start. A person right-clicks the card. The menu item \"Reset to default\", below a line, is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-51", "LP-293"]
+  },
+  {
+    "id": "TH-24.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off \"Changes\" on the details card and turned on \"Usage limits\". The person right-clicks the card and clicks \"Reset to default\". \"Changes\" has a check, and \"Usage limits\" has no check.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-51", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moved the branch row of the details card above the editor row. The person right-clicks the card and clicks \"Reset to default\". The branch row is below the editor row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/threadDetailsItems.ts#L148"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-51", "SP-AP-171"]
+  },
+  {
+    "id": "TH-24.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turned off each of the 14 items of the details card. The card shows only the button \"Choose what to show\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details.tsx",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L348"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": []
+  },
+  {
+    "id": "TH-24.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows only \"Choose what to show\", and a person clicks it. The menu with the heading \"Show in thread details\" and the 14 items opens.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["SP-AP-36"]
+  },
+  {
+    "id": "TH-24.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow with the name \"Morning summary\" sends a message to the open thread each weekday at 09:00. The details card shows the section \"Workflows\" with \"Morning summary\" and the sentence of its schedule.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["WE-106", "AS-303"]
+  },
+  {
+    "id": "TH-24.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details card shows the section \"Workflows\". A person right-clicks the card and clicks \"Automations\". The section \"Workflows\" goes from the card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-24",
+    "cites": ["WE-106", "SP-AP-45", "AS-303"]
+  },
+  {
+    "id": "TH-25.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a thread. The top bar shows the three controls \"Toggle thread details\", \"Toggle terminal drawer\" and \"Toggle right panel\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-25",
+    "cites": ["WR-60"]
+  }
+]

@@ -1,0 +1,348 @@
+[
+  {
+    "id": "TH-28.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and forks the new thread at a reply of its own. The timeline of the third thread shows the messages of the first thread up to the first fork, then the messages of the second thread up to the second fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-A3"]
+  },
+  {
+    "id": "TH-28.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has one turn, then `/clear`, then one turn. A person clicks \"Fork from this response\" below the last reply. The timeline of the new thread shows the messages after the `/clear`, and no message from before it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-A3"]
+  },
+  {
+    "id": "TH-28.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and deletes the first thread. The list of the sidebar continues to show the fork, and the timeline of the fork continues to show the messages of the first thread up to the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["CD-01", "SS-03"]
+  },
+  {
+    "id": "TH-28.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and archives the first thread. The list of the sidebar continues to show the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["CD-01"]
+  },
+  {
+    "id": "TH-28.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that works in a worktree folder on the branch `fix/login` is open, and a person clicks \"Fork from this response\". The person groups the sidebar by Worktree. The folder \"fix/login\" has the first thread and the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-39"]
+  },
+  {
+    "id": "TH-28.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the thread of a Run and clicks \"Fork from this response\" below a reply. The new thread shows no Run banner.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["CM-08", "CM-13"]
+  },
+  {
+    "id": "TH-28.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` with a fork of its own thread. The section \"Lineage\" of the details card shows the new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["TO-11", "CM-30"]
+  },
+  {
+    "id": "TH-29.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows the threads \"A\", \"B\" and \"C\", and \"B\" is open. A person presses `Mod+}`. The main view shows \"C\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["SP-KB-311"]
+  },
+  {
+    "id": "TH-29.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows the threads \"A\", \"B\" and \"C\", and \"B\" is open. A person presses `Mod+{`. The main view shows \"A\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["SP-KB-311"]
+  },
+  {
+    "id": "TH-29.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the composer, and the thread \"B\" is open above the thread \"C\" in the list of the sidebar. A person presses `Mod+}`. The main view shows \"C\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["SP-KB-311"]
+  },
+  {
+    "id": "TH-29.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows nine threads, and a person presses `Mod+1`. The main view shows the first thread of the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": []
+  },
+  {
+    "id": "TH-29.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows nine threads, and a person presses `Mod+9`. The main view shows the ninth thread of the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": []
+  },
+  {
+    "id": "TH-29.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker is open, and a person presses `Mod+2`. The main view continues to show the same thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": []
+  },
+  {
+    "id": "TH-29.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" is on, and its list shows the threads \"A\" and \"B\". A person presses `Mod+2`. The main view shows \"B\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["WR-Q11"]
+  },
+  {
+    "id": "TH-29.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" is on, its list shows the threads \"A\" and \"B\", and \"A\" is open. A person presses `Mod+}`. The main view shows \"B\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["WR-Q11", "SP-KB-311"]
+  },
+  {
+    "id": "TH-29.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", and presses `Mod+[`. The main view shows \"A\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": []
+  },
+  {
+    "id": "TH-29.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", and went back to \"A\". The person presses `Mod+]`. The main view shows \"B\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L44",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": []
+  },
+  {
+    "id": "TH-29.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", and clicks the Back button in the top row of the sidebar. The main view shows \"A\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["LP-8"]
+  },
+  {
+    "id": "TH-29.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the thread \"A\", then the thread \"B\", and went back to \"A\". The person clicks the Forward button in the top row of the sidebar. The main view shows \"B\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["LP-8"]
+  },
+  {
+    "id": "TH-29.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts, and a person opens no thread. The Back button and the Forward button in the top row of the sidebar are disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarChrome.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-29",
+    "cites": ["LP-8"]
+  },
+  {
+    "id": "TH-37.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the words \"the port is 9334\" in a reply of the agent. A toolbar with the name \"Selection actions\" shows with \"Cite\" and \"Ask in side chat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-239"]
+  },
+  {
+    "id": "TH-37.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"the port is 9334\" in a reply and clicks \"Ask in side chat\". The right panel shows a new tab with a side chat, and the composer of the side chat has a quote chip with \"the port is 9334\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-239", "LP-290", "PH-81"]
+  },
+  {
+    "id": "TH-37.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected text in a reply and clicks \"Ask in side chat\". The timeline of the side chat is empty, and the fake Harness gets no message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["PH-81"]
+  },
+  {
+    "id": "TH-37.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer in the chat column has the text \"Next step\". A person selects text in a reply and clicks \"Ask in side chat\". The composer in the chat column continues to show \"Next step\" with no quote chip.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L133"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": []
+  },
+  {
+    "id": "TH-37.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Ask in side chat\" for \"the port is 9334\", types \"Why?\" in the composer of the side chat, and sends it. The fake Harness gets one message with \"the port is 9334\" and \"Why?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "TH-37.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected text in a reply and clicks \"Ask in side chat\". The toolbar \"Selection actions\" goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-selection-toolbar.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-239"]
+  },
+  {
+    "id": "TH-37.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected text in a reply, and the toolbar \"Selection actions\" shows. The person presses Escape. The toolbar goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-selection-toolbar.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["LP-239"]
+  },
+  {
+    "id": "TH-37.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat that a person started with \"Ask in side chat\" from the thread \"Fix the login\". The person deletes \"Fix the login\" from the sidebar. The main view shows the home screen, and the side chat does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-37",
+    "cites": ["CD-01"]
+  }
+]
