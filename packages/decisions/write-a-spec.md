@@ -131,7 +131,9 @@ section "The data of a row is wrong".
 An **area** is a set of features that one agent completes in one session, with the rows that it places
 and the sources that it reads. Write one record for each area into `docs/decisions/areas`.
 
-1. **The features.** About ten In features in one area. Start from the prefix of the feature IDs, and
+1. **The features.** About six In features in one area. An area record holds one entry for each row
+   that the area does not take, and the commit hook permits 20,000 bytes: an area of 11 In features came
+   to 19,600 bytes. Start from the prefix of the feature IDs, and
    split by surface: one area owns one surface (a list, a dialog, a page). A feature with the answer
    Later, Never or Out (map) goes with the In features of its subject.
 2. **The rows.** Each row that no feature lists goes into `rows` of one area. An area with no feature
