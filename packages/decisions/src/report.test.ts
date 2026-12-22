@@ -346,6 +346,19 @@ describe("the report of one spec", () => {
     expect(groupsFor(reportAll(noPicture, liveRunEvidence), "LP-45")).toEqual([]);
   });
 
+  it("asks no line for a row of behaviour that an assumption with a module test cites", () => {
+    const withoutLine = rowsWith({ ...renameLine, cites: [] });
+    const cited = (proof: "module-test" | "scenario") =>
+      completeEvidence(
+        withoutLine.map((row) =>
+          row.id === emptyNameAssumption.id ? { ...emptyNameAssumption, proof, cites: [editItem.id] } : row,
+        ),
+      );
+
+    expect(groupsFor(reportSpec(cited("module-test"), "chat"), "LP-44")).toEqual([]);
+    expect(groupsFor(reportSpec(cited("scenario"), "chat"), "LP-44")).toEqual(["prototype-line"]);
+  });
+
   it("accepts a row that no feature lists when a `rows` part names it", () => {
     const unlisted = completeEvidence(rowsWith({ ...renameFeature, bears: threeBearingRows }));
     const named = printChatSpec(unlisted.index, chatSpecTemplate.replace("rows JO-01", "rows CM-12, JO-01"));

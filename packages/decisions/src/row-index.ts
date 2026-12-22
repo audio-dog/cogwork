@@ -21,7 +21,10 @@ export const indexRows = (rows: ReadonlyArray<Row>) => {
     rows.filter(Row.guards.feature).flatMap((feature) => feature.bears.map((id) => ({ id, feature }))),
     ({ id }): string => id,
   );
-  const citedIds = new Set<string>(lines.flatMap((line) => line.cites));
+  const citedOutsideAScenario = rows
+    .filter(Row.guards.assumption)
+    .flatMap((assumption) => (proofKindOf(assumption) === "scenario" ? [] : (assumption.cites ?? [])));
+  const citedIds = new Set<string>([...lines.flatMap((line) => line.cites), ...citedOutsideAScenario]);
   const idByFormerId = new Map(
     rows.flatMap((row) => (row.formerId === undefined ? [] : [[row.formerId, row.id] as const])),
   );
@@ -77,6 +80,7 @@ const linkedIds = (row: Row) =>
     {
       feature: (feature) => ({ rows: feature.bears, features: [] }),
       "acceptance-line": (line) => ({ rows: line.cites, features: [line.feature] }),
+      assumption: (assumption) => ({ rows: assumption.cites ?? [], features: [] }),
       journey: (journey) => ({ rows: [], features: journey.features }),
     },
     () => ({ rows: [], features: [] }),
