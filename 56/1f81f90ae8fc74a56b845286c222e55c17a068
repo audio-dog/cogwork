@@ -1,0 +1,82 @@
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_edfe188d86e2ea 1,3,5,9,15,33,35
+packages/decisions/src/commands.test.ts
+  s_c8d82926218d7d::t_9ee57ec3b684a1 48,103-107
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_161938e7909f15 53,133,293,300-303,311
+  s_c8d82926218d7d::t_37fa3ca63e58b9 25,51-52,54,156,166,202-213,294-299,304,316,369-391,393,398
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_37fa3ca63e58b9 8-9
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_882e137e8b5d84 3,5-13,19,21-23,28,36-38,40,42-46,60,64,67-68,88,90,115,118,120,122,126
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_161938e7909f15 17,28-30,70-71,74,78,82-107,109-110,119-122,124-127,129,136-137,139-142,146,151,156-165,168,171-177,197-201,220-224,236,241-242,257,259-260,263-264
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_d5c9663cf8d3d2 41,54,195
+  s_c8d82926218d7d::t_161938e7909f15 11,87-93
+  s_c8d82926218d7d::t_c832abbf655912 7
+  s_c8d82926218d7d::t_b6670b66d7c0ee 85-86
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_95d0ed5ea19b50 101-116,122
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_026ed88aecd694 5,21,23,30,39,54,67-68,75-81,87-88,117,133,137-141,170-171,186-189,192-193,196-198,200-203,206-208,210-220,229,232-233,237,244-245,251,255,263,315,317,320,351,356-374
+  s_c8d82926218d7d::t_1feda70d6999c0 16,83-84,90
+  s_c8d82926218d7d::t_28d34dfb9c3953 297
+  s_c8d82926218d7d::t_48c4c4044392d5 82
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_95d0ed5ea19b50 72,74-75,78,81-82
+  s_c8d82926218d7d::t_161938e7909f15 5
+  s_c8d82926218d7d::t_b6670b66d7c0ee 9,22,218-219,222-225,234-235
+  s_c8d82926218d7d::t_c832abbf655912 3,19,35,42,53-54,56-57,63-67,69,71,73,76,79-80,83,231
+  s_c8d82926218d7d::t_28d34dfb9c3953 146-147
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_d5c9663cf8d3d2 20-33,58-61,64,67-73,76-78,80
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_c832abbf655912 65,67-68,70-73,75
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_86b7e58f41cf38 11
+  s_c8d82926218d7d::t_026ed88aecd694 134-144
+packages/decisions/src/area-plan.ts
+  s_c8d82926218d7d::t_c832abbf655912 2,19,21-22,24,51-54,57-59,61-62,65,69,75-76,80-83,85,87,96,107-108
+  s_c8d82926218d7d::t_95d0ed5ea19b50 64,71-72
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_95d0ed5ea19b50 38-39
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_edfe188d86e2ea 1,3,5,7,9-12,14,16-28,34,36-40,44,47-50,54-55,57,59,61,63-68,70,72,78,82-84,93,97,99-104
+packages/decisions/build-a-ticket.md
+  s_c8d82926218d7d::t_d5c9663cf8d3d2 18-20,41-56
+  s_c8d82926218d7d::t_976aac82f9fd5b 57
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_2952a5150f7855 47-48,50,135-138,142,148-152,159-161,187-188,256-257
+  s_c8d82926218d7d::t_d5c9663cf8d3d2 124-125,131
+  s_c8d82926218d7d::t_009485bae57e18 95-97,132-134,258,264,276-277,291
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_d5c9663cf8d3d2 60-64,71-78,105-110
+  s_c8d82926218d7d::t_2952a5150f7855 54-59,65-70,84-85,87-94,112-113,120-124,132,134,139-143,150,154-156,160,164-168,176,178-182,188-190,192,195,200,207,209-210
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_9ee57ec3b684a1 29-36,349-375,378-379,381-392,396-402,465,469-485,496,505,512-513
+  s_c8d82926218d7d::t_026ed88aecd694 393-395
+  s_c8d82926218d7d::t_28d34dfb9c3953 376-377,380
+packages/decisions/src/github.ts
+  s_c8d82926218d7d::t_b6670b66d7c0ee 8,13,34,71,115,118,120,123-125,143-144,149,152
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_edfe188d86e2ea 1,3,5,11,13,17,19-22,26,28,33,35-39,49,55-58,64,66-67,74-77,79
+packages/decisions/stages/fix.md
+  s_c8d82926218d7d::t_edfe188d86e2ea 1,8-9,12,17,20,38,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "561f81f90ae8fc74a56b845286c222e55c17a068",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
