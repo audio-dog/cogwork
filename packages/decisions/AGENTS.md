@@ -136,6 +136,7 @@ with this package.
 | `assumptionIds`         | `{ "prefix": "AS", "from": 101, "to": 199 }`: the IDs that the area gives to its assumptions.         |
 | `reads`                 | The sources whose rows the area places, each one: a link of the `sources` of a row, with no line.     |
 | `notHere`               | `{ "row", "reason" }`: a row that the check lists, and that bears on no feature of the area.          |
+| `toOthers`              | `{ "row", "feature" }`: a row that bears on a feature of a different area, which then places it.      |
 
 An audit record is one read of one feature by an agent that did not write it:
 `{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is a digest of the text
@@ -148,8 +149,9 @@ agent that fixes adds `resolution`: `{ "kind": "fixed", "rows" }` or `{ "kind": 
 feature lists and that no area has; two areas that can make one ID. `pnpm decisions area` shows, to the
 stage that `--stage` names:
 
-- **link:** a row of a source of `reads`, and a row whose words name a feature of the area, that no
-  feature of the area lists and that `notHere` does not name;
+- **link:** a row of a source of `reads`, a row whose words name a feature of the area, and a row that
+  a different area gives to a feature of the area, that no feature of the area lists and that `notHere`
+  does not name;
 - **write:** a row in the `bears` of an In feature that a Scenario shows, with no acceptance line of
   that feature; a line with no source, with a row that its feature does not list, or with a form that
   no Scenario runs; each gap of `report --spec` for the rows of the area, but not an open assumption
