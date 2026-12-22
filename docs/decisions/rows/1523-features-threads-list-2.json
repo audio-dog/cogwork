@@ -23,7 +23,8 @@
       "apps/web/src/hooks/useThreadActions.ts",
       "packages/client-runtime/src/state/threadList.ts",
       "apps/server/src/orchestration-v2/Orchestrator.ts",
-      "apps/server/src/orchestration-v2/PendingSettleScripts.ts"
+      "apps/server/src/orchestration-v2/PendingSettleScripts.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts"
     ],
     "bears": [
       "CM-40",
@@ -66,7 +67,8 @@
       "LP-111",
       "LP-112",
       "PO-A4",
-      "GC-73"
+      "GC-73",
+      "SP-KB-224"
     ]
   },
   {
@@ -93,7 +95,8 @@
       "apps/web/src/hooks/useThreadActions.ts",
       "packages/client-runtime/src/state/threadSettled.ts",
       "apps/server/src/orchestration-v2/Orchestrator.ts",
-      "apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts"
+      "apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts"
     ],
     "bears": [
       "CM-40",
@@ -124,7 +127,6 @@
       "LP-168",
       "LP-36",
       "LP-88",
-      "AS-214",
       "WR-47",
       "WR-Q6",
       "SP-TH-48",
@@ -141,7 +143,10 @@
       "PO-A4",
       "HA-A2",
       "LP-101",
-      "AS-217"
+      "AS-217",
+      "AS-407",
+      "AS-409",
+      "AS-410"
     ]
   },
   {
@@ -162,7 +167,9 @@
       "apps/web/src/lib/archivedThreadsState.ts",
       "apps/web/src/components/threadActionMenu.logic.ts",
       "apps/web/src/hooks/useThreadActions.ts",
-      "apps/server/src/orchestration-v2/Orchestrator.ts"
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts",
+      "apps/web/src/components/Sidebar.tsx"
     ],
     "bears": [
       "CM-40",
@@ -243,7 +250,9 @@
       "apps/server/src/orchestration-v2/Orchestrator.ts",
       "apps/server/src/orchestration-v2/ThreadDeletion.ts",
       "apps/server/src/orchestration-v2/ProjectionMaintenance.ts",
-      "apps/server/src/storageCleanup.ts"
+      "apps/server/src/storageCleanup.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts",
+      "apps/web/src/components/Sidebar.tsx"
     ],
     "bears": [
       "SS-03",
@@ -281,7 +290,6 @@
       "SP-WT-68",
       "SP-AR-20",
       "SP-WT-28",
-      "AS-204",
       "AS-205",
       "CD-01",
       "AS-207",
@@ -291,7 +299,8 @@
       "SP-AR-48",
       "SP-AR-49",
       "SP-AR-52",
-      "AS-206"
+      "AS-206",
+      "SP-AR-55"
     ]
   },
   {
@@ -353,7 +362,9 @@
       "WR-Q12",
       "WR-31",
       "SP-TH-103",
-      "AS-210"
+      "AS-210",
+      "SP-FR-132",
+      "SP-FR-146"
     ]
   },
   {
@@ -391,8 +402,11 @@
       "apps/web/src/components/threadActionMenu.logic.ts",
       "packages/client-runtime/src/state/threadVisits.ts",
       "packages/client-runtime/src/state/threadStatus.ts",
-      "apps/server/src/orchestration-v2/Orchestrator.ts"
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/web/src/uiStateStore.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts",
+      "apps/web/src/components/Sidebar.tsx"
     ],
-    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37", "LP-67", "LP-88", "AS-216"]
+    "bears": ["CM-40", "LP-53", "LP-64", "LP-81", "SL-37", "LP-67", "LP-88", "AS-216", "WR-Q12"]
   }
 ]

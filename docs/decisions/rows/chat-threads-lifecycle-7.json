@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-18",
-    "cites": ["SP-AR-9", "SP-AR-13", "SP-Q235"]
+    "cites": ["SP-AR-9", "SP-AR-13", "SP-Q235", "SP-AR-55"]
   },
   {
     "id": "TH-18.11",
@@ -173,7 +173,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-18",
-    "cites": ["AS-204", "GC-30"]
+    "cites": ["GC-30", "SP-Q235"]
   },
   {
     "id": "TH-18.26",

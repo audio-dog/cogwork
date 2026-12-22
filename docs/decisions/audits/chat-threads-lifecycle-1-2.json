@@ -1,0 +1,292 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-15",
+    "read": "f5fe4516",
+    "listed": 48,
+    "covered": 47,
+    "items": [
+      {
+        "words": "LP-36 says that a shelf with no thread is not in the list, also inside a Project scope. No line of TH-15 has a Project scope: a scope whose Projects have no settled thread has no shelf \"Settled\", also when a different Project has one.",
+        "source": "LP-36",
+        "verdict": "in-part",
+        "rows": ["TH-15.9"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "TH-08.15 has it: LP-36 serves TH-08, and the line selects a Project with no settled thread and shows no header \"Settled\"."
+        }
+      },
+      {
+        "words": "files of TH-15 does not have apps/web/src/hooks/useThreadActionMenu.ts, which is the menu of the chat header and of the command palette: it runs settle (with the step to the next thread) and un-settle, with the toasts \"Failed to settle thread\" and \"Failed to un-settle thread\".",
+        "source": "TH-15",
+        "verdict": "wrong",
+        "rows": ["TH-15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-15"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-16",
+    "read": "0b14b838",
+    "listed": 59,
+    "covered": 55,
+    "items": [
+      {
+        "words": "TH-16.18 says that a snooze of the open thread opens the next thread. No row says it for a snooze: the description of TH-15 names only Settle, and the prototype keeps the open thread open after a snooze (closesThread in layout-prototype-thread-actions.ts is true only for archive and delete; LP-276 gives the line \"Snoozed, {time} left\" in the open thread). By CD-06 the prototype wins over t3code. Correct the snooze half of AS-214 and the line, or put the question to the maintainer as a choice against the prototype.",
+        "source": "AS-214",
+        "verdict": "wrong",
+        "rows": ["TH-16.18", "AS-214"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.18", "AS-214"]
+        }
+      },
+      {
+        "words": "TH-16.27 says that the menu \"has one option that wakes on Monday at 9:00\" and does not name it. SP-TH-99 and SP-TH-50 keep the option that is higher in the list: the menu has \"Tomorrow\" and has no \"Next week\". A test of the line passes with the wrong one of the two.",
+        "source": "SP-TH-99",
+        "verdict": "wrong",
+        "rows": ["TH-16.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.27"]
+        }
+      },
+      {
+        "words": "TH-16.30 says that the menu has the five default options for a file with a bad snooze option. Its cited rows (SP-TH-95, SP-TH-94) give a problem at the row and do not give the menu. The default comes from AS-407, which the line does not cite and TH-16 does not list.",
+        "source": "AS-407",
+        "verdict": "wrong",
+        "rows": ["TH-16.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-407", "TH-16.30"]
+        }
+      },
+      {
+        "words": "SP-TH-32: \"Snooze threads until their usage limits reset.\" TH-16.34 ends when the thread is in the shelf \"Snoozed\". No line says that the thread wakes at the reset time: the clock moves 2 hours forward, and the card is in the open list.",
+        "source": "SP-TH-32",
+        "verdict": "in-part",
+        "rows": ["TH-16.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.53"]
+        }
+      },
+      {
+        "words": "LP-36 says that a shelf with no thread is not in the list, also inside a Project scope. No line of TH-16 has a Project scope for the shelf \"Snoozed\".",
+        "source": "LP-36",
+        "verdict": "in-part",
+        "rows": ["TH-16.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.54"]
+        }
+      },
+      {
+        "words": "The dialog \"Custom snooze\" has no UI prototype, so each control gets a line. t3code's DialogPopup shows a close button with the accessible name \"Close\" (showCloseButton is true by default, apps/web/src/components/ui/dialog.tsx), and Escape closes the dialog. No line has the button or the key.",
+        "source": "TH-16",
+        "verdict": "in-part",
+        "rows": ["TH-16.51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16.55", "TH-16.56"]
+        }
+      },
+      {
+        "words": "AS-409 and AS-410 bear on TH-16 (the area threads-sidebar-tools says so), and TH-16 does not list them. They decide that each snooze menu has \"Indefinitely\" with no wake time, and that the menu of an empty list has only \"Custom…\". The check of the area shows the two gaps.",
+        "source": "AS-409",
+        "verdict": "wrong",
+        "rows": ["AS-409", "AS-410"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-409", "AS-410", "TH-16.2", "TH-16.29"]
+        }
+      },
+      {
+        "words": "files of TH-16 does not have apps/web/src/hooks/useThreadActionMenu.ts, which runs \"snooze:\" presets, \"snooze:custom\" and wake for the menu of the chat header and of the command palette, with the toasts \"Failed to snooze thread\" and \"Failed to wake thread\".",
+        "source": "TH-16",
+        "verdict": "wrong",
+        "rows": ["TH-16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-16"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-17",
+    "read": "169e4a40",
+    "listed": 70,
+    "covered": 69,
+    "items": [
+      {
+        "words": "SP-AR-23: a click on the search result \"Archived threads\" jumps to the first section that shows, or to the empty state: the section scrolls into view, gets the focus and pulses. TH-17.32 ends at the result and no line clicks it.",
+        "source": "SP-AR-23",
+        "verdict": "in-part",
+        "rows": ["TH-17.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-17.35", "TH-17.36"]
+        }
+      },
+      {
+        "words": "files of TH-17 does not have apps/web/src/hooks/useThreadActionMenu.ts and apps/web/src/components/Sidebar.tsx. Both hold the case \"archive\" of the thread menu, with the confirmation 'Archive thread \"<title>\"?' and the toasts \"Failed to archive thread\" and \"Thread archived, but navigation failed\".",
+        "source": "TH-17",
+        "verdict": "wrong",
+        "rows": ["TH-17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-17"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-18",
+    "read": "1cdb46b9",
+    "listed": 55,
+    "covered": 55,
+    "items": [
+      {
+        "words": "SP-AR-55 (a delete from the page Archive always shows the confirmation) bears on TH-18, and TH-18 does not list it and no line of TH-18 cites it. TH-18.10 states the behaviour from SP-Q235. The check of the area shows the gap.",
+        "source": "SP-AR-55",
+        "verdict": "wrong",
+        "rows": ["TH-18.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-AR-55", "TH-18.10"]
+        }
+      },
+      {
+        "words": "AS-204 asks the maintainer what a rule already decides. GC-30 says that delete works as in t3code, and t3code asks \"Delete the worktree too?\" also when \"Delete confirmation\" is off (deleteThread in useThreadActions.ts does not read confirmThreadDelete). The statement \"No row gives what shows\" is not true. Keep TH-18.25, cite GC-30 and SP-Q235 for it, and remove the assumption or make it name only the form (dialog with checkbox, not a second prompt).",
+        "source": "AS-204",
+        "verdict": "wrong",
+        "rows": ["AS-204", "TH-18.25"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-18.25"]
+        }
+      },
+      {
+        "words": "files of TH-18 does not have apps/web/src/hooks/useThreadActionMenu.ts (the case \"delete\" with its confirmation and the toast on failure) and apps/web/src/components/Sidebar.tsx (the case \"delete\" of the row menu).",
+        "source": "TH-18",
+        "verdict": "wrong",
+        "rows": ["TH-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-18"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-19",
+    "read": "01b5e95e",
+    "listed": 56,
+    "covered": 53,
+    "items": [
+      {
+        "words": "SP-TH-63 and SP-TH-88: \"Any new activity un-settles a thread automatically.\" TH-19.10 and TH-15.14 have only a message of a person. No line has activity with no act of a person in a settled thread (for example a turn that a Trigger or a wake starts).",
+        "source": "SP-TH-88",
+        "verdict": "in-part",
+        "rows": ["TH-19.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.43"]
+        }
+      },
+      {
+        "words": "SP-TH-59: \"A Project can override it\" for \"Auto-settle merged threads\". TH-19.30 shows a Project value only for the days of inactivity. No line turns the merge switch off for one Project and shows that only the threads of that Project stay.",
+        "source": "SP-TH-59",
+        "verdict": "in-part",
+        "rows": ["TH-19.30"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.44"]
+        }
+      },
+      {
+        "words": "TH-19.34 says that the row shows \"the problem text\" and does not quote it. SP-TH-5 gives \"{file path} {message}\", and SP-FR-132 gives the message \"<value as JSON> is not valid. Expected <expected>. The value is ignored.\" with, for a number, \"null or a number from <minimum> to <maximum>\": here 91, 1 and 90.",
+        "source": "SP-TH-5",
+        "verdict": "wrong",
+        "rows": ["TH-19.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-19.34"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 1,
+    "feature": "TH-21",
+    "read": "33c6b4f9",
+    "listed": 13,
+    "covered": 10,
+    "items": [
+      {
+        "words": "WR-Q12 bears on TH-21 (a Run that ended as done shows \"Done\" until the person reads its thread), and TH-21 does not list it. The check of the area shows the gap. TH-19.38 has the behaviour.",
+        "source": "WR-Q12",
+        "verdict": "not-covered",
+        "rows": ["TH-19.38"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-Q12", "TH-21.12"]
+        }
+      },
+      {
+        "words": "WR-Q12: after the read, the thread of the Run goes to Settled, and this decides what \"read\" does to the unread mark of a Run thread. The row is not in the bears of TH-21. TH-19.39 has the behaviour.",
+        "source": "WR-Q12",
+        "verdict": "not-covered",
+        "rows": ["TH-19.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-Q12", "TH-21.13"]
+        }
+      },
+      {
+        "words": "LP-53: a thread that works or waits recedes, and each other row has a medium title. No line has the thread that waits for background work (normal weight, 75%), and no line has a question, a plan or a failed turn that the person read (medium weight stays: only a read approval recedes).",
+        "source": "LP-53",
+        "verdict": "in-part",
+        "rows": ["TH-21.6", "TH-21.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-21.14", "TH-21.15", "TH-21.16", "TH-21.17"]
+        }
+      },
+      {
+        "words": "TH-21.11 says that after \"Mark unread\" the line \"New\" is above the last reply of the agent. No row or assumption says where the line goes after \"Mark unread\": AS-216 gives only \"the first message of the content after the last visit\", and \"Mark unread\" does not say which last visit it leaves. In t3code the mark sets the last visit to 1 ms before the completion of the latest run (uiStateStore.ts, markThreadUnread), which is after the start of the reply. Put the position into AS-216.",
+        "source": "AS-216",
+        "verdict": "wrong",
+        "rows": ["TH-21.11", "AS-216"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-216", "TH-21.11"]
+        }
+      },
+      {
+        "words": "files of TH-21 does not have apps/web/src/uiStateStore.ts (markThreadUnread sets the last visit), apps/web/src/hooks/useThreadActionMenu.ts (the case \"mark-unread\") and apps/web/src/components/Sidebar.tsx (the item of the row menu and its condition).",
+        "source": "TH-21",
+        "verdict": "wrong",
+        "rows": ["TH-21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-21"]
+        }
+      }
+    ]
+  }
+]

@@ -180,11 +180,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine Settings file has 91 for the days of inactivity, and a person opens the page Threads. A banner \"1 problem\" shows at the top, and the row \"Auto-settle inactive threads\" shows the problem text.",
+    "words": "The machine Settings file has 91 for the days of inactivity, and a person opens the page Threads. A banner \"1 problem\" shows at the top, and the row \"Auto-settle inactive threads\" shows \"settings.jsonc 91 is not valid. Expected null or a number from 1 to 90. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",
-    "cites": ["SP-TH-5", "SP-TH-132", "AS-208"]
+    "cites": ["SP-TH-5", "SP-TH-132", "AS-208", "SP-FR-132", "SP-FR-146"]
   },
   {
     "id": "TH-19.35",

@@ -85,7 +85,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The clock is at 10:00 on a Sunday. A person clicks \"Snooze thread\" on a card, and the menu has one option that wakes on Monday at 9:00.",
+    "words": "The clock is at 10:00 on a Sunday. A person clicks \"Snooze thread\" on a card, and the menu has \"Tomorrow\" with \"9:00 AM\" and does not have \"Next week\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
@@ -111,7 +111,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-203", "SP-TH-53", "SP-TH-99", "SP-Q209"]
+    "cites": ["AS-203", "AS-410", "SP-TH-53", "SP-TH-99", "SP-Q209"]
   },
   {
     "id": "TH-16.30",
@@ -122,7 +122,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["SP-TH-95", "SP-TH-94"]
+    "cites": ["AS-407", "SP-TH-95", "SP-TH-94"]
   },
   {
     "id": "TH-16.31",
