@@ -1,0 +1,366 @@
+[
+  {
+    "id": "TH-46.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-95", "SP-TH-131", "SP-FR-132", "SP-FR-146", "AS-407"]
+  },
+  {
+    "id": "TH-46.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The page shows a banner with the title \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-131", "SP-FR-144"]
+  },
+  {
+    "id": "TH-46.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The list \"Snooze options\" has the five default options.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-FR-132", "SP-FR-268", "AS-407"]
+  },
+  {
+    "id": "TH-46.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option of 31 days. The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-95", "AS-407"]
+  },
+  {
+    "id": "TH-46.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option with the time \"9:00\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-95", "AS-407"]
+  },
+  {
+    "id": "TH-46.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a snooze option with the day \"someday\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-95", "AS-407"]
+  },
+  {
+    "id": "TH-46.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"remind\" in the search field of Settings. The results show \"Snooze options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-57"]
+  },
+  {
+    "id": "TH-46.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected in Settings, and the search of Settings shows the result \"Snooze options\". The person clicks the result. The Threads page shows with \"All projects\" selected, and the row \"Snooze options\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-135", "SP-FR-223", "AS-412"]
+  },
+  {
+    "id": "TH-46.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 10:00, \"Time format\" is \"24-hour\", and the open list has an idle thread. The person clicks \"Snooze thread\" of its row. The menu shows, in this order, \"In 1 hour\" with \"11:00\", \"In 3 hours\" with \"13:00\", \"This evening\" with \"18:00\", \"Tomorrow\" with \"09:00\" and \"Next week\" with \"Mon 09:00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["LP-72", "SP-TH-99"]
+  },
+  {
+    "id": "TH-46.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Wednesday, 10:00, \"Time format\" is \"24-hour\", and the open list has an idle thread. The person clicks \"Snooze thread\" of its row. The item after \"Next week\" is \"Indefinitely\", and the last item, below a line, is \"Custom…\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["AS-409", "LP-72", "SP-TH-99"]
+  },
+  {
+    "id": "TH-46.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the options \"In\" 30 minutes and \"Tomorrow\" at 09:00. The person clicks \"Snooze thread\" of a row of the open list. The menu shows \"In 30 minutes\" and \"Tomorrow\", and not \"In 1 hour\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-99", "SP-TH-38"]
+  },
+  {
+    "id": "TH-46.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" has the options \"In\" 30 minutes and \"Tomorrow\" at 09:00. The person opens the context menu of a row of the open list, and then \"Snooze\". The submenu shows \"In 30 minutes\" and \"Tomorrow\", and not \"In 1 hour\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-99", "LP-78"]
+  },
+  {
+    "id": "TH-46.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is 19:00, and the list \"Snooze options\" has the default options. The person clicks \"Snooze thread\" of a row of the open list. The menu does not show \"This evening\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-99", "SP-TH-48"]
+  },
+  {
+    "id": "TH-46.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "It is Sunday, and the list \"Snooze options\" has the default options. The person clicks \"Snooze thread\" of a row of the open list. The menu shows one item with the wake time 09:00 of Monday.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-99", "SP-TH-50"]
+  },
+  {
+    "id": "TH-46.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Snooze options\" is empty. The person clicks \"Snooze thread\" of a row of the open list. The menu shows only \"Custom…\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["AS-410", "SP-TH-99", "SP-TH-53"]
+  },
+  {
+    "id": "TH-46.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens \"Advanced\" in the section \"Text generation\" of the Threads page. The row \"Thread title instructions\" shows with the text \"Appended to the prompt for new and regenerated thread titles.\" and an empty text area with the placeholder \"Keep titles to a few words. Lead with the main subject.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-TH-74"]
+  },
+  {
+    "id": "TH-46.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Thread title instructions\" shows an empty text area. The person types \"  Use title case.  \" and moves the focus out. The text area shows \"Use title case.\" with no spaces at its ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-74"]
+  },
+  {
+    "id": "TH-46.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"Use title case.\" in the text area \"Thread title instructions\" and presses Enter. The text area has a new line, and the file `settings.jsonc` has no title instructions.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-74"]
+  },
+  {
+    "id": "TH-46.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person pastes a text of 5,000 characters into the text area \"Thread title instructions\", moves the focus out, and opens the page again. The text area shows the 5,000 characters.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-74", "SP-TH-136"]
+  },
+  {
+    "id": "TH-46.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread title instructions are \"Use title case.\" The person sends the first message of a new thread. The fake Harness gets the text \"Use title case.\" in the request for the title.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-TH-89"]
+  },
+  {
+    "id": "TH-46.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread title instructions are \"Use title case.\" The person clicks \"Regenerate title\" in the context menu of a thread row. The fake Harness gets the text \"Use title case.\" in the request for the title.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-TH-89"]
+  },
+  {
+    "id": "TH-46.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread title instructions of the machine are \"Use title case.\", and those of the Project \"docs\" are \"Start with a verb.\" The person sends the first message of a new thread in \"docs\". The fake Harness gets \"Start with a verb.\" in the request for the title, and not \"Use title case.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-TH-89"]
+  },
+  {
+    "id": "TH-46.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected and has thread title instructions of its own. The person clicks the reset button \"Reset to inherited value\" of the row \"Thread title instructions\". The text area shows the instructions of the machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-FR-111"]
+  },
+  {
+    "id": "TH-46.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread title instructions of the machine are \"Use title case.\" The person clicks the reset button \"Reset to default\" of the row \"Thread title instructions\". The text area is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-73", "SP-FR-110"]
+  },
+  {
+    "id": "TH-46.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Text generation\" is closed. The person clicks the result \"Thread title instructions\" of the settings search. \"Advanced\" is open, and the row \"Thread title instructions\" is in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-71"]
+  },
+  {
+    "id": "TH-46.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the person opens \"Advanced\" in the section \"Text generation\". The person types in the text area \"Thread title instructions\". The text area takes no text and shows at 50% opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-75", "SP-FR-116"]
+  },
+  {
+    "id": "TH-46.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has thread title instructions, and \"docs\" is selected on the Threads page. The person opens \"Advanced\" in the section \"Text generation\". The row \"Thread title instructions\" shows the warning text \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-46",
+    "cites": ["SP-TH-102", "SP-TH-128", "SP-FR-134", "SP-FR-146"]
+  },
+  {
+    "id": "TH-47.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and the person clicks the View button of the sidebar. The menu shows the title \"Group by\" and the choices \"Status\", \"Project\" and \"Worktree\", and \"Status\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-17", "LP-Q1", "LP-165", "LP-D2"]
+  },
+  {
+    "id": "TH-47.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has a thread on the worktree branch \"fix/reconnect\" and a thread on the worktree branch \"feat/shortcuts\". The person selects \"Worktree\" in the View menu. Below the heading \"cogwork\", the list shows the folder \"fix/reconnect\" and the folder \"feat/shortcuts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39", "LP-166", "LP-46"]
+  },
+  {
+    "id": "TH-47.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs\" have open threads. The person selects \"Worktree\" in the View menu. The list shows one heading for each Project, with the mark and the name of the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39", "LP-46"]
+  },
+  {
+    "id": "TH-47.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has a pinned thread. The person selects \"Worktree\" in the View menu. The card of the pinned thread is the first row of the list, before the first heading.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39", "LP-46"]
+  },
+  {
+    "id": "TH-47.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has a thread with no worktree. The person selects \"Worktree\" in the View menu. The thread is in the folder \"main\" below the heading \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39"]
+  }
+]

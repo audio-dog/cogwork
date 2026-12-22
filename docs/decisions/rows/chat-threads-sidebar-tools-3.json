@@ -1,0 +1,428 @@
+[
+  {
+    "id": "TH-39.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the Projects \"cogwork\" and \"docs\", and the person opens the Projects menu of the sidebar. The menu shows a search field with the placeholder \"Search projects...\", and then the rows \"Add project\", \"All projects\", \"cogwork\" and \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-19", "LP-20", "LP-D2"]
+  },
+  {
+    "id": "TH-39.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open with the Projects \"cogwork\" and \"docs\". The person types \"doc\" in its search field. The menu shows the row \"docs\", and not the row \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-21", "WE-66"]
+  },
+  {
+    "id": "TH-39.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open. The person types \"doc\" in its search field. The rows \"Add project\" and \"All projects\" do not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-21"]
+  },
+  {
+    "id": "TH-39.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open, and no Project has the text \"zzz\" in its name. The person types \"zzz\" in its search field. The menu shows \"No matching projects.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-21"]
+  },
+  {
+    "id": "TH-39.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has threads of \"cogwork\" and of \"docs\", and no Project scope is on. The person clicks \"docs\" in the Projects menu. The open list shows only the threads of \"docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-22", "LP-29", "LP-108", "WR-36", "WE-66"]
+  },
+  {
+    "id": "TH-39.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"cogwork\". The person clicks \"cogwork\" in the Projects menu. The open list shows only the threads of \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-22", "WE-66"]
+  },
+  {
+    "id": "TH-39.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open. The person clicks \"docs\". The menu closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-22"]
+  },
+  {
+    "id": "TH-39.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\". The person clicks \"All projects\" in the Projects menu. The open list shows the threads of all Projects.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-22"]
+  },
+  {
+    "id": "TH-39.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\". The person holds Shift and clicks \"cogwork\" in the Projects menu. The open list shows the threads of \"docs\" and of \"cogwork\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-23", "WE-66"]
+  },
+  {
+    "id": "TH-39.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open. The person holds Shift and clicks \"cogwork\". The menu stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-23"]
+  },
+  {
+    "id": "TH-39.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"cogwork\". The person holds Shift and clicks \"cogwork\" in the Projects menu. The open list shows only the threads of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-23", "WE-66"]
+  },
+  {
+    "id": "TH-39.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and the row \"cogwork\" is highlighted in the Projects menu. The person presses Shift+Enter. The open list shows the threads of \"docs\" and of \"cogwork\", and the menu stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-23"]
+  },
+  {
+    "id": "TH-39.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"cogwork\", and the row \"cogwork\" is highlighted in the Projects menu. The person presses Shift+Enter. The open list shows only the threads of \"docs\", and the menu stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-23"]
+  },
+  {
+    "id": "TH-39.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and the person opens the Projects menu of the sidebar. The icon of the row \"docs\" has a check in a small filled circle at its lower right, and no other row has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-24"]
+  },
+  {
+    "id": "TH-39.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project scope is on, and the person opens the Projects menu of the sidebar. The icon of the row \"All projects\" has a check in a small filled circle at its lower right, and no other row has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-24"]
+  },
+  {
+    "id": "TH-39.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"cogwork\", and the person opens the Projects menu of the sidebar with the highlight on \"All projects\". The rows \"docs\" and \"cogwork\" have no fill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-24"]
+  },
+  {
+    "id": "TH-39.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project scope is on. The Projects button of the sidebar shows a folder icon, and its accessible name is \"Projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-27", "LP-28"]
+  },
+  {
+    "id": "TH-39.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\". The Projects button of the sidebar shows the mark of \"docs\", and its accessible name is \"Projects: docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-27", "LP-28"]
+  },
+  {
+    "id": "TH-39.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has three Projects. The Projects button of the sidebar shows the marks of the first two, and the second mark overlaps the first.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-27"]
+  },
+  {
+    "id": "TH-39.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open, and the person moves the highlight to the row \"docs\". The row shows two icon buttons at its right: \"Project settings for docs\" and \"Pin docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-25", "WE-66"]
+  },
+  {
+    "id": "TH-39.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open, and \"docs\" is the last Project and is not pinned. The person clicks \"Pin docs\", and opens the menu again. The row \"docs\" is the first Project of the menu.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-25", "LP-26", "SP-PR-200"]
+  },
+  {
+    "id": "TH-39.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is pinned, and the person opens the Projects menu of the sidebar with the highlight on a different row. The row \"docs\" shows a filled pin icon with the name \"Unpin docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-26"]
+  },
+  {
+    "id": "TH-39.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is pinned, and the person opens the Projects menu of the sidebar. The person clicks \"Unpin docs\", and moves the highlight to a different row. The row \"docs\" shows no pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-26"]
+  },
+  {
+    "id": "TH-39.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects menu is open, and the highlight is on the row \"docs\". The person clicks \"Project settings for docs\". The Projects page of Settings shows with \"docs\" selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-25", "SP-FR-258"]
+  },
+  {
+    "id": "TH-39.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Pin\" of the Project \"docs\" is on in the Projects page of Settings, and the person opens the Projects menu of the sidebar. The row \"docs\" is before each Project that is not pinned.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["SP-PR-200", "SP-PR-17"]
+  },
+  {
+    "id": "TH-39.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is archived, and the person opens the Projects menu of the sidebar. The menu has no row \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "TH-39.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has two threads of \"docs\" and three threads of \"cogwork\". The person clicks \"docs\" in the Projects menu. The shelf \"Settled\" has the count 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-29", "LP-22"]
+  },
+  {
+    "id": "TH-39.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" has only threads of \"cogwork\". The person clicks \"docs\" in the Projects menu. The sidebar has no shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-36", "LP-D5", "LP-162"]
+  },
+  {
+    "id": "TH-39.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has a thread with no Project. The person clicks \"docs\" in the Projects menu. The open list does not show that thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-29"]
+  },
+  {
+    "id": "TH-39.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list does not show a thread with no Project, because the Project scope has \"docs\". The person clicks \"All projects\" in the Projects menu. The open list shows that thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-29", "LP-22"]
+  },
+  {
+    "id": "TH-39.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project scope is on, and the open list has a thread of \"docs\". The person opens the context menu of its row and clicks \"Filter by docs\". The open list shows only the threads of \"docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-82"]
+  },
+  {
+    "id": "TH-39.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"cogwork\". The person opens the context menu of a thread row of \"docs\" and clicks \"Show all projects\". The open list shows the threads of all Projects.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-82"]
+  },
+  {
+    "id": "TH-39.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has a thread with no Project. The person opens the context menu of its row. The menu has no item that starts with \"Filter by\", and no item \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-82"]
+  },
+  {
+    "id": "TH-39.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has a Project and no thread, and no Project scope is on. The list of the sidebar shows \"No threads yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-39.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and \"docs\" has no thread. The list of the sidebar shows \"No threads in docs yet\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-39.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and \"docs\" has one thread, which is in the shelf \"Settled\". The list of the sidebar shows \"No active threads in docs\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-39.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"site\", and the two have no thread. The list of the sidebar shows \"No threads in these projects yet\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-39.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has \"docs\" and \"site\", and the two have threads only in the shelf \"Settled\". The list of the sidebar shows \"No active threads in these projects\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  }
+]
