@@ -1,0 +1,221 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-32",
+    "read": "2a3e786d",
+    "listed": 22,
+    "covered": 22,
+    "items": [
+      {
+        "words": "TH-32.19 starts from \"The preview of the minimap shows\" and does not say that the minimap has the keyboard focus. The preview also shows on hover, and in t3code Escape is a key handler of the focused button (TimelineMinimap.tsx, onKeyDownCapture), so with a hover start the key can do nothing. Start the line with \"The minimap has the keyboard focus, and its preview shows\", as TH-32.12 to TH-32.18 do.",
+        "source": "LP-225",
+        "verdict": "wrong",
+        "rows": ["TH-32.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-32.19"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-34a",
+    "read": "0c7d105f",
+    "listed": 22,
+    "covered": 16,
+    "items": [
+      {
+        "words": "WR-47 says that Cogwork refuses Settle while the thread works \"or has an open approval, question or plan\". No line has the refusal of `settled: true` for a second thread with an open approval request. Expected: the Tool call gives a failure, and the row stays in the open list.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-34a.14", "TH-34a.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.19"]
+        }
+      },
+      {
+        "words": "WR-47: no line has the refusal of `settled: true` for a second thread with an open question.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-34a.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.20"]
+        }
+      },
+      {
+        "words": "WR-47: no line has the refusal of `settled: true` for a second thread with an open plan.",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-34a.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.21"]
+        }
+      },
+      {
+        "words": "WR-47 and WR-Q6: Settle of the thread of a Park is its \"Dismiss\", and a Park then has \"Try again\". No line and no toOthers entry gives the Settle of a Park thread by `thread-update` to an automation feature (AU-).",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-34a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-47", "WR-Q6", "AS-401"]
+        }
+      },
+      {
+        "words": "WR-47 and WR-Q6: Archive of the thread of a Park is also its \"Dismiss\". No line and no toOthers entry gives the Archive of a Park thread by `thread-update` to an automation feature (AU-).",
+        "source": "WR-47",
+        "verdict": "not-covered",
+        "rows": ["TH-34a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["WR-47", "WR-Q6", "AS-401"]
+        }
+      },
+      {
+        "words": "LP-80 gives a person \"Regenerate title\" on a thread. FS-R2 says that the Tool that lets the agent do the same thing is In. AS-401 has no input for a new title from Cogwork, no line has it, and LP-80 is not in the bears of TH-34a. t3code has it (`t3_thread_update`, orchestrator/tools.ts: \"Rename a thread ... or regenerate its title\"). AS-401 offers only `t3_thread_organize` as the other choice and does not name this.",
+        "source": "LP-80",
+        "verdict": "not-covered",
+        "rows": ["AS-401", "TH-34a.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-80", "AS-401", "TH-34a.22"]
+        }
+      },
+      {
+        "words": "TH-34a.14 and TH-34a.15 end in \"the row of the second thread stays in the shelf \\\"Working\\\"\", and TH-34a.17 starts from and ends in shelves. Each shelf is closed by default (LP-34), and no line says that the shelf is open, so the Scenario cannot see the row. Say that the shelf \"Working\" is open (and \"Settled\" in .17), or end in the count of the shelf header (LP-35).",
+        "source": "LP-34",
+        "verdict": "wrong",
+        "rows": ["TH-34a.14", "TH-34a.15", "TH-34a.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a.14", "TH-34a.15", "TH-34a.17", "TH-34a.23"]
+        }
+      },
+      {
+        "words": "The prose of the part states a behaviour and states it too wide: \"The Tool gives the agent the actions that the person has in the sidebar.\" The Tool has no delete (TO-11), no \"Regenerate title\" and no order of pinned threads (AS-401). Remove the sentence.",
+        "source": "TO-11",
+        "verdict": "wrong",
+        "rows": ["TH-34a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-34a"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-36",
+    "read": "e9983b82",
+    "listed": 9,
+    "covered": 9,
+    "items": []
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-38",
+    "read": "30ef9400",
+    "listed": 15,
+    "covered": 15,
+    "items": [
+      {
+        "words": "TH-38.14 describes the history control and does not quote it (\"opens the list of recent searches of the search field\"). The control is a button with the accessible name \"Recent searches\" (t3code SidebarThreadHeader.tsx; CD-08). No prototype has this control.",
+        "source": "CD-08",
+        "verdict": "wrong",
+        "rows": ["TH-38.14", "TH-38.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-38.14", "TH-38.15", "TH-38.17"]
+        }
+      },
+      {
+        "words": "TH-38.16 says \"The person clears the recent searches\" and does not quote the menu item \"Clear search history\" (t3code SidebarThreadHeader.tsx; CD-08). Its result \"The search field gives no list with \\\"login\\\"\" names no part: in t3code the button \"Recent searches\" does not show when the list is empty.",
+        "source": "CD-08",
+        "verdict": "wrong",
+        "rows": ["TH-38.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-38.16"]
+        }
+      },
+      {
+        "words": "TH-38.13 has the condition \"The Project scope has only \\\"docs\\\"\" and cites only WR-2, which says nothing about the Project scope (it narrows \"the list of the filter that is on\"). The row that supports it is LP-29 (\"The scope filters the open list and the shelves\"). Add LP-29 to the cites and to the bears of TH-38.",
+        "source": "LP-29",
+        "verdict": "wrong",
+        "rows": ["TH-38.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-29", "TH-38.13"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-39",
+    "read": "cc9222ed",
+    "listed": 51,
+    "covered": 50,
+    "items": [
+      {
+        "words": "SP-GE-38: \"\\\"Manual\\\" in \\\"Project order\\\" needs a way to move a Project by hand in the sidebar. That control is not in Settings.\" No feature of any area has SP-GE-38 in its bears, no area record has it in notHere or toOthers, and no line or assumption names the control. The Projects menu of TH-39 is the Project picker of the sidebar (SP-GE-18). Link it to TH-39, or put it into toOthers for PJ-16, with an assumption for the control (t3code has no drag in SidebarProjectScopeMenu.tsx).",
+        "source": "SP-GE-38",
+        "verdict": "not-covered",
+        "rows": ["TH-39.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-GE-38", "AS-416", "TH-39.51", "TH-39.52", "TH-39.53"]
+        }
+      },
+      {
+        "words": "TH-39.50 says that the Project scope stays after a restart of the app. It cites only WR-Q1, which is about \"Needs you\" and says nothing about a restart. No cited row has the condition. The behaviour is that of t3code (`sidebarProjectScopeKeys` in uiStateStore.ts): remove the cite of WR-Q1 and give the t3code source, or remove the line (CD-07).",
+        "source": "WR-Q1",
+        "verdict": "wrong",
+        "rows": ["TH-39.50"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The reason of WR-Q1 says: \"The scope is stored, so a scope that a person set earlier must not hide a thing that waits.\" The line shows that the scope is stored, so WR-Q1 is its source."
+        }
+      },
+      {
+        "words": "TH-39.3 gives the order of the rows as \"cogwork\" and then \"docs\" and states no condition that fixes the order. The order follows \"Project order\", default \"Last user message\" (SP-GE-18), so the Scenario fails when \"docs\" has the newer message. State the condition, or do not state an order of the two Projects.",
+        "source": "SP-GE-18",
+        "verdict": "wrong",
+        "rows": ["TH-39.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-39.3"]
+        }
+      },
+      {
+        "words": "TH-39.35 says that the context menu of a thread with no Project has no \"Filter by\" item and no \"Show all projects\". The cited LP-82 gives only the two labels and does not state this. It is the t3code rule (`projectFilter` is null in Sidebar.tsx): give that source.",
+        "source": "LP-82",
+        "verdict": "wrong",
+        "rows": ["TH-39.35"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The reason of LP-82 has the condition of the item: \"The thread has a Project\". A thread with no Project then has neither of the two items, as the line says."
+        }
+      },
+      {
+        "words": "The prose of the part states a behaviour: \"The Workflow editor uses the same menu for the Projects of a Workflow (WE-G3).\"",
+        "source": "WE-G3",
+        "verdict": "wrong",
+        "rows": ["TH-39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-39"]
+        }
+      }
+    ]
+  }
+]

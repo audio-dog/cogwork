@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `thread-update` for its own thread with `settled: true`, and the turn ends. The row leaves the shelf \"Working\", and the shelf \"Settled\" has the thread.",
+    "words": "The agent calls the Tool `thread-update` for its own thread with `settled: true`, and the turn ends. The row of the thread is not in the open list, and the shelf \"Settled\" has the count 1.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-34a",
@@ -314,17 +314,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-38",
-    "cites": ["WR-2"]
+    "cites": ["WR-2", "LP-29"]
   },
   {
     "id": "TH-38.14",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person searched for \"login\" in the sidebar and opened a result, and the search field is empty again. The person opens the list of recent searches of the search field. The list has \"login\".",
+    "words": "The person searched for \"login\" in the sidebar and opened a result, and the search field is empty again. The person clicks the button \"Recent searches\" of the search field. The menu has the item \"login\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14",
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/search-remote.md#L9"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/search-remote.md#L9",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L90"
     ],
     "proof": "scenario",
     "feature": "TH-38",
@@ -335,9 +336,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list of recent searches has \"login\". The person clicks \"login\". The search field has the text \"login\", and the sidebar shows the threads that match.",
+    "words": "The menu \"Recent searches\" of the sidebar is open and has the item \"login\". The person clicks \"login\". The search field has the text \"login\", and the sidebar shows the threads that match.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L97"
     ],
     "proof": "scenario",
     "feature": "TH-38",
@@ -348,9 +350,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list of recent searches has \"login\". The person clears the recent searches. The search field gives no list with \"login\".",
+    "words": "The menu \"Recent searches\" of the sidebar is open and has the item \"login\". The person clicks \"Clear search history\". The search field has no button \"Recent searches\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadHeader.tsx#L108"
     ],
     "proof": "scenario",
     "feature": "TH-38",
@@ -361,7 +364,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list of recent searches has \"login\", and the person starts the app again on the same Data folder. The list of recent searches has \"login\".",
+    "words": "The menu \"Recent searches\" of the sidebar has the item \"login\". The person starts the app again on the same Data folder, and clicks the button \"Recent searches\". The menu has the item \"login\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
     ],

@@ -52,7 +52,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Subagent of the open thread ends, and the thread details card is open. The row of the Subagent is below \"Previous agents\" in the section \"Lineage\".",
+    "words": "The Subagent \"Read the logs\" of the open thread ended, and the thread details card is open. The person clicks \"Previous agents\" in the section \"Lineage\". The row \"Read the logs\" shows below \"Previous agents\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
     ],
@@ -87,7 +87,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The section \"Lineage\" shows the Subagent \"Read the logs\", which runs. The person clicks \"Stop subagent Read the logs\". The row \"Read the logs\" is below \"Previous agents\".",
+    "words": "The section \"Lineage\" shows the Subagent \"Read the logs\", which runs, and no line \"Previous agents\". The person clicks \"Stop subagent Read the logs\". The section shows no row \"Read the logs\", and it has the line \"Previous agents\" with the count 1.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-42",
@@ -98,7 +98,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has a Subagent that ended, and the thread details card is open. The person puts the pointer on its row below \"Previous agents\". The row shows no button to stop it.",
+    "words": "The Subagent \"Read the logs\" of the open thread ended, and \"Previous agents\" of the section \"Lineage\" is open. The person puts the pointer on the row \"Read the logs\". The row shows no button \"Stop subagent Read the logs\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-42",

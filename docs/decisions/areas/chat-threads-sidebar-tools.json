@@ -323,6 +323,30 @@
       {
         "row": "WR-23",
         "feature": "AU-06"
+      },
+      {
+        "row": "WR-47",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-Q6",
+        "feature": "AU-06"
+      },
+      {
+        "row": "AS-401",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SP-GE-38",
+        "feature": "PJ-16"
+      },
+      {
+        "row": "AS-416",
+        "feature": "PJ-16"
+      },
+      {
+        "row": "AS-415",
+        "feature": "TH-13"
       }
     ]
   }

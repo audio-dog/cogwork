@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The chip \"Time and status\" is in the lane \"Top\", and a thread works. The card of the thread in the sidebar shows \"Working\" in the place of its time.",
+    "words": "The chip \"Time and status\" is in the lane \"Top\", and a thread works. In the open shelf \"Working\", the card of the thread shows \"Working\" in the place of its time.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person moved a chip in the dialog \"Sidebar thread rows\" and closed it. The row \"Sidebar thread rows\" shows a reset button with the tooltip \"Reset to default\" after its title.",
+    "words": "The person moved a chip in the dialog \"Sidebar thread rows\" and closed it. The row \"Sidebar thread rows\" shows after its title a reset button with the tooltip \"Reset to default\" and the accessible name \"Reset sidebar thread rows to default\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
@@ -136,11 +136,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The row \"Sidebar thread rows\" shows its reset button. The person clicks it. The dialog \"Sidebar thread rows\" then opens with the default layout.",
+    "words": "The person moved the chip \"Harness\" to the lane \"Hidden\" and closed the dialog. The person clicks the reset button of the row \"Sidebar thread rows\". The row shows no reset button, and no dialog shows.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-55"]
+    "cites": ["SP-AP-55", "AS-406"]
   },
   {
     "id": "TH-40.78",

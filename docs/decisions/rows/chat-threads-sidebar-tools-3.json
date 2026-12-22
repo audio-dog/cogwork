@@ -4,11 +4,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The sidebar has the Projects \"cogwork\" and \"docs\", and the person opens the Projects menu of the sidebar. The menu shows a search field with the placeholder \"Search projects...\", and then the rows \"Add project\", \"All projects\", \"cogwork\" and \"docs\".",
+    "words": "The sidebar has the Projects \"cogwork\" and \"docs\", none of them is pinned, and the last message of the person is in a thread of \"cogwork\". The person opens the Projects menu of the sidebar. The menu shows a search field with the placeholder \"Search projects...\", and then the rows \"Add project\", \"All projects\", \"cogwork\" and \"docs\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-39",
-    "cites": ["LP-19", "LP-20", "LP-D2"]
+    "cites": ["LP-19", "LP-20", "LP-D2", "SP-GE-18"]
   },
   {
     "id": "TH-39.4",

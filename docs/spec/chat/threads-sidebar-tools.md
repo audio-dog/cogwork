@@ -15,7 +15,7 @@ The minimap is a small map of the turns at the left edge of the timeline. A pers
 
 ## The agent organizes threads
 
-The agent organizes the threads of the person with the Cogwork Tool `thread-update`. The Tool gives the agent the actions that the person has in the sidebar.
+The agent organizes the threads of the person with the Cogwork Tool `thread-update`.
 
 <!-- decisions:features TH-34a -->
 <!-- decisions:end -->
@@ -36,7 +36,7 @@ The search field is the first control above the thread list. A person uses it to
 
 ## Project scope of the sidebar
 
-The Projects menu gives the thread list a Project scope. The Workflow editor uses the same menu for the Projects of a Workflow (WE-G3).
+The Projects menu gives the thread list a Project scope.
 
 <!-- decisions:features TH-39 -->
 <!-- decisions:end -->

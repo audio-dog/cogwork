@@ -84,7 +84,8 @@
       "LP-171",
       "LP-G2",
       "WR-G2",
-      "SS-30"
+      "SS-30",
+      "LP-29"
     ]
   },
   {
@@ -157,7 +158,9 @@
       "LP-G6",
       "WE-G3",
       "SP-GE-18",
-      "RD-928"
+      "RD-928",
+      "SP-GE-38",
+      "AS-416"
     ]
   },
   {
@@ -276,7 +279,9 @@
       "LP-171",
       "SP-FR-110",
       "SP-Q15",
-      "SP-Q100"
+      "SP-Q100",
+      "AS-302",
+      "AS-414"
     ]
   },
   {
@@ -405,7 +410,8 @@
       "LP-95",
       "SP-Q235",
       "SP-AR-55",
-      "SET-02"
+      "SET-02",
+      "SP-AR-9"
     ]
   },
   {
@@ -446,7 +452,9 @@
       "packages/contracts/src/settings.ts",
       "packages/client-runtime/src/state/threadSettled.ts",
       "apps/web/src/components/Sidebar.snooze.ts",
+      "apps/web/src/components/Sidebar.tsx",
       "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/hooks/useThreadActionMenu.ts",
       "apps/web/src/components/threadActionMenu.logic.ts",
       "apps/server/src/orchestration-v2/ThreadTitleRegenerationService.ts",
       "packages/provider-core/src/server/textGenerationPrompts.ts"
@@ -521,7 +529,9 @@
       "SP-TH-102",
       "SP-TH-128",
       "SP-FR-134",
-      "SP-FR-90"
+      "SP-FR-90",
+      "AS-203",
+      "LP-292"
     ]
   },
   {
@@ -571,7 +581,10 @@
       "LP-G6",
       "GC-02",
       "PM-21",
-      "WR-44"
+      "WR-44",
+      "LP-33",
+      "LP-34",
+      "AS-415"
     ]
   }
 ]

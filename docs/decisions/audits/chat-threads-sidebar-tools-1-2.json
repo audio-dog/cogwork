@@ -1,0 +1,282 @@
+[
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-40",
+    "read": "070abbe0",
+    "listed": 182,
+    "covered": 175,
+    "items": [
+      {
+        "words": "SP-AP-55: a click on the reset button of the row \"Sidebar thread rows\" puts the default layout back. TH-40.77 says that the person clicks the button and the dialog \"Sidebar thread rows\" then opens with the default layout: no row makes the reset button open the dialog. The line states neither that no dialog opens nor that the reset button goes after the click (AS-406: the key leaves the file).",
+        "source": "SP-AP-55",
+        "verdict": "wrong",
+        "rows": ["TH-40.77"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.77", "TH-40.97"]
+        }
+      },
+      {
+        "words": "AS-302 (threads-panel, open) is the same question as AS-403: SP-AP-82 hides the branch, and LP-49, LP-58, WR-44 show it; both put \"Branch and worktree\" first in \"Bottom\" with \"Hidden\" empty. The area record of threads-panel gives AS-302 to TH-40. TH-40 does not list it, the writer made a second assumption, and `pnpm decisions area threads-sidebar-tools` reports the gap \"AS-302 ... TH-40 does not list it\". The maintainer gets one question two times.",
+        "source": "AS-302",
+        "verdict": "wrong",
+        "rows": ["AS-302", "AS-403", "TH-40.6", "TH-40.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-302", "TH-40.6", "TH-40.8"]
+        }
+      },
+      {
+        "words": "TH-40.13 (\"a thread has two Subagents that run\") and TH-40.67 (\"a thread works\") say \"the card of the thread in the sidebar\". By LP-33 an unpinned thread that works or waits is in the shelf \"Working\", which is closed at the start (LP-34). The start does not exist as written: state that the shelf \"Working\" is open, as TH-40.68 does, or that the thread is pinned.",
+        "source": "LP-33",
+        "verdict": "wrong",
+        "rows": ["TH-40.13", "TH-40.67"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.13", "TH-40.67"]
+        }
+      },
+      {
+        "words": "SP-AP-55 gives the reset button of the row the aria label \"Reset sidebar thread rows to default\". No line states it (TH-40.76 has only the tooltip).",
+        "source": "SP-AP-55",
+        "verdict": "not-covered",
+        "rows": ["TH-40.76"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.76"]
+        }
+      },
+      {
+        "words": "SP-Q106: the thread row layout is a Setting definition for the machine, and a Project cannot override it. No line states the second clause: a Project file or a Project Settings file with the layout key does not change the rows of the sidebar.",
+        "source": "SP-Q106",
+        "verdict": "in-part",
+        "rows": ["TH-40.86"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.98", "TH-40.99"]
+        }
+      },
+      {
+        "words": "AS-404: the slim row (Snoozed, Settled) does not follow the layout. TH-40.70 covers the two-line row and TH-40.71 the one-line row; no line covers the slim row.",
+        "source": "AS-404",
+        "verdict": "in-part",
+        "rows": ["TH-40.70", "TH-40.71"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.100", "TH-40.101"]
+        }
+      },
+      {
+        "words": "SP-AP-102: the tooltip of a chip shows on hover and on keyboard focus. TH-40.65 has only the pointer.",
+        "source": "SP-AP-102",
+        "verdict": "in-part",
+        "rows": ["TH-40.65"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.102"]
+        }
+      },
+      {
+        "words": "SP-AP-70: the dialog has no \"Cancel\" and no \"Save\". No line states it (TH-40.17 has only the immediate change).",
+        "source": "SP-AP-70",
+        "verdict": "in-part",
+        "rows": ["TH-40.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.103"]
+        }
+      },
+      {
+        "words": "SP-AP-173: a drag of a chip with touch works. No line and no assumption with a different proof names it (TH-40.41 has only the drop mark).",
+        "source": "SP-AP-173",
+        "verdict": "in-part",
+        "rows": ["TH-40.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-414"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-42",
+    "read": "ec47d71d",
+    "listed": 36,
+    "covered": 33,
+    "items": [
+      {
+        "words": "\"Previous agents\" is closed until a person clicks it (prototype `layout-prototype-chrome-details-lineage.tsx`, a Collapsible with no default open; t3code `ThreadRelationshipsControl.tsx`, `previousExpanded`). No line clicks \"Previous agents\", shows that the ended Subagents are hidden at the start, or shows the count of the closed line. TH-42.9, TH-42.12 and TH-42.13 check or hover a row below \"Previous agents\" that does not show in that state.",
+        "source": "LP-294",
+        "verdict": "wrong",
+        "rows": ["TH-42.9", "TH-42.12", "TH-42.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-42.9", "TH-42.12", "TH-42.13", "TH-42.28"]
+        }
+      },
+      {
+        "words": "`does` of TH-42: the list has the earlier agents, and a click opens one. No line clicks the row of a Subagent below \"Previous agents\".",
+        "source": "TH-42",
+        "verdict": "in-part",
+        "rows": ["TH-42.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-42.29"]
+        }
+      },
+      {
+        "words": "SP-CH-14: {mod}-click and middle-click open in the other place. With \"Main view\", TH-42 has the Mod-click (TH-42.20) and no middle-click (the right panel).",
+        "source": "SP-CH-14",
+        "verdict": "in-part",
+        "rows": ["TH-42.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-42.30"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-44",
+    "read": "3f39b261",
+    "listed": 37,
+    "covered": 37,
+    "items": [
+      {
+        "words": "TH-44.19 names the button \"Delete Old plan\" of the Archive page. The label is from SP-AR-9 (aria label \"Delete {thread title}\"), which the line does not cite and TH-44 does not list.",
+        "source": "SP-AR-9",
+        "verdict": "wrong",
+        "rows": ["TH-44.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["SP-AR-9", "TH-44.19"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-46",
+    "read": "dc3724ea",
+    "listed": 147,
+    "covered": 141,
+    "items": [
+      {
+        "words": "AS-409 and AS-410 state the same choice as AS-203 (threads-lifecycle, open): a menu with options has \"Indefinitely\" after the last option, and the menu of an empty list has only \"Custom…\". write.md task 5: an assumption that covers the question goes into `bears`, and no second one is written. The maintainer gets one question three times.",
+        "source": "AS-203",
+        "verdict": "wrong",
+        "rows": ["AS-409", "AS-410", "TH-46.42", "TH-46.76", "TH-46.81"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-203", "TH-46.42", "TH-46.76", "TH-46.81"]
+        }
+      },
+      {
+        "words": "SP-TH-99: the snooze menus of the sidebar and of a thread read the list. TH-46.75 to TH-46.81 open only the clock button and the context menu of a sidebar row. No line opens \"Snooze\" in the title menu of the open thread (prototype `layout-prototype-chrome.tsx`, SnoozeItem) and checks that it has the options of \"Snooze options\".",
+        "source": "SP-TH-99",
+        "verdict": "in-part",
+        "rows": ["TH-46.77", "TH-46.78"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["LP-292", "TH-46.94"]
+        }
+      },
+      {
+        "words": "SP-TH-134: after the lines sort, a screen reader gets the new order. No line states it, and AS-411 covers only the focus. No module-test assumption names it.",
+        "source": "SP-TH-134",
+        "verdict": "not-covered",
+        "rows": ["TH-46.53", "AS-411"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-411", "TH-46.95"]
+        }
+      },
+      {
+        "words": "AS-411: after a remove of the last line, the focus goes to the remove button of the new last line. TH-46.56 to TH-46.58 cover the line that takes the place (from the first of two), the empty list and \"Add option\", not the remove of the last line.",
+        "source": "AS-411",
+        "verdict": "in-part",
+        "rows": ["TH-46.56"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.96"]
+        }
+      },
+      {
+        "words": "SP-TH-42: the minimum of \"Amount\" is 1, and a value is limited to the range. No line types 0 (or a negative number) and sees 1. TH-46.14 has only the maximum, and TH-46.15 the empty field.",
+        "source": "SP-TH-42",
+        "verdict": "in-part",
+        "rows": ["TH-46.14", "TH-46.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.97"]
+        }
+      },
+      {
+        "words": "SP-TH-42: \"Amount\" saves only when the amount changed. No line: for example, Enter with no change does not show the reset button (AS-406).",
+        "source": "SP-TH-42",
+        "verdict": "not-covered",
+        "rows": ["TH-46.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.98"]
+        }
+      },
+      {
+        "words": "SP-TH-74: the text area saves only when the text changed. No line: a focus in and out with no change writes no key and shows no reset button.",
+        "source": "SP-TH-74",
+        "verdict": "not-covered",
+        "rows": ["TH-46.83"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.99"]
+        }
+      },
+      {
+        "words": "`files` of TH-46 lack `apps/web/src/components/Sidebar.tsx` (the context menu of a row builds the Snooze submenu from `resolveSnoozePresets`, near lines 2750 and 3059) and `apps/web/src/hooks/useThreadActionMenu.ts` (line 147, the menu of the open thread). SP-TH-99 and TH-46.75 to TH-46.81 are about these menus.",
+        "source": "TH-46",
+        "verdict": "wrong",
+        "rows": ["TH-46"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46"]
+        }
+      }
+    ]
+  },
+  {
+    "area": "threads-sidebar-tools",
+    "round": 1,
+    "feature": "TH-47",
+    "read": "d36ce947",
+    "listed": 45,
+    "covered": 43,
+    "items": [
+      {
+        "words": "LP-33: a thread that works, or waits for background work, is in the Working shelf and not in the open list; no row excepts the Worktree view (LP-38 excepts only the Project view). TH-47.10 says the opposite from the prototype (`layout-prototype-sidebar-views.ts`), cites only LP-46, which does not say it, and no assumption names the contradiction. LP-33 and LP-34 are not in `bears` of TH-47. An agent that builds gets LP-33 from other tickets and TH-47.10 from this one. Write an assumption (the prototype has no Working shelf in this view) and cite LP-33.",
+        "source": "LP-33",
+        "verdict": "wrong",
+        "rows": ["TH-47.10", "TH-47.11", "LP-33", "LP-34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-415", "TH-47.10", "TH-47.11"]
+        }
+      },
+      {
+        "words": "LP-41: the warning dot is for approval or input. TH-47.18 has only the approval, and no chat line in the worktree has the input case (TH-14.8 and TH-23.29 also use an approval).",
+        "source": "LP-41",
+        "verdict": "in-part",
+        "rows": ["TH-47.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.33"]
+        }
+      }
+    ]
+  }
+]
