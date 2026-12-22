@@ -1,0 +1,21 @@
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_8dfa83cd9b5025 13,28
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_5d187198c82c5b 134-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "994192bf495792fedc0071ba1b7dbb815e5d9597",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
