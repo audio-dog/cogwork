@@ -1,0 +1,46 @@
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 104-118,448-449
+docs/decisions/rows/chat-threads-panel-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 7,18,29,40,51,55,62,66,73,84,95,106,117,128,139,143,150,161,165,172,183,194,205,216,227,238,242,249,260,271,282,293,304,308,315,326,337,348,359,370,374,381,392,403,414,418
+docs/decisions/rows/chat-threads-panel-19.json
+  s_c8d82926218d7d::t_3e12cd938291cd 1-169
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 106-121
+docs/decisions/rows/chat-threads-panel-18.json
+  s_c8d82926218d7d::t_3e12cd938291cd 166-372
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 184-185
+docs/decisions/rows/chat-threads-panel-20.json
+  s_c8d82926218d7d::t_81d610092d34e5 23-33
+  s_c8d82926218d7d::t_3e12cd938291cd 1-22,34-35
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 218-219
+docs/decisions/rows/chat-threads-panel-assumptions-4.json
+  s_c8d82926218d7d::t_3e12cd938291cd 125-151
+docs/decisions/rows/chat-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 50,65,70-72
+docs/decisions/rows/chat-threads-panel-reference-16.json
+  s_c8d82926218d7d::t_3e12cd938291cd 138-199
+docs/decisions/rows/chat-threads-panel-reference-1.json
+  s_c8d82926218d7d::t_3e12cd938291cd 7-8,12-13,84-85,88-89
+docs/decisions/rows/chat-threads-panel-2.json
+  s_c8d82926218d7d::t_3e12cd938291cd 7,11,29,40,51,62,183,194,205,216,227,231,260,271,282,293,304,315,326,337,348,359,370,381,392,403,414,425,436
+docs/decisions/rows/chat-threads-panel-3.json
+  s_c8d82926218d7d::t_3e12cd938291cd 7,18,29,40,51,62,73,84,95,106,117,139,150,161,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ef8ed3caa23bfd170dfae7c2b70ed973ddd5c91",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
