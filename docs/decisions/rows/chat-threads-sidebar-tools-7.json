@@ -1,0 +1,400 @@
+[
+  {
+    "id": "TH-42.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a Subagent that runs with the title \"Read the logs\", and the thread details card is open. The section \"Lineage\" of the card has a row \"Read the logs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has two Subagents that run, and the thread details card is open. The heading of the section is \"Lineage · 2 running\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork and has no Subagent that runs, and the thread details card is open. The heading of the section is \"Lineage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent starts a thread for a second agent with the Tool `thread-start`, and the thread details card is open for the thread of the first agent. The section \"Lineage\" of the card has a row with the title of the new thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["CM-12", "CM-30"]
+  },
+  {
+    "id": "TH-42.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent of the open thread ends, and the thread details card is open. The row of the Subagent is below \"Previous agents\" in the section \"Lineage\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Subagents of the open thread ended, and one of them failed, and the thread details card is open. The line \"Previous agents\" of the section \"Lineage\" shows \"1 failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a Subagent that runs with the title \"Read the logs\", and the thread details card is open. The person puts the pointer on its row in the section \"Lineage\". The row shows a button with the name \"Stop subagent Read the logs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Lineage\" shows the Subagent \"Read the logs\", which runs. The person clicks \"Stop subagent Read the logs\". The row \"Read the logs\" is below \"Previous agents\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a Subagent that ended, and the thread details card is open. The person puts the pointer on its row below \"Previous agents\". The row shows no button to stop it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a Subagent, and the thread details card is open. The person clicks \"Open subagents in panel\" in the section \"Lineage\". The right panel opens with the tab \"Subagents\" active.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a side chat, and the thread details card is open. The section \"Side chats\" of the card has a row with the title of the side chat.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "TH-42.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the thread details card shows a side chat. The person clicks its row. The side chat opens in the right panel, and the chat column shows the same thread as before.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-10", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the thread details card shows a side chat. The person holds Mod and clicks its row. The chat column shows the side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the thread details card shows a side chat. The person clicks its row with the middle button of the mouse. The chat column shows the side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the thread details card shows a side chat. The person clicks its row. The chat column shows the side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the thread details card shows a side chat. The person holds Mod and clicks its row. The side chat opens in the right panel.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the section \"Lineage\" shows a Subagent. The person clicks its row. The Subagent opens in the right panel.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-10", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the section \"Lineage\" shows a Subagent. The person clicks its row. The chat column shows the thread of the Subagent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["SP-CH-10", "SP-CH-14"]
+  },
+  {
+    "id": "TH-42.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens a fork of the thread \"Plan the parser\". The first line of its timeline is \"Context from\", and then the link \"Plan the parser\", between two rules.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-42.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens a side chat of the thread \"Plan the parser\" in the chat column. The first line of its timeline is \"Context from\", and then the link \"Plan the parser\", between two rules.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-42.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the thread of a Subagent of the thread \"Plan the parser\" in the chat column. The first line of its timeline is \"Subagent of\", and then the link \"Plan the parser\", between two rules.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-42.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first line of the timeline is \"Context from\" and the link \"Plan the parser\", with the name \"Open parent thread\". The person clicks the link. The chat column shows the thread \"Plan the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-42.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork that ended a turn, and the thread details card is open. The section \"Lineage\" has no control that merges the fork into its parent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["TH-43"]
+  },
+  {
+    "id": "TH-44.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and the person opens the General page of Settings. The section \"Confirmations\" shows the switch \"Unpin confirmation\" off, the switch \"Archive confirmation\" off, and the switch \"Delete confirmation\" on.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-20", "SP-GE-21", "SP-GE-22", "SP-GE-23"]
+  },
+  {
+    "id": "TH-44.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"pinned section\" in the search field of Settings. The results show \"Unpin confirmation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-21"]
+  },
+  {
+    "id": "TH-44.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"inline action\" in the search field of Settings. The results show \"Archive confirmation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-22"]
+  },
+  {
+    "id": "TH-44.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"chat history\" in the search field of Settings. The results show \"Delete confirmation\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-23"]
+  },
+  {
+    "id": "TH-44.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Unpin confirmation\" is off, and the open list has a pinned thread. The person clicks the pin icon \"Unpin thread\" of its row. The row at once has no pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-21", "LP-73"]
+  },
+  {
+    "id": "TH-44.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Unpin confirmation\" is on, and the open list has a pinned thread. The person clicks the pin icon \"Unpin thread\" of its row. A confirmation dialog shows, and the row still has the pin icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-21", "SP-GE-35", "LP-73"]
+  },
+  {
+    "id": "TH-44.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Unpin confirmation\" is on, and the open list has a pinned thread. The person clicks \"Unpin thread\" in the context menu of its row. A confirmation dialog shows, and the row still has the pin icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-21", "SP-GE-35", "LP-76"]
+  },
+  {
+    "id": "TH-44.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The confirmation dialog of an unpin shows. The person confirms. The row of the thread has no pin icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "TH-44.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The confirmation dialog of an unpin shows. The person cancels. The row of the thread has the pin icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-35"]
+  },
+  {
+    "id": "TH-44.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Archive confirmation\" is off, and the open list has an idle thread. The person clicks \"Archive thread\" in the context menu of its row. The row at once leaves the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["SP-GE-22", "LP-86"]
+  },
+  {
+    "id": "TH-44.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Archive confirmation\" is on, and the open list has an idle thread. The person clicks \"Archive thread\" in the context menu of its row. A confirmation dialog shows, and the row stays in the open list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
+    ],
+    "proof": "scenario",
+    "feature": "TH-44",
+    "cites": ["AS-408", "SP-GE-35", "SP-GE-22", "LP-86"]
+  }
+]

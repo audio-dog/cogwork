@@ -1,0 +1,405 @@
+[
+  {
+    "id": "TH-34a.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread waits for an approval. The agent calls the Tool `thread-update` with that thread and a `snoozedUntil` that is 3 hours from now. The Tool call gives a failure, and the row of the second thread stays in the open list with \"Approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["WR-47", "WR-Q6", "TO-40"]
+  },
+  {
+    "id": "TH-34a.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-update` for its own thread with `settled: true`, and the turn ends. The row leaves the shelf \"Working\", and the shelf \"Settled\" has the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-402"]
+  },
+  {
+    "id": "TH-34a.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-update` for its own thread with `archived: true`. The Tool call gives a failure, and the thread stays in the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-402", "WR-47"]
+  },
+  {
+    "id": "TH-36.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the threads A and B, in this order, and A is open and idle. The person types a message in A and presses Mod+Enter. The chat column shows B.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": []
+  },
+  {
+    "id": "TH-36.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person sent a message from thread A with Mod+Enter, and the next thread is open. The person opens A again, and its timeline shows the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": []
+  },
+  {
+    "id": "TH-36.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the threads A and B, in this order, and B is open and idle. The person types a message in B and presses Mod+Enter. The home screen shows.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["LP-16"]
+  },
+  {
+    "id": "TH-36.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works, and the person types a message and presses Mod+Enter. The chat column shows the same thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": []
+  },
+  {
+    "id": "TH-36.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Chats\" is on, and the next row of the full list is the thread of a Run. The person sends a message from a chat thread with Mod+Enter. The chat column shows the next chat thread of the filtered list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["WR-Q11"]
+  },
+  {
+    "id": "TH-36.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and the open thread is idle and has a next thread. The person types a message and presses Mod+Enter. The message is in the timeline, and the same thread stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217", "SP-CH-3"]
+  },
+  {
+    "id": "TH-36.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and the open thread is idle and has a next thread. The person types a message and presses Mod+Shift+Enter. The chat column shows the next thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217", "SP-CH-3"]
+  },
+  {
+    "id": "TH-36.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter for multiline prompts\", and the open thread is idle and has a next thread. The person types a message of two lines and presses Mod+Shift+Enter. The chat column shows the next thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217", "SP-CH-3"]
+  },
+  {
+    "id": "TH-36.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" changes from \"Enter\" to \"{mod} + Enter always\". The file `keybindings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TH-36.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and the person opens the \"Command\" menu of the Keybindings page. The item of the command `composer.sendAndNextThread` shows the key caps of Mod+Shift+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TH-36.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and the person opens the Keybindings page. The row of the command `composer.sendAndNextThread` shows the key caps of Mod+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TH-38.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the threads \"Repair the login test\" and \"Write the changelog\". The person types \"login\" in the search field of the sidebar. The sidebar shows \"Repair the login test\", and not \"Write the changelog\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works on the branch \"fix/reconnect\", and its title does not have that text. The person types \"fix/reconnect\" in the search field of the sidebar. The sidebar shows the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. The person types \"#12\" in the search field of the sidebar. The sidebar shows the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has one thread, and its title does not have that text. The person types \"docs\" in the search field of the sidebar. The sidebar shows the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of a thread has the word \"tokenizer\", and its title does not. The person types \"tokenizer\" in the search field of the sidebar. The sidebar shows the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["SS-34"]
+  },
+  {
+    "id": "TH-38.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the sidebar has the text \"login\", and the sidebar shows one thread. The person clicks the row of the thread. The chat column shows the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of the Workflow \"Nightly triage\" has a thread, and its title does not have that text. The person types \"Nightly triage\" in the search field of the sidebar. The sidebar shows the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run for the Work item #398 has a thread, and its title does not have that number. The person types \"#398\" in the search field of the sidebar. The sidebar shows the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run started from a Trigger, and only the Trigger has the word \"webhook-sync\". The person types \"webhook-sync\" in the search field of the sidebar. The sidebar does not show the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and the Work item \"Repair the parser\" waits in the queue. The person types \"parser\" in the search field of the sidebar. The list shows the queued entry.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No filter is on, and the Work item \"Repair the parser\" waits in the queue. The person types \"parser\" in the search field of the sidebar. The list does not show the queued entry.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Chats\" is on, and the title of a chat thread and the title of the thread of a Run have the word \"parser\". The person types \"parser\" in the search field of the sidebar. The list shows the chat thread, and not the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2", "WR-Q4"]
+  },
+  {
+    "id": "TH-38.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and a thread of \"docs\" and a thread of \"cogwork\" have the word \"parser\" in the title. The person types \"parser\" in the search field of the sidebar. The sidebar shows only the thread of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-2"]
+  },
+  {
+    "id": "TH-38.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person searched for \"login\" in the sidebar and opened a result, and the search field is empty again. The person opens the list of recent searches of the search field. The list has \"login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/search-remote.md#L9"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of recent searches has \"login\". The person clicks \"login\". The search field has the text \"login\", and the sidebar shows the threads that match.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of recent searches has \"login\". The person clears the recent searches. The search field gives no list with \"login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of recent searches has \"login\", and the person starts the app again on the same Data folder. The list of recent searches has \"login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": []
+  },
+  {
+    "id": "TH-38.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicks \"Workflows\" in the footer of the sidebar. The search field, the Projects button, the View button and the New thread button do not show in the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-38",
+    "cites": ["WR-A9"]
+  },
+  {
+    "id": "TH-39.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar shows its thread list with no filter on. The row above the list has, from the left, the search field, \"Projects\", \"View\" and \"New thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-2", "LP-13", "LP-D2"]
+  },
+  {
+    "id": "TH-39.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pointer goes to the Projects button of the sidebar. A tooltip below the button shows \"Projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-15"]
+  }
+]

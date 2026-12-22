@@ -240,8 +240,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A small map of the conversation lets the person jump to a message.",
-    "files": ["apps/web/src/components/chat/TimelineMinimap.tsx"],
-    "bears": ["LP-138", "LP-225"]
+    "files": [
+      "apps/web/src/components/chat/TimelineMinimap.tsx",
+      "apps/web/src/components/chat/timelineMinimapItems.ts",
+      "apps/web/src/components/chat/timelineMinimapWheel.ts",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "apps/web/src/components/chat/MessagesTimeline.tsx"
+    ],
+    "bears": ["LP-138", "LP-225", "LP-D10", "LP-D3", "LP-D8", "LP-D9", "LP-171"]
   },
   {
     "id": "TH-33",
@@ -301,7 +307,35 @@
     ],
     "proof": "scenario",
     "answer": "In",
-    "bears": ["TO-11", "FS-R2", "TO-10", "AM-03"]
+    "files": [
+      "apps/server/src/mcp/toolkits/thread/tools.ts",
+      "apps/server/src/mcp/toolkits/thread/handlers.ts",
+      "apps/server/src/mcp/toolkits/orchestrator/tools.ts",
+      "apps/server/src/mcp/toolkits/orchestrator/handlers.ts",
+      "apps/server/src/mcp/ThreadMetadataMcpService.ts",
+      "apps/server/src/mcp/McpToolAccess.ts",
+      "apps/server/src/mcp/delegatedTaskModes.ts",
+      "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
+    ],
+    "bears": [
+      "TO-11",
+      "FS-R2",
+      "TO-10",
+      "AM-03",
+      "AS-401",
+      "TO-A8",
+      "TO-40",
+      "WR-47",
+      "WR-Q6",
+      "AS-402",
+      "TO-22",
+      "TO-23",
+      "TO-30",
+      "CM-40",
+      "SS-40",
+      "PO-03"
+    ]
   },
   {
     "id": "TH-35",

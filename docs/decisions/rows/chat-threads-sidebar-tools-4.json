@@ -1,0 +1,404 @@
+[
+  {
+    "id": "TH-39.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of the sidebar shows \"No threads in docs yet\". The person clicks \"Show all projects\". The open list shows the threads of all Projects.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-39.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Chats\" is on, and the open list has chat threads of \"docs\" and of \"cogwork\". The person clicks \"docs\" in the Projects menu. The list shows only the chat threads of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-36"]
+  },
+  {
+    "id": "TH-39.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and \"docs\" and \"cogwork\" have Runs. The person clicks \"docs\" in the Projects menu. The list shows only the Runs of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-36", "WR-A10"]
+  },
+  {
+    "id": "TH-39.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and a Run of \"docs\" and a Run of \"cogwork\" are in the group \"Needs you\". The person clicks \"docs\" in the Projects menu. The group \"Needs you\" shows only the Run of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-Q1", "WR-A10"]
+  },
+  {
+    "id": "TH-39.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" is on, and a thread of \"docs\" and a thread of \"cogwork\" wait for an approval. The person clicks \"docs\" in the Projects menu. The list shows the two threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-36", "WR-Q1"]
+  },
+  {
+    "id": "TH-39.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chip \"Needs you\" has the count 2, for a thread of \"docs\" and a thread of \"cogwork\". The person clicks \"docs\" in the Projects menu. The chip \"Needs you\" has the count 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-15", "WR-Q1"]
+  },
+  {
+    "id": "TH-39.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, the Project scope has only \"docs\", and \"docs\" has no Run. The list shows \"No runs in docs yet\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-37", "WR-G12"]
+  },
+  {
+    "id": "TH-39.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, the Project scope has \"docs\" and \"site\", and the two have no Run. The list shows \"No runs in these projects yet\" and the button \"Show all projects\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-37", "WR-G12"]
+  },
+  {
+    "id": "TH-39.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and the list shows \"No runs in docs yet\". The person clicks \"Show all projects\". The list shows the Runs of all Projects.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-37", "WR-G12"]
+  },
+  {
+    "id": "TH-39.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and the person starts the app again on the same Data folder. The open list shows only the threads of \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["WR-Q1"]
+  },
+  {
+    "id": "TH-40.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the Appearance page of Settings. The page shows the row \"Sidebar thread rows\" with the text \"Choose what sidebar thread cards show, and where.\" and the button \"Customize\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-53", "SP-AP-54"]
+  },
+  {
+    "id": "TH-40.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicks \"Customize\" in the row \"Sidebar thread rows\". A dialog opens with the title \"Sidebar thread rows\" and the text \"Choose what each thread row shows, and where.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-54", "SP-AP-71", "SP-AP-72"]
+  },
+  {
+    "id": "TH-40.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person types \"terminals\" in the search field of Settings. The results show \"Sidebar thread rows\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-53"]
+  },
+  {
+    "id": "TH-40.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with the default layout. The lane \"Top\" has the chips \"Project icon\", \"Project name\", a spacer and \"Time and status\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-82"]
+  },
+  {
+    "id": "TH-40.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with the default layout. The lane \"Middle\" has only the chip \"Thread title\", with the text \"One line\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-82", "SP-AP-91"]
+  },
+  {
+    "id": "TH-40.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with the default layout. The lane \"Bottom\" has the chips \"Branch and worktree\" with the text \"Icon and name\", a spacer, \"Running terminals\", \"Running subagents\", \"Pull request\", \"Linked issues\" and \"Harness\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-403"]
+  },
+  {
+    "id": "TH-40.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with the default layout. The radio card \"Fit each thread\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-82", "SP-AP-118"]
+  },
+  {
+    "id": "TH-40.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and a chat thread works on the branch \"fix/reconnect\". The card of the thread in the sidebar shows \"fix/reconnect\" on its third line, with the Harness icon at the right.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-403", "LP-49", "LP-58", "LP-163"]
+  },
+  {
+    "id": "TH-40.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and the Run of the Workflow \"Nightly triage\" for the Work item #398 has a thread. The card of that thread in the sidebar shows a flash icon and \"Nightly triage · #398\" on its third line, and not the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["WR-44", "LP-58"]
+  },
+  {
+    "id": "TH-40.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and a thread has the linked pull request #12. The card of the thread in the sidebar shows a pull request icon and \"#12\" on its third line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-80"]
+  },
+  {
+    "id": "TH-40.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and a thread has the linked issue #7. The card of the thread in the sidebar shows an issue icon and \"#7\" on its third line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-80"]
+  },
+  {
+    "id": "TH-40.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and one terminal of a thread runs a process. The card of the thread in the sidebar shows a terminal icon and \"1\" on its third line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-80"]
+  },
+  {
+    "id": "TH-40.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and a thread has two Subagents that run. The card of the thread in the sidebar shows a robot icon and \"2\" on its third line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-80"]
+  },
+  {
+    "id": "TH-40.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout is the default layout, and a thread has no pull request, no issue, no terminal process and no Subagent. The card of the thread in the sidebar shows none of their four icons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-80"]
+  },
+  {
+    "id": "TH-40.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person moves the chip \"Harness\" to the lane \"Hidden\" and closes Settings. The cards in the sidebar show no Harness icon.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-AP-88"]
+  },
+  {
+    "id": "TH-40.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person moves the chip \"Pull request\" to the lane \"Top\" and closes Settings. The card of a thread with the pull request #12 shows \"#12\" on its first line.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172"]
+  },
+  {
+    "id": "TH-40.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person moves the chip \"Project name\" to the lane \"Hidden\". The preview of the dialog at once shows its sample rows with no Project name.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-70", "SP-AP-88"]
+  },
+  {
+    "id": "TH-40.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The lane \"Hidden\" of the dialog \"Sidebar thread rows\" has no chip. The lane shows \"Drop an item here to hide it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-89"]
+  },
+  {
+    "id": "TH-40.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person looks at the lanes \"Top\", \"Middle\", \"Bottom\" and \"Hidden\". No lane has a chip \"Environment\", and the dialog has no button \"One environment\" and no button \"Multiple environments\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-191", "LP-169", "LP-163"]
+  },
+  {
+    "id": "TH-40.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the dialog \"Sidebar thread rows\". The preview shows four sample thread rows, and the first one has the title \"Fix the flaky reconnect test and tighten the retry backoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-77"]
+  },
+  {
+    "id": "TH-40.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person clicks \"Randomize\". The preview shows different sample threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-75", "SP-AP-172", "AS-405"]
+  },
+  {
+    "id": "TH-40.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and no sample row of the preview is selected. The person clicks the first sample row. The first sample row shows as selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-78"]
+  },
+  {
+    "id": "TH-40.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the first sample row of the preview is selected. The person clicks the first sample row. No sample row shows as selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-78"]
+  },
+  {
+    "id": "TH-40.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the first sample row of the preview is selected. The person clicks the second sample row. Only the second sample row shows as selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-78"]
+  },
+  {
+    "id": "TH-40.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with \"Fit each thread\" selected. The sample row \"Rename the settings sections\", which has no fact for the lane \"Bottom\", is lower than a sample row with a pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-79", "SP-AP-118"]
+  },
+  {
+    "id": "TH-40.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person clicks the radio card \"Same height\". Each sample row of the preview has the same height, and an empty line stays in the row \"Rename the settings sections\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-79", "SP-AP-119"]
+  }
+]

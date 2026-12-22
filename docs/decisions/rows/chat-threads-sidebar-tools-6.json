@@ -1,0 +1,406 @@
+[
+  {
+    "id": "TH-40.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pointer goes to the chip \"Pull request\" of the dialog. A tooltip above the chip shows \"Pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-102"]
+  },
+  {
+    "id": "TH-40.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pointer goes to a spacer chip of the dialog. No tooltip shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-102", "SP-AP-101"]
+  },
+  {
+    "id": "TH-40.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The chip \"Time and status\" is in the lane \"Top\", and a thread works. The card of the thread in the sidebar shows \"Working\" in the place of its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-116", "SP-AP-100"]
+  },
+  {
+    "id": "TH-40.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Time and status\" to the lane \"Hidden\", and a thread works. In the open shelf \"Working\", the card of the thread shows \"Working\" at the end of its first line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-116", "SP-AP-175"]
+  },
+  {
+    "id": "TH-40.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Time and status\" to the lane \"Hidden\", and a thread is idle and read. The card of the thread in the sidebar shows no time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-116", "SP-AP-175"]
+  },
+  {
+    "id": "TH-40.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Harness\" from the lane \"Bottom\" to the lane \"Hidden\", and the sidebar groups the threads by Project with \"Two-line rows\" on. The second line of each row shows no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-404", "LP-51"]
+  },
+  {
+    "id": "TH-40.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Pull request\" to the lane \"Middle\", and the sidebar groups the threads by Project with \"Two-line rows\" off. The row of a thread with a pull request shows only its title and its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-404", "LP-50"]
+  },
+  {
+    "id": "TH-40.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with the default layout. The button \"Reset\" in the footer is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-121"]
+  },
+  {
+    "id": "TH-40.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the chip \"Harness\" is in the lane \"Hidden\". The person clicks \"Reset\" in the footer. The lanes have the chips of the default layout, and the dialog stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-121"]
+  },
+  {
+    "id": "TH-40.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open with a layout that is not the default. The preview panel is 296 px wide and the first sample row is selected. The person clicks \"Reset\", and the preview keeps the width of 296 px and the selected row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-121"]
+  },
+  {
+    "id": "TH-40.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The settings file of the machine has no layout of the thread rows. The row \"Sidebar thread rows\" of the Appearance page shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-55", "AS-406"]
+  },
+  {
+    "id": "TH-40.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved a chip in the dialog \"Sidebar thread rows\" and closed it. The row \"Sidebar thread rows\" shows a reset button with the tooltip \"Reset to default\" after its title.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-55", "AS-406"]
+  },
+  {
+    "id": "TH-40.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Sidebar thread rows\" shows its reset button. The person clicks it. The dialog \"Sidebar thread rows\" then opens with the default layout.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-55"]
+  },
+  {
+    "id": "TH-40.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved a chip in the dialog \"Sidebar thread rows\", and moved it back to its first place. The row \"Sidebar thread rows\" shows the reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["AS-406", "SP-AP-236", "SP-GE-45"]
+  },
+  {
+    "id": "TH-40.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person moved the chip \"Harness\" to the lane \"Hidden\". The person clicks the close button at the top corner. The dialog closes, and the cards in the sidebar show no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-73"]
+  },
+  {
+    "id": "TH-40.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person moved the chip \"Harness\" to the lane \"Hidden\". The person presses Escape. The dialog closes, and the cards in the sidebar show no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-73"]
+  },
+  {
+    "id": "TH-40.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person moved the chip \"Harness\" to the lane \"Hidden\". The person clicks outside the dialog. The dialog closes, and the cards in the sidebar show no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-73"]
+  },
+  {
+    "id": "TH-40.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person moved the chip \"Harness\" to the lane \"Hidden\". The person clicks \"Done\". The dialog closes, and the cards in the sidebar show no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-122"]
+  },
+  {
+    "id": "TH-40.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person moved the chip \"Harness\" to the lane \"Hidden\". The person clicks \"Done\" and then \"Customize\". The lane \"Hidden\" has the chip \"Harness\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-235"]
+  },
+  {
+    "id": "TH-40.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, the preview panel is 296 px wide, and a sample row is selected. The person clicks \"Done\" and then \"Customize\". The preview panel is 256 px wide, and no sample row is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-235", "SP-AP-81"]
+  },
+  {
+    "id": "TH-40.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open, and the person clicked \"Randomize\". The person clicks \"Done\" and then \"Customize\". The preview shows the four sample threads of the start.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-235"]
+  },
+  {
+    "id": "TH-40.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Harness\" to the lane \"Hidden\" in the dialog \"Sidebar thread rows\". The file `settings.jsonc` of the Data folder has the layout.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-Q106", "SP-AP-172", "SP-AP-236", "SET-02"]
+  },
+  {
+    "id": "TH-40.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person moved the chip \"Harness\" to the lane \"Hidden\", and starts the app again on the same Data folder. The cards in the sidebar show no Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-172", "SP-Q106"]
+  },
+  {
+    "id": "TH-40.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the person opens the Appearance page and clicks \"Customize\". The dialog \"Sidebar thread rows\" does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-182", "SP-FR-116", "AS-405"]
+  },
+  {
+    "id": "TH-40.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the pointer goes to the button \"Customize\". A tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-182", "SP-FR-116", "SP-FR-172"]
+  },
+  {
+    "id": "TH-40.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know. The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-176", "SP-AP-182", "SP-AP-236", "SP-FR-132", "SP-FR-146", "AS-407"]
+  },
+  {
+    "id": "TH-40.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" two times. The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-176", "AS-407"]
+  },
+  {
+    "id": "TH-40.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has no \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-176", "AS-407"]
+  },
+  {
+    "id": "TH-40.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has \"Thread title\" in the lane \"Hidden\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-176", "AS-407"]
+  },
+  {
+    "id": "TH-40.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" with the form of \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-176", "AS-407"]
+  },
+  {
+    "id": "TH-40.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know, and \"Harness\" in the lane \"Hidden\". The cards in the sidebar show the default layout, with the Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-FR-132", "SP-FR-268", "AS-407"]
+  },
+  {
+    "id": "TH-40.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the cards of the threads A and B. The pointer goes to the card A, and then to the card B. The card that shows beside B has the title of B.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["LP-170", "LP-G4"]
+  },
+  {
+    "id": "TH-42.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork of the thread \"Plan the parser\", and the thread details card is open. The section \"Lineage\" of the card has a row \"Plan the parser\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork of the thread \"Plan the parser\", and the thread details card is open. The person clicks \"Plan the parser\" in the section \"Lineage\". The chat column shows the thread \"Plan the parser\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has two forks, and the thread details card is open. The section \"Lineage\" of the card has one row with the title of each fork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  },
+  {
+    "id": "TH-42.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has a fork, and the thread details card is open. The person clicks the row of the fork in the section \"Lineage\". The chat column shows the fork.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
+    ],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-294"]
+  }
+]

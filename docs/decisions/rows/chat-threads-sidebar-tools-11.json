@@ -1,0 +1,305 @@
+[
+  {
+    "id": "TH-47.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on the worktree branch \"fix/reconnect\" has a fork. The person selects \"Worktree\" in the View menu. The folder \"fix/reconnect\" has the row of the thread and the row of the fork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39"]
+  },
+  {
+    "id": "TH-47.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two chat threads work in the worktree folder of the branch \"fix/reconnect\". The person selects \"Worktree\" in the View menu. The folder \"fix/reconnect\" has the rows of the two threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39", "GC-03"]
+  },
+  {
+    "id": "TH-47.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run worked on the branch \"fix/reconnect\" and has a thread. The person selects \"Worktree\" in the View menu. The folder \"fix/reconnect\" has the row of the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39", "GC-03", "WR-D8", "LP-Q2", "WR-30"]
+  },
+  {
+    "id": "TH-47.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has a thread with no Project. The person selects \"Worktree\" in the View menu. The thread is in the folder \"main\" below the heading \"No project\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-sections.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-39"]
+  },
+  {
+    "id": "TH-47.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on the worktree branch \"fix/reconnect\" works. The person selects \"Worktree\" in the View menu. The thread is in the folder \"fix/reconnect\", and the list has no shelf \"Working\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-46"]
+  },
+  {
+    "id": "TH-47.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has a snoozed thread and a settled thread. The person selects \"Worktree\" in the View menu. The shelves \"Snoozed\" and \"Settled\" are below the folders.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts"
+    ],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-46"]
+  },
+  {
+    "id": "TH-47.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no snoozed thread and no settled thread. The person selects \"Worktree\" in the View menu. The list has no shelf \"Snoozed\" and no shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-162", "LP-D5"]
+  },
+  {
+    "id": "TH-47.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has only settled threads. The person selects \"Worktree\" in the View menu. The list has no heading \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-D5"]
+  },
+  {
+    "id": "TH-47.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the folder \"fix/reconnect\" has one thread. The person clicks \"Settle\" of its row. The list has no folder \"fix/reconnect\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-D5"]
+  },
+  {
+    "id": "TH-47.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has a thread on the worktree branch \"fix/reconnect\". The person selects \"Worktree\" in the View menu. The folder \"fix/reconnect\" is open and shows its rows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-40"]
+  },
+  {
+    "id": "TH-47.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the folder \"fix/reconnect\" is open with two threads. The person clicks its header. The rows of the folder do not show, and the header shows the count 2.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-40", "LP-41"]
+  },
+  {
+    "id": "TH-47.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the folder \"fix/reconnect\" is closed. The person clicks its header. The rows of the folder show, and the header shows no count and no dot.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-41"]
+  },
+  {
+    "id": "TH-47.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that waits for an approval and a thread that failed. The header shows a dot in the warning colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-41"]
+  },
+  {
+    "id": "TH-47.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that failed and a thread with a reply that the person did not read. The header shows a dot in the destructive colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-41"]
+  },
+  {
+    "id": "TH-47.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread with a reply that the person did not read and a thread that works. The header shows a dot in the success colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-41"]
+  },
+  {
+    "id": "TH-47.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that works and an idle thread that the person read. The header shows a dot in the info colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-41"]
+  },
+  {
+    "id": "TH-47.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the folder \"fix/reconnect\" is closed. The pointer goes to its header. The header shows a button \"New thread on fix/reconnect\", and no count.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-42"]
+  },
+  {
+    "id": "TH-47.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the pointer is on the header of the folder \"fix/reconnect\" of the Project \"cogwork\". The person clicks \"New thread on fix/reconnect\". The home screen shows with \"cogwork\" as the Project and \"fix/reconnect\" as the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-42", "AS-413"]
+  },
+  {
+    "id": "TH-47.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the pointer is on the header of the folder \"main\" of the Project \"cogwork\". The person clicks \"New thread on main\". The home screen shows with \"cogwork\" as the Project, in Local mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-42", "AS-413"]
+  },
+  {
+    "id": "TH-47.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the pointer is on the header of the folder \"main\" below the heading \"No project\". The person clicks \"New thread on main\". The home screen shows with no Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-42", "AS-413"]
+  },
+  {
+    "id": "TH-47.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on. The person opens the View menu and looks at \"Two-line rows\". The switch is off, and each row in a folder has one line: the title, then the time or the status.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-17", "LP-43", "LP-50"]
+  },
+  {
+    "id": "TH-47.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on. The person turns on \"Two-line rows\" in the View menu. Each row in a folder has two lines: the title and the status, then the branch and the Harness icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-17", "LP-43", "LP-51"]
+  },
+  {
+    "id": "TH-47.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Status view is on. The person opens the View menu. The switch \"Two-line rows\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-17"]
+  },
+  {
+    "id": "TH-47.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on. The person clicks the filter \"Runs\". The View button is disabled, and the list shows the groups of the Runs with no folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-2", "WR-Q5"]
+  },
+  {
+    "id": "TH-47.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on. The person clicks the filter \"Needs you\". The View button is disabled, and the list has no folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-2", "WR-Q5"]
+  },
+  {
+    "id": "TH-47.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on. The person clicks the filter \"Chats\". The list shows the headings and the folders of the chat threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["WR-30", "WR-32"]
+  },
+  {
+    "id": "TH-47.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the person starts the app again on the same Data folder. The Worktree view is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["SET-07"]
+  }
+]
