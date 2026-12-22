@@ -38,6 +38,7 @@ const threads: Area = {
   assumptionIds: { prefix: "AS", from: 100, to: 199 },
   reads: [catalog],
   notHere: [],
+  toOthers: [],
 };
 
 const automation: Area = {
@@ -49,6 +50,7 @@ const automation: Area = {
   assumptionIds: { prefix: "AS", from: 200, to: 299 },
   reads: [],
   notHere: [],
+  toOthers: [],
 };
 
 const textRead = (ofRows: ReadonlyArray<Row>) => textReadOf(completeEvidence(ofRows).index)(renameFeature);
@@ -218,6 +220,39 @@ describe("the link stage of an area", () => {
         "link",
       ),
     ).toEqual([]);
+  });
+});
+
+describe("a row that an area gives to a feature of a different area", () => {
+  const forTheRuns: Row = { ...nameDecision, id: id("WR-12"), words: "A Run keeps the name of its thread." };
+  const toOthers = [{ row: forTheRuns.id, feature: id("AU-03") }];
+  const unlisted = [...areaRows, forTheRuns];
+  const automationCheck = (areaEvidence: AreaEvidence) =>
+    messagesOf(areaCheckOf(areaEvidence)(automation, "link"));
+
+  it("is the work of that area, until its feature lists the row", () => {
+    const given = evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id], toOthers }));
+    const listed = unlisted.map((row) =>
+      row.id === "AU-03" && row.kind === "feature" ? { ...row, bears: [forTheRuns.id] } : row,
+    );
+
+    expect(check(evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id] })), "write")).toEqual([
+      "spec WR-12",
+      "unlisted WR-12",
+    ]);
+    expect(check(given, "write")).toEqual([]);
+    expect(automationCheck(given)).toEqual([
+      "WR-12: threads says that it bears on AU-03, and AU-03 does not list it",
+    ]);
+    expect(automationCheck(evidenceOf(listed, withThreads({ toOthers })))).toEqual([]);
+  });
+
+  it("names a feature of a different area", () => {
+    const toItself = [{ row: forTheRuns.id, feature: id("TH-27") }];
+
+    expect(plan(evidenceOf(unlisted, withThreads({ rows: [forTheRuns.id], toOthers: toItself })))).toEqual([
+      "threads: gives WR-12 to TH-27, and that is not a feature of a different area",
+    ]);
   });
 });
 

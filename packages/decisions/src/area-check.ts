@@ -32,9 +32,11 @@ const scopeOf = (index: RowIndex, area: Area) => {
   const lines = new Set<string>(area.features.flatMap((id) => index.linesOf(id).map((line) => line.id)));
   const listed = new Set<string>(featuresOf(index, area).flatMap(({ bears }) => bears));
   const owned = new Set<string>(area.rows);
+  const handedOver = new Set<string>(area.toOthers.map(({ row }) => row));
   const isNew = isInRange(area.assumptionIds);
   const specFile = new RegExp(`^${specFolders[area.spec]}/${area.slug}(-\\d+)?\\.md$`);
-  const isOwnedAndUnlisted = (subject: string) => owned.has(subject) && index.listedBy(subject).length === 0;
+  const isOwnedAndUnlisted = (subject: string) =>
+    owned.has(subject) && !handedOver.has(subject) && index.listedBy(subject).length === 0;
   const has = (subject: string) =>
     features.has(subject) ||
     lines.has(subject) ||
@@ -80,7 +82,20 @@ const linkFindings = (
       .toArray();
   };
   const byName = featuresOf(index, area).flatMap(namersOf);
-  return [...fromSources, ...byName];
+  const isLeftToThisArea = ({ row, feature }: Area["toOthers"][number]) =>
+    area.features.includes(feature) &&
+    !isNotHere.has(row) &&
+    !index.listedBy(row).some((listing) => listing.id === feature);
+  const fromOthers = areas.flatMap(({ slug, toOthers }) =>
+    toOthers
+      .values()
+      .filter(isLeftToThisArea)
+      .map(({ row, feature }) =>
+        finding("area-row", row, `${slug} says that it bears on ${feature}, and ${feature} does not list it`),
+      )
+      .toArray(),
+  );
+  return [...fromSources, ...byName, ...fromOthers];
 };
 
 const isShownInAScenario = (row: Row) =>
