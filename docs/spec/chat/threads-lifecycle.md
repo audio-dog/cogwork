@@ -90,11 +90,3 @@ These features of the subject have a different answer than In.
 
 <!-- decisions:out-of-scope TH-20, TH-22 -->
 <!-- decisions:end -->
-
-## Rows of the page Threads and of the thread menu that serve a different area
-
-The sources of this area also hold rows that bear on a feature of a different area. They are here until that
-feature lists them.
-
-<!-- decisions:rows LP-75, LP-85, LP-99, SP-TH-104, SP-TH-105, SP-TH-106, SP-TH-108, SP-TH-109, SP-TH-112, SP-TH-113, SP-TH-117, SP-TH-18, SP-TH-29, SP-TH-79, SP-TH-80, SP-TH-81, SP-TH-82, SP-TH-83, SP-TH-84, SP-TH-85, SP-TH-87, SP-TH-90, SP-TH-96, SP-TH-97, SP-TH-131, SP-TH-133, SP-TH-134, SP-TH-135, SP-TH-138 -->
-<!-- decisions:end -->
