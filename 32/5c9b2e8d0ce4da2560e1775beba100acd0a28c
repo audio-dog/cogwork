@@ -1,0 +1,79 @@
+packages/decisions/src/area-plan.ts
+  s_c8d82926218d7d::t_b7b3fd271d4938 4-5,33-39,41-45,80-89,91-96,116
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 13-15
+  s_c8d82926218d7d::t_0fb747a9f9aff7 1-3,6-12,16-32,40,46-79,97-115,117-121
+  s_c8d82926218d7d::t_93762856bcf919 90
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_ab5007b0fbe788 1-100
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_0fb747a9f9aff7 26-28,33-34
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 29-32
+packages/decisions/stages/fix.md
+  s_c8d82926218d7d::t_804d483c56ef5e 1-15,17-33,35-42
+  s_c8d82926218d7d::t_c963a51af502cb 16
+  s_c8d82926218d7d::t_383ead10b28587 34
+packages/decisions/stages/enumerate.md
+  s_c8d82926218d7d::t_ab5007b0fbe788 1-84
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_3046da92c71df8 86-89,92-95,159
+  s_c8d82926218d7d::t_93762856bcf919 140
+  s_c8d82926218d7d::t_b7b3fd271d4938 57-62,203,227
+  s_c8d82926218d7d::t_f5ecae848dac0f 3-50,52-56,63-82,90-91,96-126,131-139,141-151,162-163,194-195,202,204-205,210-226,228-231
+  s_c8d82926218d7d::t_c963a51af502cb 2,153-155,164-193,196-201
+  s_c8d82926218d7d::t_383ead10b28587 1,152,156-158,160-161
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 51,83-85,127-130,206-209
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_0936812a1aeac3 54-107,118-155,157-160,162,164,166,168-172,174-176,178,180,182-185,187-191,193-194,196,200-201,208-209,211-212
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_fd2a10df4525af 33,93-95,98-101,113,120,151-155,184-187,200-203,205-206,225-227,234-236,261-262,267-269,273-280,287-288,308-313
+  s_c8d82926218d7d::t_de49a81295f2bc 3
+  s_c8d82926218d7d::t_b7b3fd271d4938 50-55,57-58,139,260,286,331
+  s_c8d82926218d7d::t_c2b9e7f567a54e 1-2,4-32,34-45,48-49,56,59-86,102-112,114-119,121-138,140-150,156-183,188-199,204,207-224,228-233,237-259,263,265-266,270-272,281-285,289-307,328-330,332-337
+  s_c8d82926218d7d::t_17152a608cd7a6 46-47,264
+  s_c8d82926218d7d::t_383ead10b28587 87-92,96-97,314-327
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_c963a51af502cb 58-60
+  s_c8d82926218d7d::t_62c70847fd3112 1-57,61-147
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_383ead10b28587 46-47,61
+  s_c8d82926218d7d::t_804d483c56ef5e 1-45,48-60,62-75
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 7,17-19,28-30,80-124
+  s_c8d82926218d7d::t_6d6a1a45c9ebdf 125
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 1,12-13,15-16,20,26,128-144,157-167,169-170,172-182,207-223
+  s_c8d82926218d7d::t_b7b3fd271d4938 8-9,35-41,96,119,145,168,171
+  s_c8d82926218d7d::t_c963a51af502cb 11,30-34,146-156
+  s_c8d82926218d7d::t_8ce7ee1c9dd174 224
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_c963a51af502cb 57-58
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 116
+  s_c8d82926218d7d::t_a9a4b74dd7b0e0 1-56,59-107,113-115,117-121,134-137,139-141
+  s_c8d82926218d7d::t_b7b3fd271d4938 108-112,122
+  s_c8d82926218d7d::t_f5ecae848dac0f 123-133,138
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_c4e48451925fb1 181-182,184-187,196,198-203,205,283-284,287,305
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_0936812a1aeac3 47-48,57,103-104,117-161,276-277,285-286
+packages/decisions/src/main.ts
+  s_c8d82926218d7d::t_92a3e2cc8a5af3 8,11-16
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_804d483c56ef5e 1-26,28-37
+  s_c8d82926218d7d::t_383ead10b28587 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "325c9b2e8d0ce4da2560e1775beba100acd0a28c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
