@@ -10,7 +10,8 @@ const IdRange = Schema.Struct({
 });
 export type IdRange = typeof IdRange.Type;
 
-const Slug = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
+// A slug that ends with a number would take the second spec file of a different area: `threads-2.md`.
+const Slug = Schema.String.check(Schema.isPattern(/^[a-z](?:[a-z0-9-]*[a-z])?$/));
 
 export const Area = Schema.Struct({
   slug: Slug,
@@ -75,8 +76,9 @@ export const AuditFile = Schema.fromJsonString(Schema.Array(Audit));
 export const isInRange =
   ({ prefix, from, to }: IdRange) =>
   (id: string) => {
-    const number = id.startsWith(`${prefix}-`) ? Number(id.slice(prefix.length + 1)) : Number.NaN;
-    return Number.isInteger(number) && number >= from && number <= to;
+    const digits = id.startsWith(`${prefix}-`) ? id.slice(prefix.length + 1) : "";
+    const number = /^[1-9]\d*$/.test(digits) ? Number(digits) : Number.NaN;
+    return number >= from && number <= to;
   };
 
 export const isNewRowOf = (area: Area) => {
@@ -93,14 +95,14 @@ interface RootFiles {
   readonly files: ReadonlyArray<string>;
 }
 
-const escaped = (text: string) => text.replaceAll(/[.+?^${}()|[\]\\]/g, String.raw`\$&`);
+const escaped = (text: string) => text.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 const patternOf = (glob: string) =>
   new RegExp(
-    `^${glob
-      .split("**")
-      .map((part) => part.split("*").map(escaped).join("[^/]*"))
-      .join(".*")}$`,
+    `^${escaped(glob)
+      .replaceAll(String.raw`\*\*/`, "(?:.*/)?")
+      .replaceAll(String.raw`\*\*`, ".*")
+      .replaceAll(String.raw`\*`, "[^/]*")}$`,
   );
 
 const matcherOf = (globs: ReadonlyArray<string>) => {
@@ -123,13 +125,18 @@ export const sourceFilesOf = (roots: ReadonlyArray<RootFiles>, rows: ReadonlyArr
     ({ file }) => file,
   );
   const checkedOut = roots.flatMap(filesToRead);
-  const known = new Set([...checkedOut, ...rowsByFile.keys()]);
+  const withNoCheckout = new Set(
+    roots.flatMap(({ root }) => (root.checkout === undefined ? [root.name] : [])),
+  );
+  const hasNoCheckout = (file: string) => withNoCheckout.has(file.slice(0, file.indexOf(":")));
+  const known = new Set([...checkedOut, ...rowsByFile.keys().filter(hasNoCheckout)]);
   const matching = (glob: string) => {
-    if (!glob.includes("*")) return known.has(glob) ? [glob] : [];
-    return [...known].filter(matcherOf([glob]));
+    if (glob.includes("*")) return [...known].filter(matcherOf([glob]));
+    return known.has(glob) || hasNoCheckout(glob) ? [glob] : [];
   };
   return {
     checkedOut,
+    fileOf,
     rowsFrom: (file: string) => (rowsByFile.get(file) ?? []).map(({ row }) => row),
     matching,
     matchingAll: (globs: ReadonlyArray<string>) => new Set(globs.flatMap(matching)),

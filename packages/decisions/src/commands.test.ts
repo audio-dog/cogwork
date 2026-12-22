@@ -9,11 +9,12 @@ import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 
-import { print, report } from "./commands.ts";
+import { AreaFile } from "./area.ts";
+import { area, print, report } from "./commands.ts";
 import { GitHub } from "./github.ts";
 import { chatSpecPath, chatSpecTemplate, rows, workflowsSpecTemplate } from "./report-fixtures.ts";
 import type { Ticket } from "./report.ts";
-import { RowFile } from "./row.ts";
+import { RowFile, RowId } from "./row.ts";
 
 interface FakeGitHub {
   readonly tickets: ReadonlyArray<Ticket>;
@@ -60,12 +61,15 @@ const testLayer = Layer.provideMerge(
 
 const rowFilePath = "docs/decisions/rows/threads.json";
 
-const makeCheckout = Effect.fn("makeCheckout")(function* (rowFile: string) {
+const areaFilePath = "docs/decisions/areas/threads.json";
+
+const makeCheckout = Effect.fn("makeCheckout")(function* (rowFile: string, areaFile = "[]") {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = yield* fs.makeTempDirectoryScoped({ prefix: "cogwork-decisions-" });
   const files = [
     { file: rowFilePath, text: rowFile },
+    { file: areaFilePath, text: areaFile },
     { file: chatSpecPath, text: chatSpecTemplate },
     { file: "docs/spec/workflows/automation.md", text: workflowsSpecTemplate },
   ];
@@ -82,6 +86,22 @@ const makeCheckout = Effect.fn("makeCheckout")(function* (rowFile: string) {
 });
 
 const encodeRowFile = Schema.encodeEffect(RowFile);
+
+const encodeAreaFile = Schema.encodeEffect(AreaFile);
+
+const threads = {
+  slug: "threads",
+  spec: "chat" as const,
+  about: "The thread list.",
+  features: [RowId.make("TH-27"), RowId.make("TH-30")],
+  rows: [],
+  referenceIds: { prefix: "RF-TH", from: 1, to: 99 },
+  assumptionIds: { prefix: "AS", from: 100, to: 199 },
+  reads: [],
+  noRow: [],
+  notHere: [],
+  handoffs: [],
+};
 
 const chatScope = { spec: Option.some("chat" as const), pullRequest: Option.none<number>() };
 
@@ -112,6 +132,32 @@ describe("the commands", () => {
       assert.strictEqual(yield* read(chatSpecPath), printed);
       assert.deepStrictEqual(written, [10]);
       assert.include(tickets.find(({ number }) => number === 10)?.body, "**CM-12** (decision");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("area passes the stage that the area completed, and fails on the next stage", () =>
+    Effect.gen(function* () {
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows), yield* encodeAreaFile([threads]));
+
+      yield* area(root, "threads", "write");
+      const unread = yield* Effect.flip(area(root, "threads", "audit"));
+      const unknown = yield* Effect.flip(area(root, "thread", "write"));
+
+      assert.strictEqual(unread._tag, "GapsFound");
+      assert.strictEqual(unknown._tag, "DecisionsError");
+    }).pipe(Effect.provide(testLayer)),
+  );
+
+  it.effect("area names the area file that has a key that the schema does not have", () =>
+    Effect.gen(function* () {
+      const areaFile = yield* encodeAreaFile([threads]);
+      const withAKey = areaFile.replace('"slug"', '"owner":"nobody","slug"');
+      const { root } = yield* makeCheckout(yield* encodeRowFile(rows), withAKey);
+
+      const error = yield* Effect.flip(area(root, "threads", "write"));
+
+      assert.strictEqual(error._tag, "DecisionsError");
+      assert.include(error.message, areaFilePath);
     }).pipe(Effect.provide(testLayer)),
   );
 

@@ -13,10 +13,12 @@ const areaOf = (id: string) => id.slice(0, id.indexOf("-"));
 export const specOfFeature = (feature: Feature): SpecName =>
   areaOf(feature.id) === "AU" ? "workflows" : "chat";
 
+const hasAProofOutsideAScenario = (row: Row) => !["scenario", "none"].includes(proofKindOf(row));
+
 export const citedOutsideAScenario = (rows: ReadonlyArray<Row>) =>
   rows
     .filter(Row.guards.assumption)
-    .flatMap((assumption) => (proofKindOf(assumption) === "scenario" ? [] : (assumption.cites ?? [])));
+    .flatMap((assumption) => (hasAProofOutsideAScenario(assumption) ? (assumption.cites ?? []) : []));
 
 export const indexRows = (rows: ReadonlyArray<Row>) => {
   const byId = new Map<string, Row>(rows.map((row) => [row.id, row]));

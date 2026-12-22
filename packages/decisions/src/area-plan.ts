@@ -1,3 +1,4 @@
+import type { AreaEvidence } from "./area-check.ts";
 import { type Area, type IdRange, isNewRowIn, type SourceFiles } from "./area.ts";
 import { finding } from "./finding.ts";
 import { type Evidence, isUnlistedIn } from "./report.ts";
@@ -54,6 +55,11 @@ const overlap = (first: IdRange, second: IdRange) =>
 
 const rangeText = ({ prefix, from, to }: IdRange) => `${prefix}-${from} to ${prefix}-${to}`;
 
+const emptyRanges = (areas: ReadonlyArray<Area>) =>
+  rangesOf(areas).flatMap(({ slug, range }) =>
+    range.from > range.to ? [planFinding(slug, `its IDs ${rangeText(range)} are an empty range`)] : [],
+  );
+
 const sharedRanges = (areas: ReadonlyArray<Area>) =>
   rangesOf(areas).flatMap((first, position, ranges) =>
     ranges
@@ -89,7 +95,24 @@ const unknownRows = ({ index }: Evidence, area: Area) =>
     index.byId.has(id) ? [] : [planFinding(area.slug, `names ${id}, and no row has this ID`)],
   );
 
-export const planFindings = (evidence: Evidence, areas: ReadonlyArray<Area>, files: SourceFiles) => {
+const handoffsToNoFeature = ({ index }: Evidence, area: Area) =>
+  rowsOf(
+    index,
+    area.handoffs.map(({ to }) => to),
+  ).flatMap((row) =>
+    Row.guards.feature(row)
+      ? []
+      : [planFinding(area.slug, `hands a row to ${row.id}, and that row is a ${row.kind}`)],
+  );
+
+const auditsOfNoArea = (areas: ReadonlyArray<Area>, audits: AreaEvidence["audits"]) => {
+  const slugs = new Set(areas.map(({ slug }) => slug));
+  return [...new Set(audits.map(({ area }) => area))].flatMap((slug) =>
+    slugs.has(slug) ? [] : [planFinding(slug, "an audit record names this area, and no area has this slug")],
+  );
+};
+
+export const planFindings = ({ evidence, areas, audits, files }: AreaEvidence) => {
   const featureOwners = ownersBy(areas, ({ features }) => features);
   const rowOwners = ownersBy(areas, ({ rows }) => rows);
   const readers = ownersBy(areas, ({ reads }) => [...files.matchingAll(reads)]);
@@ -102,8 +125,11 @@ export const planFindings = (evidence: Evidence, areas: ReadonlyArray<Area>, fil
     ...areas.flatMap((area) => [
       ...wrongFeatures(evidence, area),
       ...unknownRows(evidence, area),
+      ...handoffsToNoFeature(evidence, area),
       ...emptyReads(files, area),
     ]),
+    ...auditsOfNoArea(areas, audits),
+    ...emptyRanges(areas),
     ...sharedRanges(areas),
     ...evidence.index.rows
       .filter(Row.guards.feature)

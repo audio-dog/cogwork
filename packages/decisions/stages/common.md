@@ -133,8 +133,8 @@ A line about a row of a list names where the row is: the list, or the shelf, and
 
 Other areas run at the same time, each in its own worktree. You do not see their new rows until the session merges the branches.
 
-- **A file of a closed root has one area that reads it.** If the behaviour of your feature is in a file that is not in your `reads`, read the file, and say so in your report. Do not write a row from it when it is in the `reads` of a different area: write a handoff.
-- **A handoff.** You found a behaviour in your files, and it belongs to a feature of a different area. Write the reference row with your ID, and add `{ "row": "<ID>", "to": "<feature ID>" }` to `handoffs` of your area record. The area of that feature lists the row and writes the line.
+- **A file of the reference has one area that reads it.** Each reference row of your area has a link to a line of a file of your `reads`. You can read a file of a different area to follow a call. Do not write a row from it: that area writes the row and hands it to your feature. Name each such file in your report.
+- **A handoff.** You found a behaviour in your files, and it belongs to a feature of a different area. Write the reference row with your ID, and add `{ "row": "<ID>", "to": "<feature ID>" }` to `handoffs` of your area record. The area of that feature lists the row and writes the line. The check of your area then asks nothing more for the row.
 - **`notHere`.** A row that existed before this work comes from a file that you read (a catalog, a document), and it bears on no feature of your area. Add `{ "row": "<ID>", "reason": "<one sentence: what the row is about, and why no feature of the area needs it>" }`. Decide for each row: a row of a different prototype that puts a rule on a surface of your features bears on your feature.
 - **`noRow`.** A file that you read holds no behaviour that a person or an agent can see. Add `{ "file": "<root>:<path>", "reason": "<what the file is>" }`.
 

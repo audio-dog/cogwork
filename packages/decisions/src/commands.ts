@@ -33,9 +33,8 @@ import { Result } from "./row.ts";
 // `console.log` does not wait for a pipe. The exit of the process then drops the end of a long report.
 const writeOut = Effect.fn("Decisions.writeOut")(function* (text: string) {
   const stdio = yield* Stdio.Stdio;
-  yield* Stream.run(Stream.make(`${text}\n`), stdio.stdout()).pipe(
-    Effect.mapError((cause) => new DecisionsError({ message: `stdout: ${cause.message}` })),
-  );
+  // A reader that closes the pipe early (`| head`) is not an error of the report.
+  yield* Effect.ignore(Stream.run(Stream.make(`${text}\n`), stdio.stdout()));
 });
 
 const readLocalEvidence = (root: string) =>
@@ -139,7 +138,7 @@ export const area = Effect.fn("Decisions.area")(function* (root: string, slug: s
   if (named === undefined) return yield* new DecisionsError({ message: `No area has the slug ${slug}.` });
   const findings = areaCheckOf(areaEvidence)(named, stage);
   const { index } = areaEvidence.evidence;
-  const textRead = textReadOf(index, areaEvidence.areas);
+  const textRead = textReadOf(index);
   yield* writeOut(
     [
       renderFindings(`The area ${slug}, to the stage ${stage}`, findings),
@@ -156,7 +155,7 @@ const stopText = (stop: ReturnType<typeof stopOf>) =>
 
 export const areas = Effect.fn("Decisions.areas")(function* (root: string) {
   const areaEvidence = yield* readAreaEvidence(root);
-  const plan = planFindings(areaEvidence.evidence, areaEvidence.areas, areaEvidence.files);
+  const plan = planFindings(areaEvidence);
   const check = areaCheckOf(areaEvidence);
   const stops = areaEvidence.areas.map((each) => ({ slug: each.slug, stop: stopOf(check, each) }));
   const width = Math.max(0, ...stops.map(({ slug }) => slug.length));

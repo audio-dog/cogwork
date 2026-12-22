@@ -37,16 +37,20 @@ export const inFeaturesOf = (index: RowIndex, area: Area) =>
 
 const scopeOf = (index: RowIndex, area: Area) => {
   const features = new Set<string>(area.features);
+  const lines = new Set<string>(area.features.flatMap((id) => index.linesOf(id).map((line) => line.id)));
   const listed = new Set<string>(featuresOf(index, area).flatMap(({ bears }) => bears));
   const owned = new Set<string>(area.rows);
+  const handedOff = new Set<string>(area.handoffs.map(({ row }) => row));
   const isNew = isNewRowOf(area);
   const specFile = new RegExp(`^${specFolders[area.spec]}/${area.slug}(-\\d+)?\\.md$`);
+  const isNewAndKept = (subject: string) => isNew(subject) && !handedOff.has(subject);
+  const isOwnedAndUnlisted = (subject: string) => owned.has(subject) && index.listedBy(subject).length === 0;
   const has = (subject: string) =>
     features.has(subject) ||
-    features.has(subject.replace(/\.\d+$/, "")) ||
+    lines.has(subject) ||
     listed.has(subject) ||
-    isNew(subject) ||
-    (owned.has(subject) && index.listedBy(subject).length === 0) ||
+    isNewAndKept(subject) ||
+    isOwnedAndUnlisted(subject) ||
     specFile.test(subject);
   return { has, lists: (id: string) => listed.has(id) };
 };
@@ -84,13 +88,22 @@ const rowFindings = (
       .filter(isLeftOut)
       .map(({ id }) => finding("area-row", id, `comes from ${file}, which ${area.slug} reads`)),
   );
-  const isOwnAndUnlisted = ({ id }: Row) =>
-    isInRange(area.referenceIds)(id) && !scope.lists(id) && !isHandedOff.has(id);
   const ownReferences = index.rows
     .filter(Row.guards["reference-item"])
-    .filter(isOwnAndUnlisted)
+    .filter(({ id }) => isInRange(area.referenceIds)(id));
+  const isUnlisted = ({ id }: Row) => !scope.lists(id) && !isHandedOff.has(id);
+  const read = files.matchingAll(area.reads);
+  const isALineOfAReadFile = (source: string) =>
+    /#L\d+/.test(source) && files.fileOf(source).some((file) => read.has(file));
+  const unlistedReferences = ownReferences
+    .filter(isUnlisted)
     .map(({ id }) =>
       finding("area-row", id, `is a reference row of ${area.slug}, and none of its features lists it`),
+    );
+  const unreadReferences = ownReferences
+    .filter(({ sources }) => !sources.some(isALineOfAReadFile))
+    .map(({ id }) =>
+      finding("area-row", id, `has no source that is a line of a file that ${area.slug} reads`),
     );
   const isHandedHere = ({ row, to }: Area["handoffs"][number]) =>
     area.features.includes(to) &&
@@ -103,7 +116,7 @@ const rowFindings = (
       .map(({ row, to }) => finding("area-row", row, `${slug} hands it to ${to}, and ${to} does not list it`))
       .toArray(),
   );
-  return [...fromReadFiles, ...ownReferences, ...handedHere];
+  return [...fromReadFiles, ...unlistedReferences, ...unreadReferences, ...handedHere];
 };
 
 const isShownInAScenario = (row: Row) =>
@@ -126,6 +139,8 @@ const sentencesIn = (words: string) => words.split(/[.!?]["”]?\s+/).filter((pa
 const describesAText =
   /\b(says that|that says|that names|which says|a text that|with a message that|an error that says)\b/i;
 
+const outsideQuotes = (words: string) => words.replaceAll(/"[^"]*"|“[^”]*”/g, '""');
+
 const formRules: ReadonlyArray<{ readonly breaks: (words: string) => boolean; readonly message: string }> = [
   { breaks: (words) => /\bmust\b/.test(words), message: 'has the word "must"' },
   { breaks: (words) => sentencesIn(words) < 2, message: "has one sentence: a line has a start and a result" },
@@ -143,7 +158,7 @@ const lineFindings = (feature: Feature) => (line: AcceptanceLine) => {
       .filter((id) => !feature.bears.includes(id))
       .map((id) => `cites ${id}, and ${feature.id} does not have it in \`bears\``),
     ...(hasNoSource ? ["its `cites` and its `sources` are empty"] : []),
-    ...formRules.flatMap(({ breaks, message }) => (breaks(line.words) ? [message] : [])),
+    ...formRules.flatMap(({ breaks, message }) => (breaks(outsideQuotes(line.words)) ? [message] : [])),
   ].map((message) => finding("line-form", line.id, message));
 };
 
@@ -153,17 +168,49 @@ const writeFindings = ({ evidence: { index } }: AreaEvidence, area: Area) =>
     ...index.linesOf(feature.id).flatMap(lineFindings(feature)),
   ]);
 
-const textOf = ({ id, words }: Row, ...more: ReadonlyArray<string>) => [id, words, ...more].join("\n");
+const textOf = ({ id, words, sources }: Row, ...more: ReadonlyArray<string>) =>
+  [id, words, ...sources, ...more].join("\n");
 
-export const textReadOf = (index: RowIndex, areas: ReadonlyArray<Area>) => (feature: Feature) => {
-  const isNew = isNewRowIn(areas);
+const listedTextOf = (row: Row) =>
+  Row.guards.assumption(row)
+    ? textOf(row, proofKindOf(row), row.state, ...(row.cites ?? []).toSorted())
+    : textOf(row, proofKindOf(row));
+
+export const textReadOf = (index: RowIndex) => (feature: Feature) => {
   const lines = index.linesOf(feature.id).map((line) => textOf(line, ...line.cites.toSorted()));
-  const written = rowsOf(index, feature.bears).flatMap((row) =>
-    isNew(row.id) ? [textOf(row, proofKindOf(row))] : [],
-  );
-  const text = [...feature.bears.toSorted(), ...lines.toSorted(), ...written.toSorted()].join("\n");
+  const listed = rowsOf(index, feature.bears).map(listedTextOf);
+  const text = [textOf(feature, feature.answer), ...lines.toSorted(), ...listed.toSorted()].join("\n");
   return (Hash.string(text) >>> 0).toString(16).padStart(8, "0");
 };
+
+const countFaults: ReadonlyArray<{ readonly applies: (round: Audit) => boolean; readonly message: string }> =
+  [
+    { applies: ({ listed }) => listed <= 0, message: "lists no behaviour" },
+    { applies: ({ listed, covered }) => covered > listed, message: "covers more behaviours than it lists" },
+    {
+      applies: ({ listed, covered, items }) => items.length < listed - covered,
+      message: "has fewer items than behaviours that are not covered",
+    },
+  ];
+
+const roundFaults = (rounds: ReadonlyArray<Audit>) => [
+  ...Map.groupBy(rounds, ({ round }) => round)
+    .entries()
+    .filter(([, same]) => same.length > 1)
+    .map(([round, same]) => `${same.length} records have the round ${round}`),
+  ...rounds.flatMap((round) =>
+    countFaults.flatMap(({ applies, message }) =>
+      applies(round) ? [`round ${round.round} ${message}`] : [],
+    ),
+  ),
+  ...rounds.flatMap(({ round, items }) =>
+    items.flatMap(({ resolution, words }) =>
+      resolution === undefined
+        ? [`round ${round} has an item with no resolution: ${words.slice(0, 80)}`]
+        : [],
+    ),
+  ),
+];
 
 const auditFindingsOf =
   (rounds: ReadonlyArray<Audit>, textRead: (feature: Feature) => string) => (feature: Feature) => {
@@ -176,13 +223,7 @@ const auditFindingsOf =
     const text = textRead(feature);
     const isStale = fixed === 0 && newest.read !== text;
     return [
-      ...ofFeature.flatMap(({ round, items }) =>
-        items.flatMap(({ resolution, words }) =>
-          resolution === undefined
-            ? [`round ${round} has an item with no resolution: ${words.slice(0, 80)}`]
-            : [],
-        ),
-      ),
+      ...roundFaults(ofFeature),
       ...(fixed === 0
         ? []
         : [`round ${newest.round} had ${fixed} item(s) to fix: a new auditor reads the feature again`]),
@@ -194,13 +235,20 @@ const auditFindingsOf =
     ].map((message) => finding("audit", feature.id, message));
   };
 
-const auditFindings = ({ evidence: { index }, areas, audits }: AreaEvidence, area: Area) =>
-  inFeaturesOf(index, area).flatMap(
-    auditFindingsOf(
-      audits.filter((audit) => audit.area === area.slug),
-      textReadOf(index, areas),
-    ),
-  );
+const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area) => {
+  const rounds = audits.filter((audit) => audit.area === area.slug);
+  const inFeatures = inFeaturesOf(index, area);
+  const audited = new Set<string>(inFeatures.map(({ id }) => id));
+  return [
+    ...inFeatures.flatMap(auditFindingsOf(rounds, textReadOf(index))),
+    ...rounds
+      .values()
+      .filter(({ feature }) => !audited.has(feature))
+      .map(({ feature, round }) =>
+        finding("audit", feature, `round ${round} reads it, and it is not an In feature of ${area.slug}`),
+      ),
+  ];
+};
 
 export const areaCheckOf = (areaEvidence: AreaEvidence) => {
   const { evidence } = areaEvidence;
