@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "threads-sidebar-tools",
+    "spec": "chat",
+    "about": "the timeline minimap, the Tool with which the agent changes threads, send then next thread, the sidebar search, the Project filter, the editor for a thread row, lineage, confirmations, snooze choices and title instructions, the Worktree view",
+    "features": [
+      "TH-32",
+      "TH-34a",
+      "TH-36",
+      "TH-38",
+      "TH-39",
+      "TH-40",
+      "TH-42",
+      "TH-44",
+      "TH-46",
+      "TH-47",
+      "TH-30",
+      "TH-31",
+      "TH-33",
+      "TH-34",
+      "TH-35",
+      "TH-41",
+      "TH-43",
+      "TH-45"
+    ],
+    "rows": [
+      "LP-162",
+      "LP-163",
+      "LP-164",
+      "LP-165",
+      "LP-166",
+      "LP-167",
+      "LP-168",
+      "LP-169",
+      "LP-170",
+      "LP-171"
+    ],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 401,
+      "to": 499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-window-and-sidebar.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-116-to-sp-ap-122.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-70-to-sp-ap-79.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-80-to-sp-ap-95.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-sidebar-rows-sp-ap-96-to-sp-ap-115.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-37-to-sp-th-46.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-snooze-sp-th-47-to-sp-th-57.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7745841168",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7786209624",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7784808408"
+    ],
+    "notHere": []
+  }
+]
