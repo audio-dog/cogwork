@@ -1,0 +1,37 @@
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_fb12873f2e6e7a 25
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_fb12873f2e6e7a 41,53,226-256
+  s_c8d82926218d7d::t_57a79f2a6f1950 257-258
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_fb12873f2e6e7a 35,38-39,85-98
+packages/decisions/src/area-plan.ts
+  s_c8d82926218d7d::t_fb12873f2e6e7a 76-81,85-94
+  s_c8d82926218d7d::t_82862a91940bf3 95,124
+packages/decisions/src/commands.test.ts
+  s_c8d82926218d7d::t_fb12873f2e6e7a 101
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_53201b79c65a00 139,152-154
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_29af261592fe1a 22,28,120,124-125
+packages/decisions/stages/join.md
+  s_c8d82926218d7d::t_5641e7eb72e140 9
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_494c636e4367e3 14,83,100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1702de4330e6a98fe5cf43cb0491c408869d931",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
