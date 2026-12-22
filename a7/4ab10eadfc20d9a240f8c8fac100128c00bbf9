@@ -1,0 +1,224 @@
+docs/decisions/rows/chat-threads-panel-reference-14.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 23,171
+docs/decisions/rows/chat-threads-lifecycle-12.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 33,44,58,124,304,315,326
+docs/decisions/rows/chat-threads-start-reference-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 25,59,64-65
+docs/decisions/rows/chat-threads-start-13.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 335
+docs/decisions/rows/chat-threads-lifecycle-assumptions-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 109-122
+docs/decisions/rows/chat-threads-start-reference-3.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 272
+docs/decisions/rows/chat-threads-lifecycle-reference-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 51,114,196-197
+docs/decisions/rows/chat-threads-sidebar-tools-reference-9.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 53,58-60,71,86,101,106-109,120,124-125,136,152,158-159
+docs/decisions/rows/chat-threads-sidebar-tools-10.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 132,198
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 18
+docs/decisions/rows/chat-threads-sidebar-tools-14.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 391,402,413,424,435,446
+docs/decisions/rows/chat-threads-panel-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 187,198,209,220,231
+docs/decisions/rows/chat-threads-start-reference-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 7,173,264
+docs/decisions/rows/chat-threads-panel-assumptions-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 7,73
+docs/decisions/rows/chat-threads-lifecycle-9.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 306
+docs/decisions/rows/chat-threads-panel-14.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 11,24,158
+docs/decisions/rows/chat-threads-panel-22.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 24,261
+docs/decisions/rows/chat-threads-sidebar-tools-18.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 264,275,286,299,310
+docs/decisions/rows/chat-threads-sidebar-tools-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 66,154,376,387
+docs/decisions/rows/chat-threads-lifecycle-reference-9.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 84,116
+docs/decisions/rows/chat-threads-panel-reference-16.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 52
+docs/decisions/rows/chat-threads-sidebar-tools-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 121
+docs/decisions/rows/chat-threads-sidebar-tools-reference-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 117-118
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 155,160-161,200,207-208,425-426,482,527,533,648,650,672-673,706-707,711,756
+docs/decisions/rows/chat-threads-sidebar-tools-reference-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 192-194
+docs/decisions/rows/chat-threads-sidebar-tools-22.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 186
+docs/decisions/rows/chat-threads-lifecycle-reference-3.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 23,29-30,193
+docs/decisions/rows/chat-threads-sidebar-tools-reference-3.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 37,56-59,103,107-109,153-155
+docs/decisions/rows/chat-threads-panel-10.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 363,374,385
+docs/decisions/rows/chat-threads-start-reference-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 41-43,54,87-88,113,116-117,128,133-136
+docs/decisions/rows/chat-threads-lifecycle-19.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 11,22,92,105,193
+docs/decisions/rows/chat-threads-lifecycle-reference-7.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 224,227-228,239,243-244
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 30,32,72,169,221,443-444,452,459,524,624-625,688
+docs/decisions/rows/chat-threads-sidebar-tools-19.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 418,429
+docs/decisions/rows/chat-threads-lifecycle-16.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 22,399,410
+docs/decisions/rows/chat-threads-start-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 277,345,356
+docs/decisions/rows/chat-threads-start-reference-7.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 138
+docs/decisions/rows/chat-threads-lifecycle-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 385,396,407,418,429,440
+docs/decisions/rows/chat-threads-panel-11.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 101,112,123,343
+docs/decisions/rows/chat-threads-sidebar-tools-15.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 11,22,198,209,330,341,352,396
+docs/decisions/rows/chat-threads-sidebar-tools-21.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 24,35
+docs/decisions/rows/chat-threads-lifecycle-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 134,442
+docs/decisions/rows/chat-threads-panel-reference-10.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 164-165,176,180-182,209,214-215
+docs/decisions/rows/chat-threads-lifecycle-18.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 11,68,79,204,226,259,270,399,410
+docs/decisions/rows/chat-threads-panel-reference-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 13-14,162
+docs/decisions/rows/chat-threads-panel-13.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 44,55,66,77,88,99,110,121,132,145,156,167,178,189,202,213
+docs/decisions/rows/chat-threads-panel-reference-8.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 227
+docs/decisions/rows/chat-threads-lifecycle-reference-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 21,53,179
+docs/decisions/rows/chat-threads-panel-reference-15.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 156
+docs/decisions/rows/chat-threads-lifecycle-reference-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 22,25-27
+docs/decisions/rows/chat-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 50,55-58,85-86
+docs/decisions/rows/chat-threads-panel-reference-9.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 7,103,108-110,121,126-127,153
+docs/decisions/rows/chat-threads-sidebar-tools-16.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 357,370
+docs/decisions/rows/chat-threads-panel-18.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 137
+docs/decisions/rows/chat-threads-sidebar-tools-24.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 105,116,127,193
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 385
+docs/decisions/rows/chat-threads-start-assumptions-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 144
+docs/decisions/rows/chat-threads-lifecycle-10.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 13,37,48,206,316,327,349
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 81-82,84,110,179,371-372,384,398-399,422,424,461-463,465-466,514,522,533-534,609,660-661,677,805,827,842,852-853
+docs/decisions/rows/chat-threads-lifecycle-20.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 92,125
+docs/decisions/rows/chat-threads-panel-reference-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 7,129,133-134,145,173
+docs/decisions/rows/chat-threads-panel-reference-17.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 49,53-54
+docs/decisions/rows/chat-threads-lifecycle-reference-11.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 155-166
+  s_c8d82926218d7d::t_c53f6fff3c0e32 167-186
+docs/decisions/rows/chat-threads-panel-reference-3.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 23
+docs/decisions/rows/chat-threads-panel-reference-19.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 77-91
+docs/decisions/rows/chat-threads-panel-reference-7.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 71,88,106
+docs/decisions/rows/chat-threads-sidebar-tools-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 253,264,407
+docs/decisions/rows/chat-threads-panel-reference-11.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 113
+docs/decisions/rows/chat-threads-sidebar-tools-reference-11.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 40,78-79
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 133-146
+docs/decisions/rows/chat-threads-start-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 77,187
+docs/decisions/rows/chat-threads-sidebar-tools-25.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 171
+docs/decisions/rows/chat-threads-start-reference-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 83,88-90,236
+docs/decisions/rows/chat-threads-lifecycle-reference-10.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 68,71-72,98
+docs/decisions/rows/chat-threads-lifecycle-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 44,231,242,253,264,275
+docs/decisions/rows/chat-threads-panel-reference-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 170,176-178,189
+docs/decisions/rows/chat-threads-lifecycle-15.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 244
+docs/decisions/rows/chat-threads-panel-16.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 330,341
+docs/decisions/rows/chat-threads-start-reference-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 237-239,250
+docs/decisions/rows/chat-threads-start-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 356,367
+docs/decisions/rows/chat-threads-panel-17.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 154
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 257
+docs/decisions/rows/chat-threads-panel-23.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 112
+docs/decisions/rows/chat-threads-panel-15.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 308
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 60,76-77,79,84,95,100,107-110,159,169,186,197,202,295-296,304,530
+docs/decisions/rows/chat-threads-lifecycle-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 264,275,341,352,363
+docs/decisions/rows/chat-threads-panel-21.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 57,147,169,193,248,270,292
+docs/decisions/rows/chat-threads-panel-assumptions-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 7,121
+docs/decisions/rows/chat-threads-sidebar-tools-reference-8.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 58-60,102,106-108,200-202,229
+docs/decisions/rows/chat-threads-lifecycle-17.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 272,283,375,397,408
+docs/decisions/rows/chat-threads-lifecycle-reference-6.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 53,56-57,114,174
+docs/decisions/rows/chat-threads-panel-1.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 264,275,374
+docs/decisions/rows/chat-threads-sidebar-tools-7.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 154
+docs/decisions/rows/chat-threads-lifecycle-8.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 55,242,286,308,319,330,341,385,396,407,418
+docs/decisions/rows/chat-threads-sidebar-tools-reference-5.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 192
+docs/decisions/rows/chat-threads-panel-4.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 425
+docs/decisions/rows/chat-threads-lifecycle-21.json
+  s_c8d82926218d7d::t_1ab297ad8772ff 372
+docs/decisions/rows/chat-threads-panel-assumptions-6.json
+  s_c8d82926218d7d::t_ac8724083041d6 43-53
+docs/decisions/rows/chat-threads-sidebar-tools-26.json
+  s_c8d82926218d7d::t_36d5abec9ef5a7 126-147
+docs/decisions/rows/chat-threads-sidebar-tools-assumptions-7.json
+  s_c8d82926218d7d::t_4d711c25d9fb85 1-24
+docs/decisions/rows/chat-threads-sidebar-tools-reference-13.json
+  s_c8d82926218d7d::t_fabe9fcedf4e2a 157-188
+docs/decisions/rows/chat-threads-sidebar-tools-reference-14.json
+  s_c8d82926218d7d::t_5255bce3f141e9 1-19
+docs/decisions/rows/chat-threads-start-assumptions-3.json
+  s_c8d82926218d7d::t_80df462637ff09 116-131
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a74ab10eadfc20d9a240f8c8fac100128c00bbf9",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
