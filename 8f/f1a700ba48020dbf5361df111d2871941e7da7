@@ -1,0 +1,25 @@
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_1c61f2ffafaa42 154
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_f5aebe31a47f6f 250-266
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_6323a0f694b7f2 85,88
+packages/decisions/stages/common.md
+  s_c8d82926218d7d::t_812c7d10d62ead 124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ff1a700ba48020dbf5361df111d2871941e7da7",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
