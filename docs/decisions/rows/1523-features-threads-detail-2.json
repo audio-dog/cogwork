@@ -43,7 +43,7 @@
       "apps/web/src/components/ChatView.tsx",
       "apps/web/src/composer-logic.ts"
     ],
-    "bears": ["PH-81", "LP-239", "CD-01", "LP-290"]
+    "bears": ["PH-81", "LP-239", "CD-01", "LP-290", "TO-11"]
   },
   {
     "id": "TH-38",

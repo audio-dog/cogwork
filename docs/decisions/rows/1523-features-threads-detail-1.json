@@ -112,7 +112,9 @@
       "SP-12",
       "SP-AP-82",
       "AS-301",
-      "AS-302"
+      "AS-302",
+      "AS-217",
+      "AS-403"
     ]
   },
   {
@@ -138,7 +140,12 @@
       "apps/web/src/components/chat/PanelLayoutControls.tsx",
       "apps/web/src/components/chat/useRightPanelActions.ts",
       "apps/web/src/rightPanelStore.ts",
-      "apps/web/src/threadDetailsExpandedStore.ts"
+      "apps/web/src/threadDetailsExpandedStore.ts",
+      "apps/web/src/components/chat/ThreadDetailsPrRows.tsx",
+      "apps/web/src/components/chat/ThreadDetailsIssueRows.tsx",
+      "apps/web/src/components/chat/ThreadDetailsUsage.tsx",
+      "apps/web/src/components/chat/ThreadDetailsTasks.tsx",
+      "apps/web/src/components/chat/ThreadDetailsControl.tsx"
     ],
     "bears": [
       "LP-129",
@@ -168,7 +175,8 @@
       "SP-AP-190",
       "SP-Q104",
       "SP-Q106",
-      "AS-303"
+      "AS-303",
+      "WR-79"
     ]
   },
   {
@@ -229,7 +237,8 @@
       "RD-1102",
       "AS-304",
       "AS-306",
-      "AS-307"
+      "AS-307",
+      "GC-41"
     ]
   },
   {
@@ -314,80 +323,6 @@
       "SP-CH-14",
       "LP-90"
     ]
-  },
-  {
-    "id": "TH-28",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Fork from a response",
-    "reason": "On Cursor through portable handoff",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "A button under a reply starts a new thread from that point. Changed: Confirmed for Cursor SDK: \"Cursor Agent SDK does not expose native agent forks\" (`pkg/provider-cursor/src/server/adapter.ts`).",
-    "files": [
-      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
-      "apps/web/src/components/chat/useTimelineRewind.ts",
-      "packages/client-runtime/src/state/threadWorkflows.ts",
-      "apps/server/src/orchestration-v2/ThreadForkService.ts",
-      "apps/server/src/orchestration-v2/Orchestrator.ts",
-      "apps/server/src/orchestration-v2/CommandPolicy.ts",
-      "apps/server/src/orchestration-v2/ContextHandoffService.ts",
-      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
-      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
-      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
-      "docs/user/portable-handoffs.md"
-    ],
-    "bears": [
-      "CM-30",
-      "PH-80",
-      "PH-A3",
-      "TO-11",
-      "FS-D3",
-      "LP-236",
-      "CD-01",
-      "PH-A1",
-      "PH-02",
-      "PH-10",
-      "CM-08",
-      "CM-13",
-      "CM-21",
-      "CM-31",
-      "GC-34",
-      "LP-39",
-      "SS-03",
-      "SS-34",
-      "SS-40",
-      "SS-51"
-    ]
-  },
-  {
-    "id": "TH-29",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Thread navigation shortcuts",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "Next and previous thread, `mod+1` to `mod+9`, back and forward.",
-    "files": [
-      "apps/web/src/components/Sidebar.tsx",
-      "apps/web/src/components/Sidebar.logic.ts",
-      "apps/web/src/keybindings.ts",
-      "packages/shared/src/keybindings.ts",
-      "apps/web/src/shortcutModifierState.ts",
-      "apps/web/src/navigationHistory.ts",
-      "apps/web/src/components/AppSidebarLayout.tsx",
-      "apps/web/src/components/HistorySwipeNavigation.tsx",
-      "apps/web/src/components/sidebar/SidebarChrome.tsx"
-    ],
-    "bears": ["SP-KB-311", "LP-8", "WR-Q11", "SET-11", "RD-639"]
   },
   {
     "id": "TH-30",
