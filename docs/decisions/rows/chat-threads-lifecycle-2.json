@@ -202,18 +202,18 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine Settings file has a text generation model that the machine does not have, and a person opens the page Threads. The row \"Text generation model\" shows the problem text of the value, and its trigger shows the value of the file.",
+    "words": "The machine Settings file has the text generation model `codex:gpt-0`, which the machine does not have. A person opens the page Threads, and the row \"Text generation model\" shows \"settings.jsonc \"codex:gpt-0\" is not valid. Expected a model of this machine. The value is ignored.\" and its trigger shows \"Codex · gpt-0\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-129", "AS-211"]
+    "cites": ["SP-TH-129", "AS-211", "SP-FR-132", "SP-FR-146"]
   },
   {
     "id": "TH-12.24",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine Settings file has a text generation effort that the Harness of the model does not have, and a person opens the page Threads. The effort button of \"Text generation model\" shows the default level of the Harness.",
+    "words": "The Harness of the text generation model has the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine Settings file has the effort `max`. A person opens the page Threads, and the effort button of \"Text generation model\" shows \"Medium\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
@@ -239,7 +239,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-70"]
+    "cites": ["SP-TH-70", "SP-TH-67"]
   },
   {
     "id": "TH-12.27",
@@ -338,7 +338,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-136", "SP-TH-74"]
+    "cites": ["AS-220", "SP-TH-136", "SP-TH-74"]
   },
   {
     "id": "TH-12.36",

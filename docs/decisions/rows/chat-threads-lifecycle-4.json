@@ -41,13 +41,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is open. A person presses Cmd+Shift+S, and the thread is in the shelf \"Settled\".",
+    "words": "A thread is open. A person presses Cmd+Shift+S (Ctrl+Shift+S on Windows and Linux), and the thread is in the shelf \"Settled\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
     ],
     "proof": "scenario",
     "feature": "TH-15",
-    "cites": []
+    "cites": ["SP-KB-224"]
   },
   {
     "id": "TH-15.18",
@@ -245,7 +245,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-203", "LP-72", "SP-TH-52", "SP-TH-99"]
+    "cites": ["AS-203", "AS-409", "LP-72", "SP-TH-52", "SP-TH-99"]
   },
   {
     "id": "TH-16.3",
@@ -419,11 +419,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Two threads are in the open list, and the first is open. A person snoozes the first thread for 1 hour, and the second thread is open.",
-    "sources": [],
+    "words": "Two threads are in the open list, and the first is open. A person snoozes the first thread for 1 hour, and the main view still shows the first thread with \"Snoozed, 1h left\" above the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-thread-actions.ts"
+    ],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-214"]
+    "cites": ["LP-276"]
   },
   {
     "id": "TH-16.19",

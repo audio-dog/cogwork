@@ -9,14 +9,14 @@ thread areas.
 
 ## Pin and reorder
 
-The pin keeps a thread in view. The order is the order that a person made.
+A person uses the pin and the drag to arrange the thread list.
 
 <!-- decisions:features TH-10 -->
 <!-- decisions:end -->
 
 ## Undo
 
-The notice in the footer of the sidebar is the way back from an action on a thread. It replaces a dialog before the action.
+The notice in the footer of the sidebar is the way back from an action on a thread.
 
 <!-- decisions:features TH-11 -->
 <!-- decisions:end -->

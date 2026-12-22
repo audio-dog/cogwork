@@ -267,8 +267,6 @@
       { "row": "SP-TH-123", "reason": "Settings for the machine and for one Project: PJ-10 builds it." },
       { "row": "SP-TH-119", "reason": "Default model: MO-07 builds it." },
       { "row": "SP-TH-120", "reason": "Fallback model: PJ-17 builds it." },
-      { "row": "SP-TH-121", "reason": "Model for generated text: MO-11a builds it." },
-      { "row": "SP-TH-124", "reason": "Model picker: MO-01 builds it." },
       { "row": "SP-TH-125", "reason": "Snooze editor of Settings: TH-46 builds it." },
       { "row": "SP-TH-126", "reason": "Snooze editor of Settings: TH-46 builds it." },
       { "row": "SP-TH-127", "reason": "Snooze editor of Settings: TH-46 builds it." },
@@ -277,8 +275,6 @@
       { "row": "SP-TH-134", "reason": "Snooze editor of Settings: TH-46 builds it." },
       { "row": "SP-TH-135", "reason": "Snooze editor of Settings: TH-46 builds it." },
       { "row": "SP-TH-138", "reason": "Default Permission mode: MO-06 builds it." },
-      { "row": "SP-TH-67", "reason": "Model for generated text: MO-11a builds it." },
-      { "row": "SP-TH-69", "reason": "Model for generated text: MO-11a builds it." },
       { "row": "SP-TH-76", "reason": "Response streaming: ST-28 builds it." },
       { "row": "SP-TH-77", "reason": "Response streaming: ST-28 builds it." },
       { "row": "SP-TH-104", "reason": "Restarts: TC-09 builds it." },
@@ -447,7 +443,10 @@
       { "row": "SL-36", "feature": "AU-05" },
       { "row": "WM-46", "feature": "AU-06" },
       { "row": "WR-43", "feature": "AU-06" },
-      { "row": "SL-36", "feature": "AU-06" }
+      { "row": "SL-36", "feature": "AU-06" },
+      { "row": "AS-219", "feature": "CO-20" },
+      { "row": "AS-219", "feature": "TH-08" },
+      { "row": "AS-220", "feature": "TH-46" }
     ]
   }
 ]

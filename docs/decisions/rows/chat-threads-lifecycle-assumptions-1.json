@@ -1,16 +1,5 @@
 [
   {
-    "id": "AS-201",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "CM-21 and SS-40 name the order of pinned threads in the thread record and no order of active threads, and the description of TH-10 has a manual order of the active threads. The spec assumes that a person can also order the active threads, and that the thread record holds this order under the same key of `metadata` as the order of the pinned threads. The other choice: only the pinned threads have an order that a person made.",
-    "reason": "The description of TH-10, which is In, and t3code, which stores an order key for a pinned thread and one for an active thread.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-202",
     "ticket": 1537,
     "kind": "assumption",
@@ -28,17 +17,6 @@
     "system": "chat",
     "words": "LP-72 gives the snooze menu the options and \"Custom…\", SP-TH-52 says that \"Indefinitely\" is always the last item of the menu, and SP-TH-53 and SP-Q209 say that menus offer only \"Custom…\" for an empty list. The spec assumes that a menu with one option or more has \"Indefinitely\" after the last option, and that the menu of an empty list has only \"Custom…\". \"Custom…\" is below a line in each case. The other choice: the menu has no \"Indefinitely\".",
     "reason": "SP-TH-99 asks that the texts of the Settings page agree with the items of the menus. This is the one menu that agrees with SP-TH-52 and with SP-TH-53. t3code has \"Indefinitely\".",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-204",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "GC-30 asks \"Delete the worktree too?\" for the last thread of a worktree folder, and SP-Q235 makes this question a checkbox of the delete dialog. No row gives what shows in the thread list when \"Delete confirmation\" (SP-GE-23) is off. The spec assumes that the delete dialog with its checkbox shows for such a thread also when the setting is off, unless \"Delete worktrees with deleted threads\" is on. The other choice: Cogwork deletes the thread with no dialog, and the worktree folder stays.",
-    "reason": "GC-30: the prompt does not depend on \"Delete confirmation\". t3code asks about the worktree in a prompt of its own, also with its confirmation off.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -104,8 +82,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The page Threads of Settings has two states that no Scenario can reach. The spec assumes the states below. While the settings and the Harness accounts load, the page shows its headings and no value. When the save of a value fails, the row shows the value of the file again. The toast of a failed save of the text generation model is \"Text generation model not saved\", with the cause as its description. The other choice: the page shows the default values while it loads.",
-    "reason": "SP-TH-93 and SP-TH-103 ask for these states, and SP-FR-214 gives the value after a failed write. A default that shows before the file is read is a value that can be wrong.",
+    "words": "The page Threads of Settings has two states that no Scenario can reach. The spec assumes the states below. While the settings and the Harness accounts load, the page shows its headings and no value. When the save of a value fails, the row shows the value of the file again. The toast of a failed save of the text generation model is \"Text generation model not saved\", and that of each other row is \"Setting not saved\", each with the cause as its description. The other choice: the page shows the default values while it loads.",
+    "reason": "SP-TH-93 and SP-TH-103 ask for these states, and SP-FR-214 gives the value after a failed write. \"Setting not saved\" is the text of t3code (CD-08). A default that shows before the file is read is a value that can be wrong.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
@@ -116,8 +94,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-TH-129 asks for a problem and for a text in the trigger when a Settings file names a text generation model that the machine does not have, and it gives no text for the trigger. The spec assumes that the trigger shows the value as it is in the file, and that the row shows the problem text of a bad value. The other choice: the trigger shows the default model.",
-    "reason": "SP-FR-132 gives the problem text, and SP-TH-15 shows the value of the file in the trigger for a Harness that is off.",
+    "words": "SP-TH-129 asks for a problem and for a text in the trigger when a Settings file names a text generation model that the machine does not have. No row gives the text of the trigger or the expected value in the problem text of SP-FR-132. The spec assumes that the trigger shows the Harness and the model of the file, for example \"Codex · gpt-0\", and that the expected value is \"a model of this machine\". Cogwork ignores the value and uses the default model. The other choice: the trigger shows the default model.",
+    "reason": "SP-FR-132 gives the problem text and ignores the value, and SP-TH-15 shows the model of the file in the trigger for a Harness that is off.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -127,7 +105,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-TH-130 asks for one rule for a stored effort that the Harness of the model does not have. The spec assumes that the default level of the Harness applies to the text generation model, that the effort button shows this level, and that the file keeps its value. The other choice: the nearest level that the Harness has.",
+    "words": "SP-TH-130 and SP-MP-37 ask for one rule for a stored effort that the Harness of the model does not have, and the button of the prototype shows \"Effort\" for it (SP-MP-23). `max` is a level of Codex with the label \"Extra High\" (SP-MP-29), so the rule does not apply to it. The spec assumes that the default level of the Harness applies to the text generation model, that the effort button shows this level, and that the file keeps its value. The other choice: the nearest level that the Harness has.",
     "reason": "t3code uses the default level of the model when a stored level is not in its list.",
     "sources": [],
     "proof": "scenario",
@@ -138,7 +116,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-TH-101 asks for a reset of the effort settings, and the reset button of a model row removes only the model in the prototype. The spec assumes that the reset button of the row \"Text generation model\" removes the model and its effort. The other choice: the effort gets a reset button of its own.",
+    "words": "SP-TH-101 asks for a reset of the effort settings, and the reset button of a model row shows only for the model key and removes only that key in the prototype (SP-MP-30). The spec assumes that the reset button of the row \"Text generation model\" shows when the file of the level has the model or the effort, and that it removes the two. The other choice: the effort gets a reset button of its own.",
     "reason": "The row shows the two values in one control, and SP-MP-36 names this choice first.",
     "sources": [],
     "proof": "scenario",
@@ -149,8 +127,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The description of TH-15 says that a settle of the open thread opens the next thread, and the prototype keeps the open thread open after a settle and after a snooze. No row gives the rule: LP-90 covers only archive and delete. The spec assumes that after a settle or a snooze of the open thread the next thread of the open list opens, and that the home screen shows when the open list has no other thread. The other choice: the thread stays open, with the line \"Settled {time}\" or \"Snoozed, {time} left\".",
-    "reason": "The description of TH-15, which is In. t3code opens the next thread after a settle and after a snooze.",
+    "words": "The description of TH-15 says that a settle of the open thread opens the next thread, and the prototype keeps the open thread open after a settle. No row gives the rule: LP-90 covers only archive and delete. The spec assumes that after a settle of the open thread the next thread of the open list opens, and that the home screen shows when the open list has no other thread. The other choice: the thread stays open, with the line \"Settled {time}\".",
+    "reason": "The description of TH-15, which is In. t3code does the same.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -171,8 +149,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "TH-21 is In with a line for new content, and no row and no prototype gives the line. t3code at the commit of the reference does not draw it: its component only records the visit. The spec assumes that the timeline of a thread with content after the last visit has a line with the text \"New\" above the first message of that content, and that the line does not show at the next visit. The other choice: Cogwork has no line, as t3code.",
-    "reason": "The words of the feature row and its description. CM-40 stores the last visit, which gives the place of the line.",
+    "words": "TH-21 is In with a line for new content, and no row and no prototype gives the line. t3code at the commit of the reference does not draw it: its component only records the visit. The spec assumes that the timeline of a thread with content after the last visit has a line with the text \"New\" above the first message of that content, and that the line does not show at the next visit. After \"Mark unread\", the line is above the last reply of the agent. The other choice: Cogwork has no line, as t3code.",
+    "reason": "The words of the feature row and its description. \"Mark unread\" of t3code makes only the last turn new. CM-40 stores the last visit, which gives the place of the line.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -200,5 +178,27 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["LP-46"]
+  },
+  {
+    "id": "AS-219",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The description of TH-11 has a notice after the discard of a draft, LP-91 names only the notices of Settle, Snooze, Unpin and Archive, and the sidebar of the prototype has no row for a draft. The spec assumes that the thread list has a row above the cards for each new thread with text that a person did not send, that the row has the button \"Discard draft\", and that a discard shows \"Discarded,\" and \"Undo\". The other choice: the thread list has no row for a draft, and no control discards one.",
+    "reason": "The descriptions of TH-11 and of CO-20, which are In. t3code has this row, this button and this notice.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-220",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-136 and SP-FR-225 ask for a limit on the length of \"Thread title instructions\", and SP-TH-74 says that the text area has no limit. The spec assumes no limit: Cogwork saves the full text. The other choice: the text area takes a fixed number of characters at most.",
+    "reason": "SP-TH-74 is the behaviour of the prototype, no row gives a number, and t3code has no limit.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

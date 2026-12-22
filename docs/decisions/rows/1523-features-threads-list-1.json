@@ -390,7 +390,10 @@
       "packages/client-runtime/src/state/threadOrder.ts",
       "packages/client-runtime/src/state/threadSort.ts",
       "packages/shared/src/pinOrderKey.ts",
-      "apps/server/src/orchestration-v2/Orchestrator.ts"
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/web/src/components/Sidebar.logic.ts",
+      "apps/web/src/components/chat/useThreadLifecycle.tsx",
+      "apps/web/src/hooks/useThreadActionMenu.ts"
     ],
     "bears": [
       "CM-40",
@@ -401,11 +404,14 @@
       "LP-76",
       "SS-40",
       "LP-88",
-      "AS-201",
       "WR-47",
       "WR-Q6",
       "RD-1101",
-      "SP-GE-21"
+      "SP-GE-21",
+      "LP-33",
+      "WR-Q12",
+      "SP-GE-35",
+      "SP-KB-224"
     ]
   },
   {
@@ -426,7 +432,9 @@
       "apps/web/src/hooks/showThreadUndoNotice.ts",
       "apps/web/src/hooks/useThreadActions.ts",
       "packages/client-runtime/src/state/threadUndo.ts",
-      "apps/web/src/components/AppSidebarLayout.tsx"
+      "apps/web/src/components/AppSidebarLayout.tsx",
+      "apps/web/src/lib/discardComposerDraft.ts",
+      "apps/web/src/components/sidebar/SidebarDraftBlock.tsx"
     ],
     "bears": [
       "WM-46",
@@ -439,7 +447,9 @@
       "WR-47",
       "WR-70",
       "SS-A5",
-      "WR-Q6"
+      "WR-Q6",
+      "SP-KB-224",
+      "AS-219"
     ]
   },
   {
@@ -466,7 +476,9 @@
       "apps/server/src/orchestration-v2/ThreadTitleRegenerationService.ts",
       "apps/server/src/textGeneration/TextGeneration.ts",
       "apps/web/src/components/settings/ThreadTitleInstructionsSettings.tsx",
-      "apps/web/src/components/settings/SettingsPanels.tsx"
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/components/chat/useThreadLifecycle.tsx",
+      "packages/provider-core/src/server/textGenerationPrompts.ts"
     ],
     "bears": [
       "CM-21",
@@ -501,7 +513,16 @@
       "SP-TH-118",
       "SP-TH-128",
       "SP-TH-93",
-      "AS-210"
+      "AS-210",
+      "SP-MP-29",
+      "AS-220",
+      "WR-47",
+      "SP-TH-124",
+      "SP-TH-121",
+      "SP-TH-69",
+      "SP-TH-67",
+      "SP-FR-132",
+      "SP-FR-146"
     ]
   },
   {
@@ -537,50 +558,8 @@
       "SP-GE-48",
       "WR-31",
       "HI-11",
-      "CM-23"
-    ]
-  },
-  {
-    "id": "TH-14",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Group threads in folders for each Project",
-    "reason": "A choice of the person, not a Labs setting (#1535 LP-165).",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "Active threads show in project folders that collapse. Changed: The switch is now on mobile also (",
-    "files": [
-      "docs/user/thread-sidebar.md",
-      "apps/web/src/sidebarProjectGrouping.ts",
-      "apps/web/src/components/settings/LabsSettingsPanel.tsx",
-      "apps/web/src/components/Sidebar.tsx",
-      "apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx",
-      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
-      "packages/client-runtime/src/state/threadListV2.ts"
-    ],
-    "bears": [
-      "LP-17",
-      "LP-38",
-      "LP-40",
-      "LP-41",
-      "LP-42",
-      "LP-43",
-      "LP-46",
-      "LP-50",
-      "LP-51",
-      "LP-165",
-      "LP-Q1",
-      "LP-D5",
-      "SP-GE-48",
-      "WR-48",
-      "WR-Q17",
-      "WR-44",
-      "LP-109",
-      "AS-218"
+      "CM-23",
+      "LP-38"
     ]
   }
 ]
