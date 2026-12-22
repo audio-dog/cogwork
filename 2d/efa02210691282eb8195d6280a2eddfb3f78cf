@@ -1,0 +1,27 @@
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_2cd08418838cc2 180-181
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_5e9ecf93cee242 49-50
+docs/decisions/rows/chat-threads-panel-18.json
+  s_c8d82926218d7d::t_a6de71663a93d0 85-90,166-170,173
+docs/decisions/rows/chat-threads-panel-23.json
+  s_c8d82926218d7d::t_a8bb41d628c961 198-232
+docs/decisions/rows/chat-threads-panel-reference-19.json
+  s_c8d82926218d7d::t_74c62ccb5ac58c 48-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2defa02210691282eb8195d6280a2eddfb3f78cf",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
