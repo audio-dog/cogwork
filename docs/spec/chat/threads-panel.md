@@ -66,9 +66,9 @@ A person moves through the list of threads, and back and forward, with the keybo
 <!-- decisions:features TH-29 -->
 <!-- decisions:end -->
 
-## The conversation model: the rows of no feature of this area
+## The conversation model: the rows of no feature
 
-These rows are about the Run, the turn and the terms. They bear on no feature of this area.
+These rows are a direction, terms and removals. They bear on no feature.
 
-<!-- decisions:rows CM-02, CM-06, CM-10, CM-14, CM-20, CM-43, CM-50, CM-51, CM-52, CM-A1, CM-A2, CM-A3, CM-A4 -->
+<!-- decisions:rows CM-06, CM-50, CM-51, CM-52, CM-A3 -->
 <!-- decisions:end -->

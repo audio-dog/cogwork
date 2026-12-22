@@ -222,6 +222,251 @@
         "reason": "It says which threads of Runs the list of the sidebar has (TH-08)."
       }
     ],
-    "toOthers": []
+    "toOthers": [
+      {
+        "row": "CD-01",
+        "feature": "TH-17"
+      },
+      {
+        "row": "CD-01",
+        "feature": "TH-18"
+      },
+      {
+        "row": "WR-D8",
+        "feature": "TH-08"
+      },
+      {
+        "row": "SL-35",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-30",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-31",
+        "feature": "TH-08"
+      },
+      {
+        "row": "WR-Q3",
+        "feature": "TH-08"
+      },
+      {
+        "row": "SP-AP-175",
+        "feature": "TH-40"
+      },
+      {
+        "row": "SP-AP-172",
+        "feature": "TH-40"
+      },
+      {
+        "row": "WR-44",
+        "feature": "TH-40"
+      },
+      {
+        "row": "AS-302",
+        "feature": "TH-40"
+      },
+      {
+        "row": "SL-21",
+        "feature": "AQ-09"
+      },
+      {
+        "row": "SL-21",
+        "feature": "SA-09"
+      },
+      {
+        "row": "SP-12",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "SL-19",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "LP-150",
+        "feature": "DI-01"
+      },
+      {
+        "row": "SP-DI-11",
+        "feature": "DI-03"
+      },
+      {
+        "row": "SP-DI-15",
+        "feature": "DI-03"
+      },
+      {
+        "row": "AS-307",
+        "feature": "DI-03"
+      },
+      {
+        "row": "SP-DI-15",
+        "feature": "SA-08"
+      },
+      {
+        "row": "WR-Q3",
+        "feature": "SA-08"
+      },
+      {
+        "row": "CM-A4",
+        "feature": "SA-02"
+      },
+      {
+        "row": "SP-AP-171",
+        "feature": "ST-11"
+      },
+      {
+        "row": "SP-AP-190",
+        "feature": "ST-11"
+      },
+      {
+        "row": "SP-Q104",
+        "feature": "ST-11"
+      },
+      {
+        "row": "SP-Q106",
+        "feature": "ST-11"
+      },
+      {
+        "row": "SP-AP-236",
+        "feature": "ST-11"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "ST-12"
+      },
+      {
+        "row": "SP-CH-18",
+        "feature": "ST-12"
+      },
+      {
+        "row": "AS-303",
+        "feature": "AU-03"
+      },
+      {
+        "row": "CM-04",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-08",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-12",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-14",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-15",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-43",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-A2",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-11",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-26",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SL-41",
+        "feature": "AU-05"
+      },
+      {
+        "row": "CM-02",
+        "feature": "AU-06"
+      },
+      {
+        "row": "CM-03",
+        "feature": "AU-06"
+      },
+      {
+        "row": "CM-13",
+        "feature": "AU-06"
+      },
+      {
+        "row": "CM-A1",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SL-19",
+        "feature": "AU-06"
+      },
+      {
+        "row": "SL-36",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-50",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-51",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-52",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-53",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-54",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-55",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-56",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-60",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-66",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-G1",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-G4",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-Q3",
+        "feature": "AU-06"
+      },
+      {
+        "row": "CM-10",
+        "feature": "TC-01"
+      },
+      {
+        "row": "CM-20",
+        "feature": "TC-01"
+      },
+      {
+        "row": "TO-22",
+        "feature": "MS-04"
+      }
+    ]
   }
 ]
