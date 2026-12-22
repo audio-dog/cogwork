@@ -247,6 +247,23 @@ describe("a row that an area gives to a feature of a different area", () => {
     expect(automationCheck(evidenceOf(listed, withThreads({ toOthers })))).toEqual([]);
   });
 
+  it("stays the work of that area when its `notHere` reason does not name the feature", () => {
+    const answeredBy = (reason: string) =>
+      automationCheck(
+        evidenceOf(unlisted, {
+          areas: [
+            { ...threads, rows: [forTheRuns.id], toOthers },
+            { ...automation, notHere: [{ row: forTheRuns.id, reason }] },
+          ],
+        }),
+      );
+
+    expect(answeredBy("It is a rule of the thread list.")).toEqual([
+      "WR-12: threads says that it bears on AU-03, and AU-03 does not list it",
+    ]);
+    expect(answeredBy("Not AU-03: a Trigger gives a Run no name.")).toEqual([]);
+  });
+
   it("names a feature of a different area", () => {
     const toItself = [{ row: forTheRuns.id, feature: id("TH-27") }];
 

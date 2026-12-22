@@ -151,7 +151,7 @@ stage that `--stage` names:
 
 - **link:** a row of a source of `reads`, a row whose words name a feature of the area, and a row that
   a different area gives to a feature of the area, that no feature of the area lists and that `notHere`
-  does not name;
+  does not name. For a row that a different area gives, the `notHere` reason names the feature;
 - **write:** a row in the `bears` of an In feature that a Scenario shows, with no acceptance line of
   that feature; a line with no source, with a row that its feature does not list, or with a form that
   no Scenario runs; each gap of `report --spec` for the rows of the area, but not an open assumption

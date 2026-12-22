@@ -82,9 +82,10 @@ const linkFindings = (
       .toArray();
   };
   const byName = featuresOf(index, area).flatMap(namersOf);
+  const reasonOf = new Map<string, string>(area.notHere.map(({ row, reason }) => [row, reason]));
   const isLeftToThisArea = ({ row, feature }: Area["toOthers"][number]) =>
     area.features.includes(feature) &&
-    !isNotHere.has(row) &&
+    !namesOf(feature).test(reasonOf.get(row) ?? "") &&
     !index.listedBy(row).some((listing) => listing.id === feature);
   const fromOthers = areas.flatMap(({ slug, toOthers }) =>
     toOthers
