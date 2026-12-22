@@ -165,9 +165,32 @@
     "files": [
       "docs/user/thread-sidebar.md",
       "apps/web/src/components/Sidebar.drag.ts",
-      "packages/contracts/src/orchestrationV2.ts"
+      "apps/web/src/components/Sidebar.pointer.ts",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
+      "apps/web/src/components/threadActionMenu.logic.ts",
+      "apps/web/src/hooks/useThreadActions.ts",
+      "packages/client-runtime/src/state/threadOrder.ts",
+      "packages/client-runtime/src/state/threadSort.ts",
+      "packages/shared/src/pinOrderKey.ts",
+      "apps/server/src/orchestration-v2/Orchestrator.ts"
     ],
-    "bears": ["CM-40", "CM-21", "LP-32", "LP-48", "LP-73", "LP-76", "SS-40"]
+    "bears": [
+      "CM-40",
+      "CM-21",
+      "LP-32",
+      "LP-48",
+      "LP-73",
+      "LP-76",
+      "SS-40",
+      "LP-88",
+      "AS-201",
+      "WR-47",
+      "WR-Q6",
+      "RD-1101",
+      "SP-GE-21"
+    ]
   },
   {
     "id": "TH-11",
@@ -181,8 +204,27 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A 5-second Undo toast follows unpin, settle, snooze, archive, and discard draft.",
-    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/sidebar/SidebarThreadUndoNotice.tsx"],
-    "bears": ["WM-46", "NW-05", "LP-91", "LP-92", "LP-93", "LP-94", "LP-95", "WR-47", "WR-70", "SS-A5"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/sidebar/SidebarThreadUndoNotice.tsx",
+      "apps/web/src/hooks/showThreadUndoNotice.ts",
+      "apps/web/src/hooks/useThreadActions.ts",
+      "packages/client-runtime/src/state/threadUndo.ts",
+      "apps/web/src/components/AppSidebarLayout.tsx"
+    ],
+    "bears": [
+      "WM-46",
+      "NW-05",
+      "LP-91",
+      "LP-92",
+      "LP-93",
+      "LP-94",
+      "LP-95",
+      "WR-47",
+      "WR-70",
+      "SS-A5",
+      "WR-Q6"
+    ]
   },
   {
     "id": "TH-12",
@@ -196,8 +238,55 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`F2` renames. The menu makes a new title with the text generation model.",
-    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/threadTitle.ts"],
-    "bears": ["CM-21", "SS-40", "LP-57", "LP-79", "LP-80", "LP-292", "SP-KB-111", "SP-TH-68", "SP-TH-73"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/chat/ChatHeader.tsx",
+      "apps/web/src/components/threadActionMenu.logic.ts",
+      "apps/web/src/hooks/useThreadActionMenu.ts",
+      "apps/web/src/components/threadTitleRegenerationToast.ts",
+      "packages/client-runtime/src/state/threadTitleRegeneration.ts",
+      "apps/server/src/orchestration-v2/ThreadTitleRegenerationService.ts",
+      "apps/server/src/textGeneration/TextGeneration.ts",
+      "apps/web/src/components/settings/ThreadTitleInstructionsSettings.tsx",
+      "apps/web/src/components/settings/SettingsPanels.tsx"
+    ],
+    "bears": [
+      "CM-21",
+      "SS-40",
+      "LP-57",
+      "LP-79",
+      "LP-80",
+      "LP-292",
+      "SP-KB-111",
+      "SP-TH-68",
+      "SP-TH-73",
+      "LP-88",
+      "SP-TH-89",
+      "SP-TH-114",
+      "SP-TH-110",
+      "SP-TH-111",
+      "SP-TH-91",
+      "SP-TH-92",
+      "SP-TH-129",
+      "AS-211",
+      "SP-TH-130",
+      "AS-212",
+      "SP-TH-101",
+      "AS-213",
+      "SP-TH-70",
+      "SP-TH-72",
+      "SP-TH-71",
+      "SP-TH-74",
+      "SP-TH-136",
+      "SP-TH-75",
+      "SP-TH-102",
+      "SP-TH-118",
+      "SP-TH-128",
+      "SP-TH-93",
+      "AS-210"
+    ]
   },
   {
     "id": "TH-13",
@@ -215,9 +304,25 @@
     "files": [
       "docs/user/thread-sidebar.md",
       "apps/web/src/components/settings/SettingsPanels.tsx",
-      "packages/contracts/src/orchestrationV2.ts"
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/sidebar/SidebarListMarkers.tsx",
+      "packages/client-runtime/src/state/threadInbox.ts",
+      "packages/client-runtime/src/state/threadList.ts"
     ],
-    "bears": ["CM-40", "LP-33", "LP-34", "LP-37", "SP-GE-19", "HI-04"]
+    "bears": [
+      "CM-40",
+      "LP-33",
+      "LP-34",
+      "LP-37",
+      "SP-GE-19",
+      "HI-04",
+      "LP-35",
+      "LP-D5",
+      "SP-GE-48",
+      "WR-31",
+      "HI-11",
+      "CM-23"
+    ]
   },
   {
     "id": "TH-14",
@@ -235,7 +340,11 @@
     "files": [
       "docs/user/thread-sidebar.md",
       "apps/web/src/sidebarProjectGrouping.ts",
-      "apps/web/src/components/settings/LabsSettingsPanel.tsx"
+      "apps/web/src/components/settings/LabsSettingsPanel.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/sidebar/SidebarProjectFolderHeader.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "packages/client-runtime/src/state/threadListV2.ts"
     ],
     "bears": [
       "LP-17",
@@ -248,7 +357,14 @@
       "LP-50",
       "LP-51",
       "LP-165",
-      "LP-Q1"
+      "LP-Q1",
+      "LP-D5",
+      "SP-GE-48",
+      "WR-48",
+      "WR-Q17",
+      "WR-44",
+      "LP-109",
+      "AS-218"
     ]
   }
 ]
