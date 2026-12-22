@@ -1,0 +1,360 @@
+[
+  {
+    "id": "TH-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"cogwork\" is open, and the keyboard focus is in the composer. A person presses Cmd+Alt+N (Ctrl+Alt+N on Windows and Linux). The home screen shows the headline \"What should we work on?\" and the Project picker \"No project\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["SP-KB-224", "LP-119"]
+  },
+  {
+    "id": "TH-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the headline \"What should we work on?\". A person clicks the Project picker \"No project\" and clicks \"cogwork\" in its menu. The headline is \"What should we build in cogwork?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-119", "LP-117"]
+  },
+  {
+    "id": "TH-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project picker \"No project\", and the date is 16 December 2026. A person sends the message \"Plan the release notes\". The folder `scratch/` in the Data folder has one new folder, and its name starts with `2026-12-16-`, then has words, then an id.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["CM-41", "PM-13"]
+  },
+  {
+    "id": "TH-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project picker \"No project\". A person sends a message. The agent starts in the new folder in `scratch/` of the Data folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["GC-01", "SL-03", "CM-41", "PM-13"]
+  },
+  {
+    "id": "TH-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project exists. A person starts a second thread with no Project. The folder `scratch/` in the Data folder has two folders, and the agent of the second thread starts in the second folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["GC-01", "SL-03"]
+  },
+  {
+    "id": "TH-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and a person sent a message in a thread with no Project. The person opens the Projects menu in the header of the thread list. Its Project rows are only \"cogwork\" and \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["CM-41", "PM-13"]
+  },
+  {
+    "id": "TH-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in the open list. A person looks at its card. The first line of the card shows \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-48"]
+  },
+  {
+    "id": "TH-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository, and the row below the composer card shows the workspace control and the branch control. A person clicks \"or start without a project\". The row below the composer card shows no workspace control and no branch control.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/BranchToolbar.logic.ts#L85-L93"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": []
+  },
+  {
+    "id": "TH-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open. A person opens the thread details card. The card shows no branch and no Git action.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPanel.tsx#L129-L135"
+    ],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": []
+  },
+  {
+    "id": "TH-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open, and its agent changed a file. A person opens the right panel. The panel has no tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["GC-41"]
+  },
+  {
+    "id": "TH-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is open, and its agent changed a file. A person clicks \"Edit from here\" on the first message. The dialog \"Edit from here?\" has no choice \"Revert files too\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["GC-41"]
+  },
+  {
+    "id": "TH-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is inside a Repository, and the home screen shows the Project \"cogwork\". A person looks at the line below the headline. The line has no text button \"or start without a project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["PM-16", "LP-118"]
+  },
+  {
+    "id": "TH-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is inside a Repository, and the home screen shows the Project \"cogwork\". A person opens the menu of the Project name. The menu has no item \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["PM-16", "LP-117"]
+  },
+  {
+    "id": "TH-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is inside a Repository, and the home screen shows the Project \"cogwork\". A person presses Cmd+Alt+N (Ctrl+Alt+N on Windows and Linux). The headline stays \"What should we build in cogwork?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["PM-16", "SP-KB-224"]
+  },
+  {
+    "id": "TH-02.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The MCP server \"linear\" is off for the machine and on for the Project \"cogwork\". A person sends a message in a new thread with no Project. The agent does not get the MCP server \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["SET-06"]
+  },
+  {
+    "id": "TH-03.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in the open list, and it does not work. A person opens the context menu of its card. The menu has the item \"Turn into project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["LP-83"]
+  },
+  {
+    "id": "TH-03.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of the Project \"cogwork\" is in the open list. A person opens the context menu of its card. The menu has no item \"Turn into project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/threadActionMenu.logic.ts#L365-L374"
+    ],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["LP-83"]
+  },
+  {
+    "id": "TH-03.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread with no Project works, and the shelf \"Working\" is open. A person opens the context menu of the card of the thread. The item \"Turn into project\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["LP-83"]
+  },
+  {
+    "id": "TH-03.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project is in the open list. A person clicks \"Turn into project\" in the context menu of its card. The card shows the name of a new Project in the place of \"No project\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["PM-14", "CM-41"]
+  },
+  {
+    "id": "TH-03.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Turn into project\" in the context menu of a thread. The person opens the Projects menu in the header of the thread list. The menu has a row for the new Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["PM-14"]
+  },
+  {
+    "id": "TH-03.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project has a folder in `scratch/` of the Data folder with a file that its agent made. A person clicks \"Turn into project\" in the context menu of the thread. The folder and the file are at the same path, and the page Projects of Settings shows that path as the Project folder of the new Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["PM-14"]
+  },
+  {
+    "id": "TH-03.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Turn into project\" in the context menu of a thread. The person sends a message in the thread. The agent starts in the folder in `scratch/` that the thread had before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["PM-14"]
+  },
+  {
+    "id": "TH-03.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a thread with no Project has no `.git` folder, and the machine has no GitHub credential. A person clicks \"Turn into project\" in the context menu of the thread. The new Project exists, and the app shows no question about GitHub.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-03",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "TH-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\", and the composer has the text \"Fix the test\". A person presses Cmd+Enter (Ctrl+Enter on Windows and Linux) in the composer. The main view shows the home screen with an empty composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\", and the composer has the text \"Fix the test\". A person presses Cmd+Enter (Ctrl+Enter on Windows and Linux) in the composer. The sidebar has a row for a new thread, and the agent of that thread gets the message \"Fix the test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\", and a person selected a model, \"Supervised\", \"New worktree\" and the base branch \"develop\". The person types a message and presses Cmd+Enter (Ctrl+Enter on Windows and Linux). The empty home composer shows the same Project, model, Permission mode, \"New worktree\" and base branch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of the home screen has the text \"Fix the test\". A person presses Cmd+Alt+Enter (Ctrl+Alt+Enter on Windows and Linux) in the composer. The main view shows the home screen with an empty composer, and the sidebar has a row for a new thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-224"]
+  },
+  {
+    "id": "TH-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" on the page Chat of Settings is \"⌘ + Enter always\". A person types a message in the composer of the home screen and presses Cmd+Shift+Enter. The main view shows the home screen with an empty composer, and the sidebar has a row for a new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TH-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" on the page Chat of Settings is \"⌘ + Enter always\". A person types a message in the composer of the home screen and presses Cmd+Enter. The main view shows the new thread with the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-04",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "TH-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder, and that folder is not on the disk. A person sends a message in the thread. A warning at the end of the timeline shows the title \"Workspace folder missing\" and the path of the folder.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L55-L61"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  }
+]

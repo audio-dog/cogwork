@@ -1,0 +1,413 @@
+[
+  {
+    "id": "TH-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, and the folder and its local branch are gone. A person sends a message in the thread. The thread shows the worktree setup card with the failure and the controls \"Retry\", \"Work locally\" and \"Open terminal\", and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["GC-16", "GC-06"]
+  },
+  {
+    "id": "TH-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread is pinned, one thread is active, and no thread works. The app starts. The thread list shows the two cards with no label \"Pinned\", no label \"Active\" and no count above them.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-31"]
+  },
+  {
+    "id": "TH-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread is pinned, two threads are active, and no thread works. The app starts. The card of the pinned thread is above the cards of the two active threads, in one list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-32"]
+  },
+  {
+    "id": "TH-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An active thread is in the open list. Its agent starts to work. The card leaves the open list, and the header of the shelf \"Working\" shows the count \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-32", "LP-33", "CM-40", "HI-04"]
+  },
+  {
+    "id": "TH-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread that is not pinned ends its turn, and its background work continues. A person opens the shelf \"Working\". The shelf has the card of the thread, and the open list does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-33"]
+  },
+  {
+    "id": "TH-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A pinned thread is in the open list. Its agent starts to work. The card stays at its place in the open list, and the shelf \"Working\" does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-33"]
+  },
+  {
+    "id": "TH-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread works, one thread is snoozed, and one thread is settled. The app starts on the home screen. Below the cards, the thread list has the shelf headers \"Working\", \"Snoozed\" and \"Settled\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-34"]
+  },
+  {
+    "id": "TH-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread is snoozed, and two threads are settled. The app starts. The shelves \"Snoozed\" and \"Settled\" are closed: the list shows their headers with the counts \"1\" and \"2\", and no row of these threads.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-34", "LP-35"]
+  },
+  {
+    "id": "TH-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads are settled, and the shelf \"Settled\" is closed. A person clicks its header. The rows of the two threads show below the header, and the arrow of the header points down.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-35", "LP-109"]
+  },
+  {
+    "id": "TH-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" is open. A person clicks its header. The rows of the shelf go, and the header stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-35", "LP-109"]
+  },
+  {
+    "id": "TH-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has one card and the closed shelf \"Settled\", and it is shorter than the sidebar. The app starts. The header \"Settled\" is at the bottom of the thread list, directly above the footer of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-34"]
+  },
+  {
+    "id": "TH-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than the sidebar can show, and one thread is settled. A person scrolls the list to its end. The header \"Settled\" is below the last card, and it moved with the cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-34"]
+  },
+  {
+    "id": "TH-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No thread is settled, and one thread is active. The app starts. The thread list has no header \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-36", "LP-D5", "LP-162"]
+  },
+  {
+    "id": "TH-08.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread is settled, and the shelf \"Settled\" is open. A person clicks \"Un-settle\" in the row of the thread. The thread list has no header \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-36", "LP-D5", "LP-162"]
+  },
+  {
+    "id": "TH-08.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has no header \"Settled\". A person settles the first thread. The header \"Settled\" shows at the bottom of the list with the count \"1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-107", "LP-36"]
+  },
+  {
+    "id": "TH-08.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has a settled thread, and the Project \"docs-site\" has only an active thread. A person clicks \"docs-site\" in the Projects menu. The thread list has no header \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-36"]
+  },
+  {
+    "id": "TH-08.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One thread works, and one thread is settled. A person opens the shelves \"Working\" and \"Settled\". The thread in \"Working\" shows as a card of three lines, and the thread in \"Settled\" shows as one line with its title and its time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-37", "LP-52", "LP-47"]
+  },
+  {
+    "id": "TH-08.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A pinned, a snoozed and a settled thread exist. A person closes the app and starts it again on the same Data folder. The pinned thread is the first card, and the shelves \"Snoozed\" and \"Settled\" each have their thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["CM-40", "CM-21"]
+  },
+  {
+    "id": "TH-08.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two active threads are in the open list, and none is open. A person clicks the first card. The first card has the page background and a border, and the second card has none.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-55"]
+  },
+  {
+    "id": "TH-08.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is idle and read, and a different thread has a result that the person did not read. A person looks at the two cards in the open list. The title of the open thread has normal weight, and the title of the other thread has medium weight.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-55"]
+  },
+  {
+    "id": "TH-08.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One of two threads in the open list is open. A person puts the pointer on the card of the other thread. That card has the hover fill, and the card of the open thread keeps the page background.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-55"]
+  },
+  {
+    "id": "TH-08.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than the sidebar can show, and it is at its start. A person looks at the list. The bottom edge of the list fades into the footer, and the top edge has no fade.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-12", "WR-3"]
+  },
+  {
+    "id": "TH-08.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than the sidebar can show. A person scrolls the list to its end. The top edge of the list fades, and the bottom edge has no fade.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-12", "WR-3"]
+  },
+  {
+    "id": "TH-08.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than the sidebar can show, and its bottom edge fades. A person moves the keyboard focus to a card with Tab. No edge of the list fades.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-12"]
+  },
+  {
+    "id": "TH-08.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than the sidebar can show. A person scrolls the list. The row with the search field and the row with the filters \"Chats\", \"Runs\" and \"Needs you\" stay at their place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-3", "WR-1"]
+  },
+  {
+    "id": "TH-08.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The footer of the sidebar has only three icon buttons: \"Settings\", \"Workflows\" and \"Usage\". It has no button \"Pull requests\" and no button \"Issues\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-9", "LP-10", "LP-164"]
+  },
+  {
+    "id": "TH-08.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tooltip of the icon button \"Settings\" in the footer of the sidebar shows. A person moves the pointer to the icon button \"Usage\". The tooltip \"Usage\" shows, and the tooltip \"Settings\" goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-D7", "LP-G8"]
+  },
+  {
+    "id": "TH-08.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no thread, and the Projects menu has no Project selected. The app starts. The thread list shows the text \"No threads yet\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-44"]
+  },
+  {
+    "id": "TH-08.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts for the first time on a new Data folder. A person opens the View menu in the header of the thread list. The choice \"Status\" is on below the title \"Group by\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-Q1"]
+  },
+  {
+    "id": "TH-08.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A chat thread works in the Project folder, with no worktree. A person looks at its card. The third line of the card shows a branch icon and \"main\", and no name of a machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-49", "LP-58", "LP-163"]
+  },
+  {
+    "id": "TH-08.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has an active thread. A person looks at its card in the open list. The first line of the card shows the mark \"CK\" and the name \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-30", "LP-48"]
+  },
+  {
+    "id": "TH-08.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflow \"Implement\" started a Run for the item \"#12\", and the Run has a thread. A person looks at the card of that thread. The third line of the card shows a flash icon and \"Implement · #12\", and no branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-58", "WR-44"]
+  },
+  {
+    "id": "TH-08.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run waits for an approval, no person sent a message in its thread, and no filter is on. The app starts. The open list has a card for the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-Q2", "WR-D8", "CM-06", "SL-35", "WR-30", "WR-31"]
+  },
+  {
+    "id": "TH-08.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run is in the open list. A person clicks its card. The main view shows the thread, with the Run banner above the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["SL-35"]
+  },
+  {
+    "id": "TH-08.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Work item waits in the queue for a Workflow, and no filter is on. The app starts. The thread list has no row for that Work item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-30"]
+  },
+  {
+    "id": "TH-08.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works, and no filter is on. A person opens the shelf \"Working\". The shelf has the card of the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-31", "WR-30"]
+  },
+  {
+    "id": "TH-08.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, and no person opened its thread. The app starts. The card of the thread is in the open list, and it shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["WR-31", "WR-Q12"]
+  }
+]

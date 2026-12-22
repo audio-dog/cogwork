@@ -1,0 +1,36 @@
+[
+  {
+    "id": "AS-101",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-PR-271 says that the row \"Project folder\" on the page Projects of Settings shows the problem when the folder is missing, and that a control selects the new folder, but no row gives the words, and t3code has no such control in that row. The row shows the badge \"Missing\" of SP-PR-125 in the warning colour, and the button \"Change project folder\", which opens the same folder picker as the button of the thread. The other choice: the row shows only a warning text, and a person corrects the folder only from a thread.",
+    "reason": "SP-PR-125 has the badge \"Missing\" for a folder in the same section. The label \"Change project folder\" is that of the button of t3code in the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-102",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-6 says that the top row of the chat column moves the window, and that only a control in it does not. A Scenario cannot move a window through its drag region, because the operating system does the drag. A module test shows that the top row has the drag region, and that each control in it is outside the region. The other choice: a person checks the drag by hand.",
+    "reason": "LP-6 gives the behaviour. The input of a Scenario goes to the page, and not to the window frame.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["LP-6"]
+  },
+  {
+    "id": "AS-103",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "No row says what the home screen shows when the app has no Project. LP-114 puts the composer on the home screen each time that no thread is open, and LP-119 gives the home screen with no Project. t3code shows a screen with no composer and with the buttons \"Add project\" and \"Start without a project\". The home screen shows the form of LP-119: the headline \"What should we work on?\", the Project picker \"No project\", and the composer. The other choice: the screen of t3code with its two buttons.",
+    "reason": "LP-114 and LP-119 are from the prototype that the maintainer accepted, and \"Add project\" is in the Projects menu (LP-20).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

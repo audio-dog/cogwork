@@ -1,0 +1,380 @@
+[
+  {
+    "id": "TH-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The data of the app has three threads. The app starts. The main view shows the home screen with the headline and the composer, and no thread is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-2", "LP-114"]
+  },
+  {
+    "id": "TH-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app starts. The header of the thread list is one row with the search field \"Search\", then the icon buttons \"Projects\", \"View\" and \"New thread\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-D2", "LP-13", "LP-15"]
+  },
+  {
+    "id": "TH-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the icon button \"New thread\" in the header of the thread list. The tooltip \"New thread\" shows below the button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-15"]
+  },
+  {
+    "id": "TH-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person clicks the icon button \"New thread\" in the header of the thread list. The main view shows the home screen.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-16", "LP-15"]
+  },
+  {
+    "id": "TH-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in the composer. A person presses Cmd+N (Ctrl+N on Windows and Linux). The main view shows the home screen.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-KB-224", "LP-16"]
+  },
+  {
+    "id": "TH-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in the composer. A person presses Cmd+Shift+O (Ctrl+Shift+O on Windows and Linux). The main view shows the home screen.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-KB-224", "LP-16"]
+  },
+  {
+    "id": "TH-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and a thread of the Project \"cogwork\" is open. A person presses Cmd+Shift+N (Ctrl+Shift+N on Windows and Linux). The home screen shows the headline \"What should we build in cogwork?\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/chatRouteCommands.ts#L125-L131"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-KB-224", "LP-116"]
+  },
+  {
+    "id": "TH-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" is the only Project. A person opens the home screen. The headline above the composer is \"What should we build in cogwork?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-116", "LP-114"]
+  },
+  {
+    "id": "TH-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist. A person clicks the Project name in the headline of the home screen. A menu opens with the items \"cogwork\", \"docs-site\" and \"No project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-117", "LP-116"]
+  },
+  {
+    "id": "TH-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The headline of the home screen is \"What should we build in cogwork?\". A person opens the menu of the Project name and clicks \"docs-site\". The headline is \"What should we build in docs-site?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-116", "LP-117"]
+  },
+  {
+    "id": "TH-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The headline of the home screen is \"What should we build in cogwork?\". A person looks at the top row of the chat column. It shows the breadcrumb \"cogwork / New thread\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": []
+  },
+  {
+    "id": "TH-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the Project \"cogwork\". A person clicks the text button \"or start without a project\". The headline changes to \"What should we work on?\", and the composer is at the same place in the window as before the click.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-115", "LP-118", "LP-119"]
+  },
+  {
+    "id": "TH-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and its card in the thread list has the page background and a border. A person clicks the icon button \"New thread\". The card of that thread has no page background and no border.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-56"]
+  },
+  {
+    "id": "TH-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and \"docs-site\" is archived. A person opens the menu of the Project name on the home screen. The menu has no item \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-PR-200"]
+  },
+  {
+    "id": "TH-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and only \"docs-site\" is pinned. A person opens the menu of the Project name on the home screen. \"docs-site\" is the first Project in the menu.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-PR-200", "SP-PR-17"]
+  },
+  {
+    "id": "TH-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" is not pinned, and the Projects menu in the header of the thread list is open. A person moves the highlight to the row \"cogwork\". The row shows two icon buttons at its right: \"Project settings for cogwork\" and \"Pin cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-25"]
+  },
+  {
+    "id": "TH-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and the Projects menu in the header of the thread list is open. A person clicks \"Pin docs-site\" in the row \"docs-site\", and moves the highlight to the row \"cogwork\". The row \"docs-site\" still shows its filled pin icon with the name \"Unpin docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-26"]
+  },
+  {
+    "id": "TH-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and only \"docs-site\" is pinned. A person opens the Projects menu in the header of the thread list. The row \"docs-site\" is the first Project row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-26", "SP-PR-17", "SP-PR-200"]
+  },
+  {
+    "id": "TH-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has a model and the effort \"High\" in the row \"Model\" for all Projects. A person opens the home screen. The model button of the composer shows that model and \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "TH-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has \"Supervised\" in the row \"Permissions\" for all Projects. A person opens the home screen. The controls of the home composer show \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "TH-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has \"New worktree\" in the row \"Workspace\" for all Projects. A person opens the home screen with a Project that has a Repository. The row below the composer card shows \"New worktree\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81"]
+  },
+  {
+    "id": "TH-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Threads of Settings has \"Full access\" in the row \"Permissions\" for all Projects and \"Supervised\" for the Project \"docs-site\". A person opens the home screen and chooses \"docs-site\" in the menu of the Project name. The controls of the home composer show \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-TH-81", "SP-03"]
+  },
+  {
+    "id": "TH-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Settings file has a value for the default Permission mode. A person starts a thread from the home screen, and the agent runs a shell command. The command runs, and the timeline shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["SP-03"]
+  },
+  {
+    "id": "TH-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen and presses Enter. The main view shows the new thread with the message \"Fix the test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-114"]
+  },
+  {
+    "id": "TH-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen and presses Enter. The sidebar has a row for the new thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": []
+  },
+  {
+    "id": "TH-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository, and the row below the composer card shows \"Current checkout\" and the branch \"main\". A person sends a message. The open thread shows no row below the composer card.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer-home.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-279"]
+  },
+  {
+    "id": "TH-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository. A person selects \"Current checkout\" below the composer card and sends a message. The agent starts in the Project folder, and the disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "TH-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository. A person selects \"New worktree\" below the composer card and sends a message. The disk has a new worktree folder, and the agent starts in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "TH-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has the Repositories \"api\" and \"web\". A person selects \"New worktree\", selects only the Repository \"api\", and sends a message. The new worktree folder has a worktree of \"api\" and no worktree of \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["PM-28"]
+  },
+  {
+    "id": "TH-01.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project. The app starts. The home screen shows the headline \"What should we work on?\", the Project picker with the text \"No project\" below it, and the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-103", "LP-119"]
+  },
+  {
+    "id": "TH-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the headline \"What should we build in cogwork?\". A person clicks the text button \"or start without a project\" below the headline. The headline is \"What should we work on?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-118", "LP-119"]
+  },
+  {
+    "id": "TH-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project. A person clicks the text button \"or start without a project\". The line below the headline shows the Project picker with the text \"No project\" in the place of the text button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-119", "LP-118"]
+  },
+  {
+    "id": "TH-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project. A person opens the menu of the Project name in the headline and clicks \"No project\". The headline is \"What should we work on?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["LP-117", "LP-119"]
+  }
+]

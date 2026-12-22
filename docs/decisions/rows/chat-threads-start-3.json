@@ -1,0 +1,332 @@
+[
+  {
+    "id": "TH-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder, and that folder is not on the disk. A person sends a message in the thread. The warning \"Workspace folder missing\" has the buttons \"Change project folder\", \"Continue without project\" and \"Check again\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L63-L86"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline. A person types a message in the composer. The send button is disabled, and its status text is \"Workspace folder missing\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4313-L4318"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline, and the composer has a text. A person presses Enter in the composer. The text stays in the composer, and the agent gets no message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L524-L536"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline, and the folder is not on the disk. A person clicks \"Check again\". The warning stays, and the send button stays disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L83-L85"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline, and the folder is on the disk again at the same path. A person clicks \"Check again\". The warning goes, and the person can send a message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L83-L85"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline. A person clicks \"Change project folder\". A folder picker opens with a text field that has the placeholder \"Choose a workspace folder\" and with the button \"Use folder\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2926-L2929",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2963-L2965"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Add project starts in\" has no value, and the warning \"Workspace folder missing\" is at the end of the timeline. A person clicks \"Change project folder\". The text field of the folder picker has the text \"~/\", and the list below it shows the folders of the home folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L481-L490"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and the warning \"Workspace folder missing\" is at the end of the timeline. A person clicks \"Change project folder\". The foot of the folder picker has the button \"Open in Finder\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3473-L3482"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder picker of \"Change project folder\" is open. A person types the path of a folder that is on the disk and clicks \"Use folder\". The picker closes, and a toast shows \"Project folder updated\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2426-L2434"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-09"]
+  },
+  {
+    "id": "TH-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" was moved, and a thread of it shows the warning \"Workspace folder missing\". A person selects the new folder in the folder picker of \"Change project folder\". The warning goes, and the next message starts the agent in the new folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-09", "RD-551"]
+  },
+  {
+    "id": "TH-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the folder of the Project \"cogwork\", and that folder was moved. A person selects the new folder with \"Change project folder\" in the first thread, and then sends a message in the second thread. The agent of the second thread starts in the new folder, and the second thread shows no warning.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-09"]
+  },
+  {
+    "id": "TH-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" was moved, and the Project has its own value for \"Permissions\". A person selects the new folder with \"Change project folder\". The folder `projects/<ProjectId>/` in the Data folder has the same name as before, and the page Threads of Settings shows the same value for the Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-09"]
+  },
+  {
+    "id": "TH-07.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" is not on the disk. A person opens the page Projects of Settings. The Project \"cogwork\" is in the Project picker, and its threads are in the thread list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-09", "SP-PR-271"]
+  },
+  {
+    "id": "TH-07.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the Project \"cogwork\" is not on the disk. A person selects \"cogwork\" on the page Projects of Settings. The row \"Project folder\" shows the badge \"Missing\" and the button \"Change project folder\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["SP-PR-271", "PM-09", "AS-101"]
+  },
+  {
+    "id": "TH-07.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Project folder\" on the page Projects of Settings shows the badge \"Missing\" for the Project \"cogwork\". A person clicks \"Change project folder\" in the row and selects the new folder. The row shows the new path and no badge \"Missing\", and the threads of the Project stay in the thread list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["SP-PR-271", "PM-09", "AS-101"]
+  },
+  {
+    "id": "TH-07.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and the folder of \"cogwork\" is not on the disk. A person selects the folder of \"docs-site\" in the folder picker of \"Change project folder\" and clicks \"Use folder\". The picker stays open with the error \"Could not change the project folder.\", and the Project folder does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ThreadWorkspaceService.ts#L295-L302",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2410-L2416"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-05"]
+  },
+  {
+    "id": "TH-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the folder of the Project \"cogwork\", that folder was removed, and the thread \"Fix the test\" still works. A person selects a new folder with \"Change project folder\" in the other thread. The picker stays open with the error “\"Fix the test\" is still working in this project. Finish or stop it first.”",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ThreadWorkspaceService.ts#L273-L293"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The warning \"Workspace folder missing\" is at the end of the timeline. A person clicks \"Continue without project\". A dialog opens with the title \"Continue without project\", the text \"This thread will continue in an empty folder. Its conversation stays here.\", and the buttons \"Cancel\" and \"Continue\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L169-L179",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L260-L265"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Continue without project\" is open. A person clicks \"Cancel\". The dialog closes, and the warning \"Workspace folder missing\" stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L260-L262"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Continue without project\" is open. A person presses Escape. The dialog closes, and the warning \"Workspace folder missing\" stays.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L159-L163"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Continue without project\" is open. A person clicks \"Continue\". The dialog closes, a toast shows \"Thread workspace updated\", and the warning \"Workspace folder missing\" goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadWorkspaceDialog.tsx#L150-L154"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Continue\" in the dialog \"Continue without project\" of a thread of the Project \"cogwork\". The person sends a message. The agent starts in a new empty folder in `scratch/` of the Data folder, and the earlier messages are in the timeline.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ThreadWorkspaceService.ts#L354-L363"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["CM-41", "PM-13", "GC-01"]
+  },
+  {
+    "id": "TH-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads of the Project \"cogwork\" exist, and the folder of the Project is not on the disk. A person clicks \"Continue without project\" and \"Continue\" in the first thread. The card of the first thread shows \"No project\", and the card of the second thread shows \"cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["CM-41"]
+  },
+  {
+    "id": "TH-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is inside a Repository, and the Project folder of a thread is not on the disk. A person sends a message in the thread. The warning \"Workspace folder missing\" has no button \"Continue without project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["PM-16"]
+  },
+  {
+    "id": "TH-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project exists, and its folder in `scratch/` is not on the disk. A person sends a message in the thread. The folder is on the disk again at the same path, the agent starts in it, and the timeline shows no warning \"Workspace folder missing\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/workspace/restoreMissingWorktree.ts#L81-L100"
+    ],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": []
+  },
+  {
+    "id": "TH-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder, cleanup removed that folder, and the local branch exists. A person sends a message in the thread. The worktree folder is on the disk again on the same branch, the agent starts in it, and the timeline shows no warning \"Workspace folder missing\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["GC-16", "GC-12"]
+  }
+]

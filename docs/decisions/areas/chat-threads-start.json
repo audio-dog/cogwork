@@ -112,6 +112,223 @@
       "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7850258144",
       "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
     ],
-    "notHere": []
+    "notHere": [
+      {
+        "row": "CM-A3",
+        "reason": "WR-D8 replaces it, and TH-08 lists WR-D8."
+      },
+      {
+        "row": "LP-D1",
+        "reason": "WE-D5 and WE-D8 replace it, and its subject is the place of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-G2",
+        "reason": "It is the input of the search field of the thread list, which TH-38 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-Q3",
+        "reason": "It is about the Activity tab of the old right panel, and no feature of the area has a right panel."
+      },
+      {
+        "row": "LP-G4",
+        "reason": "It is the card that shows on hover of a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-G5",
+        "reason": "It is the trigger of the Projects menu, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-G9",
+        "reason": "It is the surface of the composer card, which the features of the composer build (CO-01, CO-21)."
+      },
+      {
+        "row": "LP-11",
+        "reason": "WR-A8 replaces it, and its subject is a mark on the Workflows button, which AU-06 builds."
+      },
+      {
+        "row": "LP-14",
+        "reason": "It is about the search field of the thread list, which TH-38 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-17",
+        "reason": "It is about the View menu and the choice of a view, which TH-14 and TH-47 build."
+      },
+      {
+        "row": "LP-18",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-19",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-20",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-21",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-22",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-23",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-24",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-27",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-28",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-29",
+        "reason": "It is about the Projects menu and the Project scope of the thread list, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-38",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-39",
+        "reason": "It is about the Worktree view, which TH-47 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-40",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-41",
+        "reason": "It is about the count and the dot of a closed folder in the Project view and the Worktree view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-42",
+        "reason": "It is about the button in a folder header of the Project view and the Worktree view, and TH-14 has the act of the person (threads-lifecycle)."
+      },
+      {
+        "row": "LP-43",
+        "reason": "It is about a view of the thread list that is not the Status view, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-45",
+        "reason": "WR-D8 replaces it, and TH-08 lists WR-D8."
+      },
+      {
+        "row": "LP-46",
+        "reason": "It is about the choice between the views of the thread list, which TH-14 and TH-47 build."
+      },
+      {
+        "row": "LP-50",
+        "reason": "It is the one-line row of a folder, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-51",
+        "reason": "It is the two-line row of a folder, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-53",
+        "reason": "It is about the weight of a title by the state of the thread, which TH-23 and TH-21 build."
+      },
+      {
+        "row": "LP-54",
+        "reason": "It is about the strength of a card that works, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-57",
+        "reason": "It is about the text of a title that a model writes, which TH-12 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-59",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-60",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-61",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-62",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-63",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-64",
+        "reason": "It is about the status of a result that the person did not read, which TH-21 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-66",
+        "reason": "It is about the status or the time on a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-67",
+        "reason": "It is about the mark of a result that the person did not read, which TH-21 and TH-23 build."
+      },
+      {
+        "row": "LP-157",
+        "reason": "WR-D2 replaces it, and its subject is an inbox of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-158",
+        "reason": "WR-D2 replaces it, and its subject is a list of the Runs, which AU-06 builds."
+      },
+      {
+        "row": "LP-159",
+        "reason": "WR-D7 replaces it, and its subject is the view of a Run, which AU-06 builds."
+      },
+      {
+        "row": "LP-165",
+        "reason": "It is about the View button, which TH-14 builds (threads-lifecycle)."
+      },
+      {
+        "row": "LP-166",
+        "reason": "It is about the Worktree view, which TH-47 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-167",
+        "reason": "It is about the colour of a status, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "LP-168",
+        "reason": "It is about the buttons to wake and to un-settle a thread, which TH-15 and TH-16 build (threads-lifecycle)."
+      },
+      {
+        "row": "LP-169",
+        "reason": "It is about controls that the composer, the hover card and the thread menu do not have, and no feature of the area builds one of them."
+      },
+      {
+        "row": "LP-170",
+        "reason": "It is about the card that shows on hover of a thread row, which TH-23 builds (threads-panel)."
+      },
+      {
+        "row": "PM-24",
+        "reason": "It is about the source of the pull requests of a Project, and no feature of the area reads a pull request."
+      },
+      {
+        "row": "SET-02",
+        "reason": "It is about the form and the place of the Settings files, which ST-32 builds."
+      },
+      {
+        "row": "WE-1",
+        "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
+      },
+      {
+        "row": "WE-2",
+        "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
+      }
+    ]
   }
 ]
