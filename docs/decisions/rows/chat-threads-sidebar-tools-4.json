@@ -175,7 +175,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["AS-403", "AS-302"]
+    "cites": ["AS-403"]
   },
   {
     "id": "TH-40.7",
@@ -197,7 +197,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["AS-403", "LP-49", "LP-58", "LP-163", "AS-302"]
+    "cites": ["AS-403", "LP-49", "LP-58", "LP-163"]
   },
   {
     "id": "TH-40.9",

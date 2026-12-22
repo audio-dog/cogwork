@@ -111,7 +111,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-203", "AS-410", "SP-TH-53", "SP-TH-99", "SP-Q209"]
+    "cites": ["AS-410", "SP-TH-53", "SP-TH-99", "SP-Q209"]
   },
   {
     "id": "TH-16.30",

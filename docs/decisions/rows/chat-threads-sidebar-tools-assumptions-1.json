@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-AP-172 and SP-AP-75 (random sample threads), SP-TH-137 and SP-TH-42 (an empty amount), SP-TH-96 and SP-TH-47 (the clock of the previews), SP-TH-131 and SP-TH-127 (the snooze editor is read-only when the file does not parse, with a tooltip), SP-AP-182 and the prototype (the button \"Customize\" is then read-only). The row of the table \"The build must also make\" wins. The other choice: the row of the prototype wins.",
+    "words": "The catalogs of the Settings prototype have a table \"The build must also make\", and some of its rows say a different thing than a row of the prototype: SP-AP-172 and SP-AP-75 (random sample threads), SP-TH-96 and SP-TH-47 (the clock of the previews), SP-TH-131 and SP-TH-127 (the snooze editor is read-only when the file does not parse, with a tooltip), SP-AP-182 and the prototype (the button \"Customize\" is then read-only). The row of the table \"The build must also make\" wins. The other choice: the row of the prototype wins.",
     "reason": "Each of these rows corrects a limit of the prototype on purpose.",
     "sources": [],
     "proof": "scenario",

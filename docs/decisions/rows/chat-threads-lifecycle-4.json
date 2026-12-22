@@ -245,7 +245,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-203", "AS-409", "LP-72", "SP-TH-52", "SP-TH-99"]
+    "cites": ["AS-409", "LP-72", "SP-TH-52", "SP-TH-99"]
   },
   {
     "id": "TH-16.3",
@@ -291,7 +291,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",
-    "cites": ["AS-203"]
+    "cites": ["AS-409"]
   },
   {
     "id": "TH-16.7",

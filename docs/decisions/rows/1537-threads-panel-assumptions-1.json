@@ -11,17 +11,6 @@
     "state": "open"
   },
   {
-    "id": "AS-302",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "The default layout of a thread row in SP-AP-82 hides the branch, and LP-49, LP-58 and WR-44 show the branch on the last line of the card. The spec assumes that the default layout has \"Branch and worktree\" as the first item of the lane \"Bottom\", and that \"Hidden\" is empty. The other choice: the last line shows no branch until the person changes the layout.",
-    "reason": "WR-44 is of the last prototype of the sidebar, and it keeps the branch for a chat thread. LP-163 gives the branch the place of the machine, which Cogwork does not have.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-303",
     "ticket": 1537,
     "kind": "assumption",

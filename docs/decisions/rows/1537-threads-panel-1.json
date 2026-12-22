@@ -290,7 +290,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-49", "LP-58", "LP-163", "SP-AP-82", "AS-302", "AS-403"]
+    "cites": ["LP-49", "LP-58", "LP-163", "SP-AP-82", "AS-403"]
   },
   {
     "id": "TH-23.27",

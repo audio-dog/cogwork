@@ -446,7 +446,8 @@
       { "row": "SL-36", "feature": "AU-06" },
       { "row": "AS-219", "feature": "CO-20" },
       { "row": "AS-219", "feature": "TH-08" },
-      { "row": "AS-220", "feature": "TH-46" }
+      { "row": "AS-220", "feature": "TH-46" },
+      { "row": "AS-209", "feature": "TH-46" }
     ]
   }
 ]

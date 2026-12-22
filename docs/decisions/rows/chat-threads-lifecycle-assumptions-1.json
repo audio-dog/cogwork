@@ -11,17 +11,6 @@
     "state": "open"
   },
   {
-    "id": "AS-203",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-72 gives the snooze menu the options and \"Custom…\", SP-TH-52 says that \"Indefinitely\" is always the last item of the menu, and SP-TH-53 and SP-Q209 say that menus offer only \"Custom…\" for an empty list. The spec assumes that a menu with one option or more has \"Indefinitely\" after the last option, and that the menu of an empty list has only \"Custom…\". \"Custom…\" is below a line in each case. The other choice: the menu has no \"Indefinitely\".",
-    "reason": "SP-TH-99 asks that the texts of the Settings page agree with the items of the menus. This is the one menu that agrees with SP-TH-52 and with SP-TH-53. t3code has \"Indefinitely\".",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-205",
     "ticket": 1537,
     "kind": "assumption",
@@ -71,7 +60,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-TH-64 says that an empty field \"Days of inactivity before auto-settle\" counts as 0 and saves 1, and SP-TH-137 says that an empty field does not write the minimum. The spec assumes that the field shows the stored value again and that Cogwork writes nothing. The other choice: the field stays empty and shows an error.",
+    "words": "SP-TH-42 and SP-TH-64 say that an empty number field counts as 0 and saves 1: the field \"Amount\" of a snooze option, and the field \"Days of inactivity before auto-settle\". SP-TH-137 says that an empty field does not write the minimum. The spec assumes that the field shows the stored value again and that Cogwork writes nothing. The other choice: the field stays empty and shows an error.",
     "reason": "SP-TH-137 is the later row, and SP-TH-100 shows the stored value again for a text that is not a number.",
     "sources": [],
     "proof": "scenario",
