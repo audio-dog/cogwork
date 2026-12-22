@@ -98,6 +98,7 @@ const threads = {
   assumptionIds: { prefix: "AS", from: 100, to: 199 },
   reads: [],
   notHere: [],
+  toOthers: [],
 };
 
 const chatScope = {

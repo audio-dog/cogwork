@@ -22,6 +22,7 @@ export const Area = Schema.Struct({
   assumptionIds: IdRange,
   reads: Schema.Array(Schema.NonEmptyString),
   notHere: Schema.Array(Schema.Struct({ row: RowId, reason: Schema.NonEmptyString })),
+  toOthers: Schema.Array(Schema.Struct({ row: RowId, feature: RowId })),
 });
 export type Area = typeof Area.Type;
 

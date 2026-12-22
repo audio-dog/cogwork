@@ -11,7 +11,7 @@ A row bears on a feature when the agent that builds the feature needs the row to
 3. **A row that names your feature:** the same check lists each row whose words name a feature ID of your area. Link it, or add it to `notHere`.
 4. **A row of a different area that decides a thing here.** Search the rows by the subject of each control of the feature: the label of the button, the name of the setting, the name of the list (`jq` with `test`). A Git setting can change what "Delete" does. A row of the Runs page can put a word on a thread row.
 
-A row that bears on a feature of a different area and that this feature does not list is a line in your report.
+A row that bears on a feature of a different area, which that feature does not list, goes into `toOthers` of your area record (`common.md`).
 
 ## Task 2: make `files` complete
 
@@ -80,7 +80,7 @@ Write `docs/spec/<spec>/<slug>.md`:
   ```
 
 - One part for the features that are not In: `<!-- decisions:out-of-scope TH-05, TH-06 -->` and the end mark.
-- `rows` parts for the rows of `rows` in your area record that bear on no feature, with one line of reason in your report.
+- `rows` parts for the rows of `rows` in your area record that bear on no feature of any area, with one line of reason in your report.
 - Leave each part empty between its two marks. The prose states no decision and no behaviour.
 
 ## Check and commit
@@ -97,7 +97,7 @@ You are done when it exits with 0. Commit: `docs(spec): the links and the lines 
 1. Counts for each feature: rows in `bears`, files, acceptance lines, assumptions.
 2. The output of the check.
 3. Each assumption: the ID and its words.
-4. Each row that bears on a feature of a different area and that this feature does not list: `row -> feature`.
+4. The count of the entries of `toOthers`, and each one that you were not sure of.
 5. Each row that bears on no feature, with the reason. Each `notHere` entry that you were not sure of.
 6. Each feature of task 4.
 7. Each row that looks wrong, old, or in contradiction with a different row (the two IDs and the two sentences).
