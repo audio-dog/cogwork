@@ -178,10 +178,13 @@ const isWordsOrLayout = (row: Row) => Row.guards["prototype-item"](row) && !isBe
 
 const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
 
-const needsLine = (row: Row) =>
-  (isBehaviourOrState(row) || Row.guards["reference-item"](row)) && !isReplaced(row);
+const isReferenceThatALineProves = (row: Row) =>
+  Row.guards["reference-item"](row) && proofKindOf(row) === "none";
 
-const needsListing = Row.isAnyOf([
+export const needsLine = (row: Row) =>
+  (isBehaviourOrState(row) || isReferenceThatALineProves(row)) && !isReplaced(row);
+
+export const needsListing = Row.isAnyOf([
   "decision",
   "inference",
   "finding",
@@ -190,14 +193,16 @@ const needsListing = Row.isAnyOf([
   "assumption",
 ]);
 
-const specStageFlags = ({ index, specFiles }: Evidence) => {
+export const isUnlistedIn = ({ index, specFiles }: Pick<Evidence, "index" | "specFiles">) => {
   const placements = placementsOf(specFiles);
+  return (row: Row) =>
+    needsListing(row) && index.listedBy(row.id).length === 0 && !placements.hasInRowsPart(row.id);
+};
+
+const specStageFlags = (evidence: Evidence) => {
+  const { index } = evidence;
   return [
-    flag(
-      "unlisted",
-      (row) => needsListing(row) && index.listedBy(row.id).length === 0 && !placements.hasInRowsPart(row.id),
-      "no feature has it in `bears`, and no `rows` part names it",
-    ),
+    flag("unlisted", isUnlistedIn(evidence), "no feature has it in `bears`, and no `rows` part names it"),
     flag(
       "prototype-line",
       (row) => needsLine(row) && !index.isCited(row.id),
@@ -275,9 +280,11 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
   return messages.flatMap((message) => found("ticket-ids", `#${ticket.number}`, message));
 };
 
+export const printIsStale = "run `pnpm decisions print`";
+
 const ticketViewFindings = (index: RowIndex, ticket: Ticket) => {
   const isStale = ticket.open && printTicketBody(index, ticket.body) !== ticket.body;
-  return found("view", `#${ticket.number}`, isStale ? "run `pnpm decisions print`" : undefined);
+  return found("view", `#${ticket.number}`, isStale ? printIsStale : undefined);
 };
 
 const ticketFindings = (index: RowIndex) => (ticket: Ticket) => [
@@ -295,7 +302,7 @@ const specFileFindings = (index: RowIndex, specFiles: ReadonlyArray<SpecFile>) =
     [
       ...unknownIdsIn(index, text).map(unknownIdMessage(index)),
       ...(marksWithNoEnd(text) > 0 ? ["a mark has no `<!-- decisions:end -->`"] : []),
-      ...(printed === text ? [] : ["run `pnpm decisions print`"]),
+      ...(printed === text ? [] : [printIsStale]),
     ].flatMap((message) => found("view", path, message)),
   );
 

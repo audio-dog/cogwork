@@ -23,6 +23,15 @@ const groups = [
     title: "Each feature of the journey is merged, and a Harness has no live run that passed",
   },
   { group: "view", title: "A printed view does not agree with its rows" },
+  { group: "plan", title: "The areas do not split the features, the rows, the IDs or the reference files" },
+  { group: "area-source", title: "The area reads a file, and no row of the area has it as a source" },
+  { group: "area-row", title: "The area does not place a row that is its work" },
+  {
+    group: "feature-line",
+    title: "A feature lists the row, and no acceptance line of that feature cites it",
+  },
+  { group: "line-form", title: "An acceptance line has no source, or a form that a Scenario cannot run" },
+  { group: "audit", title: "The audit of a feature is not clean" },
 ] as const;
 
 export type FindingGroup = (typeof groups)[number]["group"];

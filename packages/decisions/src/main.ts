@@ -5,10 +5,15 @@ import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import { printCommand, reportCommand } from "./commands.ts";
+import { areaCommand, areasCommand, printCommand, reportCommand } from "./commands.ts";
 import * as GitHub from "./github.ts";
 
-const decisions = Command.withSubcommands(Command.make("decisions"), [reportCommand, printCommand]);
+const decisions = Command.withSubcommands(Command.make("decisions"), [
+  reportCommand,
+  printCommand,
+  areaCommand,
+  areasCommand,
+]);
 
 NodeRuntime.runMain(
   Command.run(decisions, { version: "0.0.0" }).pipe(
