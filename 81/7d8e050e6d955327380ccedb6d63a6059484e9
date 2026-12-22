@@ -1,0 +1,158 @@
+docs/decisions/rows/1523-features-approvals-plan-1.json
+  h_46518a29d4dd91 44,59-72
+docs/decisions/rows/1523-features-approvals-plan-2.json
+  h_46518a29d4dd91 14
+docs/decisions/rows/1523-features-automation-model-1.json
+  h_46518a29d4dd91 91-110,143-148
+docs/decisions/rows/1523-features-automation-model-2.json
+  h_46518a29d4dd91 119
+docs/decisions/rows/1523-features-composer-1.json
+  h_46518a29d4dd91 78,133,172-182,256
+docs/decisions/rows/1523-features-composer-2.json
+  h_46518a29d4dd91 139
+docs/decisions/rows/1523-features-diff-files-1.json
+  h_46518a29d4dd91 13,51-54,81,94,163-167
+docs/decisions/rows/1523-features-diff-files-2.json
+  h_46518a29d4dd91 13
+docs/decisions/rows/1523-features-models-1.json
+  h_46518a29d4dd91 275
+docs/decisions/rows/1523-features-projects-1.json
+  h_46518a29d4dd91 246-247
+docs/decisions/rows/1523-features-search-handoff-1.json
+  h_46518a29d4dd91 14,124-125,188
+docs/decisions/rows/1523-features-settings-frame-1.json
+  h_46518a29d4dd91 93-94
+docs/decisions/rows/1523-features-settings-general-1.json
+  h_46518a29d4dd91 29-30,126,171
+docs/decisions/rows/1523-features-source-control-3.json
+  h_46518a29d4dd91 108,121
+docs/decisions/rows/1523-features-subagents-1.json
+  h_46518a29d4dd91 14,40-41,71-82,159-173,187-201
+docs/decisions/rows/1523-features-terminal-1.json
+  h_46518a29d4dd91 39,106,119
+docs/decisions/rows/1523-features-threads-detail-1.json
+  h_46518a29d4dd91 60-121,153-192,206-325,338-391,417-524,539-608,621-662
+docs/decisions/rows/1523-features-threads-detail-2.json
+  h_46518a29d4dd91 26-51,99-100,200-216
+docs/decisions/rows/1523-features-threads-list-1.json
+  h_46518a29d4dd91 90-91,424-427,483-484,763-768
+docs/decisions/rows/1523-features-threads-list-2.json
+  h_46518a29d4dd91 101-102,204-205,381-383,519-521
+docs/decisions/rows/1523-features-timeline-1.json
+  h_46518a29d4dd91 39,92,210
+docs/decisions/rows/1523-features-turn-control-1.json
+  h_46518a29d4dd91 13,51-52,79,92,149-150,193,206
+docs/decisions/rows/1523-features-usage-1.json
+  h_46518a29d4dd91 15
+docs/decisions/rows/chat-threads-panel-1.json
+  h_46518a29d4dd91 1-420
+docs/decisions/rows/chat-threads-panel-10.json
+  h_46518a29d4dd91 1-420
+docs/decisions/rows/chat-threads-panel-11.json
+  h_46518a29d4dd91 1-400
+docs/decisions/rows/chat-threads-panel-12.json
+  h_46518a29d4dd91 1-398
+docs/decisions/rows/chat-threads-panel-13.json
+  h_46518a29d4dd91 1-430
+docs/decisions/rows/chat-threads-panel-14.json
+  h_46518a29d4dd91 1-404
+docs/decisions/rows/chat-threads-panel-15.json
+  h_46518a29d4dd91 1-398
+docs/decisions/rows/chat-threads-panel-16.json
+  h_46518a29d4dd91 1-457
+docs/decisions/rows/chat-threads-panel-17.json
+  h_46518a29d4dd91 1-475
+docs/decisions/rows/chat-threads-panel-18.json
+  h_46518a29d4dd91 1-382
+docs/decisions/rows/chat-threads-panel-19.json
+  h_46518a29d4dd91 1-169
+docs/decisions/rows/chat-threads-panel-2.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-panel-20.json
+  h_46518a29d4dd91 1-388
+docs/decisions/rows/chat-threads-panel-21.json
+  h_46518a29d4dd91 1-349
+docs/decisions/rows/chat-threads-panel-22.json
+  h_46518a29d4dd91 1-345
+docs/decisions/rows/chat-threads-panel-23.json
+  h_46518a29d4dd91 1-234
+docs/decisions/rows/chat-threads-panel-3.json
+  h_46518a29d4dd91 1-442
+docs/decisions/rows/chat-threads-panel-4.json
+  h_46518a29d4dd91 1-427
+docs/decisions/rows/chat-threads-panel-5.json
+  h_46518a29d4dd91 1-425
+docs/decisions/rows/chat-threads-panel-6.json
+  h_46518a29d4dd91 1-453
+docs/decisions/rows/chat-threads-panel-7.json
+  h_46518a29d4dd91 1-468
+docs/decisions/rows/chat-threads-panel-8.json
+  h_46518a29d4dd91 1-478
+docs/decisions/rows/chat-threads-panel-9.json
+  h_46518a29d4dd91 1-411
+docs/decisions/rows/chat-threads-panel-assumptions-1.json
+  h_46518a29d4dd91 1-180
+docs/decisions/rows/chat-threads-panel-assumptions-2.json
+  h_46518a29d4dd91 1-156
+docs/decisions/rows/chat-threads-panel-assumptions-3.json
+  h_46518a29d4dd91 1-105
+docs/decisions/rows/chat-threads-panel-assumptions-4.json
+  h_46518a29d4dd91 1-156
+docs/decisions/rows/chat-threads-panel-assumptions-5.json
+  h_46518a29d4dd91 1-138
+docs/decisions/rows/chat-threads-panel-assumptions-6.json
+  h_46518a29d4dd91 1-44
+docs/decisions/rows/chat-threads-panel-reference-1.json
+  h_46518a29d4dd91 1-283
+docs/decisions/rows/chat-threads-panel-reference-10.json
+  h_46518a29d4dd91 1-261
+docs/decisions/rows/chat-threads-panel-reference-11.json
+  h_46518a29d4dd91 1-262
+docs/decisions/rows/chat-threads-panel-reference-12.json
+  h_46518a29d4dd91 1-253
+docs/decisions/rows/chat-threads-panel-reference-13.json
+  h_46518a29d4dd91 1-32
+docs/decisions/rows/chat-threads-panel-reference-14.json
+  h_46518a29d4dd91 1-242
+docs/decisions/rows/chat-threads-panel-reference-15.json
+  h_46518a29d4dd91 1-254
+docs/decisions/rows/chat-threads-panel-reference-16.json
+  h_46518a29d4dd91 1-249
+docs/decisions/rows/chat-threads-panel-reference-17.json
+  h_46518a29d4dd91 1-150
+docs/decisions/rows/chat-threads-panel-reference-18.json
+  h_46518a29d4dd91 1-201
+docs/decisions/rows/chat-threads-panel-reference-19.json
+  h_46518a29d4dd91 1-78
+docs/decisions/rows/chat-threads-panel-reference-2.json
+  h_46518a29d4dd91 1-246
+docs/decisions/rows/chat-threads-panel-reference-3.json
+  h_46518a29d4dd91 1-263
+docs/decisions/rows/chat-threads-panel-reference-4.json
+  h_46518a29d4dd91 1-258
+docs/decisions/rows/chat-threads-panel-reference-5.json
+  h_46518a29d4dd91 1-274
+docs/decisions/rows/chat-threads-panel-reference-6.json
+  h_46518a29d4dd91 1-271
+docs/decisions/rows/chat-threads-panel-reference-7.json
+  h_46518a29d4dd91 1-254
+docs/decisions/rows/chat-threads-panel-reference-8.json
+  h_46518a29d4dd91 1-237
+docs/decisions/rows/chat-threads-panel-reference-9.json
+  h_46518a29d4dd91 1-250
+docs/spec/chat/threads-panel-2.md
+  h_46518a29d4dd91 1-46
+docs/spec/chat/threads-panel.md
+  h_46518a29d4dd91 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "817d8e050e6d955327380ccedb6d63a6059484e9",
+  "prompts": {},
+  "humans": {
+    "h_46518a29d4dd91": {
+      "author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
