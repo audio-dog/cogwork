@@ -1,0 +1,27 @@
+docs/decisions/rows/chat-threads-sidebar-tools-9.json
+  s_c8d82926218d7d::t_7a188b56ea66c1 143
+docs/decisions/rows/1537-threads-panel-5.json
+  s_c8d82926218d7d::t_7a188b56ea66c1 29
+docs/decisions/rows/chat-threads-sidebar-tools-8.json
+  s_c8d82926218d7d::t_7a188b56ea66c1 39,52,76,87
+docs/decisions/rows/chat-threads-lifecycle-4.json
+  s_c8d82926218d7d::t_7a188b56ea66c1 301
+docs/decisions/areas/chat-threads-start.json
+  s_c8d82926218d7d::t_f53fc26c61dce1 331-338
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fb557562ec8beeb639b6a1eb5dd2325d2c0d0a51",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
