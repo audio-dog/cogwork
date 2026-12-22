@@ -330,6 +330,243 @@
         "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
       }
     ],
-    "toOthers": []
+    "toOthers": [
+      {
+        "row": "LP-D11",
+        "feature": "CO-01"
+      },
+      {
+        "row": "LP-G9",
+        "feature": "CO-21"
+      },
+      {
+        "row": "LP-G2",
+        "feature": "TH-38"
+      },
+      {
+        "row": "LP-G4",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-65",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-101",
+        "feature": "TH-23"
+      },
+      {
+        "row": "LP-G5",
+        "feature": "TH-39"
+      },
+      {
+        "row": "LP-25",
+        "feature": "TH-39"
+      },
+      {
+        "row": "LP-25",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "LP-26",
+        "feature": "TH-39"
+      },
+      {
+        "row": "LP-26",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "LP-30",
+        "feature": "PJ-07"
+      },
+      {
+        "row": "LP-G6",
+        "feature": "PJ-07"
+      },
+      {
+        "row": "LP-279",
+        "feature": "CO-21"
+      },
+      {
+        "row": "SP-PR-200",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "SP-PR-199",
+        "feature": "PJ-06"
+      },
+      {
+        "row": "SP-PR-199",
+        "feature": "PJ-07"
+      },
+      {
+        "row": "SP-PR-199",
+        "feature": "PJ-14"
+      },
+      {
+        "row": "SP-PR-271",
+        "feature": "PJ-05"
+      },
+      {
+        "row": "SP-TH-81",
+        "feature": "MO-07"
+      },
+      {
+        "row": "SP-TH-81",
+        "feature": "MO-06"
+      },
+      {
+        "row": "SP-TH-81",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-TH-83",
+        "feature": "MO-06"
+      },
+      {
+        "row": "SP-TH-83",
+        "feature": "MO-14"
+      },
+      {
+        "row": "SP-TH-84",
+        "feature": "PJ-17"
+      },
+      {
+        "row": "SP-KB-224",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-227",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-229",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "TC-04"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "TH-36"
+      },
+      {
+        "row": "SP-KB-217",
+        "feature": "CO-22"
+      },
+      {
+        "row": "SP-FR-7",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-FR-9",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-FR-10",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-FR-230",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-FR-259",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-FR-272",
+        "feature": "ST-01"
+      },
+      {
+        "row": "WR-5",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-16",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-41",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-72",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-73",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-80",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-A7",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-D4",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-D6",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-D7",
+        "feature": "AU-06"
+      },
+      {
+        "row": "WR-Q12",
+        "feature": "TH-19"
+      },
+      {
+        "row": "WR-Q12",
+        "feature": "TH-21"
+      },
+      {
+        "row": "PM-10",
+        "feature": "GI-01"
+      },
+      {
+        "row": "PM-21",
+        "feature": "GI-01"
+      },
+      {
+        "row": "PM-15",
+        "feature": "AU-05"
+      },
+      {
+        "row": "RD-1228",
+        "feature": "AU-05"
+      },
+      {
+        "row": "SP-WT-89",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-WT-97",
+        "feature": "GI-09"
+      },
+      {
+        "row": "SP-WT-92",
+        "feature": "GI-23"
+      },
+      {
+        "row": "SP-TO-112",
+        "feature": "MS-02"
+      },
+      {
+        "row": "RD-928",
+        "feature": "TH-39"
+      },
+      {
+        "row": "RD-639",
+        "feature": "TH-29"
+      }
+    ]
   }
 ]

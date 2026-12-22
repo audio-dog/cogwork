@@ -65,10 +65,9 @@ The width of the sidebar decides how much space the main view has.
 <!-- decisions:out-of-scope TH-05, TH-06 -->
 <!-- decisions:end -->
 
-## Rows with no feature in this area
+## Rows with no feature
 
-These rows come from the catalogs of the chat home prototype. Some are replaced. The others are about a
-part of a different area.
+These rows come from the catalogs of the chat home prototype. Newer rows replace two of them.
 
-<!-- decisions:rows LP-D1, LP-D11, LP-Q3, LP-45, LP-G2, LP-G4, LP-G5, LP-G9 -->
+<!-- decisions:rows LP-D1, LP-Q3, LP-45 -->
 <!-- decisions:end -->
