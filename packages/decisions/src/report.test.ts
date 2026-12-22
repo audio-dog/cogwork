@@ -26,7 +26,14 @@ import {
   triggerFeature,
   uiRule,
 } from "./report-fixtures.ts";
-import { type Evidence, reportAll, reportPullRequest, reportSpec, type Ticket } from "./report.ts";
+import {
+  type Evidence,
+  reportAll,
+  reportPullRequest,
+  reportSpec,
+  reportTickets,
+  type Ticket,
+} from "./report.ts";
 import { RowId } from "./row.ts";
 
 const complete = completeEvidence();
@@ -339,6 +346,60 @@ describe("the report of all rows", () => {
   });
 });
 
+describe("the cover of the tickets", () => {
+  const draft = (body: string): Ticket => ({
+    number: 1,
+    draft: "docs/spec/chat/tickets/rename.md",
+    open: true,
+    body,
+    mergedPullRequests: [],
+  });
+  const withDrafts = (body: string) => withChange(complete, { tickets: [draft(body)] });
+  const subjectsOf = (evidence: Evidence, group: string) =>
+    reportTickets(evidence).flatMap((finding) => (finding.group === group ? [finding.subject] : []));
+
+  it("asks a ticket for each row that a build makes, also for a row with no proof of its own", () => {
+    expect(subjectsOf(withDrafts("Serves: TH-27.1\n"), "ticket")).toEqual([
+      "TH-27",
+      "AU-03",
+      "AU-03.1",
+      "CM-12",
+      "LP-44",
+      "LP-45",
+      "AS-01",
+      "JO-01",
+    ]);
+    expect(subjectsOf(withDrafts("Serves: TH-27, AU-03, JO-01\n"), "ticket")).toEqual([]);
+  });
+
+  it("asks no ticket for a feature that is not In, a rule, a rejected assumption, or a row that a row replaced", () => {
+    const notBuilt = completeEvidence(
+      rowsWith({ ...emptyNameAssumption, state: "rejected" }).map((row) =>
+        row.id === labelItem.id ? { ...labelItem, words: "Replaced by LP-44." } : row,
+      ),
+    );
+
+    expect(subjectsOf(withChange(notBuilt, { tickets: [draft("Serves: TH-27.1\n")] }), "ticket")).toEqual([
+      "TH-27",
+      "AU-03",
+      "AU-03.1",
+      "CM-12",
+      "LP-44",
+      "JO-01",
+    ]);
+  });
+
+  it("names a draft by its file, and shows a body that an issue cannot take", () => {
+    const long = completeEvidence(
+      rowsWith({ ...nameDecision, words: "A thread keeps its name. ".repeat(3000) }),
+    );
+    const tooLarge = withChange(long, { tickets: [draft("Serves: TH-27, AU-03, JO-01\n")] });
+
+    expect(subjectsOf(tooLarge, "ticket-size")).toEqual(["docs/spec/chat/tickets/rename.md"]);
+    expect(subjectsOf(withDrafts("Serves: TH-27, AU-03, JO-01\n"), "ticket-size")).toEqual([]);
+  });
+});
+
 describe("the report of one spec", () => {
   const nothingBuilt = withChange(complete, { tickets: [], proofNames: [], results: [] });
 
@@ -401,10 +462,27 @@ describe("the report of one spec", () => {
 });
 
 describe("the report of one pull request", () => {
+  const closing = (closes: ReadonlyArray<Ticket>, body = "") => ({ number: 30, body, closes });
   const closed = complete.tickets.filter(({ number }) => number === 10);
 
   it("has no gap when each row that the ticket serves has its proof", () => {
-    expect(reportPullRequest(complete, closed)).toEqual([]);
+    expect(reportPullRequest(complete, closing(closed))).toEqual([]);
+  });
+
+  it("shows a file of t3code of a served feature that the body of the pull request does not name", () => {
+    const withFiles = completeEvidence(
+      rowsWith({ ...renameFeature, files: ["apps/web/src/Sidebar.tsx", "docs/user/thread-sidebar.md"] }),
+    );
+    const named = "Reference\n\n- `apps/web/src/Sidebar.tsx`: the edit of the title, as it is.\n";
+    const ticket = withFiles.tickets.filter(({ number }) => number === 10);
+
+    expect(reportPullRequest(withFiles, closing(ticket, named))).toEqual([
+      {
+        group: "reference",
+        subject: "#30",
+        message: "its body does not say what the build took from docs/user/thread-sidebar.md of TH-27",
+      },
+    ]);
   });
 
   it.each([
@@ -415,7 +493,7 @@ describe("the report of one pull request", () => {
     const unproven = withChange(complete, { proofNames: proofNames.filter((name) => name.id !== id) });
     const ticket = { number: 10, open: false, body, mergedPullRequests: [] };
 
-    expect(groupsFor(reportPullRequest(unproven, [ticket]), id)).toEqual(["proof"]);
+    expect(groupsFor(reportPullRequest(unproven, closing([ticket])), id)).toEqual(["proof"]);
   });
 
   it.each([
@@ -424,14 +502,14 @@ describe("the report of one pull request", () => {
   ])("shows $name", ({ body, group }) => {
     const ticket = { number: 10, open: true, body, mergedPullRequests: [] };
 
-    expect(groupsFor(reportPullRequest(complete, [ticket]), "#10")).toContain(group);
+    expect(groupsFor(reportPullRequest(complete, closing([ticket])), "#10")).toContain(group);
   });
 
   it("passes a pull request that closes no build ticket, when rows have gaps", () => {
     const nothingBuilt = withChange(complete, { proofNames: [] });
     const noServesLine = [{ number: 20, open: false, body: "Correct a typo.", mergedPullRequests: [] }];
 
-    expect(reportPullRequest(nothingBuilt, noServesLine)).toEqual([]);
-    expect(reportPullRequest(nothingBuilt, [])).toEqual([]);
+    expect(reportPullRequest(nothingBuilt, closing(noServesLine))).toEqual([]);
+    expect(reportPullRequest(nothingBuilt, closing([]))).toEqual([]);
   });
 });

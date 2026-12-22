@@ -10,14 +10,13 @@ import * as Stream from "effect/Stream";
 
 import { areaCheckOf, inFeaturesOf, type Stage, stages, stopOf, textReadOf } from "./area-check.ts";
 import { planFindings } from "./area-plan.ts";
-import { sourceFilesOf } from "./area.ts";
 import {
   readAreas,
   readAudits,
   readCommitsHeldBy,
+  readDrafts,
   readProofNames,
   readResults,
-  readRootFiles,
   readRowIndex,
   readSpecFiles,
   writeFile,
@@ -26,9 +25,9 @@ import { DecisionsError, GapsFound } from "./decisions-error.ts";
 import { renderFindings } from "./finding.ts";
 import { GitHub } from "./github.ts";
 import { printSpecFiles, printTicketBody } from "./printed-view.ts";
-import { reportAll, reportPullRequest, reportSpec } from "./report.ts";
-import { type SpecName, specNames } from "./row-index.ts";
-import { Result } from "./row.ts";
+import { reportAll, reportPullRequest, reportSpec, reportTickets, ticketName } from "./report.ts";
+import { type SpecName, specNames, specsOf } from "./row-index.ts";
+import { Result, type Row } from "./row.ts";
 
 // `console.log` does not wait for a pipe. The exit of the process then drops the end of a long report.
 const writeOut = Effect.fn("Decisions.writeOut")(function* (text: string) {
@@ -68,26 +67,47 @@ const oneSpec = (spec: SpecName) =>
 const onePullRequest = (pullRequest: number) =>
   Effect.fn("Decisions.onePullRequest")(function* (root: string) {
     const github = yield* GitHub;
-    const [local, proofNames, tickets] = yield* Effect.all(
-      [readLocalEvidence(root), readProofNames(root), github.ticketsClosedBy(pullRequest)],
+    const [local, proofNames, closed] = yield* Effect.all(
+      [readLocalEvidence(root), readProofNames(root), github.pullRequest(pullRequest)],
       { concurrency: "unbounded" },
     );
-    const evidence = { ...local, proofNames, tickets };
+    const evidence = { ...local, proofNames, tickets: closed.closes };
     return {
       title: `Pull request ${pullRequest}`,
       evidence,
-      findings: reportPullRequest(evidence, tickets),
+      findings: reportPullRequest(evidence, closed),
     };
   });
 
-export const report = Effect.fn("Decisions.report")(function* (
-  root: string,
-  scope: { readonly spec: Option.Option<SpecName>; readonly pullRequest: Option.Option<number> },
-) {
-  if (Option.isSome(scope.spec) && Option.isSome(scope.pullRequest)) {
-    return yield* new DecisionsError({ message: "Give --spec or --pull-request, and not the two." });
+const draftTickets = (folder: string, spec: Option.Option<SpecName>) =>
+  Effect.fn("Decisions.draftTickets")(function* (root: string) {
+    const [local, tickets] = yield* Effect.all([readLocalEvidence(root), readDrafts(root, folder)], {
+      concurrency: "unbounded",
+    });
+    const evidence = { ...local, proofNames: [], tickets };
+    const { index } = evidence;
+    const isInScope = (row: Row) =>
+      Option.match(spec, { onNone: () => true, onSome: (name) => specsOf(index, row).includes(name) });
+    return {
+      title: `The draft tickets of ${folder}`,
+      evidence,
+      findings: reportTickets(evidence, index.rows.filter(isInScope)),
+    };
+  });
+
+export interface ReportScope {
+  readonly spec: Option.Option<SpecName>;
+  readonly pullRequest: Option.Option<number>;
+  readonly drafts: Option.Option<string>;
+}
+
+export const report = Effect.fn("Decisions.report")(function* (root: string, scope: ReportScope) {
+  const hasASecondScope = Option.isSome(scope.spec) || Option.isSome(scope.drafts);
+  if (Option.isSome(scope.pullRequest) && hasASecondScope) {
+    return yield* new DecisionsError({ message: "Give --pull-request with no other scope." });
   }
-  const read = Option.map(scope.spec, oneSpec).pipe(
+  const read = Option.map(scope.drafts, (folder) => draftTickets(folder, scope.spec)).pipe(
+    Option.orElse(() => Option.map(scope.spec, oneSpec)),
     Option.orElse(() => Option.map(scope.pullRequest, onePullRequest)),
     Option.getOrElse(() => allRows),
   );
@@ -96,44 +116,65 @@ export const report = Effect.fn("Decisions.report")(function* (
   if (findings.length > 0) return yield* new GapsFound();
 });
 
-export const print = Effect.fn("Decisions.print")(function* (root: string) {
+export const print = Effect.fn("Decisions.print")(function* (
+  root: string,
+  drafts: Option.Option<string> = Option.none(),
+) {
   const github = yield* GitHub;
+  const readTickets = Option.match(drafts, {
+    onNone: () => github.tickets,
+    onSome: (folder) => readDrafts(root, folder),
+  });
   const [index, specFiles, tickets] = yield* Effect.all(
-    [readRowIndex(root), readSpecFiles(root), github.tickets],
+    [readRowIndex(root), readSpecFiles(root), readTickets],
     { concurrency: "unbounded" },
   );
   const staleFiles = printSpecFiles(index, specFiles).filter(({ text, printed }) => printed !== text);
   const staleTickets = tickets
     .values()
     .filter(({ open }) => open)
-    .map(({ number, body }) => ({ number, body, printed: printTicketBody(index, body) }))
-    .filter(({ body, printed }) => printed !== body)
+    .map((ticket) => ({ ticket, printed: printTicketBody(index, ticket.body) }))
+    .filter(({ ticket, printed }) => printed !== ticket.body)
     .toArray();
+  const writeTicket = ({ ticket, printed }: (typeof staleTickets)[number]) =>
+    ticket.draft === undefined
+      ? github.writeBody(ticket.number, printed)
+      : writeFile(root, ticket.draft, printed);
   yield* Effect.forEach(staleFiles, ({ path, printed }) => writeFile(root, path, printed), {
     concurrency: "unbounded",
   });
-  yield* Effect.forEach(staleTickets, ({ number, printed }) => github.writeBody(number, printed), {
-    concurrency: 1,
-  });
+  yield* Effect.forEach(staleTickets, writeTicket, { concurrency: 1 });
   yield* writeOut(
     [
       `Wrote ${staleFiles.length} spec file(s) and ${staleTickets.length} ticket body(ies).`,
       ...staleFiles.map(({ path }) => `  ${path}`),
-      ...staleTickets.map(({ number }) => `  #${number}`),
+      ...staleTickets.map(({ ticket }) => `  ${ticketName(ticket)}`),
     ].join("\n"),
   );
 });
 
-const readAreaEvidence = Effect.fn("Decisions.readAreaEvidence")(function* (root: string) {
-  const [evidence, areas, audits, roots] = yield* Effect.all(
-    [readFileEvidence(root), readAreas(root), readAudits(root), readRootFiles(root)],
+const readAreaEvidence = Effect.fn("Decisions.readAreaEvidence")(function* (
+  root: string,
+  drafts: Option.Option<string>,
+) {
+  const readTickets = Option.match(drafts, {
+    onNone: () => Effect.succeed([]),
+    onSome: (folder) => readDrafts(root, folder),
+  });
+  const [evidence, tickets, areas, audits] = yield* Effect.all(
+    [readFileEvidence(root), readTickets, readAreas(root), readAudits(root)],
     { concurrency: "unbounded" },
   );
-  return { evidence, areas, audits, files: sourceFilesOf(roots, evidence.index.rows) };
+  return { evidence: { ...evidence, tickets }, areas, audits };
 });
 
-export const area = Effect.fn("Decisions.area")(function* (root: string, slug: string, stage: Stage) {
-  const areaEvidence = yield* readAreaEvidence(root);
+export const area = Effect.fn("Decisions.area")(function* (
+  root: string,
+  slug: string,
+  stage: Stage,
+  drafts: Option.Option<string> = Option.none(),
+) {
+  const areaEvidence = yield* readAreaEvidence(root, drafts);
   const named = areaEvidence.areas.find((each) => each.slug === slug);
   if (named === undefined) return yield* new DecisionsError({ message: `No area has the slug ${slug}.` });
   const findings = areaCheckOf(areaEvidence)(named, stage);
@@ -153,8 +194,11 @@ export const area = Effect.fn("Decisions.area")(function* (root: string, slug: s
 const stopText = (stop: ReturnType<typeof stopOf>) =>
   stop === undefined ? "closed" : `stops at ${stop.stage}: ${stop.findings.length} finding(s)`;
 
-export const areas = Effect.fn("Decisions.areas")(function* (root: string) {
-  const areaEvidence = yield* readAreaEvidence(root);
+export const areas = Effect.fn("Decisions.areas")(function* (
+  root: string,
+  drafts: Option.Option<string> = Option.none(),
+) {
+  const areaEvidence = yield* readAreaEvidence(root, drafts);
   const plan = planFindings(areaEvidence);
   const check = areaCheckOf(areaEvidence);
   const stops = areaEvidence.areas.map((each) => ({ slug: each.slug, stop: stopOf(check, each) }));
@@ -173,6 +217,11 @@ export const areas = Effect.fn("Decisions.areas")(function* (root: string) {
 
 const repositoryRoot = (path: Path.Path) => path.resolve(import.meta.dirname, "../../..");
 
+const draftsFlag = Flag.String("drafts").pipe(
+  Flag.withDescription("A folder of draft tickets (*.md) to read in place of the issues of GitHub"),
+  Flag.optional,
+);
+
 export const reportCommand = Command.make(
   "report",
   {
@@ -184,12 +233,13 @@ export const reportCommand = Command.make(
       Flag.withDescription("Only the rows of the tickets that one pull request closes"),
       Flag.optional,
     ),
+    drafts: draftsFlag,
   },
   (scope) => Effect.flatMap(Path.Path, (path) => report(repositoryRoot(path), scope)),
 ).pipe(Command.withDescription("Show the first broken link of each row. Exits with 1 on a gap."));
 
-export const printCommand = Command.make("print", {}, () =>
-  Effect.flatMap(Path.Path, (path) => print(repositoryRoot(path))),
+export const printCommand = Command.make("print", { drafts: draftsFlag }, ({ drafts }) =>
+  Effect.flatMap(Path.Path, (path) => print(repositoryRoot(path), drafts)),
 ).pipe(
   Command.withDescription(
     "Write the rows into the spec files and into the bodies of the open build tickets.",
@@ -204,12 +254,14 @@ export const areaCommand = Command.make(
       Flag.withDescription("The stage that the area claims to have completed"),
       Flag.withDefault("audit"),
     ),
+    drafts: draftsFlag,
   },
-  ({ slug, stage }) => Effect.flatMap(Path.Path, (path) => area(repositoryRoot(path), slug, stage)),
+  ({ slug, stage, drafts }) =>
+    Effect.flatMap(Path.Path, (path) => area(repositoryRoot(path), slug, stage, drafts)),
 ).pipe(Command.withDescription("Show what one area lacks to complete a stage. Exits with 1 on a gap."));
 
-export const areasCommand = Command.make("areas", {}, () =>
-  Effect.flatMap(Path.Path, (path) => areas(repositoryRoot(path))),
+export const areasCommand = Command.make("areas", { drafts: draftsFlag }, ({ drafts }) =>
+  Effect.flatMap(Path.Path, (path) => areas(repositoryRoot(path), drafts)),
 ).pipe(
   Command.withDescription("Show what the split into areas lacks, and the stage at which each area stops."),
 );

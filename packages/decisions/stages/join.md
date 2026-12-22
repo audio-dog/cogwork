@@ -1,18 +1,18 @@
-# Stage 5: join the areas
+# Stage 4: join the areas
 
-Read [common.md](common.md) first, then [write.md](write.md) for the form of a line. The areas of a spec were written at the same time, each in its own Git worktree, and each through the stages enumerate, write, audit and fix. The session merged the branches into one branch. You make the result one consistent whole. The session gives you the areas that you join.
+Read [common.md](common.md) first, then [write.md](write.md) for the form of a line. The areas of a spec were written at the same time, each in its own Git worktree, and each through the stages write, audit and fix. The session merged the branches into one branch. You make the result one consistent whole. The session gives you the areas that you join.
 
-You can change each row that this work wrote: each reference row, each acceptance line, each assumption with an ID in a range of an area record. Do not change the `words`, the `reason`, the `proof` or the `answer` of a row that existed before; `bears` of a feature you can change.
+You can change each row that this work wrote: each acceptance line, and each assumption with an ID in a range of an area record. Do not change the `words`, the `reason`, the `proof` or the `answer` of a row that existed before; `bears` of a feature you can change.
 
 ## What to do
 
-1. **One row for one behaviour.** Search the reference rows of all areas for the same control, the same label, the same source file and line. For each pair: open the source, then keep one row. Keep the row of the area that owns the feature of the behaviour; if the two rows differ, correct the kept row from the source. Change each `cites` and each `bears` from the removed ID to the kept ID, and remove the other row. When a reference row of one area and an assumption of a different area are about one thing, the rules of the sources (`common.md`) decide which it is.
+1. **The rows that an area left for a different area.** The session gives you the list `row -> feature` of the reports. For each one: read the row, and put it into the `bears` of the feature when it bears on it. Then the feature needs a line for it (`write.md`, task 3).
 
 2. **One assumption for one question.** Compare the assumptions of all areas. For two that are about the same question: keep one, with the features of both, and change each `cites` and `bears`. For two that take opposite choices: make one assumption that states the choice that the sources support best and the other choice, and change the lines of both areas so that each line agrees with the kept choice. Do not turn an assumption into a statement of fact: only a row, a rule of the sources or the maintainer decides it. List each assumption that you removed because a rule decides it.
 
 3. **One line for one behaviour.** Find the lines that say the same step in two features (search the lines that cite the same row). Write a behaviour that sits between two features one time, in the feature of the act that the person does. Remove the second line, but only when each row in its `cites` still has a line of each feature that lists it.
 
-4. **No two lines contradict.** A line of one area that contradicts a line, an assumption or a row of a different area: open the source and correct it.
+4. **No two lines contradict.** A line of one area that contradicts a line, an assumption or a row of a different area: read the rows that the two lines cite, and correct the line that does not agree with its row.
 
 5. **Each area is still closed.** Run the checks below. A row that now has no line of a feature that lists it gets the line, or comes out of that `bears` with a reason.
 
@@ -30,8 +30,8 @@ Commit in steps, one commit for each of the steps 1 to 5: `docs(spec): join the 
 
 ## Report
 
-1. Counts for each step: pairs of rows joined (each pair and the ID that stays); assumptions joined; opposite assumptions made one (each, with the choice that stays and the evidence); lines removed as a second copy; contradictions corrected.
+1. Counts for each step: rows linked to a feature of a different area; assumptions joined; opposite assumptions made one (each, with the choice that stays and the evidence); lines removed as a second copy; contradictions corrected.
 2. Each thing that you could not decide from the sources: the two IDs, the two sentences, and what the maintainer answers.
-3. The output of the checks, and the counts now: reference rows, acceptance lines, assumptions.
+3. The output of the checks, and the counts now: acceptance lines, assumptions.
 4. The features that you changed after their last audit round.
 5. The open assumptions in classes, with the count and the IDs of each class: two rows contradict; a row and the prototype contradict; a thing that only Cogwork has; the acts with no Tool; each other open choice.

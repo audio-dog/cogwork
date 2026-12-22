@@ -4,10 +4,11 @@ import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
-import { AreaFile, AuditFile, type Root, RootFile } from "./area.ts";
+import { AreaFile, AuditFile } from "./area.ts";
 import { DecisionsError } from "./decisions-error.ts";
 import type { SpecFile } from "./printed-view.ts";
 import { namesInScenarioListing, namesInText, ScenarioListing, textProofPlaces } from "./proof-names.ts";
+import type { Ticket } from "./report.ts";
 import { indexRows, specFolders, specNames } from "./row-index.ts";
 import { ResultFile, RowFile } from "./row.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";
@@ -16,7 +17,6 @@ const rowsFolder = "docs/decisions/rows";
 const resultsFolder = "docs/decisions/results";
 const areasFolder = "docs/decisions/areas";
 const auditsFolder = "docs/decisions/audits";
-const referenceFolder = "docs/decisions/reference";
 const scenariosFolder = "packages/scenarios";
 
 const cannotRead = (file: string) => (cause: { readonly message: string }) =>
@@ -27,7 +27,6 @@ const decodeRowFile = Schema.decodeUnknownEffect(RowFile, strict);
 const decodeResultFile = Schema.decodeUnknownEffect(ResultFile, strict);
 const decodeAreaFile = Schema.decodeUnknownEffect(AreaFile, strict);
 const decodeAuditFile = Schema.decodeUnknownEffect(AuditFile, strict);
-const decodeRootFile = Schema.decodeUnknownEffect(RootFile, strict);
 const decodeScenarioListing = Schema.decodeUnknownEffect(ScenarioListing);
 
 const linesOf = (text: string) => text.split("\n").filter((line) => line !== "");
@@ -39,7 +38,7 @@ const readFiles = Effect.fn("Decisions.readFiles")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const absolute = path.join(root, folder);
+  const absolute = path.resolve(root, folder);
   const exists = yield* fs.exists(absolute).pipe(Effect.mapError(cannotRead(folder)));
   if (!exists) return [];
   const names = yield* fs.readDirectory(absolute).pipe(Effect.mapError(cannotRead(folder)));
@@ -52,7 +51,7 @@ const readFiles = Effect.fn("Decisions.readFiles")(function* (
   return yield* Effect.forEach(
     files,
     (file) =>
-      fs.readFileString(path.join(root, file)).pipe(
+      fs.readFileString(path.resolve(root, file)).pipe(
         Effect.map((text) => ({ path: file, text })),
         Effect.mapError(cannotRead(file)),
       ),
@@ -83,48 +82,16 @@ export const readAreas = (root: string) => readJsonFiles(root, areasFolder, deco
 
 export const readAudits = (root: string) => readJsonFiles(root, auditsFolder, decodeAuditFile);
 
-const checkoutFolder = Effect.fn("Decisions.checkoutFolder")(function* (
-  run: RunCommand,
-  root: string,
-  folder: string,
-) {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const exists = (place: string) => fs.exists(place).pipe(Effect.mapError(cannotRead(folder)));
-  const inThisCheckout = path.join(root, folder);
-  if (yield* exists(inThisCheckout)) return inThisCheckout;
-  // A Git worktree does not have the ignored folders of the main checkout.
-  const gitFolder = yield* run(
-    "git rev-parse --git-common-dir",
-    "git",
-    ["rev-parse", "--path-format=absolute", "--git-common-dir"],
-    root,
+export const readDrafts = (root: string, folder: string) =>
+  Effect.map(readFiles(root, folder, ".md"), (files) =>
+    files.map(({ path, text }, position): Ticket => ({
+      number: position + 1,
+      draft: path,
+      open: true,
+      body: text,
+      mergedPullRequests: [],
+    })),
   );
-  const inMainCheckout = path.join(path.dirname(gitFolder.trim()), folder);
-  if (yield* exists(inMainCheckout)) return inMainCheckout;
-  return yield* new DecisionsError({ message: `${folder}: the checkout of the reference is not there` });
-});
-
-const filesOfRoot = Effect.fn("Decisions.filesOfRoot")(function* (run: RunCommand, root: string, each: Root) {
-  if (each.checkout === undefined) return { root: each, files: [] };
-  const { folder, commit } = each.checkout;
-  const place = yield* checkoutFolder(run, root, folder);
-  const head = yield* run(`git rev-parse HEAD in ${folder}`, "git", ["rev-parse", "HEAD"], place);
-  if (head.trim() !== commit) {
-    return yield* new DecisionsError({
-      message: `${folder} is at ${head.trim()}, and ${each.name} names the commit ${commit}`,
-    });
-  }
-  // With `-z`, Git does not put a path with a special character into quotation marks.
-  const listed = yield* run(`git ls-files in ${folder}`, "git", ["ls-files", "-z"], place);
-  return { root: each, files: listed.split("\0").filter((file) => file !== "") };
-});
-
-export const readRootFiles = Effect.fn("Decisions.readRootFiles")(function* (root: string) {
-  const run = runCommandWith(yield* ChildProcessSpawner.ChildProcessSpawner);
-  const roots = yield* readJsonFiles(root, referenceFolder, decodeRootFile);
-  return yield* Effect.forEach(roots, (each) => filesOfRoot(run, root, each), { concurrency: "unbounded" });
-});
 
 export const readSpecFiles = Effect.fn("Decisions.readSpecFiles")(function* (root: string) {
   const files = yield* Effect.forEach(
@@ -225,5 +192,5 @@ export const writeFile = Effect.fn("Decisions.writeFile")(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  yield* fs.writeFileString(path.join(root, file), text).pipe(Effect.mapError(cannotRead(file)));
+  yield* fs.writeFileString(path.resolve(root, file), text).pipe(Effect.mapError(cannotRead(file)));
 });

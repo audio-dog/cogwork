@@ -22,6 +22,7 @@ import {
 
 export interface Ticket {
   readonly number: number;
+  readonly draft?: string;
   readonly open: boolean;
   readonly body: string;
   readonly mergedPullRequests: ReadonlyArray<MergedPullRequest>;
@@ -46,6 +47,10 @@ export interface Evidence {
   readonly proofNames: ReadonlyArray<ProofName>;
   readonly results: ReadonlyArray<Result>;
 }
+
+const issueBodyLimit = 65_536;
+
+export const ticketName = ({ number, draft }: Ticket) => draft ?? `#${number}`;
 
 const missingProof = {
   scenario: "no Scenario has it as a tag or as a step",
@@ -125,7 +130,7 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   const mergeGap = (row: Row) => {
     const serving = servingTickets(row);
     if (serving.some((ticket) => ticket.mergedPullRequests.length > 0)) return undefined;
-    return `no merged pull request closes ${serving.map(({ number }) => `#${number}`).join(", ")}`;
+    return `no merged pull request closes ${serving.map(ticketName).join(", ")}`;
   };
 
   const proofGap = (row: Row) => {
@@ -148,7 +153,7 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
   ];
 
   const firstGap = (row: Row, linkCount: number) => {
-    const linksOfRow = links.slice(0, proofKindOf(row) === "none" ? 1 : linkCount);
+    const linksOfRow = links.slice(0, Math.min(linkCount, chainLengthOf(row)));
     const broken = linksOfRow
       .values()
       .map(({ group, gap }) => ({ group, message: gap(row) }))
@@ -158,6 +163,7 @@ const makeChain = ({ index, specFiles, tickets, proofNames }: Evidence) => {
 
   return {
     gapToSpec: (row: Row) => firstGap(row, 1),
+    gapToTicket: (row: Row) => firstGap(row, 2),
     gapToProof: (row: Row) => firstGap(row, links.length),
     isMerged: (row: Row) => firstGap(row, links.length - 1).length === 0,
     mergeCommitsOf: (row: Row) =>
@@ -192,6 +198,18 @@ export const needsListing = Row.isAnyOf([
   "reference-item",
   "assumption",
 ]);
+
+const isRejected = (row: Row) => Row.guards.assumption(row) && row.state === "rejected";
+
+const isBuilt = (row: Row) => needsListing(row) && !isReplaced(row) && !isRejected(row);
+
+const chainLengths: ReadonlyArray<{ readonly applies: (row: Row) => boolean; readonly links: number }> = [
+  { applies: (row) => proofKindOf(row) !== "none", links: 4 },
+  { applies: isBuilt, links: 3 },
+];
+
+// A row with no proof of its own is done when the pull request of a ticket that serves it is merged.
+const chainLengthOf = (row: Row) => chainLengths.find(({ applies }) => applies(row))?.links ?? 1;
 
 export const isUnlistedIn = ({ index, specFiles }: Pick<Evidence, "index" | "specFiles">) => {
   const placements = placementsOf(specFiles);
@@ -272,18 +290,30 @@ const ticketIdFindings = (index: RowIndex, ticket: Ticket) => {
     ids.length === 0
       ? ["the `Serves:` line names no ID"]
       : ids.filter((id) => !index.byId.has(id)).map(unknownIdMessage(index));
-  return messages.flatMap((message) => found("ticket-ids", `#${ticket.number}`, message));
+  return messages.flatMap((message) => found("ticket-ids", ticketName(ticket), message));
+};
+
+const ticketSizeFindings = (index: RowIndex, ticket: Ticket) => {
+  const size = printTicketBody(index, ticket.body).length;
+  return found(
+    "ticket-size",
+    ticketName(ticket),
+    size > issueBodyLimit
+      ? `its body has ${size} characters, and an issue takes ${issueBodyLimit}`
+      : undefined,
+  );
 };
 
 export const printIsStale = "run `pnpm decisions print`";
 
 const ticketViewFindings = (index: RowIndex, ticket: Ticket) => {
   const isStale = ticket.open && printTicketBody(index, ticket.body) !== ticket.body;
-  return found("view", `#${ticket.number}`, isStale ? printIsStale : undefined);
+  return found("view", ticketName(ticket), isStale ? printIsStale : undefined);
 };
 
 const ticketFindings = (index: RowIndex) => (ticket: Ticket) => [
   ...ticketIdFindings(index, ticket),
+  ...ticketSizeFindings(index, ticket),
   ...ticketViewFindings(index, ticket),
 ];
 
@@ -336,13 +366,36 @@ export const reportSpec = (evidence: Evidence, spec: SpecName) => {
   ];
 };
 
-export const reportPullRequest = (evidence: Evidence, closedTickets: ReadonlyArray<Ticket>) => {
+export const reportTickets = (evidence: Evidence, rows: ReadonlyArray<Row> = evidence.index.rows) => [
+  ...checkRows(evidence.index),
+  ...rows.flatMap(makeChain(evidence).gapToTicket),
+  ...buildTickets(evidence.tickets).flatMap(ticketFindings(evidence.index)),
+];
+
+export interface PullRequest {
+  readonly number: number;
+  readonly body: string;
+  readonly closes: ReadonlyArray<Ticket>;
+}
+
+const unreadFiles = (index: RowIndex, tickets: ReadonlyArray<Ticket>, { number, body }: PullRequest) =>
+  rowsOf(index, [...new Set(tickets.flatMap((ticket) => servedIds(ticket.body) ?? []))])
+    .filter(Row.guards.feature)
+    .flatMap((feature) =>
+      (feature.files ?? [])
+        .filter((file) => !body.includes(file))
+        .map((file) => `its body does not say what the build took from ${file} of ${feature.id}`),
+    )
+    .flatMap((message) => found("reference", `#${number}`, message));
+
+export const reportPullRequest = (evidence: Evidence, pullRequest: PullRequest) => {
   const { index, specFiles } = evidence;
-  const tickets = buildTickets(closedTickets);
+  const tickets = buildTickets(pullRequest.closes);
   const servedIdsOfTickets = [...new Set(tickets.flatMap((ticket) => servedRowIds(index, ticket)))];
   return [
     ...checkRows(index),
     ...rowsOf(index, servedIdsOfTickets).flatMap(makeChain(evidence).unproven),
+    ...unreadFiles(index, tickets, pullRequest),
     ...tickets.flatMap(ticketFindings(index)),
     ...specFileFindings(index, specFiles),
   ];

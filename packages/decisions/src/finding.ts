@@ -5,6 +5,8 @@ const groups = [
   { group: "merge", title: "In a build ticket, and in no merged pull request" },
   { group: "proof", title: "No proof of the kind that the row names" },
   { group: "ticket-ids", title: "A build ticket names no ID, or an ID that no row has" },
+  { group: "ticket-size", title: "The body of a build ticket is too large for an issue" },
+  { group: "reference", title: "The pull request does not say what it took from a file of t3code" },
   {
     group: "unlisted",
     title: "No feature lists the row, no `rows` part names it, and it is not a rule for each ticket",
@@ -24,7 +26,6 @@ const groups = [
   },
   { group: "view", title: "A printed view does not agree with its rows" },
   { group: "plan", title: "The areas do not split the features, the rows, the IDs or the reference files" },
-  { group: "area-source", title: "The area reads a file, and no row of the area has it as a source" },
   { group: "area-row", title: "The area does not place a row that is its work" },
   {
     group: "feature-line",

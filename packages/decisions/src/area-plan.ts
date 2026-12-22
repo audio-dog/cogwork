@@ -1,5 +1,5 @@
 import type { AreaEvidence } from "./area-check.ts";
-import { type Area, type IdRange, isNewRowIn, type SourceFiles } from "./area.ts";
+import { type Area, type IdRange, isNewRowIn, rowsBySource } from "./area.ts";
 import { finding } from "./finding.ts";
 import { type Evidence, isUnlistedIn } from "./report.ts";
 import { rowsOf, specOfFeature } from "./row-index.ts";
@@ -16,12 +16,12 @@ const ownerFinding = (subject: string, owners: ReadonlyArray<Area>, none: string
   ];
 };
 
-const ownersBy = <Key>(areas: ReadonlyArray<Area>, keysOf: (area: Area) => ReadonlyArray<Key>) => {
+const ownersBy = (areas: ReadonlyArray<Area>, idsOf: (area: Area) => ReadonlyArray<string>) => {
   const owned = Map.groupBy(
-    areas.flatMap((area) => [...new Set(keysOf(area))].map((key) => ({ key, area }))),
-    ({ key }) => key,
+    areas.flatMap((area) => [...new Set(idsOf(area))].map((id) => ({ id, area }))),
+    ({ id }) => id,
   );
-  return (key: Key) => (owned.get(key) ?? []).map(({ area }) => area);
+  return (id: string) => (owned.get(id) ?? []).map(({ area }) => area);
 };
 
 const sameSlug = (areas: ReadonlyArray<Area>) =>
@@ -45,65 +45,46 @@ const wrongFeatures = ({ index }: Evidence, area: Area) =>
     ]),
   );
 
-const rangesOf = (areas: ReadonlyArray<Area>) =>
-  areas.flatMap(({ slug, referenceIds, assumptionIds }) =>
-    [referenceIds, assumptionIds].map((range) => ({ slug, range })),
+const rangeText = ({ prefix, from, to }: IdRange) => `${prefix}-${from} to ${prefix}-${to}`;
+
+const emptyRanges = (areas: ReadonlyArray<Area>) =>
+  areas.flatMap(({ slug, assumptionIds }) =>
+    assumptionIds.from > assumptionIds.to
+      ? [planFinding(slug, `its IDs ${rangeText(assumptionIds)} are an empty range`)]
+      : [],
   );
 
 const overlap = (first: IdRange, second: IdRange) =>
   first.prefix === second.prefix && first.from <= second.to && second.from <= first.to;
 
-const rangeText = ({ prefix, from, to }: IdRange) => `${prefix}-${from} to ${prefix}-${to}`;
-
-const emptyRanges = (areas: ReadonlyArray<Area>) =>
-  rangesOf(areas).flatMap(({ slug, range }) =>
-    range.from > range.to ? [planFinding(slug, `its IDs ${rangeText(range)} are an empty range`)] : [],
-  );
-
 const sharedRanges = (areas: ReadonlyArray<Area>) =>
-  rangesOf(areas).flatMap((first, position, ranges) =>
-    ranges
+  areas.flatMap((first, position) =>
+    areas
       .slice(position + 1)
-      .filter((second) => overlap(first.range, second.range))
+      .values()
+      .filter((second) => overlap(first.assumptionIds, second.assumptionIds))
       .map((second) =>
         planFinding(
           first.slug,
-          `its IDs ${rangeText(first.range)} and the IDs ${rangeText(second.range)} of ${second.slug} overlap`,
+          `its IDs ${rangeText(first.assumptionIds)} and the IDs ${rangeText(second.assumptionIds)} of ${second.slug} overlap`,
         ),
-      ),
+      )
+      .toArray(),
   );
 
-const emptyReads = (files: SourceFiles, area: Area) => {
-  const read = files.matchingAll(area.reads);
-  return [
-    ...area.reads
-      .filter((glob) => files.matching(glob).length === 0)
-      .map((glob) => planFinding(area.slug, `reads ${glob}, and no file has this path`)),
-    ...area.noRow
-      .filter(({ file }) => !read.has(file))
-      .map(({ file }) => planFinding(area.slug, `gives a reason for ${file}, and does not read it`)),
-  ];
-};
-
-const unknownRows = ({ index }: Evidence, area: Area) =>
-  [
-    ...area.features,
-    ...area.rows,
-    ...area.notHere.map(({ row }) => row),
-    ...area.handoffs.flatMap(({ row, to }) => [row, to]),
-  ].flatMap((id) =>
+const unknownIds = ({ index }: Evidence, area: Area) =>
+  [...area.features, ...area.rows, ...area.notHere.map(({ row }) => row)].flatMap((id) =>
     index.byId.has(id) ? [] : [planFinding(area.slug, `names ${id}, and no row has this ID`)],
   );
 
-const handoffsToNoFeature = ({ index }: Evidence, area: Area) =>
-  rowsOf(
-    index,
-    area.handoffs.map(({ to }) => to),
-  ).flatMap((row) =>
-    Row.guards.feature(row)
+const emptyReads = ({ index }: Evidence, area: Area) => {
+  const rowsFrom = rowsBySource(index.rows);
+  return area.reads.flatMap((source) =>
+    rowsFrom(source).length > 0
       ? []
-      : [planFinding(area.slug, `hands a row to ${row.id}, and that row is a ${row.kind}`)],
+      : [planFinding(area.slug, `reads ${source}, and no row has this source`)],
   );
+};
 
 const auditsOfNoArea = (areas: ReadonlyArray<Area>, audits: AreaEvidence["audits"]) => {
   const slugs = new Set(areas.map(({ slug }) => slug));
@@ -112,10 +93,9 @@ const auditsOfNoArea = (areas: ReadonlyArray<Area>, audits: AreaEvidence["audits
   );
 };
 
-export const planFindings = ({ evidence, areas, audits, files }: AreaEvidence) => {
+export const planFindings = ({ evidence, areas, audits }: AreaEvidence) => {
   const featureOwners = ownersBy(areas, ({ features }) => features);
   const rowOwners = ownersBy(areas, ({ rows }) => rows);
-  const readers = ownersBy(areas, ({ reads }) => [...files.matchingAll(reads)]);
   const isUnlisted = isUnlistedIn(evidence);
   const isNewRow = isNewRowIn(areas);
   const hasOrNeedsAnOwner = (row: Row) =>
@@ -124,9 +104,8 @@ export const planFindings = ({ evidence, areas, audits, files }: AreaEvidence) =
     ...sameSlug(areas),
     ...areas.flatMap((area) => [
       ...wrongFeatures(evidence, area),
-      ...unknownRows(evidence, area),
-      ...handoffsToNoFeature(evidence, area),
-      ...emptyReads(files, area),
+      ...unknownIds(evidence, area),
+      ...emptyReads(evidence, area),
     ]),
     ...auditsOfNoArea(areas, audits),
     ...emptyRanges(areas),
@@ -139,8 +118,5 @@ export const planFindings = ({ evidence, areas, audits, files }: AreaEvidence) =
       .flatMap(({ id }) =>
         ownerFinding(id, rowOwners(id), "no feature lists it, and no area has it in `rows`"),
       ),
-    ...files.checkedOut.flatMap((file) =>
-      ownerFinding(file, readers(file), "no area reads it, and no pattern excludes it"),
-    ),
   ];
 };

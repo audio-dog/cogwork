@@ -17,7 +17,20 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   journey ID, and its Scenario tags the journey with `@<journey ID>`. Without it, the journey stays in
   "In a spec, and in no build ticket".
 - **The body gets the printed view.** `pnpm decisions print` writes the rows into the
-  `<!-- decisions:serves -->` part of the body. Nobody edits that part.
+  `<!-- decisions:serves -->` part of the body. Nobody edits that part. For a feature, the part holds
+  what the feature does in t3code, its files of t3code, its acceptance lines, and each row in its
+  `bears` with its words. So the ticket holds each decision in full, and no agent follows a link to
+  find one.
+- **A ticket is a draft first.** Write each ticket as a file `<n>-<slug>.md` in a folder outside the
+  repository (`.scratch/spec-<ticket>/tickets` of the main checkout): the printed body of a ticket can
+  be above the limit of the commit hook. `pnpm decisions print --drafts <folder>` writes the printed
+  part into each draft, and nothing on GitHub.
+- **Each row gets a ticket.** A ticket serves each row that a build makes: also a row with no proof of
+  its own, and a row that bears on no feature. Such a row is in a `rows` part of the spec, and a ticket
+  names its ID in the `Serves:` line.
+- **A ticket fits in an issue.** The body with its printed part has 65,536 characters at most. Split a
+  feature that is larger: one ticket names a part of its acceptance lines, and the ticket that builds
+  the last part names the feature.
 - **A ticket for a screen starts from a prototype component (DC-16).** The planning notes name the
   component under `apps/desktop/src/renderer/src/` that the ticket starts from, and the parts of
   `packages/ui` that it uses. No script reads this.
@@ -42,19 +55,27 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
 
 1. **Run `/to-tickets` steps 1 to 6** on the rows of the spec, with the rules above. The slices, the
    touch sets, the estimates and `check-tickets.mjs` are the skill's.
-2. **Check the cover.** Run `pnpm decisions report` (not `--spec`: that mode reads no ticket, and not the
-   exit code: the exit code is 0 only when the whole rework is built). Done when the report shows no
-   finding in these groups:
+2. **Check the cover of the drafts.** Run `pnpm decisions print --drafts <folder>`, then
+   `pnpm decisions report --drafts <folder> --spec <spec>`, or
+   `pnpm decisions area <slug> --stage tickets --drafts <folder>` for one area. Done when the report
+   shows no finding in these groups:
    - "In a spec, and in no build ticket";
    - "A build ticket names no ID, or an ID that no row has";
+   - "The body of a build ticket is too large for an issue";
    - "A printed view does not agree with its rows".
      A finding in "In a spec, and in no build ticket" is a ticket to write or to extend.
-3. **Quiz the maintainer** with `/to-tickets` step 7. Show the list of rows that each ticket serves.
-4. **Publish** with `/to-tickets` step 8. Use the issue body of the skill, with these sections: What to
+3. **Read each draft as the agent that builds it.** Start one new agent for each draft, with the draft
+   and no other text of this work. It lists each place where it would guess: a thing that the ticket
+   needs and does not give, two rows that disagree, a line that no Scenario can run. A place where a
+   row is silent and a file of t3code gives the answer is not a guess (CD-07). Correct the spec or the
+   draft for each guess, then run step 2 again.
+4. **Quiz the maintainer** with `/to-tickets` step 7. Show the list of rows that each ticket serves.
+5. **Publish** with `/to-tickets` step 8. Use the issue body of the skill, with these sections: What to
    build, Acceptance criteria, the `Serves:` line, the body part that `print` writes, and the planning
    notes. Label each ticket `ready-for-agent`.
-5. **Run `pnpm decisions print`** after publishing, so each ticket body has its view. Then run step 2
-   again: it must show no finding in the three groups.
+6. **Run `pnpm decisions print`** after publishing, so each ticket body has its view. Then run
+   `pnpm decisions report` (not `--spec`: that mode reads no ticket, and not the exit code: the exit
+   code is 0 only when the whole rework is built). It shows no finding in the four groups of step 2.
 
-Done when step 2 shows no finding in the three groups, each ticket is published as a sub-issue of the
+Done when step 6 shows no finding in the four groups, each ticket is published as a sub-issue of the
 spec ticket, and each blocking edge is native.
