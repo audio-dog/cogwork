@@ -231,17 +231,6 @@
     "cites": ["LP-42"]
   },
   {
-    "id": "TH-14.15",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The view is \"Worktree\", and a person moves the pointer to the header of the folder of a branch. The header shows the button \"New thread on {branch}\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-14",
-    "cites": ["LP-42"]
-  },
-  {
     "id": "TH-14.16",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -306,17 +295,6 @@
     "proof": "scenario",
     "feature": "TH-14",
     "cites": ["LP-109"]
-  },
-  {
-    "id": "TH-15.1",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person moves the pointer to a card in the open list. The time of the card does not show, and a clock button \"Snooze thread\" and a button with a check icon and \"Settle\" are in its place.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-15",
-    "cites": ["LP-68", "LP-69", "LP-70"]
   },
   {
     "id": "TH-15.2",

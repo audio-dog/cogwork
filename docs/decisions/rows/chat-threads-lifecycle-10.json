@@ -147,17 +147,6 @@
     "cites": ["SP-TH-59", "SP-TH-88"]
   },
   {
-    "id": "TH-21.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as done, and no person opened its thread. The row of the thread shows \"Done\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-21",
-    "cites": ["WR-Q12"]
-  },
-  {
     "id": "TH-21.13",
     "ticket": 1537,
     "kind": "acceptance-line",

@@ -127,55 +127,11 @@
     "cites": ["LP-40", "LP-41"]
   },
   {
-    "id": "TH-47.17",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Worktree view is on, and the folder \"fix/reconnect\" is closed. The person clicks its header. The rows of the folder show, and the header shows no count and no dot.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-41"]
-  },
-  {
     "id": "TH-47.18",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
     "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that waits for an approval and a thread that failed. The header shows a dot in the warning colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-47.19",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that failed and a thread with a reply that the person did not read. The header shows a dot in the destructive colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-47.20",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread with a reply that the person did not read and a thread that works. The header shows a dot in the success colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-47.21",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread that works and an idle thread that the person read. The header shows a dot in the info colour.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-47",
@@ -246,17 +202,6 @@
     "proof": "scenario",
     "feature": "TH-47",
     "cites": ["LP-17", "LP-43", "LP-51"]
-  },
-  {
-    "id": "TH-47.28",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Status view is on. The person opens the View menu. The switch \"Two-line rows\" is disabled.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-17"]
   },
   {
     "id": "TH-47.29",

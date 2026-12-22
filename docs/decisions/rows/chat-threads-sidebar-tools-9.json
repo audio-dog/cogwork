@@ -140,7 +140,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-51", "SP-TH-53", "SP-Q209"]
+    "cites": ["SP-TH-51", "SP-TH-53", "SP-Q209", "AS-410"]
   },
   {
     "id": "TH-46.42",

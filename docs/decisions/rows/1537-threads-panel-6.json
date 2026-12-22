@@ -33,17 +33,6 @@
     "cites": ["CD-01", "SS-03"]
   },
   {
-    "id": "TH-28.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person forked a thread, and archives the first thread. The list of the sidebar continues to show the fork.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-28",
-    "cites": ["CD-01"]
-  },
-  {
     "id": "TH-28.13",
     "ticket": 1537,
     "kind": "acceptance-line",

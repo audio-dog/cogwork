@@ -1,16 +1,5 @@
 [
   {
-    "id": "TH-23.50",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person groups the sidebar by Project. A closed folder has one thread in which the agent asks a question and one thread that failed. The header of the folder shows a dot in the warning colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-23",
-    "cites": ["LP-41"]
-  },
-  {
     "id": "TH-23.51",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -138,17 +127,6 @@
     "cites": ["CD-01", "TO-11"]
   },
   {
-    "id": "TH-27.41",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The thread \"Fix the login\" has the side chat \"Test question\", which has one message. A person archives \"Fix the login\" from the sidebar and opens the page Archive of Settings. The page has a row \"Fix the login\" and a row \"Test question\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-27",
-    "cites": ["CD-01"]
-  },
-  {
     "id": "TH-28.16",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -160,17 +138,6 @@
     "cites": ["LP-207", "CM-30"]
   },
   {
-    "id": "TH-28.17",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The main view shows a fork of the thread \"Fix the login\", and a person clicks the link \"Fix the login\" in the first line of the timeline. The main view shows the thread \"Fix the login\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-28",
-    "cites": ["LP-207"]
-  },
-  {
     "id": "TH-37.9",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -180,17 +147,6 @@
     "proof": "scenario",
     "feature": "TH-37",
     "cites": ["LP-290"]
-  },
-  {
-    "id": "TH-37.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The thread \"Fix the login\" has the side chat \"Port question\", which a person started with \"Ask in side chat\" and which has one message. The person archives \"Fix the login\" from the sidebar and opens the page Archive of Settings. The page has a row \"Fix the login\" and a row \"Port question\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-37",
-    "cites": ["CD-01"]
   },
   {
     "id": "TH-23.57",

@@ -438,16 +438,5 @@
     "proof": "scenario",
     "feature": "TH-18",
     "cites": ["LP-90"]
-  },
-  {
-    "id": "TH-18.9",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The switch \"Delete confirmation\" on the page General is off. A person chooses \"Delete\" in the menu of a card with no worktree folder, and the row goes with no dialog.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-18",
-    "cites": ["SP-GE-23"]
   }
 ]

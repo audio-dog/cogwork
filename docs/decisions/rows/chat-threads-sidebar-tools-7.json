@@ -129,19 +129,6 @@
     "cites": ["LP-293"]
   },
   {
-    "id": "TH-42.16",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the thread details card shows a side chat. The person clicks its row. The side chat opens in the right panel, and the chat column shows the same thread as before.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
-    ],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["SP-CH-10", "SP-CH-14"]
-  },
-  {
     "id": "TH-42.17",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -164,17 +151,6 @@
     "cites": ["SP-CH-11", "SP-CH-14"]
   },
   {
-    "id": "TH-42.19",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the thread details card shows a side chat. The person clicks its row. The chat column shows the side chat.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
-  },
-  {
     "id": "TH-42.20",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -184,52 +160,6 @@
     "proof": "scenario",
     "feature": "TH-42",
     "cites": ["SP-CH-11", "SP-CH-14"]
-  },
-  {
-    "id": "TH-42.21",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Chat setting \"Open subagents and side chats in\" is \"Side panel\", and the section \"Lineage\" shows a Subagent. The person clicks its row. The Subagent opens in the right panel.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L18"
-    ],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["SP-CH-10", "SP-CH-14"]
-  },
-  {
-    "id": "TH-42.22",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Chat setting \"Open subagents and side chats in\" is \"Main view\", and the section \"Lineage\" shows a Subagent. The person clicks its row. The chat column shows the thread of the Subagent.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["SP-CH-10", "SP-CH-14"]
-  },
-  {
-    "id": "TH-42.23",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The person opens a fork of the thread \"Plan the parser\". The first line of its timeline is \"Context from\", and then the link \"Plan the parser\", between two rules.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["LP-207"]
-  },
-  {
-    "id": "TH-42.24",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The person opens a side chat of the thread \"Plan the parser\" in the chat column. The first line of its timeline is \"Context from\", and then the link \"Plan the parser\", between two rules.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-42",
-    "cites": ["LP-207"]
   },
   {
     "id": "TH-42.25",
@@ -311,17 +241,6 @@
     "cites": ["SP-GE-23"]
   },
   {
-    "id": "TH-44.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Unpin confirmation\" is off, and the open list has a pinned thread. The person clicks the pin icon \"Unpin thread\" of its row. The row at once has no pin icon.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-44",
-    "cites": ["SP-GE-21", "LP-73"]
-  },
-  {
     "id": "TH-44.6",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -372,17 +291,6 @@
     "proof": "scenario",
     "feature": "TH-44",
     "cites": ["SP-GE-35"]
-  },
-  {
-    "id": "TH-44.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Archive confirmation\" is off, and the open list has an idle thread. The person clicks \"Archive thread\" in the context menu of its row. The row at once leaves the sidebar.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-44",
-    "cites": ["SP-GE-22", "LP-86"]
   },
   {
     "id": "TH-44.11",

@@ -298,7 +298,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person moves the pointer to a card in the open list. The time of the card does not show, and the buttons \"Snooze thread\" and \"Settle\" are in its place.",
+    "words": "A person moves the pointer to a card in the open list. The time of the card does not show, and a clock button \"Snooze thread\" and a button with a check icon and \"Settle\" are in its place.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-16",

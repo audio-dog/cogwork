@@ -26,19 +26,6 @@
     "cites": ["AS-408", "SP-GE-35"]
   },
   {
-    "id": "TH-44.14",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Delete confirmation\" is on, and the open list has the thread \"Old plan\". The person clicks \"Delete\" in the context menu of its row. A dialog shows with the title \"Delete thread \"Old plan\"?\" and the text \"This permanently clears conversation history for this thread.\"",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
-    ],
-    "proof": "scenario",
-    "feature": "TH-44",
-    "cites": ["SP-GE-23", "SP-GE-35", "SS-A5", "LP-87", "SP-AR-14", "SP-AR-15", "SP-AR-36"]
-  },
-  {
     "id": "TH-44.15",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -49,7 +36,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SS-A5", "SP-GE-35", "SP-AR-19"]
+    "cites": ["SS-A5", "SP-GE-35", "SP-AR-19", "SP-AR-14", "SP-AR-36"]
   },
   {
     "id": "TH-44.16",
@@ -62,7 +49,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-GE-35", "SP-AR-18"]
+    "cites": ["SP-GE-35", "SP-AR-18", "SP-AR-14", "SP-AR-36"]
   },
   {
     "id": "TH-44.17",
@@ -86,7 +73,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-GE-23", "SP-GE-35"]
+    "cites": ["SP-GE-23", "SP-GE-35", "LP-87"]
   },
   {
     "id": "TH-44.19",
@@ -97,7 +84,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-Q235", "SP-AR-55", "SP-AR-9"]
+    "cites": ["SP-Q235", "SP-AR-55", "SP-AR-9", "SP-AR-14"]
   },
   {
     "id": "TH-46.1",

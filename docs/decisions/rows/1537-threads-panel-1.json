@@ -326,50 +326,6 @@
     "cites": ["LP-41"]
   },
   {
-    "id": "TH-23.30",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person groups the sidebar by Project. A closed folder has one thread that failed and one thread with a reply that the person did not read. The header of the folder shows a dot in the destructive colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-23",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-23.31",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person groups the sidebar by Project. A closed folder has one thread with a reply that the person did not read and one thread that works. The header of the folder shows a dot in the success colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-23",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-23.32",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person groups the sidebar by Project. The one thread of a closed folder works. The header of the folder shows a dot in the info colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-23",
-    "cites": ["LP-41"]
-  },
-  {
-    "id": "TH-23.33",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A closed folder shows a count and a dot, and a person clicks its header. The folder opens, and its header shows no count and no dot.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-23",
-    "cites": ["LP-41"]
-  },
-  {
     "id": "TH-23.34",
     "ticket": 1537,
     "kind": "acceptance-line",

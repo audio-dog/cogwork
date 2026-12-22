@@ -101,17 +101,6 @@
     "cites": ["LP-72", "SP-TH-99"]
   },
   {
-    "id": "TH-46.76",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "It is Wednesday, 10:00, \"Time format\" is \"24-hour\", and the open list has an idle thread. The person clicks \"Snooze thread\" of its row. The item after \"Next week\" is \"Indefinitely\", and the last item, below a line, is \"Custom…\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["AS-409", "LP-72", "SP-TH-99"]
-  },
-  {
     "id": "TH-46.77",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -136,39 +125,6 @@
     "proof": "scenario",
     "feature": "TH-46",
     "cites": ["SP-TH-99", "LP-78"]
-  },
-  {
-    "id": "TH-46.79",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "It is 19:00, and the list \"Snooze options\" has the default options. The person clicks \"Snooze thread\" of a row of the open list. The menu does not show \"This evening\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["SP-TH-99", "SP-TH-48"]
-  },
-  {
-    "id": "TH-46.80",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "It is Sunday, and the list \"Snooze options\" has the default options. The person clicks \"Snooze thread\" of a row of the open list. The menu shows one item with the wake time 09:00 of Monday.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["SP-TH-99", "SP-TH-50"]
-  },
-  {
-    "id": "TH-46.81",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The list \"Snooze options\" is empty. The person clicks \"Snooze thread\" of a row of the open list. The menu shows only \"Custom…\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["AS-410", "SP-TH-99", "SP-TH-53"]
   },
   {
     "id": "TH-46.82",
@@ -215,32 +171,6 @@
     "proof": "scenario",
     "feature": "TH-46",
     "cites": ["SP-TH-74", "SP-TH-136", "AS-220"]
-  },
-  {
-    "id": "TH-46.86",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The thread title instructions are \"Use title case.\" The person sends the first message of a new thread. The fake Harness gets the text \"Use title case.\" in the request for the title.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
-    ],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["SP-TH-73", "SP-TH-89"]
-  },
-  {
-    "id": "TH-46.87",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The thread title instructions are \"Use title case.\" The person clicks \"Regenerate title\" in the context menu of a thread row. The fake Harness gets the text \"Use title case.\" in the request for the title.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/sweep.md#L27"
-    ],
-    "proof": "scenario",
-    "feature": "TH-46",
-    "cites": ["SP-TH-73", "SP-TH-89"]
   },
   {
     "id": "TH-46.88",

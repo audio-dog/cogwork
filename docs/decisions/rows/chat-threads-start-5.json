@@ -1,38 +1,5 @@
 [
   {
-    "id": "TH-08.37",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as done, and the card of its thread shows \"Done\". A person opens the thread. The thread goes from the open list to the shelf \"Settled\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-08",
-    "cites": ["WR-31", "WR-Q12"]
-  },
-  {
-    "id": "TH-08.38",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as done, and its thread is pinned and shows \"Done\". A person opens the thread. The card stays in the open list.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-08",
-    "cites": ["WR-Q12"]
-  },
-  {
-    "id": "TH-08.39",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as done, a person sent a message in its thread before the end, and the card shows \"Done\". The person opens the thread. The card stays in the open list.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-08",
-    "cites": ["WR-Q12"]
-  },
-  {
     "id": "TH-08.40",
     "ticket": 1537,
     "kind": "acceptance-line",

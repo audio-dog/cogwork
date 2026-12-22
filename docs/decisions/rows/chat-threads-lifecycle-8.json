@@ -220,17 +220,6 @@
     "cites": ["SP-TH-6", "SP-TH-63"]
   },
   {
-    "id": "TH-19.38",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Run ended as done, and no person read its thread. The card of the thread is in the open list and shows \"Done\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-19",
-    "cites": ["WR-Q12", "WR-31"]
-  },
-  {
     "id": "TH-19.39",
     "ticket": 1537,
     "kind": "acceptance-line",

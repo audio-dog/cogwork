@@ -268,16 +268,5 @@
     "proof": "scenario",
     "feature": "TH-46",
     "cites": ["SP-TH-74", "SP-FR-110"]
-  },
-  {
-    "id": "TH-47.33",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Worktree view is on, and the closed folder \"fix/reconnect\" has a thread with a question that waits for an answer and a thread that failed. The header shows a dot in the warning colour.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-47",
-    "cites": ["LP-41"]
   }
 ]

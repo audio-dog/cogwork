@@ -328,6 +328,14 @@
       {
         "row": "WE-2",
         "reason": "WR-D6 replaces it, and its subject is the layout of the Workflows, which AU-06 builds."
+      },
+      {
+        "row": "LP-25",
+        "reason": "It is about the two icon buttons of a Project row in the Projects menu, which TH-39 builds (threads-sidebar-tools)."
+      },
+      {
+        "row": "LP-26",
+        "reason": "It is about the pin of a Project in the Projects menu, which TH-39 builds (threads-sidebar-tools)."
       }
     ],
     "toOthers": [

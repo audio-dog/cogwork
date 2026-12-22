@@ -174,39 +174,6 @@
     "cites": ["SP-PR-200", "SP-PR-17"]
   },
   {
-    "id": "TH-01.16",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Project \"cogwork\" is not pinned, and the Projects menu in the header of the thread list is open. A person moves the highlight to the row \"cogwork\". The row shows two icon buttons at its right: \"Project settings for cogwork\" and \"Pin cogwork\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-01",
-    "cites": ["LP-25"]
-  },
-  {
-    "id": "TH-01.17",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and the Projects menu in the header of the thread list is open. A person clicks \"Pin docs-site\" in the row \"docs-site\", and moves the highlight to the row \"cogwork\". The row \"docs-site\" still shows its filled pin icon with the name \"Unpin docs-site\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-01",
-    "cites": ["LP-26"]
-  },
-  {
-    "id": "TH-01.18",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and only \"docs-site\" is pinned. A person opens the Projects menu in the header of the thread list. The row \"docs-site\" is the first Project row.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-01",
-    "cites": ["LP-26", "SP-PR-17", "SP-PR-200"]
-  },
-  {
     "id": "TH-01.19",
     "ticket": 1537,
     "kind": "acceptance-line",

@@ -275,17 +275,6 @@
     "cites": ["SP-TH-70"]
   },
   {
-    "id": "TH-12.30",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Advanced\" is closed. A person searches \"Thread title instructions\" in Settings and clicks the result, and \"Advanced\" is open with the row in view.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-12",
-    "cites": ["SP-TH-71"]
-  },
-  {
     "id": "TH-12.31",
     "ticket": 1537,
     "kind": "acceptance-line",
