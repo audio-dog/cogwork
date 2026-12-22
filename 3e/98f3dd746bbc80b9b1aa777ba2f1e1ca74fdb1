@@ -1,0 +1,51 @@
+docs/decisions/rows/chat-threads-lifecycle-assumptions-3.json
+  s_c8d82926218d7d::t_db902cf910d892 129-142
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_db902cf910d892 217-218,262-272
+docs/decisions/rows/chat-threads-lifecycle-16.json
+  s_c8d82926218d7d::t_db902cf910d892 170-388
+docs/decisions/rows/chat-threads-lifecycle-2.json
+  s_c8d82926218d7d::t_db902cf910d892 106,110,315,319,326,330,337,341,348,352,359,363,403,407,414,418,425,429,436,440,447,451,458,462
+docs/decisions/rows/chat-threads-lifecycle-assumptions-1.json
+  s_c8d82926218d7d::t_db902cf910d892 54,60-61,71
+docs/decisions/rows/chat-threads-lifecycle-assumptions-2.json
+  s_c8d82926218d7d::t_db902cf910d892 91-92,98-99
+docs/decisions/rows/chat-threads-lifecycle-11.json
+  s_c8d82926218d7d::t_db902cf910d892 205,209,293,297,304,308
+docs/decisions/rows/chat-threads-lifecycle-reference-2.json
+  s_c8d82926218d7d::t_db902cf910d892 7-8,12-13,56-57,60-61
+docs/decisions/rows/chat-threads-lifecycle-15.json
+  s_c8d82926218d7d::t_db902cf910d892 414,418
+docs/decisions/rows/chat-threads-lifecycle-reference-9.json
+  s_c8d82926218d7d::t_db902cf910d892 52-53,55,187-217
+docs/decisions/rows/chat-threads-lifecycle-7.json
+  s_c8d82926218d7d::t_db902cf910d892 359,363
+docs/decisions/rows/chat-threads-lifecycle-3.json
+  s_c8d82926218d7d::t_db902cf910d892 7,11,18,22,29,33,44,51,84,88,95,99,117,121,139,143,216,227,231,271,275,293,297,304,308,315,319,326,348
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_db902cf910d892 94-95,184-185,274-275
+docs/decisions/rows/chat-threads-lifecycle-10.json
+  s_c8d82926218d7d::t_db902cf910d892 306,310
+docs/decisions/rows/chat-threads-lifecycle-9.json
+  s_c8d82926218d7d::t_db902cf910d892 403,407
+docs/decisions/rows/chat-threads-lifecycle-1.json
+  s_c8d82926218d7d::t_db902cf910d892 174,178,207,211
+docs/decisions/rows/chat-threads-lifecycle-reference-1.json
+  s_c8d82926218d7d::t_db902cf910d892 254,260-261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e98f3dd746bbc80b9b1aa777ba2f1e1ca74fdb1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
