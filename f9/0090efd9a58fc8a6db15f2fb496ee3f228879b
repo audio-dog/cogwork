@@ -1,0 +1,55 @@
+docs/decisions/rows/chat-threads-panel-reference-5.json
+  s_c8d82926218d7d::t_53c28bcf620d48 155,157-158,169,172-173
+docs/decisions/rows/1523-features-settings-general-1.json
+  s_c8d82926218d7d::t_53c28bcf620d48 29-30
+docs/decisions/rows/chat-threads-panel-reference-14.json
+  s_c8d82926218d7d::t_53c28bcf620d48 110
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_53c28bcf620d48 13,53-54,81,94
+docs/decisions/rows/chat-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_53c28bcf620d48 175
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_53c28bcf620d48 301-321
+docs/decisions/rows/chat-threads-panel-assumptions-5.json
+  s_c8d82926218d7d::t_53c28bcf620d48 39-66
+docs/decisions/rows/chat-threads-panel-7.json
+  s_c8d82926218d7d::t_53c28bcf620d48 172-175,178,339-342
+docs/decisions/rows/chat-threads-panel-9.json
+  s_c8d82926218d7d::t_53c28bcf620d48 249,260,337-340,343,350,354
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_53c28bcf620d48 158-159
+docs/decisions/rows/chat-threads-panel-5.json
+  s_c8d82926218d7d::t_53c28bcf620d48 328-332,335,364
+docs/decisions/rows/chat-threads-panel-8.json
+  s_c8d82926218d7d::t_53c28bcf620d48 238-242,274,278
+docs/decisions/rows/chat-threads-panel-reference-16.json
+  s_c8d82926218d7d::t_53c28bcf620d48 200-246
+docs/decisions/rows/chat-threads-panel-reference-17.json
+  s_c8d82926218d7d::t_53c28bcf620d48 1-118
+docs/decisions/rows/chat-threads-panel-reference-2.json
+  s_c8d82926218d7d::t_53c28bcf620d48 221-222,225
+docs/decisions/rows/chat-threads-panel-20.json
+  s_c8d82926218d7d::t_53c28bcf620d48 152-342
+docs/decisions/rows/chat-threads-panel-reference-4.json
+  s_c8d82926218d7d::t_53c28bcf620d48 148-149,154-155
+docs/decisions/rows/chat-threads-panel-assumptions-2.json
+  s_c8d82926218d7d::t_53c28bcf620d48 35,50,78,85-87
+docs/decisions/rows/chat-threads-panel-reference-6.json
+  s_c8d82926218d7d::t_53c28bcf620d48 75,123,128-129,155-156,158-159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f90090efd9a58fc8a6db15f2fb496ee3f228879b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
