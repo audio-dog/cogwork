@@ -208,5 +208,16 @@
     "proof": "scenario",
     "feature": "TH-09",
     "cites": ["SP-FR-7"]
+  },
+  {
+    "id": "TH-08.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" into the composer of the home screen and opens a thread. The thread list shows a row for the draft above the cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["AS-219"]
   }
 ]

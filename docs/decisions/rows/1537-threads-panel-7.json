@@ -191,5 +191,16 @@
     "proof": "scenario",
     "feature": "TH-37",
     "cites": ["CD-01"]
+  },
+  {
+    "id": "TH-23.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the layout of the thread rows, and a thread with no Project is in the list. The last line of its card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-23",
+    "cites": ["AS-104", "LP-49"]
   }
 ]

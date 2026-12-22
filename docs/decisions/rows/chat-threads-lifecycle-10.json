@@ -211,5 +211,49 @@
     "proof": "scenario",
     "feature": "TH-21",
     "cites": ["LP-53"]
+  },
+  {
+    "id": "TH-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The view is \"Worktree\", and the agent works in a thread that is not pinned. A person turns \"Working section\" off and on again on the page General, and the list has no \"Working\" shelf and the row of the thread is in the folder of its branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["AS-415"]
+  },
+  {
+    "id": "TH-12.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a card in the thread list. The menu has no item that pops the thread out into a window, and no item that shares the thread with a guest.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LP-89", "LP-169"]
+  },
+  {
+    "id": "TH-12.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the card of a thread of a Project in the thread list. The menu has no item for thread groups, no item that moves the thread to a Project, and no item that continues the thread on a different machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LP-89"]
+  },
+  {
+    "id": "TH-12.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person clicks the title in the breadcrumb. The menu has no item that pops the thread out into a window, and no item that shares the thread with a guest.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LP-292", "LP-89", "LP-169"]
   }
 ]

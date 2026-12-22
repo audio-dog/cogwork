@@ -214,7 +214,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-74", "SP-TH-136"]
+    "cites": ["SP-TH-74", "SP-TH-136", "AS-220"]
   },
   {
     "id": "TH-46.86",
