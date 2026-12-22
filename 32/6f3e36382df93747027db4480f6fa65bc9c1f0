@@ -1,0 +1,75 @@
+docs/decisions/rows/1523-features-composer-1.json
+  s_c8d82926218d7d::t_c0ea45d413e67f 78,133,172-181
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_bb65be00585a5f 13,51-53,80,93
+docs/decisions/rows/1523-features-diff-files-2.json
+  s_c8d82926218d7d::t_02cdd9523a65eb 13
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_4400725c717351 14
+docs/decisions/rows/1523-features-source-control-3.json
+  s_c8d82926218d7d::t_8817e8df8849a9 121
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_55f901861553db 14,58-69,146-157,171
+docs/decisions/rows/1523-features-terminal-1.json
+  s_c8d82926218d7d::t_4cdf0403a9101f 39,106,119
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_215f03b3dc5be5 49-83,115-143,157-249,262-297,311-371,385-423,436-459
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_b8618baa6d3078 26-47,190-201
+docs/decisions/rows/1523-features-threads-list-1.json
+  s_c8d82926218d7d::t_7e9c897565a696 119-120,212-213
+docs/decisions/rows/1523-features-threads-list-2.json
+  s_c8d82926218d7d::t_ece4500049d68c 132-133,190
+docs/decisions/rows/1523-features-timeline-1.json
+  s_c8d82926218d7d::t_ecb93f7ea22c38 92
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_0fd17c66af05d7 78
+docs/decisions/rows/chat-threads-panel-assumptions-1.json
+  s_c8d82926218d7d::t_69a89ba790d61e 1-178
+docs/decisions/rows/chat-threads-panel-assumptions-2.json
+  s_c8d82926218d7d::t_d8ac5189080680 1-154
+docs/decisions/rows/chat-threads-panel-assumptions-3.json
+  s_c8d82926218d7d::t_26b001aefe0ac2 1-104
+docs/decisions/rows/chat-threads-panel-reference-1.json
+  s_c8d82926218d7d::t_232233ed2d9a41 1-281
+docs/decisions/rows/chat-threads-panel-reference-10.json
+  s_c8d82926218d7d::t_0e2cdb4a556dad 1-260
+docs/decisions/rows/chat-threads-panel-reference-11.json
+  s_c8d82926218d7d::t_c2fa41112d738b 1-261
+docs/decisions/rows/chat-threads-panel-reference-12.json
+  s_c8d82926218d7d::t_92ec051bde3ddf 1-253
+docs/decisions/rows/chat-threads-panel-reference-13.json
+  s_c8d82926218d7d::t_915dbaef1bf607 1-32
+docs/decisions/rows/chat-threads-panel-reference-2.json
+  s_c8d82926218d7d::t_e4523aaafa2da1 1-259
+docs/decisions/rows/chat-threads-panel-reference-3.json
+  s_c8d82926218d7d::t_86d5821638e1f7 1-263
+docs/decisions/rows/chat-threads-panel-reference-4.json
+  s_c8d82926218d7d::t_0ab9f334b5403a 1-257
+docs/decisions/rows/chat-threads-panel-reference-5.json
+  s_c8d82926218d7d::t_fb6af6671e6625 1-274
+docs/decisions/rows/chat-threads-panel-reference-6.json
+  s_c8d82926218d7d::t_57b845430aa5e5 1-269
+docs/decisions/rows/chat-threads-panel-reference-7.json
+  s_c8d82926218d7d::t_ff522724081493 1-265
+docs/decisions/rows/chat-threads-panel-reference-8.json
+  s_c8d82926218d7d::t_ea3a4cae238265 1-237
+docs/decisions/rows/chat-threads-panel-reference-9.json
+  s_c8d82926218d7d::t_b6dd5338ea4ac5 1-249
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "326f3e36382df93747027db4480f6fa65bc9c1f0",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
