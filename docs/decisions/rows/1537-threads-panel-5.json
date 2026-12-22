@@ -1,0 +1,389 @@
+[
+  {
+    "id": "TH-27.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change \"Open subagents and side chats in\", and clicks a side chat in the section \"Side chats\" of the details card. The right panel shows a tab with that side chat, and the chat column continues to show the open thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-27.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a side chat in the section \"Side chats\" of the details card. The main view shows the side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+  },
+  {
+    "id": "TH-27.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat of the thread \"Fix the login\". The first line of the timeline shows \"Context from\" and the link \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-27.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat of the thread \"Fix the login\", and a person clicks the link \"Fix the login\" in the first line of the timeline. The main view shows the thread \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-207"]
+  },
+  {
+    "id": "TH-27.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a side chat, and the sidebar has no filter and no closed shelf. The list of the sidebar shows the thread, and it does not show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L134"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person starts a side chat with the menu of \"Add panel surface\". The header of the tab shows \"Side chat\", the button \"Add to chat\", and the icon buttons \"Delete side chat\" and \"Close side chat\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L345"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses the model \"Opus 5\" in the Permission mode \"Full access\", and a person starts a side chat. The composer of the side chat shows \"Opus 5\" and \"Full access\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L130"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has one message, and a person clicks \"Add to chat\" in the header of its tab. The composer in the chat column shows a chip with the title of the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L354"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["PH-A5"]
+  },
+  {
+    "id": "TH-27.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has one message, and a person puts the pointer on \"Add to chat\" in the header of its tab. A tooltip shows \"Adds this side chat to the main thread's next message.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L359"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has no message, and a person puts the pointer on \"Add to chat\" in the header of its tab. The button is disabled, and a tooltip shows \"Available after the first message.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L360"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has the title \"Test question\", and a person clicks \"Delete side chat\" in the header of its tab. A dialog shows \"Delete side chat \"Test question\"?\" and \"This permanently clears its conversation history.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog about the delete of a side chat shows, and a person confirms. The tab goes from the right panel, and the section \"Side chats\" of the details card does not show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person starts a side chat, sends no message in it, and clicks \"Close side chat\". The tab goes, and the section \"Side chats\" of the details card does not show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L136",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useRightPanelSurfaceClose.ts#L86"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has one message, and a person clicks \"Close side chat\" in the header of its tab. The tab goes, and the section \"Side chats\" of the details card continues to show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/thread-sidebar.md#L136"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval in the side chat \"Test question\", which a tab of the right panel shows. The tab has a dot, and its accessible name is \"Test question, needs approval\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L815"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question in a side chat of the open thread. A line at the end of the timeline in the chat column shows \"Side chat needs input\", the title of the side chat, and \"Open question\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadShell.ts#L269",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadActivityBanners.tsx#L86"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has no message, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Side chats start after the first message.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L228"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-27.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Side chats cannot start side chats.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3346"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-27.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a Subagent, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Subagent threads cannot start side chats.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3348"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-27.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat, and a person sends \"/side Why?\". A toast shows \"Side chat not started\" and \"Side chats cannot start side chats.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L585",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3346"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": []
+  },
+  {
+    "id": "TH-27.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree of the open thread is not ready, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Available once the thread's worktree is set up.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3360"
+    ],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-149"]
+  },
+  {
+    "id": "TH-27.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat of the thread \"Fix the login\". A person deletes \"Fix the login\" from the sidebar. The main view shows the home screen, and the side chat does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["CD-01", "LP-90"]
+  },
+  {
+    "id": "TH-27.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The main view shows a side chat of the thread \"Fix the login\". A person archives \"Fix the login\" from the sidebar. The main view shows the home screen, and the side chat does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["CD-01", "LP-90"]
+  },
+  {
+    "id": "TH-28.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pointer on the last reply of a turn. Below the reply, \"Copy message\", \"Fork from this response\", \"Reply to this response\" and the time show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "TH-28.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" is open, and a person clicks \"Fork from this response\" below a reply. The main view shows a new thread with the title \"Fix the login fork\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L43",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useTimelineRewind.ts#L201"
+    ],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "TH-28.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Fork from this response\" below a reply. The list of the sidebar shows the row of the new thread, and it continues to show the row of the first thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["CM-30"]
+  },
+  {
+    "id": "TH-28.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has three turns, and a person clicks \"Fork from this response\" below the last reply of the second turn. The timeline of the new thread shows the messages of the first and the second turn, and no message of the third turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["LP-236", "PH-A3"]
+  },
+  {
+    "id": "TH-28.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and sends \"Try a different way\" in the new thread. The timeline of the first thread does not show \"Try a different way\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-A3"]
+  },
+  {
+    "id": "TH-28.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread, and sends a message in the first thread. The timeline of the new thread does not show that message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-A3"]
+  },
+  {
+    "id": "TH-28.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread on Claude Code at the reply \"The port is 9334\", and sends a message in the new thread. The timeline shows the reply of the agent and no line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-80"]
+  },
+  {
+    "id": "TH-28.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person forked a thread on Cursor, and sends a message in the new thread. The first turn of the new thread shows the line \"Context handoff\", then the reply of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-28",
+    "cites": ["PH-A1", "PH-80", "FS-D3"]
+  }
+]

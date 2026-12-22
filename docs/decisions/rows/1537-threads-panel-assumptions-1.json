@@ -1,0 +1,79 @@
+[
+  {
+    "id": "AS-301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-12 gives \"Needs approval\" as the text of a thread with an approval request, and LP-61, WR-46 and WR-Q2 give \"Approval\" for each list row. The spec assumes that the row shows the short word \"Approval\", and that the title of the window shows the long word \"Needs approval\" while the thread is open. The other choice: the row shows \"Needs approval\".",
+    "reason": "WR-Q2 is newer than SP-12: one table of words with two lengths, the short word on a row and the long word in the window title.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-302",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The default layout of a thread row in SP-AP-82 hides the branch, and LP-49, LP-58 and WR-44 show the branch on the last line of the card. The spec assumes that the default layout has \"Branch and worktree\" as the first item of the lane \"Bottom\", and that \"Hidden\" is empty. The other choice: the last line shows no branch until the person changes the layout.",
+    "reason": "WR-44 is of the last prototype of the sidebar, and it keeps the branch for a chat thread. LP-163 gives the branch the place of the machine, which Cogwork does not have.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-303",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the details card has the item \"Automations\" (SP-AP-45), and the card has the section \"Workflows\" (WE-106). No row connects the two, and the prototype of the card has the menu item \"Workflows\". The spec assumes that the item \"Automations\" shows and hides the section \"Workflows\", and that each one keeps its words. The other choice: the menu item is \"Workflows\" also.",
+    "reason": "SP-AP-45 is of the newer prototype, and the 14 items of SP-AP-190 have no second item for a Workflow.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-304",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-148 gives the right panel five tabs, and the menu of LP-149 cannot add \"Diff\", \"Files\", \"Subagents\" or \"Linked\" again. In t3code a person closes each tab. The spec assumes that the five tabs always show and do not close, and that a tab that the person adds (a thread, a side chat, a terminal, a file) closes and opens again. The other choice: each tab closes, and the menu also lists the tabs that are closed.",
+    "reason": "The prototype shows no close control on the five tabs. A closed tab that no control can add is a dead end.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-305",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the right panel has the item \"Thread\" (LP-149). t3code has no such item, and no row gives its effect. The spec assumes that \"Thread\" opens a list of the other threads with a search field, and that a choice opens that thread as a tab with its timeline and its composer. The other choice: \"Thread\" starts a new thread in the tab.",
+    "reason": "TH-26 is \"a second thread as a tab beside the thread\", and the menu has \"Side chat\" for a new conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-306",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The menu of the right panel has the item \"File\" (LP-149), beside the tab \"Files\" (LP-148). t3code has only \"Files\", and no row gives the effect of \"File\". The spec assumes that \"File\" opens the file picker of DI-06, and that a choice opens that file as a tab. The other choice: \"File\" opens the tab \"Files\".",
+    "reason": "The tab \"Files\" always shows, so a menu item for it has no effect.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-307",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The setting \"Open subagents, pull requests, and changes panels proactively\" (SP-DI-10, SP-DI-11) opens the panel of a linked pull request, and Cogwork has no tab for one pull request (SC-04 is out of scope). The spec assumes that the setting opens the tab \"Linked\". The other choice: the setting does nothing for a pull request, and its words do not name pull requests.",
+    "reason": "LP-152 puts the linked pull requests in the tab \"Linked\", and t3code opens its panel of linked items when it has no pull request panel.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

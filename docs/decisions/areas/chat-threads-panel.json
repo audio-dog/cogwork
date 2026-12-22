@@ -60,6 +60,167 @@
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821025371",
       "https://github.com/audio-dog/cogwork/issues/1755#issuecomment-7851161102"
     ],
-    "notHere": []
+    "notHere": [
+      {
+        "row": "SP-AP-52",
+        "reason": "It is the reset button of the row \"Thread details\" on a page of Settings, which ST-11 lists."
+      },
+      {
+        "row": "SP-AP-53",
+        "reason": "It is the row \"Sidebar thread rows\" of Settings, which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-54",
+        "reason": "It is the button \"Customize\" of the row \"Sidebar thread rows\", which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-55",
+        "reason": "It is the reset button of the row \"Sidebar thread rows\", which TH-40 lists."
+      },
+      {
+        "row": "SP-AP-56",
+        "reason": "It is the setting for the effort in the composer (MO-15), and no feature of the area shows the effort."
+      },
+      {
+        "row": "FS-A7",
+        "reason": "It gives the names Thread, Session, Turn and Run for documents. No control of the area depends on it."
+      },
+      {
+        "row": "CM-01",
+        "reason": "It is the structure of the thread, the turn and the Run in the engine, which AU-05 lists."
+      },
+      {
+        "row": "CM-02",
+        "reason": "It lets a person continue the thread of a Run that ended, which is the composer of a Run thread (AU-05, AU-06)."
+      },
+      {
+        "row": "CM-04",
+        "reason": "It continues a Run after a restart of the daemon, which TC-09 lists. No feature of the area starts a turn."
+      },
+      {
+        "row": "CM-05",
+        "reason": "It gives the terms Thread, Session, Turn and Run, which TC-13 lists."
+      },
+      {
+        "row": "CM-06",
+        "reason": "It is a direction for the list of the sidebar (TH-08). The status and the panel do not depend on it."
+      },
+      {
+        "row": "CM-07",
+        "reason": "It is about a link to a Work item or a pull request, which SC-09, IS-06 and SH-13 list."
+      },
+      {
+        "row": "CM-10",
+        "reason": "It defines the id of a turn in the engine. No feature of the area reads it."
+      },
+      {
+        "row": "CM-11",
+        "reason": "It is the sender of a message, which AU-03 and TL-9 list."
+      },
+      {
+        "row": "CM-12",
+        "reason": "It says which Run owns a thread that an agent starts, which SA-02 and TH-42 list."
+      },
+      {
+        "row": "CM-14",
+        "reason": "It is the content of the Run record. The status of a row reads only the end of the Run (CM-15)."
+      },
+      {
+        "row": "CM-20",
+        "reason": "It is the authority of the session log for a turn, which is storage and not a part of these features."
+      },
+      {
+        "row": "CM-22",
+        "reason": "It is the content of a Session record, which TC-13 lists. The handoff rows give what a fork needs."
+      },
+      {
+        "row": "CM-32",
+        "reason": "It is the term Thread lineage for documents, which TH-42 lists."
+      },
+      {
+        "row": "CM-41",
+        "reason": "It says that a thread has zero or one Project, which TH-02 and TH-03 list."
+      },
+      {
+        "row": "CM-42",
+        "reason": "It is the record of a link to a Work item or a pull request, which SC-09, IS-06 and SH-13 list."
+      },
+      {
+        "row": "CM-43",
+        "reason": "It is about the holder of a Claim in the Coordination module, and no chat feature takes a Claim."
+      },
+      {
+        "row": "CM-50",
+        "reason": "It keeps the package word \"operation\" out of the Cogwork terms. It is a rule for documents."
+      },
+      {
+        "row": "CM-51",
+        "reason": "It removes the Approval and the Question of a Workflow. No feature of the area had them."
+      },
+      {
+        "row": "CM-52",
+        "reason": "It removes the term Run activity and the Activity tab. RD-601 deletes the tab, and TH-25 lists that row."
+      },
+      {
+        "row": "CM-A1",
+        "reason": "It is about a message of a person to a thread with an active Run (AU-05)."
+      },
+      {
+        "row": "CM-A2",
+        "reason": "It is the limit of the continuations of a Run (AU-05)."
+      },
+      {
+        "row": "CM-A3",
+        "reason": "WR-D8 replaced it, and WR-D8 is about the list of the sidebar (TH-08)."
+      },
+      {
+        "row": "CM-A4",
+        "reason": "It is the inference of CM-12, which SA-02 and TH-42 need."
+      },
+      {
+        "row": "HI-06",
+        "reason": "It continues a chat thread after a restart or a lost process, which TC-09 lists."
+      },
+      {
+        "row": "SL-32",
+        "reason": "It is about a restart of the daemon during a turn, which TC-09 lists."
+      },
+      {
+        "row": "SL-36",
+        "reason": "It is about a message and a Stop in the thread of a Run. CM-03 gives the part that the row shows."
+      },
+      {
+        "row": "SL-41",
+        "reason": "It says that the thread of a Run uses the store of a chat thread, which is storage."
+      },
+      {
+        "row": "SL-11",
+        "reason": "It is about a new Trigger event for a thread of a Run, which is an automation feature."
+      },
+      {
+        "row": "SL-26",
+        "reason": "It gives the ends of a Run. CM-15 gives them to TH-23."
+      },
+      {
+        "row": "TO-22",
+        "reason": "It is the module that runs each Tool call. The Tools of the area need no rule of it."
+      },
+      {
+        "row": "SL-35",
+        "reason": "It says which threads of Runs the list of the sidebar has (TH-08)."
+      },
+      {
+        "row": "LP-Q2",
+        "reason": "It says which threads of Runs the list of the sidebar has (TH-08)."
+      },
+      {
+        "row": "LP-45",
+        "reason": "WR-D8 replaced it, and WR-D8 is about the list of the sidebar (TH-08)."
+      },
+      {
+        "row": "WR-D8",
+        "reason": "It says which threads of Runs the list of the sidebar has (TH-08)."
+      }
+    ]
   }
 ]
