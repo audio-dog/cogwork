@@ -73,9 +73,25 @@ const sharedRanges = (areas: ReadonlyArray<Area>) =>
   );
 
 const unknownIds = ({ index }: Evidence, area: Area) =>
-  [...area.features, ...area.rows, ...area.notHere.map(({ row }) => row)].flatMap((id) =>
+  [
+    ...area.features,
+    ...area.rows,
+    ...area.notHere.map(({ row }) => row),
+    ...area.toOthers.flatMap(({ row, feature }) => [row, feature]),
+  ].flatMap((id) =>
     index.byId.has(id) ? [] : [planFinding(area.slug, `names ${id}, and no row has this ID`)],
   );
+
+const wrongHandOver =
+  ({ index }: Evidence, area: Area) =>
+  ({ row, feature }: Area["toOthers"][number]) => {
+    const target = index.byId.get(feature);
+    const isAFeatureOfADifferentArea =
+      target === undefined || (Row.guards.feature(target) && !area.features.includes(feature));
+    return isAFeatureOfADifferentArea
+      ? []
+      : [planFinding(area.slug, `gives ${row} to ${feature}, and that is not a feature of a different area`)];
+  };
 
 const emptyReads = ({ index }: Evidence, area: Area) => {
   const rowsFrom = rowsBySource(index.rows);
@@ -105,6 +121,7 @@ export const planFindings = ({ evidence, areas, audits }: AreaEvidence) => {
     ...areas.flatMap((area) => [
       ...wrongFeatures(evidence, area),
       ...unknownIds(evidence, area),
+      ...area.toOthers.flatMap(wrongHandOver(evidence, area)),
       ...emptyReads(evidence, area),
     ]),
     ...auditsOfNoArea(areas, audits),
