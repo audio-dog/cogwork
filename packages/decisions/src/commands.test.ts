@@ -45,7 +45,7 @@ const testLayer = Layer.provideMerge(
       Effect.map(FakeGitHubState, (state) =>
         GitHub.of({
           tickets: Effect.map(Ref.get(state), ({ tickets }) => tickets),
-          ticketsClosedBy: () => Effect.succeed([]),
+          pullRequest: (number) => Effect.succeed({ number, body: "", closes: [] }),
           writeBody: (number, body) =>
             Ref.update(state, ({ tickets, written }) => ({
               tickets: tickets.map((ticket) => (ticket.number === number ? { ...ticket, body } : ticket)),
@@ -95,15 +95,16 @@ const threads = {
   about: "The thread list.",
   features: [RowId.make("TH-27"), RowId.make("TH-30")],
   rows: [],
-  referenceIds: { prefix: "RF-TH", from: 1, to: 99 },
   assumptionIds: { prefix: "AS", from: 100, to: 199 },
   reads: [],
-  noRow: [],
   notHere: [],
-  handoffs: [],
 };
 
-const chatScope = { spec: Option.some("chat" as const), pullRequest: Option.none<number>() };
+const chatScope = {
+  spec: Option.some("chat" as const),
+  pullRequest: Option.none<number>(),
+  drafts: Option.none<string>(),
+};
 
 describe("the commands", () => {
   it.effect("report fails on a spec file that is not printed, and passes after print", () =>

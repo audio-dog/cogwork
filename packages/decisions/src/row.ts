@@ -35,6 +35,8 @@ export const Row = Schema.Union([
     kind: Schema.Literal("feature"),
     ...common,
     answer: Schema.Literals(["In", "Later", "Never", "Out (map)"]),
+    does: Schema.optionalKey(Schema.NonEmptyString),
+    files: Schema.optionalKey(Schema.Array(Schema.NonEmptyString)),
     bears: Schema.Array(RowId),
   }),
   Schema.Struct({ kind: Schema.Literal("decision"), ...common }),

@@ -1,82 +1,87 @@
-# Stage 2: write
+# Stage 1: link and write
 
-Read [common.md](common.md) first. You are the second agent of your area. The first agent wrote the reference rows and some assumptions, and the file `<scratch folder>/enumeration/<slug>.md`, which lists each behaviour of each feature and where it went. Read that file in full. Your worktree holds the enumerate stage of each area: the session merged them.
+Read [common.md](common.md) first. You are the first agent of your area. You do five tasks for each feature of your area.
 
-When you find a behaviour that the enumeration does not have, add it: write the reference row or the assumption yourself, and add a row to the enumeration file with the mark "(added by the writer)".
+## Task 1: link the rows
 
-## Task 1: take the handoffs
+A row bears on a feature when the agent that builds the feature needs the row to build it correctly. Put each such row into the `bears` of the feature. Find the rows in four places:
 
-`pnpm decisions area <slug> --stage enumerate` lists each row that a different area hands to a feature of your area. For each one: open its source, put the row into the `bears` of the feature, and write its line in task 2. If the row does not bear on the feature, add it to `notHere` with the reason.
+1. **`rows` of your area record:** the rows that no feature lists yet. Read each one, and link it to each feature of your area that it bears on. A row of `rows` that bears on no feature stays for task 5.
+2. **The sources of `reads`:** `pnpm decisions area <slug> --stage link` lists each row of those sources that no feature of your area lists. Link it, or add it to `notHere` with a reason.
+3. **A row that names your feature:** the same check lists each row whose words name a feature ID of your area. Link it, or add it to `notHere`.
+4. **A row of a different area that decides a thing here.** Search the rows by the subject of each control of the feature: the label of the button, the name of the setting, the name of the list (`jq` with `test`). A Git setting can change what "Delete" does. A row of the Runs page can put a word on a thread row.
 
-## Task 2: write the acceptance lines
+A row that bears on a feature of a different area and that this feature does not list is a line in your report.
 
-For each In feature of your area, write the lines (the form is in `common.md`).
+## Task 2: make `files` complete
+
+`files` of a feature are the files of t3code that the agent who builds reads. The inventory gave the files where the feature starts. For each In feature:
+
+1. Open each file of `files`. Remove a file that does not hold the feature.
+2. Follow the feature from its entry: the component, its menus and dialogs, the hook or the store that it calls, the server handler that does the work. Add each file that holds a part of the feature. A feature has 3 to 12 files in most cases.
+3. Do not write what the files do. Do not add a test file, a type file with no logic, or a file that only passes the call on.
+
+A feature that t3code does not have (only Cogwork has it) has no `files`.
+
+## Task 3: write the acceptance lines for the rows
+
+For each In feature, write the lines (the form is in `common.md`). A line states what a row decides. It does not state what t3code does.
 
 **Which rows get a line.** Each of these, when it is in the `bears` of the feature, is in the `cites` of one line or more **of that feature**:
 
-- each reference row with the proof `none`;
 - each prototype row with the aspect `behaviour` or `state`;
 - each decision, inference or assumption with the proof `scenario`;
-- each other row that decides a thing that a person does or sees.
+- each other row that decides a thing that a person does or sees in this feature.
 
-A row with the aspect `words` or `layout` needs no line, but cite it where the line shows its words. A row about internals (storage, a protocol, a module) has its own proof and needs no line. A row that needs no line of this feature and does not bear on it comes out of its `bears`.
+A row can decide more than one thing. Read each clause of the row, and write a line for each clause that a person can see: each control, each label, each state, each refusal, each number.
+
+A row with the aspect `words` or `layout` needs no line: a picture compare proves it. Cite it where a line shows its words. A row about internals (storage, a protocol, a module) has its own proof and needs no line. A row that does not bear on the feature comes out of its `bears`.
+
+**The main act.** Each In feature has one line or more for its main act, also when no row states it. The source of such a line is `does` of the feature: put the link of the feature inventory into `sources`.
 
 **The form of a line.**
 
-- "A person does X. <The part of the window> shows Y." The first sentence can state what is true before the step: "A person clicks "Send" in a thread whose agent works." Name the part: the row, the menu, the dialog, the toast, the banner, the composer.
+- "A person does X. <The part of the window> shows Y." The first sentence can state what is true before the step. Name the part: the row, the menu, the dialog, the toast, the banner, the composer.
 - For a thing that the agent does: "The agent calls the Tool `<name>` with <input>. <The part> shows Y." For a thing that happens with no act: "<The event>. <The part> shows Y."
 - **One behaviour in one line.** Two results that a test checks one after the other are two lines.
-- **Exact words.** Each label, menu item, tooltip, title, message, toast, dialog text and button name is in quotation marks, as the row or the reference gives it. Do not describe a text ("a toast that says that…").
-- **A start and a result that a Scenario can reach** ("What a Scenario can do" in `common.md`). The start is a control that exists in that state: do not click a button that the row state does not show. Give the numbers that a test needs: "for 8 days", "at 16:30", "a title of 60 characters".
-- `cites` has each row that is the source of the line. `sources` has a link to the reference only when a part of the line comes from the reference and from no row.
-
-**For each feature, before you go to the next one, go through this list** and write the lines that are missing:
-
-1. Each control: where it is, its label, when it shows, hides, or is disabled.
-2. The main act and its result.
-3. Each other way to do the same act: the menu, the key, the command palette, the drag, the Tool. Each side effect of the act holds for each way, with a line for each.
-4. The reverse act.
-5. A second use of the same act.
-6. Each refusal, with its exact words, for each way to do the act.
-7. Each side effect.
-8. Each sibling state of the thing, with the thread of a Run.
-9. The empty state and the loading state. A thing that does not show ("the row has no controls on hover") is a line too.
-10. The result after a restart of the app.
-11. The keyboard path and the place of the focus after the act.
-12. Each setting that changes the behaviour: its default, and the behaviour with each value.
-13. What the agent can do through a Tool, and the description of the Tool that the agent reads.
+- **Exact words.** Each label, menu item, tooltip, title, message and button name is in quotation marks, as the row gives it. Do not describe a text ("a toast that says that…").
+- **A start and a result that a Scenario can reach** ("What a Scenario can do" in `common.md`). Give the numbers that a test needs: "for 8 days", "at 16:30".
+- **The same words as the row.** Do not add a condition, a number or a label that the row does not have. When the line needs one and no row gives it, the rules of the sources decide (`common.md`): then the line does not state it, and the agent who builds takes it from t3code.
+- `cites` has each row that is the source of the line.
 
 **What is not a line of your feature.**
 
-- A step that needs a Workflow, a Trigger or a Park belongs to an automation feature (`AU-`) of the Workflows spec: write a handoff. A thread of a Run is data that exists before the step, so a line of a chat feature can start from it.
-- Write a behaviour that sits between two features one time, in the feature of the act that the person does. If the other feature is in a different area, write a handoff.
+- A step that needs a Workflow, a Trigger or a Park belongs to an automation feature (`AU-`) of the Workflows spec. A thread of a Run is data that exists before the step, so a line of a chat feature can start from it.
+- A behaviour that sits between two features: write it one time, in the feature of the act that the person does.
 
-## Task 3: write the assumptions
+## Task 4: a surface with no UI prototype (CD-04)
 
-Write one more assumption for each of these, after you searched the assumptions in your worktree:
+A feature whose surface has no prototype row and no prototype component gets its UI from t3code. Only for such a feature, write one line for each control, each label and each state of its t3code UI: what shows, with its exact words, and what a click or a key does in the window. Put the link to the line of the t3code source into `sources`. Do not write lines for the logic of the server. Name each such feature in your report.
+
+## Task 5: the assumptions and the spec file
+
+Write an assumption for each of these, after you searched the assumptions in your worktree:
 
 - two rows contradict: name the two, and assume the one that the newer source supports;
-- a row says "the build must decide", "the spec must say", "not decided" or "open", and the reference and the prototype do not have the thing;
-- a term that no glossary has, and that the lines need.
+- a row and the prototype contradict;
+- a row says "the build decides", "the spec says", "not decided" or "open", and t3code does not have the thing;
+- a thing that only Cogwork has, that the feature needs, and that no row states.
 
-Do not write an assumption for a case that the rules of the sources decide (`common.md`), or for a choice that belongs to the agent that builds (a file name, a module shape, a key name in a settings file that no person types). An assumption that only says again what a row says is noise.
+Do not write an assumption for a case that the rules of the sources decide, or for a choice that belongs to the agent who builds (a file name, a module shape).
 
-## Task 4: write the spec files
-
-Write `docs/spec/<spec>/<slug>.md`, and `<slug>-2.md` and more when the area is large.
+Write `docs/spec/<spec>/<slug>.md`:
 
 - A short start: what the area is, in three to six sentences.
 - One part for each In feature, with one or two sentences before it that say what the feature is for:
 
   ```md
-  <!-- decisions:features CO-02 -->
+  <!-- decisions:features TH-12 -->
   <!-- decisions:end -->
   ```
 
-- One part for the features that are not In: `<!-- decisions:out-of-scope CO-05, CO-06 -->` and the end mark.
-- `rows` parts for the rows of `rows` in your area record that bear on no feature, with one line of reason in your report. A row whose words are "Replaced by X." goes into a `rows` part too, in a group at the end of the file.
-- Leave each part empty between its two marks. Do not think about the size of a file: a later step lays the rows out.
-- The prose states no decision and no behaviour. A sentence that says what the app does belongs in a row.
+- One part for the features that are not In: `<!-- decisions:out-of-scope TH-05, TH-06 -->` and the end mark.
+- `rows` parts for the rows of `rows` in your area record that bear on no feature, with one line of reason in your report.
+- Leave each part empty between its two marks. The prose states no decision and no behaviour.
 
 ## Check and commit
 
@@ -85,16 +90,15 @@ pnpm exec oxfmt docs/decisions docs/spec
 pnpm decisions area <slug> --stage write
 ```
 
-You are done when it exits with 0. Commit: `docs(spec): the lines of the <slug> area`.
+You are done when it exits with 0. Commit: `docs(spec): the links and the lines of the <slug> area`.
 
 ## Report
 
-1. Counts for each feature: reference rows, prototype rows of behaviour or state, acceptance lines, assumptions.
+1. Counts for each feature: rows in `bears`, files, acceptance lines, assumptions.
 2. The output of the check.
-3. Each assumption that you wrote: the ID and its words.
-4. Each behaviour that you added to the enumeration.
-5. Each row that bears on no feature, with the reason. Each row that you took out of a `bears`, with the reason.
-6. Each handoff that you took, and each handoff that you wrote.
-7. Each row that looks wrong, old, or in contradiction with a different row.
-8. For each feature, each item of the list of 13 for which you wrote no line, and why.
-9. What was not clear in the briefs, and what you decided.
+3. Each assumption: the ID and its words.
+4. Each row that bears on a feature of a different area and that this feature does not list: `row -> feature`.
+5. Each row that bears on no feature, with the reason. Each `notHere` entry that you were not sure of.
+6. Each feature of task 4.
+7. Each row that looks wrong, old, or in contradiction with a different row (the two IDs and the two sentences).
+8. What was not clear in the briefs, and what you decided.

@@ -8,6 +8,7 @@ import {
   pinFeature,
   printChatSpec,
   printedSpecFiles,
+  renameFeature,
   rows,
   rowsWith,
 } from "./report-fixtures.ts";
@@ -128,6 +129,17 @@ describe("the printed view of a build ticket", () => {
     expect(printed).toContain("**TH-27.1**");
     expect(printed).toContain("**R-01** (rule,");
     expect(printTicketBody(index, printed)).toBe(printed);
+  });
+
+  it("writes what t3code does and its files under a feature that has them", () => {
+    const withReference = indexRows(
+      rowsWith({ ...renameFeature, does: "F2 renames a thread.", files: ["apps/web/src/Sidebar.tsx"] }),
+    );
+    const printed = printTicketBody(withReference, body);
+
+    expect(printed).toContain("  - In t3code: F2 renames a thread.");
+    expect(printed).toContain("    - `.repos/t3code/apps/web/src/Sidebar.tsx`");
+    expect(printTicketBody(index, body)).not.toContain("In t3code");
   });
 
   it("follows the `Serves:` line when the line changes", () => {

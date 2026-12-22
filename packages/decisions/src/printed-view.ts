@@ -98,11 +98,28 @@ const renderChildren = (index: RowIndex, rowsFiles: RowsFiles, ids: ReadonlyArra
   ),
 ];
 
+export const referenceFolder = ".repos/t3code";
+
+const renderReference = (row: Row | undefined) => {
+  if (row === undefined || !Row.guards.feature(row)) return [];
+  const files = row.files ?? [];
+  return [
+    ...(row.does === undefined ? [] : [`  - In t3code: ${oneLine(row.does)}`]),
+    ...(files.length === 0
+      ? []
+      : [
+          "  - Files of t3code to read before the build",
+          ...files.map((file) => `    - \`${referenceFolder}/${file}\``),
+        ]),
+  ];
+};
+
 const renderWithChildren = (index: RowIndex, rowsFiles: RowsFiles, id: string) => {
   const row = index.byId.get(id);
   const groups = row === undefined ? [] : childGroups(index, row).filter(({ ids }) => ids.length > 0);
   return [
     `- ${renderId(index, id)}`,
+    ...renderReference(row),
     ...groups.flatMap(({ title, ids }) => [`  - ${title}`, ...renderChildren(index, rowsFiles, ids)]),
   ];
 };

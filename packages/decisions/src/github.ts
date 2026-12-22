@@ -5,12 +5,12 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
 import { DecisionsError } from "./decisions-error.ts";
-import type { Ticket } from "./report.ts";
+import type { PullRequest, Ticket } from "./report.ts";
 import { type RunCommand, runCommandWith } from "./subprocess.ts";
 
 export interface GitHubService {
   readonly tickets: Effect.Effect<ReadonlyArray<Ticket>, DecisionsError>;
-  readonly ticketsClosedBy: (pullRequest: number) => Effect.Effect<ReadonlyArray<Ticket>, DecisionsError>;
+  readonly pullRequest: (number: number) => Effect.Effect<PullRequest, DecisionsError>;
   readonly writeBody: (ticket: number, body: string) => Effect.Effect<void, DecisionsError>;
 }
 
@@ -31,6 +31,7 @@ const issuesQuery = `query($owner: String!, $name: String!, $endCursor: String) 
 const closedByQuery = `query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
+      body
       closingIssuesReferences(first: ${linkLimit}) { totalCount nodes { ${issueFields} } }
     }
   }
@@ -67,7 +68,7 @@ const ClosedIssues = Schema.fromJsonString(
   Schema.Struct({
     data: Schema.Struct({
       repository: Schema.Struct({
-        pullRequest: Schema.Struct({ closingIssuesReferences: links(Issue) }),
+        pullRequest: Schema.Struct({ body: Schema.String, closingIssuesReferences: links(Issue) }),
       }),
     }),
   }),
@@ -111,15 +112,17 @@ export const ticketsOfIssuePages = (answer: string) =>
     Effect.flatMap((pages) => ticketsOf(pages.flatMap(({ data }) => data.repository.issues.nodes))),
   );
 
-const ticketsOfClosedIssues = (answer: string) =>
+const pullRequestOf = (number: number) => (answer: string) =>
   decodeClosedIssues(answer).pipe(
     Effect.mapError(cannotReadAnswer),
-    Effect.map(({ data }) => data.repository.pullRequest.closingIssuesReferences),
+    Effect.map(({ data }) => data.repository.pullRequest),
     Effect.filterOrFail(
-      hasEachLink,
+      ({ closingIssuesReferences }) => hasEachLink(closingIssuesReferences),
       () => new DecisionsError({ message: `The pull request closes more than ${linkLimit} issues.` }),
     ),
-    Effect.flatMap(({ nodes }) => ticketsOf(nodes)),
+    Effect.flatMap(({ body, closingIssuesReferences }) =>
+      Effect.map(ticketsOf(closingIssuesReferences.nodes), (closes) => ({ number, body, closes })),
+    ),
   );
 
 // `gh` replaces `{owner}` and `{repo}` with the repository of the checkout, or of `GH_REPO`.
@@ -137,16 +140,16 @@ export const make = (run: RunCommand): GitHubService => {
       "-f",
       `query=${issuesQuery}`,
     ]).pipe(Effect.flatMap(ticketsOfIssuePages)),
-    ticketsClosedBy: (pullRequest) =>
-      gh(`gh api graphql (pull request ${pullRequest})`, [
+    pullRequest: (number) =>
+      gh(`gh api graphql (pull request ${number})`, [
         "api",
         "graphql",
         ...repositoryFields,
         "-F",
-        `number=${pullRequest}`,
+        `number=${number}`,
         "-f",
         `query=${closedByQuery}`,
-      ]).pipe(Effect.flatMap(ticketsOfClosedIssues)),
+      ]).pipe(Effect.flatMap(pullRequestOf(number))),
     writeBody: (ticket, body) =>
       gh(`gh api (the body of #${ticket})`, [
         "api",
