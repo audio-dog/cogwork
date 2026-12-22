@@ -174,7 +174,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",
-    "cites": ["LP-106", "LP-33"]
+    "cites": ["LP-106", "LP-33", "HI-04"]
   },
   {
     "id": "TH-09.25",
