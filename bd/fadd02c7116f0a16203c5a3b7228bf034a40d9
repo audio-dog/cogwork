@@ -1,0 +1,59 @@
+docs/decisions/rows/chat-threads-panel-23.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 1-57
+docs/decisions/rows/chat-threads-panel-reference-19.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 1-33
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 139
+docs/decisions/rows/1523-features-turn-control-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 184,197
+docs/decisions/rows/chat-threads-panel-assumptions-6.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 1-44
+docs/decisions/rows/chat-threads-panel-assumptions-3.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 29-30,34-35
+docs/decisions/rows/chat-threads-panel-22.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 91-343
+docs/decisions/rows/chat-threads-panel-reference-18.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 123-199
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 91-92
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 124-125
+docs/decisions/rows/1523-features-threads-detail-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 515-516,576-597
+docs/decisions/rows/1523-features-timeline-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 210
+docs/decisions/rows/chat-threads-panel-15.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 11,62,66,106,110,139,143,183,260,271,304
+docs/decisions/rows/chat-threads-panel-14.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 376,391
+docs/decisions/rows/chat-threads-panel-assumptions-4.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 91
+docs/decisions/rows/chat-threads-panel-assumptions-5.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 110-136
+docs/decisions/rows/1523-features-projects-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 242-243
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 165-167
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 14
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 221
+docs/decisions/rows/1523-features-threads-detail-2.json
+  s_c8d82926218d7d::t_9d0b2568c0a486 208-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bdfadd02c7116f0a16203c5a3b7228bf034a40d9",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
