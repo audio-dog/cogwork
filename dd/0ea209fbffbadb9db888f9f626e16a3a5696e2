@@ -1,0 +1,21 @@
+docs/decisions/rows/chat-threads-sidebar-tools-15.json
+  s_c8d82926218d7d::t_a0e433ff051e47 205
+docs/decisions/rows/chat-threads-sidebar-tools-26.json
+  s_c8d82926218d7d::t_ec607a41fd6a7d 113-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dd0ea209fbffbadb9db888f9f626e16a3a5696e2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
