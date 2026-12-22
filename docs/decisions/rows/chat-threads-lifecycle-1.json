@@ -1,0 +1,451 @@
+[
+  {
+    "id": "TH-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a card in the thread list and chooses \"Pin thread\". The card is above each card of a thread that is not pinned.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-76", "LP-32"]
+  },
+  {
+    "id": "TH-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pins a thread that has a Project. Its card shows a pin icon after the Project mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-73", "LP-48"]
+  },
+  {
+    "id": "TH-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the pin icon of a pinned card. The icon becomes \"pin off\", and its tooltip is \"Unpin thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-73"]
+  },
+  {
+    "id": "TH-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the pin icon of a pinned card. The card has no pin icon, and it is below the pinned cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-73", "LP-32"]
+  },
+  {
+    "id": "TH-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a pinned card. The menu has \"Unpin thread\" with an icon at its left, and it does not have \"Pin thread\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-76", "LP-88"]
+  },
+  {
+    "id": "TH-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Unpin thread\" in the menu of a pinned card. The card has no pin icon, and it is below the pinned cards.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["LP-76"]
+  },
+  {
+    "id": "TH-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads are pinned. A person drags the card of the second one above the card of the first one, and the cards change places.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["CM-21", "SS-40"]
+  },
+  {
+    "id": "TH-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Three active threads do not work and are not pinned. A person drags the card of the third one above the card of the first one, and it is the first of the three.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["AS-201"]
+  },
+  {
+    "id": "TH-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags an active card between two pinned cards. The card has a pin icon, and it stays between the two.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags a pinned card below the last pinned card, between two active cards. The card has no pin icon, and it stays between the two.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person puts the pinned cards and the active cards into an order, and starts the app again. The thread list shows the two orders again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["AS-201", "CM-21"]
+  },
+  {
+    "id": "TH-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person put the active cards into an order, and the thread of the last card works in the \"Working\" shelf. When its turn ends, its card is the first active card, and the other active cards keep their order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["AS-201"]
+  },
+  {
+    "id": "TH-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person presses Cmd+Shift+P, and the card of the thread is in the group of the pinned cards.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": []
+  },
+  {
+    "id": "TH-10.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run has a card in the thread list. A person right-clicks it and chooses \"Pin thread\", and the card goes to the pinned cards with a pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["WR-47", "WR-Q6"]
+  },
+  {
+    "id": "TH-10.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags the card of the thread of a Run above a different active card. The card of the Run is above that card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["WR-47"]
+  },
+  {
+    "id": "TH-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Settle\" on a card in the thread list. The footer row of the sidebar shows \"Settled,\" and the link button \"Undo\" with an undo icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-91", "WR-70"]
+  },
+  {
+    "id": "TH-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozes a thread from its card. The footer row of the sidebar shows \"Snoozed,\" and \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-91"]
+  },
+  {
+    "id": "TH-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person unpins a thread. The footer row of the sidebar shows \"Unpinned,\" and \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-91"]
+  },
+  {
+    "id": "TH-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Archive thread\" in the menu of a card. The footer row of the sidebar shows \"Archived,\" and \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-91"]
+  },
+  {
+    "id": "TH-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The footer row shows \"Settled,\" and \"Undo\". The clock moves 5 seconds forward, and the footer row shows neither text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-92"]
+  },
+  {
+    "id": "TH-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The footer row shows \"Settled,\" for 3 seconds. A person archives a different thread, and the footer row shows \"Archived,\" and not \"Settled,\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-92"]
+  },
+  {
+    "id": "TH-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The footer row shows \"Settled,\" for 3 seconds, and a person archives a different thread. The clock moves 3 more seconds forward, and the footer row still shows \"Archived,\" and \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-92"]
+  },
+  {
+    "id": "TH-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person settles the second of three cards and clicks \"Undo\". The card is again the second of the three, and the footer row has no notice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-93"]
+  },
+  {
+    "id": "TH-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozes a thread and clicks \"Undo\". The card is again at its place in the thread list, and the \"Snoozed\" shelf does not have the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-93"]
+  },
+  {
+    "id": "TH-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person unpins the first of two pinned threads and clicks \"Undo\". The card has its pin icon and is again the first of the two.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-93"]
+  },
+  {
+    "id": "TH-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person archives a thread and clicks \"Undo\". The card is again at its place in the thread list, and the page Archive of Settings does not have the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-93"]
+  },
+  {
+    "id": "TH-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has more cards than fit. A person settles one, and the notice is in the free space of the footer row, below the list and over no row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-94", "WR-70"]
+  },
+  {
+    "id": "TH-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Pin thread\" in the menu of a card. The footer row of the sidebar shows no notice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-95"]
+  },
+  {
+    "id": "TH-11.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Un-settle\" on a row of the open \"Settled\" shelf. The footer row of the sidebar shows no notice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-95"]
+  },
+  {
+    "id": "TH-11.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Wake\" on a row of the open \"Snoozed\" shelf. The footer row of the sidebar shows no notice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-95"]
+  },
+  {
+    "id": "TH-11.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses \"Mark unread\" in the menu of a card. The footer row of the sidebar shows no notice.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-95"]
+  },
+  {
+    "id": "TH-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person deletes a thread from its menu and confirms the dialog. The footer row of the sidebar shows no notice and no \"Undo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-95", "SS-A5"]
+  },
+  {
+    "id": "TH-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The footer row shows \"Settled,\". A person presses Cmd+Z with the focus in no text field, and the card is again at its place in the thread list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["LP-93"]
+  },
+  {
+    "id": "TH-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Needs you\" has the thread of a Run that ended as failed. A person clicks \"Settle\" on its card and then \"Undo\", and \"Needs you\" has the thread again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["WM-46", "WR-47", "NW-05", "WR-Q6"]
+  },
+  {
+    "id": "TH-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person discards the draft of a new thread. The footer row of the sidebar shows \"Discarded,\" and \"Undo\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": []
+  },
+  {
+    "id": "TH-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the thread list. A person presses F2, and the title of the row becomes a text field with the title in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": []
+  },
+  {
+    "id": "TH-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person renames a thread in its row, types a new title and presses Enter. The row shows the new title.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md"
+    ],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": []
+  },
+  {
+    "id": "TH-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a row of the thread list and chooses \"Rename thread\". The title of the row becomes a text field with the title in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LP-79", "LP-88"]
+  },
+  {
+    "id": "TH-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and a person moves the pointer to its title in the breadcrumb. The title is the menu button \"Thread actions for {title}\", and it shows a chevron.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LP-292"]
+  }
+]
