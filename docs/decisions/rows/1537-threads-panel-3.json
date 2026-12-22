@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The right panel is closed, and a person clicks \"Toggle right panel\" in the top bar. The right panel opens beside the chat column with the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
+    "words": "A thread that works in a Repository is open, the right panel is closed, and a person clicks \"Toggle right panel\" in the top bar. The right panel opens beside the chat column with the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L40"
     ],
@@ -181,7 +181,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The right panel is open. The tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\" have no close button.",
+    "words": "A thread that works in a Repository is open, and the right panel is open. The tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\" have no close button.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
@@ -259,7 +259,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the thread of a Run and clicks \"Toggle right panel\" in the top bar. The right panel shows the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
+    "words": "A person opens the thread of a Run that works in a worktree folder and clicks \"Toggle right panel\" in the top bar. The right panel shows the tabs \"Diff\", \"Files\", \"Terminal\", \"Subagents\" and \"Linked\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",

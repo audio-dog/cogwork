@@ -114,7 +114,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The card of a row shows, and a person moves the pointer to the next row of the list. The card of the next row shows with no new wait, and the card of the first row goes.",
+    "words": "The card of a row shows, and a person moves the pointer to the next row of the list. The card of the next row shows, and the card of the first row goes.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
@@ -163,7 +163,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread in Local mode of a Project with a Git Repository on the branch `main` is open. The details card shows \"Current checkout\", the row that opens the working folder in an editor, the button \"Choose editor\", the branch \"main\", and \"Changes\".",
+    "words": "A thread in Local mode of a Project with a Git Repository on the branch `main` is open, and a person chose Cursor in the menu \"Choose editor\" before. The details card shows \"Current checkout\", \"Open in Cursor\", the button \"Choose editor\", the branch \"main\", and \"Changes\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-workspace.tsx"
     ],

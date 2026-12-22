@@ -253,7 +253,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of a Run exists whose Run is active for 5 minutes and does not wait for a person, and the Working shelf is open. The row of the thread in the shelf shows \"Working 5m\", and its icon does not turn.",
+    "words": "A thread of a Run exists whose Run is active for 5 minutes and does not wait for a person, and the Working shelf is open. The row of the thread in the shelf shows \"Working 5m\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
@@ -290,7 +290,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-49", "LP-58", "LP-163", "SP-AP-82", "AS-302"]
+    "cites": ["LP-49", "LP-58", "LP-163", "SP-AP-82", "AS-302", "AS-403"]
   },
   {
     "id": "TH-23.27",

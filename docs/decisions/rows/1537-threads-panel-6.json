@@ -274,7 +274,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selected text in a reply and clicks \"Ask in side chat\". The timeline of the side chat is empty, and the fake Harness gets no message.",
+    "words": "A person selected text in a reply and clicks \"Ask in side chat\". The timeline of the side chat has no message, and the fake Harness gets no message.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L13"
     ],
@@ -339,10 +339,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The main view shows a side chat that a person started with \"Ask in side chat\" from the thread \"Fix the login\". The person deletes \"Fix the login\" from the sidebar. The main view shows the home screen, and the side chat does not show.",
+    "words": "A person sent \"Who sets this port?\" in a side chat that they started with \"Ask in side chat\" from the thread \"Fix the login\". The person deletes \"Fix the login\", and then the agent of a different thread calls the Tool `thread-read` with the side chat. The Tool result does not have \"Who sets this port?\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-37",
-    "cites": ["CD-01"]
+    "cites": ["CD-01", "TO-11"]
   }
 ]

@@ -466,6 +466,14 @@
       {
         "row": "TO-22",
         "feature": "MS-04"
+      },
+      {
+        "row": "SP-AP-82",
+        "feature": "SC-13"
+      },
+      {
+        "row": "WR-79",
+        "feature": "AU-03"
       }
     ]
   }

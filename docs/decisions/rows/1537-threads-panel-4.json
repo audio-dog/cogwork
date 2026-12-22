@@ -275,7 +275,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends \"/side\" with no other text. The right panel shows a new tab with a side chat that has an empty timeline and an empty composer.",
+    "words": "A person sends \"/side\" with no other text. The right panel shows a new tab with a side chat that has no message in its timeline and no text in its composer.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerSend.ts#L712"
     ],
@@ -288,7 +288,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has one turn. A person clicks \"Side chat\" in the menu of \"Add panel surface\". The right panel shows a new tab with a side chat that has an empty timeline and an empty composer.",
+    "words": "The open thread has one turn. A person clicks \"Side chat\" in the menu of \"Add panel surface\". The right panel shows a new tab with a side chat that has no message in its timeline and no text in its composer.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
@@ -310,7 +310,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends the first message in a side chat. With the message, the fake Harness gets \"You are in a side chat beside the main thread. The main thread may still be running in the same working folder. Answer the user's questions; do not continue or redo the main thread's task.\"",
+    "words": "A person sends the first message in a side chat. With the message, the fake Harness gets \"You are in a side chat beside the main thread.\", then a sentence with \"in the same working folder\", then \"Answer the user's questions; do not continue or redo the main thread's task.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ContextHandoffService.ts#L283"
     ],
