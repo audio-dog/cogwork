@@ -111,7 +111,7 @@ const evidenceOf = (
   ofRows: ReadonlyArray<Row> = areaRows,
   change: Partial<Omit<AreaEvidence, "evidence" | "files">> = {},
   checkedOut: ReadonlyArray<string> = referenceFiles,
-): AreaEvidence => ({
+) => ({
   evidence: completeEvidence(ofRows),
   areas: [threads, automation],
   audits: [cleanAudit],

@@ -10,7 +10,7 @@ You can change each row that this work wrote: each reference row, each acceptanc
 
 2. **One assumption for one question.** Compare the assumptions of all areas. For two that are about the same question: keep one, with the features of both, and change each `cites` and `bears`. For two that take opposite choices: make one assumption that states the choice that the sources support best and the other choice, and change the lines of both areas so that each line agrees with the kept choice. Do not turn an assumption into a statement of fact: only a row, a rule of the sources or the maintainer decides it. List each assumption that you removed because a rule decides it.
 
-3. **One line for one behaviour.** Find the lines that say the same step in two features (search the lines that cite the same row). A behaviour that sits between two features is written one time, in the feature of the act that the person does. Remove the second line, but only when each row in its `cites` still has a line of each feature that lists it.
+3. **One line for one behaviour.** Find the lines that say the same step in two features (search the lines that cite the same row). Write a behaviour that sits between two features one time, in the feature of the act that the person does. Remove the second line, but only when each row in its `cites` still has a line of each feature that lists it.
 
 4. **No two lines contradict.** A line of one area that contradicts a line, an assumption or a row of a different area: open the source and correct it.
 
@@ -31,7 +31,7 @@ Commit in steps, one commit for each of the steps 1 to 5: `docs(spec): join the 
 ## Report
 
 1. Counts for each step: pairs of rows joined (each pair and the ID that stays); assumptions joined; opposite assumptions made one (each, with the choice that stays and the evidence); lines removed as a second copy; contradictions corrected.
-2. Each thing that you could not decide from the sources: the two IDs, the two sentences, and what the maintainer must answer.
+2. Each thing that you could not decide from the sources: the two IDs, the two sentences, and what the maintainer answers.
 3. The output of the checks, and the counts now: reference rows, acceptance lines, assumptions.
 4. The features that you changed after their last audit round.
 5. The open assumptions in classes, with the count and the IDs of each class: two rows contradict; a row and the prototype contradict; a thing that only Cogwork has; the acts with no Tool; each other open choice.

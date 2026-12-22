@@ -100,8 +100,8 @@ A `rule` is a rule for each ticket: `print` writes each rule into each build tic
 A `reference-item` is one behaviour of t3code that Cogwork takes and that no other row holds: a
 control, a state, an error, a key, or a thing that does not happen. Its `sources` are links to the
 t3code source or to the feature inventory. An acceptance line cites it, as for a prototype row of
-behaviour. A reference row that no Scenario can reach names a proof of its own (`module-test`), and
-needs no acceptance line.
+behaviour. A reference row that names a proof of its own needs no acceptance line: `module-test` for a
+behaviour that no Scenario can reach.
 
 The proof of an **In** feature is not `none`. The proof of each other feature is `none`. The proof of
 an acceptance line and of a journey is `scenario`.
@@ -139,8 +139,9 @@ with this package.
 | `handoffs`                      | `{ "row", "to" }`: a reference row of the area for a feature of a different area, which lists it. |
 
 An audit record is one read of one feature by an agent that did not write it:
-`{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is the text of the
-feature at the time of the read: `pnpm decisions area <slug>` prints it. An item is
+`{ "area", "round", "feature", "read", "listed", "covered", "items" }`. `read` is a digest of the text
+of the feature at the time of the read: its lines, its `bears`, and the new rows that it lists.
+`pnpm decisions area <slug>` prints it. An item is
 `{ "words", "source", "verdict": "in-part" | "not-covered" | "wrong", "rows", "resolution" }`, and the
 agent that fixes adds `resolution`: `{ "kind": "fixed", "rows" }` or `{ "kind": "rejected", "reason" }`.
 

@@ -1,6 +1,6 @@
 # Stage 1: enumerate
 
-Read [common.md](common.md) first. You are the first agent of your area. You write no acceptance line and no spec file. Your work is the list that the next agents write from: **each behaviour that each feature of your area was decided to have.** A behaviour that you do not find is lost.
+Read [common.md](common.md) first. You are the first agent of your area. You write no acceptance line and no spec file. Your work is the list that the next agents write from: **each behaviour that the maintainer decided for each feature of your area.** A behaviour that you do not find is lost.
 
 ## Task 1: read each file of `reads`, in full
 

@@ -30,6 +30,8 @@ const decodeAuditFile = Schema.decodeUnknownEffect(AuditFile, strict);
 const decodeRootFile = Schema.decodeUnknownEffect(RootFile, strict);
 const decodeScenarioListing = Schema.decodeUnknownEffect(ScenarioListing);
 
+const linesOf = (text: string) => text.split("\n").filter((line) => line !== "");
+
 const readFiles = Effect.fn("Decisions.readFiles")(function* (
   root: string,
   folder: string,
@@ -114,7 +116,7 @@ const filesOfRoot = Effect.fn("Decisions.filesOfRoot")(function* (run: RunComman
     });
   }
   const listed = yield* run(`git ls-files in ${folder}`, "git", ["ls-files"], place);
-  return { root: each, files: listed.split("\n").filter((file) => file !== "") };
+  return { root: each, files: linesOf(listed) };
 });
 
 export const readRootFiles = Effect.fn("Decisions.readRootFiles")(function* (root: string) {
@@ -149,7 +151,7 @@ const readTextProofNames = Effect.fn("Decisions.readTextProofNames")(function* (
     root,
   );
   const names = yield* Effect.forEach(
-    listed.split("\n").filter((file) => file !== ""),
+    linesOf(listed),
     (file) =>
       // The index lists a file that the working tree no longer has.
       fs.readFileString(path.join(root, file)).pipe(
@@ -202,7 +204,7 @@ export const readCommitsHeldBy = Effect.fn("Decisions.readCommitsHeldBy")(functi
     const journeys = ofCommit.map(({ journey }) => journey).join(", ");
     const label = `git rev-list ${commit} (a live run of ${journeys} in docs/decisions/results; \`git fetch\`, or run the journey again)`;
     return run(label, "git", ["rev-list", commit], root).pipe(
-      Effect.map((listed) => [commit, new Set(listed.split("\n").filter((line) => line !== ""))] as const),
+      Effect.map((listed) => [commit, new Set(linesOf(listed))] as const),
     );
   };
   const histories = yield* Effect.forEach(

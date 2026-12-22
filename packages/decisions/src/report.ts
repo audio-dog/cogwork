@@ -199,20 +199,15 @@ export const isUnlistedIn = ({ index, specFiles }: Pick<Evidence, "index" | "spe
     needsListing(row) && index.listedBy(row.id).length === 0 && !placements.hasInRowsPart(row.id);
 };
 
+const isOpenAssumption = (row: Row) => Row.guards.assumption(row) && row.state === "open";
+
 const specStageFlags = (evidence: Evidence) => {
   const { index } = evidence;
+  const lacksALine = (row: Row) => needsLine(row) && !index.isCited(row.id);
   return [
     flag("unlisted", isUnlistedIn(evidence), "no feature has it in `bears`, and no `rows` part names it"),
-    flag(
-      "prototype-line",
-      (row) => needsLine(row) && !index.isCited(row.id),
-      "no acceptance line has it in `cites`",
-    ),
-    flag(
-      "assumption",
-      (row) => Row.guards.assumption(row) && row.state === "open",
-      "the maintainer did not accept or reject it",
-    ),
+    flag("prototype-line", lacksALine, "no acceptance line has it in `cites`"),
+    flag("assumption", isOpenAssumption, "the maintainer did not accept or reject it"),
   ];
 };
 

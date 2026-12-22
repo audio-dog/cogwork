@@ -46,10 +46,10 @@ export type Root = typeof Root.Type;
 
 export const RootFile = Schema.fromJsonString(Schema.Array(Root));
 
-const Resolution = Schema.Union([
+export const Resolution = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("fixed"), rows: Schema.Array(RowId) }),
   Schema.Struct({ kind: Schema.Literal("rejected"), reason: Schema.NonEmptyString }),
-]);
+]).pipe(Schema.toTaggedUnion("kind"));
 
 export const Audit = Schema.Struct({
   area: Slug,
@@ -85,7 +85,10 @@ export const isNewRowOf = (area: Area) => {
   return (id: string) => isReference(id) || isAssumption(id);
 };
 
-export interface RootFiles {
+export const isNewRowIn = (areas: ReadonlyArray<Area>) => (id: string) =>
+  areas.some((area) => isNewRowOf(area)(id));
+
+interface RootFiles {
   readonly root: Root;
   readonly files: ReadonlyArray<string>;
 }
@@ -121,21 +124,15 @@ export const sourceFilesOf = (roots: ReadonlyArray<RootFiles>, rows: ReadonlyArr
   );
   const checkedOut = roots.flatMap(filesToRead);
   const known = new Set([...checkedOut, ...rowsByFile.keys()]);
-  const matched = new Map<string, ReadonlyArray<string>>();
-  const filesOf = (glob: string) => {
+  const matching = (glob: string) => {
     if (!glob.includes("*")) return known.has(glob) ? [glob] : [];
     return [...known].filter(matcherOf([glob]));
   };
-  const matching = (glob: string) => {
-    const files = matched.get(glob) ?? filesOf(glob);
-    matched.set(glob, files);
-    return files;
-  };
   return {
     checkedOut,
-    fileOf,
     rowsFrom: (file: string) => (rowsByFile.get(file) ?? []).map(({ row }) => row),
     matching,
+    matchingAll: (globs: ReadonlyArray<string>) => new Set(globs.flatMap(matching)),
   };
 };
 export type SourceFiles = ReturnType<typeof sourceFilesOf>;

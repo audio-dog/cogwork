@@ -52,6 +52,28 @@ const failedRun = liveRunOn("claude-code", false);
 
 const threeBearingRows = [RowId.make("LP-44"), RowId.make("LP-45"), RowId.make("AS-01")];
 
+describe("a reference row", () => {
+  const reference = {
+    kind: "reference-item" as const,
+    id: RowId.make("RF-TH-1"),
+    ticket: 1537,
+    system: "chat" as const,
+    words: "Enter saves the new name.",
+    sources: [],
+    proof: { none: "An acceptance line cites it." },
+  };
+  const listing = (proof: (typeof reference)["proof"] | "module-test") =>
+    completeEvidence([
+      ...rowsWith({ ...renameFeature, bears: [...renameFeature.bears, reference.id] }),
+      { ...reference, proof },
+    ]);
+
+  it("needs an acceptance line, but not when it names a proof of its own", () => {
+    expect(groupsFor(reportSpec(listing(reference.proof), "chat"), "RF-TH-1")).toEqual(["prototype-line"]);
+    expect(groupsFor(reportSpec(listing("module-test"), "chat"), "RF-TH-1")).toEqual([]);
+  });
+});
+
 describe("a `rows` part in a second file of a spec", () => {
   const withRowsFile = withChange(complete, {
     specFiles: [

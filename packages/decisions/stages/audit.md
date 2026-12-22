@@ -8,7 +8,7 @@ You edit no row. You write two things: scratch files in `<scratch folder>/audit/
 
 ## Part A: your own list, first
 
-Before you read a line, a reference row or an assumption of a feature, write your own list of each behaviour that the feature was decided to have, from the sources that `enumerate.md` names: the rows that existed before this work (in the `bears` of the feature, and each row that names the feature or its subject; leave out the rows with an ID in the ranges of an area record), the inventory and the grill table, the user documents of the reference, the source of the feature read in full (the component, its menus and dialogs, the hooks and stores, and the server handler to its end), and the prototype component with its catalog. Take what `enumerate.md` lists: each control with its label, tooltip and key; each state, empty state and error with its exact words; each side effect; each refusal; each rule about when a thing does not happen; the reverse, a second use, the state after a restart; the sibling states, with the thread of a Run; each actor and each entry point; the keyboard path and the focus; each setting with its default; what the agent can do through a Tool, and the description of the Tool.
+Before you read a line, a reference row or an assumption of a feature, write your own list of each behaviour that the maintainer decided for the feature, from the sources that `enumerate.md` names: the rows that existed before this work (in the `bears` of the feature, and each row that names the feature or its subject; leave out the rows with an ID in the ranges of an area record), the inventory and the grill table, the user documents of the reference, the source of the feature read in full (the component, its menus and dialogs, the hooks and stores, and the server handler to its end), and the prototype component with its catalog. Take what `enumerate.md` lists: each control with its label, tooltip and key; each state, empty state and error with its exact words; each side effect; each refusal; each rule about when a thing does not happen; the reverse, a second use, the state after a restart; the sibling states, with the thread of a Run; each actor and each entry point; the keyboard path and the focus; each setting with its default; what the agent can do through a Tool, and the description of the Tool.
 
 Number the items. Write the list to `my-list-<feature>.md` in your scratch folder before you go on.
 
@@ -58,7 +58,7 @@ Write `docs/decisions/audits/<spec>-<slug>-<round>.json` in your worktree: a JSO
 }
 ```
 
-- `read` is the text of the feature that you read: `pnpm decisions area <slug>` prints it for each In feature. Run it before you start. The check asks for a new round when the text changes after your round.
+- `read` is the digest of the text of the feature that you read: `pnpm decisions area <slug>` prints it for each In feature. Run it before you start. The check asks for a new round when the text changes after your round.
 - `listed` is the count of the items of your own list for the feature. `covered` is the count that you marked covered.
 - `items` has one entry for each item that is in part, not covered or wrong, and one entry with the verdict `wrong` for each line of part C that is false or that a Scenario cannot do.
 - `words` is the behaviour as the source gives it, complete, so that the next agent writes the row with no more research. `source` is the link to the line of the reference, or a row ID with its sentence. `rows` are the IDs of the lines and rows of the work that the entry is about.
