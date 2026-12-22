@@ -50,13 +50,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread on the worktree branch \"fix/reconnect\" works. The person selects \"Worktree\" in the View menu. The thread is in the folder \"fix/reconnect\", and the list has no shelf \"Working\".",
+    "words": "A thread on the worktree branch \"fix/reconnect\" works and is not pinned. The person selects \"Worktree\" in the View menu. The thread is in the folder \"fix/reconnect\", and the list has no shelf \"Working\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-sidebar-views.ts"
     ],
     "proof": "scenario",
     "feature": "TH-47",
-    "cites": ["LP-46"]
+    "cites": ["LP-46", "LP-33", "AS-415"]
   },
   {
     "id": "TH-47.11",
@@ -69,7 +69,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-47",
-    "cites": ["LP-46"]
+    "cites": ["LP-46", "LP-34"]
   },
   {
     "id": "TH-47.12",

@@ -97,7 +97,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-Q235", "SP-AR-55"]
+    "cites": ["SP-Q235", "SP-AR-55", "SP-AR-9"]
   },
   {
     "id": "TH-46.1",

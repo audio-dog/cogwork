@@ -1,0 +1,24 @@
+[
+  {
+    "id": "TH-35",
+    "ticket": 1523,
+    "kind": "feature",
+    "system": "chat",
+    "words": "Thread window that pops out (N)",
+    "reason": "Labs",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": {
+      "none": "the answer is Later"
+    },
+    "answer": "Later",
+    "does": "Desktop only. A Labs switch, then \"Pop out into window\" in the thread menu. The window has the chat and the composer only. \"Return to main window\" brings it back.",
+    "files": [
+      "apps/web/src/threadPopoutStore.ts",
+      "apps/desktop/src/ipc/methods/window.ts",
+      "packages/contracts/src/settings.ts"
+    ],
+    "bears": []
+  }
+]

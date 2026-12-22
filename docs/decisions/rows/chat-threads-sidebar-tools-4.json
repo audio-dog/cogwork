@@ -175,7 +175,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["AS-403"]
+    "cites": ["AS-403", "AS-302"]
   },
   {
     "id": "TH-40.7",
@@ -197,7 +197,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["AS-403", "LP-49", "LP-58", "LP-163"]
+    "cites": ["AS-403", "LP-49", "LP-58", "LP-163", "AS-302"]
   },
   {
     "id": "TH-40.9",
@@ -248,7 +248,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout is the default layout, and a thread has two Subagents that run. The card of the thread in the sidebar shows a robot icon and \"2\" on its third line.",
+    "words": "The layout is the default layout, and a thread has two Subagents that run. In the open shelf \"Working\", the card of the thread shows a robot icon and \"2\" on its third line.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
