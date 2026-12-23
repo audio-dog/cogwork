@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-deletion-desktop-2.json
+  s_c8d82926218d7d::t_cae21639be52e9 1-210
+docs/decisions/areas/chat-deletion-desktop.json
+  s_c8d82926218d7d::t_7dcd3f470b063c 7-49,66-267
+docs/decisions/rows/chat-deletion-desktop-assumptions-1.json
+  s_c8d82926218d7d::t_caece935be63d8 1-57
+docs/spec/chat/deletion-desktop-2.md
+  s_c8d82926218d7d::t_66f82cc5b8f22f 1-67
+docs/spec/chat/deletion-desktop.md
+  s_c8d82926218d7d::t_eb2f9578b3eebe 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0ab7b6263018a6ada1c59486e2640b4c06161103",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
