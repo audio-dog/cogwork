@@ -1,0 +1,177 @@
+[
+  {
+    "id": "AS-2334",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines start from a variable in the environment of the app: the shell of the person (`SHELL`), `COGWORK_TERMINAL_SHELL` (AS-5408) and `GH_TOKEN` (SP-SC-118). Two lines of PJ-09 start from a Data folder in the home folder. SN-02 and SN-05 give an instance one fixed environment. The spec assumes two options of the test. `env` adds variables for the desktop app, and the daemon gets them from the app. It does not replace a variable of the fixture. `dataFolder: \"home\"` puts the Data folder at `.cogwork` in the home folder of the instance. With no option, the instance has the environment and the Data folder of SN-02, and `SHELL` has no value (SN-04). A line that names `zsh` needs that program, so the CI job `scenarios` installs it when the machine does not have it. The other choice: one fixed environment, and a test of a module for each of these lines.",
+    "reason": "The environment stays explicit (SN-05): the Scenario gives each value, and nothing comes from the environment of the person. The path of the daemon socket stays short, because the home folder is below the same instance folder.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2335",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "SN-02 gives the `PATH` of an instance: the fake CLIs and then the system folders. The system folders have `git`, and lines start from a machine with no `git`, with no `gh`, or with a different program `cogwork`. The spec assumes that a Scenario controls the programs of the `PATH`. The option `programs: { without: [\"git\"] }` leaves a program out: the instance then has a folder with a link to each other program of the system folders, in place of these folders. `cogwork.program(name, true)` puts the program back while the app runs, and `false` takes it out. The option `path: { first, last }` adds folders of the home folder of the instance before or after the others, for example `~/.local/bin`. The other choice: no Scenario starts from a missing program.",
+    "reason": "GI-05, ST-29 and SC-01a have lines with a missing program and with a folder on the `PATH`. Ran on macOS: `git` works through such a link. Not ran: the full folder of links.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2336",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2321 has one editor. Lines need two editors, an editor that cannot start, and a machine with no editor. The spec assumes that an instance starts with no editor. `cogwork.editor({ command, fails })` puts a small program with the name of the command of an editor, for example `code` or `zed`, into the `PATH` of the instance. It writes its arguments into the list of AS-2321. With `fails: true`, the system cannot start the program, because its first line names an interpreter that is not there. The editor that a person used last comes from an act of the person before the step (AS-2302). The daemon can open the file manager with a program of the system, so the fixture puts `open`, `xdg-open` and `xdg-mime` into the `PATH` also. They open nothing and write into the same list. The other choice: the editors of the machine.",
+    "reason": "SP-Q511 gives the order of the editors. t3code finds an editor and the file manager by the name of a program in the `PATH`, and it does not read the exit code of an editor, so only a failed start gives an error (read in source). Ran: a program with such a first line gives the error ENOENT in Node.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/process/externalLauncher.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2337",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "The lines of AU-08, AU-12 and AU-13 are about the command `cogwork`, and the client of AS-2301 does not run it. The spec assumes `cogwork.command(args, { cwd, env, input })`. It runs the `cogwork` of the app under test on the Data folder of the instance, with the environment of the instance and the variables of `env`. It gives a handle. `output()` and `errors()` give the text until now, `answer(\"y\")` writes to the standard input, `interrupt()` sends the signal of Ctrl+C, and `exitCode` waits for the end. So a Scenario answers a question of the command, and it does the next step while a command such as `cogwork watch` or `cogwork daemon` runs. The call also works before the start of the app and between `cogwork.quit()` and `cogwork.start()` (AS-2318), when no daemon runs. The fixture ends each command that is open at the end of the Scenario. The other choice: these lines become tests of `apps/cli`.",
+    "reason": "The words, the exit code and the start with no daemon are parts of the command and not of the daemon call. Ran: the question of `effect/cli/Prompt` takes its answer from a pipe, so no terminal is necessary. Not ran: a full command on an instance.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2338",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines paste a text or an image, and AS-2321 replaces only the writes to the clipboard. The spec assumes that the fixture also replaces each read of the clipboard, in the window and in the main process. `cogwork.setClipboard({ text })` or `({ image })` gives the content. With no such call, the content is what the app wrote last (AS-2321). `cogwork.paste()` does the paste of a person at the focus: it sends the event `paste` with the content, and when no code of the app handles the event, it inserts the text. A Scenario does not press the keys of a paste, because Chromium then reads the clipboard of the machine. The other choice: the clipboard of the machine.",
+    "reason": "An instance does not touch the clipboard of the person (AS-2321, SN-05). Not ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2339",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines choose a file, or a place to save, in the file dialog of the system. `cogwork.chooseFolder` gives only a folder. The spec assumes `cogwork.chooseFiles([paths])` and `cogwork.chooseSavePath(path)`. Each one answers the next dialog of its kind, also when the window opens the dialog with a file input. The value `null` is a cancel. No dialog shows on the screen. The other choice: a test of a module for each of these lines.",
+    "reason": "Playwright cannot operate a dialog of the system. `cogwork.chooseFolder` replaces `dialog.showOpenDialog` in the main process today (read in source, `cogwork.mjs`), and Playwright answers the file input of a page itself.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2340",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines drag files and folders from outside the app over the composer, the sidebar, the theme dialog and the import of a Workflow. The spec assumes `cogwork.dragFiles([paths])`, which gives a handle: `over(locator)` moves the files over a part of the window and holds them there, `leave()` moves them out, and `drop()` drops them. The fixture sends the drag events of Chromium with the paths on the disk, so the app gets the real path of each file and folder, as from the file manager. The other choice: a page event with `File` objects that the test makes, which have no path.",
+    "reason": "CO-04.3 and PJ-01.27 need the full path. The call `Input.dispatchDragEvent` of Chromium takes a list of paths (read in the types of Playwright). Not ran: that `webUtils.getPathForFile` gives the path for such a drop.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2341",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines need the window open while a different app has the focus. AS-2327 only closes the window, and Playwright tells each page that it has the focus. The spec assumes `cogwork.blurWindow()` and `cogwork.focusWindow()`. The fixture replaces what the app reads: `document.hasFocus()` with the events `focus` and `blur` in the window, and the same state and events of the window in the main process. No other app gets the focus. The option `focused: false` starts the app with no focus, from the first moment of the window, and it also applies to a restart (AS-2318). The other choice: a second app on the machine takes the focus.",
+    "reason": "NO-01 and NO-04 depend on the focus. Playwright sends `Emulation.setFocusEmulationEnabled` to each page (read in source), so a real change of the focus does not reach the page. A second app takes the focus of the person. Not ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2342",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AU-05.77 writes a word with an input method. The keys of Playwright make no composition. The spec assumes `cogwork.compose([\"に\", \"にほ\", \"日本\"])`. It starts a composition at the focus, changes its text to each value of the list, and ends it with the last value. The other choice: a test of the component of the editor.",
+    "reason": "MA-539 says that the prototype of the Workflow editor did not verify an input method. The calls `Input.imeSetComposition` and `Input.insertText` make them (read in the types of Playwright). Not ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2343",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A different app opens a `cogwork://` link (SH-10.16). The registration of the operating system belongs to the app that started last (MA-801), so an instance cannot use it. The spec assumes `cogwork.openLink(url)`, which gives the link to the main process of the instance as the operating system does: with the event `open-url` on macOS, and with the arguments of the event `second-instance` on Linux. The other choice: a test of the main process.",
+    "reason": "The desktop app takes a link from these two events (read in source, `main/index.ts`). The registration itself has no proof here. Not ran.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2344",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A terminal is a picture on a canvas that a screen reader does not get, so the page has no text of it. The spec assumes that a Scenario reads a terminal as a person copies from it. `cogwork.terminal(name)` gives a handle. `selectLine(n)` selects the text of a line of the view with the mouse. `selection()` presses the keys of the copy and gives the text that the app wrote to the clipboard (AS-2321), or nothing when no text is selected. `lines()` selects the full view with the mouse, copies it, and takes the selection away with a click. So a Scenario reads the selection before it reads the lines. The other choice: the built app gives the text of the terminal to a test.",
+    "reason": "The built app then has no code for a test (FG-01). t3code draws the terminal with a 2D canvas that is `aria-hidden` (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminal/ghostty/surface.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2345",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines name the fonts of the machine, and a CI machine has different fonts than the machine of the maintainer. The spec assumes the option `fonts: [{ family: \"Fira Code\", monospace: true }]`. The fixture replaces the call that lists the fonts (`queryLocalFonts`) in the window before the page loads, and the list has only these fonts. It also gives each name to the page as a font, from one of two font files of `packages/scenarios`: one with a fixed width and one with a proportional width. So the app can measure the font, and a text in it has the name as its computed font family. With no option, the list is empty. The letters do not have the form of the real font. The other choice: the CI job installs the real fonts.",
+    "reason": "SP-AP-150 needs the difference between a monospace font and a different one. t3code lists the fonts with this call and measures each one on a canvas (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/appearanceFonts.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2346",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Lines need a host that answers with one file: an image at an `https:` address (MA-628), and the price list of the page Usage. The proxy refuses each host with no fake (FG-02). The spec assumes `cogwork.webFile({ url, type, body })`: the proxy answers that address with the bytes, for a request of the window and for a request of the daemon. The option `webFiles` gives the files that are there before the app starts. Chromium does not read the proxy variables on each system, so the fixture also gives the proxy and its certificate to the window, with launch arguments. For a price list, the Scenario gives the text in the form of the list that Cogwork reads, with only its own models. With no such file, Cogwork gets no price list, and no Scenario reads the real one. Each other address stays refused. The other choice: the CI machine reaches the real hosts.",
+    "reason": "FG-01 gives the reason for GitHub. t3code reads its price list from one file on `raw.githubusercontent.com` (read in source). Not ran: a request of the window through the proxy.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/UsageService.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2347",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "ST-07 searches and installs themes of Open VSX, and the proxy refuses that host (FG-02). The spec assumes a fake Open VSX in the proxy of the instance, as FG-01 has for GitHub. `openVsx.extension({ name, publisher, downloads, rating, date, description, source, themes })` adds an extension. `themes` has the name, the mode and the colours of each variant, and the fake makes the package from them. A second call with the same name replaces the extension. `openVsx.hold()` keeps each answer back until `openVsx.release()`. `openVsx.answer(503)` gives each request that HTTP status, and `openVsx.answer(200)` ends this. `openVsx.requests()` gives the list of the requests. The window reaches the fake as AS-2346 says. The ticket that builds the search makes the fake. The other choice: no Scenario for the search.",
+    "reason": "SP-AP-223 to SP-AP-225 are about the search, an install and an update. t3code sends these requests from the window (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/openVsxThemes.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2348",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PJ-03 shows a clone while it runs, and a clone of the fake GitHub ends at once. The spec assumes `github.holdClone({ after })` for the next clone: `start` holds it before the first object, and `part` after a part of the objects. `github.releaseClone()` ends the clone, and `github.releaseClone({ error })` makes it fail with that text. For this, the rule of FG-03 gives Git an address that starts with `file://`, and the Git settings of the instance home name a program of the fixture as `uploadpack.packObjectsHook`. While a clone is on hold, the Scenario can move the clock (AS-2305). The other choice: a test of a module with a double for Git.",
+    "reason": "With an address that is a path only, Git copies the files and shows no progress. Ran with Git 2.50.1 in a small Repository: the program got the call, it held the clone after a part of the objects, the percent showed, and its error text came back as `remote: <text>`.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

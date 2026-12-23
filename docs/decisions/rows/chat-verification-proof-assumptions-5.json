@@ -1,0 +1,138 @@
+[
+  {
+    "id": "AS-2349",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "SC-01a, PJ-02, PJ-03 and PJ-04 start from the state of `gh` on the machine. An instance has no `gh` login, and `gh` is not on its `PATH` (SN-02, MA-807). The spec assumes a small program `gh` in the `PATH` of the instance. It answers only the commands that Cogwork itself sends: the version, the state of the sign-ins and the token of a login. `cogwork.gh({ version, logins })` gives its state, before the start as an option and while the app runs. A login has a host, a name, a token, and if it is the active one. It can have `valid: false`, with an error text or with none. `cogwork.gh({ output })` gives a text that Cogwork cannot read. `cogwork.program(\"gh\", false)` (AS-2335) takes `gh` away. The default is one login of github.com, the account of the fake GitHub, and the variable `GITHUB_TOKEN` of the fixture of today goes. The token of a login is the token of a person of AS-2325. The other choice: the real `gh` for each Scenario.",
+    "reason": "SP-SC-118 gives the order of the credentials, and `GITHUB_TOKEN` is not in it. The real `gh` cannot give a login with an error on request. A CI machine can have `gh` in a system folder (inference), so the fixture hides it.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2350",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A replay does no action (FK-20), and lines need a command that the agent runs: a server on a port (TE-06), or `gh` (SC-11a). The spec assumes `cogwork.agentCommand(turn, command)` for a turn on hold (AS-2309). The fixture runs the command in the working folder of the Harness process, in a process group of its own, with the variables that Cogwork gave to that process (AS-2312). The call gives the output and the exit code. A command that does not end, such as a server, runs until it stops or until the instance ends. The row of the command in the timeline comes from the Recording. For `gh`, the option `gh: \"real\"` puts the real `gh` of the machine in place of the program of AS-2349, signed in with the account of the Scenario. Its setting `http_unix_socket` sends each request to the fake GitHub, so it reaches no other host and needs no certificate. The fixture adds `GH_REPO` for the command, because Git gives `gh` the address after the rule of FG-03. The fake GitHub answers `gh pr view`, `gh pr comment`, `gh run view --log-failed` and `gh run rerun`. A machine with no `gh` fails the Scenario with that reason. The other choice: the fake Harness runs the command.",
+    "reason": "The fake stays a strict replay (FK-20, AS-2310). t3code finds a server of the agent by a variable with the thread ID (AS-5404), so the variable comes from the adapter of Cogwork. This answers the open point of MA-807. Ran with gh 2.101.0 and an empty home: `gh api user` and `gh pr view 12` sent their requests and the token only to a local socket, and `gh pr view` found no GitHub remote until `GH_REPO` was set. Not ran: the four commands to their end.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2351",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2309 holds a turn at a `mark` entry, before the end of the turn or after it. Lines need more places. The spec assumes these values for `hold`, with no `mark` entry in the Recording. `before-message`: the fake process runs and does not take the message of the person. `before-output`: the fake took the message and sends no output. `{ afterText: \"The first part\" }`: the fake sent the reply until the end of that text, and the reply is not complete. `in-compaction`: the fake sent the start of a compaction and not its end. A turn can have a list of holds, and each `cogwork.releaseTurn(turn)` goes to the next one. A Scenario can stop the daemon at a hold (AS-2319). The other choice: a `mark` entry at each of these places, with a new live run for each Recording.",
+    "reason": "It follows AS-2326: the fake finds the place by itself, and the Recording does not change. TC-01, TC-03, TC-06, TC-09 and TC-12 have lines that start at these places.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2352",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "DI-11 and DI-12 start from an edit of the Harness with given content, and AS-2308 does not name it. The spec assumes `cogwork.nextTurn({ edits })`. Each entry of `edits` is one call of the edit tool or of the write tool. It has one file or more, each with its `path` and with `diff` (the text of the diff), `text` (the text of the file, for a write on Cursor, which gives no diff), or `failed: true` with no content. The fake puts these values into the `in` entries of an edit (MV-07), and plays the entries one time for each edit. The Recording is the one of HT-9-01, which AS-2328 names. The rules of AS-2307 and AS-2308 apply. When a line also needs the files on the disk, the turn has `files` (AS-2310). The other choice: one Recording for each edit.",
+    "reason": "EF-1 gives the forms of an edit for each Harness. A diff of 300 KB and an empty file are text, and not a new kind of turn (AS-2311).",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2353",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "US-01, US-03, US-11, TC-11 and TC-12 start from the numbers of a turn and from a goal, and AS-2308 does not name them. The spec assumes three more values for `cogwork.nextTurn`. `usage`: the model id, the speed, the count of the uncached input tokens, the cached input tokens, the tokens written to the cache and the output tokens, and the cost or no cost. A turn on Codex has no cost. `context`: the tokens in the context after the turn. For a turn that compacts, it has the two counts, before and after. `goal`: the objective and its state (active, paused or cleared). The fake puts each value into the `in` entries in which its Harness reports it (MV-07), and AS-2307 applies. The other choice: one Recording for each number.",
+    "reason": "SS-30, SS-31 and MA-207 say that a turn has these numbers. `usage` of AS-2314 is the limit of an account, and not the tokens of a turn.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2354",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "On Claude Code, the live output of a command is not in the stream. Cogwork reads it from the private output file of the CLI (MA-Q5, HE-06), and a replay makes no file (FK-20). The spec assumes `cogwork.liveOutput(turn, text)` for a command that a hold keeps open (AS-2309). The fixture writes the text into the file of that command, in the layout of the CLI. With no call, there is no file. The file is in a temporary folder of the instance: the fixture sets `CLAUDE_CODE_TMPDIR` for the app, and the adapter gives it to the CLI. The other choice: the fake writes the file.",
+    "reason": "It follows AS-2310: the fixture makes the files, and the fake stays a strict replay. t3code finds the file below that folder with the session and the task (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeTaskOutputTail.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2355",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2314 gives if an account is signed in, its models and its limits. The lines of PS-01, PS-03 and MO-01 need more of an account. The spec assumes these keys of `cogwork.harnessState`. `signInEnds`: the end date that the Harness reports (HA-14, MA-243). `email` and `plan`: each one can be absent, and an account that is signed out can have a plan. `checkError`: the check answers with this text, and the account stays signed in. `limitsError: true`: only the read of the limits fails. `paidPlan: false`: `api2.cursor.sh` answers `plan_required` (MA-755). The result `done` of the act `sign-in` (AS-2331) takes `signInEnds`, `email` and `plan` also. Cursor gives its end date only at a sign-in (MA-243), so `signInEnds` of Cursor is there or in AS-2356. The other choice: one Recording for each state.",
+    "reason": "It follows AS-2314: a state of an account is data of the fake, and not a turn.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2356",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "A Cursor account has a saved key, a browser sign-in, both or none (HA-09), and AS-2314 writes a key for each Cursor account. The spec assumes the option `cursorAccount: { key, browserSignIn }`. The fixture writes these entries into the Credential store of the instance before the app starts, and an absent one is not there. `browserSignIn` has an email and an end date. With the two absent, the account is signed out. `cogwork.harnessState({ harness: \"cursor\", acceptedKeys })` gives the keys that the fake `api2.cursor.sh` accepts. It answers a different key with the HTTP 401 of MA-104. The default stays one saved key that the fake accepts. The other choice: the Scenario makes each state on the page Harnesses.",
+    "reason": "SP-HA-29, SP-HA-240 and SP-HA-321 give the text for each combination. A start from the page needs steps that other lines prove.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2357",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2314 gives a list of models with their effort levels. The lines of MO-04 need the other options of a model, and the lines of MS-05 and MS-06 need the Skills that a Harness reports. The spec assumes more input for two lists of `cogwork.harnessState`. A model has `efforts`, which can be empty, `speeds`, and `options`: fast mode, Ultracode, thinking, Cyber Access and the context window. A speed and a choice of an option have a label, a description and if it is the default. `skills` is a list with the name, the aliases, the description and the path of each Skill. The fake gives them in its answer to `initialize` on Claude Code and to `skills/list` on Codex. The two lists can change while the app runs. For Cursor, the Skills are files (DL-08, AS-2329). The other choice: a Recording for each list.",
+    "reason": "HA-03 gives the options of a model, and SP-TO-154 gives the Skills of a plugin. It follows AS-2314.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2358",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "AS-2331 answers one sign-in for each Harness. AS-3505 gives \"Single sign-on\" of Claude and \"Device code\" of Codex, and a person can paste a code (SP-HA-236). The spec assumes that the fake also answers `claude auth login --sso` and the sign-in `chatgptDeviceCode` of Codex. `cogwork.harnessState({ signIn: { address, code, acceptedCode } })` gives the address that the next sign-in opens, the code that the device sign-in shows, and the code that the fake takes when a person pastes it. A correct code ends the sign-in as `done`, and a different code ends it as `failed`. The log of AS-2312 has the command. The other choice: no Scenario for these methods.",
+    "reason": "SP-HA-236 to SP-HA-238 are about these steps. The fake stays at the edge, as in AS-2331.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2359",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "Two accounts of one Harness can use two CLIs (SP-HA-226), and AS-2314 has one CLI for each Harness. The spec assumes `cogwork.secondCli({ harness, version, latestVersion })`. It puts a second fake CLI of Claude or Codex below the instance folder, not in the `PATH`, and gives its path. The Scenario types the path into \"Binary path\" of an account. `cogwork.harnessState` and `cogwork.endHarnessAct` take `cli`, that path, and then change only this CLI: its version and its update. The log of AS-2312 has the path of the CLI of each process. A path in a line, such as \"/opt/codex/bin/codex\", stands for this path. The other choice: a test of a module for two CLIs.",
+    "reason": "SP-HA-301 gives one update for each CLI. A test cannot write into `/opt` on each machine.",
+    "sources": ["https://github.com/audio-dog/cogwork/issues/1537"],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2360",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "PJ-12 imports the conversations that Claude Code and Codex keep on the disk. The spec assumes `cogwork.harnessHistory({ harness, folder, at, messages, title, name })`. It writes one conversation into the history of that Harness in the home folder of the instance, in the form of the real CLI. `at` is the time of the last message, on the clock of AS-2305. `messages` is the list of the prompts, the replies and the tool calls, or a count of messages. `title` is the title that Claude Code gave, and `name` is the name that the person gave. The fake Claude Code continues such a conversation when Cogwork resumes it, as each session (AS-2306). The other choice: each Scenario writes these files as text (AS-2329).",
+    "reason": "FS-A4 gives the import. Each of about 50 lines starts from such a history, and one call keeps the two forms in one place. t3code reads the files of the two CLIs (read in source). Not ran.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/AgentSessionScanner.ts"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  }
+]
