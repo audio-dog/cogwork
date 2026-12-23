@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-harness-test-recordings-2.json
+  s_c8d82926218d7d::t_d66b2021e064c2 510-537
+docs/spec/chat/harness-test-recordings-7.md
+  s_c8d82926218d7d::t_815f9fc0a6afbe 5-7,9
+docs/spec/chat/harness-test-recordings.md
+  s_c8d82926218d7d::t_3b033b9b673be0 28-29,33,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5329d211a57ef7cb7f1ea8d44db2985fcddafa0e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
