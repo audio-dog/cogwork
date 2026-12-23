@@ -1,0 +1,43 @@
+docs/decisions/areas/chat-git-workspace-worktrees.json
+  s_c8d82926218d7d::t_d5d4b194968d44 32-173
+docs/decisions/rows/1523-features-git-1.json
+  s_c8d82926218d7d::t_da9be4d631f883 14-26,38-60,75-87,101-113,127-136,149-165,181-193,205-222,237-243,257-291,306-316,329-350,368-378,415-459
+docs/decisions/rows/chat-git-workspace-worktrees-1.json
+  s_c8d82926218d7d::t_4e1f06113e4c84 1-386
+docs/decisions/rows/chat-git-workspace-worktrees-2.json
+  s_c8d82926218d7d::t_bf1101e062750b 1-400
+docs/decisions/rows/chat-git-workspace-worktrees-3.json
+  s_c8d82926218d7d::t_b300e06038ff2a 1-430
+docs/decisions/rows/chat-git-workspace-worktrees-4.json
+  s_c8d82926218d7d::t_554651b616d8a1 1-399
+docs/decisions/rows/chat-git-workspace-worktrees-5.json
+  s_c8d82926218d7d::t_bb745012a5357b 1-416
+docs/decisions/rows/chat-git-workspace-worktrees-6.json
+  s_c8d82926218d7d::t_e903f2afa2ac9b 1-430
+docs/decisions/rows/chat-git-workspace-worktrees-7.json
+  s_c8d82926218d7d::t_b6bbf62f0159a6 1-436
+docs/decisions/rows/chat-git-workspace-worktrees-8.json
+  s_c8d82926218d7d::t_c55ec714035264 1-446
+docs/decisions/rows/chat-git-workspace-worktrees-9.json
+  s_c8d82926218d7d::t_97251d11c587c7 1-309
+docs/decisions/rows/chat-git-workspace-worktrees-assumptions-1.json
+  s_c8d82926218d7d::t_a6a3f9dc9b9e11 1-213
+docs/spec/chat/git-workspace-worktrees.md
+  s_c8d82926218d7d::t_76dee9a82f845b 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f937025f10cf81a56777a8c1b78a1ebd63d4989c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
