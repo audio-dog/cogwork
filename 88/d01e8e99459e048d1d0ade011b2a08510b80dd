@@ -1,0 +1,21 @@
+docs/decisions/rows/chat-usage-1.json
+  s_c8d82926218d7d::t_c10bab863b4a5f 245
+docs/decisions/rows/1523-features-usage-1.json
+  s_c8d82926218d7d::t_5effcd4f17376e 71-72,223-225,365-367
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88d01e8e99459e048d1d0ade011b2a08510b80dd",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
