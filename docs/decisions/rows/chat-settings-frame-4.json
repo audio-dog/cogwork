@@ -8,14 +8,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-102", "SP-FR-226", "AS-3211"]
+    "cites": ["SP-FR-102", "SP-FR-226", "AS-3211", "SP-WT-31"]
   },
   {
     "id": "ST-01.120",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Delete inactive worktrees\" is on with 30, and the file `settings.jsonc` has no key for it. A person makes the field empty and presses Enter. The field shows 30, and the file has no key for it.",
+    "words": "\"Auto-settle inactive threads\" is on with 7 days, and the file `settings.jsonc` has no key for it. A person makes \"Days of inactivity before auto-settle\" empty and presses Enter. The field shows 7, and the file has no key for it.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
@@ -74,7 +74,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-94"]
+    "cites": ["SP-FR-94", "SP-WT-52", "SP-WT-53"]
   },
   {
     "id": "ST-01.126",
@@ -85,7 +85,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-95"]
+    "cites": ["SP-FR-95", "SP-WT-12", "SP-WT-13", "SP-WT-14"]
   },
   {
     "id": "ST-01.127",
@@ -294,7 +294,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-01",
-    "cites": ["SP-FR-118"]
+    "cites": ["SP-FR-118", "SP-FR-116"]
   },
   {
     "id": "ST-01.146",
@@ -356,7 +356,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person changed \"Unpin confirmation\" and \"Time format\". The person clicks \"Restore machine defaults\". A dialog shows \"Restore default settings?\" and \"This will reset: Unpin confirmation, Time format.\", with the buttons \"Cancel\" and \"Confirm\".",
+    "words": "A person changed \"Unpin confirmation\" and \"Time format\". The person clicks \"Restore machine defaults\". A dialog shows \"Restore default settings?\" and \"This will reset: Unpin confirmation, Time format.\", with the buttons \"Cancel\" and \"Confirm\", and \"Confirm\" has the destructive colour.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/SettingsPanels.tsx#L675",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L89"

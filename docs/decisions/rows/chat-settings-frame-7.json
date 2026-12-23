@@ -339,7 +339,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person presses F6 with the cursor in the composer, a thread open, and the sidebar closed. The conversation shows a focus ring. The person clicks in the conversation, and no focus ring shows.",
+    "words": "The sidebar is closed, a thread is open with no details card, no panel and no terminal, and the cursor is in the composer. A person presses F6. The conversation shows a focus ring. The person clicks in the conversation, and no focus ring shows.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L111"
     ],

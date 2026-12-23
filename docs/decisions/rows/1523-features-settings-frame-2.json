@@ -188,7 +188,15 @@
       "MA-1125",
       "MA-1140",
       "AS-3224",
-      "AS-3250"
+      "AS-3250",
+      "AS-6504",
+      "AM-04",
+      "SET-24",
+      "SP-PR-207",
+      "SP-FR-183",
+      "SP-FR-184",
+      "SP-FR-187",
+      "MA-Q11"
     ]
   },
   {
@@ -211,7 +219,11 @@
       "apps/server/src/watchDirectoryReplacements.ts",
       "packages/shared/src/atomicWrite.ts",
       "apps/web/src/components/settings/KeybindingsSettings.tsx",
-      "apps/web/src/editorPreferences.ts"
+      "apps/web/src/editorPreferences.ts",
+      "apps/server/src/project/T3ProjectFileLoader.ts",
+      "packages/contracts/src/t3ProjectFile.ts",
+      "packages/shared/src/keybindings.ts",
+      "packages/shared/src/serverSettings.ts"
     ],
     "bears": [
       "SET-02",
@@ -399,7 +411,32 @@
       "AS-3236",
       "AS-3237",
       "AS-3238",
-      "AS-3239"
+      "AS-3239",
+      "SP-D19",
+      "SP-FR-115",
+      "SP-PR-261",
+      "PF-02",
+      "SP-FR-265",
+      "AS-6402",
+      "AS-3224",
+      "RD-2105",
+      "MA-328",
+      "RD-308",
+      "RD-321",
+      "SP-PR-247",
+      "SP-PR-182",
+      "SP-PR-183",
+      "SP-PR-184",
+      "SP-PR-185",
+      "SP-PR-186",
+      "SP-PR-187",
+      "SP-PR-188",
+      "SP-PR-189",
+      "SP-PR-223",
+      "SP-PR-242",
+      "SP-KB-204",
+      "SP-KB-312",
+      "SP-AB-32"
     ]
   },
   {
