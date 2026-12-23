@@ -1,0 +1,361 @@
+[
+  {
+    "id": "AU-14.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Settings page of the Project \"docs-site\" is open. An agent calls the Tool `projects` to change its name to \"Docs\". The field \"Project name\" shows \"Docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["SP-PR-273"]
+  },
+  {
+    "id": "AU-14.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"Handbook\" into the field \"Project name\" of the Project \"docs-site\", and the focus is in the field. An agent calls the Tool `projects` to change the name to \"Docs\". The field still shows \"Handbook\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["SP-PR-273"]
+  },
+  {
+    "id": "AU-14.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs-site\" has no thread. The agent of a thread in Full access calls the Tool `projects` to remove it. The Projects menu has no row \"docs-site\", and the folder with its files stays on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35", "PM-12"]
+  },
+  {
+    "id": "AU-14.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs-site\" has 3 threads. The agent of a thread in Full access calls the Tool `projects` to remove it, with no `force`. The call fails with the number of the threads, and the Projects menu still has the row \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7304", "PM-12"]
+  },
+  {
+    "id": "AU-14.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"docs-site\" has 3 threads. The agent of a thread in Full access calls the Tool `projects` to remove it, with `force: true`. The thread list has none of the 3 threads, and the folder of the Project stays on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AS-7304", "PM-12"]
+  },
+  {
+    "id": "AU-14.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" lists the Projects \"cogwork\" and \"docs-site\", and \"docs-site\" has no thread. The agent of a thread in Full access calls the Tool `projects` to remove \"docs-site\". The text of the Workflow has only \"cogwork\" in `projects`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-A2", "PM-12"]
+  },
+  {
+    "id": "AU-14.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a thread in Auto calls the Tool `projects` to remove the Project \"docs-site\". The call fails, and the Projects menu still has the row \"docs-site\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["PM-35"]
+  },
+  {
+    "id": "AU-14.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `projects` with a field that the Tool does not have. The failure that the agent gets has the path of the field.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-40"]
+  },
+  {
+    "id": "AU-14.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the layout\" is idle, and a person started it. The agent of a different thread calls the Tool `thread-send` with \"Run the tests\" for it. The timeline of \"Fix the layout\" shows the message, and the thread works.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L32"
+    ],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-10", "TO-11"]
+  },
+  {
+    "id": "AU-14.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread \"Fix the layout\" works. The agent of a different thread calls the Tool `thread-send` with \"Use the grid\", as a steer. The timeline of \"Fix the layout\" shows \"Use the grid\" as a steer of the turn that runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-11", "TO-10"]
+  },
+  {
+    "id": "AU-14.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread \"Fix the layout\" works. The agent of a different thread calls the Tool `thread-send` with \"Run the tests\", for the queue. The queue of \"Fix the layout\" shows \"Run the tests\", and its turn starts when the turn that runs ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-11", "HI-25"]
+  },
+  {
+    "id": "AU-14.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the layout\" is in Full access. The agent of a different thread in Supervised calls the Tool `thread-send` for it. The call fails, and the timeline of \"Fix the layout\" has no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["AM-03", "TO-10"]
+  },
+  {
+    "id": "AU-14.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Harness of the thread \"Fix the layout\" started a Subagent. The agent of a different thread calls the Tool `thread-send` for the thread of that Subagent. The call fails, and that thread has no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-10"]
+  },
+  {
+    "id": "AU-14.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person started the thread \"Fix the layout\", and its last reply is \"The port is 9334\". The agent of a different thread calls the Tool `thread-read` for it. The agent gets \"The port is 9334\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-10", "TO-11"]
+  },
+  {
+    "id": "AU-14.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of the thread \"Fix the layout\" works, and its queue has one message. The agent of a different thread calls the Tool `thread-stop` for it. The turn stops, and the message stays in the queue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-10", "TO-11", "HI-02"]
+  },
+  {
+    "id": "AU-14.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a Run works. The agent of a chat thread calls the Tool `thread-stop` for the thread of the Run. The row of the thread shows \"Stopped\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["CM-03", "HI-02"]
+  },
+  {
+    "id": "AU-14.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The thread \"Fix the layout\" is idle. The agent of a different thread calls the Tool `thread-stop` for it. The call does not fail, and the row of the thread does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-14",
+    "cites": ["TO-30"]
+  },
+  {
+    "id": "AU-15.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person opens the command palette and types \"bug\". The palette shows the item \"Triage an issue\" with the description \"An agent investigates a Cogwork problem and helps file an issue\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1589"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5"]
+  },
+  {
+    "id": "AU-15.2",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"Triage an issue\" in the command palette. The new-thread screen opens with the heading \"What went wrong?\", no Project, and a composer whose text starts with a link to the playbook file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L33",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TriageDraftHero.tsx#L27"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307", "AS-7306"]
+  },
+  {
+    "id": "AU-15.3",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" in the command palette. The line below the heading \"What went wrong?\" shows the version of Cogwork, and it does not show a command for a terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TriageDraftHero.tsx#L30"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7306"]
+  },
+  {
+    "id": "AU-15.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" in the command palette and puts the pointer on the version below the heading. A tooltip shows \"The agent reads Cogwork's logs and source here, and asks before it applies a fix.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TriageDraftHero.tsx#L34"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7307"]
+  },
+  {
+    "id": "AU-15.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\", types \"The app does not start a turn\" after the link, and sends the message. The fake Harness gets the link to the playbook file and the text of the person, and the thread list shows a new chat thread with no Project.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307"]
+  },
+  {
+    "id": "AU-15.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" and sent the message. The files that the message names have the path of the log `cache/logs/main.log` in the Data folder and the repository `audio-dog/cogwork`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307", "DF-03"]
+  },
+  {
+    "id": "AU-15.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicked \"Triage an issue\" and sent the message. The playbook file has the sentences \"The person files the report. Do not file it yourself.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307", "AS-7307"]
+  },
+  {
+    "id": "AU-15.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent the message of \"Triage an issue\", and the agent replies with the text of the report and a link to the form of a new issue. The timeline shows the text and the link, and the fake GitHub has no new issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307", "AS-7307"]
+  },
+  {
+    "id": "AU-15.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork triage` in a terminal. The thread list shows a new chat thread with no Project, and the fake Harness gets the first message with the link to the playbook file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L33"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["FS-A5", "MA-1307", "AS-7306"]
+  },
+  {
+    "id": "AU-15.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person runs `cogwork triage` in a terminal. The terminal shows the title of the new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7306"]
+  },
+  {
+    "id": "AU-15.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app does not run, and no daemon runs. A person runs `cogwork triage` in a terminal. The command fails, and the next start of the app shows no new thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["AS-7306"]
+  },
+  {
+    "id": "AU-15.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person sent the message of \"Triage an issue\". The thread shows no Run banner, and the list of the Workflows has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["MA-1307"]
+  },
+  {
+    "id": "AU-15.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Data folder is inside a Repository. A person clicks \"Triage an issue\" in the command palette. A toast shows the title \"Could not start triage\" and the text \"This machine cannot start threads without a project.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useStartTriage.ts#L54",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useStartTriage.ts#L94"
+    ],
+    "proof": "scenario",
+    "feature": "AU-15",
+    "cites": ["PM-16", "AS-7306"]
+  },
+  {
+    "id": "AU-16.1",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00. A person closes the window at 08:50, the clock moves to 09:01, and the person opens the window. The thread list shows the thread of a Run of \"Check the links\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L34"
+    ],
+    "proof": "scenario",
+    "feature": "AU-16",
+    "cites": ["AS-7309"]
+  }
+]
