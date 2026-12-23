@@ -228,24 +228,6 @@
     ]
   },
   {
-    "id": "AU-05",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "afk",
-    "words": "Workflows with agent steps, code steps, questions",
-    "reason": "Change (2026-12-15): A list of steps in one Workflow is a later feature.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-other.md",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
-      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "TypeScript files in `~/.t3/workflows` chain agent steps, code steps, and questions to a person. Each step is saved, so a run continues after a restart. An agent can write the file with the `t3-workflows` skill.",
-    "files": ["docs/user/workflows.md", "apps/server/src/workflows/WorkflowEngine.ts"],
-    "bears": ["CM-01", "TO-07", "WM-01", "WM-02", "WM-03"]
-  },
-  {
     "id": "AU-06",
     "ticket": 1523,
     "kind": "feature",

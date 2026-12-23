@@ -1,0 +1,157 @@
+[
+  {
+    "id": "AS-7001",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-08 ships six templates, each with a GitHub form and a Linear form, and no row says where a person finds them: WE-4 gives the menu \"New\" only the two forms, and WE-97 gives three requests that are not the templates. The menu \"New\" has a third item, \"From a template\". It opens the group \"GitHub\" and the group \"Linear\", each with the six names. A group shows only when a Project has that tracker; when no Project has a tracker, the two show. A choice opens a new Workflow with the text of the template, off and with no save. The Workflow then has no link to the template. The other choice: no control, and a person asks the chat agent for a template.",
+    "reason": "RD-522 and RD-913 keep the call for the templates and the creation from one. `main` offers \"Start empty or use a template.\" WM-A2 says that an update of Cogwork does not change the text of a person.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7002",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-112 gives an import with a name that exists two choices, WE-Q13 and WE-G7 show \"Replace\" as disabled because the prototype did not build it, and WE-119 makes each import a Workflow that is off. \"Replace {name}\" works. It makes the text of the file a new revision of the Workflow with that name and turns the Workflow off. \"Import as a copy\" is selected at the start. The other choice: \"Replace\" stays disabled, and a person deletes the old Workflow first.",
+    "reason": "WE-112 gives the choice, and WM-21 has the revision for it. The footer of WE-119 says \"It stays off until you turn it on.\", also for this choice. This is not the case of AS-2916: a file can come from a different person.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7003",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-16 gives the menu \"Export\", WE-G7 says that it is only shown, and WM-05 says that the text form is the file of an export. \"Export\" opens the save dialog of the system with the name of the Workflow and \".md\". The file has the text of the newest revision, and not a change with no save. For a Workflow with no save, the item is disabled. The other choice: the file has the text that the editor shows.",
+    "reason": "`main` makes the file name from the name of the Workflow (`workflow-transfer.ts`). A file with a text that Cogwork refuses is of no use to its reader.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7004",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-60 gives a required MCP server that is not ready the button \"Connect\", and WE-G7 says that it is only shown. The Tools page has no \"Sign in\" button (SP-D20). \"Connect\" opens the page \"Tools\" of Settings and scrolls to the row of the server, and the row says what the person can do. For a server that this machine does not have, \"Connect\" opens the same page with no row marked. The other choice: \"Connect\" starts the sign-in in the editor.",
+    "reason": "NW-06 says that a person corrects a server that is not ready in Settings. One control for one job (WE-D6).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7005",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-90 and WE-91 show the conversation beside the editor, and no row says which thread it is or which settings it has. It is a chat thread, one for each Workflow, and Cogwork makes it at the first message. It has no Project, so it works in a Scratch folder. It has the default model of a new thread and the Permission mode \"Full access\", because the Tool `workflows` changes nothing in a different mode (TO-09). The thread list and the search do not show it. \"Open as a thread\" opens it in the main view, and from then the thread list shows it. The conversation shows its earlier messages when the person opens the Workflow again. When a created Workflow takes the place of a new one (AS-2924), it keeps the conversation. A delete of the Workflow deletes a conversation that no person opened as a thread. The other choice: the conversation has the default Permission mode of the person, and in a mode below Full access each change fails.",
+    "reason": "WE-91 says that the chat agent has its own settings. WE-D3 says that the conversation is always there, and it does nothing useful when each change fails. The button \"Open as a thread\" shows that it is not in the list before.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7006",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-96, WE-98 and WE-Q15 say how the agent of the conversation beside the editor answers, and WE-G4 says that the agent of the prototype is a script. The instructions that Cogwork gives that agent hold these rules: the name, the revision and the Diagnostics of the open Workflow; correct each Diagnostic and say what you chose and why; one change in one turn, and tell the person to ask again for a second one; when the request is not clear, ask one short question and change nothing; end with one or two sentences that say what changed and why. The other choice: the agent gets only the description of the Tool `workflows`.",
+    "reason": "A Scenario replays the turn of the agent, so it cannot show the judgment of a model. AS-2914 has the same form for the agent of a chat thread.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7007",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-28 names the settings of the Runs, MA-Q18 puts them on a new page \"Workflows\" of Settings, MA-Q17 puts the limits into the Settings files, and no row gives their definitions (MA-1306). The definitions, with key, title, description and default. `workflows.defaultModel` and `workflows.defaultModelEffort`: \"Default model\", \"Model for a Run when its Workflow names none. Projects can override it.\", \"Automatic\". `workflows.timeLimit`: \"Time limit\", \"Stop a Run after this time of work. The time in which it waits for you does not count.\", \"2h\". `workflows.runsPerItem`: \"Runs for one item\", \"At most this many Runs of one Workflow for one Work item in 24 hours.\", 5. `workflows.concurrentRuns`: \"Runs at the same time\", \"On this machine, for all Workflows.\", 4. `workflows.concurrentRunsPerProject`: \"Runs at the same time in one Project\", \"In each Project. Projects can override it.\", 4. `workflows.runsPerDay`: \"Runs in one day\", \"On this machine, for all Workflows. More work waits for the next day.\", 50. Each number is from 1 to 1,000. `workflows.concurrentRuns` and `workflows.runsPerDay` are for the machine only. A Project value from the app can override each other one, and a Project file can hold none of them. The page also has the row for the days that Cogwork keeps the conversation of a Run, which AU-22 defines. The other choice: the settings have the mark \"file only\", with no page.",
+    "reason": "The numbers and the range are those of `main` (MA-1306), WM-44 and WM-45. PF-04 refuses a key that causes spending or selects a model in a Project file. The form of the time is that of `time-limit` in the document.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7008",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-711 and RD-837 keep the switch that pauses the scheduler and its banner, MA-613 gives the banner its colour, and no row gives them a place. The page \"Workflows\" of Settings has the first row \"Pause Runs\", off at the start, with the description \"Start no new Run. A Run that works continues to its end.\" Its key is `workflows.pauseRuns`, for the machine only. While it is on, each item waits with the reason \"Runs are paused\", and the top of the main view of the Workflows shows the banner \"Scheduling is paused. No new Runs start. Runs in flight finish.\" A Workflow that sends a message is not affected. The other choice: no pause, and a person turns off each Workflow.",
+    "reason": "The two rows are of the deletion list, and they say \"Reworked\" and \"Kept\". The text of the banner is that of `main` (`scheduler-gauges.tsx`). MA-617 keeps such a control out of the sidebar.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7009",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-35 says that a person starts a Workflow by hand for a Work item, and WE-16 gives only the menu item \"Run now\". No row says how a person names the item. For a Workflow whose Triggers are only schedules, \"Run now\" starts the Run at once. For each other Workflow it opens the dialog \"Run {name} now\" with the field \"Work item\" (placeholder \"URL, number or title\"), the list of the items that match the text, \"Cancel\" and \"Run now\". \"Run now\" is disabled until an item is selected. For an item of a kind that no Trigger of the Workflow has, the dialog shows \"This Workflow does not start for {a pull request}.\" A Workflow with a chain Trigger takes the kinds of the Workflow that the chain names. A Workflow that also has a schedule can start with no item. The other choice: \"Run now\" is disabled for a Workflow that needs an item, and only the chat agent and the CLI start it.",
+    "reason": "NW-08 finds a Work item by URL, number or title. WM-35 names the person first, and the item kind must fit.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7010",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "NW-22 makes the reason of a wait a value from a closed set, WR-65 gives three texts (\"No free slot\", \"Retry at 14:05\", \"Claude is signed out\") and WM-37 one (\"a Run is active\"). NW-06, PF-15, HA-27, WM-45 and WM-50 give more causes with no text. The texts: \"{Harness} is not installed\", \"The MCP server {name} is not ready\", \"The folder of {Project} is missing\", \"The create command of {Project} is off\", \"{account} has no usage left until {time}\", \"The branch {branch} is in use by a different Run\", \"{n} of {n} Runs today\", \"Runs are paused\", and \"This Workflow does not run: {message}\" for a Diagnostic that stops it. An item at the limit of WM-45 is in \"Needs you\" with \"{n} Runs in 24 hours\". The other choice: each area writes its own texts.",
+    "reason": "The form is that of WR-65: the thing that has the problem, and its state. MA-1106 asks for a value of its own for each cause, with the thing that failed.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7011",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-41, TO-08, HA-28 and NW-03 give an end of a Run its cause, and only TO-08 and NW-03 give the text. The causes of \"failed\": \"the agent gave no result\", \"the time limit of {time}\", \"3 continuations in a row\", \"no worktree\" and \"usage limit\". The cause of \"not done\" is the reason of the agent, or \"the agent reported done, and the condition is still true\" (AS-7023). The cause of \"cancelled\" is \"a person stopped it\", or \"the thread was deleted\" (AS-221). The Tool `runs` gives the end and the cause, and the group in \"Needs you\" has the cause as its name. The other choice: the cause is a key, and each view writes its own text.",
+    "reason": "The words are those of WM-41, TO-08, HA-28 and NW-03. One closed set gives the groups of WM-46.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7012",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-27, WE-69 and SL-39 give the Diagnostic \"Cursor has no plan mode\", and WE-64 shows a Permission mode that a Harness does not have. HC-12 gives plan mode to each of the three Harnesses, and SP-TH-83 gives each of them the four Permission modes, so no Scenario can reach the two states. The rules stay for an adapter that does not declare the capability: `plan-mode` then gives the Diagnostic \"{Harness} has no plan mode\" that stops the Workflow, the cause is also below the switch in \"More\", and the Permission mode is disabled in the toggle with its cause. A test with an adapter that declares neither one proves them. The other choice: the two rules go.",
+    "reason": "HI-12 makes a capability data of the adapter. The rows of the maintainer keep the rules, and only the example with Cursor is old.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["WE-64"]
+  },
+  {
+    "id": "AS-7013",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "HA-11 says that a Workflow that names a deleted account gets a Diagnostic that stops it, and no row gives its text. The message is `No Harness account has the id \"{id}\"`, and its control is the model button. The same Diagnostic shows for a file of a different machine whose account this machine does not have. The model button then shows the id in place of the model. The other choice: the Run uses the default account.",
+    "reason": "The form of the text is that of `No Workflow has the name \"{name}\"` in the prototype (`document-check.ts`). The button shows a value that is not a model of the picker by its own text (SP-MP-3).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7014",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-23 gives each Run a short text of Cogwork, TO-08 a reminder, and MA-1131 one line for each Skill, and no row has the words. After the instructions of the Workflow comes: \"This is a Run of the Cogwork Workflow \"{name}\". No person is at the screen. When you finish, call the Tool `result` with a value, or with a failure and the reason. 'I did not do it, because…' is a normal end. End each comment that you post with the line `<!-- cogwork:agent-note -->`. Skills of Cogwork: `cogwork:stack` for a stack of pull requests, `cogwork:relations` for the relations of a Work item.\" The reminder is: \"Your turn ended without a result. Do not redo the work: call `result` now with the value, or with a failure and the reason.\" The ticket that builds a Skill writes the text of its `SKILL.md`, and the ticket that ships a template writes its instructions. The other choice: this spec has those texts also.",
+    "reason": "The names of the Skills are those of the menu \"@\" in the prototype. The line is the marker form of `main` (`packages/engine/src/github/markers.ts`). The reminder has the words of t3code (`workflowAgent.ts`) with the failure that MA-515 asks for. MA-1305 permits a build ticket to write the instructions.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

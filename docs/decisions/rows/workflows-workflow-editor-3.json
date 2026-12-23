@@ -1,0 +1,395 @@
+[
+  {
+    "id": "AU-05.70",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@\", and the menu shows the row \"tdd\". The row has the icon of a Skill, the name, and one line with the description of the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-56", "WE-55"]
+  },
+  {
+    "id": "AU-05.71",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@linear\" in the instructions and presses Enter. The view \"Text\" shows \"`linear`\" in the instructions, and \"linear\" in the list `requires`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-57", "WM-25"]
+  },
+  {
+    "id": "AU-05.72",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person types \"@tdd\" in the instructions and presses Enter. The view \"Text\" shows \"`tdd`\" in the instructions, and no key for a Skill in the front matter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-57", "WM-25", "WE-Q6"]
+  },
+  {
+    "id": "AU-05.73",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow lists the Project \"cogwork\", and that Project has the Skill \"release-notes\". A person types \"@release\" in the instructions. The menu shows \"release-notes\" below \"Skills\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7019", "WE-55"]
+  },
+  {
+    "id": "AU-05.74",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow lists the Project \"docs-site\", and only the Project \"cogwork\" has the Skill \"release-notes\". A person types \"@release\" in the instructions. The menu does not show \"release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7019"]
+  },
+  {
+    "id": "AU-05.75",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person puts the pointer on the first control in the footer of the card. The tooltip shows \"Add a Tool, a Skill or an MCP server\". A click puts \"@\" into the text and opens the menu.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-58", "WE-55"]
+  },
+  {
+    "id": "AU-05.76",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person chooses \"tdd\" in the menu of \"@\" and presses Cmd+Z. The text shows \"@tdd\" or the text before it, and no chip \"tdd\". Cmd+Shift+Z brings the chip back.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-539"]
+  },
+  {
+    "id": "AU-05.77",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person writes the word 日本 in the instructions with an input method. While the word is not complete, no menu opens. After the end, the text has 日本 one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["MA-539"]
+  },
+  {
+    "id": "AU-05.78",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has a new line after \"Run the checks of the\" in the instructions. A person opens the view \"Editor\". The text has its new line at the same place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q16"]
+  },
+  {
+    "id": "AU-05.79",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The instructions name the Tool \"result\", the Skill \"tdd\" and the MCP server \"github\". Below the instructions, in the card, the row \"Uses\" shows \"result\", \"tdd\" and \"github\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-59"]
+  },
+  {
+    "id": "AU-05.80",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The instructions name no Tool, no Skill and no MCP server, and `requires` is empty. A person looks at the card. It has no row \"Uses\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-59"]
+  },
+  {
+    "id": "AU-05.81",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person puts the pointer on the entry \"tdd\" in the row \"Uses\". A hover card shows \"tdd\", \"Skill\" and the description of the Skill.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-59"]
+  },
+  {
+    "id": "AU-05.82",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person puts the pointer on the entry \"github\" in the row \"Uses\". A hover card shows \"MCP server\", the state \"Ready\", and the names of its tools.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-59"]
+  },
+  {
+    "id": "AU-05.83",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow requires the MCP server \"linear\", which does not answer. A person looks at the row \"Uses\". The entry has the warning colour and shows \"linear not connected\", \"Connect\" and a remove control.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-60", "AM-09"]
+  },
+  {
+    "id": "AU-05.84",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row \"Uses\" shows \"linear not connected\". A person clicks \"Connect\". The page \"Tools\" of Settings opens, and the row of \"linear\" is in view and marked.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7004", "WE-60"]
+  },
+  {
+    "id": "AU-05.85",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The list `requires` has \"linear\", and the instructions do not name it. A person looks at the row \"Uses\". It shows the entry \"linear\" with a remove control.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-60"]
+  },
+  {
+    "id": "AU-05.86",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row \"Uses\" shows the required server \"linear\". A person clicks its remove control \"Do not require linear\" and opens the view \"Text\". The front matter does not have \"linear\" in `requires`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-uses.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-60", "WM-25"]
+  },
+  {
+    "id": "AU-05.87",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The instructions name \"linear\", and `requires` lists it. A person deletes the chip \"linear\" from the instructions. The view \"Text\" still shows \"linear\" in `requires`, and the row \"Uses\" shows the entry with a remove control.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q10"]
+  },
+  {
+    "id": "AU-05.88",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has the first Claude account, \"Opus 5\" and the effort \"high\". A person looks at the footer of the card. The model button shows the icon of Claude, \"Opus 5\" and \"High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-61", "WE-62", "WE-Q7"]
+  },
+  {
+    "id": "AU-05.89",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks the model button in the footer of the card. The popup shows a rail with \"Favorites\" and each Harness, the field \"Search models...\", the models with a star, the column \"Effort\", and the Permissions in its footer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-61", "WE-D6", "LP-284"]
+  },
+  {
+    "id": "AU-05.90",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The popup of the model button is open. A person chooses a model of Codex, and opens the view \"Text\". The front matter has \"account: codex\" and the key \"model\" with that model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-62", "HA-03", "WM-20"]
+  },
+  {
+    "id": "AU-05.91",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The popup of the model button is open. A person chooses \"High\" in the column \"Effort\", and opens the view \"Text\". The front matter has \"effort: high\" below \"model-options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-62", "WE-Q7"]
+  },
+  {
+    "id": "AU-05.92",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has no `account`, no `model` and no `model-options`, and the page \"Workflows\" of Settings has \"Sonnet 5.5\" as the default model. A person looks at the footer of the card. The model button shows \"Sonnet 5.5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-62", "WM-28", "AS-7007"]
+  },
+  {
+    "id": "AU-05.93",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person marks \"Opus 5\" as a favorite in the popup of the Workflow editor, and opens the model picker of a chat thread. \"Opus 5\" is below \"Favorites\" there.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-D6", "WE-61"]
+  },
+  {
+    "id": "AU-05.94",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has no `permission-mode`, and the default is \"Full access\". A person looks at the footer of the card. The Permission chip shows its icon and \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-63", "SP-09"]
+  },
+  {
+    "id": "AU-05.95",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks the Permission chip in the footer of the card. The popover has the four modes \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\" as one toggle, with the name and the description of the selected mode below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-63", "SP-10", "SP-14"]
+  },
+  {
+    "id": "AU-05.96",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The popover of the Permission chip is open. A person clicks \"Supervised\". The chip shows \"Supervised\", and the front matter in the view \"Text\" has \"permission-mode: supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-63", "SP-10", "WM-20"]
+  },
+  {
+    "id": "AU-05.97",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has values for the model and the Permission mode. A person opens the popup of the model button, the popover of the Permission chip and the Projects menu. None of the three has \"Use the default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q5"]
+  },
+  {
+    "id": "AU-05.98",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In the view \"Text\", a person removes the line \"permission-mode: supervised\", and opens the view \"Editor\". The Permission chip shows the default mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-Q5", "WE-87", "SP-09"]
+  },
+  {
+    "id": "AU-05.99",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow lists only the Project \"docs-site\", whose default Permission mode is \"Supervised\", and the default of the machine is \"Full access\". The document has no `permission-mode`. The Permission chip shows \"Supervised\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7022", "SP-09"]
+  },
+  {
+    "id": "AU-05.100",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has no `works-in`. A person looks at the footer of the card. The chip for the place of the work shows \"Worktree\" in quiet text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-65", "WM-26", "WM-A3"]
+  },
+  {
+    "id": "AU-05.101",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks the chip \"Worktree\" and chooses \"Project folder\". The chip shows \"Project folder\", and the view \"Text\" shows \"works-in: project\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-65", "WM-26"]
+  },
+  {
+    "id": "AU-05.102",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The document has \"works-in: project\". A person clicks the chip \"Project folder\" and then \"Use the default\". The chip shows \"Worktree\" in quiet text, and the view \"Text\" shows no `works-in`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-65"]
+  },
+  {
+    "id": "AU-05.103",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks the Projects chip in the footer of the card. The menu has a search field, \"Add project\", the row \"Each Project\", and a row for each Project with its mark, a pin and a settings button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "WE-Q17"]
+  },
+  {
+    "id": "AU-05.104",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Projects chip shows \"Each Project\". A person opens its menu and clicks \"cogwork\". The chip shows the mark of the Project and \"cogwork\", and the view \"Text\" shows only \"cogwork\" in `projects`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["WE-66", "WE-67", "PM-27"]
+  }
+]
