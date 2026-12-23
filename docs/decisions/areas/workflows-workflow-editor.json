@@ -92,10 +92,6 @@
         "row": "MA-518",
         "reason": "Not AU-05: AU-07a has the lines of the completion of a value for each key."
       },
-      {
-        "row": "MA-537",
-        "reason": "Not AU-05: the keys and the parameters of a Trigger entry are in AU-07a."
-      },
       { "row": "MA-510", "reason": "Not AU-05: the case of each Harness for the agent mark is in AU-07a." },
       { "row": "MA-1307", "reason": "The bug report is a chat thread and not a Workflow: AU-15." },
       {
