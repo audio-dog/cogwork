@@ -1,0 +1,35 @@
+docs/decisions/audits/chat-git-guards-1-a.json
+  s_c8d82926218d7d::t_8e2dc781ef44b9 14-18,24-28,44-48,54-58,64-68,84-88,104-108,124-128,134-138,144-148,154-158
+docs/decisions/audits/chat-git-guards-1-b.json
+  s_c8d82926218d7d::t_e767a32a0cd8ef 14-18,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128
+docs/decisions/rows/1523-features-git-2.json
+  s_c8d82926218d7d::t_59b867e9714f17 271,374-377,462-466
+docs/decisions/rows/chat-git-guards-1.json
+  s_c8d82926218d7d::t_bd4c0117c21b7a 47,157-180,331,338,345
+docs/decisions/rows/chat-git-guards-2.json
+  s_c8d82926218d7d::t_f32391d4f7dad5 58,177,188,199,221
+docs/decisions/rows/chat-git-guards-3.json
+  s_c8d82926218d7d::t_94c39d008cf1ca 78-90,133,210,214,250,254,257-258,261,265,268-269,272,276,279-280,283,287-290,292-293,296,300-303,305-306,309,313,316-317
+docs/decisions/rows/chat-git-guards-4.json
+  s_c8d82926218d7d::t_59f88556ab4263 2-123,173,217
+docs/decisions/rows/chat-git-guards-5.json
+  s_c8d82926218d7d::t_b80704600cb504 1-90
+docs/spec/chat/git-guards.md
+  s_c8d82926218d7d::t_e6d9a5b67e828d 54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7d18e55ee47daa19ed67181af6fc8711c97b287b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
