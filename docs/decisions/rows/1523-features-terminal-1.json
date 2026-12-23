@@ -323,7 +323,7 @@
       "packages/client-runtime/src/state/terminalSession.ts",
       "packages/shared/src/terminalLabelsCopy.ts"
     ],
-    "bears": ["LP-98", "SP-AP-95", "SP-AP-80", "AS-403", "CD-04"]
+    "bears": ["LP-98", "SP-AP-95", "SP-AP-80", "AS-403", "CD-04", "AS-5401"]
   },
   {
     "id": "TE-11",
@@ -345,18 +345,7 @@
       "apps/server/src/project/ProjectSetupScriptRunner.ts",
       "apps/web/src/components/chat/useChatTerminalActions.ts"
     ],
-    "bears": [
-      "PO-02",
-      "PO-03",
-      "SP-PR-208",
-      "SP-PR-108",
-      "SP-TH-61",
-      "SP-TH-59",
-      "SP-TH-88",
-      "WR-31",
-      "WR-Q12",
-      "AS-5502"
-    ]
+    "bears": ["SP-PR-208", "SP-PR-108", "SP-TH-61", "SP-TH-59", "SP-TH-88", "WR-31", "WR-Q12", "AS-5502"]
   },
   {
     "id": "TE-12",
@@ -399,7 +388,9 @@
       "KB-68",
       "SP-KB-227",
       "SP-KB-311",
-      "AS-314"
+      "AS-314",
+      "AS-5409",
+      "AS-3405"
     ]
   },
   {
