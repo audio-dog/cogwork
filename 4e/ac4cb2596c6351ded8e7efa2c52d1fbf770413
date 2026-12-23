@@ -1,0 +1,29 @@
+docs/decisions/rows/chat-turns-send-queue-1.json
+  s_c8d82926218d7d::t_be0b90a701439e 95,99,402
+docs/decisions/areas/chat-turns-send-queue.json
+  s_c8d82926218d7d::t_21a3c93f7d85aa 7
+docs/spec/chat/turns-send-queue.md
+  s_c8d82926218d7d::t_e281f91679e0a3 62-69
+docs/decisions/rows/chat-turns-send-queue-6.json
+  s_c8d82926218d7d::t_c1f21357c03534 102-156
+docs/decisions/rows/1523-features-turn-control-send-queue.json
+  s_c8d82926218d7d::t_3fea5c03b59b3e 318-336,404-408,518-523,584-585,720-722
+docs/decisions/rows/chat-turns-send-queue-2.json
+  s_c8d82926218d7d::t_6066cb00af0b75 224
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4eac4cb2596c6351ded8e7efa2c52d1fbf770413",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
