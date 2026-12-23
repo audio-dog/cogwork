@@ -1,0 +1,358 @@
+[
+  {
+    "id": "AU-07a.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds a match on the text field \"summary\". The chip has an input, and the person types \"clean\" in it. The view \"Text\" shows the match `summary: clean` below `where`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-40", "MA-537"]
+  },
+  {
+    "id": "AU-07a.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds a match on the number field \"count\". The chip has an input, and the person types \"3\" in it. The view \"Text\" shows the match `count: 3` below `where`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-40", "MA-537"]
+  },
+  {
+    "id": "AU-07a.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger names the Workflow \"Triage\", which declares no result. A person clicks \"+ match\". The menu has no field, and it shows \"Triage declares no result that a match can read\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-match.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-41"]
+  },
+  {
+    "id": "AU-07a.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger has the match \"verdict is rejected\", and the field has only \"approved\" and \"changes-requested\". A person opens the Workflow. The chip is red and has a mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-42", "WE-25", "WE-27", "WM-22"]
+  },
+  {
+    "id": "AU-07a.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger has the match \"verdict is rejected\", which the result of \"Review\" cannot have. A person opens the Workflow. The red banner at the top starts with \"This Workflow does not run:\" and names the field \"verdict\" and the value \"rejected\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-42", "WE-19", "WE-27"]
+  },
+  {
+    "id": "AU-07a.39",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The red banner names a match of a chain Trigger that is out of view. A person clicks \"Show\" in the banner. The editor scrolls to the chip of that match.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-19", "WE-42"]
+  },
+  {
+    "id": "AU-07a.40",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger has a match on the field \"score\", and the result of \"Review\" has no such field. A person opens the Workflow. The chip of the match is red, and the red banner shows at the top.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-27", "WE-42", "WM-22"]
+  },
+  {
+    "id": "AU-07a.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger names the Workflow \"Review\". A person deletes \"Review\" and opens the Workflow of the chain. The red banner starts with \"This Workflow does not run:\", and the name \"Review\" in the sentence has a mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-27", "WE-25", "WM-22"]
+  },
+  {
+    "id": "AU-07a.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The text of a Workflow has the chain Trigger \"A Run of Morning summary ended\", and \"Morning summary\" sends a message. A person opens the Workflow. The red banner starts with \"This Workflow does not run:\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-27", "WE-19"]
+  },
+  {
+    "id": "AU-07a.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that starts a Run. A person types \"when: \" in a new item of `triggers`. A menu opens at the caret with the Trigger entries in their groups.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518", "MA-322"]
+  },
+  {
+    "id": "AU-07a.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a Workflow that sends a message. A person types \"when: \" in a new item of `triggers`. The menu at the caret has only the schedule entries.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a chain Trigger. A person types \"workflow: \" below its `when`. The menu at the caret has each other Workflow that starts a Run, and it has no Workflow that sends a message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu of the Trigger entries is open at the caret in the view \"Text\". A person types a part of the name of one entry. The menu shows the entries that have the text, and an entry whose name starts with the text is first.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The view \"Text\" shows a new item of `triggers`. A person types \"when: \" and the full name of a Trigger entry, and presses Enter. No menu is open, and the caret is on a new line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["MA-518"]
+  },
+  {
+    "id": "AU-07a.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A new issue\" is on. A person with write access opens an issue in the Repository. The thread list shows the thread of a new Run for the issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "WM-30"]
+  },
+  {
+    "id": "AU-07a.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A new pull request\" is on. A person with write access opens a pull request in the Repository. The thread list shows the thread of a new Run for the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"Each hour\" is on from 10:00. The time becomes 11:00. The thread list shows the thread of a new Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "MA-537"]
+  },
+  {
+    "id": "AU-07a.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"Each weekday at 09:00\" is on. The time becomes Friday 18 December 09:00, the Run ends, and the time becomes Saturday 19 December 09:00. The thread list has one thread of this Workflow.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "MA-537"]
+  },
+  {
+    "id": "AU-07a.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"An issue has the label ready-for-agent\" is on. A person with write access adds the label to an open issue. The thread list shows the thread of a new Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A person wrote a comment on an issue with the label needs-info\" is on. A person with write access writes a comment on an issue with the label, and a comment on an issue with no label. A Run starts only for the first issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "MA-537"]
+  },
+  {
+    "id": "AU-07a.54",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on. A check of an open pull request fails. The thread list shows the thread of a new Run for the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.55",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A pull request conflicts with the base\" is on. An open pull request gets a conflict with its base. The thread list shows the thread of a new Run for the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.56",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A pull request is behind a merged pull request\" is on. The pull request below an open pull request of a stack merges. The thread list shows the thread of a new Run for the open pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.57",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A new commit on a pull request\" is on. An open pull request gets a new commit. The thread list shows the thread of a new Run for the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "NW-32"]
+  },
+  {
+    "id": "AU-07a.58",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"A person wrote a review comment\" is on. A person with write access writes a review comment on an open pull request. The thread list shows the thread of a new Run for the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  },
+  {
+    "id": "AU-07a.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow with the Trigger \"cursor[bot] reported a finding\" is on. The bot \"cursor[bot]\" and then the bot \"other[bot]\" each report a finding on a different pull request. A Run starts only for the finding of \"cursor[bot]\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "MA-537"]
+  },
+  {
+    "id": "AU-07a.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Triggers \"A new issue\" and \"A new pull request\", and it is on. A person with write access opens an issue and then a pull request. The thread list shows one thread of a Run for each one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-30", "WM-32"]
+  },
+  {
+    "id": "AU-07a.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"Not blocked\". A blocked issue gets the label, and no Run starts. The blocker closes, and the thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "WM-30"]
+  },
+  {
+    "id": "AU-07a.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"Has no open pull request\". An issue with an open pull request gets the label. No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32", "WM-31"]
+  },
+  {
+    "id": "AU-07a.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"The blockers have open pull requests\". An issue whose blocker has no pull request gets the label, and no Run starts. The blocker gets an open pull request, and a Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-32"]
+  }
+]

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "AS-2901",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-36 gives one Run for the last schedule time that passed while Cogwork did not run, but a Workflow that sends a message starts no Run (WM-04). At the start of the app, the thread gets the message one time, for the last missed time only. The other choice: the thread gets no message for a missed time, as t3code does for a time of day that is more than 10 minutes late.",
+    "reason": "WM-36 gives its reason: one Run is what a person wants from \"each morning\". The same is true for a message each morning.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2902",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-60 starts a new Session at the schedule time \"as `/clear`\", and PO-04 refuses `/clear` while background work runs in the thread. With `new-session`, the message waits in the queue until no background work runs, and then the new Session starts with it. A message with no `new-session` does not wait for background work (HI-25). The other choice: the new Session starts at once and ends the background work.",
+    "reason": "PO-04 protects the background work of a person who is not there at the schedule time. t3code also does not end that work for a schedule, but it lets the earlier session run beside the new one, and a thread of Cogwork has one Session at a time (CM-05).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2903",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SL-33 keeps a message of a chat thread that did not start before a restart in the queue for the person, and it sends such a message of a Run again. No row gives the rule for a message of a Trigger to a chat thread. Cogwork sends the message of the Trigger again, when the queue was not held before the restart. The other choice: the message stays in the queue until the person sends it.",
+    "reason": "SL-33 quotes the reason of t3code: nobody reviews a scheduled prompt. t3code sends a message of a scheduled task again (`ProviderRuntimeRecoveryService.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2904",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "A schedule Trigger gives no Work item and no Repository, and no row says which Project its Run has. PM-26 gives a Project only through a tracker or through a choice of the agent. When `projects` lists one Project, the Run is in that Project, and `works-in` applies. In each other case, one Run starts with no Project, in a Scratch folder (PM-15), and its Work context lists the Projects of the selection. The other choice: one Run starts for each Project of the selection.",
+    "reason": "With one Project in the list, no choice is left. The clock of `main` gives one event with no Workspace for each schedule time (`packages/engine/src/clock-source.ts`), and Granola to Issue uses the selection as the list from which the agent chooses (MA-507).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2905",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-40, WR-61 and LP-277 show \"{Workflow} · {item}\" for a Run, and the Run of a schedule Trigger has no Work item. The rows of the thread and the Run banner show only the name of the Workflow, with no \"·\". The banner then shows the sentence of the Trigger, as for each Run. The other choice: the schedule time takes the place of the item, for example \"Check the links · 09:00\".",
+    "reason": "A name for an item that does not exist is a new term. WR-61 shows the Trigger in the banner already.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2906",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-12 shows \"Last run {time}\" or \"No Run yet\" in the header of each Workflow, and a Workflow that sends a message starts no Run (WM-04, CM-08). For such a Workflow, the header shows \"Last sent {time}\" with the time of its last message, or \"Nothing sent yet\". The other choice: the header keeps the words of WE-12 for the two forms, as the prototype does.",
+    "reason": "A header that says \"Last run\" for a message contradicts CM-08: a chat thread never has a Run.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2907",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "LP-234 gives a message of a Trigger the word \"Automation\", and WE-107 gives it the Workflow as its sender. The folded message shows the calendar icon, then \"{name of the Workflow} · {sentence of the Trigger}\", then its first line. The word \"Automation\" does not show as the sender. The button in the open message keeps the words \"Open automation\". The other choice: the message shows \"Automation\", then the name of the Workflow.",
+    "reason": "WE-107 is of the newer prototype, and that prototype shows the two parts in this form.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2908",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WR-79 says that the sender \"Automation\", which names no Workflow, opens the Workflow that was open last. In the product, each message of a Trigger has a Workflow, and only a deleted Workflow cannot open. For a deleted Workflow, the folded message shows \"{name} · deleted\" and its first line, and the open message has no \"Open automation\". The other choice: \"Open automation\" opens the Workflow that was open last.",
+    "reason": "WR-63 and WR-G10 give this rule for the Run banner of a deleted Workflow: the name, \"deleted\", and no button.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2909",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-106 and WE-107 show the sentence of the schedule, and a Workflow that sends a message can have more than one schedule Trigger (WM-30). The row in the details card shows the sentence of the first Trigger and \"+{n}\" for the others. The message shows the sentence of the Trigger that sent it. The other choice: the two show the sentence of the first Trigger.",
+    "reason": "WE-5 uses \"+2\" for the same case in the list of Workflows. CM-11 says that the sender of the message is the Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2910",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-97 gives a new Workflow that sends a message one default Trigger, and no row gives it a thread. The prototype writes a fixed thread of its fixture. The new Workflow has no thread: the chip shows \"Sends to a thread\", and a save refuses the text until the person chooses one. The other choice: the new Workflow sends to the thread that was open last.",
+    "reason": "A thread that Cogwork chooses can get a message that the person did not intend. WE-G8 has the same rule for the Trigger \"One time\": it starts with no date, and the save refuses it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2911",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-70 and TO-11 leave the exact input of the Tool `workflows` to the spec. The input has one field `action` with the value `list`, `read`, `create`, `replace`, `turn-on`, `turn-off` or `delete`. `read`, `replace`, `turn-on`, `turn-off` and `delete` have `workflow`, the name of the Workflow. `create` and `replace` have `text`, the whole document. `replace` has `revision`, the revision that the agent started from. In the text, the agent can write `sends-to: this-thread`, and Cogwork saves the id of its thread. The other choice: one Tool for each action, and the agent finds its thread id with `thread-list`.",
+    "reason": "The prototype calls the Tool in this form (`workflow-editor-prototype-chat-tool.ts`). t3code has a field in `schedule_task` that binds the task to the current thread.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2912",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-35 gives the menu \"+ Trigger\" five groups with no Slack, and WM-32, DL-07 and MA-537 keep the three Slack entries in the Trigger catalog. The menu has a sixth group, \"Slack\", between \"Pull request\" and \"Granola\", with \"I am mentioned\", \"Message in a channel\" and \"Reaction added\". Each one is an occurrence. The other choice: the menu has no Slack group, and a person writes a Slack Trigger only in the text view.",
+    "reason": "The menu reads the catalog of the engine (MA-322), so each entry shows. The names are those of `packages/engine/src/slack-source.ts` on `main`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2913",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-32 and MA-537 name the Assignee allowlist as a filter of a Trigger with the keys `github.assignees` and `linear.assignees`, and RD-731 keeps it as a setting of the Project. No Trigger filter on `main` has these keys: the list of the Project applies to each issue and each pull request, for each Workflow. The list stays a setting of the Project and applies to each GitHub Trigger and each Linear Trigger. The document has no key for it, and the menu of the filters does not show it. The other choice: a filter of one Trigger, with its own list in the document.",
+    "reason": "NW-23 says that the allowlist stays as `main` does it. MA-537 gives no proof for the two keys, and its own words call them an inference. The pull request entries accept no filter (MA-537), and the allowlist stops their items also (MA-1108).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2914",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-105 says that the agent creates a Workflow off, turns it on only when the person asks, and reads it again after a create that a Diagnostic stops. No row says what makes the agent do this. The daemon creates each Workflow of the Tool off. The description of the Tool `workflows` holds the other two rules: turn on only when the person asks, and, when the result of `create` has a Diagnostic that stops, tell the person the cause and ask. The other choice: a Skill of Cogwork holds the two rules.",
+    "reason": "Each agent that has the Tool reads its description. A Scenario replays the turn of the agent, so it cannot show the judgment of a model.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["WE-105"]
+  }
+]

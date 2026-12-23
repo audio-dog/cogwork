@@ -1,0 +1,361 @@
+[
+  {
+    "id": "AU-07a.4",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"Each hour\". A person clicks \"hour\" and sets 30 minutes. The row shows \"Each 30 minutes\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WM-32"]
+  },
+  {
+    "id": "AU-07a.5",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"09:00\" and sets 08:30 in the field \"Time of day\". The row shows \"Each weekday at 08:30\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WM-32"]
+  },
+  {
+    "id": "AU-07a.6",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"Each weekday at 09:00\". A person clicks \"Each weekday\" and turns off each day but Monday and Tuesday. The row shows \"Each Mon, Tue at 09:00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WM-32"]
+  },
+  {
+    "id": "AU-07a.7",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"cursor[bot] reported a finding\". A person clicks \"cursor[bot]\" and types \"review[bot]\" in the field \"Bot\". The row shows \"review[bot] reported a finding\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WM-32"]
+  },
+  {
+    "id": "AU-07a.8",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"A Run of Implement ended\". A person clicks \"Implement\" and chooses \"Review\" in the menu. The row shows \"A Run of Review ended\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-31", "WE-37"]
+  },
+  {
+    "id": "AU-07a.9",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflows \"Implement\" and \"Review\" start a Run, and \"Morning summary\" sends a message. A person clicks \"Implement\" in \"A Run of Implement ended\". The menu has \"Review\" and does not have \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-37", "WM-33"]
+  },
+  {
+    "id": "AU-07a.10",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" shows \"A Run of Implement ended\". A person clicks \"ended\" and chooses \"Failed\". The row shows \"A Run of Implement failed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-37", "WM-33"]
+  },
+  {
+    "id": "AU-07a.11",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue Trigger has the filters \"Not blocked\" and \"Has no open pull request\". A person looks at its row. After the sentence, the row shows \"not blocked, has no open pull request\" in quiet text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-32", "WM-32"]
+  },
+  {
+    "id": "AU-07a.12",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue Trigger has no filter, and its row shows \"no filter\". A person clicks \"no filter\". A menu opens with the switches \"Not blocked\", \"The blockers have open pull requests\" and \"Has no open pull request\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-32", "WM-32"]
+  },
+  {
+    "id": "AU-07a.13",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu of the filters of an issue Trigger is open, and each switch is off. A person turns on \"Not blocked\". The row shows \"not blocked\" after the sentence.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-32"]
+  },
+  {
+    "id": "AU-07a.14",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The section \"When\" has the Trigger \"The checks of a pull request failed\". A person looks at its row. The row shows no filter text and no \"no filter\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-32"]
+  },
+  {
+    "id": "AU-07a.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A GitHub Trigger has no value for who can start a Run. A person looks at its row. At its end, the row shows an icon with no words.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-33", "WE-Q11", "SP-08"]
+  },
+  {
+    "id": "AU-07a.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks the icon for who can start a Run at the end of the row of a GitHub Trigger. A popover opens with \"A person with write access\", which is selected, \"Each person\", and a field for named people.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-33", "WM-30"]
+  },
+  {
+    "id": "AU-07a.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The popover for who can start a Run is open. A person clicks \"Each person\". The end of the row shows the icon and \"Each person\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-33", "WE-Q11"]
+  },
+  {
+    "id": "AU-07a.18",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The popover for who can start a Run is open. A person types \"octocat, hubot\" in the field for named people. The end of the row shows the icon and \"octocat, hubot\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-extras.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-33", "WE-Q11"]
+  },
+  {
+    "id": "AU-07a.19",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has the Triggers \"Each weekday at 09:00\" and \"A new Linear issue\". A person looks at the two rows. No row has the icon for who can start a Run.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-check.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-33", "SP-08"]
+  },
+  {
+    "id": "AU-07a.20",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has two Triggers. A person puts the pointer on the first row and clicks the control \"Remove this Trigger\". The section \"When\" has only the second Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-34"]
+  },
+  {
+    "id": "AU-07a.21",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that starts a Run. A person clicks \"+ Trigger\". The menu shows the groups \"Schedule\", \"Issue\", \"Pull request\", \"Slack\", \"Granola\" and \"Cogwork\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "AS-2912", "WM-32"]
+  },
+  {
+    "id": "AU-07a.22",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person looks at \"An issue has a label\" and at \"A new issue\". The first has the quiet word \"Condition\", and the second has the quiet word \"Occurrence\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "NW-30", "NW-32"]
+  },
+  {
+    "id": "AU-07a.23",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person looks at the group \"Pull request\". It has \"Checks failed\", \"Conflicts with the base\", \"Behind a merged pull request\", \"A new pull request\", \"A new commit\", \"A new review comment from a person\" and \"A new finding from a bot\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "WM-32", "NW-32"]
+  },
+  {
+    "id": "AU-07a.24",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person looks at the group \"Issue\". It has \"An issue has a label\", \"A new issue\" and \"A new comment from a person\" for GitHub, and the same three entries with \"in Linear\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-catalog.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-triggers.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "WM-32"]
+  },
+  {
+    "id": "AU-07a.25",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person looks at the group \"Slack\". It has \"I am mentioned\", \"Message in a channel\" and \"Reaction added\", each one with the quiet word \"Occurrence\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2912", "DL-07"]
+  },
+  {
+    "id": "AU-07a.26",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The menu \"+ Trigger\" is open. A person clicks \"A new pull request\". The section \"When\" has one more row, \"A new pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-35", "WE-30"]
+  },
+  {
+    "id": "AU-07a.27",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a Workflow that sends a message. A person clicks \"+ Trigger\". The menu has the group \"Schedule\", and it has no group \"Issue\", \"Pull request\", \"Slack\", \"Granola\" or \"Cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-36"]
+  },
+  {
+    "id": "AU-07a.28",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person adds the Trigger \"One time\" to a Workflow, sets no date, and clicks \"Save\". The red line \"The save refused this text.\" shows below the save control, with the line and the reason.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-G8"]
+  },
+  {
+    "id": "AU-07a.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The chain Trigger has a match on the field \"verdict\" with the value \"changes-requested\". A person looks at its row. The row shows \"A Run of Review ended with\", then the chip \"verdict is changes-requested\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-38", "WM-34"]
+  },
+  {
+    "id": "AU-07a.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row of a chain Trigger has the chip \"verdict is changes-requested\". A person clicks the remove control of the chip. The row shows \"A Run of Review ended\" and no chip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-38"]
+  },
+  {
+    "id": "AU-07a.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The result of \"Review\" has the top-level fields \"verdict\", \"count\", \"passed\" and \"summary\", and the field \"findings\", which is a list of texts. A person clicks \"+ match\". The list has \"verdict\", \"count\", \"passed\" and \"summary\", and it does not have \"findings\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-39", "WM-34"]
+  },
+  {
+    "id": "AU-07a.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row of a chain Trigger has the chip \"verdict is approved\", and the field has the values \"approved\" and \"changes-requested\". A person clicks \"approved\". A menu opens with \"approved\" and \"changes-requested\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-40"]
+  },
+  {
+    "id": "AU-07a.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The row of a chain Trigger has a chip for the yes-or-no field \"passed\". A person clicks its value. A menu opens with \"yes\" and \"no\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-40"]
+  }
+]
