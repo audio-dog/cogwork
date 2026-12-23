@@ -1,0 +1,35 @@
+[
+  {
+    "id": "AS-422",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-214 says that after a settle of the open thread the next thread of the open list opens, and it does not say who settles. When the agent settles the open thread with `thread-update`, the thread stays open, with the line \"Settled {time}\" of LP-276. The other choice: the next thread opens, as after a Settle by the person.",
+    "reason": "The person can read the reply in which the agent says that the work is done (AS-402). t3code opens the next thread only after a settle in the sidebar by the person (`attemptSettle` of `apps/web/src/components/Sidebar.tsx`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-423",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-44 and LP-58 put a flash icon and \"{Workflow} · {item}\" in place of the branch on the card of a Run thread. A person can move the chip \"Branch and worktree\", hide it, or select its form \"Icon only\", and no row says what such a card shows then. The flash icon and the text follow the chip: they show in its lane, and with \"Icon only\" the flash icon shows with no text. With the chip in the lane \"Hidden\", the text does not show, and the flash icon shows before the title. The other choice: the third line of the card always shows the icon and the text.",
+    "reason": "WR-44 says \"in place of the branch icon and the branch\". WR-48 says that each form of a row tells a Run from a chat, and it puts the flash icon before the title of a row with no such line.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-424",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-TH-133 and SP-FR-208 leave open when the snooze list goes to the file, and what a field with a draft shows when the file changes below it. Cogwork writes the list at each finished change of a field, and the focus can stay in the list. When the file changes, the list \"Snooze options\" and the text area \"Thread title instructions\" show the values of the file. A field in which a person types keeps its draft while the file has the same value for that line or that text, and it drops the draft when the file has a different value. The other choice: Cogwork writes the list when the focus leaves it, and a draft always stays.",
+    "reason": "SP-FR-108 says that each change of a control writes at once. t3code writes the list at each change, and keeps or drops a draft in this way (`SnoozePresetsSettings.tsx`, `ThreadTitleInstructionsSettings.tsx`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

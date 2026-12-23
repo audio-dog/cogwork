@@ -32,26 +32,26 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list. The person clicks \"Delete\". The row leaves the sidebar.",
+    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list, with the text \"This permanently clears conversation history for this thread.\" The person clicks \"Delete\". The row leaves the sidebar.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SS-A5", "SP-GE-35", "SP-AR-19", "SP-AR-14", "SP-AR-36"]
+    "cites": ["SS-A5", "SP-GE-35", "SP-AR-19", "SP-AR-14", "SP-AR-36", "SP-AR-15"]
   },
   {
     "id": "TH-44.16",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list. The person clicks \"Cancel\". The row stays in the open list.",
+    "words": "The dialog \"Delete thread \"Old plan\"?\" shows for a row of the open list, with the text \"This permanently clears conversation history for this thread.\" The person clicks \"Cancel\". The row stays in the open list.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/threads.md#L20"
     ],
     "proof": "scenario",
     "feature": "TH-44",
-    "cites": ["SP-GE-35", "SP-AR-18", "SP-AR-14", "SP-AR-36"]
+    "cites": ["SP-GE-35", "SP-AR-18", "SP-AR-14", "SP-AR-36", "SP-AR-15"]
   },
   {
     "id": "TH-44.17",

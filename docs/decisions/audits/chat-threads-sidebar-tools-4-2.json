@@ -11,55 +11,91 @@
         "words": "With \"Time and status\" in \"Hidden\", the preview of the dialog shows \"Working\" or \"Done\" at the end of the top line of a sample row. The reason of SP-AP-116 and SP-AP-175 both name the preview, which does not do it. TH-40.68 and 40.69 check only the sidebar card.",
         "source": "SP-AP-175",
         "verdict": "not-covered",
-        "rows": ["TH-40.68"]
+        "rows": ["TH-40.68"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.112"]
+        }
       },
       {
         "words": "TH-40.51 presses Arrow Down and cites SP-AP-108, but SP-AP-108 is the row of Arrow Left and Arrow Right: \"The key does not scroll the dialog.\" No row says this of Arrow Down. The line tests a key that no row names, and no line tests the two keys that the row names.",
         "source": "SP-AP-108",
         "verdict": "wrong",
-        "rows": ["TH-40.51"]
+        "rows": ["TH-40.51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.51"]
+        }
       },
       {
         "words": "\"Fit each thread\": in the sidebar a card is only as high as the lines that have content. Only the preview (TH-40.25) and \"Same height\" in the sidebar (TH-40.27) have lines. A sidebar that always keeps three lines passes each line.",
         "source": "SP-AP-118",
         "verdict": "in-part",
-        "rows": ["TH-40.25", "TH-40.27"]
+        "rows": ["TH-40.25", "TH-40.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.113"]
+        }
       },
       {
         "words": "The read-only button \"Customize\": the wrapper is in the tab order, shows a focus ring, and the tooltip opens with the keyboard also. TH-40.89 has only the pointer. SP-FR-117 is not in bears.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["TH-40.89"]
+        "rows": ["TH-40.89"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.114"]
+        }
       },
       {
         "words": "A file that stops to parse keeps its last good values: the cards keep the layout of the person, not the default. SP-FR-251 is not in bears and no line has it.",
         "source": "SP-FR-251",
         "verdict": "not-covered",
-        "rows": ["TH-40.88"]
+        "rows": ["TH-40.88"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.115"]
+        }
       },
       {
         "words": "A bad layout stays in the file (SP-FR-132 \"The key stays in the file\", AS-407). No line reads the file after a bad layout, so a build that deletes or rewrites it passes.",
         "source": "SP-FR-132",
         "verdict": "in-part",
-        "rows": ["TH-40.95"]
+        "rows": ["TH-40.95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.116"]
+        }
       },
       {
         "words": "The warning text of the row starts with the path, \"settings.jsonc\" (\"<path> <message>\"). TH-40.90 to 40.94 check only the end of the text.",
         "source": "SP-FR-146",
         "verdict": "in-part",
-        "rows": ["TH-40.90", "TH-40.91", "TH-40.92", "TH-40.93", "TH-40.94"]
+        "rows": ["TH-40.90", "TH-40.91", "TH-40.92", "TH-40.93", "TH-40.94"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40.90", "TH-40.91", "TH-40.92", "TH-40.93", "TH-40.94"]
+        }
       },
       {
         "words": "The thread of a Run shows \"{Workflow} · {item}\" in place of the branch. No row, line or assumption says where that text is, or if it shows, when the person moves or hides the chip \"Branch and worktree\".",
         "source": "WR-44",
         "verdict": "in-part",
-        "rows": ["TH-40.9"]
+        "rows": ["TH-40.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-423", "TH-40.117", "TH-40.118", "TH-40.119"]
+        }
       },
       {
         "words": "`files` lacks packages/client-runtime/src/threadRowPreviewThreads.ts, which holds the sample threads of the preview and the random set of \"Randomize\" (SP-AP-172).",
         "source": "SP-AP-172",
         "verdict": "wrong",
-        "rows": ["TH-40"]
+        "rows": ["TH-40"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-40"]
+        }
       }
     ]
   },
@@ -84,13 +120,21 @@
         "words": "SP-AR-15 is not in bears: the delete confirmation has the text \"This permanently clears conversation history for this thread.\" (TH-18.1 has it).",
         "source": "SP-AR-15",
         "verdict": "not-covered",
-        "rows": ["TH-44.15", "TH-44.16"]
+        "rows": ["TH-44.15", "TH-44.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-44.15", "TH-44.16"]
+        }
       },
       {
         "words": "SP-WT-68 is not in bears: with \"Delete worktrees with deleted threads\" off, the last thread of a worktree folder gets the prompt \"Delete the worktree too?\", which TH-44.18 must exclude (TH-18.25 has the case).",
         "source": "SP-WT-68",
         "verdict": "not-covered",
-        "rows": ["TH-44.18"]
+        "rows": ["TH-44.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-44.23"]
+        }
       }
     ]
   },
@@ -106,49 +150,81 @@
         "words": "When the snooze list goes to the file (at each change, or when the focus leaves the list), and what the editor shows when the file changes while a person edits a line. SP-TH-133 leaves both open (SP-FR-208). TH-46.11 and 46.12 check only the preview, TH-46.64 has no edit in progress, and no assumption names a choice.",
         "source": "SP-TH-133",
         "verdict": "not-covered",
-        "rows": ["TH-46.11", "TH-46.12", "TH-46.64"]
+        "rows": ["TH-46.11", "TH-46.12", "TH-46.64"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-424", "TH-46.111", "TH-46.112", "TH-46.113", "TH-46.123"]
+        }
       },
       {
         "words": "SP-TH-131 (and TH-46.66) give the read-only snooze editor a tooltip. SP-FR-118 says that the content below a read-only definition row has no tooltip, and SP-TH-75 follows it for the text area of the same page. AS-405 settles only SP-TH-131 against SP-TH-127. No assumption settles this pair.",
         "source": "SP-FR-118",
         "verdict": "not-covered",
-        "rows": ["TH-46.66", "AS-405"]
+        "rows": ["TH-46.66", "AS-405"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-405", "TH-46.66", "TH-46.114"]
+        }
       },
       {
         "words": "The read-only form is in the tab order with a focus ring, and its tooltip opens with the keyboard also. TH-46.66 has only the pointer.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["TH-46.66"]
+        "rows": ["TH-46.66"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.115"]
+        }
       },
       {
         "words": "A search result of this page shows \"Threads › {section}\": \"Snooze options\" has \"Threads › Snooze\", and \"Thread title instructions\" has \"Threads › Text generation\". SP-TH-6 is not in bears, and no line of the area has these two.",
         "source": "SP-TH-6",
         "verdict": "not-covered",
-        "rows": ["TH-46.73", "TH-46.91"]
+        "rows": ["TH-46.73", "TH-46.91"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.73", "TH-46.116"]
+        }
       },
       {
         "words": "A Project file with snooze options gets the problem \"This file cannot hold this setting. The key is ignored.\" The section hides with a Project selected, so the problem shows only in the banner, and the menus do not read the list of the file. Only the title instructions have a line (TH-46.93).",
         "source": "SP-TH-128",
         "verdict": "in-part",
-        "rows": ["TH-46.93"]
+        "rows": ["TH-46.93"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.117", "TH-46.118"]
+        }
       },
       {
         "words": "A file that stops to parse keeps its last good values: the editor and each snooze menu keep the list of the person, not the five defaults. TH-46.65 says \"the same lines as before\" from a page that opens after the fault, with no list of the person before it.",
         "source": "SP-FR-251",
         "verdict": "in-part",
-        "rows": ["TH-46.65"]
+        "rows": ["TH-46.65"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.119", "TH-46.120", "TH-46.121"]
+        }
       },
       {
         "words": "A bad list stays in the file (SP-FR-132, AS-407). No line reads the file after a bad list.",
         "source": "SP-FR-132",
         "verdict": "in-part",
-        "rows": ["TH-46.69"]
+        "rows": ["TH-46.69"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.122"]
+        }
       },
       {
         "words": "The warning text of the row starts with the path \"settings.jsonc\". TH-46.67, 46.70 to 46.72 and 46.109 check only the end of the text.",
         "source": "SP-FR-146",
         "verdict": "in-part",
-        "rows": ["TH-46.67", "TH-46.70", "TH-46.71", "TH-46.72", "TH-46.109"]
+        "rows": ["TH-46.67", "TH-46.70", "TH-46.71", "TH-46.72", "TH-46.109"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-46.67", "TH-46.70", "TH-46.71", "TH-46.72", "TH-46.109"]
+        }
       }
     ]
   },
@@ -164,31 +240,51 @@
         "words": "The Project scope in the Worktree view: the scope filters the folders and the shelves, a Project out of the scope has no heading, and a thread with no Project shows only with no scope. LP-29 is not in bears and no line of the area or of TH-39 has the scope in this view.",
         "source": "LP-29",
         "verdict": "not-covered",
-        "rows": ["TH-47.3", "TH-47.9"]
+        "rows": ["TH-47.3", "TH-47.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.39", "TH-47.40", "TH-47.41"]
+        }
       },
       {
         "words": "WR-48 is not in bears: the one-line row of a Run thread in a folder has a 12 px muted flash icon before the title (TH-14.18 has it for the Project view).",
         "source": "WR-48",
         "verdict": "not-covered",
-        "rows": ["TH-47.8", "TH-47.26"]
+        "rows": ["TH-47.8", "TH-47.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.42", "TH-47.43"]
+        }
       },
       {
         "words": "AS-404 is not in bears: the second line of a two-line row follows the lane \"Bottom\" of the layout, and the one-line row does not follow the layout.",
         "source": "AS-404",
         "verdict": "not-covered",
-        "rows": ["TH-47.26", "TH-47.27"]
+        "rows": ["TH-47.26", "TH-47.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.44", "TH-47.45"]
+        }
       },
       {
         "words": "LP-109 is not in bears: a folder that opens or closes and a change of view have no motion.",
         "source": "LP-109",
         "verdict": "not-covered",
-        "rows": ["TH-47.16"]
+        "rows": ["TH-47.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47.46", "TH-47.47"]
+        }
       },
       {
         "words": "AS-218 is not in bears: the module test of the three view entries, which the build of the third view completes.",
         "source": "AS-218",
         "verdict": "not-covered",
-        "rows": ["TH-47.2"]
+        "rows": ["TH-47.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TH-47", "AS-218"]
+        }
       }
     ]
   }

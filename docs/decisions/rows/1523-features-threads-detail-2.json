@@ -87,7 +87,8 @@
       "SS-30",
       "LP-29",
       "MA-620",
-      "LP-226"
+      "LP-226",
+      "LP-291"
     ]
   },
   {
@@ -164,7 +165,9 @@
       "SP-GE-38",
       "AS-416",
       "MA-619",
-      "AS-108"
+      "AS-108",
+      "AS-110",
+      "SP-PR-199"
     ]
   },
   {
@@ -182,6 +185,7 @@
     "files": [
       "apps/web/src/components/settings/SidebarRowLayoutRow.tsx",
       "packages/client-runtime/src/threadRowLayout.ts",
+      "packages/client-runtime/src/threadRowPreviewThreads.ts",
       "apps/web/src/components/settings/AppearanceSettingsPanel.tsx",
       "apps/web/src/components/settings/settingsSearch.ts",
       "apps/web/src/components/sidebar/sidebarRowLayout.ts",
@@ -290,7 +294,11 @@
       "LO-3",
       "LO-4",
       "MA-1144",
-      "SP-FR-112"
+      "SP-FR-112",
+      "SP-FR-117",
+      "SP-FR-251",
+      "WR-48",
+      "AS-423"
     ]
   },
   {
@@ -426,7 +434,9 @@
       "SP-AR-9",
       "GC-30",
       "MA-620",
-      "MA-1144"
+      "MA-1144",
+      "SP-AR-15",
+      "SP-WT-68"
     ]
   },
   {
@@ -553,7 +563,16 @@
       "LO-44",
       "MA-1144",
       "MA-627",
-      "SP-FR-60"
+      "SP-FR-60",
+      "SP-FR-108",
+      "SP-FR-208",
+      "AS-424",
+      "SP-FR-118",
+      "SP-FR-117",
+      "SP-TH-6",
+      "SP-FR-251",
+      "SP-TH-93",
+      "AS-210"
     ]
   },
   {
@@ -611,7 +630,12 @@
       "MA-619",
       "MA-629",
       "AS-418",
-      "SP-GE-18"
+      "SP-GE-18",
+      "LP-29",
+      "WR-48",
+      "AS-404",
+      "LP-109",
+      "AS-218"
     ]
   }
 ]
