@@ -26,11 +26,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"cogwork\" has the action \"Dev\" with the id `dev`, and a rule gives `script.dev.run` the key `Mod+Shift+R`. The group \"Project scripts\" has the row \"Run Script: Dev\" with the badge \"Project\".",
+    "words": "The Project \"cogwork\" has the action \"Dev\" with the id `dev`, and a rule gives `script.dev.run` the key `Mod+Shift+R`. The group \"Project scripts\" has the row \"Run Script: Dev\" with the badge \"Project\". The row has no badge \"Custom\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-KB-34", "SP-KB-24", "SP-Q504", "SP-KB-Q1", "SP-KB-219"]
+    "cites": ["SP-KB-34", "SP-KB-24", "SP-Q504", "SP-KB-Q1", "SP-KB-219", "SP-KB-33"]
   },
   {
     "id": "ST-03.44",
@@ -257,7 +257,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person records each of these keys on a row, one after the other: `A`, Space, the up arrow, F6, Enter, Tab, Home, End, Page Up, Page Down, and Command with Delete. The field shows `A`, `Space`, `ArrowUp`, `F6`, `Enter`, `Tab`, `Home`, `End`, `PageUp`, `PageDown` and `Mod+Delete`.",
+    "words": "For each key of this list, a person clicks the key button of the row \"Sidebar: Toggle\", presses the key, and then presses Escape to drop the draft: `A`, Space, the up arrow, F6, Enter, Tab, Home, End, Page Up, Page Down, and Command with Delete. Before Escape, the field shows `A`, `Space`, `ArrowUp`, `F6`, `Enter`, `Tab`, `Home`, `End`, `PageUp`, `PageDown` and `Mod+Delete`, one text for each key.",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",

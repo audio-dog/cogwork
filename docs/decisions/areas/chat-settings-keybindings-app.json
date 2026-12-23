@@ -84,6 +84,19 @@
       {
         "row": "SP-AB-14",
         "reason": "It is the button of the row \"Welcome page\", which PS-02 lists and makes."
+      },
+      {
+        "row": "KB-17",
+        "reason": "Not ST-03: it is the App command of SH-10, which lists it and makes the command."
+      },
+      {
+        "row": "SP-PR-209",
+        "reason": "Not ST-03: it is the shortcut field of the action editor, which PJ-08 makes. SP-KB-220 gives ST-03 the shared rule."
+      },
+      { "row": "SP-KB-Q5", "reason": "Not ST-03: it is the key of a menu item, and ST-24 lists it." },
+      {
+        "row": "AS-7118",
+        "reason": "Not ST-03: AS-3203 decides the same four commands and has the lower number, and ST-03 lists AS-3203."
       }
     ],
     "toOthers": [
@@ -92,7 +105,6 @@
       { "row": "KB-3", "feature": "DI-06" },
       { "row": "KB-6", "feature": "SH-03" },
       { "row": "KB-12", "feature": "SH-02" },
-      { "row": "KB-15", "feature": "GI-01" },
       { "row": "KB-17", "feature": "SH-10" },
       { "row": "KB-18", "feature": "TC-05" },
       { "row": "KB-33", "feature": "TC-05" },
@@ -174,8 +186,6 @@
       { "row": "SP-KB-222", "feature": "ST-31" },
       { "row": "SP-KB-224", "feature": "ST-04" },
       { "row": "SP-KB-232", "feature": "ST-04" },
-      { "row": "AS-3403", "feature": "ST-04" },
-      { "row": "AS-3404", "feature": "ST-04" },
       { "row": "SP-KB-Q1", "feature": "ST-04" },
       { "row": "SP-KB-334", "feature": "ST-05" },
       { "row": "SP-KB-336", "feature": "ST-05" },
@@ -198,7 +208,6 @@
       { "row": "AS-3405", "feature": "TE-01" },
       { "row": "AS-3405", "feature": "TH-29" },
       { "row": "WR-Q11", "feature": "AU-06" },
-      { "row": "AS-3404", "feature": "AU-06" },
       { "row": "SP-AB-15", "feature": "PS-02" },
       { "row": "SP-AB-26", "feature": "PS-02" },
       { "row": "SP-AB-28", "feature": "PS-02" },
@@ -215,7 +224,11 @@
       { "row": "AS-3401", "feature": "PS-07" },
       { "row": "SP-HA-224", "feature": "PS-14" },
       { "row": "SP-HA-226", "feature": "PS-14" },
-      { "row": "SP-HA-228", "feature": "PS-14" }
+      { "row": "SP-HA-228", "feature": "PS-14" },
+      { "row": "KB-15", "feature": "TH-01" },
+      { "row": "AS-3405", "feature": "TE-12" },
+      { "row": "AS-3420", "feature": "US-01" },
+      { "row": "AS-3419", "feature": "PS-07" }
     ]
   }
 ]

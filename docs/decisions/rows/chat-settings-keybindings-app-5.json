@@ -246,11 +246,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the menu \"Command\". The first items are \"Appearance: Cycle\", \"Chat: Find\" and \"Chat: New\", and the last item is \"Usage: Period: 90 days\".",
+    "words": "The person has no rule, and opens the menu \"Command\". The first items are \"Appearance: Cycle\", \"Chat: Find\" and \"Chat: New\", and the last item is \"Workflows: Toggle\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["SP-KB-103", "SP-KB-224"]
+    "cites": ["SP-KB-103", "SP-KB-224", "WR-Q11", "AS-3203"]
   },
   {
     "id": "ST-03.188",
@@ -345,7 +345,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and a person opens the menu \"Command\". The item \"Composer: Opposite Queue or Steer Action\" shows the key cap \"⇧ ⌘ ↵\".",
+    "words": "The Chat setting \"Send shortcut\" is \"⌘ + Enter always\", and a person opens the menu \"Command\". The item \"Composer: Opposite Queue or Steer Action\" shows the key cap \"⇧ ⌘ ↵\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
@@ -356,7 +356,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Chat setting \"Send shortcut\" is \"{mod} + Enter always\", and a person opens the page Keybindings. The row \"Composer: Opposite Queue or Steer Action\" shows the key caps \"⌘\" and \"↵\".",
+    "words": "The Chat setting \"Send shortcut\" is \"⌘ + Enter always\", and a person opens the page Keybindings. The row \"Composer: Opposite Queue or Steer Action\" shows the key caps \"⌘\" and \"↵\".",
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",

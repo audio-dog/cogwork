@@ -393,7 +393,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404"]
+    "cites": ["WR-Q11", "AS-3203"]
   },
   {
     "id": "ST-03.283",
@@ -404,7 +404,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404", "SP-KB-28"]
+    "cites": ["WR-Q11", "AS-3203", "SP-KB-28"]
   },
   {
     "id": "ST-03.284",
@@ -415,7 +415,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404"]
+    "cites": ["WR-Q11", "AS-3203"]
   },
   {
     "id": "ST-03.285",
@@ -426,7 +426,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404"]
+    "cites": ["WR-Q11", "AS-3203"]
   },
   {
     "id": "ST-03.286",
@@ -437,6 +437,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "ST-03",
-    "cites": ["WR-Q11", "AS-3404"]
+    "cites": ["WR-Q11", "AS-3203"]
   }
 ]
