@@ -81,22 +81,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Keybindings of Settings. The groups have no row \"Thread: Regenerate Title\", and the menu \"Command\" has it with no key cap.",
+    "words": "A person opens the page Keybindings of Settings. The groups have no row \"Thread: Regenerate Title\", and the menu \"Command\" of \"Add keybinding\" has it with no key cap.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-KB-111"]
+    "cites": ["SP-KB-111", "KB-31"]
   },
   {
     "id": "TH-12.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person saves a rule for \"Thread: Regenerate Title\" on the page Keybindings. Its group has a row with \"Custom\", and the menu of the row has only \"Remove\".",
+    "words": "A person saves a rule for \"Thread: Regenerate Title\" on the page Keybindings. The group \"Threads\" has a row for the command with \"Custom\", and the menu of the row has only \"Remove\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-KB-111"]
+    "cites": ["SP-KB-111", "KB-31"]
   },
   {
     "id": "TH-12.14",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-91"]
+    "cites": ["SP-TH-91", "LO-42"]
   },
   {
     "id": "TH-12.22",
@@ -195,7 +195,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-12",
-    "cites": ["SP-TH-92"]
+    "cites": ["SP-TH-92", "LO-43"]
   },
   {
     "id": "TH-12.23",

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "TH-10.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in a terminal of its terminal drawer. A person presses Cmd+Shift+P (Ctrl+Shift+P on Windows and Linux), and the card of the thread has no pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["KB-29"]
+  },
+  {
+    "id": "TH-10.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Thread: Pin\" with the key caps of `Mod+Shift+P`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-10",
+    "cites": ["KB-29"]
+  },
+  {
+    "id": "TH-11.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, the keyboard focus is in a terminal of its terminal drawer, and the footer row of the sidebar shows \"Settled,\" for a different thread. A person presses Cmd+Z (Ctrl+Z on Windows and Linux), and the settled thread has no card in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["KB-36"]
+  },
+  {
+    "id": "TH-11.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, the keyboard focus is in the composer, and the footer row of the sidebar shows \"Settled,\" for a different thread. A person presses Cmd+Z (Ctrl+Z on Windows and Linux), and the settled thread has no card in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["KB-36"]
+  },
+  {
+    "id": "TH-11.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Thread: Undo\" with the key caps of `Mod+Z`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-11",
+    "cites": ["KB-36"]
+  },
+  {
+    "id": "TH-12.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The row \"Text generation model\" has a model picker and an effort button, and no control for a different option of the model.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["LO-55"]
+  },
+  {
+    "id": "TH-12.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a card in the thread list. No item of the menu shows the ID of a feature or of a row, such as \"TH-12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-12",
+    "cites": ["MA-618"]
+  },
+  {
+    "id": "TH-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread in the \"Working\" shelf ended, and a Subagent works in its background. The Subagent asks for an approval, and the card of the thread is at the top of the active cards and the shelf does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["MA-1004"]
+  },
+  {
+    "id": "TH-13.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread in the \"Working\" shelf ended, and its background work continues. The agent marked that work as \"this needs the person\", and the card of the thread is in the open list and the shelf does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["MA-1004"]
+  },
+  {
+    "id": "TH-13.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that is not pinned, and it starts a command in the background with no mark. The turn ends while the command runs, and the card of the thread is in the open list and the \"Working\" shelf does not have it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["MA-1004", "HI-61"]
+  },
+  {
+    "id": "TH-13.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of the thread of a Run ended, and a Subagent works in its background. A person opens the shelf \"Working\", and the shelf has the card of the thread with \"Waiting\" and the time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["MA-532"]
+  },
+  {
+    "id": "TH-13.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of the thread of a Run ended, and a Subagent works in its background. A person clicks the filter \"Needs you\", and the list does not have the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-13",
+    "cites": ["MA-532"]
+  },
+  {
+    "id": "TH-15.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in a terminal of its terminal drawer. A person presses Cmd+Shift+S (Ctrl+Shift+S on Windows and Linux), and the card of the thread stays in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["KB-32"]
+  },
+  {
+    "id": "TH-15.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Threads\" has the row \"Thread: Settle\" with the key caps of `Mod+Shift+S`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["KB-32"]
+  },
+  {
+    "id": "TH-16.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person snoozed a thread for 1 hour. Its turn ended, and a Subagent works in its background. The Subagent asks for an approval, and the card of the thread is in the open list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-16",
+    "cites": ["MA-1004"]
+  },
+  {
+    "id": "TH-18.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a Project on the page Worktrees of Settings and turns \"Delete worktrees with deleted threads\" on. A person deletes a thread of that Project and a thread of a different Project, each the only thread of a worktree folder with no changes. Only the folder of the first thread is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-18",
+    "cites": ["SP-WT-28"]
+  }
+]

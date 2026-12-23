@@ -384,7 +384,17 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",
-    "cites": ["SP-TH-58", "SP-TH-60", "SP-TH-62", "SP-TH-63", "SP-TH-66", "SP-TH-115", "SP-TH-116"]
+    "cites": [
+      "SP-TH-58",
+      "SP-TH-60",
+      "SP-TH-62",
+      "SP-TH-63",
+      "SP-TH-66",
+      "SP-TH-115",
+      "SP-TH-116",
+      "LO-45",
+      "LO-46"
+    ]
   },
   {
     "id": "TH-19.15",

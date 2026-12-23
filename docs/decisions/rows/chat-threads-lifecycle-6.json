@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-17",
-    "cites": ["SP-AR-3", "SP-AR-25", "SP-AR-31"]
+    "cites": ["SP-AR-3", "SP-AR-25", "SP-AR-31", "LO-6"]
   },
   {
     "id": "TH-17.9",
@@ -85,7 +85,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-17",
-    "cites": ["SP-AR-4", "SP-AR-5", "SP-AR-29", "SP-AR-38"]
+    "cites": ["SP-AR-4", "SP-AR-5", "SP-AR-29", "SP-AR-38", "LO-5"]
   },
   {
     "id": "TH-17.11",
