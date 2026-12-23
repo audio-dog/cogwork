@@ -59,7 +59,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"cogwork\" has the team \"Engineering\", and the menu of its select is open. A person clicks \"Engineering (ENG)\". The check goes, and the button shows \"Not bound\".",
+    "words": "The Project \"cogwork\" has the team \"Engineering\", and the menu of its select is open. A person clicks \"Engineering (ENG)\". The check goes, the menu stays open, and the button shows \"Not bound\".",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-04",
@@ -261,7 +261,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The details of the row \"Linear\" are closed. A person types \"linear\" into the search field of Settings and opens the result \"Issue trackers\". The page scrolls to the heading \"Issue trackers\", and the details of the row \"Linear\" stay closed.",
+    "words": "The details of the row \"Linear\" are closed. A person types \"bind\" into the search field of Settings and opens the result \"Issue trackers\". The page scrolls to the heading \"Issue trackers\", and the details of the row \"Linear\" stay closed.",
     "sources": [],
     "proof": "scenario",
     "feature": "IS-04",
@@ -311,7 +311,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-06",
-    "cites": ["TO-10"]
+    "cites": ["TO-10", "AS-4907"]
   },
   {
     "id": "IS-06.4",
@@ -322,7 +322,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "IS-06",
-    "cites": ["FS-R2"]
+    "cites": ["FS-R2", "AS-4907"]
   },
   {
     "id": "IS-06.5",

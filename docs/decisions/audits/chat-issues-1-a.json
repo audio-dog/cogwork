@@ -11,19 +11,31 @@
         "words": "AS-5101: \"A disconnect of Linear does not change the tracker of a Project that has a team.\" No line has it. Start: a Project with a GitHub Repository and a Linear team, then a disconnect; the agent calls `work-items` with `#7` and gets a Tool failure, not the GitHub issue #7.",
         "source": "AS-5101",
         "verdict": "not-covered",
-        "rows": ["IS-03a.6", "IS-03a.7"]
+        "rows": ["IS-03a.6", "IS-03a.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-03a.9"]
+        }
       },
       {
         "words": "AS-5101: GitHub is the tracker only with \"a Repository on GitHub that is not ignored\". IS-03a.3 ignores one of two Repositories. No line has a Project whose only GitHub Repository is ignored: it has no tracker.",
         "source": "AS-5101",
         "verdict": "in-part",
-        "rows": ["IS-03a.8"]
+        "rows": ["IS-03a.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-03a.10"]
+        }
       },
       {
         "words": "Prose of docs/spec/chat/issues.md, \"GitHub Issues\": \"A Project with a Repository on GitHub gets its Work items from the issues of that Repository.\" It states a behaviour, and it is false for a Project with a Linear team (PM-22, AS-5101). Remove the sentence or give only what the part is for.",
         "source": "PM-22",
         "verdict": "wrong",
-        "rows": ["IS-03a.6"]
+        "rows": ["IS-03a.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PM-22", "AS-5101"]
+        }
       }
     ]
   },
@@ -39,25 +51,41 @@
         "words": "AS-7304 (the input of the Tool `projects`, in AU-14) gives `change` the fields name, icon, pinned, archived, externalFolders and folder, and says that a setting changes with `settings`. AS-5105 and IS-04.45 say that `change` also sets the Linear teams, and SP-SC-58 says that the teams are not a setting. A builder of AS-7304 gives no field for the teams. Correct one assumption (add the teams field to AS-7304, or refer to AS-5105) and list it in IS-04.",
         "source": "AS-5105",
         "verdict": "wrong",
-        "rows": ["IS-04.45", "AS-7304", "AS-5105"]
+        "rows": ["IS-04.45", "AS-7304", "AS-5105"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in AS-7304, of the area app-control. SP-SC-58 makes the teams a record of the Project and not a setting, so AS-5105 and IS-04.45 stay: the Tool `projects` sets the teams. AS-5105 has the lower number. The correction of AS-7304 is in the list for other areas."
+        }
       },
       {
         "words": "SP-SC-123: a typed Linear key is also kept (or saved) when the level or the page changes before the field loses the cursor. IS-04.22 has only Escape, which closes Settings. No line selects a Project in the scope sentence, or goes to a different page, with the cursor still in the field.",
         "source": "SP-SC-123",
         "verdict": "in-part",
-        "rows": ["IS-04.22"]
+        "rows": ["IS-04.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-04.52", "IS-04.53"]
+        }
       },
       {
         "words": "SP-SC-43: the settings search entry \"Issue trackers\" has the hidden words \"linear issues tracker team api key connect bind project\". IS-04.50 types only \"linear\", the row label, so it passes with no hidden words. A word such as \"bind\" or \"api key\" is the case. A picture does not show it.",
         "source": "SP-SC-43",
         "verdict": "in-part",
-        "rows": ["IS-04.50"]
+        "rows": ["IS-04.50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-04.50"]
+        }
       },
       {
         "words": "SP-SC-58: a click that removes a team also keeps the menu open. IS-04.31 states it for an add. IS-04.32 (the remove) does not state that the menu stays open.",
         "source": "SP-SC-58",
         "verdict": "in-part",
-        "rows": ["IS-04.32"]
+        "rows": ["IS-04.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-04.32"]
+        }
       }
     ]
   },
@@ -73,25 +101,41 @@
         "words": "AS-6502 (the text that Cogwork gives each chat thread, CD-03) is not in `bears`. IS-06 lists `packages/provider-core/src/server/runtimeInstructions.ts`, where t3code says \"call link_issue for each issue you take on or file\". AS-6502 says only \"thread-link links a Work item or a pull request to a thread\". A builder of IS-06 who reads the file, and not the row, adds the t3code instruction. List AS-6502 in IS-06, or decide that the text tells the agent when to link.",
         "source": "AS-6502",
         "verdict": "not-covered",
-        "rows": ["IS-06"]
+        "rows": ["IS-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-6502"]
+        }
       },
       {
         "words": "AS-5108: the dialog \"Link issue\" has \"Cancel\". No line names the button or says that it closes the dialog with no link.",
         "source": "AS-5108",
         "verdict": "not-covered",
-        "rows": ["IS-06.6", "IS-06.7"]
+        "rows": ["IS-06.6", "IS-06.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-06.19"]
+        }
       },
       {
         "words": "AS-5110: a click on the row opens the page of the item \"on GitHub or Linear\". IS-06.18 has only GitHub. No line clicks the row of a Linear issue.",
         "source": "AS-5110",
         "verdict": "in-part",
-        "rows": ["IS-06.18"]
+        "rows": ["IS-06.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-06.20"]
+        }
       },
       {
         "words": "AS-5108: the command palette has \"Link issue to thread\" while a thread is open. No line says that the palette does not have it with no open thread (the home screen).",
         "source": "AS-5108",
         "verdict": "in-part",
-        "rows": ["IS-06.11"]
+        "rows": ["IS-06.11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-06.21"]
+        }
       }
     ]
   },
@@ -107,49 +151,81 @@
         "words": "AS-6504 (in MS-04, not in IS-07 `bears`) says that `work-items` \"cannot destroy, and does not reach an outside system\". Start over (DL-06) closes pull requests on GitHub and deletes local and remote branches, threads and a folder. TO-23 says that each Tool says this truly. A builder who follows AS-6504 marks the Tool false, and Codex then does not treat Start over as destructive. Correct AS-6504 for `work-items`, or record that the false value is the choice, and list it in IS-07.",
         "source": "TO-23",
         "verdict": "wrong",
-        "rows": ["AS-6504", "IS-07.22"]
+        "rows": ["AS-6504", "IS-07.22"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in AS-6504, of the area mcp-project-skills. TO-23, which IS-07 lists, says that each Tool says truly if it can destroy and if it reaches an outside system, and by DL-06 Start over does the two. IS-07 does not list AS-6504, so its ticket has only the correct row. The correction of AS-6504 is in the list for other areas."
+        }
       },
       {
         "words": "NW-08 (proof scenario): with `work-items` the agent gets one sentence for each Workflow, the Runs, and the Parks. The lines give the state, the holder of the Claim and the threads. No line says that the result has the Runs of the item (an ended Run with its end, a Park). AS-5111 also names \"its Runs\".",
         "source": "NW-08",
         "verdict": "not-covered",
-        "rows": ["IS-07.1", "IS-07.3", "IS-07.4"]
+        "rows": ["IS-07.1", "IS-07.3", "IS-07.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.28", "IS-07.4"]
+        }
       },
       {
         "words": "AS-7119 is not in `bears`. The dialog preview of Start over shows \"Commits not pushed\" for each Repository. The preview of the Tool (IS-07.11) names the pull request, the branches, the folder and the thread, and not the commits that are not pushed. Start over deletes them, and DL-06 says that the preview names each thing.",
         "source": "DL-06",
         "verdict": "not-covered",
-        "rows": ["IS-07.11", "AS-7119", "AS-5112"]
+        "rows": ["IS-07.11", "AS-7119", "AS-5112"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.29", "AS-5112", "AS-7119"]
+        }
       },
       {
         "words": "DL-06: Start over stops each active Run after a preview that names each thing. IS-07.11 previews an ended Run. No line says that the preview of the Tool names a Run that works, with its thread.",
         "source": "DL-06",
         "verdict": "in-part",
-        "rows": ["IS-07.11", "IS-07.18"]
+        "rows": ["IS-07.11", "IS-07.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.30", "AS-5112"]
+        }
       },
       {
         "words": "IS-07.9 says that a read in plan mode shows no approval request, with no Harness named. It cites AM-04, which says that Claude Code in plan mode sends a request for each Cogwork Tool with `readOnlyHint: false`, and `work-items` has that value (AS-6504). The line is true only by MA-Q3 (the adapter accepts it), which is not in `bears` and not cited. A line of a different feature, TL-10.6, expects the request for `tell-person`, and PL-01.8 and MS-04.24 expect none. Cite MA-Q3 and name Claude Code.",
         "source": "MA-Q3",
         "verdict": "in-part",
-        "rows": ["IS-07.9", "TL-10.6", "PL-01.8"]
+        "rows": ["IS-07.9", "TL-10.6", "PL-01.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.9", "MA-Q3"]
+        }
       },
       {
         "words": "IS-07.3 states the reason \"Retry at 14:05\". No cited row has it (NW-08, NW-01, WM-55, MA-524). WM-43 gives it, and WM-43 is not in `bears`.",
         "source": "WM-43",
         "verdict": "wrong",
-        "rows": ["IS-07.3"]
+        "rows": ["IS-07.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.3", "WM-43"]
+        }
       },
       {
         "words": "IS-07.8 states that a call with no Work item lists the items that wait, run or need the person. It cites only TO-11, which does not say this; AS-5111 does and is not cited. The line also has no item that waits in the queue, so a list with no queued items passes.",
         "source": "AS-5111",
         "verdict": "in-part",
-        "rows": ["IS-07.8"]
+        "rows": ["IS-07.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.8", "AS-5111"]
+        }
       },
       {
         "words": "AS-5112: a second call with no preview gives \"a Tool failure with a new preview\". IS-07.24 states the failure and not the new preview.",
         "source": "AS-5112",
         "verdict": "in-part",
-        "rows": ["IS-07.24"]
+        "rows": ["IS-07.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["IS-07.24"]
+        }
       }
     ]
   }
