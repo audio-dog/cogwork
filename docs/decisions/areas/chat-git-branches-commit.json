@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "worktree commands, Repositories of a thread, branch switches and the commit dialog",
     "features": ["GI-10", "GI-11", "GI-12", "GI-13", "GI-14", "GI-15", "GI-16", "GI-17", "GI-18"],
-    "rows": [],
+    "rows": ["SP-Q221"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 4701,
@@ -16,14 +16,6 @@
       "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100"
     ],
     "notHere": [
-      {
-        "row": "SP-PR-153",
-        "reason": "It is a control of the prototype only (\"Not part of the product\"): the row that it shows is SP-PR-170, which GI-10 lists."
-      },
-      {
-        "row": "SP-PR-154",
-        "reason": "It is a control of the prototype only (\"Not part of the product\"): the prompt that it opens is SP-PR-173, which GI-10 lists."
-      },
       {
         "row": "SP-PR-263",
         "reason": "Not GI-10: PJ-09 has it, and its line PJ-09.29 states that the page has no section \"Worktree layout\". PF-01 and SP-PR-152 in GI-10 give the same rule."
@@ -70,10 +62,8 @@
       { "row": "PF-11", "feature": "GI-23" },
       { "row": "PF-11", "feature": "TH-18" },
       { "row": "SP-PR-158", "feature": "GI-09" },
-      { "row": "SP-PR-158", "feature": "TH-18" },
       { "row": "SP-PR-157", "feature": "GI-23" },
       { "row": "PF-14", "feature": "GI-01" },
-      { "row": "SP-PR-222", "feature": "GI-01" },
       { "row": "PF-15", "feature": "AU-06" },
       { "row": "SP-PR-270", "feature": "AU-06" },
       { "row": "PF-13", "feature": "GI-07" },
@@ -87,7 +77,6 @@
       { "row": "SP-Q511", "feature": "ST-32" },
       { "row": "SP-Q511", "feature": "TL-5" },
       { "row": "SP-WT-57", "feature": "GI-08" },
-      { "row": "SP-WT-94", "feature": "GI-02" },
       { "row": "SP-WT-94", "feature": "AU-05" },
       { "row": "GC-22", "feature": "AU-05" },
       { "row": "PM-33", "feature": "GI-02" },

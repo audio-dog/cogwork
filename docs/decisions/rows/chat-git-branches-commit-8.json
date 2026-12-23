@@ -116,5 +116,38 @@
     "proof": "scenario",
     "feature": "GI-18",
     "cites": ["GC-60"]
+  },
+  {
+    "id": "GI-11.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is a Repository, and it also holds the Repository `web`. A thread works in the worktree folder that \"Worktree\" of the dialog \"Checkout pull request\" made. A person clicks \"Other repositories...\" in the details card. The menu shows \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-11",
+    "cites": ["AS-5004"]
+  },
+  {
+    "id": "GI-17.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder is a Repository, and it also holds the Repository `web`. The dialog \"Checkout pull request\" shows pull request 42 of the Repository of the Project folder. A person clicks \"Local\". The Project folder is on the head branch of the pull request, and `web` stays on its branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-17",
+    "cites": ["AS-5004", "MA-905"]
+  },
+  {
+    "id": "GI-10.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file declares a create command. A person opens the page Projects of Settings and selects the Project. The section \"Worktree layout\" has no button \"Prototype: show the load error\" and no button \"Prototype: show the prompt\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-10",
+    "cites": ["SP-PR-153", "SP-PR-154"]
   }
 ]

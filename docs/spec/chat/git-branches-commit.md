@@ -81,3 +81,11 @@ its lines come from the UI of t3code (CD-04).
 
 <!-- decisions:features GI-18 -->
 <!-- decisions:end -->
+
+## A question that has no subject now
+
+This row is a question about a form of the worktree commands that the maintainer did not choose. It
+builds nothing.
+
+<!-- decisions:rows SP-Q221 -->
+<!-- decisions:end -->
