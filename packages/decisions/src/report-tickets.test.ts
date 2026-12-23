@@ -41,6 +41,18 @@ describe("the cover of the tickets", () => {
     expect(subjectsOf(withDrafts("Serves: TH-27, AU-03, JO-01\n"), "ticket")).toEqual([]);
   });
 
+  it("shows a ticket with `Screen: none` that serves a row of words, by name or through its feature", () => {
+    const screenFindings = (body: string) =>
+      reportTickets(withDrafts(body)).flatMap(({ group, message }) =>
+        group === "ticket-screen" ? [message] : [],
+      );
+
+    expect(screenFindings("Screen: none\n\nServes: LP-45\n")).toHaveLength(1);
+    expect(screenFindings("Screen: none\n\nServes: TH-27\n")[0]).toContain("it serves LP-45");
+    expect(screenFindings("Screen: none\n\nServes: TH-27.1, CM-12\n")).toEqual([]);
+    expect(screenFindings("Serves: TH-27\n")).toEqual([]);
+  });
+
   it("asks no ticket for a row with no proof that only a Later feature lists", () => {
     const laterOnly = completeEvidence(
       rowsWith(
