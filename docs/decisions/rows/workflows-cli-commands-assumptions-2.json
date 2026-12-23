@@ -1,0 +1,68 @@
+[
+  {
+    "id": "AS-7212",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-140 and RD-151 keep commands that have the flag `--workspace`, RD-107 keeps `--performance-workspace` of `cogwork daemon`, and the rows say that each one names a Project. PM-39 replaces the term Workspace. The spec assumes the names `--project` and `--performance-project`, and the names with \"workspace\" go. In `cogwork start-over` and `cogwork watch`, the Work item is the flag `--item <reference>`, together with `--project`, as in `cogwork runs start`. The other choice: the flags keep the word \"workspace\", and the Work item stays an argument with no flag.",
+    "reason": "PM-39 changes the CLI group `workspace` to `project`, and two words for one thing in one CLI are not clear. A number such as #13 names a Work item only together with its Project.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7213",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "AS-7301 gives the result of the action `start` of the Tool `runs`, WM-70 gives the CLI the same command, and no row gives its output. The spec assumes that `cogwork runs start` prints the ID of the Run when the Run starts at once. When the Work item waits, it prints \"Waits in the queue: {reason}\" and ends with exit code 0, and the Run starts later. The reasons are the texts of AS-7010. For a Workflow that sends a message, it prints the ID of the thread. For an item of a kind that no Trigger of the Workflow has, it prints the text of the dialog of AS-7009 and ends with exit code 1. The other choice: the command waits until the Run starts.",
+    "reason": "A wait is a normal state and not a failure (NW-06), so the exit code is 0. A script then knows from the output that no Run exists yet.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7214",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "AS-7119 gives the words of the dialog of Start over, RD-140 says that the preview of the CLI names each Repository and the threads, and no row gives the words of the CLI. The spec assumes that `cogwork start-over` prints the title and the labels of that dialog, each label on its own line with its value after a colon. Below the title it also prints \"Active Run\" with the ID of each Run that works. Then it asks \"Start over?\" After yes, it prints \"Started over {item}. Its Triggers admit it again on the next poll.\" After no, it prints \"Start over cancelled.\" The other choice: the one sentence of `main`, with each Repository in it.",
+    "reason": "DL-06 asks for a preview that names each thing. The two texts after the answer are those of `main` (`start-over-command.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7215",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "GC-13 says that a Repository without the base branch of the thread starts from its default branch. `cogwork thread start --worktree <base-ref>` names a base on purpose. The spec assumes that the command fails and makes no thread when the Project folder is a Repository and the name is not a branch, a tag or a commit in it. When the Project folder is not a Repository and holds Repositories, GC-13 applies: each Repository without the branch starts from its default branch. The other choice: the command uses the default branch in the two cases.",
+    "reason": "t3code does this (`ThreadLaunchService.ts`, `checkWorktreeBase`). A wrong name in a script then gives an error, and not work on a different branch.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7216",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "`thread show` of t3code marks each message \"[user]\", \"[assistant]\" or \"[system]\". CM-11 gives a message three senders, and AS-5706 gives a fourth one, Cogwork. No row gives the marks of the CLI. The spec assumes: \"[user]\" for a message of a person, \"[assistant]\" for a reply of the agent of the thread, \"[trigger]\" for a message of a Trigger, \"[agent]\" for a message of the agent of a different thread, and \"[system]\" for a message of Cogwork. The other choice: the three marks of t3code, with \"[user]\" for a message of an agent and \"[system]\" for a message of a Trigger.",
+    "reason": "The sender is a fact of each message (CM-11), and a script that reads the output needs it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-7217",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-113 keeps `cogwork harness list`, and RD-507 says that the enablement comes from a setting and that the state is that of each Harness account. No row gives the output. The spec assumes one line for each account, with a tab between its three parts: the ID of the account, \"enabled\" or \"disabled\", and the first words of its state on the page Harnesses: \"Authenticated\", \"Signed out\", \"Not installed\" or \"Needs attention\". The other choice: the names of the states in the code of `main`, for example \"NotSignedIn\".",
+    "reason": "The form of the line is that of `main`, and a person sees the same words in the window and in the CLI. An account that is off keeps its state, because the second part says that it is off.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

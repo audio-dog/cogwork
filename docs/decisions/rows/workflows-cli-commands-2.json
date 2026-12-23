@@ -26,11 +26,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\". A person runs `cogwork runs start \"Morning summary\"`. The timeline of \"Fix the layout\" shows the message, and the thread list has no new thread.",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\". A person runs `cogwork runs start \"Morning summary\"`. The command prints the ID of the thread, the timeline of \"Fix the layout\" shows the message, and the thread list has no new thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["WM-35", "WM-04"]
+    "cites": ["WM-35", "WM-04", "AS-7213"]
   },
   {
     "id": "AU-08.32",
@@ -129,11 +129,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run ended as failed, because it reached its time limit. A person runs `cogwork runs show <run>`. The command prints \"Failed\" and the time limit as the cause.",
+    "words": "A Run ended as failed, because it reached its time limit. A person runs `cogwork runs show <run>`. The command prints \"Failed\" and the cause \"the time limit of 2 hours\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["WM-41", "AS-7204", "WM-70"]
+    "cites": ["WM-41", "AS-7204", "WM-70", "AS-7011"]
   },
   {
     "id": "AU-08.41",
@@ -206,11 +206,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The issue #13 has a Run that works. A person runs `cogwork watch` with the Work item of #13. The command prints the reply text of the thread of that Run.",
+    "words": "The issue #13 has a Run that works. A person runs `cogwork watch --project <project> --item \"#13\"`. The command prints the reply text of the thread of that Run.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["RD-513", "RD-147"]
+    "cites": ["RD-513", "RD-147", "AS-7212"]
   },
   {
     "id": "AU-08.48",
@@ -228,44 +228,44 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The issue #13 has an active Run, and its branch has an open pull request #21 in `acme/example`. A person runs `cogwork start-over --project <project> --item \"#13\"`. The command prints a preview and a question. The preview names the active Run, the pull request #21 in `acme/example`, the local and the remote branch, the worktree folder, and each thread of the Runs that goes.",
+    "words": "The issue #13 of `acme/example` has an active Run, and its branch has an open pull request #21. A person runs `cogwork start-over --project <project> --item \"#13\"`. The command prints \"Start over #13?\", \"Active Run\" with the ID of the Run, \"Branch\", \"Commits not pushed\" and \"Pull request\" with #21 for `acme/example`, \"Worktree folder\" with its path, \"Runs\" with their number, and \"Threads that go\" with the title of each thread. Then it asks \"Start over?\"",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["DL-06", "RD-140", "AS-7201"]
+    "cites": ["DL-06", "RD-140", "AS-7119", "AS-7212", "AS-7214"]
   },
   {
     "id": "AU-08.50",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Runs of a Work item have a branch and a pull request in two Repositories. A person runs `cogwork start-over` for the item. The preview names the pull request and the branch in each of the two Repositories.",
+    "words": "The Runs of a Work item have a branch and a pull request in two Repositories. A person runs `cogwork start-over` for the item. The preview shows \"Branch\", \"Commits not pushed\" and \"Pull request\" for each of the two Repositories.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["DL-06", "RD-140", "GC-74"]
+    "cites": ["DL-06", "RD-140", "GC-74", "AS-7214"]
   },
   {
     "id": "AU-08.51",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A chat thread works in the worktree folder of the Work item. A person runs `cogwork start-over` for the item. The preview names the chat thread as a thread that stays.",
+    "words": "A chat thread works in the worktree folder of the Work item. A person runs `cogwork start-over` for the item. The preview shows \"Threads that stay\" with the title of the chat thread.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["MA-517", "DL-06"]
+    "cites": ["MA-517", "DL-06", "AS-7214"]
   },
   {
     "id": "AU-08.52",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The preview of `cogwork start-over` shows. A person answers no. The command prints \"Start over cancelled.\", the pull request is open, and the worktree folder is on the disk.",
+    "words": "The preview of `cogwork start-over` shows, and the command asks \"Start over?\" A person answers no. The command prints \"Start over cancelled.\", the pull request is open, and the worktree folder is on the disk.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["DL-06"]
+    "cites": ["DL-06", "AS-7214"]
   },
   {
     "id": "AU-08.53",
@@ -331,6 +331,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-08",
-    "cites": ["DL-06", "RD-140"]
+    "cites": ["DL-06", "RD-140", "AS-7212"]
   }
 ]

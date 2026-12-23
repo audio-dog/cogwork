@@ -4,7 +4,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Settings file of the machine has the value 7 for the daily budget of Runs. A person runs `cogwork status`. The line of the scheduler shows a budget of 0 of 7.",
+    "words": "The Settings file of the machine has the value 7 for the daily budget of Runs. A person runs `cogwork status`. The line of the scheduler has \"budget 0/7\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",
@@ -37,11 +37,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "Claude has two Harness accounts, and one is not signed in. A person runs `cogwork harness list`. The command prints one line for each Harness account with its state, and `cogwork harness --help` lists no `enable` and no `disable`.",
+    "words": "Claude has the accounts `claude`, which is signed in, and `claude-work`, which is on and is not signed in. A person runs `cogwork harness list`. The line of `claude` has \"enabled\" and \"Authenticated\", and the line of `claude-work` has \"enabled\" and \"Signed out\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",
-    "cites": ["RD-113", "RD-507"]
+    "cites": ["RD-113", "RD-507", "AS-7217"]
   },
   {
     "id": "AU-13.14",
@@ -86,11 +86,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A thread has a worktree folder that Cogwork made. A person runs `cogwork project add` with that folder. The command ends with exit code 1, and the Projects menu has no new Project.",
+    "words": "A thread has a worktree folder that Cogwork made. A person runs `cogwork project add` with that folder. The command ends with exit code 1 and prints \"This folder is a worktree folder that Cogwork made. Add the Project folder instead.\", and the Projects menu has no new Project.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",
-    "cites": ["PM-05"]
+    "cites": ["PM-05", "AS-3703"]
   },
   {
     "id": "AU-13.18",
@@ -296,7 +296,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person moved the folder of the Project \"docs\" to `~/work/docs`, and the app shows the problem of the missing folder. A person runs `cogwork project re-bind <project> ~/work/docs`. The app does not show the problem, the threads of the Project stay, and `cogwork status` shows the same ID with the new folder.",
+    "words": "A person moved the folder of the Project \"docs\" to `~/work/docs`, and the row \"Project folder\" on the page Projects of Settings shows the badge \"Missing\". A person runs `cogwork project re-bind <project> ~/work/docs`. The row shows the new folder and no badge \"Missing\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",
@@ -322,6 +322,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-13",
-    "cites": ["RD-151", "PM-39"]
+    "cites": ["RD-151", "PM-39", "AS-7212"]
   }
 ]
