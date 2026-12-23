@@ -484,7 +484,8 @@
       "MA-618",
       "MA-433",
       "LP-31",
-      "AS-223"
+      "AS-223",
+      "RD-1102"
     ]
   },
   {
@@ -507,7 +508,8 @@
       "packages/client-runtime/src/state/threadUndo.ts",
       "apps/web/src/components/AppSidebarLayout.tsx",
       "apps/web/src/lib/discardComposerDraft.ts",
-      "apps/web/src/components/sidebar/SidebarDraftBlock.tsx"
+      "apps/web/src/components/sidebar/SidebarDraftBlock.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx"
     ],
     "bears": [
       "LP-91",
@@ -522,7 +524,8 @@
       "SP-KB-224",
       "AS-219",
       "KB-36",
-      "MA-620"
+      "MA-620",
+      "AS-4205"
     ]
   },
   {
@@ -622,7 +625,10 @@
       "SP-MP-64",
       "LO-30",
       "SP-FR-62",
-      "AS-227"
+      "AS-227",
+      "RD-2114",
+      "RD-2117",
+      "MA-328"
     ]
   }
 ]
