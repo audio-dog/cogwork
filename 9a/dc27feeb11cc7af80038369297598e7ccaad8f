@@ -1,0 +1,51 @@
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_d8abcf7d114c8d 319-320
+  s_c8d82926218d7d::t_e570671c5d7da5 20-21
+  s_c8d82926218d7d::t_97c6f1a1cb25c7 239
+  s_c8d82926218d7d::t_506264883c11f2 13,321-337,350
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_b4c1dd0caf22c3 103-104
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_506264883c11f2 234
+packages/decisions/src/row-index.ts
+  s_c8d82926218d7d::t_97c6f1a1cb25c7 31-36,46
+packages/decisions/build-a-ticket.md
+  s_c8d82926218d7d::t_b4c1dd0caf22c3 36-38,48-53
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_a11ca353cbb6f5 14,173-183,187-217
+  s_c8d82926218d7d::t_d8abcf7d114c8d 184-186
+  s_c8d82926218d7d::t_aab460845ad764 218
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_dc61e141b034a6 182-189,191
+  s_c8d82926218d7d::t_482e0fde57cfca 86-108,111-114,120,129-131,136-138,140-142,151-153,155-180,190,192-216,218,223-236,240
+  s_c8d82926218d7d::t_e570671c5d7da5 3-4,266,288-289,291
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_506264883c11f2 9
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_97c6f1a1cb25c7 74-80
+packages/decisions/src/report-fixtures.ts
+  s_c8d82926218d7d::t_d8abcf7d114c8d 152-153
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_b4c1dd0caf22c3 23-41,84,91-93,100,102
+packages/decisions/src/report-tickets.test.ts
+  s_c8d82926218d7d::t_d9f81573964411 1-84
+  s_c8d82926218d7d::t_ce36815d6d45f1 85-90
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_e5cf3cbb86b9f5 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9adc27feeb11cc7af80038369297598e7ccaad8f",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
