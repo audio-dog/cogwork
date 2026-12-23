@@ -98,7 +98,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-14",
-    "cites": ["SP-HA-41", "SP-HA-42", "SP-HA-43"]
+    "cites": ["SP-HA-41", "SP-HA-42", "SP-HA-43", "SP-HA-44"]
   },
   {
     "id": "PS-14.11",
