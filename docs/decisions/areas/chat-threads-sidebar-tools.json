@@ -107,6 +107,22 @@
       {
         "row": "LP-G8",
         "reason": "One tooltip provider at the root of the app: a change of the frame that no feature of the area makes."
+      },
+      {
+        "row": "MA-617",
+        "reason": "The numbers of the scheduler, which the sidebar does not show (TH-08). No feature of the area shows a number of the scheduler."
+      },
+      {
+        "row": "MA-618",
+        "reason": "A rule for each text of the app: no feature ID in a menu item. The prototype had the IDs in the menu of a thread row (TH-12)."
+      },
+      {
+        "row": "AS-309",
+        "reason": "Not TH-31: the row is about the hover card of a thread row (TH-23), and it names TH-31 only as the reason for one part."
+      },
+      {
+        "row": "SP-CH-8",
+        "reason": "Not TH-36: the row is the description of \"Follow-up behavior\", for a message to a thread that works. TH-36 is for an idle thread."
       }
     ],
     "toOthers": [
@@ -175,8 +191,18 @@
       { "row": "SP-AP-195", "feature": "ST-09" },
       { "row": "SP-AP-195", "feature": "ST-11" },
       { "row": "SP-AP-195", "feature": "ST-26" },
-      { "row": "SP-FR-112", "feature": "SET-10" },
-      { "row": "SP-FR-112", "feature": "SET-19" }
+      { "row": "SP-FR-112", "feature": "PJ-10" },
+      { "row": "LO-44", "feature": "PJ-10" },
+      { "row": "MA-617", "feature": "TH-08" },
+      { "row": "MA-618", "feature": "TH-12" },
+      { "row": "MA-619", "feature": "TH-08" },
+      { "row": "MA-619", "feature": "TH-23" },
+      { "row": "MA-629", "feature": "TH-23" },
+      { "row": "MA-629", "feature": "TH-14" },
+      { "row": "MA-1004", "feature": "TH-15" },
+      { "row": "MA-1004", "feature": "TH-17" },
+      { "row": "MA-424", "feature": "SA-01" },
+      { "row": "LP-128", "feature": "TH-01" }
     ]
   }
 ]

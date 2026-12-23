@@ -322,7 +322,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-191", "LP-169", "LP-163"]
+    "cites": ["SP-AP-191", "LP-169", "LP-163", "LO-3", "LO-4"]
   },
   {
     "id": "TH-40.20",

@@ -43,7 +43,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-36",
-    "cites": []
+    "cites": ["KB-45"]
   },
   {
     "id": "TH-36.2",
@@ -82,7 +82,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-36",
-    "cites": []
+    "cites": ["KB-45"]
   },
   {
     "id": "TH-36.5",
@@ -161,7 +161,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-36",
-    "cites": ["SP-KB-217"]
+    "cites": ["SP-KB-217", "KB-45"]
   },
   {
     "id": "TH-38.1",

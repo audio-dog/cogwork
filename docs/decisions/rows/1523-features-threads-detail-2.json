@@ -21,7 +21,7 @@
       "packages/shared/src/keybindings.ts",
       "apps/web/src/components/settings/KeybindingsSettings.logic.ts"
     ],
-    "bears": ["LP-16", "WR-Q11", "SP-KB-217", "SP-CH-3", "LP-D3"]
+    "bears": ["LP-16", "WR-Q11", "SP-KB-217", "SP-CH-3", "LP-D3", "KB-45"]
   },
   {
     "id": "TH-37",
@@ -85,7 +85,8 @@
       "LP-G2",
       "WR-G2",
       "SS-30",
-      "LP-29"
+      "LP-29",
+      "MA-620"
     ]
   },
   {
@@ -160,7 +161,8 @@
       "SP-GE-18",
       "RD-928",
       "SP-GE-38",
-      "AS-416"
+      "AS-416",
+      "MA-619"
     ]
   },
   {
@@ -280,7 +282,12 @@
       "SP-Q15",
       "SP-Q100",
       "AS-414",
-      "SP-AP-195"
+      "SP-AP-195",
+      "MA-619",
+      "MA-620",
+      "LO-3",
+      "LO-4",
+      "MA-1144"
     ]
   },
   {
@@ -324,7 +331,8 @@
       "apps/web/src/lib/sideChatPane.ts",
       "apps/web/src/components/ChatView.tsx",
       "apps/web/src/components/chat/MessagesTimeline.tsx",
-      "apps/web/src/components/chat/TimelineSystemDivider.tsx"
+      "apps/web/src/components/chat/TimelineSystemDivider.tsx",
+      "apps/web/src/components/chat/ChatHeader.tsx"
     ],
     "bears": [
       "CM-30",
@@ -348,7 +356,8 @@
       "SP-AP-46",
       "SP-AP-47",
       "CM-21",
-      "SS-40"
+      "SS-40",
+      "MA-424"
     ]
   },
   {
@@ -366,7 +375,7 @@
     "answer": "Later",
     "does": "In a fork, \"Merge back to <parent>\" puts the conversation of the fork into the source thread. An agent does it with `t3_thread_transfer`. Changed: I did not confirm which agents can receive a merge back.",
     "files": ["packages/contracts/src/orchestrationV2.ts"],
-    "bears": []
+    "bears": ["MA-601"]
   },
   {
     "id": "TH-44",
@@ -412,7 +421,9 @@
       "SP-AR-55",
       "SET-02",
       "SP-AR-9",
-      "GC-30"
+      "GC-30",
+      "MA-620",
+      "MA-1144"
     ]
   },
   {
@@ -535,7 +546,10 @@
       "AS-220",
       "AS-209",
       "SP-FR-112",
-      "AS-417"
+      "AS-417",
+      "LO-44",
+      "MA-1144",
+      "MA-627"
     ]
   },
   {
@@ -588,7 +602,10 @@
       "WR-44",
       "LP-33",
       "LP-34",
-      "AS-415"
+      "AS-415",
+      "LP-107",
+      "MA-619",
+      "MA-629"
     ]
   }
 ]
