@@ -15,7 +15,60 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md",
       "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-Q10a",
+        "reason": "The question is gone (SP-D1): a row has no source mark, and no control of this area shows one."
+      },
+      {
+        "row": "SP-Q11a",
+        "reason": "The question is gone (SP-D1): a row has no source mark, and no control of this area shows one."
+      },
+      { "row": "SP-GE-26", "reason": "The usage bars: US-09 lists it." },
+      { "row": "SP-GE-27", "reason": "The time format: TL-12 lists it." },
+      {
+        "row": "HT-101",
+        "reason": "Not AU-17: the case is the structured output of a Harness, and the result of a Run comes with the Tool `result` (TO-50). TO-52 takes that value from the capability profile."
+      }
+    ],
+    "toOthers": [
+      { "row": "PM-35", "feature": "PJ-01" },
+      { "row": "PM-35", "feature": "PJ-03" },
+      { "row": "PM-35", "feature": "PJ-13" },
+      { "row": "PM-35", "feature": "PJ-14" },
+      { "row": "PM-35", "feature": "PJ-06" },
+      { "row": "TO-31", "feature": "SA-02" },
+      { "row": "TO-10", "feature": "SA-02" },
+      { "row": "TO-10", "feature": "SA-04" },
+      { "row": "TO-10", "feature": "TC-17" },
+      { "row": "TO-A3", "feature": "SA-02" },
+      { "row": "AS-7314", "feature": "SA-02" },
+      { "row": "TO-41", "feature": "AU-05" },
+      { "row": "SP-GE-30", "feature": "ST-32" },
+      { "row": "SP-GE-31", "feature": "ST-32" },
+      { "row": "SP-GE-32", "feature": "ST-32" },
+      { "row": "SP-GE-33", "feature": "ST-32" },
+      { "row": "SP-GE-34", "feature": "ST-32" },
+      { "row": "SP-GE-51", "feature": "ST-01" },
+      { "row": "SP-GE-52", "feature": "ST-01" },
+      { "row": "SP-GE-53", "feature": "ST-01" },
+      { "row": "SP-GE-54", "feature": "ST-01" },
+      { "row": "SP-GE-60", "feature": "NO-01" },
+      { "row": "SS-33", "feature": "US-01" },
+      { "row": "SS-02", "feature": "US-01" },
+      { "row": "SS-02", "feature": "AU-05" },
+      { "row": "TO-08", "feature": "AU-05" },
+      { "row": "TO-A2", "feature": "AU-05" },
+      { "row": "SL-27", "feature": "AU-05" },
+      { "row": "AM-11", "feature": "AU-05" },
+      { "row": "MA-515", "feature": "AU-05" },
+      { "row": "FS-A5", "feature": "ST-04" },
+      { "row": "MA-1307", "feature": "ST-04" },
+      { "row": "MA-Q18", "feature": "ST-01" },
+      { "row": "SP-PR-273", "feature": "PJ-14" },
+      { "row": "PM-A2", "feature": "PJ-13" },
+      { "row": "NW-08", "feature": "IS-07" },
+      { "row": "AS-7313", "feature": "AU-12" }
+    ]
   }
 ]
