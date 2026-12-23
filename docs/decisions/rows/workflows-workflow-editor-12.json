@@ -48,11 +48,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run ended as failed after 3 continuations in a row. The agent of a chat thread reads the Run with the Tool `runs`. It gets \"failed\" and the cause \"3 continuations in a row\".",
+    "words": "The Codex process of a Run ended a short time after each start, and the Run ended as failed after 3 continuations in a row. The agent of a chat thread reads the Run with the Tool `runs`. It gets \"failed\" and the cause \"3 continuations in a row: Codex stopped\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",
-    "cites": ["AS-7011", "WM-42"]
+    "cites": ["AS-7011", "WM-42", "MA-1106"]
   },
   {
     "id": "AU-05.369",
@@ -317,5 +317,16 @@
     "proof": "scenario",
     "feature": "AU-05",
     "cites": ["SP-WT-94"]
+  },
+  {
+    "id": "AU-05.393",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The app restarted 4 times during one turn of a Run, less than 5 minutes apart, and the Run ended as failed. The agent of a chat thread reads the Run with the Tool `runs`. It gets \"failed\" and the cause \"3 continuations in a row: Cogwork restarted\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-05",
+    "cites": ["AS-7011", "CM-04", "CM-A2"]
   }
 ]
