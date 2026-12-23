@@ -250,5 +250,16 @@
     "proof": "scenario",
     "feature": "AQ-10",
     "cites": ["PO-05", "AS-6205"]
+  },
+  {
+    "id": "AQ-10.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A \"Command approval\" waits in a Cursor thread. The composer is empty. Its placeholder is \"Send a message to decline and redirect the agent\", and not \"Send feedback to decline this request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-10",
+    "cites": ["TS-05", "HC-8", "LP-259", "LP-287"]
   }
 ]
