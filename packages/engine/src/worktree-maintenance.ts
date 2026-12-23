@@ -8,6 +8,7 @@ import { IssueTracker } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { WorkspaceRegistry } from "./registry-service";
 import { RunLedger } from "./run-ledger";
+import type { ReadFreshness } from "./shared-read";
 import { SourceControlProvider } from "./source-control";
 import { WorktreeManager } from "./worktree";
 import { ticketSlug, worktreePathFor, worktreeRoot } from "./worktree-naming";
@@ -55,14 +56,25 @@ const ownedWorktreePaths = Effect.fn("WorktreeMaintenance.ownedWorktreePaths")(f
 
 const activeBranches = Effect.fn("WorktreeMaintenance.activeBranches")(function* (
   workspace: RegisteredWorkspace,
+  freshness: ReadFreshness,
 ) {
   const tracker = yield* IssueTracker;
   const sourceControl = yield* SourceControlProvider;
   const [items, pullRequestBranches] = yield* Effect.all(
-    [tracker.observe(workspace), sourceControl.openPullRequestBranches(workspace)],
+    [tracker.observe(workspace, freshness), sourceControl.openPullRequestBranches(workspace, freshness)],
     { concurrency: 1 },
   );
   return [...items.map(({ id }) => ticketSlug(id)), ...pullRequestBranches];
+});
+
+const retentionOf = Effect.fn("WorktreeMaintenance.retentionOf")(function* (
+  workspace: RegisteredWorkspace,
+  workspaces: ReadonlyArray<RegisteredWorkspace>,
+  freshness: ReadFreshness,
+) {
+  const activeTicketKeys = yield* activeBranches(workspace, freshness);
+  // A Run that starts during the list reads owns its worktree, so this read comes after them.
+  return { activeTicketKeys, ownedWorktreePaths: yield* ownedWorktreePaths(workspace, workspaces) };
 });
 
 const maintainWorkspace = Effect.fn("WorktreeMaintenance.maintainWorkspace")(function* (
@@ -70,10 +82,9 @@ const maintainWorkspace = Effect.fn("WorktreeMaintenance.maintainWorkspace")(fun
   workspaces: ReadonlyArray<RegisteredWorkspace>,
 ) {
   const manager = yield* WorktreeManager;
-  const activeTicketKeys = yield* activeBranches(workspace);
-  const owned = yield* ownedWorktreePaths(workspace, workspaces);
+  const retention = yield* retentionOf(workspace, workspaces, "shared");
   const now = yield* Clock.currentTimeMillis;
-  return yield* manager.reconcile(workspace, { activeTicketKeys, ownedWorktreePaths: owned }, now);
+  return yield* manager.reconcile(workspace, retention, now, retentionOf(workspace, workspaces, "fresh"));
 });
 
 export const maintainWorktrees = Effect.fn("WorktreeMaintenance.maintainWorktrees")(function* () {

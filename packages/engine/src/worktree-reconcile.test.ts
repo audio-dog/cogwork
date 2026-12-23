@@ -59,6 +59,29 @@ describe("Worktree.reconcile", () => {
     }),
   );
 
+  it.effect("removes only what the confirmed retention also gives up once it finds an orphan", () =>
+    Effect.gen(function* () {
+      const recorder = yield* makeRecorder();
+      const fs = fakeFs(recorder, { "/repo.worktrees/idle": { mtimeMillis: 0 } });
+      const manager = yield* Effect.provide(
+        Worktree.make,
+        provide(fakeGit(recorder, { worktrees: entries }), fs),
+      );
+      const startedRun = "/repo.worktrees/idle";
+      const outcome = yield* manager.reconcile(
+        workspaceWith({ reapAfterMillis: 1000 }),
+        retention(["active", "idle"]),
+        10_000,
+        Effect.succeed(retention(["idle"], [startedRun])),
+      );
+
+      assert.deepStrictEqual(outcome, { tornDown: ["gone"], reaped: [] });
+      assert.deepStrictEqual(yield* Ref.get(recorder.removed), [
+        { path: "/repo.worktrees/gone", force: true },
+      ]);
+    }),
+  );
+
   it.effect("only tears down orphans when no reap age is configured", () =>
     Effect.gen(function* () {
       const recorder = yield* makeRecorder();

@@ -92,9 +92,11 @@ export const runner: HarnessRunner = {
   run: () => Stream.fromEffect(resultEvent(structuredOutput)),
 };
 
-export const reconcileWorktrees = vi.fn<WorktreeManagerService["reconcile"]>(() =>
-  Effect.succeed({ tornDown: [], reaped: [] }),
-);
+type Reconcile = WorktreeManagerService["reconcile"];
+
+export const reconcileWorktrees = vi.fn<
+  (...reconciled: Parameters<Reconcile>) => Effect.Effect<Effect.Success<ReturnType<Reconcile>>>
+>(() => Effect.succeed({ tornDown: [], reaped: [] }));
 
 export const worktreeLayer = Layer.succeed(WorktreeManager, {
   withRunOwnershipLock: (effect) => effect,
@@ -111,7 +113,7 @@ export const worktreeLayer = Layer.succeed(WorktreeManager, {
   remove: () => Effect.void,
   itemBranch: () => Effect.succeed(null),
   removeItemWorktree: () => Effect.void,
-  reconcile: reconcileWorktrees,
+  reconcile: (workspace, retention, now) => reconcileWorktrees(workspace, retention, now),
 });
 
 export const gitLayer = Layer.succeed(Git, {
