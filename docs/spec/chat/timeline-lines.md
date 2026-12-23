@@ -51,3 +51,11 @@ A person sets the width of the chat, the form of each time and the wrap of long 
 
 <!-- decisions:features TL-12 -->
 <!-- decisions:end -->
+
+## Rows with no feature
+
+These rows describe the first form of a sent message, of a work group and of a line between rules.
+Later rows of the prototype replace them, and the features above list those rows.
+
+<!-- decisions:rows LP-131, LP-134, LP-135 -->
+<!-- decisions:end -->

@@ -325,5 +325,16 @@
     "proof": "scenario",
     "feature": "TL-11",
     "cites": ["AS-6807"]
+  },
+  {
+    "id": "TL-11.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn on Claude Code stops at a usage limit. The timeline shows no error row for the turn and no button \"Resume\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TL-11",
+    "cites": ["AS-5906"]
   }
 ]

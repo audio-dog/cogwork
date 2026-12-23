@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the timeline: lifecycle lines, Tool results, sent messages and error rows",
     "features": ["TL-7", "TL-8", "TL-9", "TL-10", "TL-11", "TL-12"],
-    "rows": [],
+    "rows": ["LP-131", "LP-134", "LP-135"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 5701,
@@ -42,20 +42,8 @@
         "reason": "Not TL-8: no Tool result of TL-8 shows a file-type icon or a Skill icon. The chips of a sent message do, and TL-9 lists the row."
       },
       {
-        "row": "AS-6302",
-        "reason": "Not TL-8: AS-5708 of TL-8 decides the same words of the summary line. SH-04 lists AS-6302."
-      },
-      {
         "row": "MA-414",
         "reason": "Not TL-7: the retry notice is a row of an error or a retry, and not a lifecycle line. TL-11 lists the row."
-      },
-      {
-        "row": "AS-6401",
-        "reason": "Not TL-7: AS-3905 of TL-7 decides the same line in the same way. SH-09 lists AS-6401."
-      },
-      {
-        "row": "AS-5901",
-        "reason": "Not TL-7 and not TL-11: AS-5703 decides the same point, and it has the lower number. The row is for TC-08 and TC-10."
       },
       {
         "row": "CX-04",
@@ -72,6 +60,10 @@
       {
         "row": "HI-65",
         "reason": "Not TL-11: the row is about the background work of an ended process. TC-09 and SA-06 list it, and TL-11 has the event from PO-40."
+      },
+      {
+        "row": "MA-409",
+        "reason": "The row is about the reference of one timeline item in a handoff and in `thread-read`. SH-09 lists it and builds it."
       }
     ],
     "toOthers": [
@@ -156,10 +148,6 @@
         "feature": "TC-01"
       },
       {
-        "row": "MA-409",
-        "feature": "SH-09"
-      },
-      {
         "row": "MA-423",
         "feature": "PL-04"
       },
@@ -210,10 +198,6 @@
       {
         "row": "MA-428",
         "feature": "US-01"
-      },
-      {
-        "row": "MA-428",
-        "feature": "TC-09"
       },
       {
         "row": "MA-429",
@@ -294,10 +278,6 @@
       {
         "row": "MA-413",
         "feature": "US-08"
-      },
-      {
-        "row": "MA-414",
-        "feature": "TC-14"
       },
       {
         "row": "MA-312",
@@ -390,22 +370,6 @@
       {
         "row": "SP-GE-35",
         "feature": "TE-09"
-      },
-      {
-        "row": "SP-GE-27",
-        "feature": "ST-26"
-      },
-      {
-        "row": "SP-AP-32",
-        "feature": "ST-26"
-      },
-      {
-        "row": "SP-AP-152",
-        "feature": "ST-26"
-      },
-      {
-        "row": "SP-AP-152",
-        "feature": "DI-03"
       },
       {
         "row": "SP-AP-152",
