@@ -1,0 +1,21 @@
+docs/decisions/areas/chat-harness-setup-options.json
+  s_c8d82926218d7d::t_20b809d9bca08c 69-100
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_787f7fe5b75c53 586-587
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c954699de6b7f4ea91b493d8e0ae4d5ae14404c6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
