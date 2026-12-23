@@ -1,0 +1,391 @@
+[
+  {
+    "id": "TC-14.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicked \"Snooze until reset\" and did not click \"Resume at reset\". The clock moves past the reset time. The card of the thread is in the open list, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["LP-268", "SP-TH-32"]
+  },
+  {
+    "id": "TC-14.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicked \"Resume at reset\" and \"Snooze until reset\". The clock moves past the reset time. The thread is not in the shelf \"Snoozed\", and a turn starts in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-32", "LP-268"]
+  },
+  {
+    "id": "TC-14.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn stopped at a usage limit, and the clock is after the reset time. The composer is empty, and the person clicks \"Resume\". A turn starts in the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": []
+  },
+  {
+    "id": "TC-14.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn stopped at a usage limit with a reset time in 2 hours. The person sends a message before the reset time, and the turn ends with a reply. The banner \"Usage limit reached\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-20"]
+  },
+  {
+    "id": "TC-14.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of Cursor stops at a usage limit, and neither the stop nor the check after it gives a reset time. The banner shows \"Usage limit reached\", and it has no button \"Resume at reset\" and no button \"Snooze until reset\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UsageLimitRecoveryBanner.tsx#L56-L61"
+    ],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-20", "HT-1008"]
+  },
+  {
+    "id": "TC-14.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of Cursor stopped at a usage limit with no reset time. The person sends a message. The Harness gets the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-20"]
+  },
+  {
+    "id": "TC-14.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\". A turn of Codex stops at a usage limit with no reset time, and the check after the stop gives 14:05 today. The banner shows \"Resets 14:05\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-20", "HA-13", "HT-1313"]
+  },
+  {
+    "id": "TC-14.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of Claude Code gets a short rate limit that the Harness retries, and then the turn ends with a reply. The banner \"Usage limit reached\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-19", "HT-1009"]
+  },
+  {
+    "id": "TC-14.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of Claude Code fails with the status 429, no limit event and no text about a usage limit. The thread shows an error, and the banner \"Usage limit reached\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-19", "HT-1308"]
+  },
+  {
+    "id": "TC-14.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and the first account of Codex has usage. A turn of \"Opus 5\" stops at a usage limit. The banner has the button \"Continue on GPT-5.6 (Codex)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "LP-268", "FS-D4", "AS-6003"]
+  },
+  {
+    "id": "TC-14.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\" of the Codex account with the label \"Work\", and that account has usage. A turn of \"Opus 5\" stops at a usage limit. The banner has the button \"Continue on GPT-5.6 (Codex · Work)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "AS-6003"]
+  },
+  {
+    "id": "TC-14.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner has the button \"Continue on GPT-5.6 (Codex)\". The person clicks it. No dialog shows, the model button of the composer shows \"GPT-5.6\", and a turn of Codex starts with a continuation message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "PH-60", "PH-04"]
+  },
+  {
+    "id": "TC-14.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicked \"Continue on GPT-5.6 (Codex)\" in a thread of Claude Code. The timeline shows one line \"Context handoff\" with the names of the two models at the start of the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["PH-61", "HA-25"]
+  },
+  {
+    "id": "TC-14.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and the first account of Claude Code has no usage left until 14:05. The person clicked \"Continue on GPT-5.6 (Codex)\". The timeline shows the line \"Changed to GPT-5.6 on Codex. Claude has no usage left until 14:05.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-32", "PH-60"]
+  },
+  {
+    "id": "TC-14.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is a model of the second account of Claude Code, and that account has usage. A turn of the first account stops at a usage limit, and the person clicks the button \"Continue on\" with that model. The timeline shows the line that starts with \"Changed to\", and no line \"Context handoff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-32", "PH-01", "HA-10"]
+  },
+  {
+    "id": "TC-14.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicked \"Continue on GPT-5.6 (Codex)\", and the turn ended with a reply. The banner \"Usage limit reached\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25"]
+  },
+  {
+    "id": "TC-14.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person clicked \"Continue on GPT-5.6 (Codex)\", and the reset time of the first account is in 2 hours. The clock moves 121 minutes forward. The model button of the composer still shows \"GPT-5.6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25"]
+  },
+  {
+    "id": "TC-14.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"None\". A turn stops at a usage limit. The banner has no button that starts with \"Continue on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-22"]
+  },
+  {
+    "id": "TC-14.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account also has no usage left. A turn of \"Opus 5\" stops at a usage limit. The banner has no button that starts with \"Continue on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-22"]
+  },
+  {
+    "id": "TC-14.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account is signed out. A turn of \"Opus 5\" stops at a usage limit. The banner has no button that starts with \"Continue on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-22"]
+  },
+  {
+    "id": "TC-14.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account is off for the Project of the thread. A turn of \"Opus 5\" stops at a usage limit. The banner has no button that starts with \"Continue on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-22"]
+  },
+  {
+    "id": "TC-14.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account has usage. A turn of Cursor stops at a usage limit with no reset time. The banner has the button \"Continue on GPT-5.6 (Codex)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "HA-20"]
+  },
+  {
+    "id": "TC-14.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of Claude Code stopped at a usage limit, and a command of the thread runs in the background. The button \"Continue on GPT-5.6 (Codex)\" shows disabled, with a cause that ends with \"Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-25", "PO-04", "HI-01"]
+  },
+  {
+    "id": "TC-14.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account has usage. The app starts again during a turn of \"Opus 5\", and the turn that continues stops at a usage limit. The model button of the composer shows \"Opus 5\", the banner shows, and no turn of Codex starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["HA-26"]
+  },
+  {
+    "id": "TC-14.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question of the agent is open and does not block the turn, and the turn stops at a usage limit. The question and the banner \"Usage limit reached\" both show above the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["LP-267", "LP-266"]
+  },
+  {
+    "id": "TC-14.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The third row of the section \"Usage limits\" is \"Resume after usage limits\", with the description \"Automatically resume threads when their usage limits reset. You can cancel auto-resume in each thread.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-30", "SP-TH-25", "SP-Q203"]
+  },
+  {
+    "id": "TC-14.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings the first time. The switches \"Resume after usage limits\" and \"Snooze until limits reset\" are off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-31", "SP-TH-33", "HA-24"]
+  },
+  {
+    "id": "TC-14.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and \"Resume after usage limits\" is on. A turn stops at a usage limit with a reset time of 14:05 today. The banner shows \"Resumes 14:05\" and the button \"Cancel auto-resume\", and the person clicked no button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-30", "SP-TH-86", "HA-24"]
+  },
+  {
+    "id": "TC-14.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Resume after usage limits\" is on, and a turn stopped at a usage limit with a reset time in 2 hours. The clock moves 121 minutes forward. A turn starts in the thread, and the person clicked no button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-30", "SP-TH-86", "SL-31"]
+  },
+  {
+    "id": "TC-14.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Resume after usage limits\" is on, and a turn stopped at a usage limit. The person clicks \"Cancel auto-resume\" in the thread. The clock moves past the reset time. No turn starts in the thread, and the switch in Settings is still on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-30", "SP-TH-86"]
+  },
+  {
+    "id": "TC-14.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Snooze until limits reset\" is on, and \"Resume after usage limits\" is off. A turn of the open thread stops at a usage limit with a reset time in 2 hours. The banner has the buttons \"Wake now\" and \"Resume at reset\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-32", "SP-TH-33", "SP-TH-86"]
+  },
+  {
+    "id": "TC-14.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Resume after usage limits\" is off. A person turns \"Snooze until limits reset\" on. The switch \"Resume after usage limits\" stays off, and the switch \"Snooze until limits reset\" reacts to a click.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-33"]
+  },
+  {
+    "id": "TC-14.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads. A person moves the pointer to the switch \"Resume after usage limits\", which does not react. The tooltip is \"Saved on this machine. Select All projects to change it.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-3", "SP-TH-30", "SP-TH-107", "HA-A2"]
+  },
+  {
+    "id": "TC-14.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Settings file of the machine does not parse. A person moves the pointer to the switch \"Resume after usage limits\", which does not react. The tooltip has the path of the file and \"does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["SP-TH-4"]
+  },
+  {
+    "id": "TC-14.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Time format\" is \"24-hour\", and \"Resume after usage limits\" is on. A turn of an active Run stops at a usage limit with a reset time of 14:05 today, and a person opens the thread. The banner shows \"Resumes 14:05\" and the button \"Cancel auto-resume\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-6004", "HA-28"]
+  }
+]

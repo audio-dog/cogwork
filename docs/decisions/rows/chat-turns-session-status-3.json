@@ -1,0 +1,405 @@
+[
+  {
+    "id": "TC-14.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run waits for the reset of a usage limit, and its thread is open. The person clicks \"Cancel auto-resume\". The Run banner shows \"Failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-6004"]
+  },
+  {
+    "id": "TC-14.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run waits for the reset of a usage limit, its thread is open, and the fallback model is usable. The person clicks the button that starts with \"Continue on\". A turn of the fallback model starts, and the Run banner shows \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-6004"]
+  },
+  {
+    "id": "TC-14.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run that ended as failed with the cause \"usage limit\" is open. The thread has no button \"Resume at reset\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-14",
+    "cites": ["AS-6004"]
+  },
+  {
+    "id": "TC-15.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the open thread. The last row of the timeline shows \"Working for\" and a time in seconds.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in the open thread. The clock moves 3 minutes forward. The last row of the timeline shows \"Working for 3m\" and the seconds.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last row of the timeline shows \"Working for\" and a time. The turn ends. The timeline has no row \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs a command, and the command did not end. The row of the command shows at the end of the work of the turn, and the row \"Working for\" is below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-210", "LP-208"]
+  },
+  {
+    "id": "TC-15.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent ran a command, and now a read of a file is open. The live row above \"Working for\" names the read of the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-210"]
+  },
+  {
+    "id": "TC-15.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A compaction starts during a turn, and it did not end. The last row of the timeline shows \"Compacting for\" and a time, and it does not show \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last row of the timeline shows \"Compacting for\" and a time. The compaction ends, and the turn continues. The last row shows \"Working for\" and a time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends the first message of a thread with a new worktree, and the setup command of the worktree did not end. The last row of the timeline shows \"Setting up worktree…\", and it does not show \"Working for\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L346-L363"
+    ],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-208"]
+  },
+  {
+    "id": "TC-15.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the agent wrote a first part of its reply and still works. The first line of the working row shows the text of the reply, and \"Working for\" and a time are below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-224", "LP-208"]
+  },
+  {
+    "id": "TC-15.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the agent works and has no text of a reply. The first line of the working row shows \"Thinking\", and \"Working for\" and a time are below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-224"]
+  },
+  {
+    "id": "TC-15.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a steer of the person waits with the mark \"Steer · waiting to be read\". The timeline still shows the row \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["MA-435", "LP-208"]
+  },
+  {
+    "id": "TC-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline is longer than the window, the view is at its end, and the last row shows \"Working for\" and a time. The person presses Stop. The view stays at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["MA-630", "LP-208"]
+  },
+  {
+    "id": "TC-15.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn ended, and a Subagent and a command that the agent marked run in the background of the thread. The end of the timeline shows \"Waiting on 1 subagent and 1 command\", and it has no row \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-273", "LP-208", "MA-1004"]
+  },
+  {
+    "id": "TC-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent of the thread waits for an approval, a command that the agent marked runs in the background, and the thread has a goal. The end of the timeline has three lines, from the top: \"Subagent needs approval\", the line of the background work, \"Pursuing goal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-274", "LP-273", "LP-275"]
+  },
+  {
+    "id": "TC-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works, and a command runs in the background. The person presses Stop, and the Harness does not confirm it. The end of the timeline shows \"Stopping\" and its time in the place of the line of the background work.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-15",
+    "cites": ["LP-272", "LP-273"]
+  },
+  {
+    "id": "TC-16.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person opens the command palette and types \"restart\". The list has the action \"Restart agent session\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1763-L1801"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": []
+  },
+  {
+    "id": "TC-16.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person chooses \"Restart agent session\" in the command palette. The palette closes, and a toast shows \"Agent session will restart\" and \"Your next message restarts the agent. This conversation is kept.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1763-L1801"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": []
+  },
+  {
+    "id": "TC-16.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen is open. A person opens the command palette and types \"restart\". The list has no action \"Restart agent session\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1763-L1801"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": []
+  },
+  {
+    "id": "TC-16.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a live Harness process. A person chooses \"Restart agent session\" in the command palette. The Harness process of the thread ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["HI-55", "PO-33"]
+  },
+  {
+    "id": "TC-16.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chose \"Restart agent session\" in a thread. The person sends a message. A new Harness process starts and resumes the Session of the earlier turns.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["HI-55", "HI-53"]
+  },
+  {
+    "id": "TC-16.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chose \"Restart agent session\" in a thread and sent a message. The timeline shows the earlier messages and the new message, and no line \"New session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["HI-55"]
+  },
+  {
+    "id": "TC-16.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a live Harness process. A person adds the MCP server \"docs\" on the page of the MCP servers in Settings, chooses \"Restart agent session\" in the thread and sends a message. The new Harness process starts with the MCP server \"docs\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["PO-A3"]
+  },
+  {
+    "id": "TC-16.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A command runs in the background of an idle thread. A person chooses \"Restart agent session\" in the command palette. The command ends, and the line of the background work does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["PO-04", "PO-33"]
+  },
+  {
+    "id": "TC-16.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Continue threads after restarts\" is on, and a Subagent works in the background of an idle thread. A person chooses \"Restart agent session\". No turn starts before the person sends a message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["HI-06", "HI-55"]
+  },
+  {
+    "id": "TC-16.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a turn. A person chooses \"Restart agent session\". The Harness process ends, and the timeline has no row \"Working for\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["PO-33"]
+  },
+  {
+    "id": "TC-16.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run is open. A person opens the command palette and types \"restart\". The list has no action \"Restart agent session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["AS-6002", "SL-15"]
+  },
+  {
+    "id": "TC-16.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of a Run that ended as done is open. A person opens the command palette and types \"restart\". The list has the action \"Restart agent session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-16",
+    "cites": ["AS-6002"]
+  },
+  {
+    "id": "TC-17.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread that the person started works, and it has the queued messages \"First\" and \"Second\". The agent calls the Tool `thread-queue` with that thread and the action `list`. The result has \"First\" and then \"Second\", each with its ID.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md"
+    ],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "TO-10", "FS-R2", "SL-09", "AS-6005"]
+  },
+  {
+    "id": "TC-17.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued message \"First\". The agent calls the Tool `thread-queue` with that thread, the action `edit`, the message and the text \"Changed\". The card of the queued message in the second thread shows \"Changed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "LP-283", "HI-24", "AS-6005", "FS-R2"]
+  },
+  {
+    "id": "TC-17.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A queued message of a second thread has an attached image. The agent calls the Tool `thread-queue` with that thread, the action `edit`, the message and a new text. The card of the queued message shows the new text and the image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["AS-6005", "LP-283"]
+  },
+  {
+    "id": "TC-17.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued messages \"First\" and \"Second\". The agent calls the Tool `thread-queue` with that thread, the action `remove` and the message \"First\". The second thread shows only the card \"Second\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "LP-283", "HI-24", "AS-6005"]
+  },
+  {
+    "id": "TC-17.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread works and has the queued messages \"First\", \"Second\" and \"Third\". The agent calls the Tool `thread-queue` with that thread, the action `reorder`, the message \"Third\" and `before` with the message \"First\". The cards in the second thread are, from the top: \"Third\", \"First\", \"Second\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TC-17",
+    "cites": ["TO-11", "LP-283", "HI-24", "AS-6005"]
+  }
+]
