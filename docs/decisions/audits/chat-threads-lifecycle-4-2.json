@@ -1,0 +1,84 @@
+[
+  {
+    "area": "threads-lifecycle",
+    "round": 4,
+    "feature": "TH-16",
+    "read": "256b484c",
+    "listed": 56,
+    "covered": 56,
+    "items": [
+      {
+        "words": "TH-16.18 says that the open thread stays open after a person snoozes it. Its one cited row, LP-276, gives only the line above the composer, and no row or assumption holds the condition. The prototype keeps the thread open (`closesThread` in `layout-prototype-thread-actions.ts`), and t3code opens the next thread after a snooze of the open thread (`Sidebar.tsx`, `performSnooze` with `planForwardNavigation`). AS-214 writes an assumption for the same question of Settle and chooses the next thread. Add an assumption for Snooze (stay, as the prototype, or open the next thread, as t3code and AS-214), and cite it in TH-16.18.",
+        "source": "LP-276",
+        "verdict": "wrong",
+        "rows": ["TH-16.18", "AS-214"]
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 4,
+    "feature": "TH-17",
+    "read": "33ba9c76",
+    "listed": 60,
+    "covered": 58,
+    "items": [
+      {
+        "words": "SP-AR-54 is in no `bears` list, no hand-over and no assumption: the Project picker of the page Archive with real Projects, when the selected Project is removed while the page is open. Link it to TH-17 and give the choice a proof (a module test, if no Scenario can remove a Project while the page is open).",
+        "source": "SP-AR-54",
+        "verdict": "not-covered",
+        "rows": ["TH-17"]
+      },
+      {
+        "words": "SP-AR-56 is in no `bears` list: the section heading of the page Archive has the icon of the Project, and not the folder icon of the prototype. TH-17.8 states the icon from SP-AR-31. Link SP-AR-56 to TH-17 and cite it in TH-17.8, so that the builder does not take the folder icon from SP-AR-3.",
+        "source": "SP-AR-56",
+        "verdict": "not-covered",
+        "rows": ["TH-17.8"]
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 4,
+    "feature": "TH-18",
+    "read": "1457f760",
+    "listed": 48,
+    "covered": 47,
+    "items": [
+      {
+        "words": "SP-AR-9: the button \"Delete\" of a row of the page Archive has the accessible name \"Delete {thread title}\". A picture compare does not show an accessible name. TH-18.37 and TH-18.38 state only the tooltip \"Delete\". TH-17.40 states the twin, \"Unarchive {thread title}\". Add a line.",
+        "source": "SP-AR-9",
+        "verdict": "in-part",
+        "rows": ["TH-18.37"]
+      }
+    ]
+  },
+  {
+    "area": "threads-lifecycle",
+    "round": 4,
+    "feature": "TH-19",
+    "read": "cd0417b3",
+    "listed": 41,
+    "covered": 38,
+    "items": [
+      {
+        "words": "GC-73 says that a watch of a pull request stops at a settle. It is in the `bears` of TH-15 and TH-17 and not of TH-19, and no line or assumption says what the automatic settlement does with a watched thread. t3code does not settle a thread with an active watch automatically (`ThreadSettlementService.ts`, `isAutoSettlementCandidate`: a settle ends the watch and drops later comments of a reviewer). Link GC-73 to TH-19, and state whether a watched thread settles (CD-07: it does not).",
+        "source": "GC-73",
+        "verdict": "not-covered",
+        "rows": ["TH-19"]
+      },
+      {
+        "words": "WR-47 refuses Settle while the thread works, and MA-1004 makes a thread with background work and no turn a thread that works. TH-19.48 tests only a turn in progress. No line says that the automatic settlement leaves a thread in the shelf \"Working\" that has only background work, after 8 days or after a merge. TH-16.57, TH-17.39 and TH-34a.25 state this case for their acts.",
+        "source": "MA-1004",
+        "verdict": "in-part",
+        "rows": ["TH-19.48"]
+      },
+      {
+        "words": "SP-TH-2: the reset button of a row has the words \"Reset to default\", \"Reset to inherited value\" (a Project is selected) and the accessible name \"Reset {title} to default\". TH-19.28 states only the tooltip \"Reset to default\". No line of TH-19 has the accessible name or the text for a selected Project, for the rows of \"Auto-settle\".",
+        "source": "SP-TH-2",
+        "verdict": "in-part",
+        "rows": ["TH-19.28"]
+      }
+    ]
+  }
+]

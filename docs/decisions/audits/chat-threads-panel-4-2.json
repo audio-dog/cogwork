@@ -1,0 +1,173 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-27",
+    "read": "13a08c2a",
+    "listed": 51,
+    "covered": 48,
+    "items": [
+      {
+        "words": "PH-81: the side chat text, the parent activity and the pointer are not part of the handoff budget. No line has a parent conversation above the budget where the side chat still gets all three.",
+        "source": "PH-81",
+        "verdict": "not-covered",
+        "rows": ["TH-27.12", "TH-27.13"]
+      },
+      {
+        "words": "PH-61 is not in the bears of TH-27. It gives the content of the line \"Context handoff\": at the start of the turn, with the two models and no counts. TH-27.14 has the title only.",
+        "source": "PH-61",
+        "verdict": "not-covered",
+        "rows": ["TH-27.14", "PH-61", "PH-A1"]
+      },
+      {
+        "words": "SS-40 is not in the bears of TH-27 (it is in TH-28). A side chat is a fork (PH-81), and its Thread lineage holds the fork point: one position in the log of the parent. PH-A3 and MA-402 need it.",
+        "source": "SS-40",
+        "verdict": "not-covered",
+        "rows": ["SS-40", "TH-27"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-28",
+    "read": "e6f497df",
+    "listed": 41,
+    "covered": 39,
+    "items": [
+      {
+        "words": "LP-236: the actions below the last reply show on hover after 200 ms. No line and no assumption has the delay.",
+        "source": "LP-236",
+        "verdict": "in-part",
+        "rows": ["TH-28.1"]
+      },
+      {
+        "words": "PH-61 is not in the bears of TH-28. It gives the content of the line \"Context handoff\": at the start of the turn, with the two models and no counts. TH-28.8 has the title only.",
+        "source": "PH-61",
+        "verdict": "not-covered",
+        "rows": ["TH-28.8", "PH-61", "PH-A1"]
+      },
+      {
+        "words": "TH-28.15 names the section \"Lineage\" of the details card, and no row that it cites gives that section (TO-11 gives the fork by thread-start, CM-30 the parent). LP-294 gives it. LP-294 is not in the bears of TH-28: add it and cite it.",
+        "source": "LP-294",
+        "verdict": "wrong",
+        "rows": ["TH-28.15"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-29",
+    "read": "e518e5d2",
+    "listed": 49,
+    "covered": 33,
+    "items": [
+      {
+        "words": "KB-4: the Keybindings page shows the command with the label \"Navigation: Back\" in the group \"Navigation\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-4",
+        "verdict": "not-covered",
+        "rows": ["TH-29.9"]
+      },
+      {
+        "words": "KB-5: the Keybindings page shows the command with the label \"Navigation: Forward\" in the group \"Navigation\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-5",
+        "verdict": "not-covered",
+        "rows": ["TH-29.10"]
+      },
+      {
+        "words": "KB-19: the Keybindings page shows the command with the label \"Thread: Jump: 1\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-19",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-20: the Keybindings page shows the command with the label \"Thread: Jump: 2\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-20",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-21: the Keybindings page shows the command with the label \"Thread: Jump: 3\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-21",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-22: the Keybindings page shows the command with the label \"Thread: Jump: 4\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-22",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-23: the Keybindings page shows the command with the label \"Thread: Jump: 5\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-23",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-24: the Keybindings page shows the command with the label \"Thread: Jump: 6\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-24",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-25: the Keybindings page shows the command with the label \"Thread: Jump: 7\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-25",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-26: the Keybindings page shows the command with the label \"Thread: Jump: 8\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-26",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-27: the Keybindings page shows the command with the label \"Thread: Jump: 9\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-27",
+        "verdict": "not-covered",
+        "rows": ["TH-29.4"]
+      },
+      {
+        "words": "KB-28: the Keybindings page shows the command with the label \"Thread: Next\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-28",
+        "verdict": "not-covered",
+        "rows": ["TH-29.1"]
+      },
+      {
+        "words": "KB-28: the command has no condition, so the rule also applies with the focus in a terminal (not on macOS, where Meta with the same key is the terminal command, KB-64 or KB-66). No line has that focus; TH-29.15 and 29.16 test it only for Back and Forward.",
+        "source": "KB-28",
+        "verdict": "in-part",
+        "rows": ["TH-29.3"]
+      },
+      {
+        "words": "KB-30: the Keybindings page shows the command with the label \"Thread: Previous\" in the group \"Threads\". No line of TH-29 has the label or the group (TH-10.25, TH-11.27, TH-15.35 and TH-36.12 do it for their commands).",
+        "source": "KB-30",
+        "verdict": "not-covered",
+        "rows": ["TH-29.2"]
+      },
+      {
+        "words": "KB-30: the command has no condition, so the rule also applies with the focus in a terminal (not on macOS, where Meta with the same key is the terminal command, KB-64 or KB-66). No line has that focus; TH-29.15 and 29.16 test it only for Back and Forward.",
+        "source": "KB-30",
+        "verdict": "in-part",
+        "rows": ["TH-29.2"]
+      },
+      {
+        "words": "SP-KB-224 is not in the bears of TH-29. The 13 navigation commands go into the one list in packages/contracts with id, label, group and default rules; the Keybindings page, the command palette and the desktop menu read it. TH-09, TH-10, TH-11 and TH-15 list the row for their commands.",
+        "source": "SP-KB-224",
+        "verdict": "not-covered",
+        "rows": ["TH-29", "SP-KB-224"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-37",
+    "read": "09405b56",
+    "listed": 11,
+    "covered": 11,
+    "items": []
+  }
+]

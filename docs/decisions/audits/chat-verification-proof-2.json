@@ -1,0 +1,467 @@
+[
+  {
+    "area": "verification-proof",
+    "round": 2,
+    "read": "38d44e3a",
+    "listed": 223,
+    "covered": 151,
+    "items": [
+      {
+        "words": "No part: a hand-made Recording only for a state no one can cause; origin `written`.",
+        "source": "TS-06",
+        "verdict": "not-covered",
+        "rows": ["TS-06"]
+      },
+      {
+        "words": "No part: one case definition, run live or as a replay.",
+        "source": "TS-13",
+        "verdict": "not-covered",
+        "rows": ["TS-13"]
+      },
+      {
+        "words": "No part: a Recording is saved only when the live case passes.",
+        "source": "TS-14",
+        "verdict": "not-covered",
+        "rows": ["TS-14"]
+      },
+      {
+        "words": "No part: format of a Recording and its first line. Also for ST-33.",
+        "source": "TS-16",
+        "verdict": "not-covered",
+        "rows": ["TS-16"]
+      },
+      {
+        "words": "No part: the recorder replaces paths, names, ids and removes secrets. Also for ST-33.",
+        "source": "TS-18",
+        "verdict": "not-covered",
+        "rows": ["TS-18"]
+      },
+      {
+        "words": "No part: strict replay with a named list of ignored fields.",
+        "source": "TS-19",
+        "verdict": "not-covered",
+        "rows": ["TS-19"]
+      },
+      {
+        "words": "No part: an agent starts a live run by itself.",
+        "source": "TS-25",
+        "verdict": "not-covered",
+        "rows": ["TS-25"]
+      },
+      {
+        "words": "No part: sign-in for a live run; Ramp Router for Claude until 2027.",
+        "source": "TS-26",
+        "verdict": "not-covered",
+        "rows": ["TS-26"]
+      },
+      {
+        "words": "No part: no MCP server or hook of the person in a live run; `light` model.",
+        "source": "TS-27",
+        "verdict": "not-covered",
+        "rows": ["TS-27"]
+      },
+      {
+        "words": "No part: a replay failure needs a new live run; a hand edit is `written`.",
+        "source": "TS-28",
+        "verdict": "not-covered",
+        "rows": ["TS-28"]
+      },
+      {
+        "words": "No part: a new `@cursor/sdk` version needs new Recordings; CI fails.",
+        "source": "TS-29",
+        "verdict": "not-covered",
+        "rows": ["TS-29"]
+      },
+      {
+        "words": "No part: a Claude Agent SDK update needs no new Recording.",
+        "source": "TS-30",
+        "verdict": "not-covered",
+        "rows": ["TS-30"]
+      },
+      {
+        "words": "No part: no version gate for `claude`, `codex`; the table shows the version.",
+        "source": "TS-31",
+        "verdict": "not-covered",
+        "rows": ["TS-31"]
+      },
+      {
+        "words": "No part: one command makes the capability table; CI fails when stale.",
+        "source": "TS-35",
+        "verdict": "not-covered",
+        "rows": ["TS-35"]
+      },
+      {
+        "words": "No part: package `harness-testing`, its contents and imports.",
+        "source": "TS-36",
+        "verdict": "not-covered",
+        "rows": ["TS-36"]
+      },
+      {
+        "words": "No part: Recordings live in the adapter package.",
+        "source": "TS-37",
+        "verdict": "not-covered",
+        "rows": ["TS-37"]
+      },
+      {
+        "words": "No part: no scheduled run uses a real CLI.",
+        "source": "TS-39",
+        "verdict": "not-covered",
+        "rows": ["TS-39"]
+      },
+      {
+        "words": "No part: in a replay an early steer or answer waits in the pipe.",
+        "source": "FK-01",
+        "verdict": "not-covered",
+        "rows": ["FK-01"]
+      },
+      {
+        "words": "No part: event order differs between live run and replay.",
+        "source": "FK-04",
+        "verdict": "not-covered",
+        "rows": ["FK-04"]
+      },
+      {
+        "words": "No part: a check does not compare event places across the two writers.",
+        "source": "FK-05",
+        "verdict": "not-covered",
+        "rows": ["FK-05"]
+      },
+      {
+        "words": "No part: replayed approval request can come before its tool call.",
+        "source": "FK-06",
+        "verdict": "not-covered",
+        "rows": ["FK-06"]
+      },
+      {
+        "words": "No part: entry order differs between two live runs.",
+        "source": "FK-07",
+        "verdict": "not-covered",
+        "rows": ["FK-07"]
+      },
+      {
+        "words": "No part: the steer command in the move checklist (MV-02).",
+        "source": "FK-10",
+        "verdict": "not-covered",
+        "rows": ["FK-10"]
+      },
+      {
+        "words": "No part: a callback answer is in the Recording and compared.",
+        "source": "FK-14",
+        "verdict": "not-covered",
+        "rows": ["FK-14"]
+      },
+      {
+        "words": "No part: a Cursor Tool call is a callback and its answer, no `call` entry.",
+        "source": "FK-15",
+        "verdict": "not-covered",
+        "rows": ["FK-15"]
+      },
+      {
+        "words": "No part: Cursor background work needs the SDK patch (MV-02).",
+        "source": "FK-16",
+        "verdict": "not-covered",
+        "rows": ["FK-16"]
+      },
+      {
+        "words": "No part: a patch edit that fails gives only a time limit (MV-02).",
+        "source": "FK-17",
+        "verdict": "not-covered",
+        "rows": ["FK-17"]
+      },
+      {
+        "words": "No part: two more SDK calls in each Cursor Recording (MV-02).",
+        "source": "FK-18",
+        "verdict": "not-covered",
+        "rows": ["FK-18"]
+      },
+      {
+        "words": "No part: replay is strict for approval, Tool answer, steer.",
+        "source": "FK-19",
+        "verdict": "not-covered",
+        "rows": ["FK-19"]
+      },
+      {
+        "words": "No part: recorder replaces two work folder forms and the uid. Also for ST-33.",
+        "source": "FK-21",
+        "verdict": "not-covered",
+        "rows": ["FK-21"]
+      },
+      {
+        "words": "No part: the configuration and modes of the live runs.",
+        "source": "FK-22",
+        "verdict": "not-covered",
+        "rows": ["FK-22"]
+      },
+      {
+        "words": "No part: a failed live case saves no Recording.",
+        "source": "FK-23",
+        "verdict": "not-covered",
+        "rows": ["FK-23"]
+      },
+      {
+        "words": "No part: a Cursor live run leaves a folder in `~/.cursor/projects`.",
+        "source": "FK-24",
+        "verdict": "not-covered",
+        "rows": ["FK-24"]
+      },
+      {
+        "words": "No part: Codex list of background work took foreground commands (MV-02).",
+        "source": "FK-25",
+        "verdict": "not-covered",
+        "rows": ["FK-25"]
+      },
+      {
+        "words": "No part: the patch guard case names the patch and the edit.",
+        "source": "MA-120",
+        "verdict": "not-covered",
+        "rows": ["MA-120"]
+      },
+      {
+        "words": "No part: only a background command is background work on Codex.",
+        "source": "MA-122",
+        "verdict": "not-covered",
+        "rows": ["MA-122"]
+      },
+      {
+        "words": "No part: a replayed turn diff case checks no file.",
+        "source": "MA-125",
+        "verdict": "not-covered",
+        "rows": ["MA-125"]
+      },
+      {
+        "words": "No part: a steer through the session has no Recording yet; HT-2-01 proves it.",
+        "source": "MA-130",
+        "verdict": "not-covered",
+        "rows": ["MA-130"]
+      },
+      {
+        "words": "No part: an `@cursor/sdk` update is its own pull request with Recordings.",
+        "source": "MA-1303",
+        "verdict": "not-covered",
+        "rows": ["MA-1303"]
+      },
+      {
+        "words": "No part: the format of a Cursor Recording.",
+        "source": "CR-02",
+        "verdict": "not-covered",
+        "rows": ["CR-02"]
+      },
+      {
+        "words": "No part: Cursor needs no ignored field.",
+        "source": "CR-03",
+        "verdict": "not-covered",
+        "rows": ["CR-03"]
+      },
+      {
+        "words": "No part: recorder replaces paths and the Cursor API key. Also for ST-33.",
+        "source": "CR-04",
+        "verdict": "not-covered",
+        "rows": ["CR-04"]
+      },
+      {
+        "words": "No part: changed Cursor Recordings fail the replay.",
+        "source": "CR-05",
+        "verdict": "not-covered",
+        "rows": ["CR-05"]
+      },
+      {
+        "words": "No part: the Cursor fake checks the SDK version itself.",
+        "source": "CR-06",
+        "verdict": "not-covered",
+        "rows": ["CR-06"]
+      },
+      {
+        "words": "No part: a Cursor replay needs no sign-in or network.",
+        "source": "CR-07",
+        "verdict": "not-covered",
+        "rows": ["CR-07"]
+      },
+      {
+        "words": "No part: what the Cursor replay order checks.",
+        "source": "CR-08",
+        "verdict": "not-covered",
+        "rows": ["CR-08"]
+      },
+      {
+        "words": "No part: the Cursor program awaits each call, or the replay fails.",
+        "source": "CR-09",
+        "verdict": "not-covered",
+        "rows": ["CR-09"]
+      },
+      {
+        "words": "No part: the setup of a Cursor live run.",
+        "source": "CR-11",
+        "verdict": "not-covered",
+        "rows": ["CR-11"]
+      },
+      {
+        "words": "No part: Cursor has no `light` model level.",
+        "source": "CR-13",
+        "verdict": "not-covered",
+        "rows": ["CR-13"]
+      },
+      {
+        "words": "No part: a Recording not played to its end fails the case.",
+        "source": "CR-14",
+        "verdict": "not-covered",
+        "rows": ["CR-14"]
+      },
+      {
+        "words": "No part: a `call` entry and its place in the Recording.",
+        "source": "EP-01",
+        "verdict": "not-covered",
+        "rows": ["EP-01"]
+      },
+      {
+        "words": "No part: only `tools/call` is recorded; the fake opens its own MCP session.",
+        "source": "EP-02",
+        "verdict": "not-covered",
+        "rows": ["EP-02"]
+      },
+      {
+        "words": "No part: the fake reads address and token from the adapter entry.",
+        "source": "EP-03",
+        "verdict": "not-covered",
+        "rows": ["EP-03"]
+      },
+      {
+        "words": "No part: recorder replaces the token and the address. Also for ST-33.",
+        "source": "EP-04",
+        "verdict": "not-covered",
+        "rows": ["EP-04"]
+      },
+      {
+        "words": "No part: a case does not check the client or protocol of a replayed Tool call.",
+        "source": "EP-05",
+        "verdict": "not-covered",
+        "rows": ["EP-05"]
+      },
+      {
+        "words": "No part: recorder replaces the work folder in the Codex `_meta`.",
+        "source": "EP-06",
+        "verdict": "not-covered",
+        "rows": ["EP-06"]
+      },
+      {
+        "words": "No part: one Tool recorder serves the direct driver and the module.",
+        "source": "EP-09",
+        "verdict": "not-covered",
+        "rows": ["EP-09"]
+      },
+      {
+        "words": "No part: only a live run proves that the agent chooses the Tool.",
+        "source": "EP-10",
+        "verdict": "not-covered",
+        "rows": ["EP-10"]
+      },
+      {
+        "words": "No part: how a prototype state is reached for its picture.",
+        "source": "UP-06",
+        "verdict": "not-covered",
+        "rows": ["UP-06"]
+      },
+      {
+        "words": "No part: 102 states have no prototype picture, so DC-15 has none to compare.",
+        "source": "UP-08",
+        "verdict": "not-covered",
+        "rows": ["UP-08"]
+      },
+      {
+        "words": "No part: a state address is a place; other acts stay in `reach`.",
+        "source": "UP-12",
+        "verdict": "not-covered",
+        "rows": ["UP-12"]
+      },
+      {
+        "words": "No part: prototype Scenarios replace the three of the branches.",
+        "source": "UP-17",
+        "verdict": "not-covered",
+        "rows": ["UP-17"]
+      },
+      {
+        "words": "Each ticket with a live run needs it: no paid API key in a live run. It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-124",
+        "verdict": "not-covered",
+        "rows": ["MA-124"]
+      },
+      {
+        "words": "Each ticket with a live run needs it: an agent shell can lack the sign-in: report \"not run\". It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-114",
+        "verdict": "not-covered",
+        "rows": ["MA-114"]
+      },
+      {
+        "words": "Each ticket with a live run needs it: scrub `CLAUDE_*` and `ANTHROPIC_*` before a live run. It is not a rule; make it a rule with `when` harness-case, as MA-102.",
+        "source": "MA-1025",
+        "verdict": "not-covered",
+        "rows": ["MA-1025"]
+      },
+      {
+        "words": "AS-2322 takes UP-14 and leaves out its fixed clock (2026-12-16 10:00 UTC) and scroll bar place; AS-2305 gives `startTime` no default. A picture compare (DC-15) needs the same ones.",
+        "source": "UP-14",
+        "verdict": "wrong",
+        "rows": ["AS-2322", "AS-2305"]
+      },
+      {
+        "words": "AS-2323 says the data of AS-2301 to AS-2303 works as in CI and a journey moves no clock. AS-2302 makes an age by moving the clock, and the `turns` of AS-2301 are fake turns, which do nothing live.",
+        "source": "DC-10",
+        "verdict": "wrong",
+        "rows": ["AS-2323", "AS-2302", "AS-2301"]
+      },
+      {
+        "words": "AS-2330: a `packages/scenarios` test starts an instance. CI runs it in job `test`, which has no desktop build, no display and no sandbox permit (read in source). The row does not say what changes.",
+        "source": "DC-12",
+        "verdict": "wrong",
+        "rows": ["AS-2330"]
+      },
+      {
+        "words": "AS-2309 and AS-2326: two threads can hold, and `releaseTurn()` takes no argument, so a builder cannot say which hold ends.",
+        "source": "TS-20",
+        "verdict": "wrong",
+        "rows": ["AS-2309", "AS-2326"]
+      },
+      {
+        "words": "AS-2314: `harnessState` is for a Harness, not an account. No ability gives two accounts of one Harness their own sign-in or usage (PS-05, US-04).",
+        "source": "PS-05",
+        "verdict": "not-covered",
+        "rows": ["AS-2314"]
+      },
+      {
+        "words": "AS-2301 reason: \"`print` writes SN-12 into each ticket\". SN-12 is a finding, not a rule, so `print` does not.",
+        "source": "SN-12",
+        "verdict": "wrong",
+        "rows": ["AS-2301", "SN-12"]
+      },
+      {
+        "words": "No ability or assumption: the fake sign-in, installer and update acts of a Harness CLI (PS-02, PS-03, PS-07, ST-14a). MA-1313 and AS-2314 give only states; the proxy refuses the hosts.",
+        "source": "PS-03",
+        "verdict": "not-covered",
+        "rows": ["MA-1313", "AS-2314"]
+      },
+      {
+        "words": "No ability or assumption: a fake MCP server with OAuth for MS-07 and AQ-09. FG-02 refuses each host with no fake.",
+        "source": "AQ-09",
+        "verdict": "not-covered",
+        "rows": ["FG-02", "AS-2317"]
+      },
+      {
+        "words": "AS-2321 lists the system calls and leaves out the app icon badge (NO-02) and keep awake (AU-16), so no line can check them.",
+        "source": "NO-02",
+        "verdict": "not-covered",
+        "rows": ["AS-2321"]
+      },
+      {
+        "words": "No ability or assumption: the native menu bar and app zoom (ST-24). A Scenario drives only the window.",
+        "source": "ST-24",
+        "verdict": "not-covered",
+        "rows": ["AS-2321"]
+      },
+      {
+        "words": "Prose of `verification-proof.md` names SN-12 as a rule that `print` writes into each ticket, not in a part. SN-12 is a finding and is in a part of file 3.",
+        "source": "SN-12",
+        "verdict": "wrong",
+        "rows": ["SN-12"]
+      }
+    ]
+  }
+]

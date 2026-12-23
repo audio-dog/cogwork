@@ -1,0 +1,114 @@
+[
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-23",
+    "read": "12ff737b",
+    "listed": 87,
+    "covered": 86,
+    "items": [
+      {
+        "words": "WR-56, WR-Q18: the card of the thread of a working Run shows the icon `RiLoader2Line` in the info colour, and the icon is still. The lines for the other states of a Run name their icon; TH-23.23 has only the words \"Working 5m\". Add the icon to TH-23.23 (the stillness needs no step: a Scenario cannot end in a motion).",
+        "source": "WR-56",
+        "verdict": "in-part",
+        "rows": ["TH-23.23", "WR-56", "WR-Q18"]
+      },
+      {
+        "words": "AS-312 says that after a turn that stops at a usage limit the row of the thread of a Run shows \"Failed\", with no condition. HA-28 gives this only with \"Resume after usage limits\" off, or with no reset time; with it on, the Run waits, and TH-23.76 shows \"Working\". Add the condition to the words of AS-312.",
+        "source": "HA-28",
+        "verdict": "wrong",
+        "rows": ["AS-312", "TH-23.72", "TH-23.76"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-24",
+    "read": "fb8e454e",
+    "listed": 38,
+    "covered": 37,
+    "items": [
+      {
+        "words": "KB-76: the Keybindings page shows the command with the label \"Thread Panel: Toggle\" in the group \"Other\" with the key caps of `Mod+Shift+B`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands).",
+        "source": "KB-76",
+        "verdict": "in-part",
+        "rows": ["KB-76", "TH-24.3", "TH-24.27"]
+      },
+      {
+        "words": "`files` lacks `apps/web/src/components/chat/ThreadRepositorySections.tsx` (386 lines). `ThreadDetailsPanel.tsx` renders it for the part \"Repositories\" of the card (SP-AP-42), and no feature lists the file.",
+        "source": "SP-AP-42",
+        "verdict": "wrong",
+        "rows": ["TH-24", "SP-AP-42"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-25",
+    "read": "271962db",
+    "listed": 36,
+    "covered": 30,
+    "items": [
+      {
+        "words": "KB-7: the Keybindings page shows the command with the label \"Right Panel: Close\" in the group \"Navigation\" with the key caps of `Mod+W`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands).",
+        "source": "KB-7",
+        "verdict": "in-part",
+        "rows": ["KB-7", "TH-25.18", "TH-25.19"]
+      },
+      {
+        "words": "KB-8: the Keybindings page shows the command with the label \"Right Panel: New\" in the group \"Navigation\" with the key caps of `Mod+T`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands). Also, no line presses `Mod+T` with the panel open and the focus in a terminal, the second half of the condition `rightPanelOpen && !terminalFocus`.",
+        "source": "KB-8",
+        "verdict": "in-part",
+        "rows": ["KB-8", "TH-25.13", "TH-25.37"]
+      },
+      {
+        "words": "KB-9: the Keybindings page shows the command with the label \"Right Panel: Toggle\" in the group \"Navigation\" with the key caps of `Mod+Alt+B`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands).",
+        "source": "KB-9",
+        "verdict": "in-part",
+        "rows": ["KB-9", "TH-25.4", "TH-25.36"]
+      },
+      {
+        "words": "KB-10: the Keybindings page shows the command with the label \"Right Panel: Toggle Maximized\" in the group \"Navigation\" with the key caps of `Mod+Alt+E`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands).",
+        "source": "KB-10",
+        "verdict": "in-part",
+        "rows": ["KB-10", "TH-25.10", "TH-25.11"]
+      },
+      {
+        "words": "KB-85: the Keybindings page shows the command with the label \"Reopen Closed Tab\" in the group \"Other\" with the key caps of `Mod+Shift+T`. No line has the label or the group (TH-10.25, TH-11.27 and TH-15.35 have such a line for their commands).",
+        "source": "KB-85",
+        "verdict": "in-part",
+        "rows": ["KB-85", "TH-25.20"]
+      },
+      {
+        "words": "SP-FR-8, SP-D14, SP-FR-240: the right panel of the chat is not in Settings, and no button and no shortcut opens it there. No feature lists these rows. TH-25.4 and KB-9 say that `Mod+Alt+B` opens the panel and that the rule always applies, so a builder can open it from Settings. Add the rows to `bears` and a line: on a page of Settings, a person presses `Mod+Alt+B`, and no right panel opens.",
+        "source": "SP-FR-8",
+        "verdict": "not-covered",
+        "rows": ["SP-FR-8", "SP-D14", "SP-FR-240", "KB-9", "TH-25.4"]
+      }
+    ]
+  },
+  {
+    "area": "threads-panel",
+    "round": 4,
+    "feature": "TH-26",
+    "read": "d1892bdd",
+    "listed": 18,
+    "covered": 17,
+    "items": [
+      {
+        "words": "SP-CH-11: with \"Open subagents and side chats in\" at \"Main view\", {mod}-click OR middle-click opens a Subagent in the side panel. TH-26.5 has only the `Mod` click; the middle click with \"Main view\" has a line only for a side chat (TH-42.30).",
+        "source": "SP-CH-11",
+        "verdict": "in-part",
+        "rows": ["TH-26.5", "SP-CH-11"]
+      },
+      {
+        "words": "TH-26.1 to TH-26.5 click \"the Subagent in the section Lineage of the details card\" and do not say if the Subagent runs. A Subagent that ended is only in the closed line \"Previous agents\" (LP-294, TH-42.28), so the control does not exist at the start. Each line states that the Subagent runs, or that \"Previous agents\" is open.",
+        "source": "LP-294",
+        "verdict": "wrong",
+        "rows": ["TH-26.1", "TH-26.2", "TH-26.3", "TH-26.4", "TH-26.5"]
+      }
+    ]
+  }
+]

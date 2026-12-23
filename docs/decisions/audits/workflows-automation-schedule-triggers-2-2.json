@@ -1,0 +1,96 @@
+[
+  {
+    "area": "automation-schedule-triggers",
+    "round": 2,
+    "feature": "AU-07a",
+    "read": "fedb481e",
+    "listed": 107,
+    "covered": 100,
+    "items": [
+      {
+        "words": "SP-GE-35: \"display.timestampFormat: each time that the app shows\". AU-07a.115 states that with \"Time format\" on \"12-hour\" the section \"When\" shows \"Each weekday at 09:00\", the 24-hour form. No row in its cites says that. Correct the line to the 12-hour form (for example \"Each weekday at 09:00 AM\", in the form that the app gives) and add SP-GE-35 to bears and cites. The same rule applies to the time of \"One time, at …\".",
+        "source": "SP-GE-35",
+        "verdict": "wrong",
+        "rows": ["AU-07a.115"]
+      },
+      {
+        "words": "AU-07a.5, .6 and .90 quote an exact time (\"08:30\", \"09:00\", \"2026-12-19 12:00\") and set no \"Time format\". Under SP-GE-35 the form then follows the locale, which a Scenario cannot set (MA-627). Put \"Time format\" is \"24-hour\" in the start of each line.",
+        "source": "SP-GE-35",
+        "verdict": "wrong",
+        "rows": ["AU-07a.5", "AU-07a.6", "AU-07a.90"]
+      },
+      {
+        "words": "OS-02: each known bad sequence is also a fixed case of the generated test of NW-60. The row is not in bears, and the feature lists OS-01, NW-60, NW-61 and MA-523 only.",
+        "source": "OS-02",
+        "verdict": "not-covered",
+        "rows": ["OS-01", "NW-60"]
+      },
+      {
+        "words": "MA-536: the known bad sequences that are fixed cases of the generated test (a second failure of the same job on the same commit during an active Run; a release of the Claim that fails, then the check fails again; a Run that ends as done while the check is still failed; and the others in the row). Not in bears, not handed over.",
+        "source": "MA-536",
+        "verdict": "not-covered",
+        "rows": ["NW-60", "NW-61"]
+      },
+      {
+        "words": "NW-08: the page for one Work item, found by URL, number or title, has one sentence for each Workflow, the Runs and the Parks. No line of AU-07a has it (only the Tool work-items, .71 and .110). The area hands the row to AU-06 and AU-14, and no line of any feature cites it for this page.",
+        "source": "NW-08",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.71"]
+      },
+      {
+        "words": "NW-08: the person also asks \"why not?\" in the \"Needs you\" tab. No line of AU-07a or of a different feature cites the row for this. Handed to AU-06 and AU-14.",
+        "source": "NW-08",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.71"]
+      },
+      {
+        "words": "WE-27: plan mode on a Harness with no plan mode is a Diagnostic that stops the Workflow (\"Cursor has no plan mode\" in the prototype). The row is in bears, the lines cite it only for chain, match and result, and no line of any feature has this case. Handed to AU-05.",
+        "source": "WE-27",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.38", "AU-07a.41"]
+      },
+      {
+        "words": "WE-27: advice when the instructions name an MCP server that \"requires\" does not list (message: The instructions name the MCP server \"{name}\", and `requires` does not list it). No line of any feature has it. Handed to AU-05.",
+        "source": "WE-27",
+        "verdict": "not-covered",
+        "rows": ["AU-07a.92", "AU-07a.93"]
+      },
+      {
+        "words": "AU-07a.62 and .64 only expect that no Run starts, and do not say that the person who adds the label or opens the issue has write access. With SP-08 on by default, no Run starts for a person without write access, so each line also passes with a filter or a Project selection that does nothing. Say \"A person with write access\".",
+        "source": "SP-08",
+        "verdict": "wrong",
+        "rows": ["AU-07a.62", "AU-07a.64"]
+      },
+      {
+        "words": "AU-07a.16 and .18 describe the popover and do not quote its title \"Who can start a Run\" or the placeholder of the field, \"Named people: octocat, hubot\" (accessible name \"Named people\").",
+        "source": "WE-33",
+        "verdict": "wrong",
+        "rows": ["AU-07a.16", "AU-07a.18"]
+      },
+      {
+        "words": "AU-07a.4: \"clicks hour and sets 30 minutes\" names no control. The popover has the title \"Each\", a number field \"Interval\" and a select \"Unit of interval\" with \"minutes\", \"hours\", \"days\".",
+        "source": "WE-31",
+        "verdict": "wrong",
+        "rows": ["AU-07a.4"]
+      },
+      {
+        "words": "AU-07a.12 describes the menu of the filters and does not quote its title \"Filters\".",
+        "source": "WE-32",
+        "verdict": "wrong",
+        "rows": ["AU-07a.12"]
+      },
+      {
+        "words": "AU-07a.30: \"clicks the remove control of the chip\" does not quote its accessible name \"Remove the match on verdict\".",
+        "source": "WE-38",
+        "verdict": "wrong",
+        "rows": ["AU-07a.30"]
+      },
+      {
+        "words": "files of AU-07a does not list apps/server/src/scheduledTasks/ScheduledTaskService.ts. It holds the loop that fires a schedule, the missed time and the local time zone (localNow), and AS-2919 of this feature cites it. Schedule.ts has only the calculations.",
+        "source": "AU-07a",
+        "verdict": "wrong",
+        "rows": ["AS-2919"]
+      }
+    ]
+  }
+]
