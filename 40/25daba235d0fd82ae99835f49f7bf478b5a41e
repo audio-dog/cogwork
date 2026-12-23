@@ -1,0 +1,45 @@
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_6c9679159148a1 94-113
+docs/decisions/audits/chat-pull-requests-link-1-a.json
+  s_c8d82926218d7d::t_4ab3a4ab11c182 54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288
+docs/decisions/audits/chat-pull-requests-link-1-b.json
+  s_c8d82926218d7d::t_cf031404e4451a 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,174-178,184-188,194-198,204-208,214-218,224-228
+docs/decisions/audits/chat-pull-requests-link-1-c.json
+  s_c8d82926218d7d::t_d84c20a26b76c8 14-18,24-28,34-38,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_00ff3e8c54a58d 28-32,98-123,166-167,209-214,359-360,378-383,427-428,449-451,471-504
+docs/decisions/rows/chat-pull-requests-link-1.json
+  s_c8d82926218d7d::t_2de25e662f548d 84,95,106,150,161,183,194,425,429
+docs/decisions/rows/chat-pull-requests-link-2.json
+  s_c8d82926218d7d::t_92cc2bfd9909e9 29,40,51,150,319
+docs/decisions/rows/chat-pull-requests-link-3.json
+  s_c8d82926218d7d::t_6f522ba6001a7b 152,158,165,171,178,182,310,332
+docs/decisions/rows/chat-pull-requests-link-4.json
+  s_c8d82926218d7d::t_96fad5db5927b9 7,361,365
+docs/decisions/rows/chat-pull-requests-link-5.json
+  s_c8d82926218d7d::t_7afdf8fa1c2268 135,137,141,295
+docs/decisions/rows/chat-pull-requests-link-6.json
+  s_c8d82926218d7d::t_9e1ea4827f88ac 80
+docs/decisions/rows/chat-pull-requests-link-7.json
+  s_c8d82926218d7d::t_71c177204cc891 145,151,158-161,164,230,252
+docs/decisions/rows/chat-pull-requests-link-8.json
+  s_c8d82926218d7d::t_201a5c9c238e22 1-305
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_e16f89cf99bd21 7,18-19,23,101-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4025daba235d0fd82ae99835f49f7bf478b5a41e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
