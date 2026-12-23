@@ -257,7 +257,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person writes \"client-1\" into \"Client ID\", clicks \"Automatic\" and saves the server. The edit dialog of the server shows \"Client registration\" on \"Automatic\", and no text after a click on \"Manual\".",
+    "words": "A person writes \"client-1\" into \"Client ID\", clicks \"Automatic\" and saves the server. The edit dialog of the server shows \"Client registration\" on \"Automatic\". After a click on \"Manual\", \"Client ID\" is empty.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-07",

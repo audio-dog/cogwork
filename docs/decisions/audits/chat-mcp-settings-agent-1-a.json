@@ -33,253 +33,421 @@
           "AS-6501",
           "AS-6606",
           "AS-6608"
-        ]
+        ],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-Q12 gives the key \"mcpServer.<name>.enabled\", and the lines and the assumptions of this area have it. AS-6608 is removed, because AS-6501 decides the same point. The fault is in AS-6501 and in the lines of MS-02, which are of the area mcp-project-skills."
+        }
       },
       {
         "words": "MS-07.4 gives the empty state \"Add one here.\" (AS-6604). MS-02.4 gives \"Add one here, or from the servers your agents use below.\" for the same card. MS-02.4 is the line to correct.",
         "source": "AS-6604",
         "verdict": "wrong",
-        "rows": ["MS-07.4", "MS-02.4"]
+        "rows": ["MS-07.4", "MS-02.4"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-6604 gives \"Add one here.\", and MS-07.4 has it. The fault is in MS-02.4, which is of the area mcp-project-skills. AS-6604 now goes to MS-02."
+        }
       },
       {
         "words": "MS-07.113 and MS-07.114 do not state \"Manual\", a \"Client ID\", a correct \"Name\" or a correct \"URL\". The two fields exist only with \"Manual\", and only the first problem shows (SP-TO-75). The expected message cannot show. State each of the four in the start.",
         "source": "SP-TO-75",
         "verdict": "wrong",
-        "rows": ["MS-07.113", "MS-07.114"]
+        "rows": ["MS-07.113", "MS-07.114"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.113", "MS-07.114"]
+        }
       },
       {
         "words": "MS-07.108 does not state a correct \"Name\". The dialog shows the message of \"Name\" first, so the URL message does not show. Add \"with a correct name\".",
         "source": "SP-TO-75",
         "verdict": "wrong",
-        "rows": ["MS-07.108"]
+        "rows": ["MS-07.108"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.108"]
+        }
       },
       {
         "words": "These lines do not state a correct \"Name\" and a correct \"Command\" or \"URL\". With the start as written, the message of \"Name\" shows first and the message of the variable row does not show (SP-TO-75). Add the correct name and command or URL to each.",
         "source": "SP-TO-75",
         "verdict": "wrong",
-        "rows": ["MS-07.115", "MS-07.116", "MS-07.117", "MS-07.118", "MS-07.119", "MS-07.121"]
+        "rows": ["MS-07.115", "MS-07.116", "MS-07.117", "MS-07.118", "MS-07.119", "MS-07.121"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.115", "MS-07.116", "MS-07.117", "MS-07.118", "MS-07.119", "MS-07.121"]
+        }
       },
       {
         "words": "These lines say that the dialog closes and the server is in the list, but they give no \"Name\" and no \"Command\" or \"URL\". The save does not occur as written. Add them.",
         "source": "SP-TO-75",
         "verdict": "wrong",
-        "rows": ["MS-07.120", "MS-07.122"]
+        "rows": ["MS-07.120", "MS-07.122"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.120", "MS-07.122"]
+        }
       },
       {
         "words": "The result \"and no text after a click on \\\"Manual\\\"\" has no clear meaning. State that after a click on \"Manual\", \"Client ID\" is empty.",
         "source": "SP-TO-87",
         "verdict": "wrong",
-        "rows": ["MS-07.96"]
+        "rows": ["MS-07.96"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.96"]
+        }
       },
       {
         "words": "SP-TO-151 decides no behaviour (\"the build must decide\"), and no assumption holds the choice. The two lines state one. t3code keeps the draft and saves over the change (`McpServerDialog.tsx`), so either CD-07 applies and the source of the lines is t3code, or an assumption holds the choice and the lines cite it.",
         "source": "SP-TO-151",
         "verdict": "wrong",
-        "rows": ["MS-07.136", "MS-07.137"]
+        "rows": ["MS-07.136", "MS-07.137"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.136", "MS-07.137"]
+        }
       },
       {
         "words": "MS-07.49 does not give the server a value of its own. With no value the reset button does not exist. Add the start, for example \"\\\"playwright\\\" is off for \\\"All projects\\\"\".",
         "source": "SP-FR-113",
         "verdict": "wrong",
-        "rows": ["MS-07.49"]
+        "rows": ["MS-07.49"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.49"]
+        }
       },
       {
         "words": "SP-A8 (the profile of the Tool gate) and WI-06 (replaced by SP-14 and AM-01) are in `bears` and do not bear on the page \"Tools\". Remove them.",
         "source": "SP-A8",
         "verdict": "wrong",
-        "rows": ["SP-A8", "WI-06"]
+        "rows": ["SP-A8", "WI-06"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "The prose of `docs/spec/chat/mcp-settings-agent.md` states behaviour: \"Cogwork keeps one list of MCP servers for the machine and gives each server that is on to each Harness\", and \"A person adds, changes, turns off and removes an MCP server on this page. The page also shows the state of each server.\"",
         "source": "SP-TO-109",
         "verdict": "wrong",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "The tooltip of the name of a server row shows the full name. No line.",
         "source": "SP-TO-16",
         "verdict": "not-covered",
-        "rows": ["MS-07.16"]
+        "rows": ["MS-07.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.154"]
+        }
       },
       {
         "words": "The tooltip of the address or command shows the full text. No line.",
         "source": "SP-TO-17",
         "verdict": "not-covered",
-        "rows": ["MS-07.16"]
+        "rows": ["MS-07.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.155"]
+        }
       },
       {
         "words": "The accessible name of the reset button is \"Reset Use ${server} to default\". No line of MS-07.",
         "source": "SP-TO-32",
         "verdict": "not-covered",
-        "rows": ["MS-07.46", "MS-07.48"]
+        "rows": ["MS-07.46", "MS-07.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.156"]
+        }
       },
       {
         "words": "The accessible name of the switch of a row is \"Use ${server}\". No line of MS-07 states it; only lines of MS-02 use it.",
         "source": "SP-TO-28",
         "verdict": "in-part",
-        "rows": ["MS-07.37"]
+        "rows": ["MS-07.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.156"]
+        }
       },
       {
         "words": "The accessible name of the button \"More\" is \"More for ${server}\". No line.",
         "source": "SP-TO-35",
         "verdict": "in-part",
-        "rows": ["MS-07.32", "MS-07.50"]
+        "rows": ["MS-07.32", "MS-07.50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.156"]
+        }
       },
       {
         "words": "The accessible name of \"Check again\" is \"Check ${server} again\". No line.",
         "source": "SP-TO-26",
         "verdict": "in-part",
-        "rows": ["MS-07.33"]
+        "rows": ["MS-07.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.157"]
+        }
       },
       {
         "words": "For a Project, the accessible name of the disabled \"Add server\" is \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\" MS-07.12 and .13 give only the tooltip. MS-02.7 has the name.",
         "source": "SP-TO-5",
         "verdict": "in-part",
-        "rows": ["MS-07.12", "MS-07.13"]
+        "rows": ["MS-07.12", "MS-07.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.158"]
+        }
       },
       {
         "words": "For a Project, the accessible name of the disabled \"More\" is the same sentence. No line.",
         "source": "SP-TO-37",
         "verdict": "in-part",
-        "rows": ["MS-07.14", "MS-07.15"]
+        "rows": ["MS-07.14", "MS-07.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.158"]
+        }
       },
       {
         "words": "The accessible name of the value field is \"Value of ${name}\", and \"Value of header ${name}\" for a header. No line.",
         "source": "SP-TO-61",
         "verdict": "in-part",
-        "rows": ["MS-07.76", "MS-07.80"]
+        "rows": ["MS-07.76", "MS-07.80"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.159", "MS-07.160"]
+        }
       },
       {
         "words": "The accessible name of the name field is \"Variable name\" or \"Header name\". The lines give only the placeholders.",
         "source": "SP-TO-60",
         "verdict": "in-part",
-        "rows": ["MS-07.76", "MS-07.77"]
+        "rows": ["MS-07.76", "MS-07.77"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.159", "MS-07.160"]
+        }
       },
       {
         "words": "The accessible name of the remove button of a header row is \"Remove header\". Only \"Remove variable\" has a line.",
         "source": "SP-TO-63",
         "verdict": "in-part",
-        "rows": ["MS-07.79"]
+        "rows": ["MS-07.79"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.160"]
+        }
       },
       {
         "words": "A text in \"Client secret\" replaces the saved secret at the save, and an edit that leaves the field empty keeps the saved secret (SP-TO-88). No line for either.",
         "source": "SP-TO-69",
         "verdict": "not-covered",
-        "rows": ["MS-07.94"]
+        "rows": ["MS-07.94"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.161", "MS-07.162"]
+        }
       },
       {
         "words": "\"Client secret\" is a password field. No line says that it hides the text.",
         "source": "SP-TO-69",
         "verdict": "in-part",
-        "rows": ["MS-07.95"]
+        "rows": ["MS-07.95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.163"]
+        }
       },
       {
         "words": "A secret header and a client secret also go to the Credential store and not to a Settings file. MS-07.87 covers only a secret variable.",
         "source": "SP-TO-110",
         "verdict": "in-part",
-        "rows": ["MS-07.87"]
+        "rows": ["MS-07.87"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.164"]
+        }
       },
       {
         "words": "The placeholder of \"Issuer, if not the server's own\" is \"https://\". No line.",
         "source": "SP-TO-70",
         "verdict": "in-part",
-        "rows": ["MS-07.90", "MS-07.95"]
+        "rows": ["MS-07.90", "MS-07.95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.165"]
+        }
       },
       {
         "words": "The placeholder of \"Token endpoint, if not on the issuer's address\" is \"https://\". No line.",
         "source": "SP-TO-71",
         "verdict": "in-part",
-        "rows": ["MS-07.90", "MS-07.95"]
+        "rows": ["MS-07.90", "MS-07.95"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.165"]
+        }
       },
       {
         "words": "A click on the label of a field of the form puts the cursor in the field. No line.",
         "source": "SP-TO-49",
         "verdict": "in-part",
-        "rows": ["MS-07.98"]
+        "rows": ["MS-07.98"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.166"]
+        }
       },
       {
         "words": "The field with the message has the invalid look, and the message has the role \"alert\". The lines give only the text below the field.",
         "source": "SP-TO-75",
         "verdict": "in-part",
-        "rows": ["MS-07.98"]
+        "rows": ["MS-07.98"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.167"]
+        }
       },
       {
         "words": "A \"Command\" with only spaces shows \"Enter the command that starts the server.\" The lines use only an empty field.",
         "source": "SP-TO-78",
         "verdict": "in-part",
-        "rows": ["MS-07.99"]
+        "rows": ["MS-07.99"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.168"]
+        }
       },
       {
         "words": "The rows are checked from the top, and the first row with a problem gets the message. No line has two rows with a problem.",
         "source": "SP-TO-84",
         "verdict": "in-part",
-        "rows": ["MS-07.118"]
+        "rows": ["MS-07.118"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.169"]
+        }
       },
       {
         "words": "Spaces at the ends of the command, of a variable name and of the client fields go at the save. MS-07.124 has only the name and the URL.",
         "source": "SP-TO-87",
         "verdict": "in-part",
-        "rows": ["MS-07.124"]
+        "rows": ["MS-07.124"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.170", "MS-07.171"]
+        }
       },
       {
         "words": "A URL server that needs a sign-in and has a header shows no status note: the sign-in rule (SP-TO-24) comes before \"Uses headers\". No line has this case.",
         "source": "SP-TO-18",
         "verdict": "in-part",
-        "rows": ["MS-07.23", "MS-07.26"]
+        "rows": ["MS-07.23", "MS-07.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.172"]
+        }
       },
       {
         "words": "The list has no note \"Plain HTTP\", for example for an `http://` server. MS-07.27 covers only the group \"Signed in\".",
         "source": "SP-TO-136",
         "verdict": "in-part",
-        "rows": ["MS-07.27"]
+        "rows": ["MS-07.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.173"]
+        }
       },
       {
         "words": "The page shows no banner \"The MCP gateway is off, so you can't sign in here.\" and no \"Open Labs\". No line.",
         "source": "SP-TO-135",
         "verdict": "not-covered",
-        "rows": ["MS-07.26"]
+        "rows": ["MS-07.26"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.174"]
+        }
       },
       {
         "words": "The column headings are hidden from a screen reader. No picture shows this, and no line or assumption names it.",
         "source": "SP-TO-9",
         "verdict": "not-covered",
-        "rows": ["MS-07.16"]
+        "rows": ["MS-07.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.175"]
+        }
       },
       {
         "words": "The icon of a server is hidden from a screen reader. No line or assumption names it.",
         "source": "SP-TO-15",
         "verdict": "in-part",
-        "rows": ["MS-07.16"]
+        "rows": ["MS-07.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.175"]
+        }
       },
       {
         "words": "A key that the Project file cannot hold also shows as warning text in the row of the server (SP-FR-134, SP-FR-146, SP-TO-149). MS-07.150 gives only the banner.",
         "source": "SP-FR-134",
         "verdict": "in-part",
-        "rows": ["MS-07.150"]
+        "rows": ["MS-07.150"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.176"]
+        }
       },
       {
         "words": "The reset button shows for a key in the file also when its value is not valid, and it removes the key (SP-FR-110, SP-FR-138, which `bears` does not list). MS-07.148 does not state it.",
         "source": "SP-FR-110",
         "verdict": "in-part",
-        "rows": ["MS-07.148"]
+        "rows": ["MS-07.148"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.177"]
+        }
       },
       {
         "words": "A machine file that does not parse does not make the switches of a Project read-only. No line.",
         "source": "SP-FR-116",
         "verdict": "not-covered",
-        "rows": ["MS-07.144"]
+        "rows": ["MS-07.144"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.178"]
+        }
       },
       {
         "words": "SP-FR-117 is not in `bears`. A read-only switch is in the tab order with a focus ring, and its tooltip also opens with the keyboard. No line.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["MS-07.144"]
+        "rows": ["MS-07.144"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.179"]
+        }
       },
       {
         "words": "SP-FR-142 is not in `bears`. The banner line of a bad value of the key of a server has the link \"Show the setting\", which goes to the row of the server. No line.",
         "source": "SP-FR-142",
         "verdict": "not-covered",
-        "rows": ["MS-07.147"]
+        "rows": ["MS-07.147"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MS-07.180"]
+        }
       }
     ]
   }

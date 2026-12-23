@@ -136,7 +136,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks the reset button of the row \"playwright\". The keyboard focus is on that row.",
+    "words": "\"playwright\" is off for \"All projects\". A person clicks the reset button of the row \"playwright\". The keyboard focus is on that row.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-07",
