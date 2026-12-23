@@ -198,5 +198,40 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-419",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AM-03 says that no Cogwork Tool gives an agent more than the Permission mode of its thread, and it names three acts: the start of a thread, a message, and the answer to an agent question. TO-10 says that an agent can use the thread Tools on each thread of the person. No row says if `thread-update` can change a thread whose Permission mode is broader. It can: an agent in \"Supervised\" or in plan mode renames, pins, snoozes, settles, archives and marks as unread a thread in \"Full access\", and changes its model. The other choice: `thread-update` refuses each change of a thread whose mode is broader, as t3code does.",
+    "reason": "These changes start no work in the broader mode, and AM-03 does not name them. TO-10 names each thread of the person.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/McpToolAccess.ts#L233"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-420",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that `thread-update` changes the model, and AS-401 takes the account, the model and the effort, so a call can name a model of a different Harness. PH-04 says that in the chat the person starts a handoff. `thread-update` takes only a model of the Harness that the thread has. For a model of a different Harness, the call gives a Tool failure, and the thread keeps its model. The other choice: the thread changes its Harness, and its next turn gets a portable handoff, as when the person selects the model.",
+    "reason": "PH-04 is the more specific row: a change of the Harness starts a handoff, and the choice is that of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-421",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-401 lets one call of `thread-update` have more than one field, and no row says in which order Cogwork applies them, or what occurs when it refuses one. Cogwork first undoes a state (`archived: false`, `settled: false`, `snoozedUntil: null`), then applies the title, the model, `pinned` and `unread`, then a new `snoozedUntil`, then `settled: true`, and `archived: true` last. It stops at the first field that it refuses. The fields before it stay applied, and the Tool failure gives the state that the thread has then. The other choice: when Cogwork refuses one field, it applies none.",
+    "reason": "TO-40: a Tool failure has \"the state that the Tool reached\". With this order, a call with `archived: false` and `pinned: true` gives a pinned card. t3code has one act for each call, so it gives no order.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

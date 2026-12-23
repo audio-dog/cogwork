@@ -264,5 +264,16 @@
     "proof": "scenario",
     "feature": "TH-29",
     "cites": ["WR-Q11", "SP-KB-311", "KB-30"]
+  },
+  {
+    "id": "TH-27.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has one turn. A person types `/si` in the composer and presses Enter. The composer has the text \"/side \" and no chip, and the right panel shows no side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-27",
+    "cites": ["LP-289", "AS-313"]
   }
 ]

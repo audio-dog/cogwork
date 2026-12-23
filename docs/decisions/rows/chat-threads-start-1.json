@@ -99,11 +99,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Projects \"cogwork\" and \"docs-site\" exist. A person clicks the Project name in the headline of the home screen. A menu opens with the items \"cogwork\", \"docs-site\" and \"No project\".",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist. A person clicks the Project name in the headline of the home screen. A menu opens. Its only items are \"cogwork\", \"docs-site\" and \"No project\", and it has no search field.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["LP-117", "LP-116"]
+    "cites": ["LP-117", "LP-116", "AS-109"]
   },
   {
     "id": "TH-01.10",

@@ -158,5 +158,73 @@
     "proof": "scenario",
     "feature": "TH-09",
     "cites": ["SP-FR-11"]
+  },
+  {
+    "id": "TH-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and the last message of the person is in a thread of \"cogwork\". A thread of \"docs-site\" is open. A person clicks the icon button \"New thread\" in the header of the thread list. The home screen shows the headline \"What should we build in docs-site?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-108", "LP-16", "LP-116"]
+  },
+  {
+    "id": "TH-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and the last message of the person is in a thread of \"cogwork\". A thread of \"docs-site\" is open. A person presses Cmd+N (Ctrl+N on Windows and Linux). The home screen shows the headline \"What should we build in docs-site?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-108", "KB-13", "LP-116"]
+  },
+  {
+    "id": "TH-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Projects \"cogwork\" and \"docs-site\" exist, and a thread of \"docs-site\" is open. A person holds Shift and clicks the icon button \"New thread\" in the header of the thread list. The home screen shows the headline \"What should we build in docs-site?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-108", "LP-116"]
+  },
+  {
+    "id": "TH-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project, and it starts. The header of the thread list has the search field \"Search\" and the icon buttons \"Projects\", \"View\" and \"New thread\". The button \"New thread\" is not disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["AS-110", "LP-D2"]
+  },
+  {
+    "id": "TH-02.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app has no Project, and a thread with no Project is open. A person clicks the icon button \"New thread\" in the header of the thread list. The home screen shows the headline \"What should we work on?\", the Project picker \"No project\" below it, and the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-02",
+    "cites": ["AS-108", "LP-119"]
+  },
+  {
+    "id": "TH-08.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of a Project is not a Repository, and a chat thread works in it. A person looks at the card of the thread. The third line of the card shows the icon of the Harness at the right, and it shows no branch icon and no branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/sidebar/SidebarThreadRow.tsx#L1586"
+    ],
+    "proof": "scenario",
+    "feature": "TH-08",
+    "cites": ["LP-49"]
   }
 ]

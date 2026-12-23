@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The window is 700 px wide, and the Project \"cogwork\" exists. A person opens the home screen. The headline and the full composer card are inside the window, and no part of them is cut.",
+    "words": "The window is 700 px wide, and the Project \"cogwork\" exists. A person opens the home screen. The headline is \"What should we build in cogwork?\". The headline and the full composer card are inside the window, and no part of them is cut.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-01",
-    "cites": ["MA-622"]
+    "cites": ["MA-622", "LP-116"]
   },
   {
     "id": "TH-03.9",

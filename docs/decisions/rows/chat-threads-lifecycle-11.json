@@ -290,7 +290,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects a Project on the page Threads and turns \"Keep threads with a PR\" on. A thread of that Project and a thread of a different Project each have a link to an open pull request. The clock moves 8 days forward, and the first thread is in the open list and the second is in the shelf \"Settled\".",
+    "words": "The Settings file of a Project has \"Keep threads with a PR\" on. A thread of that Project and a thread of a different Project each have a link to an open pull request. The clock moves 8 days forward, and the first thread is in the open list and the second is in the shelf \"Settled\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",

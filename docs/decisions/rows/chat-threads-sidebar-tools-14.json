@@ -315,5 +315,49 @@
     "proof": "scenario",
     "feature": "TH-47",
     "cites": ["AS-418"]
+  },
+  {
+    "id": "TH-34a.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread uses Claude Code. The agent calls the Tool `thread-update` with that thread and a model of Codex. The Tool call gives a failure, and the composer of the second thread shows the same model as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-420", "PH-04", "TO-40"]
+  },
+  {
+    "id": "TH-34a.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of the agent has the Permission mode \"Supervised\", and a second thread has \"Full access\". The agent calls the Tool `thread-update` with the second thread and the title \"Repair the login test\". The row of the second thread in the sidebar shows \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-419", "TO-10", "AM-03"]
+  },
+  {
+    "id": "TH-34a.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Working\" is open and has the row of a second thread, which works. The agent calls the Tool `thread-update` with that thread, the title \"Repair the login test\" and `settled: true`. The Tool call gives a failure, and the row in the shelf \"Working\" shows \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-421", "AS-401", "TO-40", "WR-47"]
+  },
+  {
+    "id": "TH-34a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Archive page of Settings lists a second thread. The agent calls the Tool `thread-update` with that thread, `archived: false` and `pinned: true`. The sidebar shows the row of that thread with the pin icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["AS-421", "AS-401"]
   }
 ]

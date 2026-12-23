@@ -272,7 +272,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A chat thread works in the Project folder, with no worktree. A person looks at its card. The third line of the card shows a branch icon and \"main\", and no name of a machine.",
+    "words": "A chat thread works in the Project folder, with no worktree, and that folder is on the branch \"main\". A person looks at its card. The third line of the card shows a branch icon and \"main\", and no name of a machine.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-08",

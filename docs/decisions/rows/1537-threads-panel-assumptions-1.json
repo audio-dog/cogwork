@@ -97,5 +97,18 @@
     "sources": [],
     "proof": "scenario",
     "state": "open"
+  },
+  {
+    "id": "AS-313",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-289 says that a pick in the menu of the composer becomes a chip, and it lists `/side` and `/btw` in that menu. The prototype writes a text for these two commands. A pick of `/side` or `/btw` writes the command and a space into the composer as text, with no chip, and starts no side chat. The side chat starts when the person sends the message. The other choice: the pick becomes a chip, and the person types the question after it.",
+    "reason": "The prototype and t3code write the text, and the chips of the prototype are for a file, a thread and a Skill.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L2401"
+    ],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

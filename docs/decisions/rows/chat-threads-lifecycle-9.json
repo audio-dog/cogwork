@@ -215,5 +215,60 @@
     "proof": "scenario",
     "feature": "TH-12",
     "cites": ["SP-TH-69"]
+  },
+  {
+    "id": "TH-15.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has two cards, and no person moved a card. The shelf \"Settled\" is open, and its only thread is older than the two threads. A person clicks \"Un-settle\" on its row. The card of the thread is the first card of the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSort.ts#L141",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-15",
+    "cites": ["LP-71"]
+  },
+  {
+    "id": "TH-19.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in the shelf \"Settled\", because it had no activity for 8 days. A person clicks \"Un-settle\" on its row, and the clock moves 1 day forward. The card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadSettlementService.ts#L189",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-61"]
+  },
+  {
+    "id": "TH-19.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is in the shelf \"Settled\", because its pull request merged on GitHub. A person clicks \"Un-settle\" on its row, and the clock moves 1 day forward. The card of the thread is in the open list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ThreadSettlementService.ts#L189",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5503"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-59"]
+  },
+  {
+    "id": "TH-19.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The automatic settlement put a thread into the shelf \"Settled\", and a person clicked \"Un-settle\" on its row. The person sends a message in the thread, the agent replies, and the clock moves 8 days forward. The thread is in the shelf \"Settled\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L8131"
+    ],
+    "proof": "scenario",
+    "feature": "TH-19",
+    "cites": ["SP-TH-88", "SP-TH-61"]
   }
 ]

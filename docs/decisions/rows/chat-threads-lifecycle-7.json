@@ -347,7 +347,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sets \"Days of inactivity before auto-settle\" to 3. The clock moves 4 days forward, and a thread with no activity is in the shelf \"Settled\".",
+    "words": "The machine Settings file has 3 for the days of inactivity. The clock moves 4 days forward, and a thread with no activity is in the shelf \"Settled\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-19",

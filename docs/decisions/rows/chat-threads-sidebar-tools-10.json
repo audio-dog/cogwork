@@ -292,5 +292,16 @@
     "proof": "scenario",
     "feature": "TH-47",
     "cites": ["LP-39"]
+  },
+  {
+    "id": "TH-39.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope has only \"docs\", and a thread of \"cogwork\" is open. The person clicks \"New thread\" in the header of the thread list. The home screen shows the headline \"What should we build in docs?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-39",
+    "cites": ["AS-108"]
   }
 ]
