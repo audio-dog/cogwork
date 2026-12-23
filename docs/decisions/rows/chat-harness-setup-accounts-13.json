@@ -308,5 +308,27 @@
     "proof": "scenario",
     "feature": "PS-06",
     "cites": ["AS-6704", "SP-HA-140"]
+  },
+  {
+    "id": "PS-05.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of \"docs-site\" and a thread of \"api\" use \"Cursor\", and \"All projects\" is selected on the page Harnesses. A person turns off \"Enable Cursor\". Each of the two threads shows the banner \"Cursor is turned off\" with \"Pick a model to continue.\" and the button \"Pick a model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-324", "AS-3525"]
+  },
+  {
+    "id": "PS-05.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread on \"Cursor\". A person turns off \"Enable Cursor\" with \"All projects\" selected. The turn continues to its end, and the timeline shows the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3525"]
   }
 ]

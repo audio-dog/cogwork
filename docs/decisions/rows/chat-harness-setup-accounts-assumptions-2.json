@@ -125,10 +125,22 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-HA-324 says that a thread whose account is off shows the state of SP-MP-32, and AS-3902 gives that state only for the model picker. t3code selects a different account for the next message and shows nothing. The spec assumes a banner in the thread, in the form of AS-3517: the title \"{account} is turned off\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled. The banner goes when the person picks a model of a different account, or turns the account on. The other choice: Cogwork selects a different account by itself, as t3code does.",
+    "words": "SP-HA-324 says that a thread whose account is off shows the state of SP-MP-32, and AS-3902 gives that state only for the model picker. t3code selects a different account for the next message and shows nothing. The spec assumes a banner in the thread, in the form of AS-3517: the title \"{account} is turned off\", the text \"Pick a model to continue.\" and the button \"Pick a model\", which opens the model picker of the composer. The banner has no dismiss button, and the send button is disabled. The banner goes when the person picks a model of a different account, or turns the account on. A turn that works continues to its end. For an account that is off for one Project, only the threads of that Project show the banner. The other choice: Cogwork selects a different account by itself, as t3code does.",
     "reason": "SP-HA-324 asks for a state that a person sees, and a change of the account with no text can use the wrong sign-in. The words \"is turned off\" are those of SP-TH-91.",
     "sources": [],
     "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3526",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TS-05 hides the control of a capability until its case passed on the real Harness. HC-34 (second account) and HC-35 (sign-in) are capabilities of each of the three Harnesses, so no Scenario can reach a Harness that does not declare one of them. The spec assumes a test of the module with an adapter that declares neither one. With no sign-in, the row \"Account\" and the dialog \"Add account\" have no button that starts a sign-in. With no second account, the step \"Harness\" of the dialog \"Add account\" does not list the Harness, and the Tool `harness-accounts` refuses `add` for it. The other choice: the controls always show, because each Harness has the two capabilities.",
+    "reason": "TS-05: a wrong capability gives a control that fails. Not each case of HC-34 has a clear result: HT-10-11 is doubtful on Codex, and HT-10-13 did not run on Cursor. The form is that of AS-7012.",
+    "sources": [],
+    "proof": "module-test",
+    "cites": ["TS-05"],
     "state": "open"
   }
 ]
