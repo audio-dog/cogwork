@@ -1,0 +1,171 @@
+[
+  {
+    "id": "MO-11a.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model is \"Haiku 5\". A person opens \"Advanced\" in the card \"Commits & pull requests\". The model button of the row \"Source control writer model\" shows the mark of Claude, \"Haiku 5\" and a down arrow, in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-74"]
+  },
+  {
+    "id": "MO-11a.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"merge request\" in the search field of Settings. The list of results has \"Commit and pull request writing\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-62"]
+  },
+  {
+    "id": "MO-11a.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model is \"GPT-5.6\", and the machine Settings file has the writer effort `max`. The effort button of the row \"Source control writer model\" shows \"Extra High\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-MP-23", "SP-MP-71"]
+  },
+  {
+    "id": "MO-11a.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model of the machine is a model of Codex, and the account \"Codex\" is off only for the Project \"docs-site\". A person selects \"docs-site\" on the page Source control & issues and opens \"Advanced\" in the card \"Commits & pull requests\". The row \"Source control writer model\" shows \"Codex is turned off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-HA-324", "AS-4007"]
+  },
+  {
+    "id": "MO-11a.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model of the machine is a model of Codex, and the account \"Codex\" is off only for the Project \"docs-site\". A person selects \"All projects\" on the page Source control & issues and opens \"Advanced\" in the card \"Commits & pull requests\". The row \"Source control writer model\" does not show \"Codex is turned off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-HA-324"]
+  },
+  {
+    "id": "MO-11a.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file does not parse, and \"All projects\" is selected. A person opens \"Advanced\" in the card \"Commits & pull requests\" and clicks the switch \"Use a separate source control writer model\". The switch does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-69", "SP-FR-116"]
+  },
+  {
+    "id": "MO-11a.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Commit and pull request writing\" is \"Custom instructions\". The machine has the instructions \"Keep it plain.\", and the Project \"docs-site\" has \"Write in French.\" A person makes the text area of \"docs-site\" empty, moves the focus out, and commits with an empty message in a thread of \"docs-site\". The request that the fake Harness gets has \"Keep it plain.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-95", "AS-4905"]
+  },
+  {
+    "id": "MO-11a.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The writer model is off, and \"Advanced\" is open on the page Source control & issues. An editor writes `\"sourceControl.writerModel\": \"claude:haiku\"` in the machine Settings file. The switch \"Use a separate source control writer model\" is on, and the model button shows \"Haiku 5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-100"]
+  },
+  {
+    "id": "MO-11a.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Commit and pull request writing\" is \"Custom instructions\", no instructions are saved, and the last commit of the Repository has the subject \"Repair the old login\". A person commits with an empty message. The request that the fake Harness gets has neither \"Repair the old login\" nor \"Conventional Commit\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-122"]
+  },
+  {
+    "id": "MO-11a.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the writer model `claude:gone`, which the machine does not have, and no other problem. A person opens the page Source control & issues. A banner at the top of the page shows \"1 problem\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-11a",
+    "cites": ["SP-SC-125", "AS-4007"]
+  },
+  {
+    "id": "MO-14.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude and started in \"Supervised\", its turn ended, and background work runs. A person moves the pointer to the Permission chip \"Supervised\" of the composer. The chip is disabled, and a tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["MA-Q13", "PO-04", "HI-01"]
+  },
+  {
+    "id": "MO-14.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` in the home folder of the person turns the bypass mode of Claude off, and the open thread uses the account \"Claude\". A person opens the Permissions of the composer and moves the pointer to \"Full access\". \"Full access\" is disabled, and a tooltip shows \"Your Claude settings turn Full access off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["SP-15", "AS-4003"]
+  },
+  {
+    "id": "MO-14.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `remote-settings.json` in the folder of the account \"Claude · Work\" turns the bypass mode of Claude off, and the open thread uses this account. A person opens the Permissions of the composer and moves the pointer to \"Full access\". \"Full access\" is disabled, and a tooltip shows \"Your organization's Claude settings turn Full access off.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L4294"
+    ],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-4003", "SP-15", "HA-07"]
+  },
+  {
+    "id": "MO-14.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.claude/settings.json` of the Project folder turns the auto mode of Claude off, and a thread of the Project in \"Auto\" uses Claude. A person opens the thread. The composer shows the Permission mode \"Supervised\", and not \"Auto\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-4003", "HI-01"]
+  },
+  {
+    "id": "MO-14.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run works in its thread in the default mode \"Full access\". A person opens the thread and its model picker, and moves the pointer to the button \"Permissions: Full access\" in the footer of the picker. The button is disabled, and a tooltip shows \"A Run keeps the Permission mode that it started with.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-14",
+    "cites": ["AS-3907", "HI-01"]
+  }
+]
