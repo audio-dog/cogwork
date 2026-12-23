@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-search-activity.json
+  s_c8d82926218d7d::t_9d26e324174abd 95-107
+docs/decisions/audits/chat-search-activity-1-a.json
+  s_c8d82926218d7d::t_0c639a50844ac7 14-18,34-38,54-58,74-78,84-88,94-98,104-108,114-118,124-128
+docs/decisions/audits/chat-search-activity-1-b.json
+  s_c8d82926218d7d::t_2bfbd8ff833243 14-18,24-28,34-38,44-48,54-58,64-68,84-88,94-98
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_ab4b7ad47c3fc9 30,57-59,61-73,99
+docs/decisions/rows/1523-features-timeline-6.json
+  s_c8d82926218d7d::t_ee2e0cbe535195 1-114
+docs/decisions/rows/chat-search-activity-1.json
+  s_c8d82926218d7d::t_c840a5cab09088 101
+docs/decisions/rows/chat-search-activity-3.json
+  s_c8d82926218d7d::t_35bb690caf13dc 344,355
+docs/decisions/rows/chat-search-activity-4.json
+  s_c8d82926218d7d::t_7348288188bcbe 29,110-113,116,383-386
+docs/decisions/rows/chat-search-activity-5.json
+  s_c8d82926218d7d::t_a8d243a64fdf59 134,138-386
+docs/decisions/rows/chat-search-activity-assumptions-1.json
+  s_c8d82926218d7d::t_e22624b722b0c6 56-66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5c17ee8b6aa287820a53806e2bb539554d30a9d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
