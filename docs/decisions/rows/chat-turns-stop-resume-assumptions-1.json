@@ -1,16 +1,5 @@
 [
   {
-    "id": "AS-5901",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-222 puts \"Retry\" below the line \"Run interrupted\", and the prototype shows it after the Harness process ended in a turn. TC-10 permits Retry only when the preparation of the working folder fails, and GC-06 puts that Retry into the worktree setup card. SL-30 says that the person resumes after a failed turn, and PO-06 puts Resume into the error row. The spec assumes that the line \"Run interrupted\" has no \"Retry\". The worktree setup card has the only \"Retry\". The error row of each failed turn has \"Resume\", but not a turn that stopped at a usage limit, which has its own banner (LP-268). The empty composer then also has \"Resume thread\". The other choice: the line \"Run interrupted\" of a failed turn has \"Retry\", which sends the last message again.",
-    "reason": "TC-10 and SL-30 are decisions, and LP-222 gives only words. A second send of the message lets the agent do its work two times, which HI-54 prevents.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-5902",
     "ticket": 1537,
     "kind": "assumption",
@@ -50,6 +39,50 @@
     "system": "chat",
     "words": "PO-06 shows an error row with Resume after 3 automatic continuations in a row. No row gives its words, and t3code shows nothing in this case. The spec assumes the text \"Cogwork continued this turn 3 times in a row and stopped.\" and the button \"Resume\". The other choice: the row has only the general text of an interrupted turn.",
     "reason": "PO-06 has the number. The text says why the thread does not continue by itself.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5906",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "AS-5703 gives the button \"Resume\" to the error row of a failure that the Harness reports, and \"Retry\" to the line \"Run interrupted\" after the end of the process. No row says what the composer shows in these two cases. In t3code the empty composer has \"Resume thread\" after a Stop, a restart or a usage limit, and not after a failure that the Harness reports. The spec assumes that the empty composer has \"Resume thread\" in each of the two cases, and that it does the same as the button in the timeline. A turn that stopped at a usage limit has no error row and no \"Resume\" in the timeline: it has the usage limit row (TL-11) and the banner of LP-268. The other choice: after a failure that the Harness reports, only the error row has a button.",
+    "reason": "SL-30: after a failed turn, the person resumes. The place of the button is then the same after each turn that did not end.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5907",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SL-14 gives `/compact` to the chat, and only the automatic compaction to the AFK system. No row says if a person can compact the conversation of a Run. The spec assumes: while the Run is active, the menu of the composer has no `/compact`, and the composer does not show \"Compact\". Cogwork does not refuse a `/compact` that a person types and sends there: it works as in a chat thread (CM-03). After the Run ended, the thread has the two controls again (CM-02). The other choice: the thread of an active Run has the same two controls as a chat thread.",
+    "reason": "SL-14 says \"only\" for the AFK system. AS-6002 decides the same for `/clear`. A compaction does not end the Run and does not remove its Work context, so a refusal protects nothing.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5908",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HC-2 says that Codex takes a steer during a compaction, and MA-711 says that a Codex turn that compacts refuses one. The spec assumes that the two rows are about two compactions. While the turn of a sent `/compact` runs, a message of the person is queued on each Harness. During an automatic compaction in a different turn, a message is a steer on Claude Code and Codex, and it is queued on Cursor (HI-23). The other choice: on Codex each message during a compaction is queued.",
+    "reason": "t3code does this (read in source, `compactionBlocksSteering` in `packages/client-runtime/src/state/composerDispatch.ts`). A message that is queued by mistake arrives later. A steer that Codex refuses is lost until Cogwork sends it again.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5909",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-288 offers \"Compact\" for a thread with 200k tokens or more. The descriptions of the setting \"Compact idle threads\" say \"over 200,000 tokens\" (SP-HA-210, SP-HA-128). The spec assumes that a thread with exactly 200,000 tokens has the control. The two descriptions do not change. The other choice: the control starts at 200,001 tokens.",
+    "reason": "LP-288 is the row about the behaviour, and the two descriptions are only words. t3code offers it from 200,000 tokens (`COMPACTION_SUGGESTION_MIN_TOKENS`, read in source).",
     "sources": [],
     "proof": "scenario",
     "state": "open"

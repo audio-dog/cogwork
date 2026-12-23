@@ -98,11 +98,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An approval request waits in the thread of an active Run. The app starts again on the same Data folder. The request shows as ended, and the agent asks again with a new request.",
+    "words": "An approval request waits in the thread of an active Run. The app starts again on the same Data folder. The request shows \"Provider process is gone. Interrupt or restart the run to respond.\", and the agent asks again with a new request.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-09",
-    "cites": ["SP-12", "NW-41"]
+    "cites": ["SP-12", "NW-41", "LP-258", "AS-6207"]
   },
   {
     "id": "TC-09.16",
@@ -170,11 +170,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent works in a thread. The app starts again on the same Data folder, and the continued turn stops at a usage limit. The thread shows \"Usage limit reached\", and the model of the thread does not change.",
+    "words": "\"Fallback model\" is \"GPT-5.6\", and its account has usage. The agent works in a thread on \"Opus 5\". The app starts again on the same Data folder, and the turn that continues stops at a usage limit. The thread shows \"Usage limit reached\", the model button of the composer shows \"Opus 5\", and no turn of \"GPT-5.6\" starts.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-09",
-    "cites": ["HA-26"]
+    "cites": ["HA-26", "LP-268"]
   },
   {
     "id": "TC-09.22",
@@ -291,59 +291,59 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has a custom worktree command `create` that ends with exit code 1. A person sends the first message of a thread in New worktree mode. The thread shows the worktree setup card with the failure and the controls \"Retry\", \"Work locally\" and \"Open terminal\".",
+    "words": "A person approved the custom worktree command `create` of the Project, and the command ends with exit code 1. The person sends the first message of a thread in New worktree mode. The thread shows the worktree setup card with \"Worktree setup failed\" and the controls \"Retry\", \"Work locally\" and \"Open terminal\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L58"
     ],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["HI-56", "GC-06", "LP-242"]
+    "cites": ["HI-56", "GC-06", "LP-242", "PF-11", "AS-4609"]
   },
   {
     "id": "TC-10.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has a custom worktree command `create` that ends with exit code 1. A person sends the first message of a thread in New worktree mode. The Harness gets no message, and the timeline shows no reply.",
+    "words": "A person approved the custom worktree command `create` of the Project, and the command ends with exit code 1. The person sends the first message of a thread in New worktree mode. The Harness gets no message, and the timeline shows no reply.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["HI-56", "GC-06"]
+    "cites": ["HI-56", "GC-06", "PF-11"]
   },
   {
     "id": "TC-10.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The worktree setup card of a new thread shows its failure. A person corrects the command `create` and clicks \"Retry\". The worktree folder is on the disk, and the agent starts in it with the first message of the thread.",
+    "words": "The approved command `create` calls a script of the Project that ends with exit code 1, and the worktree setup card of a new thread shows \"Worktree setup failed\". A person corrects the script, does not change the command, and clicks \"Retry\". The worktree folder is on the disk, and the agent starts in it with the first message of the thread.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L58"
     ],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["HI-56", "GC-06"]
+    "cites": ["HI-56", "GC-06", "PF-11"]
   },
   {
     "id": "TC-10.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The worktree setup card of a new thread shows its failure, and the command `create` still ends with exit code 1. A person clicks \"Retry\". The card shows the failure and \"Retry\" again, and no turn starts.",
+    "words": "The worktree setup card of a new thread shows \"Worktree setup failed\", and the approved command `create` still ends with exit code 1. A person clicks \"Retry\". The card shows \"Worktree setup failed\" and \"Retry\" again, and no turn starts.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["HI-56", "GC-06"]
+    "cites": ["HI-56", "GC-06", "PF-11", "AS-4609"]
   },
   {
     "id": "TC-10.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The worktree setup card of a new thread shows its failure. A person sends a second message in the thread. No turn starts, and the card stays.",
+    "words": "The worktree setup card of a new thread shows \"Worktree setup failed\". A person types a second message, and the send button is disabled with the status text \"Worktree setup failed\". The person presses Enter. No turn starts, the text stays in the composer, and the card stays.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["GC-06"]
+    "cites": ["GC-06", "AS-4609"]
   },
   {
     "id": "TC-10.6",
@@ -365,6 +365,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["AS-5901", "LP-222"]
+    "cites": ["GC-06", "LP-222", "AS-5703"]
   }
 ]

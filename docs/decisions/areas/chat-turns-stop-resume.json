@@ -59,6 +59,14 @@
       {
         "row": "AS-2319",
         "reason": "Not TC-09: it is the ability of a Scenario to stop the daemon, and a ticket of the area verification-proof builds it."
+      },
+      {
+        "row": "MA-1022",
+        "reason": "Not TC-08: the environment and the secrets of the Cursor program at each start. MS-04 and TE-06 list it, and TC-08 changes neither one."
+      },
+      {
+        "row": "MA-428",
+        "reason": "Not TC-09: a known gap in the token counts of a turn that a daemon stop cut. US-01 and TC-01 list it, and it asks for no build."
       }
     ],
     "toOthers": [
@@ -136,13 +144,16 @@
       { "row": "HI-06", "feature": "RM-10a" },
       { "row": "HI-54", "feature": "SH-09" },
       { "row": "PH-03", "feature": "TL-11" },
-      { "row": "AS-5901", "feature": "TL-7" },
-      { "row": "AS-5901", "feature": "TL-11" },
-      { "row": "AS-5901", "feature": "GI-07" },
       { "row": "AS-5902", "feature": "CO-10" },
       { "row": "AS-5903", "feature": "TC-02" },
       { "row": "AS-5904", "feature": "PS-10a" },
-      { "row": "AS-5905", "feature": "TL-11" }
+      { "row": "AS-5905", "feature": "TL-11" },
+      { "row": "AS-5903", "feature": "CO-10" },
+      { "row": "AS-5906", "feature": "TL-11" },
+      { "row": "AS-5906", "feature": "TC-14" },
+      { "row": "AS-5907", "feature": "CO-10" },
+      { "row": "AS-5908", "feature": "TC-02" },
+      { "row": "AS-5908", "feature": "TC-03" }
     ]
   }
 ]
