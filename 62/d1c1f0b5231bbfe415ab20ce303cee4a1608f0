@@ -1,0 +1,23 @@
+docs/decisions/audits/workflows-workflow-editor-1-a.json
+  s_c8d82926218d7d::t_119a6c3513e67f 14-368
+  s_c8d82926218d7d::t_10b5ec80cfe726 1-13,369-372
+docs/decisions/audits/workflows-workflow-editor-1-a-2.json
+  s_c8d82926218d7d::t_119a6c3513e67f 14-62
+  s_c8d82926218d7d::t_8b70676f4d2e96 1-13,63-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62d1c1f0b5231bbfe415ab20ce303cee4a1608f0",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
