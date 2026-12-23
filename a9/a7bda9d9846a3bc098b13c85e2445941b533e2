@@ -1,0 +1,29 @@
+docs/decisions/areas/chat-terminal-actions.json
+  s_c8d82926218d7d::t_77e3489b9708ea 18-21
+docs/decisions/audits/chat-terminal-actions-1-a.json
+  s_c8d82926218d7d::t_85eba515c35466 32-36,42-46,62-66,72-76,82-86,102-106,112-116,122-126,132-136
+docs/decisions/audits/chat-terminal-actions-1-b.json
+  s_c8d82926218d7d::t_5a4450f54cfd23 14-18,24-28,34-38
+docs/decisions/rows/1523-features-terminal-1.json
+  s_c8d82926218d7d::t_41577e8b834525 326,348,391-393
+docs/decisions/rows/chat-terminal-actions-2.json
+  s_c8d82926218d7d::t_1f75ee63e88d84 54-65,208-229,261
+docs/decisions/rows/chat-terminal-actions-3.json
+  s_c8d82926218d7d::t_f39d4c3ee009b0 20,115,126,332-368
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a9a7bda9d9846a3bc098b13c85e2445941b533e2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
