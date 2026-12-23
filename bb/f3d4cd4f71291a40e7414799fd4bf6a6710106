@@ -1,0 +1,63 @@
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_9e1cddb443dbb3 74
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_dc2a043b389d8e 41,66,77
+  s_c8d82926218d7d::t_6b80596f9bc888 70-76
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_d0efd385857773 5-14,65,72,76,82,107-114,120-122,264,274-279
+  s_c8d82926218d7d::t_6b80596f9bc888 115-119,265
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_dc2a043b389d8e 27,51,79-80,101
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_639f8e08e936d0 17
+  s_c8d82926218d7d::t_ea4b0496541ff7 77,81,191,247
+  s_c8d82926218d7d::t_5b949a5cedded7 218-222,276-289
+  s_c8d82926218d7d::t_4cff52aa46f6dd 217
+packages/decisions/build-a-ticket.md
+  s_c8d82926218d7d::t_dc2a043b389d8e 36,47,53
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_9e1cddb443dbb3 9,100,190,196-200,202-208,292-294,298-302,320-332,334-337,340,344-348,350-354,365-368
+  s_c8d82926218d7d::t_6b80596f9bc888 192,342-343
+  s_c8d82926218d7d::t_b8ea509490bd41 369-371,404,428,438,441
+packages/decisions/src/commands.test.ts
+  s_c8d82926218d7d::t_6b80596f9bc888 66-70,79,145-159
+  s_c8d82926218d7d::t_fe768395d763df 160-162
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_9e1cddb443dbb3 17,29
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_329956f7ba7b7e 82,84,88,110,112-113,117,159,162,164-166,209,215-220,222-231,242,244,270,278,283,292,295,299
+packages/decisions/src/report.test.ts
+  s_c8d82926218d7d::t_5b949a5cedded7 398-408
+  s_c8d82926218d7d::t_ea4b0496541ff7 227-230
+packages/decisions/src/report-tickets.test.ts
+  s_c8d82926218d7d::t_6b80596f9bc888 63-65,116-117
+  s_c8d82926218d7d::t_5b949a5cedded7 8-9,12,44-62
+  s_c8d82926218d7d::t_9f9f1dd8017ee0 16,19,66,96,99-101,103-104,106-114,119-128,130
+  s_c8d82926218d7d::t_7ebf1fe642d02b 22,67
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_5b949a5cedded7 219-233
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_6b80596f9bc888 73-83
+  s_c8d82926218d7d::t_dc2a043b389d8e 100,255-257,264-265,267,278
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_9e1cddb443dbb3 77-78,81-82,118-122
+  s_c8d82926218d7d::t_329956f7ba7b7e 27
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_9e1cddb443dbb3 86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bbf3d4cd4f71291a40e7414799fd4bf6a6710106",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
