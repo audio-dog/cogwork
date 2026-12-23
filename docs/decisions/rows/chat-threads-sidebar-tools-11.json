@@ -135,7 +135,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-47",
-    "cites": ["LP-41"]
+    "cites": ["LP-41", "MA-629"]
   },
   {
     "id": "TH-47.22",

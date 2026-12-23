@@ -268,5 +268,104 @@
     "proof": "scenario",
     "feature": "TH-46",
     "cites": ["SP-TH-74", "SP-FR-110"]
+  },
+  {
+    "id": "TH-34a.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a Subagent that runs in the background, and no turn of the thread runs. The shelf \"Working\" is open. The agent calls the Tool `thread-update` with that thread and `settled: true`. The Tool call gives a failure, and the row of the second thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-34a.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A second thread has a Subagent that runs in the background, and no turn of the thread runs. The shelf \"Working\" is open. The agent calls the Tool `thread-update` with that thread and `archived: true`. The Tool call gives a failure, and the row of the second thread stays in the shelf \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-34a",
+    "cites": ["MA-1004", "WR-47"]
+  },
+  {
+    "id": "TH-36.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opens the Keybindings page. The group \"Composer\" has the row \"Composer: Send and Go to Next Thread\" with the key caps of Mod+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["KB-45"]
+  },
+  {
+    "id": "TH-36.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open list has the threads A and B, in this order, A is open and idle, and its composer has a text. The keyboard focus is in the search field of the sidebar, and the person presses Mod+Enter. The chat column shows A, and the composer has the same text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-36",
+    "cites": ["KB-45"]
+  },
+  {
+    "id": "TH-40.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Sidebar thread rows\" is open. The person moves the keyboard focus to the handle \"Preview width\". The control with the focus is a button with the accessible name \"Preview width\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-40",
+    "cites": ["SP-AP-81"]
+  },
+  {
+    "id": "TH-42.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread \"Try a second parser\" is a fork of the thread \"Plan the parser\" in the Project \"cogwork\". The breadcrumb shows \"cogwork\", \"Plan the parser\" as a link, and \"Try a second parser\", in this order, with \"/\" between them.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-128"]
+  },
+  {
+    "id": "TH-42.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread is a fork of the thread \"Plan the parser\". The person clicks the link \"Plan the parser\" in the breadcrumb. The chat column shows the thread \"Plan the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-42",
+    "cites": ["LP-128"]
+  },
+  {
+    "id": "TH-47.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the only thread on the branch \"fix/reconnect\" is in the open shelf \"Settled\". The person clicks \"Un-settle\" of its row. The list shows the folder \"fix/reconnect\" with the row of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-107", "LP-D5"]
+  },
+  {
+    "id": "TH-47.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Worktree view is on, and the only thread of the Project \"docs\" is in the open shelf \"Settled\". The person clicks \"Un-settle\" of its row. The list shows the heading \"docs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-47",
+    "cites": ["LP-107", "LP-D5"]
   }
 ]
