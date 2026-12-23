@@ -238,5 +238,49 @@
     "proof": "scenario",
     "feature": "MO-08",
     "cites": ["SP-HA-320", "AS-3901"]
+  },
+  {
+    "id": "MO-01.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" of the account \"Codex\", and the account is turned off. A person clicks \"Pick a model\" in the banner \"Codex is turned off\". The model picker of the composer opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3525"]
+  },
+  {
+    "id": "MO-01.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"GPT-5.6\" of the account \"Codex\", the account is turned off, and the banner \"Codex is turned off\" shows. A person selects \"Opus 5\" of the account \"Claude\" in the model picker of the composer. The banner goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-01",
+    "cites": ["AS-3525"]
+  },
+  {
+    "id": "MO-05.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and a thread of the Project on Claude Code has the mode \"Full access\". A person opens the thread. The Permission chip of the composer shows \"Auto\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-05",
+    "cites": ["AS-4003", "SP-15"]
+  },
+  {
+    "id": "MO-06.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and the default is \"Full access\". On the home screen, a person selects the Project, then a model of Claude, and then a model of Codex. The composer shows the mode \"Full access\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-06",
+    "cites": ["AS-4003", "SP-TH-83"]
   }
 ]
