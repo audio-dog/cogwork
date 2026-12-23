@@ -1,0 +1,481 @@
+[
+  {
+    "area": "verification-proof",
+    "round": 1,
+    "read": "0efb50da",
+    "listed": 129,
+    "covered": 82,
+    "items": [
+      {
+        "words": "AS-2304 says that a Run starts only from a Trigger. WM-35: a person, or the chat agent with the `runs` Tool, starts a Workflow by hand with \"Run now\". `cogwork.run` uses that command through the client of AS-2301, with no fake event of GitHub.",
+        "source": "WM-35",
+        "verdict": "wrong",
+        "rows": ["AS-2304"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2304"]
+        }
+      },
+      {
+        "words": "AS-2307 is a second, looser mode of the replay. MA-123: the replay has one mode, and it is strict. AS-2307 does not say that it is an exception to MA-123 and TS-19.",
+        "source": "MA-123",
+        "verdict": "wrong",
+        "rows": ["AS-2307"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2307"]
+        }
+      },
+      {
+        "words": "The answer of a person to an approval request or a question is an `out` entry, and the replay compares it (FK-14, FK-19). A Scenario that answers in a different way than the Recording, or with options that it put into the Recording, stops the replay. The two assumptions do not say how such an answer passes.",
+        "source": "FK-14",
+        "verdict": "wrong",
+        "rows": ["AS-2307", "AS-2308"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2307", "AS-2308"]
+        }
+      },
+      {
+        "words": "With AS-2306, one Recording plays for many turns of a thread, so its message ids repeat. MA-405: each message id is unique in the thread, and a fake follows the same rule. Two Recordings in one process also have two session or thread ids.",
+        "source": "MA-405",
+        "verdict": "wrong",
+        "rows": ["AS-2306"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2306"]
+        }
+      },
+      {
+        "words": "AS-2314 gives the usage of Cursor to the replay module. HA-13: a check of Cursor is two HTTP calls with no process. The proxy refuses a host with no fake (FG-02), so the check of Cursor fails. The calls need a fake.",
+        "source": "HA-13",
+        "verdict": "wrong",
+        "rows": ["AS-2314"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2314"]
+        }
+      },
+      {
+        "words": "AS-2321 replaces only calls of the main process. The window writes to the clipboard with `navigator.clipboard` (`layout-prototype-markdown-copy.ts`), so a Scenario writes to the clipboard of the person, and no line reads the text.",
+        "source": "SN-05",
+        "verdict": "wrong",
+        "rows": ["AS-2321"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2321"]
+        }
+      },
+      {
+        "words": "AS-2322 sets no locale and no platform. MA-627: set the locale in the harness first. UP-14: the platform is macOS. CI is Linux, and the lines with \"10:51 AM\" and with the key `Meta` depend on the two.",
+        "source": "MA-627",
+        "verdict": "wrong",
+        "rows": ["AS-2322"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2322"]
+        }
+      },
+      {
+        "words": "The lines of the GitHub Triggers need accounts with and with no write permission, a bot, assignees, blockers, a label, a comment, a commit, a review comment, a conflict and a stack. AS-2315 gives only a merge and a close, and FG-05 leaves the rest to the first Scenario. No row gives the accounts.",
+        "source": "FG-05",
+        "verdict": "not-covered",
+        "rows": ["AS-2315"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2325", "AS-2315"]
+        }
+      },
+      {
+        "words": "AS-2309 holds a turn only at a `mark` or at the end of the turn. TH-16.57 needs a hold after the end of the turn and before the approval request of the Subagent, and no row says that the Recording of HT-4-07 has a mark there.",
+        "source": "FK-02",
+        "verdict": "not-covered",
+        "rows": ["AS-2309"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2326", "AS-2309"]
+        }
+      },
+      {
+        "words": "No row lets a Scenario close the window and open it again while the app runs. AS-2318 only quits the app.",
+        "source": "RM-10a",
+        "verdict": "not-covered",
+        "rows": ["AS-2318"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2327", "AS-2318"]
+        }
+      },
+      {
+        "words": "SN-12, a rule in each ticket, gives the seed of data to the first Scenario that needs a Workspace. AS-2301 gives it to the ticket that makes the command. The assumption does not say that it replaces SN-12.",
+        "source": "SN-12",
+        "verdict": "wrong",
+        "rows": ["AS-2301"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2301"]
+        }
+      },
+      {
+        "words": "AS-2309 permits a marks folder, and MV-08 refuses it. AS-2309 names MV-08 and does not say that it replaces it. The two are in different spec files, so the maintainer does not see one choice.",
+        "source": "MV-08",
+        "verdict": "wrong",
+        "rows": ["AS-2309"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2309"]
+        }
+      },
+      {
+        "words": "MA-1313: the fake answers the version and the check of the account. Without it, no turn starts in a Scenario. AS-2314 does not name it. Not placed.",
+        "source": "MA-1313",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-1313"]
+        }
+      },
+      {
+        "words": "UP-14: the fixed clock, time zone, colours, motion and platform of a picture. Not placed.",
+        "source": "UP-14",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["UP-14"]
+        }
+      },
+      {
+        "words": "UP-07: the prototype Scenarios save a picture of each state, and CI keeps them 7 days. Not placed.",
+        "source": "UP-07",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["UP-07"]
+        }
+      },
+      {
+        "words": "UP-13: the prototype Scenarios are a Playwright project and a CI workflow of their own. Not placed.",
+        "source": "UP-13",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["UP-13"]
+        }
+      },
+      {
+        "words": "UP-15: how often a prototype Scenario that fails runs again. Not placed.",
+        "source": "UP-15",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["UP-15"]
+        }
+      },
+      {
+        "words": "UP-18: the job `decisions` does not prove the prototype Scenarios. Not placed.",
+        "source": "UP-18",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["UP-18"]
+        }
+      },
+      {
+        "words": "OS-05: a chat ticket needs no generated test until the conversation model is in the code. Not placed.",
+        "source": "OS-05",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["OS-05"]
+        }
+      },
+      {
+        "words": "MV-01: the first ticket with a rework adapter makes `packages/harness-testing`. Not placed.",
+        "source": "MV-01",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MV-01"]
+        }
+      },
+      {
+        "words": "MV-03: the configuration of a live run is a launch input of the adapter. Not placed.",
+        "source": "MV-03",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MV-03"]
+        }
+      },
+      {
+        "words": "MV-09: the old fakes and the live probes go with the adapter that they test. Not placed.",
+        "source": "MV-09",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MV-09"]
+        }
+      },
+      {
+        "words": "MA-102: a feature on a Harness is done only with the Recording of its case. Not placed.",
+        "source": "MA-102",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-102"]
+        }
+      },
+      {
+        "words": "MA-123: the replay has one mode. Not placed.",
+        "source": "MA-123",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-123"]
+        }
+      },
+      {
+        "words": "MA-124: a live run uses no key that is paid for each token. Not placed.",
+        "source": "MA-124",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-124"]
+        }
+      },
+      {
+        "words": "MA-114: a live run of Claude Code starts from a shell that reaches the sign-in. Not placed.",
+        "source": "MA-114",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-114"]
+        }
+      },
+      {
+        "words": "MA-1025: a script removes the variables of a Claude Code session before a live run. Not placed.",
+        "source": "MA-1025",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-1025"]
+        }
+      },
+      {
+        "words": "MA-119: the first ticket with a Recording proves the replay on Linux. Not placed.",
+        "source": "MA-119",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-119"]
+        }
+      },
+      {
+        "words": "MA-121: the command that records removes the folder of the Cursor SDK. Not placed.",
+        "source": "MA-121",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-121"]
+        }
+      },
+      {
+        "words": "MA-112: the source files for the Recordings of a usage limit. Only the prose names it. Not placed.",
+        "source": "MA-112",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-112"]
+        }
+      },
+      {
+        "words": "MA-113: what a fake sends for a usage limit. Only the prose names it. Not placed.",
+        "source": "MA-113",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-113"]
+        }
+      },
+      {
+        "words": "FK-02: a replay does not wait, so a short state needs a hold. AS-2309 depends on it. Not placed.",
+        "source": "FK-02",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["FK-02"]
+        }
+      },
+      {
+        "words": "FK-03: the hold is a `mark` entry. AS-2309 depends on it. Not placed.",
+        "source": "FK-03",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["FK-03"]
+        }
+      },
+      {
+        "words": "FK-20: a replay makes no file. AS-2310 depends on it. Not placed.",
+        "source": "FK-20",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["FK-20"]
+        }
+      },
+      {
+        "words": "CR-01: where the fake of Cursor stands. AS-2324 depends on it. Not placed.",
+        "source": "CR-01",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["CR-01"]
+        }
+      },
+      {
+        "words": "DC-15: a prototype row needs a line or a picture compare. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "DC-15",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "DC-15 is a decision about the proof of a prototype row, and file 5 names it. `build-a-ticket.md` gives it to the agent that builds. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "DC-16: a ticket starts from the component of the prototype. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "DC-16",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "DC-16 is a decision about how a screen starts, and file 5 names it. `build-a-ticket.md` gives it to the agent that builds. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-812: a Scenario names a row with a tag or a declared step. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-812",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-812 is the form of the names in a Scenario, and file 5 names it. `AGENTS.md` of the package has the form. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-813: a test names its rows in its title. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-813",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-813 is the form of the names in a test, and file 5 names it. `AGENTS.md` of the package has the form. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-817: the fourth reviewer writes the part \"Line review\". Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-817",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-817 is a text in the body of a pull request, and file 5 names it. `build-a-ticket.md` has it. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-818: the result of a picture compare is a file entry. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-818",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-818 is the form of a result, and file 5 names it. `build-a-ticket.md` has it. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-821: a ticket can write a prototype component again. `build-a-ticket.md` does not have it. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-821",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-821 is a permission that explains DC-16, and file 5 names it. No guide has it. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-329: a pull request that deletes a prototype screen deletes its Scenarios. `build-a-ticket.md` does not have it. Its kind is `decision`, and it is only in a `rows` part, so no feature ticket prints it. It is a rule.",
+        "source": "MA-329",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "MA-329 is a step of the picture compare, and file 5 names it. The guides have only parts of it. The maintainer decides if it becomes a rule."
+        }
+      },
+      {
+        "words": "MA-1114: a quit during the start of the app can hang, and the ticket that changes the start or the stop of the daemon finds the cause. The record gives it to AU-16 and RM-10a, and not to TC-09, whose threads continue at that start.",
+        "source": "MA-1114",
+        "verdict": "not-covered",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["MA-1114"]
+        }
+      },
+      {
+        "words": "The table of file 3 (the case for each state in the window) is prose. No row holds it, so no ticket gets it.",
+        "source": "HT-102",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2328"]
+        }
+      },
+      {
+        "words": "The prose of file 3 says that a Scenario can write files, run Git and read the Data folder \"with no new ability\". No row says it.",
+        "source": "FG-03",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-2329"]
+        }
+      },
+      {
+        "words": "The prose of file 6 says that the instance of a live run has the real CLI of one Harness. No LJ row says that the two others stay fake.",
+        "source": "LJ-01",
+        "verdict": "wrong",
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
+      }
+    ]
+  }
+]
