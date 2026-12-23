@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-settings-keybindings-app.json
+  s_c8d82926218d7d::t_80b106e0b28202 7,88
+docs/decisions/audits/chat-settings-keybindings-app-1-a.json
+  s_c8d82926218d7d::t_7af2c8e00e61ac 107
+docs/decisions/audits/chat-settings-keybindings-app-1-b.json
+  s_c8d82926218d7d::t_5d405f9477f4c3 157,187,197,207
+docs/decisions/rows/1523-features-keybindings-1.json
+  s_c8d82926218d7d::t_1c1747b58707ca 281-285
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_65737a44767b65 56-57
+docs/decisions/rows/chat-settings-keybindings-app-11.json
+  s_c8d82926218d7d::t_36349d16e12726 320-341
+docs/decisions/rows/chat-settings-keybindings-app-8.json
+  s_c8d82926218d7d::t_7d6221de2d6b5a 386,390-456
+docs/decisions/rows/chat-settings-keybindings-app-assumptions-2.json
+  s_c8d82926218d7d::t_5f22730978701f 24-34
+docs/spec/chat/settings-keybindings-app.md
+  s_c8d82926218d7d::t_c4a393e19043bf 41-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df0892a03eb2b803389e9f22a6478879ff6f42ab",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
