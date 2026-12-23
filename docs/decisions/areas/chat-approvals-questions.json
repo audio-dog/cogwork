@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "approval requests and questions of the agent",
     "features": ["AQ-01", "AQ-02", "AQ-03", "AQ-04", "AQ-05", "AQ-06", "AQ-07"],
-    "rows": ["HI-49"],
+    "rows": ["HI-49", "LP-136", "LP-137"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 6101,
@@ -144,10 +144,6 @@
         "reason": "Not AQ-01: it is the answer for a request of an MCP server of its own, which AQ-08 builds."
       },
       {
-        "row": "AS-6204",
-        "reason": "Not AQ-02: AS-6101 assumes the same thing with a lower number, and AQ-02 lists it."
-      },
-      {
         "row": "AS-6206",
         "reason": "Not AQ-03: it is when \"Why am I being asked this?\" shows, which AQ-11 builds, also for the card of a Subagent (AQ-11.7)."
       },
@@ -175,10 +171,6 @@
       },
       {
         "row": "CU-05",
-        "feature": "SA-06"
-      },
-      {
-        "row": "HI-13",
         "feature": "SA-06"
       },
       {

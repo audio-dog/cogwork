@@ -115,7 +115,8 @@
       "HI-47",
       "SS-45",
       "SP-13",
-      "PO-A1"
+      "PO-A1",
+      "AS-7701"
     ]
   },
   {
@@ -140,7 +141,20 @@
       "apps/web/src/components/chat/usePendingThreadRequests.ts",
       "apps/server/src/orchestration-v2/RuntimeRequestService.ts"
     ],
-    "bears": ["HI-41", "HI-45", "LP-259", "HI-A3", "HC-8", "HT-1303", "LP-287", "MA-714", "AS-6101", "LP-D11"]
+    "bears": [
+      "HI-41",
+      "HI-45",
+      "LP-259",
+      "HI-A3",
+      "HC-8",
+      "HT-1303",
+      "LP-287",
+      "MA-714",
+      "AS-6101",
+      "LP-D11",
+      "AS-7701",
+      "MA-101"
+    ]
   },
   {
     "id": "AQ-07",

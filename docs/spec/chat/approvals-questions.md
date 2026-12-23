@@ -59,9 +59,9 @@ The hooks of a Repository are code that runs on the machine of the person.
 <!-- decisions:features AQ-07 -->
 <!-- decisions:end -->
 
-## A row that a later row replaced
+## Rows that a later row replaced
 
-This row belongs to no feature. Its words name the row that has its place.
+These rows belong to no feature. The words of each one name the row that has its place.
 
-<!-- decisions:rows HI-49 -->
+<!-- decisions:rows HI-49, LP-136, LP-137 -->
 <!-- decisions:end -->
