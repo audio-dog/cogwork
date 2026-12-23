@@ -1,0 +1,372 @@
+[
+  {
+    "id": "PJ-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs. The main view shows the home screen of the new Project with the banner \"Cloning acme/example\" and the button \"Cancel\" above the composer, and a person types a first message in the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L58",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L92"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the composer of the new Project has a text. The send button is disabled, and its reason is \"Cloning repository\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L54"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the composer of the new Project has a text. The clone ends. The banner goes, the text is still in the composer, and a person sends it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L58",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L78"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and the home screen of the new Project shows its banner. A person clicks \"Cancel\". The banner shows \"Cancelled cloning acme/example\" with \"Retry to bring in the repository.\" and the buttons \"Remove project\" and \"Retry\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L116"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clones a Git URL that no server has. The banner above the composer shows \"Failed to clone\" with the name of the folder, the text of the failure, and the buttons \"Remove project\" and \"Retry\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L116"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner of a new Project shows that its clone failed, and the remote repository exists now. A person clicks \"Retry\". The folder of the Project has the clone, and the banner goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useProjectCloneBanner.tsx#L141"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner of a new Project shows that its clone failed. A person clicks \"Remove project\". The Projects menu of the sidebar has no row for the Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useRemoveClonedProject.ts#L20"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The clone of \"acme/example\" runs, and a person opens a thread of a different Project. A toast shows \"Cloning acme/example\" with the button \"Cancel\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L149"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a different Project is open while \"acme/example\" clones. The clone ends. A toast shows \"Cloned acme/example\" with the path of the folder and the button \"Open project\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L168"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A toast shows \"Cloned acme/example\" with the button \"Open project\". A person clicks the button. The main view shows the home screen of the new Project.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L168"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of a different Project is open while a clone runs. The clone fails. A toast shows \"Failed to clone\" with the name of the folder and the buttons \"Remove project\" and \"Retry\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectCloneToastCoordinator.tsx#L190"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"acme/\" in the field for a GitHub repository and presses Enter. A toast shows \"Repository name incomplete\" with \"Enter the full owner/repository name.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2538"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "GitHub has no repository \"acme/nothing\". A person types \"acme/nothing\" in the field for a GitHub repository and presses Enter. A toast shows \"Repository lookup failed\", and the text field keeps its text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L2582"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has no GitHub credential. A person opens the sources of the Add Project browser. The row \"GitHub repository\" is disabled and has the button \"Setup Required\", and the row \"Git URL\" is not disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1329"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"GitHub repository\" of the Add Project browser has the button \"Setup Required\". A person clicks the button. The page Source control of Settings opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1263"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": []
+  },
+  {
+    "id": "PJ-03.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page Source control of Settings. A person opens the sources of the Add Project browser. The browser has no row \"GitHub repository\", and it has the row \"Git URL\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["SP-SC-22", "SP-SC-86", "SP-Q302"]
+  },
+  {
+    "id": "PJ-03.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off, and the app starts again. A person opens the page Source control of Settings. The switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["SP-SC-22", "SP-SC-86"]
+  },
+  {
+    "id": "PJ-03.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread with Full access calls the Tool `projects` to clone \"acme/example\". The Projects menu of the sidebar has the row \"example\", and its folder is a clone of \"acme/example\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-35", "FS-R2"]
+  },
+  {
+    "id": "PJ-03.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread below Full access calls the Tool `projects` to clone \"acme/example\". The agent gets a refusal, and the Projects menu of the sidebar has no row \"example\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-35"]
+  },
+  {
+    "id": "PJ-03.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clones \"acme/example\" and sends a first message after the clone ends. The agent starts in the folder of the clone, and no dialog asks the person to trust the folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-03",
+    "cites": ["PM-06", "PM-08"]
+  },
+  {
+    "id": "PJ-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Repository with one commit and no remote. A person opens the details card. The Git action of the card is \"Publish repository\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.logic.ts#L411"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Repository with no remote. A person opens the menu of the Git actions in the details card and clicks \"Publish repository...\". The dialog \"Publish repository\" opens with \"Pick where to host it, then point us at a repo to push to.\" and the steps \"Provider\", \"Repository\" and \"Summary\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1578",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L632"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Repository that has the remote `origin`. A person opens the menu of the Git actions in the details card. The menu has no item \"Publish repository...\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L1496"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has a GitHub credential. A person opens the dialog \"Publish repository\". The step \"Provider\" has one card, \"GitHub\", and it is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L650"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["FS-A3"]
+  },
+  {
+    "id": "PJ-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Publish repository\" shows the step \"Provider\", and the machine has a GitHub credential for the account \"octocat\". A person clicks \"Next\". The step \"Repository\" shows a text field after \"github.com/\" with the text \"octocat/\", and the field has the keyboard focus.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L722"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["FS-A3"]
+  },
+  {
+    "id": "PJ-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Publish repository\" shows the step \"Repository\". The part \"Visibility\" has the cards \"Private\" with \"Only invited people\" and \"Public\" with \"Anyone on the web\", and \"Private\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L758"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Publish repository\" shows the step \"Repository\". A person clicks \"Advanced\". The dialog shows the text field \"Remote\" with the text \"origin\", and the choice \"Protocol\" with \"SSH\" and \"HTTPS\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L818"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text field of the step \"Repository\" has the text \"octocat/\". The button \"Publish\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L564"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": []
+  },
+  {
+    "id": "PJ-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The step \"Repository\" of the dialog \"Publish repository\" has the text \"octocat/shop\", with \"Private\" selected. A person clicks \"Publish\". GitHub has the private repository \"octocat/shop\" with the commits of the branch, and the Repository on the disk has the remote `origin`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L59"
+    ],
+    "proof": "scenario",
+    "feature": "PJ-04",
+    "cites": ["FS-A3", "PM-08"]
+  }
+]
