@@ -1,0 +1,27 @@
+docs/decisions/audits/chat-diffs-files-1-b.json
+  s_c8d82926218d7d::t_c2222455e0a6b3 127
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_75d3686a1a7d63 30,138-139,157,209-210
+docs/decisions/rows/1537-diffs-files-13.json
+  s_c8d82926218d7d::t_2235d63097ed7e 151,155
+docs/decisions/rows/1537-diffs-files-9.json
+  s_c8d82926218d7d::t_f2a09dc9a6468b 46,52
+docs/decisions/rows/1537-diffs-files-assumptions-1.json
+  s_c8d82926218d7d::t_dea8e98d83d695 40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c99901374dd534e448bf9a0b10afd7d449dc7a47",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
