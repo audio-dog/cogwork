@@ -1,0 +1,369 @@
+[
+  {
+    "id": "DI-03.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A branch changes only the spaces at the start of a line in `src/a.ts`. \"Hide whitespace changes\" is on. A person clicks \"Show whitespace changes\" in the header of the tab \"Diff\" and opens the row of the file. The row shows the changed line, and the setting on the page \"Diffs & pull requests\" is on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1798"
+    ],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11"]
+  },
+  {
+    "id": "DI-03.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Show whitespace changes\" in the header of the tab \"Diff\" while the setting \"Hide whitespace changes\" is on. The person starts the app again and opens the tab \"Diff\". The header has the button \"Show whitespace changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L298"
+    ],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11"]
+  },
+  {
+    "id": "DI-03.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change the setting \"Default diff file state\", and opens the tab \"Diff\" of a branch with two changed files. The two rows are closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-4", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" is open. A person opens the select of the row \"Default diff file state\". The select has \"Expanded\" and \"Collapsed\", and \"Collapsed\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-4", "SP-DI-13"]
+  },
+  {
+    "id": "DI-03.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Expanded\" for \"Default diff file state\", and opens the tab \"Diff\" of a thread for the first time. Each row shows its changed lines.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-4", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" is open with the default values. The select \"Diff colors\" shows a red dot, a green dot and \"Red & green\", without \"(default)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-5", "SP-DI-6", "SP-DI-16"]
+  },
+  {
+    "id": "DI-03.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Diffs & pull requests\" is open. A person opens the select \"Diff colors\". The first item shows a red dot, a green dot and \"Red & green (default)\", and the second item shows a blue dot, an orange dot and \"Blue & orange\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-7", "SP-DI-8", "SP-DI-16"]
+  },
+  {
+    "id": "DI-03.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Diff colors\" is \"Red & green\". A person opens a row with an added line and a removed line in the tab \"Diff\". The added line is green, and the removed line is red.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11", "SP-DI-12"]
+  },
+  {
+    "id": "DI-03.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" for \"Diff colors\", and opens a row with an added line and a removed line in the tab \"Diff\". The added line is blue, and the removed line is orange.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11", "SP-DI-12"]
+  },
+  {
+    "id": "DI-03.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" for \"Diff colors\". In the tab \"Diff\", \"+12\" of a file row is blue, and \"-3\" is orange.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-5", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" for \"Diff colors\". In the timeline, \"+12\" of an edit is blue, and \"-3\" is orange.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-11"]
+  },
+  {
+    "id": "DI-03.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" for \"Diff colors\". The dots of the select have the same blue and the same orange as \"+12\" and \"-3\" in the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-12"]
+  },
+  {
+    "id": "DI-03.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Diffs & pull requests\" of Settings. The row \"Open subagents, pull requests, and changes panels proactively\" shows \"Open active subagents and linked pull requests first. Otherwise, open Changes for edits to at least 3 files or 50 lines.\", and its switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-10"]
+  },
+  {
+    "id": "DI-03.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that changes 3 files ends in the open thread. The right panel opens on the tab \"Diff\", and the source button shows \"Changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that changes 2 files with 49 lines ends in the open thread. The right panel stays closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns on \"Open subagents, pull requests, and changes panels proactively\", and the right panel is closed. A turn that changes 50 lines of one file ends in the open thread. The right panel opens on the tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-10", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Open subagents, pull requests, and changes panels proactively\" is on, and the right panel is closed. A turn ends in the open thread while a Subagent of the thread works. The right panel opens on the tab \"Subagents\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-15", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Open subagents, pull requests, and changes panels proactively\" is on, the right panel is closed, and no Subagent works. A turn ends in the open thread, which has a linked pull request. The right panel opens on the tab \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["AS-307", "SP-DI-11"]
+  },
+  {
+    "id": "DI-03.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"colorblind\" in the search field of Settings. The results show \"Diff colors\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-DI-5"]
+  },
+  {
+    "id": "DI-03.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected in Settings, and a person opens the page \"Diffs & pull requests\". The page has no line \"Applying settings for\". A change of \"Diff layout\" goes into the machine file `settings.jsonc`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-69", "SP-CH-20"]
+  },
+  {
+    "id": "DI-03.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has no key of the page \"Diffs & pull requests\". A person opens the page. No row has a reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-112", "SP-CH-20"]
+  },
+  {
+    "id": "DI-03.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.layout` with the default value `stacked`. A person opens the page \"Diffs & pull requests\". The row \"Diff layout\" has the reset button \"Reset Diff layout to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-109", "SP-FR-110", "SP-GE-45", "SP-Q15", "SP-CH-20"]
+  },
+  {
+    "id": "DI-03.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Diff layout\" is \"Split\". A person clicks the reset button of the row. The row shows \"Stacked\", and `settings.jsonc` has no key `diffs.layout`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-109", "SP-FR-110"]
+  },
+  {
+    "id": "DI-03.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person opens the page \"Diffs & pull requests\" and moves the pointer to the select \"Diff colors\". The select does not react, and the tooltip is \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-116", "SP-DI-6"]
+  },
+  {
+    "id": "DI-03.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and the page \"Diffs & pull requests\" is open. A person moves the keyboard focus to the row \"Diff layout\". A focus ring shows around the select, and a tooltip opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-117"]
+  },
+  {
+    "id": "DI-03.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Diff layout\" is \"Split\". The file `settings.jsonc` changes by hand, and it does not parse. The tab \"Diff\" still shows two columns.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "DI-03.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.layout` with the value `wide`. A person opens the page \"Diffs & pull requests\". The row \"Diff layout\" shows \"Stacked\" and the warning \"settings.jsonc \"wide\" is not valid. Expected \"stacked\", \"split\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "DI-03.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `diffs.colorScheme` with a value that Cogwork does not know. A person opens the page \"Diffs & pull requests\". A banner \"1 problem\" shows above the section \"Diffs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-03",
+    "cites": ["SP-FR-144", "SP-FR-132"]
+  },
+  {
+    "id": "DI-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of `src/a.ts` is open in the tab \"Diff\". A person selects the added lines 12 to 15 at their line numbers and clicks the plus button beside the last line. A comment field with the placeholder \"Add a comment…\" opens below line 15, and the keyboard focus is in it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L38",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L277",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L159"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of `src/a.ts` is open in the tab \"Diff\". A person clicks the plus button beside line 12. A comment field opens below line 12, and line 12 has the colour of a selected line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L325"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A comment field is open below a line of the tab \"Diff\". On macOS, the field shows \"⌘ + Enter to send\", \"Cancel\" and \"Comment\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L127",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L183"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  },
+  {
+    "id": "DI-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The comment field below a line of the tab \"Diff\" is empty. The button \"Comment\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffCommentAnnotation.tsx#L203"
+    ],
+    "proof": "scenario",
+    "feature": "DI-04",
+    "cites": []
+  }
+]

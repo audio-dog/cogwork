@@ -1,0 +1,296 @@
+[
+  {
+    "id": "DI-07a.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a PDF for the first time. The page is as wide as the panel, and the button between \"Zoom out\" and \"Zoom in\" shows \"Fit width\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L637"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A PDF shows with \"Fit width\". A person clicks \"Zoom in\". The page is larger, and the button \"Fit width\" shows a percentage.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L640"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A PDF shows with a percentage in the button \"Fit width\". A person clicks this button. The page is as wide as the panel again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L631"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a PDF that has a password. The panel shows \"This file requires a password.\", a password field and \"Unlock\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePasswordPrompt.tsx#L26"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The panel shows \"This file requires a password.\" for a PDF. A person types a wrong password and clicks \"Unlock\". The panel shows \"Incorrect password. Try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePasswordPrompt.tsx#L26"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The panel shows \"This file requires a password.\" for a PDF. A person types the correct password and clicks \"Unlock\". The panel shows the first page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L741"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A PDF has a link to `https://example.com`. A person clicks the link in the right panel. The system browser opens `https://example.com`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L781"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["FS-A2"]
+  },
+  {
+    "id": "DI-07a.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changes `data.csv` while its table shows in the right panel. The table shows the new values.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1630"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": []
+  },
+  {
+    "id": "DI-07a.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `flow.mmd` has a Mermaid diagram. A person opens it in the right panel. The panel shows the diagram, and the header has the button \"Show Mermaid source\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1303"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["AS-4403"]
+  },
+  {
+    "id": "DI-07a.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The diagram of `flow.mmd` shows in the right panel. A person clicks \"Show Mermaid source\". The panel shows the source of the file, and the button becomes \"Show rendered diagram\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1303"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["AS-4403"]
+  },
+  {
+    "id": "DI-07a.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `backup.zip` in the right panel. The panel shows \"No preview for this file\" and \"Save it to open in an app that supports zip files.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L483"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["AS-4404"]
+  },
+  {
+    "id": "DI-07a.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `report.docx` in the right panel. The panel shows \"No preview for this file\" and \"Save it to open in an app that supports docx files.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L483"
+    ],
+    "proof": "scenario",
+    "feature": "DI-07a",
+    "cites": ["AS-4404"]
+  },
+  {
+    "id": "DI-08.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Repository. A turn changes `src/a.ts` and ends. A person selects \"Latest turn\" in the tab \"Diff\". The tab shows the lines that the turn changed in `src/a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L42"
+    ],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-40", "GC-41", "GC-43"]
+  },
+  {
+    "id": "DI-08.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `src/b.ts` has a change that is not committed. The first turn of a thread then changes `src/a.ts`. A person selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/a.ts` and no row for `src/b.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-41", "GC-43"]
+  },
+  {
+    "id": "DI-08.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn makes the new file `src/c.ts`, which Git does not track. A person selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/c.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-40", "HM-11"]
+  },
+  {
+    "id": "DI-08.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Git ignores `out.log`. A turn changes `out.log` and `src/a.ts`. A person selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/a.ts` and no row for `out.log`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-40"]
+  },
+  {
+    "id": "DI-08.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changes `src/a.ts` and commits the change. A person selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L9"
+    ],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-08.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn changes `src/a.ts` and pulls a commit of a different person that changes `src/z.ts`. A person selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/a.ts` and no row for `src/z.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L9"
+    ],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-08.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn that changes no file ends. A person selects \"Latest turn\" in the tab \"Diff\". The tab shows \"No net changes in this selection.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-43", "HM-13"]
+  },
+  {
+    "id": "DI-08.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person staged a change of `src/b.ts`, and a turn then changes `src/a.ts` and ends. In the Repository, `git status` shows `src/b.ts` as staged and `src/a.ts` as not staged, and the branch, `HEAD` and the stash are as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-40", "HM-12"]
+  },
+  {
+    "id": "DI-08.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has two turns that each changed `src/a.ts`. A person starts the app again and selects \"Turn 1\" in the tab \"Diff\". The tab shows only the lines that the first turn changed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-08.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `web` and `api`. A turn changes a file in each one. A person selects \"Latest turn\" in the tab \"Diff\" and then each Repository in the Repository picker. The tab shows the changed file of each one.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-41"]
+  },
+  {
+    "id": "DI-08.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ends a turn that changed `src/a.ts`. A person opens the thread of the Run and selects \"Latest turn\" in the tab \"Diff\". The tab has a row for `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-41"]
+  },
+  {
+    "id": "DI-08.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a Project folder that is not a Repository. A turn changes `notes.txt` and ends. The right panel of the thread has no tab \"Diff\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-08",
+    "cites": ["GC-41"]
+  }
+]

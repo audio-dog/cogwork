@@ -15,7 +15,78 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md",
       "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "GC-21",
+        "reason": "It moves a Local thread into a new worktree folder, which GI-12 lists. No feature of the area moves a thread."
+      },
+      {
+        "row": "GC-A5",
+        "reason": "It is the end of the Harness process at `thread-move`, which GI-12 lists."
+      },
+      {
+        "row": "GC-52",
+        "reason": "It is the way of a rewind on each Harness, which DI-09 lists. DI-08 only makes the checkpoint."
+      },
+      {
+        "row": "GC-53",
+        "reason": "It is the restore of the files at a rewind, which DI-09 lists. DI-08 only makes the checkpoint."
+      },
+      { "row": "GC-A6", "reason": "It refuses a rewind while a turn runs, which DI-09 lists." },
+      {
+        "row": "SP-CH-18",
+        "reason": "It is the words of the setting \"Open subagents and side chats in\" on the page Chat, which TH-26 lists."
+      }
+    ],
+    "toOthers": [
+      { "row": "SP-CH-14", "feature": "ST-12" },
+      { "row": "SP-CH-14", "feature": "CO-01" },
+      { "row": "SP-CH-14", "feature": "CO-22" },
+      { "row": "SP-CH-14", "feature": "MS-06" },
+      { "row": "SP-CH-14", "feature": "TC-04" },
+      { "row": "SP-CH-14", "feature": "SH-05" },
+      { "row": "SP-CH-15", "feature": "CO-22" },
+      { "row": "SP-CH-15", "feature": "ST-03" },
+      { "row": "SP-CH-16", "feature": "TC-04" },
+      { "row": "SP-CH-17", "feature": "CO-22" },
+      { "row": "SP-CH-19", "feature": "ST-12" },
+      { "row": "SP-CH-20", "feature": "ST-12" },
+      { "row": "SP-CH-21", "feature": "TC-04" },
+      { "row": "SP-CH-21", "feature": "CO-22" },
+      { "row": "SP-CH-22", "feature": "TC-04" },
+      { "row": "SP-CH-22", "feature": "CO-22" },
+      { "row": "SP-CH-22", "feature": "TH-26" },
+      { "row": "MA-928", "feature": "DI-09" },
+      { "row": "MA-905", "feature": "GI-05" },
+      { "row": "MA-905", "feature": "DI-13" },
+      { "row": "SP-SC-119", "feature": "GI-25" },
+      { "row": "HM-10", "feature": "DI-12" },
+      { "row": "HT-901", "feature": "DI-12" },
+      { "row": "MA-410", "feature": "DI-11" },
+      { "row": "SP-DI-11", "feature": "DI-12" },
+      { "row": "SP-DI-12", "feature": "DI-12" },
+      { "row": "SP-DI-11", "feature": "DI-11" },
+      { "row": "SP-DI-11", "feature": "DI-14" },
+      { "row": "SP-DI-2", "feature": "DI-14" },
+      { "row": "SP-AP-152", "feature": "DI-14" },
+      { "row": "SP-AP-152", "feature": "DI-15" },
+      { "row": "GC-40", "feature": "DI-09" },
+      { "row": "GC-41", "feature": "DI-09" },
+      { "row": "MA-317", "feature": "DI-09" },
+      { "row": "MA-318", "feature": "DI-09" },
+      { "row": "CD-04", "feature": "DI-13" },
+      { "row": "CD-04", "feature": "DI-14" },
+      { "row": "CD-04", "feature": "DI-15" },
+      { "row": "CD-04", "feature": "DI-16" },
+      { "row": "MA-434", "feature": "CO-12" },
+      { "row": "MA-624", "feature": "CO-03" },
+      { "row": "MA-624", "feature": "CO-19" },
+      { "row": "MA-628", "feature": "CO-19" },
+      { "row": "AS-4402", "feature": "DI-13" },
+      { "row": "AS-4404", "feature": "DI-15" },
+      { "row": "AS-4402", "feature": "DI-12" },
+      { "row": "SP-DI-15", "feature": "SA-08" },
+      { "row": "AS-307", "feature": "SH-13" }
+    ]
   }
 ]
