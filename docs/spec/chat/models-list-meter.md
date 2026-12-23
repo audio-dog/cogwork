@@ -63,6 +63,13 @@ writes them, with a model that the person can select.
 <!-- decisions:features MO-11a -->
 <!-- decisions:end -->
 
+### A row that a later row replaces
+
+This row bears on no feature. The row that replaces it is with the texts that a Harness writes.
+
+<!-- decisions:rows SP-MP-70 -->
+<!-- decisions:end -->
+
 ## Not in this area
 
 <!-- decisions:out-of-scope MO-11b -->
