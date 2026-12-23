@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { mapFindings, type MapCheck, textReadOfTicket } from "./map.ts";
+import { digestOf } from "./area.ts";
+import { mapFindings, type MapCheck } from "./map.ts";
 import { nameDecision, rows } from "./report-fixtures.ts";
 import { indexRows } from "./row-index.ts";
 import { RowId } from "./row.ts";
@@ -11,7 +12,7 @@ const closed = { number: 1525, open: false, text: "A thread keeps its name.\n\nT
 
 const record: MapCheck = {
   ticket: 1525,
-  read: textReadOfTicket(closed.text),
+  read: digestOf(closed.text),
   statements: 2,
   items: [{ words: "A thread keeps its name.", rows: [nameDecision.id] }],
 };
@@ -34,7 +35,17 @@ describe("the check of the map against the rows", () => {
     const changed = { ...closed, text: `${closed.text}\n\nA new comment.` };
 
     expect(messagesOf([changed], [record])).toEqual([
-      `#1525: the check read the text ${record.read}, and the text is now ${textReadOfTicket(changed.text)}: compare it again`,
+      `#1525: the check read the text ${record.read}, and the text is now ${digestOf(changed.text)}: compare it again`,
+    ]);
+  });
+
+  it("shows a record of a ticket that the map does not have, and an open ticket whose record is old", () => {
+    const open = { ...closed, open: true, text: `${closed.text}\n\nInput from a different ticket.` };
+
+    expect(messagesOf([], [record])).toEqual(["#1525: the map has no such ticket"]);
+    expect(messagesOf([open], [])).toEqual([]);
+    expect(messagesOf([open], [record])).toEqual([
+      `#1525: the check read the text ${record.read}, and the text is now ${digestOf(open.text)}: compare it again`,
     ]);
   });
 

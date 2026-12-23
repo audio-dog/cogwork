@@ -220,7 +220,7 @@ describe("the link stage of an area", () => {
     expect(check(evidenceOf(ofTheRuns, withThreads({ notHere })), "link")).toEqual([]);
   });
 
-  it("accepts a row of a source when the area has it in `rows`: the area with no feature places it", () => {
+  it("accepts a row of a source that the area has in `rows`, or hands to a different area", () => {
     const ofTheRuns = listedBy("AU-03", fromCatalog({ ...nameDecision, id: id("WR-12") }));
 
     expect(check(evidenceOf(ofTheRuns, withThreads({ rows: [id("WR-12")] })), "link")).toEqual([]);

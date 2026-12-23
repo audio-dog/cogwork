@@ -7,7 +7,7 @@ Read [common.md](common.md) first. You are the first agent of your area. You do 
 A row bears on a feature when the agent that builds the feature needs the row to build it correctly. Put each such row into the `bears` of the feature. Find the rows in five ways:
 
 1. **`rows` of your area record:** the rows that no feature lists yet. Read each one, and link it to each feature of your area that it bears on. A row of `rows` that bears on no feature stays for task 5.
-2. **The sources of `reads`:** `pnpm decisions area <slug> --stage link` lists each row of those sources that no feature of your area lists. Link it, or add it to `notHere` with a reason.
+2. **The sources of `reads`:** `pnpm decisions area <slug> --stage link` lists each row of those sources that no feature of your area lists. Link it, hand it to a feature of a different area with `toOthers`, or add it to `notHere` with a reason.
 3. **A row that names your feature:** the same check lists each row whose words name a feature ID of your area. Link it, or add it to `notHere`.
 4. **A row of a different area that decides a thing here.** Search the rows by the subject of each control of the feature: the label of the button, the name of the setting, the name of the list (`jq` with `test`). A Git setting can change what "Delete" does. A row of the Runs page can put a word on a thread row.
 

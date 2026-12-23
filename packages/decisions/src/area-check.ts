@@ -1,6 +1,4 @@
-import * as Hash from "effect/Hash";
-
-import { type Area, type Audit, isInRange, isNewRowIn, Resolution, rowsBySource } from "./area.ts";
+import { type Area, type Audit, digestOf, isInRange, isNewRowIn, Resolution, rowsBySource } from "./area.ts";
 import { type Finding, finding, type FindingGroup } from "./finding.ts";
 import { servedIds } from "./printed-view.ts";
 import {
@@ -72,8 +70,8 @@ const linkFindings = (
   const reasonOf = new Map<string, string>(area.notHere.map(({ row, reason }) => [row, reason]));
   const isNewAnywhere = isNewRowIn(areas);
   const rowsFrom = rowsBySource(index.rows);
-  const owned = new Set<string>([...area.rows, ...area.toOthers.map(({ row }) => row)]);
-  const isPlaced = (id: string) => scope.lists(id) || reasonOf.has(id) || owned.has(id);
+  const placed = new Set<string>([...area.rows, ...area.toOthers.map(({ row }) => row), ...reasonOf.keys()]);
+  const isPlaced = (id: string) => scope.lists(id) || placed.has(id);
   const isLeftOut = (row: Row) => needsListing(row) && !isNewAnywhere(row.id) && !isPlaced(row.id);
   const fromSources = [...new Set(area.reads)].flatMap((source) =>
     rowsFrom(source)
@@ -185,7 +183,7 @@ export const textReadOf = (index: RowIndex) => (feature: Feature) => {
   const listed = rowsOf(index, feature.bears).map(listedTextOf);
   const ofFeature = textOf(feature, feature.answer, feature.does ?? "", ...(feature.files ?? []));
   const text = [ofFeature, ...lines.toSorted(), ...listed.toSorted()].join("\n");
-  return (Hash.string(text) >>> 0).toString(16).padStart(8, "0");
+  return digestOf(text);
 };
 
 const countFaults: ReadonlyArray<{ readonly applies: (round: Audit) => boolean; readonly message: string }> =
@@ -237,47 +235,48 @@ const subjectFindings = (rounds: ReadonlyArray<Audit>, subject: string, text: st
   ].map((message) => finding("audit", subject, message));
 };
 
-const auditFindingsOf =
-  (rounds: ReadonlyArray<Audit>, textRead: (feature: Feature) => string) => (feature: Feature) =>
-    subjectFindings(
-      rounds.filter((round) => round.feature === feature.id),
-      feature.id,
-      textRead(feature),
-    );
-
 export const rowsTextReadOf = (index: RowIndex, area: Area) => {
-  const rows = rowsOf(index, area.rows).map(listedTextOf);
+  const assumed = index.rows.filter(({ id }) => isInRange(area.assumptionIds)(id));
+  const rows = [...rowsOf(index, area.rows), ...assumed].map(listedTextOf);
   const placed = [
     ...area.toOthers.map(({ row, feature }) => `${row} ${feature}`),
-    ...area.notHere.map(({ row }) => row),
+    ...area.notHere.map(({ row, reason }) => `${row} ${reason}`),
   ];
-  const text = [area.slug, ...rows.toSorted(), ...placed.toSorted()].join("\n");
-  return (Hash.string(text) >>> 0).toString(16).padStart(8, "0");
+  return digestOf([area.slug, ...rows.toSorted(), ...placed.toSorted()].join("\n"));
 };
 
 const auditFindings = ({ evidence: { index }, audits }: AreaEvidence, area: Area) => {
   const rounds = audits.filter((audit) => audit.area === area.slug);
   const inFeatures = inFeaturesOf(index, area);
   const audited = new Set<string>(inFeatures.map(({ id }) => id));
-  const ofTheRows = rounds.filter(({ feature }) => feature === undefined);
-  const needsARowsAudit = inFeatures.length === 0;
+  const textRead = textReadOf(index);
+  const isOfTheArea = (feature: string | undefined) => feature === undefined || audited.has(feature);
   return [
-    ...inFeatures.flatMap(auditFindingsOf(rounds, textReadOf(index))),
-    ...(needsARowsAudit ? subjectFindings(ofTheRows, area.slug, rowsTextReadOf(index, area)) : []),
-    ...rounds.flatMap(({ feature, round }) =>
-      feature === undefined || audited.has(feature)
-        ? []
-        : [finding("audit", feature, `round ${round} reads it, and it is not an In feature of ${area.slug}`)],
+    ...inFeatures.flatMap((feature) =>
+      subjectFindings(
+        rounds.filter((round) => round.feature === feature.id),
+        feature.id,
+        textRead(feature),
+      ),
     ),
-    ...(needsARowsAudit
-      ? []
-      : ofTheRows.map(({ round }) =>
-          finding(
-            "audit",
-            area.slug,
-            `round ${round} reads the rows of the area, and the area has In features`,
-          ),
-        )),
+    ...(inFeatures.length === 0
+      ? subjectFindings(
+          rounds.filter(({ feature }) => feature === undefined),
+          area.slug,
+          rowsTextReadOf(index, area),
+        )
+      : []),
+    ...rounds.flatMap(({ feature, round }) =>
+      isOfTheArea(feature)
+        ? []
+        : [
+            finding(
+              "audit",
+              feature ?? area.slug,
+              `round ${round} reads it, and it is not an In feature of ${area.slug}`,
+            ),
+          ],
+    ),
   ];
 };
 

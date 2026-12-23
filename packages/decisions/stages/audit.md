@@ -51,7 +51,7 @@ Write one record for the area, with no key `feature`. `read` is the digest that 
 
 ## The audit record
 
-Write `docs/decisions/audits/<spec>-<slug>-<round>.json` in your worktree: a JSON array with one record for each feature that you audited. Split a file above 18,000 bytes (`-<round>-2.json`).
+Write `docs/decisions/audits/<spec>-<slug>-<round>.json` in your worktree: a JSON array with one record for each feature that you audited, or the one record of an area with no feature. Split a file above 18,000 bytes (`-<round>-2.json`).
 
 ```json
 {
