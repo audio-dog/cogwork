@@ -1,0 +1,60 @@
+[
+  {
+    "ticket": 1696,
+    "read": "2750ac76",
+    "statements": 64,
+    "items": [
+      {
+        "words": "**Not before:** the first full path of the chat build runs on the patched packages … That build tick",
+        "rows": ["MA-1309"]
+      },
+      {
+        "words": "The tests, the docs and the changeset of the change are on that branch only, on one machine.",
+        "rows": [],
+        "none": "environment: The state of a Git branch on one machine. PT-09 names the branch for an agent that changes a patch. The `src/` part of the change is also in `patches/`."
+      },
+      {
+        "words": "Add the E2E coverage that `CONTRIBUTING.md` requires, and run `pnpm test:pr`. Search the issues of `",
+        "rows": [],
+        "none": "no-statement: The build of the two specs needs nothing from it: these are the steps of #1696 in the repository `TanStack/ai`. The ticket is open and keeps them."
+      },
+      {
+        "words": "`@tanstack/ai-harness` does not check a live answer against its schema.",
+        "rows": [],
+        "none": "no-statement: PO-60: the live Session holds each request, and the answer command of PO-11 ends it. PO-62: the module has no user of `liveTurn.request`. The answer comes over the RPC contract of Cogwork, which decodes it with a schema."
+      },
+      {
+        "words": "`turn.onJoin` does not run for a steer that goes to the adapter, and the usage of a dropped `result`",
+        "rows": ["MA-1310"]
+      },
+      {
+        "words": "## After TanStack AI releases the change. Update the four packages, and delete the patches with the",
+        "rows": [],
+        "none": "agents-doc: `docs/agents/dependency-updates.md`, step 4: \"When TanStack AI releases the live turn, do not make the patches again. Delete each of these\", with six items (read on `main`)."
+      },
+      {
+        "words": "Claude Code removes the steer before it reads it (`cancelled`, `discarded`, `refused`): The steer st",
+        "rows": ["MA-1311"]
+      },
+      {
+        "words": "`wait()` of `@tanstack/ai-sandbox-local-process` resolves `code ?? 0`, so a process that a signal st",
+        "rows": [],
+        "none": "deleted: DL-02, RD-1844 and RD-1931 remove `@tanstack/ai-sandbox-local-process`. The adapters start the process with `ChildProcessSpawner` (PO-21, CA-05)."
+      },
+      {
+        "words": "Before the pull request, decide the contents in this sequence: what each adapter that Cogwork owns n",
+        "rows": [],
+        "none": "no-statement: The order of work of #1696. The specs do not wait for the test of the route with no patch: SS-44 and MA-130 use the steer part of the patches."
+      },
+      {
+        "words": "The log holds the reply text two times and a tool result three times (ran). [Corrected on 2026-12-17",
+        "rows": [],
+        "none": "no-statement: The size that follows for Cogwork is in IN-08 (0.45 to 0.53 MB for a long session), and TM-01 has the size of the snapshot. No build ticket depends on the number of copies. The points stay on #1696."
+      },
+      {
+        "words": "So the request lines of the `@tanstack/ai` and `@tanstack/ai-harness` patches go only with a change",
+        "rows": ["MA-1312"]
+      }
+    ]
+  }
+]
