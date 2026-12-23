@@ -17,7 +17,7 @@
       "CO-31",
       "CO-32"
     ],
-    "rows": [],
+    "rows": ["LP-121", "LP-123", "LP-124", "LP-125", "LP-127"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 4301,
@@ -70,10 +70,6 @@
       {
         "row": "LP-287",
         "feature": "AQ-04"
-      },
-      {
-        "row": "LP-266",
-        "feature": "AQ-03"
       },
       {
         "row": "LP-266",
