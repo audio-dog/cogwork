@@ -1,0 +1,27 @@
+docs/decisions/areas/chat-composer-send.json
+  s_c8d82926218d7d::t_41c4d2e88dfc51 20
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_fe7638ae46f149 158-159
+docs/decisions/rows/chat-composer-send-2.json
+  s_c8d82926218d7d::t_8fe809be0d8795 128,132,161,165
+docs/decisions/rows/chat-composer-send-assumptions-1.json
+  s_c8d82926218d7d::t_c84c393947cf12 8
+docs/spec/chat/composer-send.md
+  s_c8d82926218d7d::t_c2c38a27246974 54-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8502182ba186c9ddf94ace780198684f2bc260f2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
