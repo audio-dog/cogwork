@@ -26,7 +26,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The account of the Workflow has no usage left, and an issue waits for it. The filter \"Needs you\" does not show the issue, and no notification shows.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. The account of the Workflow has no usage left, and an issue waits for it. No system notification shows. A person opens the window, and the filter \"Needs you\" does not show the issue.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-05",

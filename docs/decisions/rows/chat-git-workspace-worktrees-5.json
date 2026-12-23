@@ -341,7 +341,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["LP-242"]
+    "cites": ["LP-242", "AS-4610"]
   },
   {
     "id": "GI-07.5",

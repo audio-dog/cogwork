@@ -74,10 +74,6 @@
       {
         "row": "SP-Q9",
         "reason": "The reset of a key whose value is not valid: ST-01 lists it (ST-01.133)."
-      },
-      {
-        "row": "AS-3818",
-        "reason": "Not PS-05: AS-3525 decides the same point, and it has the lower number."
       }
     ],
     "toOthers": [

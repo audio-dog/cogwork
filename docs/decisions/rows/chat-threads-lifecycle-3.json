@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread in the \"Working\" shelf asks a question. The card of the thread is at the top of the active cards, and the shelf does not have it.",
+    "words": "The agent of a thread in the \"Working\" shelf asks a question that blocks the turn. The card of the thread is at the top of the active cards, and the shelf does not have it.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-13",
-    "cites": ["SP-GE-19"]
+    "cites": ["SP-GE-19", "AS-6104"]
   },
   {
     "id": "TH-13.9",

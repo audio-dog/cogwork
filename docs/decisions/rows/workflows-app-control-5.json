@@ -114,7 +114,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The app has the Projects \"cogwork\" and \"docs-site\". The agent of a thread in Supervised calls the Tool `projects` with `action: \"read\"` and `project: \"docs-site\"`. The agent gets the name, the folder and the External folders of \"docs-site\", and nothing of \"cogwork\".",
+    "words": "The app has the Projects \"cogwork\" and \"docs-site\". The agent of a thread on Claude Code in Supervised calls the Tool `projects` with `action: \"read\"` and `project: \"docs-site\"`. The agent gets the name, the folder and the External folders of \"docs-site\", and nothing of \"cogwork\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-14",

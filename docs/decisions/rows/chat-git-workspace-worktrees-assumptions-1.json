@@ -105,7 +105,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "GC-06 gives the setup card \"Open terminal\" when Cogwork cannot make the worktree folder, and no row says in which folder that terminal starts. When the worktree folder is not on the disk, the terminal starts in the Project folder. The other choice: the button does not show until the folder exists, as in t3code.",
+    "words": "GC-06 gives the setup card \"Open terminal\" when Cogwork cannot make the worktree folder, and no row says in which folder that terminal starts. When the worktree folder is not on the disk, the terminal starts in the Project folder. When a setup action runs or ran, the button opens the terminal of that action, with its output. The other choice: the button does not show until the folder exists, as in t3code.",
     "reason": "GC-06 names the button for the failure. The person corrects a Git error in the Project folder.",
     "sources": [],
     "proof": "scenario",

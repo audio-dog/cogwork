@@ -19,10 +19,6 @@
       {
         "row": "TS-05",
         "reason": "Not CO-03: the row hides the control of a capability that a Harness does not have, and no capability row is about a file in a message that starts a turn. The one capability with a file is a steer with a file (HC-3): TC-03 builds it, and its absent form (HI-A5) hides no control."
-      },
-      {
-        "row": "AS-6007",
-        "reason": "Not CO-03: AS-4106 has the lower number and decides the same point, the banner of a held send, and CO-03 lists AS-4106."
       }
     ],
     "toOthers": [
