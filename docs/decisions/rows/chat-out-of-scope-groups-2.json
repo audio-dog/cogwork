@@ -110,6 +110,17 @@
     "cites": ["AS-7401", "AS-6901", "PO-A5"]
   },
   {
+    "id": "RM-10a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"General\" of Settings on a new Data folder. The section \"Background activity\" has the row \"Close to hide\" with the description \"Closing the window hides it and leaves the engine running.\" and a switch that is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "RM-10a",
+    "cites": ["AS-6901"]
+  },
+  {
     "id": "BR-12.1",
     "ticket": 1537,
     "kind": "acceptance-line",
