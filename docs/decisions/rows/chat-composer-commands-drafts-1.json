@@ -1,0 +1,380 @@
+[
+  {
+    "id": "CO-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code and has one turn, and the fake Harness reports the command `/review` with the description \"Review a pull request\". A person types `/` in the empty composer. The menu above the composer shows \"/model\", \"/side\", \"/btw\", \"/clear\" and \"/review\", each with its description.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/` in the empty composer, and the first row of the menu has the highlight. The person presses the down arrow key one time and then the up arrow key one time. The highlight goes to the second row and then back to the first row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/mo` in the empty composer, and the highlight of the menu is on \"/model\". The person presses Enter. The model picker opens, the composer has no text and no chip, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["LP-289", "AS-4201"]
+  },
+  {
+    "id": "CO-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/mo` in the empty composer, and the highlight of the menu is on \"/model\". The person presses Tab. The model picker opens, and the composer has no text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["LP-289", "AS-4201"]
+  },
+  {
+    "id": "CO-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/zzz` in the empty composer, and the menu shows \"No matching command.\". The person presses Enter. The composer continues to show `/zzz`, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has one turn. A person types `/cl` in the empty composer and presses Enter on \"/clear\". The composer has no text, and the row above the composer shows \"Your next message starts a fresh session\" and \"Keep the current session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-4201", "LP-270"]
+  },
+  {
+    "id": "CO-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and the fake Harness reports the command `/review`. A person types `/rev` in the empty composer and presses Enter. The composer shows the text `/review ` with no chip, and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-4201"]
+  },
+  {
+    "id": "CO-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and the fake Harness reports the command `/review`. A person sends `/review 12`. The fake Harness gets the message `/review 12` with no text before it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L25"
+    ],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PH-42"]
+  },
+  {
+    "id": "CO-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and the fake Harness reports the command `/review`. A person types `Look at this ` and then `/` in the composer. The menu shows \"/model\", and it does not show \"/review\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PH-42"]
+  },
+  {
+    "id": "CO-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has one turn on Codex. A person selects a model of Claude Code and sends `/compact`. The fake Claude Code gets the message `/compact` with no text of the turn on Codex.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PH-42", "HT-715"]
+  },
+  {
+    "id": "CO-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the thread from Codex to Claude Code and sent `/compact` as the first message on Claude Code. The person then sends \"Continue\". The fake Claude Code gets \"Continue\" with the text of the turn on Codex before it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PH-42", "HT-715"]
+  },
+  {
+    "id": "CO-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Follow-up behavior\" is \"Steer\", and the agent works in the open thread. A person sends `/compact`. The end of the timeline shows `/compact` as a queued message, and the fake Harness does not get it before the turn ends.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["HI-A1"]
+  },
+  {
+    "id": "CO-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen has a model of Claude Code, and the fake Harness reports the command `/review`. A person types `/` in the composer before the first message. The menu shows \"/review\", and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["SK-04"]
+  },
+  {
+    "id": "CO-10.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen has a model of Claude Code, and only the fake Claude Code reports the command `/init`. A person selects a model of Codex and types `/` in the composer. The menu does not show \"/init\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["SK-04"]
+  },
+  {
+    "id": "CO-10.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex. A person types `/go` in the empty composer. The menu shows \"/goal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["HI-55"]
+  },
+  {
+    "id": "CO-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor. A person types `/go` in the empty composer. The menu does not show \"/goal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["HI-55", "HI-01"]
+  },
+  {
+    "id": "CO-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of the open thread ended, and background work of the agent runs. A person types `/cl` in the empty composer. The menu shows \"/clear\" as disabled, with the text \"Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PO-04", "HI-01"]
+  },
+  {
+    "id": "CO-10.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Background work of the agent runs in the open thread, and the menu of the composer shows \"/clear\" as disabled. A person presses Enter. The row \"Your next message starts a fresh session\" does not show, and the composer keeps its text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["PO-04"]
+  },
+  {
+    "id": "CO-10.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/` in the empty composer of a thread. The menu does not show \"/plan\" and does not show \"/default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["FS-D6"]
+  },
+  {
+    "id": "CO-10.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `/usage` in the empty composer of a thread. The menu shows \"/usage-limits\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["HA-21"]
+  },
+  {
+    "id": "CO-11.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and the fake Harness reports the Skill `deploy` with the description \"Deploy the app\". A person types `$` in the composer. The menu above the composer shows \"deploy\" and \"Deploy the app\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L26"
+    ],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-11.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness reports the Skill `deploy`. A person types `$dep` in the composer and presses Enter. The composer shows a chip \"deploy\" in place of `$dep`, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-11.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness reports the Skill `deploy`. A person types `$dep` in the composer and presses Tab. The composer shows a chip \"deploy\" in place of `$dep`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-11.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness reports no Skill whose name or description has \"zzz\". A person types `$zzz` in the composer. The menu shows \"No skills found. Try / to browse provider commands.\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-11.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness reports the Skill `deploy` with the description \"Deploy the app\", and a reply of the agent has the text `$deploy`. The reply shows a chip \"deploy\". A person clicks the chip, and a popover shows \"deploy\" and \"Deploy the app\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-253"]
+  },
+  {
+    "id": "CO-11.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip of the Skill `deploy`. The person clicks the chip in the bubble of the message. A popover shows \"deploy\" and the description of the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-253"]
+  },
+  {
+    "id": "CO-11.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code. A person types `$`, selects the Skill `<name>` of Cogwork, and sends the message with no other text. The fake Harness gets the message `/cogwork:<name>`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SK-07", "HT-1101", "MA-1205"]
+  },
+  {
+    "id": "CO-11.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex. A person types `$`, selects the Skill `<name>` of Cogwork, and sends the message. The fake Harness gets an input item of the type `skill` with the name `cogwork:<name>` and the path that the answer to `skills/list` gave.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SK-07", "HT-1101", "MA-1205"]
+  },
+  {
+    "id": "CO-11.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in the Permission mode \"Full access\". A person types `$`, selects the Skill `<name>` of Cogwork, and sends the message with no other text. The fake Harness gets the message `/<name>`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SK-07", "HT-1101", "MA-1205"]
+  },
+  {
+    "id": "CO-11.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in \"Full access\", and the working folder has the Skill `release` with `disable-model-invocation: true`. A person types `$`, selects \"release\", and sends the message. The fake Harness gets `/release` with the text of the `SKILL.md` file of the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SK-07", "HT-1101"]
+  },
+  {
+    "id": "CO-11.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in the Permission mode \"Supervised\". A person types `$` in the composer. The menu shows the Skill `<name>` of Cogwork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["AS-4203", "CD-02"]
+  },
+  {
+    "id": "CO-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor in the Permission mode \"Supervised\". A person types `$`, selects the Skill `<name>` of Cogwork, and sends the message. The fake Harness gets `/<name>` with the text of the `SKILL.md` file of the Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["AS-4203", "CD-02"]
+  },
+  {
+    "id": "CO-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person has the Skill `deploy` in the folder of the Skills of Claude Code, and the fake Claude Code reports it with the Skills of Cogwork. The person types `$` in the composer. The menu shows \"deploy\" and the Skill `<name>` of Cogwork.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["HT-1102", "SK-01"]
+  },
+  {
+    "id": "CO-11.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Claude Code, and the fake Harness reports the Skill `cogwork:<name>` with the alias `<name>`. A person types `$` in the composer. The menu shows one row for this Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["MA-1127"]
+  }
+]

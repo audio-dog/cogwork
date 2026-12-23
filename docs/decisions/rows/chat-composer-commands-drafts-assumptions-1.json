@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-4201",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-289 says that a pick in the menu of the composer becomes a chip, and AS-313 decides it for `/side` and `/btw` only. The prototype makes no chip for the other commands. A pick of `/model` removes the typed text and opens the model picker. A pick of `/clear` removes the typed text and shows the row \"Your next message starts a fresh session\" (LP-270), and the next message starts the new Session. A pick of a command of the Harness writes the command and a space into the composer as text, and nothing is sent. The other choice: each pick becomes a chip, and the command runs when the person sends the message.",
+    "reason": "The prototype (`layout-prototype-composer-menu.tsx`) and t3code (`ChatComposer.tsx`) do the same. The chips of the prototype are for a file, a thread, a Skill and a pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4202",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The prototype shows the chips of LP-290 in a row above the text, because its field is a plain text field, and the description of CO-12 says that a chip shows at the cursor. A chip of the composer is a part of the text: it goes to the place of the cursor, it is one unit, and Backspace immediately after it removes it. Each chip also has the remove button of the prototype: \"Remove {label}\" on a context chip, and \"Remove citation\" on a quote. Images and files that a person attaches stay above the text (LP-286). The other choice: all the chips are in a row above the text.",
+    "reason": "The comment in `layout-prototype-composer-parts-chips.tsx` says that t3code writes the chips in its rich prompt and that this prompt is plain text. SP-AP-132 and WE-D4 show the chips in the text, and WE-G1 builds with Tiptap. LP-290 asks for a remove control, which t3code does not have.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4203",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "On Cursor below Full access, the Skills of Cogwork come through a custom tool and not through a folder (CD-02), so `/<name>` in a message (MA-1205) names a Skill that Cursor does not have. The menus of the composer show these Skills also there. When a person selects one, the adapter sends `/<name>` and adds the text of its `SKILL.md` to the message, as SK-07 decides for a Skill with `disable-model-invocation`. The other choice: the menus do not show the Skills of Cogwork in such a thread.",
+    "reason": "SK-07: a Skill that a person selects does not depend on the model. SK-08: when a Skill is in no list of the Harness, Cogwork fills the menus itself. Only CD-02 makes this case.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4204",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The row of CO-18 says that its file kinds are those of DI-07a, and its description also names ZIP, audio and a password prompt, which DI-07b and DI-17 put later. The preview of an attached file shows text and code, Markdown, HTML, CSV, TSV, images and PDF. A ZIP file, an audio file, an Office file and each other kind of DI-07b and DI-17 shows \"No preview for this file\" with the button \"Save file\". A PDF file with a password shows \"This file requires a password.\" with the button \"Save file\" and no field. A video that a person attaches is a part of CO-19. The other choice: CO-18 builds the ZIP view, the audio player and the password prompt now.",
+    "reason": "The answer of CO-18 is newer than its description, and it names DI-07a. The two texts are those of t3code (`AttachmentFilePreview.tsx`, `FilePasswordPrompt.tsx`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4205",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CO-20 says that each thread keeps its draft. AS-219 gives a row of the thread list to the draft of a new thread only, and the cards of the prototype show no mark for a thread that exists and has text that a person did not send. The card of such a thread shows the icon \"Unsent draft\" while a different thread is open. On hover it also shows the button \"Discard draft\", which empties the composer of the thread and shows \"Discarded,\" and \"Undo\". The other choice: the card has no mark, and a person sees the text only in the thread.",
+    "reason": "t3code has this icon and this button (`sidebar/SidebarThreadRow.tsx`), and AS-219 takes the same behaviour for a new thread. With no mark, a person can forget a text in a thread.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

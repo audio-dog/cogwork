@@ -11,8 +11,21 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A click opens media. The person saves it or copies its path.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/ExpandedImageDialog.tsx"],
-    "bears": ["LP-232", "LP-249"]
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/ExpandedImageDialog.tsx",
+      "apps/web/src/components/chat/ExpandedImagePreview.tsx",
+      "apps/web/src/components/chat/ZoomableImage.tsx",
+      "apps/web/src/components/media/MediaActions.tsx",
+      "apps/web/src/components/media/mediaContent.ts",
+      "apps/web/src/components/media/MediaVideoPlayer.tsx",
+      "apps/web/src/components/chat/ChatMarkdownMedia.tsx",
+      "apps/web/src/components/chat/markdownImageGallery.ts",
+      "apps/web/src/components/chat/ComposerAttachmentStrip.tsx",
+      "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
+      "apps/web/src/components/chat/TimelineWorkGroupRows.tsx"
+    ],
+    "bears": ["LP-232", "LP-249", "LP-286", "MA-624", "LP-216", "SS-51", "AS-4204"]
   },
   {
     "id": "CO-20",
@@ -26,8 +39,18 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Each thread keeps its draft. A new thread is a draft with its own route until the first send.",
-    "files": ["apps/web/src/composerDraftStore.ts", "apps/web/src/routes/_chat.draft.$draftId.tsx"],
-    "bears": []
+    "files": [
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/threadRoutes.ts",
+      "apps/web/src/hooks/useHandleNewThread.ts",
+      "apps/web/src/components/chat/composerImagePersistence.ts",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/lib/discardComposerDraft.ts",
+      "apps/web/src/components/sidebar/SidebarDraftBlock.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/components/ChatView.tsx"
+    ],
+    "bears": ["AS-219", "AS-4205"]
   },
   {
     "id": "CO-21",

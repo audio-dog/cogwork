@@ -1,0 +1,399 @@
+[
+  {
+    "id": "CO-11.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Show skills in slash menu\" on the page Chat of Settings is off, and the fake Harness reports the Skill `deploy`. A person types `$` in the composer. The menu shows \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SP-CH-14", "SP-CH-5"]
+  },
+  {
+    "id": "CO-11.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Cursor, and the working folder has the file `.agents/skills/deploy/SKILL.md`. A person types `$` in the composer. The menu shows \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["DL-08", "SK-04"]
+  },
+  {
+    "id": "CO-11.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Cursor works in a worktree folder whose branch has the file `.agents/skills/deploy/SKILL.md`, and the Project folder does not have this file. A person types `$` in the composer of the thread. The menu shows \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["PM-36", "DL-08"]
+  },
+  {
+    "id": "CO-11.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen has a model of Claude Code, and the fake Harness reports the Skill `deploy`. A person types `$` in the composer before the first message. The menu shows \"deploy\", and the fake Harness gets no message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SK-04"]
+  },
+  {
+    "id": "CO-11.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code reports the Skill `notes:summary` of a plugin of the person. The person types `$` in the composer. The menu shows the Skill of the plugin.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SP-TO-154"]
+  },
+  {
+    "id": "CO-11.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the Skill `deploy` to the composer and sends the message. The chip in the composer and the chip in the bubble show the same icon, a cube.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["SP-AP-181"]
+  },
+  {
+    "id": "CO-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `@a.ts` in the composer and selects the file `a.ts`. The composer shows a chip with the icon of a TypeScript file, the name \"a.ts\" and the button \"Remove a.ts\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-290", "SP-AP-181"]
+  },
+  {
+    "id": "CO-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at\" and the chips `a.ts` and `b.ts`. A person clicks \"Remove a.ts\". The composer shows \"Look at\" and the chip `b.ts`, and no chip `a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Compare with main\", and the cursor is before \"with\". A person types `@a.ts` and selects the file `a.ts`. The chip is on the line of the text, between \"Compare\" and \"with\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["AS-4202", "LP-D10"]
+  },
+  {
+    "id": "CO-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at\" and then the chip `a.ts`, and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Look at\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the text \"Look at\" and then the chip `a.ts`. A person selects all, copies it, and pastes it into the empty composer of a second thread. The composer of the second thread shows \"Look at\" and the chip `a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message with a file chip, a thread chip, a Skill chip and a pull request chip. The bubble of the message shows the four chips, each with an icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-233", "MA-434"]
+  },
+  {
+    "id": "CO-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message has the chip of the file `src/a.ts`. A person points at the chip in the bubble. A tooltip shows `src/a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message has the chip of the thread \"Fix the login\". A person points at the chip in the bubble. A tooltip shows \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message has the chip of the pull request #12 with the title \"Fix the login\". A person points at the chip \"#12\" in the bubble. A tooltip shows \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message has the chip of the Skill `deploy`. A person points at the chip in the bubble. A tooltip shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["LP-233"]
+  },
+  {
+    "id": "CO-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with a file chip, a thread chip, a Skill chip and a pull request chip. The app starts again on the same Data folder, and the person opens the thread. The bubble of the message shows the four chips.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["MA-434", "LP-233"]
+  },
+  {
+    "id": "CO-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open in the window. The client of the Scenario sends a message with the chip of the file `a.ts` to this thread. The timeline in the window shows the bubble with the chip `a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Follow-up behavior\" is \"Queue\", and the agent works. A person sends a message with the chip `a.ts`, and the turn ends. The timeline shows the bubble of the message with the chip `a.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the files `settings-store.test.ts` and `settings-row.tsx` to the composer with `@`, and sends the message. In the bubble, the first chip shows the TypeScript icon and the second chip shows the React icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["SP-AP-181", "SP-D10"]
+  },
+  {
+    "id": "CO-12.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message has the chip of the file `a.ts`, and a reply has a web link. The name in the chip has the same cyan colour as the link.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["MA-614"]
+  },
+  {
+    "id": "CO-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the words \"the port is 9334\" in a reply of the agent. A toolbar with the name \"Selection actions\" shows the two buttons \"Cite\" and \"Ask in side chat\", and no other button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-239"]
+  },
+  {
+    "id": "CO-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Next step\". A person selects \"the port is 9334\" in a reply and clicks \"Cite\". The composer shows a quote chip with \"the port is 9334\", and it continues to show \"Next step\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-239", "LP-290"]
+  },
+  {
+    "id": "CO-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person cites \"the port is 9334\" of one reply and then \"use Node 26\" of a different reply. The composer shows two quote chips, one with each text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows a plan card that folds, and a person clicked \"Expand plan\". The person selects \"Add a test\" in the plan and clicks \"Cite\". The composer shows a quote chip with \"Add a test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-239", "LP-240"]
+  },
+  {
+    "id": "CO-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has a quote chip. A person clicks \"Add comment to citation\" on the chip. A field for the comment opens, with the keyboard focus in it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Add comment to citation\" on a quote chip, and types \"Why this port?\" and presses Enter. The field closes, the chip stays in the composer, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has a quote chip \"the port is 9334\" with the comment \"Why this port?\". A person sends the message. The fake Harness gets one message with \"the port is 9334\" and \"Why this port?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has a quote chip \"the port is 9334\" with no comment and the text \"Change it\". A person sends the message. The fake Harness gets one message with \"the port is 9334\" and \"Change it\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Change it\" and a quote chip. A person clicks \"Remove citation\" on the chip. The chip goes, and the text \"Change it\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends \"Change it\" with a quote chip \"the port is 9334\" that has the comment \"Why this port?\". The bubble of the message shows \"the port is 9334\", \"Why this port?\" and \"Change it\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with a quote \"the port is 9334\" and the comment \"Why this port?\". The app starts again on the same Data folder, and the person opens the thread. The bubble of the message shows the quote and the comment.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-14.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" and then \"Second\" in the open thread, and the composer is empty. The person presses the up arrow key one time. The composer shows \"Second\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L29"
+    ],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-14.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" and then \"Second\" in the open thread, and the composer is empty. The person presses the up arrow key two times. The composer shows \"First\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-14.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" and then \"Second\" in the open thread, and pressed the up arrow key two times in the empty composer. The person presses the down arrow key one time and then one more time. The composer shows \"Second\", and then it is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/composer.md#L84"
+    ],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": []
+  }
+]
