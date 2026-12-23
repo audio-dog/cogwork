@@ -4,14 +4,16 @@ This area has no feature. It holds the rows that say how Cogwork is tested and h
 proof. A person who uses the app sees none of them. An agent that builds a ticket needs them for its
 Scenario, for its Recordings and for its pull request.
 
-| File                              | Subject                                                     |
-| --------------------------------- | ----------------------------------------------------------- |
-| This file                         | The Scenario instance, its commands and the fake GitHub     |
-| [File 2](verification-proof-2.md) | The Recordings and the fake CLIs                            |
-| [File 3](verification-proof-3.md) | What a Scenario can do: the data, the clock, a turn         |
-| [File 4](verification-proof-4.md) | What a Scenario can do: the rest, and the proof of a change |
-| [File 5](verification-proof-5.md) | The proof of a row, the CI jobs and the rules of a ticket   |
-| [File 6](verification-proof-6.md) | The live runs of a journey                                  |
+| File                              | Subject                                                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| This file                         | The Scenario instance, its commands and the fake GitHub                                                    |
+| [File 2](verification-proof-2.md) | The Recordings and the fake CLIs                                                                           |
+| [File 3](verification-proof-3.md) | What a Scenario can do: the data, the clock, the providers                                                 |
+| [File 4](verification-proof-4.md) | What a Scenario can do: the app and the machine. The proof of a change, and the pictures of the prototypes |
+| [File 5](verification-proof-5.md) | The proof of a row, the CI jobs and the rules of a ticket                                                  |
+| [File 6](verification-proof-6.md) | The live runs of a journey                                                                                 |
+| [File 7](verification-proof-7.md) | What a Scenario can do: a turn of the fake Harness                                                         |
+| [File 8](verification-proof-8.md) | The package of the Recordings, and the live run of a case                                                  |
 
 The rules that each build ticket repeats (DC-11 to DC-14, SN-12, CD-06 to CD-08) are not in a part here:
 `pnpm decisions print` writes them into each ticket.

@@ -18,7 +18,7 @@ each real Harness, with the sign-in of the person.
 
 <!-- decisions:end -->
 
-The instance of a live run has the real CLI of one Harness, and its sign-in.
+The rows below say what the instance of a live run has, and what it does not have.
 
 <!-- decisions:rows LJ-01, LJ-02, LJ-03, LJ-04, LJ-05, LJ-06, LJ-10, MA-805, MA-807, MA-824 -->
 <!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
