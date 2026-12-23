@@ -43,6 +43,10 @@
       {
         "row": "SK-07",
         "reason": "Not CO-10: the row is about how a selected Skill loads. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "MA-101",
+        "reason": "Not CO-10: the row lists the cases that no run settled, and HT-7-15, the only case of CO-10, is not in the list. CO-11 lists the row for HT-11-01."
       }
     ],
     "toOthers": [
@@ -127,10 +131,6 @@
         "feature": "MS-06"
       },
       {
-        "row": "AS-4201",
-        "feature": "MS-06"
-      },
-      {
         "row": "AS-4203",
         "feature": "MS-06"
       },
@@ -141,10 +141,6 @@
       {
         "row": "AS-4201",
         "feature": "TC-13"
-      },
-      {
-        "row": "AS-4201",
-        "feature": "MO-01"
       },
       {
         "row": "AS-4202",
@@ -227,20 +223,8 @@
         "feature": "ST-09"
       },
       {
-        "row": "AS-4204",
-        "feature": "DI-07a"
-      },
-      {
-        "row": "SP-AP-152",
-        "feature": "DI-07a"
-      },
-      {
         "row": "SP-AP-57",
         "feature": "DI-07a"
-      },
-      {
-        "row": "AS-4205",
-        "feature": "TH-08"
       },
       {
         "row": "AS-4205",

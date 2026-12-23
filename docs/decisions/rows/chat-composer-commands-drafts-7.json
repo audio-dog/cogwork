@@ -11,5 +11,16 @@
     "proof": "scenario",
     "feature": "CO-20",
     "cites": []
+  },
+  {
+    "id": "CO-10.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run on Codex is open. A person types `/com` in the empty composer. The menu does not show \"/compact\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-5907"]
   }
 ]
