@@ -46,7 +46,7 @@ import { engineTestLayer } from "./testing/engine-test-layer";
 import { LogProbe } from "./testing/log-probe";
 import { toolGateTestLayer } from "./tool-gate-fixtures";
 import { TriggerObservation } from "./trigger-observation";
-import type { TriggerAdmission } from "./trigger-observation-admission";
+import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { processedRevisions } from "./trigger-observation-fixtures";
 import {
   memoryTriggerObservationStoreLayer,
@@ -65,7 +65,7 @@ import { make as makeNotifications, WorkflowNotifications } from "./workflow-not
 import { make as makeWorkflowRun } from "./workflow-run";
 import { harnessName, workflowService } from "./workflow-run-documents-fixtures";
 
-const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<TriggerAdmission>>) =>
+const makeCoordination = (processedAdmissions: Effect.Effect<ReadonlyArray<TriggerAdmissionWithoutProse>>) =>
   Effect.gen(function* () {
     const attempts = yield* Ref.make<ReadonlyArray<AttemptRecord>>([]);
     const parks = yield* Ref.make<ReadonlyArray<ParkRecord>>([]);

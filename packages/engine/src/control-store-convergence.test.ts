@@ -184,6 +184,60 @@ layer(pushSchemaMockLayer)((it) => {
     }),
   );
 
+  it.effect("counts Run events and indexes admissions in place, and keeps every row", () =>
+    Effect.gen(function* () {
+      const { storePath } = yield* temporaryStore();
+      yield* pokeConvergedStore(
+        storePath,
+        `DROP INDEX trigger_admissions_processed_item_without_prose;
+         ALTER TABLE runs DROP COLUMN event_bytes;
+         INSERT INTO sessions (id, workspace, harness, kind, handle, created_at)
+         VALUES ('opaque', 'gh', 'cursor', 'opaque-handle', 'native', 0);
+         INSERT INTO runs (
+           id, workspace, work_item, operation, harness, session, status, started_at, ended_at, event_count
+         ) VALUES
+           ('finished', 'gh', '#1', 'triage', 'cursor', 'opaque', 'succeeded', 1, 1, 2),
+           ('running', 'gh', '#2', 'triage', 'cursor', 'opaque', 'running', 1, NULL, 1);
+         INSERT INTO run_events (run_id, seq, type, data, at)
+         VALUES ('finished', 0, 'RUN_STARTED', '{}', 1),
+                ('finished', 1, 'TEXT_MESSAGE_CONTENT', '"é"', 1),
+                ('running', 0, 'RUN_STARTED', '{}', 1);
+         INSERT INTO trigger_admissions (work_item, revision, payload, processed)
+         VALUES ('issue:gh:%231', 'r1', '{"subscription":{"workflow":"w","trigger":"t"}}', 1),
+                ('issue:gh:%232', 'r1', '{"subscription":{"workflow":"w","trigger":"t"}}', 0);`,
+      );
+
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      assert.deepStrictEqual(
+        yield* query(storePath, "SELECT id, event_count, event_bytes FROM runs ORDER BY id"),
+        [
+          { id: "finished", event_count: 2, event_bytes: 6 },
+          { id: "running", event_count: 1, event_bytes: null },
+        ],
+      );
+      assert.deepStrictEqual(yield* query(storePath, "SELECT count(*) AS count FROM run_events"), [
+        { count: 3 },
+      ]);
+      assert.deepStrictEqual(
+        yield* query(storePath, "SELECT work_item, processed FROM trigger_admissions ORDER BY work_item"),
+        [
+          { work_item: "issue:gh:%231", processed: 1 },
+          { work_item: "issue:gh:%232", processed: 0 },
+        ],
+      );
+
+      pushSchemaMock.mockClear();
+      assert.deepStrictEqual(yield* storeAt(storePath), { health: "available" });
+      const diffs = yield* Effect.promise(() =>
+        Promise.all(pushSchemaMock.mock.results.map(({ value }) => value)),
+      );
+      assert.deepStrictEqual(
+        diffs.map(({ sqlStatements }) => sqlStatements),
+        [[], []],
+      );
+    }),
+  );
+
   it.effect("produces zero diff statements on the second boot after convergence", () =>
     Effect.gen(function* () {
       const { storePath } = yield* temporaryStore();

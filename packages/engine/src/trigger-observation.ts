@@ -27,7 +27,7 @@ import {
   readSourcesNow,
   Recheck,
   startOverSources,
-  type TriggerEvent,
+  type TriggerEventWithoutProse,
   TriggerSources,
 } from "./trigger-source";
 
@@ -49,7 +49,7 @@ export interface TriggerObservationService {
     deleteRecords: Effect.Effect<void, E, R>,
   ) => Effect.Effect<void, E, R>;
   readonly readNow: (items: ReadonlyArray<WorkItemRef>) => Effect.Effect<void>;
-  readonly ended: (event: TriggerEvent) => Effect.Effect<boolean>;
+  readonly ended: (event: TriggerEventWithoutProse) => Effect.Effect<boolean>;
 }
 
 export const make = Effect.gen(function* () {

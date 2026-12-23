@@ -28,7 +28,7 @@ import { RunLedger, layerMemory as runLedgerLayer } from "./run-ledger";
 import { TriggerObservation } from "./trigger-observation";
 import type { TriggerAdmission } from "./trigger-observation-admission";
 import { memoryTriggerObservationStoreLayer, TriggerObservationStore } from "./trigger-observation-store";
-import { type TriggerEvent, TriggerEventPayload } from "./trigger-source";
+import { TriggerEventPayload, type TriggerEventWithoutProse } from "./trigger-source";
 import { Workflows, type WorkflowsService } from "./workflow";
 import {
   WorkflowActionPlanStore,
@@ -164,12 +164,12 @@ const workflowService = {
   listOptions: () => Effect.succeed([]),
 } satisfies WorkflowsService;
 const observationEnding = Effect.fn("WorkflowAttentionTest.observationEnding")(function* (
-  ended: (event: TriggerEvent) => boolean,
+  ended: (event: TriggerEventWithoutProse) => boolean,
 ) {
   const observation = yield* TriggerObservation;
-  return { ...observation, ended: (event: TriggerEvent) => Effect.succeed(ended(event)) };
+  return { ...observation, ended: (event: TriggerEventWithoutProse) => Effect.succeed(ended(event)) };
 });
-const withEnded = (ended: (event: TriggerEvent) => boolean) =>
+const withEnded = (ended: (event: TriggerEventWithoutProse) => boolean) =>
   Effect.provideServiceEffect(TriggerObservation, observationEnding(ended));
 const requirements = Layer.mergeAll(
   coordinationLayer,

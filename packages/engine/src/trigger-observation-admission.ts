@@ -13,7 +13,7 @@ import {
 } from "@cogwork/contracts";
 import * as Schema from "effect/Schema";
 
-import { TriggerEvent, TriggerSubscription } from "./trigger-source";
+import { TriggerEvent, TriggerEventWithoutProse, TriggerSubscription } from "./trigger-source";
 
 export const TriggerAdmission = Schema.Struct({
   event: TriggerEvent,
@@ -21,6 +21,12 @@ export const TriggerAdmission = Schema.Struct({
   lineage: Lineage,
 });
 export type TriggerAdmission = typeof TriggerAdmission.Type;
+
+export const TriggerAdmissionWithoutProse = Schema.Struct({
+  ...TriggerAdmission.fields,
+  event: TriggerEventWithoutProse,
+});
+export type TriggerAdmissionWithoutProse = typeof TriggerAdmissionWithoutProse.Type;
 
 export const admittedLineage = (event: TriggerEvent): Lineage => {
   const root = Cause.guards.Clock(event.cause) ? `${keyOf(event.key)}:${event.revision}` : keyOf(event.key);
@@ -56,7 +62,7 @@ export const queuedItemOf = (admission: TriggerAdmission, index: number) => {
 };
 
 export const subscriptionKey = ({ workflow, trigger }: TriggerSubscription) => `${workflow}:${trigger}`;
-export const admissionKey = (admission: TriggerAdmission) =>
+export const admissionKey = (admission: TriggerAdmissionWithoutProse) =>
   `${keyOf(admission.event.key)}:${admission.event.revision}:${subscriptionKey(admission.subscription)}`;
 export const sameRevision = (left: TriggerAdmission, right: TriggerAdmission) =>
   keyOf(left.event.key) === keyOf(right.event.key) && left.event.revision === right.event.revision;

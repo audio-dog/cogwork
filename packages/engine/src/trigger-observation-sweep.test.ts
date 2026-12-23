@@ -27,6 +27,7 @@ import { make as makeDaemonEventBus } from "./daemon-event-bus";
 import { IssueTrackerError, makeEmpty as makeEmptyIssueTracker, type TrackerItem } from "./issue-tracker";
 import type { RegisteredWorkspace } from "./projector";
 import { readOnlyRegistry } from "./registry-service";
+import type { TriggerAdmission } from "./trigger-observation-admission";
 import {
   coordinationService,
   lineage,
@@ -40,7 +41,10 @@ import {
   workflowService,
   observationWith,
 } from "./trigger-observation-fixtures";
-import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
+import {
+  makeMemoryTriggerObservationStore,
+  type TriggerObservationStoreService,
+} from "./trigger-observation-store";
 import {
   type SourceFailure,
   type SweepCandidate,
@@ -296,7 +300,14 @@ describe("TriggerObservation", () => {
     }).pipe(Effect.scoped),
   );
 
-  it.effect("sweeps a parked pull request through an assignee-gated Workspace", () =>
+  it.effect.each([
+    { row: "pending", settle: () => Effect.void },
+    {
+      row: "processed",
+      settle: (store: TriggerObservationStoreService, admission: TriggerAdmission) =>
+        store.complete(admission, "acted"),
+    },
+  ])("sweeps a parked pull request from its $row admission, with its Work context", ({ settle }) =>
     Effect.gen(function* () {
       const start = Date.UTC(2026, 0, 1);
       yield* TestClock.setTime(start);
@@ -307,20 +318,22 @@ describe("TriggerObservation", () => {
       });
       const pullRequest = { author: "owner", headRef: "feature", closingIssueNumbers: [] };
       const store = yield* makeMemoryTriggerObservationStore;
-      yield* store.putAll([
-        {
-          event: {
-            ...selectedEvent,
-            key: pullRequestKey,
-            entry: yield* Schema.decodeEffect(WorkflowCatalogKey)("github.pull-request-checks-failed"),
-            revision: "pull-7",
-            atMillis: start - 60 * 86_400_000,
-            pullRequest,
-          },
-          subscription,
-          lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
+      const workContext = RunPlanWorkContextProse.make({ body: "Parked pull request", comments: [] });
+      const admission = {
+        event: {
+          ...selectedEvent,
+          key: pullRequestKey,
+          entry: yield* Schema.decodeEffect(WorkflowCatalogKey)("github.pull-request-checks-failed"),
+          revision: "pull-7",
+          atMillis: start - 60 * 86_400_000,
+          pullRequest,
+          workContext,
         },
-      ]);
+        subscription,
+        lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
+      } satisfies TriggerAdmission;
+      yield* store.putAll([admission]);
+      yield* settle(store, admission);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* observationWith({
         workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
@@ -354,6 +367,7 @@ describe("TriggerObservation", () => {
 
       assert.deepStrictEqual(swept?.event.key, pullRequestKey);
       assert.deepStrictEqual(swept?.event.pullRequest, pullRequest);
+      assert.deepStrictEqual(swept?.event.workContext, workContext);
     }).pipe(Effect.scoped),
   );
 

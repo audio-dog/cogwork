@@ -24,6 +24,7 @@ const expectedSchemaObjects = [
   { type: "index", name: "run_events_at" },
   { type: "index", name: "runs_started_at" },
   { type: "index", name: "trigger_admissions_item_revision_workflow_trigger" },
+  { type: "index", name: "trigger_admissions_processed_item_without_prose" },
   { type: "index", name: "workflow_action_artifacts_lineage" },
   { type: "index", name: "workflow_action_artifacts_workspace_issue" },
   { type: "index", name: "workflow_action_plans_pending" },
