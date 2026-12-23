@@ -1,0 +1,21 @@
+docs/decisions/areas/workflows-automation-schedule-triggers.json
+  s_c8d82926218d7d::t_eb53994c460771 1-26
+docs/decisions/areas/chat-verification-proof.json
+  s_c8d82926218d7d::t_eb53994c460771 1-104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "71e04cd719b6c9b5752930f8d98314aa22e70094",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
