@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-pull-requests-agent-cards.json
+  s_c8d82926218d7d::t_cc015685c0577c 40-43
+docs/decisions/audits/chat-pull-requests-agent-cards-1-a.json
+  s_c8d82926218d7d::t_9923e9368a2b24 14-18,24-28,44-48,54-58,64-68,74-78,84-88,94-98,123-127,133-137,143-147,153-157,163-167,173-177,193-197,203-207,213-217,223-227,233-237
+docs/decisions/rows/1523-features-source-control-2.json
+  s_c8d82926218d7d::t_1cf04cdca828d0 59-60,88-90,128-131,235,304-306,308
+docs/decisions/rows/chat-pull-requests-agent-cards-1.json
+  s_c8d82926218d7d::t_64f3fdf318bf97 7,31,275,278-279
+docs/decisions/rows/chat-pull-requests-agent-cards-2.json
+  s_c8d82926218d7d::t_9128d30b4ab8dd 112,123-126,136,140
+docs/decisions/rows/chat-pull-requests-agent-cards-3.json
+  s_c8d82926218d7d::t_7bbf907862e895 186
+docs/decisions/rows/chat-pull-requests-agent-cards-4.json
+  s_c8d82926218d7d::t_908360d1ba5526 317,324
+docs/decisions/rows/chat-pull-requests-agent-cards-5.json
+  s_c8d82926218d7d::t_acd840ef533b21 9-10,14,23-24,28,35,48
+docs/decisions/rows/chat-pull-requests-agent-cards-6.json
+  s_c8d82926218d7d::t_9875f3298c742e 1-167
+docs/decisions/rows/chat-pull-requests-agent-cards-assumptions-1.json
+  s_c8d82926218d7d::t_9ed2c3d20bc596 40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ddba6f098c032de75e81ddd7b1ff6985cd7068d6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
