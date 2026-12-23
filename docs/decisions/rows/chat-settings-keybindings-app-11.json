@@ -1,16 +1,5 @@
 [
   {
-    "id": "ST-03.288",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types \"settings\" in the field \"Search\" of the menu \"Command\". The menu shows \"No results found.\", because no App command opens Settings.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "ST-03",
-    "cites": ["AS-3215"]
-  },
-  {
     "id": "ST-03.289",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -328,5 +317,27 @@
     "proof": "scenario",
     "feature": "ST-03",
     "cites": ["SP-KB-220", "SP-KB-39"]
+  },
+  {
+    "id": "ST-03.318",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings. The group \"Other\" has the row \"Settings: Open\" with the key caps \"⌘\" and \",\" and the condition \"Always\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-03",
+    "cites": ["AS-3215", "SP-KB-26"]
+  },
+  {
+    "id": "ST-03.319",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings. The page has no bar \"Prototype: the file\" at its bottom edge.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-03",
+    "cites": ["SP-KB-320", "SP-KB-116", "SP-KB-117"]
   }
 ]

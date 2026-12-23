@@ -38,6 +38,13 @@ A person reads the version of the app and installs the command line tool.
 <!-- decisions:features ST-29 -->
 <!-- decisions:end -->
 
+## Rows that no feature builds
+
+A later row replaced these rows. Their words name it.
+
+<!-- decisions:rows SP-KB-71, SP-KB-72 -->
+<!-- decisions:end -->
+
 ## Not in this build
 
 These features of the subject have a different answer than In.

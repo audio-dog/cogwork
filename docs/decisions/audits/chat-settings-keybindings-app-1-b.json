@@ -154,7 +154,7 @@
         ],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-3215", "AS-3418", "ST-24.3", "ST-24.6"]
+          "rows": ["AS-3215", "ST-03.318", "ST-24.3", "ST-24.7", "ST-24.8", "ST-24.9", "ST-24.10", "ST-24.11"]
         }
       },
       {
@@ -184,7 +184,7 @@
         "rows": ["AS-3403", "SP-KB-230"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-3418"]
+          "rows": ["AS-3421", "ST-24.42"]
         }
       },
       {
@@ -194,7 +194,7 @@
         "rows": ["AS-3403", "ST-24.23"],
         "resolution": {
           "kind": "fixed",
-          "rows": ["AS-3418", "ST-24.6"]
+          "rows": ["AS-3421", "ST-24.6"]
         }
       },
       {
@@ -204,7 +204,7 @@
         "rows": ["ST-24.6"],
         "resolution": {
           "kind": "fixed",
-          "rows": []
+          "rows": ["AS-3215", "ST-03.318"]
         }
       },
       {
