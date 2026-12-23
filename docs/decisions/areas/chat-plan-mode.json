@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "plan-mode",
+    "spec": "chat",
+    "about": "plan mode of a thread, the plan card, the status \"Plan Ready\" on a thread row, the task list of the agent in the thread details, and a thread that an agent or a Workflow step starts in plan mode",
+    "features": ["PL-01", "PL-02", "PL-03", "PL-04", "PL-05"],
+    "rows": [
+      "HI-A4",
+      "HC-12",
+      "HC-13",
+      "HT-104",
+      "HT-1201",
+      "HT-1202",
+      "MA-509",
+      "ET-13",
+      "ET-14",
+      "MA-412",
+      "MA-419"
+    ],
+    "assumptionIds": { "prefix": "AS", "from": 3001, "to": 3099 },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]
