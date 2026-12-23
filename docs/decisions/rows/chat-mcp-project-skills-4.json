@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-FR-116"]
+    "cites": ["SP-FR-116", "AS-6602"]
   },
   {
     "id": "MS-02.47",
@@ -30,7 +30,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["AS-6507", "SP-FR-112", "SP-TO-148"]
+    "cites": ["AS-6507", "SP-FR-112", "SP-TO-148", "AS-6602"]
   },
   {
     "id": "MS-02.49",

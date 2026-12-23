@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "MCP servers of a Project, the Tools of Cogwork in a session, plugins and Skills",
     "features": ["MS-02", "MS-03", "MS-04", "MS-05", "MS-06"],
-    "rows": [],
+    "rows": ["TO-A4", "SK-11", "SK-15"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 6501,
@@ -37,10 +37,6 @@
         "reason": "Not MS-02: the row is about the buttons \"Add\" of the section \"Found in your agents\", which is MS-08, and MS-08 is Later."
       },
       {
-        "row": "TO-A4",
-        "reason": "It is an earlier inference about a call with no call id. It goes, because each Harness gives a call id (TO-31)."
-      },
-      {
         "row": "SP-TO-146",
         "reason": "SP-TO-153 replaces it, and MS-02 lists SP-TO-153."
       },
@@ -49,20 +45,8 @@
         "reason": "Not MS-04: the case is about an `mcpServers` entry on Cursor, and the build writes no such entry (EN-02)."
       },
       {
-        "row": "SK-11",
-        "reason": "It is a finding about two routes that the build does not use: an MCP prompt and an MCP resource."
-      },
-      {
-        "row": "SK-15",
-        "reason": "It is a finding that t3code gives no Skill of its own to a Harness. It decides nothing for a menu or a plugin."
-      },
-      {
         "row": "AS-4201",
         "reason": "Not MS-06: the row is about a pick of a command, such as `/model` and `/clear`. It is for CO-10. A pick of a Skill is in LP-289."
-      },
-      {
-        "row": "AS-6608",
-        "reason": "Not MS-02: AS-6501 decides the same point in the same way, and it has the lower number."
       },
       {
         "row": "AS-6611",
@@ -163,10 +147,6 @@
         "feature": "MO-05"
       },
       {
-        "row": "AS-6504",
-        "feature": "MO-05"
-      },
-      {
         "row": "MA-1206",
         "feature": "AQ-01"
       },
@@ -215,18 +195,6 @@
         "feature": "CO-10"
       },
       {
-        "row": "MA-1205",
-        "feature": "CO-10"
-      },
-      {
-        "row": "HT-1101",
-        "feature": "CO-10"
-      },
-      {
-        "row": "SK-07",
-        "feature": "CO-10"
-      },
-      {
         "row": "SP-TO-154",
         "feature": "CO-10"
       },
@@ -236,14 +204,6 @@
       },
       {
         "row": "MA-1127",
-        "feature": "CO-11"
-      },
-      {
-        "row": "MA-1205",
-        "feature": "CO-11"
-      },
-      {
-        "row": "HT-1101",
         "feature": "CO-11"
       },
       {
@@ -277,10 +237,6 @@
       {
         "row": "AS-6505",
         "feature": "PS-12"
-      },
-      {
-        "row": "MA-1131",
-        "feature": "AU-17"
       },
       {
         "row": "MA-1023",

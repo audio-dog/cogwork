@@ -39,6 +39,14 @@ each Harness as part of this feature.
 <!-- decisions:features MS-06 -->
 <!-- decisions:end -->
 
+## Rows that bear on no feature
+
+A later row replaced the first row. The second row is a finding about two paths that bring no Skill to an
+agent. The third row is a finding that t3code has no Skill of its own to follow.
+
+<!-- decisions:rows TO-A4, SK-11, SK-15 -->
+<!-- decisions:end -->
+
 ## Not in the first build
 
 <!-- decisions:out-of-scope MS-03 -->
