@@ -1,7 +1,7 @@
-# What the rework deletes in the desktop app: the files that stay
+# What the rework deletes in the desktop app: the files that are kept
 
-The [first file](deletion-desktop.md) of the area tells what the area is. No feature takes the job of a file
-in this part, and no feature removes its last user.
+The [first file](deletion-desktop.md) of the area tells what the area is. The files in this part are
+kept. The row of a file that moves gives its new folder.
 
 ## The renderer
 

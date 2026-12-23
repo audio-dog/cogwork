@@ -13,6 +13,7 @@
     "reads": [],
     "notHere": [],
     "toOthers": [
+      { "row": "RD-925", "feature": "AU-06" },
       { "row": "RD-931", "feature": "TH-25" },
       { "row": "RD-932", "feature": "TH-09" },
       { "row": "RD-932", "feature": "TH-25" },
@@ -130,6 +131,16 @@
       { "row": "RD-2119", "feature": "GI-08" },
       { "row": "RD-2119", "feature": "GI-09" },
       { "row": "MA-305", "feature": "AU-06" },
+      { "row": "MA-305", "feature": "AU-05" },
+      { "row": "MA-305", "feature": "XX-3" },
+      { "row": "MA-305", "feature": "TH-01" },
+      { "row": "MA-305", "feature": "TH-08" },
+      { "row": "MA-305", "feature": "MS-07" },
+      { "row": "MA-305", "feature": "IS-04" },
+      { "row": "MA-305", "feature": "SC-01a" },
+      { "row": "MA-305", "feature": "PS-01" },
+      { "row": "MA-305", "feature": "PJ-01" },
+      { "row": "MA-305", "feature": "PJ-10" },
       { "row": "MA-328", "feature": "TH-08" },
       { "row": "MA-328", "feature": "TC-01" },
       { "row": "MA-328", "feature": "TC-02" },
@@ -201,10 +212,11 @@
       { "row": "AS-7402", "feature": "IS-04" },
       { "row": "AS-7402", "feature": "SC-01a" },
       { "row": "AS-7402", "feature": "AU-07a" },
+      { "row": "AS-7402", "feature": "ST-01" },
       { "row": "AS-7403", "feature": "MS-07" },
+      { "row": "AS-7403", "feature": "ST-01" },
       { "row": "AS-7404", "feature": "XX-3" },
-      { "row": "AS-7404", "feature": "TH-01" },
-      { "row": "AS-7405", "feature": "AU-06" }
+      { "row": "AS-7404", "feature": "TH-01" }
     ]
   }
 ]
