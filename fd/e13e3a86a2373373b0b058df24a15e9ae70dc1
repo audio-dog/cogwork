@@ -1,0 +1,23 @@
+packages/engine/src/daemon-composition-fixtures.ts
+  s_c8d82926218d7d::t_1939d32ecc51c5 116-117
+packages/engine/src/worktree-reconcile.test.ts
+  s_c8d82926218d7d::t_de5e52c84ddbb2 9,11,30-40,61,106,124,142,158,171-172
+packages/engine/src/worktree.ts
+  s_c8d82926218d7d::t_fa4750f992a285 474,478,485
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fde13e3a86a2373373b0b058df24a15e9ae70dc1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
