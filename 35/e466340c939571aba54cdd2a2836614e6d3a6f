@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-pull-requests-link.json
+  s_c8d82926218d7d::t_0678bd223be898 112-117
+docs/decisions/rows/1523-features-source-control-1.json
+  s_c8d82926218d7d::t_f24c243a60783f 123-124
+docs/decisions/rows/chat-pull-requests-link-assumptions-1.json
+  s_c8d82926218d7d::t_028d18676df2f6 18,74-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "35e466340c939571aba54cdd2a2836614e6d3a6f",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
