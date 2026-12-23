@@ -58,7 +58,7 @@
       },
       {
         "row": "SP-Q323",
-        "reason": "AS-6608: the Project file cannot hold the switch. MS-02 gets the row, because it is about the value for a Project."
+        "reason": "AS-6501: the Project file cannot hold the switch. MS-02 gets the row, because it is about the value for a Project."
       },
       {
         "row": "AS-2332",
@@ -69,20 +69,12 @@
         "reason": "A rule for the modules of the engine. No feature of the area makes a module private."
       },
       {
-        "row": "MA-308",
-        "reason": "Glossary entries that go with their mechanism. The ticket that deletes each mechanism removes them."
-      },
-      {
         "row": "MA-330",
         "reason": "The rules in `.agents/rules/`, which Cogwork does not read. No feature of the area reads a rule file."
       },
       {
         "row": "MA-304",
         "reason": "The patches of the live turn and their proof in the adapter of Claude Code."
-      },
-      {
-        "row": "MA-305",
-        "reason": "The order in which the build removes the Activity session from the renderer."
       },
       {
         "row": "AM-03",
@@ -98,7 +90,7 @@
       },
       {
         "row": "AM-07",
-        "reason": "The offers of a Project file (GI-10, PJ-09). An MCP server is not an offer (AS-6608)."
+        "reason": "The offers of a Project file (GI-10, PJ-09). An MCP server is not an offer (AS-6501)."
       },
       {
         "row": "AM-08",
@@ -159,6 +151,22 @@
       {
         "row": "SP-TH-109",
         "reason": "The rows of the page Threads. SP-D1 and SP-D19 give the same rule to MS-07."
+      },
+      {
+        "row": "AS-6202",
+        "reason": "Not MS-09: the row is about the sign-in card of a thread (AQ-09). It names MS-09 only as the place of a card of t3code."
+      },
+      {
+        "row": "AS-7004",
+        "reason": "Not MS-07: the act is the click on \"Connect\" in the Workflow editor, so the lines are of AU-05. MS-07 has the jump to the row of a server from SP-FR-142."
+      },
+      {
+        "row": "SP-A8",
+        "reason": "The filter of the Tool gate. AM-01 holds the same rule, and MS-07 lists AM-01."
+      },
+      {
+        "row": "WI-06",
+        "reason": "SP-14 and AM-01 replace this row, and MS-07 lists AM-01."
       }
     ],
     "toOthers": [
@@ -239,11 +247,19 @@
         "feature": "MS-02"
       },
       {
-        "row": "AS-6608",
+        "row": "AS-6611",
         "feature": "MS-02"
       },
       {
-        "row": "AS-6611",
+        "row": "AS-6602",
+        "feature": "MS-02"
+      },
+      {
+        "row": "AS-6604",
+        "feature": "MS-02"
+      },
+      {
+        "row": "AS-6606",
         "feature": "MS-02"
       },
       {

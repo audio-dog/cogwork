@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"playwright\" is off in \"settings.jsonc\", and the file then does not parse. The row \"playwright\" shows the switch off, and no reset button.",
+    "words": "\"playwright\" is off in \"settings.jsonc\", and the file then does not parse. \"All projects\" is selected. The row \"playwright\" shows the switch off, and no reset button.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-07",
@@ -63,7 +63,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-07",
-    "cites": ["AS-6608", "SP-TO-149", "SP-FR-134", "SP-TO-34", "SP-D19", "SP-TO-132"]
+    "cites": ["SP-TO-149", "SP-FR-134", "SP-TO-34", "SP-D19", "SP-TO-132", "AS-6501", "SP-TO-33"]
   },
   {
     "id": "MS-07.151",
@@ -171,11 +171,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of Codex is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. An approval request shows. The person clicks \"Approve\", and the agent gets the list.",
+    "words": "A thread of Codex is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. No approval request shows, and the agent gets the list.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-10a",
-    "cites": ["AS-6612", "AM-04"]
+    "cites": ["AM-04", "AS-6504"]
   },
   {
     "id": "MS-10a.8",
@@ -193,7 +193,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `mcp-servers` with `action: \"list\"`. The timeline shows the call as one tool call, and a click on it opens its result.",
+    "words": "The agent called the Tool `mcp-servers` with `action: \"list\"`, and the timeline shows a row for the call. A person clicks the row. It opens and shows the name of the Tool, the argument `action: \"list\"`, the state and the result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/automation.md#L123"
     ],
@@ -304,7 +304,7 @@
     ],
     "proof": "scenario",
     "feature": "MS-10b",
-    "cites": ["AS-6611", "SP-TO-88", "TO-11"]
+    "cites": ["AS-6611", "SP-TO-88", "TO-11", "SP-TO-28"]
   },
   {
     "id": "MS-10b.10",
@@ -328,7 +328,7 @@
     ],
     "proof": "scenario",
     "feature": "MS-10b",
-    "cites": ["TO-11", "SP-TO-44", "AM-02", "AS-6611"]
+    "cites": ["TO-11", "SP-TO-44", "AM-02", "AS-6611", "SP-TO-41"]
   },
   {
     "id": "MS-10b.12",
@@ -339,7 +339,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-10b",
-    "cites": ["SP-TO-113", "AS-6611"]
+    "cites": ["SP-TO-113", "AS-6611", "MA-Q12"]
   },
   {
     "id": "MS-10b.13",

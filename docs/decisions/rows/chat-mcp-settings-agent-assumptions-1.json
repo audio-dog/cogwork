@@ -16,7 +16,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-TO-109 says that the daemon keeps the list of servers and names no store. SP-TO-148 disables \"Add server\", \"Edit\" and \"Remove\" when the machine Settings file holds the list and does not parse. The spec assumes that the Control store holds the list, and that a Settings file holds only the switch of a server. When \"settings.jsonc\" does not parse, the switches are read-only, a row has no reset button (SP-FR-112; SP-TO-148 shows the button at half strength), and \"Add server\", \"Edit\" and \"Remove\" work. The other choice: the list is in \"settings.jsonc\", as in t3code, and a person can change it by hand.",
+    "words": "SP-TO-109 says that the daemon keeps the list of servers and names no store. SP-TO-148 disables \"Add server\", \"Edit\" and \"Remove\" when the machine Settings file holds the list and does not parse. The spec assumes that the Control store holds the list, and that a Settings file holds only the switch of a server. When the Settings file of the selected level does not parse (\"settings.jsonc\" for \"All projects\", the file of the Project for a Project), the switches are read-only, and a row has no reset button (SP-FR-112; SP-TO-148 shows the button at half strength). \"Add server\", \"Edit\" and \"Remove\" work with \"settings.jsonc\" that does not parse, and so do the switches of a Project (SP-FR-116). The other choice: the list is in \"settings.jsonc\", as in t3code, and a person can change it by hand.",
     "reason": "SP-FR-260: no Settings file holds the record of an MCP server. SET-06 and SP-TO-153: the record is not a setting. HA-04 keeps the record of a Harness account in the Control store.",
     "sources": [],
     "proof": "scenario",
@@ -78,17 +78,6 @@
     "state": "open"
   },
   {
-    "id": "AS-6608",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "SP-TO-28 says that the Project file cannot hold the switch of a server. SP-TO-31, SP-TO-33, SP-TO-111 and SP-Q323 say that the Project file can turn a server off. The spec assumes SP-TO-28. A key \"mcpServer.<name>.enabled\" in the Project file is ignored, and the banner shows it with the kind \"Key not permitted in this file\". A server row thus never shows the text \"Project file\" of SP-D19. The other choice: the Project file can hold the key, and its value applies between the value of the Project and the value of the machine.",
-    "reason": "PF-05 lists what the Project file holds in the first build, and SP-FR-134 repeats the list. The answers of #1764 say that the prototype accepts more keys and that this is a fault of the prototype.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-6609",
     "ticket": 1537,
     "kind": "assumption",
@@ -118,17 +107,6 @@
     "system": "chat",
     "words": "SP-TO-153 says that a server that an agent adds from a thread of a Project is off for the machine and on for that Project. No row says how an agent adds a server for each Project. The spec assumes the field `level` of the Tool `mcp-servers`: \"machine\", or the ID of a Project. With no `level`, a new server is on for the Project of the thread and off for the machine. In a thread with no Project it is on for the machine. A change of a server that exists keeps each switch, unless the call has `enabled`. \"remove\" removes the record and each switch, for the machine and for each Project. The other choice: with no `level`, a new server is on for the machine, as in t3code.",
     "reason": "SP-TO-153 for the level of a new server. SP-TO-88 for a change, and SP-TO-113 for a remove.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-6612",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "TO-11 has one Tool, `mcp-servers`, that lists and changes the servers. TO-23 says that each Tool says truly if it only reads. Codex asks the person before a Tool that does not only read, below Full access (EN-17). The spec assumes that the Tool says that it can change and destroy. On Codex below Full access, a list thus shows an approval request. The other choice: a second Tool that only lists, which asks nobody on each Harness.",
-    "reason": "TO-11 and TO-23. The same is true for the Tools `settings`, `workflows` and `runs`, so one answer applies to each of them.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
