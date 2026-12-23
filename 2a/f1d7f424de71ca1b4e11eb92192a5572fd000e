@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-diffs-rewind-toolbar.json
+  s_c8d82926218d7d::t_747cbd023d84cf 18-48
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_a16c333120a8fd 166-179,193-252,269-294,308-319,334-356,370-377,391-403
+docs/decisions/rows/1523-features-diff-files-2.json
+  s_c8d82926218d7d::t_d519dea2d7b880 16-22,24,38-48
+docs/decisions/rows/chat-diffs-rewind-toolbar-1.json
+  s_c8d82926218d7d::t_8bd25f648cfb84 1-351
+docs/decisions/rows/chat-diffs-rewind-toolbar-2.json
+  s_c8d82926218d7d::t_0b05094d80da0b 1-342
+docs/decisions/rows/chat-diffs-rewind-toolbar-3.json
+  s_c8d82926218d7d::t_21e9231f4525e5 1-352
+docs/decisions/rows/chat-diffs-rewind-toolbar-4.json
+  s_c8d82926218d7d::t_7b100c42047f29 1-347
+docs/decisions/rows/chat-diffs-rewind-toolbar-5.json
+  s_c8d82926218d7d::t_a70190a1ee700f 1-348
+docs/decisions/rows/chat-diffs-rewind-toolbar-6.json
+  s_c8d82926218d7d::t_e63b1c6142264e 1-74
+docs/decisions/rows/chat-diffs-rewind-toolbar-assumptions-1.json
+  s_c8d82926218d7d::t_4bb4b6482dd9db 1-79
+docs/spec/chat/diffs-rewind-toolbar.md
+  s_c8d82926218d7d::t_725acc45b78e4d 1-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2af1d7f424de71ca1b4e11eb92192a5572fd000e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
