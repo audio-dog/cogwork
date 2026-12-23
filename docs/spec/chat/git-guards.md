@@ -51,7 +51,7 @@ The agent looks at its folder and at the branches with the tools that it has.
 
 ## The interval of the Git fetch
 
-The setting is on the page Source control & issues. It keeps the state of the remote branch current while a thread is open.
+The setting is on the page Source control & issues. It keeps the state of the remote branch current.
 
 <!-- decisions:features GI-25 -->
 <!-- decisions:end -->

@@ -11,7 +11,11 @@
         "words": "GI-24.1 and GI-24.2 cannot fail for their decision. The fake Harness replays a Recording, so the Recording decides which commands and Tools the timeline shows. \"No call of a Cogwork Tool\" is true also when Cogwork has a worktree or branch Tool. The lines test only that the timeline shows a command. A check that can fail: the Tools that the fake Harness got from Cogwork have no Tool for the state of a worktree or the list of branches.",
         "source": "GC-23",
         "verdict": "wrong",
-        "rows": ["GI-24.1", "GI-24.2", "GC-23", "TO-03"]
+        "rows": ["GI-24.1", "GI-24.2", "GC-23", "TO-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-24.1", "GI-24.2"]
+        }
       }
     ]
   },
@@ -27,61 +31,101 @@
         "words": "GI-25.8 says that an empty field shows 5 and writes 5 (SP-SC-6). AS-3211 says for each number field of Settings that an empty field shows the stored number and writes nothing, ST-01.120 does that, and AS-3210 lets the SP-FR-226 row of \"The build must also make\" win over the prototype row. GI-25.8 also cites SP-FR-226, which calls \"an empty field becomes the minimum\" a limit of the prototype. The line shows 60 and writes nothing, or an assumption says why this field differs. AS-3211 is not in the bears of GI-25.",
         "source": "SP-FR-226",
         "verdict": "wrong",
-        "rows": ["GI-25.8", "ST-01.120", "AS-3211", "AS-3210", "SP-SC-6"]
+        "rows": ["GI-25.8", "ST-01.120", "AS-3211", "AS-3210", "SP-SC-6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.8", "GI-25.33", "AS-3211", "AS-3210"]
+        }
       },
       {
         "words": "The prose of the part says that the setting keeps the state of the remote branch current \"while a thread is open\". No row has this condition. SP-SC-77 gives a background timer, SP-SC-119 and GC-44 give open folders for the diff pane, and GI-13.4 pulls at the interval with no thread named. Remove the condition.",
         "source": "SP-SC-77",
         "verdict": "wrong",
-        "rows": ["SP-SC-77", "GC-44", "GI-13.4"]
+        "rows": ["SP-SC-77", "GC-44", "GI-13.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       },
       {
         "words": "SP-SC-6: the field has step 1. No line presses an arrow key in the field.",
         "source": "SP-SC-6",
         "verdict": "not-covered",
-        "rows": ["GI-25.3"]
+        "rows": ["GI-25.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.34"]
+        }
       },
       {
         "words": "SP-SC-7 and SP-FR-103: the unit \"seconds\" is hidden from a screen reader. A picture compare does not show this, and no line states it.",
         "source": "SP-SC-7",
         "verdict": "not-covered",
-        "rows": ["GI-25.1", "SP-FR-103"]
+        "rows": ["GI-25.1", "SP-FR-103"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.35"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button shows also when the value in the machine Settings file is equal to the default (30), and also when it is not valid (2). GI-25.13 uses 60 only, and GI-25.19 and GI-25.20 do not name the button.",
         "source": "SP-FR-110",
         "verdict": "in-part",
-        "rows": ["GI-25.13", "GI-25.19", "GI-25.20", "SP-SC-11"]
+        "rows": ["GI-25.13", "GI-25.19", "GI-25.20", "SP-SC-11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.36", "GI-25.37"]
+        }
       },
       {
         "words": "SP-FR-113: after a click on the reset button, the page does not scroll. GI-25.15 states only the focus.",
         "source": "SP-FR-113",
         "verdict": "in-part",
-        "rows": ["GI-25.15"]
+        "rows": ["GI-25.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.15"]
+        }
       },
       {
         "words": "SP-FR-112 and SP-FR-116: a row that is read-only because the machine Settings file does not parse has no reset button. GI-25.22 does not state it.",
         "source": "SP-FR-112",
         "verdict": "in-part",
-        "rows": ["GI-25.22"]
+        "rows": ["GI-25.22"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.31"]
+        }
       },
       {
         "words": "SP-FR-116: with a Project selected and a machine Settings file that does not parse, the tooltip of the row is \"Saved on this machine. Select All projects to change it.\", because the reason of SP-FR-115 has priority. No line has this case.",
         "source": "SP-FR-116",
         "verdict": "not-covered",
-        "rows": ["GI-25.17", "GI-25.22", "SP-FR-115"]
+        "rows": ["GI-25.17", "GI-25.22", "SP-FR-115"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.32"]
+        }
       },
       {
         "words": "SP-FR-132: a value that is not valid stays in the file. GI-25.19 has the value 2 and does not state that the machine Settings file still has 2.",
         "source": "SP-FR-132",
         "verdict": "not-covered",
-        "rows": ["GI-25.19", "SET-08"]
+        "rows": ["GI-25.19", "SET-08"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.19"]
+        }
       },
       {
         "words": "SP-FR-134: the Settings file of a Project can hold only the keys that a Project can override. With \"sourceControl.gitFetchIntervalSeconds\" in projects/<ProjectId>/settings.jsonc and that Project selected, the row shows \"projects/<ProjectId>/settings.jsonc This file cannot hold this setting. The key is ignored.\" GI-25.21 has the Project file only.",
         "source": "SP-FR-134",
         "verdict": "not-covered",
-        "rows": ["GI-25.21", "SP-FR-136", "SP-FR-146"]
+        "rows": ["GI-25.21", "SP-FR-136", "SP-FR-146"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["GI-25.38"]
+        }
       }
     ]
   }

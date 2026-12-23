@@ -76,6 +76,19 @@
     "cites": ["GC-15"]
   },
   {
+    "id": "GI-22.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Resolve\" in the row of a linked pull request, and the task is in the composer. The person clicks \"Resolve\" again. The composer has the task one time.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L1035-L1061"
+    ],
+    "proof": "scenario",
+    "feature": "GI-22",
+    "cites": ["GC-A1"]
+  },
+  {
     "id": "GI-23.1",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -117,7 +130,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Cleanup removed the worktree folder of a thread in a Project with two Repositories, and the thread has the two. A person sends a message in the thread. The folder has the worktree of each of the two Repositories, each on the branch name of the folder.",
+    "words": "A Project has the Repositories `web`, `api` and `docs`, a thread works in a worktree folder with `web` and `api`, and cleanup removed that folder. A person sends a message in the thread. The folder has the worktrees of `web` and `api`, each on the branch name of the folder, and no worktree of `docs`.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-23",
@@ -194,11 +207,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The worktree setup card shows its failure, because the worktree folder of the thread and its branch are gone. A person sends a second message. No turn starts, and the agent did not start in the Project folder.",
+    "words": "The worktree setup card shows its failure, because the worktree folder of the thread and its branch are gone, and the composer has a text. A person presses Enter. The text stays in the composer, no turn starts, and the agent did not start in the Project folder.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-23",
-    "cites": ["GC-06"]
+    "cites": ["GC-06", "AS-4609"]
   },
   {
     "id": "GI-23.12",
@@ -234,11 +247,44 @@
     "cites": ["MA-517", "GC-16"]
   },
   {
+    "id": "GI-23.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project has a Worktree setup action that writes the file `setup.txt`, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread and sends no message. The new folder has `setup.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["GC-17"]
+  },
+  {
+    "id": "GI-23.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command of the Project is on, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread. The create command runs again, and the new folder has the file that the command makes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["PF-11", "SP-PR-157"]
+  },
+  {
+    "id": "GI-23.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The create command of the Project is off, and cleanup removed the worktree folder of a thread. A person opens a terminal in the thread. The disk has no new worktree folder.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "GI-23",
+    "cites": ["PF-11"]
+  },
+  {
     "id": "GI-24.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread works in a worktree folder on `fix/login`. The agent runs `git status` and `git worktree list` in its shell. The work of the turn in the timeline shows the two commands, and no call of a Cogwork Tool.",
+    "words": "A thread works in a worktree folder on `fix/login`. A person sends a message. The list of Tools that the Harness gets from Cogwork has no Tool that gives the state of a worktree.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L19"
     ],
@@ -251,7 +297,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent runs `git branch --all` in its shell in the open thread. The work of the turn in the timeline shows the command.",
+    "words": "A person sends a message in the open thread. The list of Tools that the Harness gets from Cogwork has no Tool that lists the branches or the worktrees of a Repository.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L19"
     ],
@@ -269,127 +315,5 @@
     "proof": "scenario",
     "feature": "GI-24",
     "cites": ["GC-01"]
-  },
-  {
-    "id": "GI-25.1",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "No person changed a setting. A person opens the page \"Source control & issues\" of Settings. The second row of the section \"Repositories\" is \"Git fetch interval\" with the description \"Refresh remote branch status in the background.\", a field with 30, the unit \"seconds\", and a switch that is on.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L20"
-    ],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": [
-      "SP-SC-1",
-      "SP-SC-3",
-      "SP-SC-5",
-      "SP-SC-7",
-      "SP-SC-9",
-      "SP-SC-101",
-      "SP-Q300",
-      "SP-FR-102",
-      "SP-FR-103"
-    ]
-  },
-  {
-    "id": "GI-25.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person opens the page \"Source control & issues\" of Settings. The section \"Repositories\" has the rows \"Automatically pull\" and \"Git fetch interval\", and no other row.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-104", "LO-38"]
-  },
-  {
-    "id": "GI-25.3",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types 60 into \"Git fetch interval in seconds\" and presses Enter. The machine Settings file has 60, and the focus is not in the field.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-FR-102", "SP-FR-108"]
-  },
-  {
-    "id": "GI-25.4",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types 60 into \"Git fetch interval in seconds\" and moves the focus out of the field. The machine Settings file has 60.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-FR-102", "SP-FR-108"]
-  },
-  {
-    "id": "GI-25.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types 3 into \"Git fetch interval in seconds\" and presses Enter. The field shows 5, and the machine Settings file has 5.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-Q301", "SP-FR-226"]
-  },
-  {
-    "id": "GI-25.6",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types 4000 into \"Git fetch interval in seconds\" and presses Enter. The field shows 3600, and the machine Settings file has 3600.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-Q301", "SP-FR-226"]
-  },
-  {
-    "id": "GI-25.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person types 10.6 into \"Git fetch interval in seconds\" and presses Enter. The field shows 11, and the machine Settings file has 11.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-FR-102"]
-  },
-  {
-    "id": "GI-25.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The interval is 60. A person makes \"Git fetch interval in seconds\" empty and moves the focus out of the field. The field shows 5, and the machine Settings file has 5.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-FR-102", "SP-FR-226"]
-  },
-  {
-    "id": "GI-25.9",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The interval is 60. A person types \"e\" into \"Git fetch interval in seconds\" and moves the focus out of the field. The field shows 60, and the machine Settings file has 60.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-6", "SP-FR-102"]
-  },
-  {
-    "id": "GI-25.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The interval is 60. A person turns the switch \"Git fetch interval\" off. The field and \"seconds\" go, \"Off\" shows in their place, and the machine Settings file has `null` for the interval.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "GI-25",
-    "cites": ["SP-SC-5", "SP-SC-8", "SP-SC-9", "SP-FR-104", "SP-FR-105", "SP-SC-102"]
   }
 ]
