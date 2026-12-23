@@ -1,0 +1,32 @@
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_fbc2985ab8fcef 196-199
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_fbc2985ab8fcef 275-279
+  s_c8d82926218d7d::t_f9842e71f931e6 220-239,241-256,262-263,266-274,280
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_f9842e71f931e6 11-19,209-211
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_f9842e71f931e6 60
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_b8daeae2f694dc 407,428
+packages/decisions/src/area-rows-audit.test.ts
+  s_c8d82926218d7d::t_fbc2985ab8fcef 1-46
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_fbc2985ab8fcef 41-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7241f2ce5e17581f5c5ff7d6c94a2f868213181e",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
