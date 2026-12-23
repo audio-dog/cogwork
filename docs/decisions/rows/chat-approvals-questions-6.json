@@ -1,0 +1,182 @@
+[
+  {
+    "id": "AQ-07.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"Decline\", and the hook does not run, the remote does not have the branch, and the fake GitHub got no pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"Decline\", and the Tool call gives the failure \"The person declined to run this repository's push hooks. Nothing was pushed and no PR was opened.\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/pullRequests/handlers.ts#L306-L307"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001", "TO-40"]
+  },
+  {
+    "id": "AQ-07.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"More approval options\", then \"Cancel\", and the turn stops and the remote does not have the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-41"]
+  },
+  {
+    "id": "AQ-07.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person approved the push hooks one time. The agent makes a commit and calls `publish-pull-request` again, and the timeline shows \"Run this repository's push hooks?\" again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and the thread is in \"Auto\" on Claude Code. The agent calls `publish-pull-request`, and the timeline shows \"Run this repository's push hooks?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63", "SP-20"]
+  },
+  {
+    "id": "AQ-07.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and the thread is in \"Full access\". The agent calls `publish-pull-request`, and the timeline shows no question and the fake GitHub gets the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63", "SP-20"]
+  },
+  {
+    "id": "AQ-07.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and a Codex thread is in plan mode with the Permission mode \"Full access\". The agent calls `publish-pull-request`, and the timeline shows \"Run this repository's push hooks?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has no hook that a push runs, and the thread is in \"Supervised\" on Claude Code. The agent calls `publish-pull-request`, and the timeline shows no question and the fake GitHub gets the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63", "AM-04"]
+  },
+  {
+    "id": "AQ-07.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits, and the file `.husky/pre-push` changes on the disk. A person clicks \"Approve\", and the remote does not have the branch, and the timeline shows \"Run this repository's push hooks?\" again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `.husky/pre-push` changes on the disk during each of three questions of one call, and a person clicks \"Approve\" each time. The Tool call gives the failure \"This repository's push hooks kept changing while approval was asked. Nothing was pushed.\", and no fourth question shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/toolkits/pullRequests/handlers.ts#L310-L318"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and the thread is in \"Supervised\". A person pushes the branch with the Git actions of the thread, and the push runs with no question about the hooks.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63"]
+  },
+  {
+    "id": "AQ-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the hook `.husky/pre-push`, and the thread is in \"Supervised\" on Claude Code. The agent runs `git push` in the shell, and the timeline shows \"Command approval\" and not \"Run this repository's push hooks?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63"]
+  },
+  {
+    "id": "AQ-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Run in \"Supervised\" calls `publish-pull-request` in a Repository with the hook `.husky/pre-push`. The clock moves 3 hours forward, and the Run did not end and its thread shows \"Run this repository's push hooks?\" with its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["AM-10", "SL-19"]
+  },
+  {
+    "id": "AQ-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits, and the clock moves 1 hour forward. A person clicks \"Approve\", and the fake GitHub gets the pull request in the same turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-44"]
+  },
+  {
+    "id": "AQ-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"Stop generation\", and it becomes the line \"Push hooks approval · Cancelled\", and the remote does not have the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "AQ-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person sends a message, and the question becomes the line \"Push hooks approval · Declined\", and the remote does not have the branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["HI-45"]
+  }
+]

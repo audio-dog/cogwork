@@ -1,0 +1,339 @@
+[
+  {
+    "id": "AQ-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in \"Supervised\" asks for an approval of the command `touch made.txt`. The timeline shows the request with the accessible name \"Command approval\": `touch made.txt` in a monospace box, \"Waiting for approval\", and the buttons \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255", "HI-41"]
+  },
+  {
+    "id": "AQ-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread in \"Supervised\" asks for an approval of a command. The timeline shows the request \"Command approval\" with \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41", "MA-751", "LP-255"]
+  },
+  {
+    "id": "AQ-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Cursor thread in \"Supervised\" asks for an approval of a shell command. The timeline shows the request \"Command approval\" with \"Decline\", \"Approve\" and \"More approval options\", and the command did not run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["CU-04", "HI-41", "LP-255"]
+  },
+  {
+    "id": "AQ-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command with the reason \"Rewrites a remote branch.\". The request shows \"Rewrites a remote branch.\" below the box of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits. A person clicks \"More approval options\", and the menu shows \"Cancel\" and \"Always allow this session\", and no other item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255", "HI-41", "HI-43", "HI-A7", "MA-751"]
+  },
+  {
+    "id": "AQ-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"Approve\", and the fake Harness gets the answer that permits the command one time.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41"]
+  },
+  {
+    "id": "AQ-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"Approve\", and the request becomes one quiet line, \"Command approval · Approved\", with no button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"Decline\", and the fake Harness gets the decline of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41"]
+  },
+  {
+    "id": "AQ-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"Decline\", and the request becomes the line \"Command approval · Declined\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person declined an approval request. The agent continues the same turn, and the timeline shows its next reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41"]
+  },
+  {
+    "id": "AQ-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"More approval options\", then \"Cancel\", and the turn stops.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41", "LP-255"]
+  },
+  {
+    "id": "AQ-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"More approval options\", then \"Cancel\", and the request becomes the line \"Command approval · Cancelled\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255", "HI-41"]
+  },
+  {
+    "id": "AQ-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"More approval options\", then \"Always allow this session\", and the fake Harness gets the answer that permits the command for the session.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-41", "HI-42"]
+  },
+  {
+    "id": "AQ-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The approval request of a command waits. A person clicks \"More approval options\", then \"Always allow this session\", and the request becomes the line \"Command approval · Always allowed this session\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered \"Always allow this session\" for a command. The agent runs the same command in the next turn of the same Harness process, and the timeline shows no approval request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["HI-42"]
+  },
+  {
+    "id": "AQ-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered \"Always allow this session\", and the thread has no work. The clock moves 3 minutes forward, and the timeline shows no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["PO-01", "HI-42"]
+  },
+  {
+    "id": "AQ-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered \"Always allow this session\", and the Harness process then stopped because it had no work. The person sends a message, and the Harness asks again for the same command. The timeline shows the request with \"Decline\", \"Approve\" and \"More approval options\", and no text about the earlier answer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["PO-01", "HI-42"]
+  },
+  {
+    "id": "AQ-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a change of the file `src/login.ts`. The request has the accessible name \"File change approval\" and shows `src/login.ts` in its box, and after \"Approve\" the line is \"File change approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255", "MA-722"]
+  },
+  {
+    "id": "AQ-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a read of the file `/etc/hosts`. The request has the accessible name \"File read approval\" and shows `/etc/hosts` in its box, and after \"Approve\" the line is \"File read approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for more permissions. The request has the accessible name \"App permission approval\", and after \"Approve\" the line is \"App permission approval · Approved\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255", "MA-723"]
+  },
+  {
+    "id": "AQ-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread in \"Supervised\" calls the Tool `publish-pull-request` with the title \"Fix the login\", and Codex asks for an approval of the call. The request shows `publish-pull-request` and the input of the call with \"Fix the login\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-911", "AM-04", "LP-255"]
+  },
+  {
+    "id": "AQ-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread in \"Full access\" calls the Tool `publish-pull-request`, and Codex sends an approval request for the call. The timeline shows no request, and the Tool runs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["SP-A5", "AM-04", "MA-1007"]
+  },
+  {
+    "id": "AQ-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Claude Code thread asks for an approval of a shell command whose tool input has the command `git push`, the description \"Push the branch\" and a timeout. The box of the request shows the command, the description and the timeout.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-706"]
+  },
+  {
+    "id": "AQ-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command that has the hidden character U+202E in it. The box of the request shows \"U+202E\" at the place of the character.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-707"]
+  },
+  {
+    "id": "AQ-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command of 30 lines. The box of the request is 160px high at most, and \"Scroll to read all of it.\" shows below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command of 150,000 characters. The request shows the first 96,000 characters, then \"… 50,000 characters in the middle are not shown. The text ends with:\", then the last 4,000 characters in a second box.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-706", "LP-255"]
+  },
+  {
+    "id": "AQ-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command of 100,001 characters. Between its two boxes, the request shows \"… 1 character in the middle is not shown. The text ends with:\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["MA-706", "LP-255"]
+  },
+  {
+    "id": "AQ-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks for an approval of a command of 150,000 characters. Below the second box, the request shows \"Scroll each part to read all of it.\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two approval requests wait in a thread. A person clicks \"Approve\" on the second one, and the first one continues to show \"Waiting for approval\" and its buttons.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-01",
+    "cites": ["PO-60", "HI-40"]
+  }
+]
