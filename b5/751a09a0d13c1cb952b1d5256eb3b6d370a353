@@ -1,0 +1,19 @@
+docs/decisions/rows/1519-live-turn-patches.json
+  s_c8d82926218d7d::t_5548e855f5b561 55-56,66-67,76-77,86-87,96-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b5751a09a0d13c1cb952b1d5256eb3b6d370a353",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
