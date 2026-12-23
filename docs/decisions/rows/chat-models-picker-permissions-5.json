@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The column \"Effort\" of the model picker has the row \"Cyber Access\". A person clicks the row. A menu opens beside the row with \"Standard\" and \"Daybreak\", with the text \"Default\" after \"Standard\" and a check mark on \"Standard\".",
+    "words": "The column \"Effort\" of the model picker has the row \"Cyber Access\". A person clicks the row. A menu opens beside the row with \"Standard\" and \"Daybreak Blue\", with the text \"Default\" after \"Standard\" and a check mark on \"Standard\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L484"
     ],
@@ -17,7 +17,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu of the row \"Cyber Access\" is open. A person clicks \"Daybreak\". The menu closes, the model picker stays open, and the row shows \"Daybreak\".",
+    "words": "The menu of the row \"Cyber Access\" is open. A person clicks \"Daybreak Blue\". The menu closes, the model picker stays open, and the row shows \"Daybreak Blue\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L484"
     ],
@@ -30,7 +30,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An open thread uses a model of Codex with \"Daybreak\" selected in the row \"Cyber Access\". A person sends a message. The fake Codex gets the turn with that program.",
+    "words": "An open thread uses a model of Codex with \"Daybreak Blue\" selected in the row \"Cyber Access\". A person sends a message. The fake Codex gets the turn with that program.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
     ],
@@ -69,7 +69,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An open thread uses a model that has the option \"Thinking\" and no effort levels. A person opens the model picker of the composer. The header of the column shows \"Options\" in place of \"Effort\".",
+    "words": "An open thread uses a model of Codex that has the option \"Cyber Access\" and no effort levels. A person opens the model picker of the composer. The header of the column shows \"Options\" in place of \"Effort\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L567"
     ],
@@ -183,7 +183,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Permissions popover of the composer is open. A person puts the pointer on each of the four choices. They are \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\", in this order.",
+    "words": "A person clicks the Permission chip \"Supervised\" of the composer. The Permissions popover has the choices \"Supervised\", \"Auto-accept edits\", \"Auto\" and \"Full access\", in this order.",
     "sources": [],
     "proof": "scenario",
     "feature": "MO-05",

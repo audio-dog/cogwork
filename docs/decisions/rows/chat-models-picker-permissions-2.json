@@ -226,11 +226,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs-site\" has the key `threads.defaultModel`, and the model of the row \"Model\" is of Codex, which is turned off. The row shows \"Codex is turned off.\" and then \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "words": "The Project file of \"docs-site\" has the key `threads.defaultModel`, and the machine Settings file has a model of Codex for the row \"Model\". Codex is turned off. A person opens the page Threads of Settings and selects \"docs-site\". The row \"Model\" shows \"Codex is turned off.\" and then \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["SP-TH-124", "SP-TH-128"]
+    "cites": ["SP-TH-124", "SP-TH-128", "SP-FR-146"]
   },
   {
     "id": "MO-01.61",
@@ -252,7 +252,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["SP-TH-129", "AS-3903", "SP-FR-132", "SP-FR-146"]
+    "cites": ["SP-TH-129", "AS-3903", "SP-FR-132", "SP-FR-146", "AS-211"]
   },
   {
     "id": "MO-01.63",
@@ -351,7 +351,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["KB-49"]
+    "cites": ["KB-49", "AS-3912"]
   },
   {
     "id": "MO-01.72",
@@ -362,7 +362,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["KB-50", "KB-51", "KB-52", "KB-53", "KB-54", "KB-55", "KB-56"]
+    "cites": ["KB-50", "KB-51", "KB-52", "KB-53", "KB-54", "KB-55", "KB-56", "AS-3912"]
   },
   {
     "id": "MO-01.73",
@@ -373,7 +373,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["KB-57"]
+    "cites": ["KB-57", "AS-3912"]
   },
   {
     "id": "MO-01.74",

@@ -10,7 +10,7 @@
     ],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["LP-280", "LP-284"]
+    "cites": ["LP-280", "LP-284", "SP-MP-59"]
   },
   {
     "id": "MO-01.2",
@@ -69,7 +69,7 @@
     ],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["SP-MP-50"]
+    "cites": ["SP-MP-50", "AS-3912"]
   },
   {
     "id": "MO-01.7",
@@ -157,7 +157,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["SP-MP-22", "SP-MP-31"]
+    "cites": ["SP-MP-22", "SP-MP-31", "SP-HA-262"]
   },
   {
     "id": "MO-01.15",
@@ -197,13 +197,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The CLI of Codex is not on the machine. A person opens the model picker of the composer and clicks the rail button \"Codex\". The tab shows no model, and it shows the button \"Open provider setup\".",
+    "words": "The CLI of Codex is not on the machine. A person opens the model picker of the composer and clicks the rail button \"Codex\". The tab lists no model. It shows \"Not installed · CLI not detected on PATH.\" and the button \"Open provider setup\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ModelPickerContent.tsx#L244"
     ],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["AS-3902", "SP-MP-32", "SP-MP-57"]
+    "cites": ["AS-3902", "SP-MP-32", "SP-MP-57", "SP-HA-27"]
   },
   {
     "id": "MO-01.19",
@@ -315,7 +315,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-01",
-    "cites": ["SP-MP-55"]
+    "cites": ["SP-MP-55", "AS-3912"]
   },
   {
     "id": "MO-01.29",
