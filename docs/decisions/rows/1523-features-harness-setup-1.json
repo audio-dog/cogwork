@@ -302,9 +302,19 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Update now on one provider, or Update all. Running chats keep their version.",
-    "files": ["docs/user/updating.md", "apps/web/src/components/ProviderUpdatesAction.tsx"],
+    "files": [
+      "docs/user/updating.md",
+      "apps/web/src/components/ProviderUpdatesAction.tsx",
+      "apps/web/src/components/ProviderUpdateLaunchNotification.logic.ts",
+      "apps/web/src/components/settings/ProviderInstanceCard.tsx",
+      "apps/web/src/components/settings/ProviderSettingsPanel.tsx",
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/server/src/provider/providerMaintenanceRunner.ts",
+      "packages/provider-core/src/server/maintenanceResolver.ts",
+      "apps/server/src/provider/Drivers/ClaudeMaintenance.ts",
+      "apps/server/src/provider/Drivers/CodexDriver.ts"
+    ],
     "bears": [
-      "ST-14a",
       "PS-14",
       "SP-HA-24",
       "SP-HA-41",
@@ -322,7 +332,26 @@
       "SP-HA-14",
       "SP-HA-301",
       "SP-HA-286",
-      "SP-Q409"
+      "SP-Q409",
+      "SP-HA-36",
+      "SP-HA-214",
+      "SP-HA-215",
+      "SP-HA-216",
+      "SP-HA-3",
+      "SP-HA-5",
+      "SP-HA-221",
+      "SP-HA-224",
+      "SP-HA-225",
+      "SP-HA-226",
+      "SP-HA-227",
+      "SP-HA-228",
+      "SP-HA-294",
+      "SP-HA-314",
+      "HA-13",
+      "AS-2331",
+      "AS-3602",
+      "AS-3603",
+      "AS-3604"
     ]
   }
 ]
