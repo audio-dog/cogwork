@@ -23,7 +23,8 @@
       "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
       "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
       "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
-      "docs/user/portable-handoffs.md"
+      "docs/user/portable-handoffs.md",
+      "apps/web/src/components/ChatView.tsx"
     ],
     "bears": [
       "CM-30",
@@ -83,7 +84,8 @@
       "apps/web/src/navigationHistory.ts",
       "apps/web/src/components/AppSidebarLayout.tsx",
       "apps/web/src/components/HistorySwipeNavigation.tsx",
-      "apps/web/src/components/sidebar/SidebarChrome.tsx"
+      "apps/web/src/components/sidebar/SidebarChrome.tsx",
+      "apps/desktop/src/window/DesktopWindow.ts"
     ],
     "bears": [
       "SP-KB-311",

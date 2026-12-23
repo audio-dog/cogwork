@@ -41,7 +41,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["CM-15", "MA-323", "WR-51"]
+    "cites": ["CM-15", "MA-323", "WR-51", "HA-28", "AS-312"]
   },
   {
     "id": "TH-23.73",

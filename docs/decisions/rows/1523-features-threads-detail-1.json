@@ -119,7 +119,6 @@
       "WR-54",
       "WR-A3",
       "AS-308",
-      "AS-309",
       "MA-605",
       "MA-606",
       "MA-607",
@@ -134,7 +133,11 @@
       "MA-324",
       "MA-325",
       "MA-532",
-      "AS-311"
+      "AS-311",
+      "WR-Q12",
+      "HT-1008",
+      "HA-28",
+      "AS-312"
     ]
   },
   {
@@ -187,7 +190,6 @@
       "SP-AP-49",
       "SP-AP-50",
       "WR-60",
-      "WE-106",
       "SP-AP-35",
       "SP-AP-36",
       "SP-AP-51",
@@ -196,9 +198,7 @@
       "SP-Q104",
       "SP-Q106",
       "AS-303",
-      "WR-79",
       "SET-02",
-      "WE-107",
       "KB-76"
     ]
   },
@@ -230,7 +230,9 @@
       "apps/web/src/rightPanelStore.ts",
       "apps/web/src/closedViewStore.ts",
       "apps/web/src/reopenClosedView.ts",
-      "apps/web/src/components/ReopenClosedViewShortcut.tsx"
+      "apps/web/src/components/ReopenClosedViewShortcut.tsx",
+      "apps/web/src/hooks/useResizableWidth.ts",
+      "apps/web/src/rightPanelLayout.ts"
     ],
     "bears": [
       "LP-1",
@@ -298,7 +300,18 @@
       "apps/web/src/rightPanelStore.ts",
       "packages/client-runtime/src/sideThread.ts"
     ],
-    "bears": ["LP-149", "CM-30", "SP-CH-10", "SP-CH-11", "SP-CH-14", "SP-CH-18", "AS-305", "MA-616", "MA-620"]
+    "bears": [
+      "LP-149",
+      "CM-30",
+      "SP-CH-10",
+      "SP-CH-11",
+      "SP-CH-14",
+      "SP-CH-18",
+      "AS-305",
+      "MA-616",
+      "MA-620",
+      "AS-304"
+    ]
   },
   {
     "id": "TH-27",
@@ -363,7 +376,8 @@
       "MA-246",
       "MA-402",
       "HC-16",
-      "HT-716"
+      "HT-716",
+      "SP-GE-23"
     ]
   },
   {

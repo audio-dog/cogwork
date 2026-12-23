@@ -115,22 +115,24 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A side chat has the title \"Test question\", and a person clicks \"Delete side chat\" in the header of its tab. A dialog shows \"Delete side chat \"Test question\"?\" and \"This permanently clears its conversation history.\"",
+    "words": "\"Delete confirmation\" is on, a side chat has the title \"Test question\", and a person clicks \"Delete side chat\" in the header of its tab. A dialog shows \"Delete side chat \"Test question\"?\", \"This permanently clears its conversation history.\", and the buttons \"Cancel\" and \"Confirm\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L92"
     ],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": []
+    "cites": ["SP-GE-23"]
   },
   {
     "id": "TH-27.28",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog about the delete of a side chat shows, and a person confirms. The tab goes from the right panel, and the section \"Side chats\" of the details card does not show the side chat.",
+    "words": "The dialog \"Delete side chat \"Test question\"?\" shows, and a person clicks \"Confirm\". The tab goes from the right panel, and the section \"Side chats\" of the details card does not show the side chat.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/SideThreadPane.tsx#L223",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ConfirmDialogHost.tsx#L92"
     ],
     "proof": "scenario",
     "feature": "TH-27",
@@ -208,9 +210,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The main view shows a side chat, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Side chats cannot start side chats.\"",
+    "words": "The main view shows a side chat, and a person opens the menu of \"Add panel surface\". The menu shows \"Thread\", \"Terminal\" and \"File\", and it has no item \"Side chat\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3346"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3319",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4717",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L1432"
     ],
     "proof": "scenario",
     "feature": "TH-27",
@@ -221,9 +225,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The main view shows a Subagent, and a person opens the menu of \"Add panel surface\". \"Side chat\" is disabled, and its tooltip is \"Subagent threads cannot start side chats.\"",
+    "words": "The main view shows a Subagent, and a person opens the menu of \"Add panel surface\". The menu shows \"Thread\", \"Terminal\" and \"File\", and it has no item \"Side chat\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3348"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L3319",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ChatView.tsx#L4717",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/RightPanelTabs.tsx#L1432"
     ],
     "proof": "scenario",
     "feature": "TH-27",

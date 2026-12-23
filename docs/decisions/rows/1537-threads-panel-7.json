@@ -72,17 +72,6 @@
     "cites": ["SP-AP-82"]
   },
   {
-    "id": "TH-24.23",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The details card shows the section \"Workflows\" with \"Morning summary\", and a person clicks that row. The main view shows the editor with the Workflow \"Morning summary\".",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "TH-24",
-    "cites": ["WE-106", "WR-79"]
-  },
-  {
     "id": "TH-25.30",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -253,7 +242,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-99", "AS-309"]
+    "cites": ["LP-99"]
   },
   {
     "id": "TH-23.66",
@@ -266,7 +255,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-99", "AS-309"]
+    "cites": ["LP-99"]
   },
   {
     "id": "TH-23.67",
@@ -279,7 +268,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["LP-99", "AS-309"]
+    "cites": ["LP-99"]
   },
   {
     "id": "TH-23.68",

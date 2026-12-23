@@ -37,8 +37,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The menu of the right panel has the item \"Thread\" (LP-149). t3code has no such item, and no row gives its effect. The spec assumes that \"Thread\" opens a list of the other threads with a search field, and that a choice opens that thread as a tab with its timeline and its composer. The other choice: \"Thread\" starts a new thread in the tab.",
-    "reason": "TH-26 is \"a second thread as a tab beside the thread\", and the menu has \"Side chat\" for a new conversation.",
+    "words": "The menu of the right panel has the item \"Thread\" (LP-149). t3code has no such item, and no row gives its effect. The spec assumes that \"Thread\" opens a list of the other threads with a search field, and that a choice opens that thread as a tab with its timeline and its composer. The header of the tab has the title of the thread, \"Open in main view\" and \"Close\". It has no status and no \"Back to subagents\", which the header of a Subagent has. The other choice: \"Thread\" starts a new thread in the tab.",
+    "reason": "TH-26 is \"a second thread as a tab beside the thread\", and the menu has \"Side chat\" for a new conversation. The thread is not a Subagent, so the two parts about Subagents have no meaning for it.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -77,23 +77,23 @@
     "state": "open"
   },
   {
-    "id": "AS-309",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "LP-99 says that the hover card of a thread row does not have the worktree path, the pull requests, the host pressure and \"Usage limit reached\", and that the build decides these four. The spec assumes that the card shows the name of the worktree folder, the linked pull requests and \"Usage limit reached\", as in t3code, and that it does not show the host pressure. The other choice: the card shows none of the four.",
-    "reason": "LP-99 leaves the four open, and t3code shows each one (CD-07). The host pressure belongs to TH-31, whose answer is Later.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
     "id": "AS-311",
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
     "words": "MA-323 gives a Run the first status that is true, and \"Not done\" (3) is before \"Queued\" (7). WR-65 and WR-A3 say that the row of a thread whose Run waits for a retry time shows \"Queued\" with the reason. The spec assumes that the row shows \"Queued\" and \"Retry at 14:05\" while the Work item waits for the retry time, and not \"Not done\". The other choice: the row shows \"Not done\" until the new Run starts.",
     "reason": "WR-65 names this case, and MA-323 gives the general order.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-312",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HT-1008 says that a turn that stops at a usage limit ends as failed, and LP-63 gives \"Failed\" in the destructive colour to a thread whose turn failed. TH-23 names \"limited\" as a status of a thread row, and LP-59 to LP-66 do not have it. The spec assumes that the row of a chat thread shows \"Limited\" in the warning colour after such a turn, and that the row of the thread of a Run shows \"Failed\" (WR-51). The other choice: the row of a chat thread also shows \"Failed\".",
+    "reason": "MA-620 says that a thing that the prototype does not have is not a decision to leave it out, and that the feature rows decide. t3code shows \"Limited\" on the row. WR-51 and CM-15 decide the status of a Run that ended with the cause \"usage limit\".",
     "sources": [],
     "proof": "scenario",
     "state": "open"

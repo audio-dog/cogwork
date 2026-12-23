@@ -139,7 +139,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The model picker is open, and a person presses `Mod+2`. The main view continues to show the same thread.",
+    "words": "The list of the sidebar shows the threads \"A\", \"B\" and \"C\", \"C\" is open, and the model picker is open. A person presses `Mod+2`. The main view continues to show \"C\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
     ],
@@ -152,7 +152,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" is on, and its list shows the threads \"A\" and \"B\". A person presses `Mod+2`. The main view shows \"B\".",
+    "words": "The list of the sidebar with no filter shows the threads \"A\", \"C\" and \"B\", in this order. The filter \"Needs you\" is on, its list shows \"A\" and \"B\", and \"A\" is open. A person presses `Mod+2`. The main view shows \"B\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md"
     ],
@@ -165,7 +165,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The filter \"Needs you\" is on, its list shows the threads \"A\" and \"B\", and \"A\" is open. A person presses `Mod+}`. The main view shows \"B\".",
+    "words": "The list of the sidebar with no filter shows the threads \"A\", \"C\" and \"B\", in this order. The filter \"Needs you\" is on, its list shows \"A\" and \"B\", and \"A\" is open. A person presses `Mod+}`. The main view shows \"B\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-29",
