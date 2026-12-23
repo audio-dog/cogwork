@@ -34,7 +34,31 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   that the ticket does not build: a screen, a control, a command, a store, an ability of a Scenario.
   Each thing is in the `Gives:` of a blocker, or it is on the base commit and the planning notes name
   its path. A row of the ticket whose code a different ticket builds makes that ticket a blocker.
-  `report` shows a blocker that has no `Gives:`.
+  `report` shows a blocker that has no `Gives:`. Name the ticket that gives a thing also when it is a
+  blocker of a blocker: the builder reads only its own ticket, and cannot know what an earlier ticket
+  gave.
+- **A ticket decides nothing.** A choice that the rows leave open is not made in a draft: a draft that
+  says "as t3code does" for a thing that its writer did not read in t3code gave a builder a wrong fact.
+  Write the choice as an assumption of the area, link it, and then write the ticket.
+- **A ticket for a part says the other parts in words.** "What to build" says what this ticket builds
+  of the feature, and what each other ticket of the feature builds: the control, the state, the
+  command, and not a range of IDs. Where two tickets build one control (a shelf, a menu), each one says
+  which builds it first.
+- **A shared row names its part.** A row of words or of layout can cover a whole screen, and a ticket
+  builds a part of it. The draft has one line for each such row: what this ticket builds of it, and
+  which ticket builds the rest. A row of which the ticket builds nothing is not in its `Serves:` line:
+  it goes to the ticket that builds the thing.
+- **The effect of a command is tested where the command is built.** A row that a blocker proved can
+  give an effect to a command of this ticket (settle stops the Harness process). The ticket adds a
+  test of that effect, and the draft names it.
+- **The first ticket of a command builds the full command**, with its refusals, also when a later
+  ticket has the acceptance lines of the refusals. **Each stored field has one ticket that writes it**,
+  and its `Gives:` says so.
+- **A control whose action a later ticket builds** is enabled, shows its tooltip, and does nothing at a
+  click. The draft says which controls these are.
+- **A range of numbers with room.** Give the tickets of an area a range that the count cannot reach. A
+  limit of the count joins two features in one ticket, and leaves a ticket above the size that
+  `check-tickets.mjs` permits.
 - **The abilities of a Scenario come first.** List what the acceptance lines need from a Scenario and
   `packages/scenarios` does not have: data that the Scenario seeds, a clock that the Scenario moves, a
   turn of a fake Harness that waits, asks or calls a Tool, a fake GitHub that merges a pull request.

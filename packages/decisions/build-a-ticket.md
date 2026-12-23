@@ -61,8 +61,10 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   - `packages/contracts/src/orchestrationV2.ts`: `thread.snooze`; the wake on an approval is LP-71.
   ```
 
-- **Start from the prototype component (DC-16).** Move the component to its feature folder, connect it
-  to real data, and keep its spacing, its layout and its features. Use the parts of `packages/ui`. Do not
+- **Start from the prototype component (DC-16).** Copy the parts that the ticket builds into the
+  feature folder, without the mock data, connect them to real data, and keep the spacing, the layout
+  and the features. The prototype file stays: other prototype routes import it, and the ticket of its
+  deletion row removes it. Use the parts of `packages/ui`. Do not
   write a part that `packages/ui` already has.
 - **A real model call is allowed while you build** (DC-11). No test, no Scenario of `pnpm scenarios`,
   and no CI job makes one. The fake CLIs are used in CI.

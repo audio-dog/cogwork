@@ -98,9 +98,28 @@ interface View {
 const otherFeatures = ({ own }: View, features: ReadonlyArray<Feature>) =>
   own === undefined ? [] : features.filter(({ id }) => !own.has(id));
 
+const manyFeatures = 6;
+
+const alsoOfTexts: ReadonlyArray<{
+  readonly applies: (count: number) => boolean;
+  readonly text: (others: ReadonlyArray<Feature>) => string;
+}> = [
+  { applies: (count) => count === 0, text: () => "" },
+  {
+    applies: (count) => count > manyFeatures,
+    text: (others) => ` · Also of ${others.length} other features`,
+  },
+];
+
 const alsoOf = (view: View, features: ReadonlyArray<Feature>) => {
-  const others = otherFeatures(view, features).map(({ id }) => id);
-  return others.length === 0 ? "" : ` · Also of ${others.join(", ")}`;
+  const others = otherFeatures(view, features);
+  const special = alsoOfTexts.find(({ applies }) => applies(others.length));
+  return special?.text(others) ?? ` · Also of ${others.map(({ id }) => id).join(", ")}`;
+};
+
+const namedOthers = (view: View, features: ReadonlyArray<Feature>) => {
+  const others = otherFeatures(view, features);
+  return others.length > manyFeatures ? [] : others;
 };
 
 const renderId = (view: View, id: string) => {
@@ -219,10 +238,12 @@ const renderProofs = (view: View, rows: ReadonlyArray<Row>) => {
 
 const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: ReadonlyArray<Row>) => {
   const named = [
-    ...rows.flatMap(({ id }) => view.index.listedBy(id)),
-    ...own.flatMap((feature) => (feature.files ?? []).flatMap(view.index.readersOf)),
+    ...rows.flatMap(({ id }) => namedOthers(view, view.index.listedBy(id))),
+    ...own.flatMap((feature) =>
+      (feature.files ?? []).flatMap((file) => namedOthers(view, view.index.readersOf(file))),
+    ),
   ];
-  const others = [...new Map(otherFeatures(view, named).map((feature) => [feature.id, feature])).values()];
+  const others = [...new Map(named.map((feature) => [feature.id, feature])).values()];
   if (others.length === 0) return [];
   return [
     "",
