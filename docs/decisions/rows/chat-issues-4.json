@@ -185,5 +185,16 @@
     "proof": "scenario",
     "feature": "IS-07",
     "cites": ["AS-7010", "NW-08", "MA-524", "WM-55"]
+  },
+  {
+    "id": "IS-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflow \"Implement\" is off, and the issue #9 has the label of its Trigger. The agent of a chat thread calls the Tool `work-items` for the issue. For \"Implement\", the agent gets the state \"Does not match\" and the reason \"the Workflow is off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-07",
+    "cites": ["MA-1132", "NW-08", "WM-55", "AS-5111"]
   }
 ]
