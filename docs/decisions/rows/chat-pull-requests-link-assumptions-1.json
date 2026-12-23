@@ -1,0 +1,102 @@
+[
+  {
+    "id": "AS-4901",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-80 to SP-SC-84 take texts of t3code that name a server, and they ask for words of Cogwork. The dialog that links a pull request also has a text with \"environment\". No row gives the final words. The spec assumes that \"on this server\", \"on the server\", \"on the server host\" and \"in this environment\" become \"on this machine\", that \"change request\" becomes \"pull request\", and that \"workspace\" becomes \"Project\". So the texts are: \"Not available on this machine: {hint}\"; \"GitHub is not authenticated on this machine. Sign in or configure credentials using the gh tool to enable pull request features.\"; \"Sign in with `gh auth login` on this machine, then rescan to choose accounts here.\"; \"GH_TOKEN is set on this machine, so it overrides the account chosen here until it is unset.\"; \"Using GH_TOKEN from the environment of this machine; it overrides the account chosen in Settings.\"; and \"No project on this machine can read {host}/{repository}.\" The other choice: \"Cogwork\" in place of the server, as in SP-SC-129.",
+    "reason": "SP-SC-80 gives \"this machine\" for \"the server\". The other words are those of t3code (CD-08).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4902",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-78 to SP-SC-80 and SP-SC-85 ask for states of the page \"Source control & issues\" that no Scenario can reach: they last for an instant, or they start from a fault inside Cogwork. The spec assumes these states. While the first scan runs, the sections \"Version Control\" and \"Source control providers\" each show two skeleton rows. While a scan runs, the button \"Rescan Git and hosting integrations\" does not react, and its icon turns. When the scan gives no row, the section \"Version Control\" shows \"Nothing detected yet\" with \"Install Git on this machine, add optional hosting integrations or credentials your Project needs, then rescan.\" and the button \"Scan\". When the scan fails, it shows \"Could not scan this machine\" with the text of the error and the button \"Scan\". While a token is saved or removed, the fields and the two buttons do not react. When the save or the remove fails, the details show the text of the error below the fields, the field \"Token\" keeps its text, and the status line does not change. The other choice: an error shows only as a toast.",
+    "reason": "The states and the texts are those of t3code (`SourceControlSettings.tsx`, `SourceControlTokenSettings.tsx`), with the words of AS-4901. LO-37 rejects the section \"Server environment\", so the empty state is in \"Version Control\". SP-SC-85 asks for an error text, and it is at the fields, as the error line of SP-SC-88.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-SC-79", "SP-SC-80"]
+  },
+  {
+    "id": "AS-4903",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-85 asks for a check that the host of a token is a valid host name. No row gives the text of the error, and t3code has no such check. The spec assumes that a click on \"Save\" with a host that is not valid saves nothing, keeps the two texts, and shows \"Enter a valid host name, for example github.com.\" below the fields. The other choice: \"Save\" is disabled for such a host, with no text.",
+    "reason": "SP-SC-31 disables \"Save\" only for an empty field. A disabled button with no text does not say what is wrong.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4904",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-17 says that a draft goes back to its start when the page or the level changes. SP-SC-123 says that the build keeps a text that a person typed in the text area of the custom instructions, in the key field of Linear and in the token fields. The two contradict. The spec assumes that SP-SC-123 applies to these fields. The text area saves its text when Settings closes or the level changes, to the level at which the person typed it. The text of the field \"Token\" is not saved with no click on \"Save\": Cogwork keeps it in memory until the app quits. The other choice: SP-FR-17 applies, and the text is lost.",
+    "reason": "SP-SC-123 is about these fields, and SP-FR-17 is about each page. A lost text is work that the person does again. A token goes to the Credential store only with an act of the person (SP-SC-31).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4905",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-95 leaves open how a person removes the custom instructions at a level, and if the text has a maximum length. SP-SC-68 says that the reset of the row removes only the writing style, and SP-Q306 says that the instructions have no reset. The spec assumes that an empty text removes the key of the instructions at the selected level. A Project then uses the instructions of the machine. The text has no maximum length. The other choice: the reset of the row removes the two keys, as in t3code, and a Project can have an empty text in place of the text of the machine.",
+    "reason": "It needs no new control, and it agrees with SP-SC-68 and SP-Q306. t3code has no maximum, and AS-220 has the same answer for the title instructions.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4906",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-61 and SP-SC-120 say that a Harness writes the text of a pull request when the person leaves it empty. No row and no prototype has a field for this text, and t3code has a field only for the commit message. The spec assumes that a Git action asks for no title and no text of a pull request: the Harness always writes them, and the person changes them on GitHub. The other choice: a dialog with a title and a text opens before Cogwork makes the pull request.",
+    "reason": "It is the behaviour of t3code (`GitActionsControl.tsx`, `runPrStep` of `GitManager.ts`), and no prototype shows the Git actions, so their UI comes from t3code (CD-04).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4907",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-link`. The input has `thread` (optional: with no value, the thread of the agent), and one of `pullRequest` and `workItem`: the URL, or the number for the Repository of the thread. It has `linked` (true or false; the default is true), and `watch` (true or false; only with `pullRequest`). With `watch: true` Cogwork makes the link when it is not there. With `watch: false` the watch stops and the link stays. With `linked: false` the link and its watch go. The result has the links of the thread, and which pull requests it watches. The other choice: one Tool for each act, as `link_pull_request`, `unlink_pull_request`, `watch_pull_request` and `unwatch_pull_request` of t3code.",
+    "reason": "TO-11 has one Tool for the link and the watch. TO-30: a Tool that writes sets a state, and \"already so\" is a success. FS-R2: the agent can also undo a link and a watch, because the person can. AS-401 has the same form.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-4908",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-73 says that a watch and a Workflow both act on the same pull request, and that Cogwork tells the person when the watch is turned on. No row gives the place, the words or the meaning of \"matches\". The spec assumes one line in the timeline of the thread, in the form of a lifecycle line: \"Watching #12. The Workflow \"Follow-up\" also acts on this pull request.\" With more than one Workflow: \"Watching #12. The Workflows \"Follow-up\" and \"Review\" also act on this pull request.\" The line shows when a Workflow is on, observes the Repository of the pull request, and has a Trigger of the group \"Pull request\". It shows one time for each watch, for a watch of the person and of the agent. The other choice: a toast.",
+    "reason": "The agent turns the watch on in most cases, and the person is then often not at the window: a toast is gone, and a line in the timeline stays.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4909",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-1004 gives three causes for the activity \"working\", and a watch of a pull request is not one of them. t3code keeps the thread in \"Working\" while the checks of the watched pull request run. The spec assumes that a watch does not change the activity: a thread that only watches is idle, its card is in the open list, and the person can settle it. The other choice: the thread is in the shelf \"Working\" while the checks run, as in t3code.",
+    "reason": "MA-1004 is the newer row, and it says that each other case is idle. TH-19.63 already has such a thread in the open list. WR-47 refuses Settle while a thread works, and GC-73 says that a settle stops the watch.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
