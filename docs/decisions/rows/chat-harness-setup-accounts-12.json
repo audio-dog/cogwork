@@ -1,0 +1,325 @@
+[
+  {
+    "id": "PS-02.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Claude · Work\" on the Welcome page shows the button \"Turn on\", and a person clicks it. The row shows \"Ready\", and the button goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L698"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3503"]
+  },
+  {
+    "id": "PS-02.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"onboarding\" in the search field of Settings. A result \"Welcome page\" shows, and a click on it opens the page About with the focus on the row \"Welcome page\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["SP-AB-15", "SP-AB-13"]
+  },
+  {
+    "id": "PS-03.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person saved the key \"cur-1\" for \"Cursor\". No file of the Data folder other than \"credentials.json\" has \"cur-1\", and no text in the window has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-116", "SP-HA-240", "HA-09"]
+  },
+  {
+    "id": "PS-03.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add account\" shows the sign-in step for \"Codex\". The dialog has no list \"Setup progress\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-298"]
+  },
+  {
+    "id": "PS-03.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sign-in of \"Claude\" waits, and a person moves the pointer to the copy button. A tooltip shows \"Copy sign-in link\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-108"]
+  },
+  {
+    "id": "PS-03.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A sign-in of \"Claude\" waits, and a person selects the account. The button \"Cancel\" of the row \"Account\" has the accessible name \"Cancel sign-in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-109"]
+  },
+  {
+    "id": "PS-03.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Sign in\" in the sign-in step of the dialog \"Add account\" for \"Codex\". The dialog shows \"Finish signing in in your browser.\", \"Open browser\", \"Copy sign-in link\", \"Cancel\" and the field \"If the final localhost page does not load, paste its full URL here.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-206", "SP-HA-101"]
+  },
+  {
+    "id": "PS-03.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of the dialog \"Add account\" waits for the browser, and a person clicks the close button of the dialog. The dialog closes, and the editor of the new account shows \"Finish signing in in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-306"]
+  },
+  {
+    "id": "PS-03.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of the dialog \"Add account\" waits for the browser, and a person clicks outside the dialog. The dialog closes, and the editor of the new account shows \"Finish signing in in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-306"]
+  },
+  {
+    "id": "PS-03.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in step of the dialog \"Add account\" for \"Codex\" waits with a text in its paste field, and a person presses Escape. The editor of the new account shows the paste field with no text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-306"]
+  },
+  {
+    "id": "PS-03.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is signed in. A person clicks \"Change account\" and \"Cancel\", and then signs the account out. The start button of the row \"Account\" is \"Retry sign-in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-308", "SP-HA-104"]
+  },
+  {
+    "id": "PS-03.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ended at its date, and a person clicks \"Sign in\" in the row \"Account\". The row shows \"Finish signing in in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-03",
+    "cites": ["SP-HA-244", "SP-HA-103"]
+  },
+  {
+    "id": "PS-04.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Claude is not signed in on this Mac\" shows, and a person clicks \"Set up Claude\". The Welcome page opens, and the row \"Claude\" shows \"Step 2 of 2\" with the sign-in step as the current step.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L206"
+    ],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["LP-265"]
+  },
+  {
+    "id": "PS-04.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An open thread uses \"Cursor\", and a person turns the account off on the page Harnesses. The thread shows a banner with \"Cursor is turned off\", \"Pick a model to continue.\" and the button \"Pick a model\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["SP-HA-324", "AS-3525"]
+  },
+  {
+    "id": "PS-04.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Cursor is turned off\" shows in a thread, and a person types a message. The send button is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["AS-3525"]
+  },
+  {
+    "id": "PS-04.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The banner \"Cursor is turned off\" shows in a thread, and a person turns \"Enable Cursor\" on. The banner goes from the thread, and the next message starts a turn on \"Cursor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-04",
+    "cites": ["AS-3525"]
+  },
+  {
+    "id": "PS-05.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the first Claude account and the folder of \"Claude · Work\" each have a file \"notes.txt\". A person sends a message in a thread on \"Claude · Work\". The thread shows the error \"notes.txt is in the folder of this account and in the folder of the first account. Remove one of the two.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3516"]
+  },
+  {
+    "id": "PS-05.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The entry \".credentials.json\" in the folder of \"Claude · Work\" is a link, and a thread on the account starts a turn. No turn starts, and the row \"Claude · Work\" of the list shows \"Unavailable · .credentials.json of this account is a link. Remove it, and sign in again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3516", "MA-110"]
+  },
+  {
+    "id": "PS-05.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The key \"threads.fallbackModel\" of \"settings.jsonc\" has \"claude-work:opus\", a model of \"Claude · Work\", and a person removes the account. The row \"Fallback model\" on the page Threads of Settings shows \"settings.jsonc \"claude-work:opus\" is not valid. Expected a model of this machine. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-254", "AS-3809"]
+  },
+  {
+    "id": "PS-05.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" has a hidden model and a custom model, and a person removes the account. The file \"settings.jsonc\" of the Data folder has no key with \"claude-work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-4008", "SP-HA-253"]
+  },
+  {
+    "id": "PS-05.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the added account \"Claude · Work\", and it is off. The agent calls the Tool \"harness-accounts\" with the action \"list\". The result has the id \"claude-work\" with the name \"Claude · Work\", the Harness \"claude\", the switch off, and the state of the account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3519"]
+  },
+  {
+    "id": "PS-05.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Full access calls the Tool \"harness-accounts\" with the action \"remove\" and the account \"claude\". The Tool gives a failure, and the row \"Claude\" stays in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3519"]
+  },
+  {
+    "id": "PS-05.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Full access is in plan mode, and its agent calls the Tool \"harness-accounts\" to add an account of Claude Code. The Tool gives a failure, and the list has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3519", "AM-02"]
+  },
+  {
+    "id": "PS-05.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses. The button that covers the row \"Cursor\" of the list has the accessible name \"Select Cursor\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-19"]
+  },
+  {
+    "id": "PS-05.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the plus button next to the heading \"Accounts\". A tooltip shows \"Add account\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-12"]
+  },
+  {
+    "id": "PS-05.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is off and not selected, and a person moves the pointer to its row. The icon and the text of the row are at 100 % opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-33"]
+  },
+  {
+    "id": "PS-05.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" is signed in as \"taylor@work.example.com\", and its sign-in ends in 5 days. A person turns the account off and selects it. Its row in the list has no text \"Sign-in expires on\", and the row \"Status\" of its editor shows \"Disabled\" and no email.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-36"]
+  },
+  {
+    "id": "PS-05.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" is off in \"settings.jsonc\", and a person adds a text to the file that does not parse. The row \"Cursor\" of the list has no reset button, and its switch is at 50 % opacity.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-39"]
+  },
+  {
+    "id": "PS-05.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The form \"Add custom model\" of \"Codex\" is open. A person selects \"Claude\" in the list and then \"Codex\" again. The form is closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-52"]
+  }
+]

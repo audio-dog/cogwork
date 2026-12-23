@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"Cursor\". The last row of the section \"Setup\" shows \"Cursor API key\" and \"Optional. Overrides browser sign-in for this account.\", with the placeholder \"Paste API key\".",
+    "words": "\"Cursor\" has no saved key, and a person selects it. The last row of the section \"Setup\" shows \"Cursor API key\" and \"Optional. Overrides browser sign-in for this account.\", with the placeholder \"Paste API key\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-03",
@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Cursor\" has a saved key, and a person starts the app again. The key works for the next turn, and no file in the Data folder and no text in the window has the key.",
+    "words": "A person saved a key for \"Cursor\" and starts the app again. The next turn on \"Cursor\" works with that key.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-03",
@@ -226,7 +226,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The banner \"Codex is not set up on this Mac\" shows, and a person clicks \"Set up Codex\". The Welcome page opens, the steps of \"Codex\" are open, and its install works.",
+    "words": "The banner \"Codex is not set up on this Mac\" shows, and a person clicks \"Set up Codex\". The Welcome page opens, and the row \"Codex\" shows \"Step 1 of 2\", \"Install Codex\" and \"Installing…\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
     ],
@@ -239,9 +239,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Claude · Work\" is signed out, and the thread uses it. A person clicks the button of the banner \"Claude · Work is not signed in on this Mac\". The page Harnesses opens with \"Claude · Work\" in the editor.",
+    "words": "\"Claude · Work\" is signed out, and the thread uses it. A person clicks \"Set up Claude · Work\" in the banner \"Claude · Work is not signed in on this Mac\". The page Harnesses opens with \"Claude · Work\" in the editor.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L197"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L197",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ProviderStatusBanner.tsx#L195"
     ],
     "proof": "scenario",
     "feature": "PS-04",
@@ -274,7 +275,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread uses \"Claude · Work\", and a person removes that account. The thread shows a banner with \"The account claude-work was removed\", \"Pick a model to continue.\" and the button \"Pick a model\".",
+    "words": "A thread uses \"Claude · Work\", and a person removes that account. The thread shows a banner with \"The account claude-work was removed\", \"Pick a model to continue.\" and the button \"Pick a model\", and no button that closes the banner.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-04",
@@ -307,11 +308,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Three Workflows that are on select \"Claude · Work\", and its sign-in goes. The system gets one notification, \"Claude · Work is signed out. 3 Workflows wait for it.\"",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Three Workflows that are on select \"Claude · Work\", and its sign-in goes. The system gets one notification with the text \"Claude · Work is signed out. 3 Workflows wait for it.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-04",
-    "cites": ["HA-15", "NW-07", "SP-HA-328"]
+    "cites": ["HA-15", "NW-07", "SP-HA-328", "AS-5204"]
   },
   {
     "id": "PS-04.12",
@@ -333,7 +334,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-04",
-    "cites": ["HA-15", "NW-07", "AS-3518"]
+    "cites": ["HA-15", "NW-07", "AS-3518", "AS-7103"]
   },
   {
     "id": "PS-04.14",
@@ -362,34 +363,34 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No Workflow that is on selects \"Claude · Work\", and its sign-in goes. The system gets no notification, and the \"Needs you\" queue has no entry for the account.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. No Workflow that is on selects \"Claude · Work\", and its sign-in goes. The system gets no notification, and the \"Needs you\" queue has no entry for the account.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-04",
-    "cites": ["HA-15", "NW-07"]
+    "cites": ["HA-15", "NW-07", "AS-5204"]
   },
   {
     "id": "PS-04.17",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A Workflow that is on selects \"Claude · Work\", and the account has no usage left. The system gets no notification for the account, and the \"Needs you\" queue has no entry for it.",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects \"Claude · Work\", and the account has no usage left. The system gets no notification for the account, and the \"Needs you\" queue has no entry for it.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-04",
-    "cites": ["HA-15", "NW-07"]
+    "cites": ["HA-15", "NW-07", "AS-5204"]
   },
   {
     "id": "PS-05.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks \"Add account\", selects \"Claude\", types the label \"Work\" and completes the dialog. The list shows \"Claude · Work\" after \"Claude\", with its own sign-in state \"Signed out\".",
+    "words": "A person clicks \"Add account\", selects \"Claude\", types the label \"Work\", and clicks \"Add account\" in the step \"Config\". The dialog closes with no sign-in step, and the list shows \"Claude · Work\" after \"Claude\" with \"Signed out\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
     ],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-201", "SP-HA-205", "SP-HA-17", "SP-HA-279", "SP-Q401"]
+    "cites": ["SP-HA-201", "SP-HA-205", "SP-HA-17", "SP-HA-279", "SP-Q401", "SP-Q411"]
   }
 ]

@@ -11,133 +11,230 @@
         "words": "SP-HA-298: the step header of the dialog \"Add account\" (list \"Setup progress\") does not show in the sign-in step, and a done step shows no summary text. PS-03.67 cites the row and states neither; no line of a different feature states it.",
         "source": "SP-HA-298",
         "verdict": "not-covered",
-        "rows": ["PS-03.67"]
+        "rows": ["PS-03.67"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.76", "PS-05.106"]
+        }
       },
       {
         "words": "SP-HA-317: the button \"Reinstall {name}\" for a broken installation (advisory \"Reinstall needed\", SP-HA-222). PS-03.4 only says that an installed Claude Code has no such button. No line or assumption decides what a broken installation shows, for Claude or for Codex.",
         "source": "SP-HA-317",
         "verdict": "not-covered",
-        "rows": ["PS-03.4"]
+        "rows": ["PS-03.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.2", "PS-03.4", "AS-3508"]
+        }
       },
       {
         "words": "SP-HA-108: the copy button has the tooltip \"Copy sign-in link\". No line states the tooltip.",
         "source": "SP-HA-108",
         "verdict": "not-covered",
-        "rows": ["PS-03.1", "PS-03.19"]
+        "rows": ["PS-03.1", "PS-03.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.77"]
+        }
       },
       {
         "words": "SP-HA-108: after a click on \"Copy sign-in link\", no confirmation shows. No line states it, and SP-HA-227 gives toasts that a builder can copy.",
         "source": "SP-HA-108",
         "verdict": "not-covered",
-        "rows": ["PS-03.19"]
+        "rows": ["PS-03.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.19"]
+        }
       },
       {
         "words": "SP-HA-109: the button \"Cancel\" of a sign-in that waits has the accessible name \"Cancel sign-in\". No line states it.",
         "source": "SP-HA-109",
         "verdict": "not-covered",
-        "rows": ["PS-03.1", "PS-03.29"]
+        "rows": ["PS-03.1", "PS-03.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.78"]
+        }
       },
       {
         "words": "SP-HA-206: in the sign-in step of the dialog, after a click on \"Sign in\", the row works as in the editor: \"Finish signing in in your browser.\", \"Open browser\", \"Copy sign-in link\", \"Cancel\" and, for Codex, the paste form. No line shows these controls in the dialog.",
         "source": "SP-HA-206",
         "verdict": "in-part",
-        "rows": ["PS-03.67", "PS-03.70"]
+        "rows": ["PS-03.67", "PS-03.70"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.79"]
+        }
       },
       {
         "words": "SP-HA-306: a sign-in that waits also stays when the dialog closes with the close button or a click outside. PS-03.48 has only Escape.",
         "source": "SP-HA-306",
         "verdict": "in-part",
-        "rows": ["PS-03.48"]
+        "rows": ["PS-03.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.80", "PS-03.81"]
+        }
       },
       {
         "words": "SP-HA-306: the text of the paste form is also lost when the dialog closes during the sign-in step. PS-03.47 has only the change of the account.",
         "source": "SP-HA-306",
         "verdict": "in-part",
-        "rows": ["PS-03.47", "PS-03.48"]
+        "rows": ["PS-03.47", "PS-03.48"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.82"]
+        }
       },
       {
         "words": "SP-HA-308: after a sign-out, the row \"Status\" shows \"Signed out\" and no email. PS-03.50 does not state that the email goes.",
         "source": "SP-HA-308",
         "verdict": "in-part",
-        "rows": ["PS-03.50"]
+        "rows": ["PS-03.50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.50"]
+        }
       },
       {
         "words": "SP-HA-308: after a sign-out, the start button is \"Retry sign-in\" and not \"Sign in\" when a sign-in was cancelled before. No line has this case.",
         "source": "SP-HA-308",
         "verdict": "in-part",
-        "rows": ["PS-03.50"]
+        "rows": ["PS-03.50"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.83"]
+        }
       },
       {
         "words": "SP-HA-107: \"Open browser\" replaces the select and the start button while a sign-in waits. PS-03.57 says that \"Sign out\" and the select do not show. No line says that \"Sign in\", \"Retry sign-in\" or \"Change account\" does not show.",
         "source": "SP-HA-107",
         "verdict": "in-part",
-        "rows": ["PS-03.1", "PS-03.57"]
+        "rows": ["PS-03.1", "PS-03.57"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.57"]
+        }
       },
       {
         "words": "SP-HA-114: after a sign-in completes, the list status is \"Authenticated · {plan}\". PS-03.20 says \"Authenticated\" and the plan, with no exact text.",
         "source": "SP-HA-114",
         "verdict": "in-part",
-        "rows": ["PS-03.20"]
+        "rows": ["PS-03.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.20"]
+        }
       },
       {
         "words": "SP-HA-116: the placeholder \"Paste API key\" is for an account with no saved key. PS-03.58 does not say that Cursor has no saved key, and the fixture of AS-2314 writes a key for each Cursor account into the Credential store, so the start state gives \"Saved\".",
         "source": "SP-HA-116",
         "verdict": "in-part",
-        "rows": ["PS-03.58", "AS-2314"]
+        "rows": ["PS-03.58", "AS-2314"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.58"]
+        }
       },
       {
         "words": "SP-HA-230 and AS-3522: after the install script, the row \"Runtime\" shows \"Checking {Harness}.\". No line has this state, and no module-test assumption holds it if a Scenario cannot reach it.",
         "source": "SP-HA-230",
         "verdict": "in-part",
-        "rows": ["PS-03.5", "AS-3522", "AS-3508"]
+        "rows": ["PS-03.5", "AS-3522", "AS-3508"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       },
       {
         "words": "PS-03.6: \"the row \\\"Codex\\\" in the list shows its new state\" gives no state and no text. A Scenario cannot check it; the line needs the exact status for an installed Codex in a given sign-in state.",
         "source": "SP-HA-95",
         "verdict": "wrong",
-        "rows": ["PS-03.6"]
+        "rows": ["PS-03.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.6"]
+        }
       },
       {
         "words": "PS-03.20: \"shows \\\"Authenticated\\\" and the plan\" describes the text and does not quote it. Give the plan and the text, as PS-01.11 does.",
         "source": "SP-HA-114",
         "verdict": "wrong",
-        "rows": ["PS-03.20"]
+        "rows": ["PS-03.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.20"]
+        }
       },
       {
         "words": "PS-03.39: \"shows the message of the failure\" gives no message. The line needs the text that the fake gives, as PS-03.7 and PS-03.34 do.",
         "source": "SP-HA-236",
         "verdict": "wrong",
-        "rows": ["PS-03.39"]
+        "rows": ["PS-03.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.39"]
+        }
       },
       {
         "words": "PS-03.62 has two behaviours: the key works for a turn after a restart, and no file and no text has the key. Make two lines.",
         "source": "SP-HA-240",
         "verdict": "wrong",
-        "rows": ["PS-03.62"]
+        "rows": ["PS-03.62"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-03.62", "PS-03.75"]
+        }
       },
       {
         "words": "PS-03.22 starts \"on 18 December\" and reads \"on 11 March\". A Scenario can only move the clock forward from the real time, so it cannot set this date, and from 18 December 2027 the 90 days end on 17 March (leap year). State the line relative to the day of the sign-in.",
         "source": "HA-14",
         "verdict": "wrong",
-        "rows": ["PS-03.22"]
+        "rows": ["PS-03.22"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-2305 gives each instance the start time 16 December 2026, 10:00 UTC, and the option `startTime`. So a Scenario reaches 18 December 2026, and the 90 days of HA-14 and SP-HA-241 end on 18 March 2027."
+        }
       },
       {
         "words": "PS-03.23 to PS-03.27 and PS-03.51 start from a sign-in that ends in N days, or give a new end date. No ability of a Scenario sets the end date: AS-2314 has the keys installed, version, signedIn, models and usage, and AS-2331 gives no end date. The fixture needs an end date for loginExpiresAt (MA-243).",
         "source": "MA-243",
         "verdict": "wrong",
-        "rows": ["PS-03.23", "PS-03.24", "PS-03.25", "PS-03.26", "PS-03.27", "PS-03.51", "AS-2314", "AS-2331"]
+        "rows": [
+          "PS-03.23",
+          "PS-03.24",
+          "PS-03.25",
+          "PS-03.26",
+          "PS-03.27",
+          "PS-03.51",
+          "AS-2314",
+          "AS-2331"
+        ],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "HA-14 and MA-243 decide the end date, and the lines state them correctly. The missing thing is an ability of the Scenario: the end date of a sign-in is an entry for the area verification-proof (AS-2314)."
+        }
       },
       {
         "words": "PS-03.28 starts from a sign-in that ends in 5 days with the program of Claude Code not on the PATH, and reads \"Sign in again\" and \"Change account\". With no CLI, the check reads no sign-in and no end date (MA-243), and the status is \"Not installed\", so the two buttons do not show (inference). The start cannot be reached.",
         "source": "SP-HA-307",
         "verdict": "wrong",
-        "rows": ["PS-03.28"]
+        "rows": ["PS-03.28"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3508"]
+        }
       },
       {
         "words": "MA-805 is in the bears of PS-03 and does not bear on it: it changes the table of packages/scenarios/src/live-harness.mjs for a live run. No part of the install or the sign-in in the app needs it.",
         "source": "MA-805",
         "verdict": "wrong",
-        "rows": ["PS-03"]
+        "rows": ["PS-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       }
     ]
   },
@@ -153,43 +250,71 @@
         "words": "does of PS-04: \"Set up X\" opens the Welcome page with the setup started. PS-04.4 has only the Harness that is not installed. No line clicks \"Set up Claude\" in the banner of a signed-out Harness and shows the Welcome page with the sign-in step started (t3code welcomeSetupFor gives \"signIn\").",
         "source": "PS-04",
         "verdict": "in-part",
-        "rows": ["PS-04.2", "PS-04.4"]
+        "rows": ["PS-04.2", "PS-04.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-04.18"]
+        }
       },
       {
         "words": "SP-HA-254: the result for a deleted account is the same for the default model and the fallback model. PS-05.77 has only the default model. No line shows what the row of the fallback model shows after its account is removed.",
         "source": "SP-HA-254",
         "verdict": "in-part",
-        "rows": ["PS-05.77", "PS-04.8"]
+        "rows": ["PS-05.77", "PS-04.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-05.77", "PS-05.86"]
+        }
       },
       {
         "words": "PS-04.4: \"the steps of \\\"Codex\\\" are open, and its install works\" names no text, and has two results. Give what the row shows, for example \"Step 1 of 2\", \"Install Codex\", \"Installing…\" and \"Cancel\" (PS-02.10).",
         "source": "LP-265",
         "verdict": "wrong",
-        "rows": ["PS-04.4"]
+        "rows": ["PS-04.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-04.4"]
+        }
       },
       {
         "words": "PS-04.5 does not quote the button (\"the button of the banner\"), and puts the account name into the title \"Claude · Work is not signed in on this Mac\", where LP-265 gives \"{Harness}\". Quote the label of the button, and give the source of the account name (t3code uses the display name of the instance).",
         "source": "LP-265",
         "verdict": "wrong",
-        "rows": ["PS-04.5"]
+        "rows": ["PS-04.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-04.5"]
+        }
       },
       {
         "words": "PS-04.11 says that the notification is one sentence, \"Claude · Work is signed out. 3 Workflows wait for it.\". NO-01.44 and NO-04.28 (AS-5211) give the title \"Claude · Work is signed out\" and the text \"3 Workflows wait for it.\". The two cite HA-15. PS-04.11 is the older form.",
         "source": "HA-15",
         "verdict": "wrong",
-        "rows": ["PS-04.11", "NO-01.44", "NO-04.28", "AS-5211"]
+        "rows": ["PS-04.11", "NO-01.44", "NO-04.28", "AS-5211"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "HA-15 and NW-07 give one text: \"Claude · Work is signed out. 3 Workflows wait for it.\" AS-3518 has the same form and a lower number than AS-5211, so PS-04.11 keeps the full text."
+        }
       },
       {
         "words": "AS-3518 gives the notification of an account that is not installed the action \"Set up\". AS-5211 gives its toast the button \"Open\". The two assumptions contradict.",
         "source": "HA-15",
         "verdict": "wrong",
-        "rows": ["AS-3518", "AS-5211", "PS-04.13"]
+        "rows": ["AS-3518", "AS-5211", "PS-04.13"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "AS-3518 stays, because it has a lower number than AS-5211. The area notifications removed AS-5211, and its button is now \"Set up\"."
+        }
       },
       {
         "words": "files of PS-04 lacks apps/web/src/components/onboarding/WelcomeAgentSetup.tsx, which starts the setup that the banner asks for (the effect on setupInstanceId), and apps/web/src/routes/welcome.tsx, which reads the search value \"setup\". WelcomePage.tsx only passes the value on.",
         "source": "PS-04",
         "verdict": "wrong",
-        "rows": ["PS-04"]
+        "rows": ["PS-04"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-04"]
+        }
       }
     ]
   }

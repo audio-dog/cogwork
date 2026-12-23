@@ -118,7 +118,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-35", "SP-Q402"]
+    "cites": ["SP-HA-35", "SP-Q402", "SP-HA-3"]
   },
   {
     "id": "PS-05.13",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-Q402", "SP-HA-277", "SP-HA-322"]
+    "cites": ["SP-Q402", "SP-HA-277", "SP-HA-322", "SP-FR-134"]
   },
   {
     "id": "PS-05.19",
@@ -202,11 +202,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file \"settings.jsonc\" has the key \"harnesses.accounts.codex.enabled\" with \"maybe\". The row \"Codex\" of the list shows a warning text with \"settings.jsonc\" and \"is not valid. Expected true or false. The value is ignored.\" below its status.",
+    "words": "The file \"settings.jsonc\" has the key \"harnesses.accounts.codex.enabled\" with the text \"maybe\". The row \"Codex\" of the list shows below its status line \"settings.jsonc \"maybe\" is not valid. Expected true or false. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-322"]
+    "cites": ["SP-HA-322", "SP-FR-132"]
   },
   {
     "id": "PS-05.21",
@@ -250,7 +250,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-05",
-    "cites": ["SP-HA-36"]
+    "cites": ["SP-HA-36", "SP-HA-105", "SP-HA-307"]
   },
   {
     "id": "PS-05.25",

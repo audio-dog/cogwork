@@ -155,7 +155,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-28", "SP-HA-25", "SP-HA-282"]
+    "cites": ["SP-HA-28", "SP-HA-25", "SP-HA-282", "SP-HA-328"]
   },
   {
     "id": "PS-01.15",
@@ -166,7 +166,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-27", "SP-HA-25", "SP-HA-282"]
+    "cites": ["SP-HA-27", "SP-HA-25", "SP-HA-282", "SP-HA-328"]
   },
   {
     "id": "PS-01.16",
@@ -206,13 +206,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The browser sign-in of \"Cursor\" belongs to an account with no paid plan. Its row in the list shows \"Needs attention\" and \"Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\", and not \"Signed out\".",
+    "words": "The browser sign-in of \"Cursor\" belongs to an account with no paid plan. Its row in the list shows a red dot and \"Unavailable · Cursor needs a paid plan to run in Cogwork. Upgrade this account or sign in with a different one.\", and not \"Signed out\".",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-cursor/src/server/status.ts#L323"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-cursor/src/server/status.ts#L323",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/providerStatus.ts#L108"
     ],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["MA-755", "AS-3507", "SP-HA-220"]
+    "cites": ["MA-755", "AS-3507", "SP-HA-220", "SP-HA-25"]
   },
   {
     "id": "PS-01.20",
@@ -234,7 +235,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-01",
-    "cites": ["SP-HA-68"]
+    "cites": ["SP-HA-68", "SP-HA-36"]
   },
   {
     "id": "PS-01.22",

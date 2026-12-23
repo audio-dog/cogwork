@@ -77,17 +77,6 @@
     "cites": ["SP-HA-71", "SP-HA-307"]
   },
   {
-    "id": "PS-03.28",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The sign-in of \"Claude · Work\" ends in 5 days, and the program of Claude Code is not on the PATH. The buttons \"Sign in again\" and \"Change account\" are disabled.",
-    "sources": [],
-    "proof": "scenario",
-    "feature": "PS-03",
-    "cites": ["SP-HA-307"]
-  },
-  {
     "id": "PS-03.29",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -202,8 +191,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types a code that Claude Code refuses into \"Paste the code\" and clicks \"Continue\". The row \"Account\" shows the message of the failure, and the account stays signed out.",
-    "sources": [],
+    "words": "A person types a code that Claude Code refuses into \"Paste the code\" and clicks \"Continue\". The row \"Account\" shows \"Claude Code could not finish sign-in. Start sign-in again.\" and the button \"Retry sign-in\", and the account stays signed out.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/ClaudeAuth.ts#L296"
+    ],
     "proof": "scenario",
     "feature": "PS-03",
     "cites": ["SP-HA-236"]
@@ -323,7 +314,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks \"Sign out\" in the dialog \"Sign out of Claude?\". The row in the list and the row \"Status\" show \"Signed out\" with a yellow dot, and the row \"Account\" shows \"Sign in.\" and \"Sign in\", with no button \"Sign out\".",
+    "words": "\"Claude\" is signed in as \"taylor@example.com\", and a person clicks \"Sign out\" in the dialog \"Sign out of Claude?\". The row in the list and the row \"Status\" show \"Signed out\" with a yellow dot and no email, and the row \"Account\" shows \"Sign in.\" and \"Sign in\", with no button \"Sign out\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-03",
@@ -400,7 +391,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A sign-in of \"Claude\" waits. The row \"Account\" shows no button \"Sign out\" and no select \"Sign-in method\".",
+    "words": "A sign-in of \"Claude\" waits, and a person selects the account. The row \"Account\" has none of the buttons \"Sign in\", \"Retry sign-in\", \"Change account\" and \"Sign out\", and no select \"Sign-in method\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-03",
