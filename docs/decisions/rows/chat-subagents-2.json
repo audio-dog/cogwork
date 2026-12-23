@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent calls the Tool `thread-start` with `fork: true` and ends its turn while the fork works. The end of the timeline of the first thread shows no line \"Waiting\", and no turn starts there when the fork ends its turn.",
+    "words": "A thread is not in plan mode. Its agent calls the Tool `thread-start` with `fork: true` and ends its turn while the fork works. The end of the timeline of that thread shows no line \"Waiting\", and no turn starts there when the fork ends its turn.",
     "sources": [],
     "proof": "scenario",
     "feature": "SA-02",
@@ -218,7 +218,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SA-04",
-    "cites": ["AS-5307", "HI-01"]
+    "cites": ["AS-5307", "HI-01", "TS-05"]
   },
   {
     "id": "SA-05.1",
