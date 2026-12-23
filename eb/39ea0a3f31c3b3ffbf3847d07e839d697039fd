@@ -1,0 +1,23 @@
+apps/cli/src/ledger-append-event.ts
+  s_c8d82926218d7d::t_f8025b000e8e2b 1-51
+apps/cli/src/ledger-event-bytes.test.ts
+  s_c8d82926218d7d::t_5070054e572af4 1-46
+apps/cli/src/ledger.ts
+  s_c8d82926218d7d::t_af3f8e71de7dea 39,226,230-233,256-260,443-446
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb39ea0a3f31c3b3ffbf3847d07e839d697039fd",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
