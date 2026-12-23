@@ -1,0 +1,37 @@
+packages/engine/src/daemon-composition-fixtures.ts
+  s_c8d82926218d7d::t_6b9304b924c3d1 95-99,116
+packages/engine/src/daemon-composition-worktree-maintenance.test.ts
+  s_c8d82926218d7d::t_e11620f6c09d96 71-81,83-84,86-91
+packages/engine/src/github/provider.test.ts
+  s_c8d82926218d7d::t_94675ed30f3d93 2,213,351-396
+packages/engine/src/github/provider.ts
+  s_c8d82926218d7d::t_b75fae78e2f381 16-17,42,55-56,60,323-325,327,329-331,337,422-425
+packages/engine/src/github/ready-to-merge.test.ts
+  s_c8d82926218d7d::t_bd12c07d2bdcda 16
+packages/engine/src/github/ready-to-merge.ts
+  s_c8d82926218d7d::t_6d203d74bad2f6 1-109
+packages/engine/src/source-control.ts
+  s_c8d82926218d7d::t_93eecddb4a52e3 17,135
+packages/engine/src/worktree-maintenance.ts
+  s_c8d82926218d7d::t_bd51a3471e7729 11,59,64,70-79,85,87
+packages/engine/src/worktree-reconcile.test.ts
+  s_c8d82926218d7d::t_3f2f1383aeea9d 62-84
+packages/engine/src/worktree.ts
+  s_c8d82926218d7d::t_b7ac753ca71baa 84-96,474,478,483-488
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b9ca6db7588f4e73d269a9b21b97c2e3fc80872b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
