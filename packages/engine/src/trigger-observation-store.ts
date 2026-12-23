@@ -6,7 +6,6 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as Struct from "effect/Struct";
 
 import { ControlStore } from "./control-store";
 import { admissionPayloadWithoutProse } from "./control-store-schema";
@@ -19,11 +18,7 @@ import {
   TriggerAdmission,
   TriggerAdmissionWithoutProse,
 } from "./trigger-observation-admission";
-import {
-  TriggerEventPayload,
-  TriggerEventPayloadWithoutProse,
-  type TriggerSubscription,
-} from "./trigger-source";
+import type { TriggerSubscription } from "./trigger-source";
 
 export class TriggerObservationStoreError extends Schema.TaggedError<
   TriggerObservationStoreError,
@@ -88,19 +83,8 @@ const decodeAdmissionWithoutProse = Schema.decodeUnknownEffect(
 );
 const decodeStoredAdmissionWithoutProse = ({ payload }: StoredAdmission) =>
   Effect.mapError(decodeAdmissionWithoutProse(payload), storeError);
-const payloadWithoutProse = TriggerEventPayload.match({
-  GranolaNote: () => TriggerEventPayloadWithoutProse.cases.GranolaNote.make({}),
-  GranolaNoteRejected: (payload) => payload,
-  NoLongerMatches: (payload) => payload,
-});
-const withoutProse = (admission: TriggerAdmission): TriggerAdmissionWithoutProse => {
-  const { payload } = admission.event;
-  const event = Struct.omit(admission.event, ["workContext", "payload"]);
-  return {
-    ...admission,
-    event: payload === undefined ? event : { ...event, payload: payloadWithoutProse(payload) },
-  };
-};
+const withoutProse = (admission: TriggerAdmission) =>
+  encodeAdmission(admission).pipe(Effect.flatMap(decodeAdmissionWithoutProse), Effect.orDie);
 const checkpointsOf = (rows: ReadonlyArray<StoredCheckpoint>): Checkpoints =>
   new Map(
     rows.map(({ workflow, trigger, active, checkpointMillis }) => [
@@ -214,14 +198,14 @@ export const makeMemoryTriggerObservationStore = Effect.gen(function* () {
     Ref.update(admissions, (current) => settledAdmissions(current, admission, outcome));
   return {
     admissions: Effect.map(Ref.get(admissions), (current) => [...current.pending.values()]),
-    processed: Effect.map(Ref.get(admissions), (current) =>
-      [...current.processed.values()].map(withoutProse),
+    processed: Effect.flatMap(Ref.get(admissions), (current) =>
+      Effect.forEach(current.processed.values(), withoutProse, { concurrency: 1 }),
     ),
     workContextOf: (admission) =>
       Effect.map(
         Ref.get(admissions),
         ({ pending, processed }) =>
-          new Map([...processed, ...pending]).get(admissionKey(admission))?.event.workContext,
+          (pending.get(admissionKey(admission)) ?? processed.get(admissionKey(admission)))?.event.workContext,
       ),
     putAll: (batch) => completionGate.withPermit(putAll(batch)),
     complete: (admission, outcome) => completionGate.withPermit(settle(admission, outcome)),
@@ -333,12 +317,13 @@ export const makeControlStoreTriggerObservationStore = Effect.gen(function* () {
       ),
     );
   return {
-    admissions: sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = 0`.pipe(
-      Effect.mapError(storeError),
-      Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmission, { concurrency: 1 })),
-    ),
+    admissions:
+      sql<StoredAdmission>`SELECT payload FROM trigger_admissions WHERE processed = 0 ORDER BY rowid`.pipe(
+        Effect.mapError(storeError),
+        Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmission, { concurrency: 1 })),
+      ),
     processed: sql<StoredAdmission>`
-      SELECT ${sql.literal(admissionPayloadWithoutProse)} AS payload FROM trigger_admissions WHERE processed = 1
+      SELECT ${sql.literal(admissionPayloadWithoutProse)} AS payload FROM trigger_admissions WHERE processed = 1 ORDER BY rowid
     `.pipe(
       Effect.mapError(storeError),
       Effect.flatMap((rows) => Effect.forEach(rows, decodeStoredAdmissionWithoutProse, { concurrency: 1 })),

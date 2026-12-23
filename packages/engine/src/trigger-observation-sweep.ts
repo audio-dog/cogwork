@@ -14,7 +14,7 @@ import type { RegisteredWorkspace } from "./projector";
 import { providerPollInterval, providerSubject } from "./provider-trigger-source";
 import { WorkspaceRegistry } from "./registry-service";
 import { RequestCaller } from "./request-budget";
-import type { TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
+import { admissionKey, type TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { AssigneeGate, layer as assigneeGateLayer } from "./trigger-observation-assignees";
 import { TriggerObservationStore } from "./trigger-observation-store";
 import {
@@ -183,10 +183,14 @@ export const make = Effect.gen(function* () {
     state: string,
     sweptAt: ReadonlyMap<string, number>,
   ) {
-    const admissions = yield* Effect.all([store.admissions, store.processed], { concurrency: 1 }).pipe(
-      Effect.map((all) => all.flat()),
+    const pending = yield* store.admissions;
+    const pendingWorkContexts = new Map(
+      pending.map((admission) => [admissionKey(admission), Effect.sync(() => admission.event.workContext)]),
     );
-    const latest = admissions
+    const loadWorkContext = (admission: TriggerAdmissionWithoutProse) =>
+      pendingWorkContexts.get(admissionKey(admission)) ??
+      store.workContextOf(admission).pipe(Effect.mapError(sweepFailure));
+    const latest = [...pending, ...(yield* store.processed)]
       .filter(
         (admission) =>
           admission.subscription.workflow === subscription.workflow &&
@@ -198,13 +202,7 @@ export const make = Effect.gen(function* () {
       [...latest.values()],
       (admission) =>
         Effect.map(coordination.read(admission.event.key), (view) =>
-          workflowCandidateOf(
-            admission,
-            view,
-            state,
-            sweptAt,
-            store.workContextOf(admission).pipe(Effect.mapError(sweepFailure)),
-          ),
+          workflowCandidateOf(admission, view, state, sweptAt, loadWorkContext(admission)),
         ),
       { concurrency: 1 },
     ).pipe(Effect.map((candidates) => candidates.flat()));

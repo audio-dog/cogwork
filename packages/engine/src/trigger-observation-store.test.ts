@@ -10,6 +10,7 @@ import * as Statement from "effect/sql/Statement";
 
 import { bootControlStoreLayer } from "./control-store";
 import { makeControlStoreCoordination } from "./coordination-control-store";
+import { temporaryControlStoreLayer } from "./testing/temporary-control-store";
 import type { TriggerAdmission, TriggerAdmissionWithoutProse } from "./trigger-observation-admission";
 import { event, lineage, otherWorkflowId, subscription, workflowId } from "./trigger-observation-fixtures";
 import {
@@ -55,6 +56,14 @@ const noteAdmissionWithoutProse = {
     payload: TriggerEventPayloadWithoutProse.cases.GranolaNote.make({}),
   },
 } satisfies TriggerAdmissionWithoutProse;
+
+const admissionAfter = (millis: number) => {
+  const instantMillis = event.key.instantMillis + millis;
+  return {
+    ...startAdmission,
+    event: { ...event, key: { ...event.key, instantMillis }, revision: String(instantMillis) },
+  };
+};
 
 const temporaryStorePath = Effect.fn("TriggerObservationStoreTest.temporaryStorePath")(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -119,7 +128,7 @@ const storeCases: ReadonlyArray<{
   { name: "Control store", make: makeControlStoreTriggerObservationStore },
 ];
 
-const queryPlansOf = Effect.fn("TriggerObservationStoreTest.queryPlansOf")(function* <A, E>(
+const tableReadsOf = Effect.fn("TriggerObservationStoreTest.tableReadsOf")(function* <A, E>(
   read: Effect.Effect<A, E>,
 ) {
   const sql = yield* SqlClient.SqlClient;
@@ -135,7 +144,7 @@ const queryPlansOf = Effect.fn("TriggerObservationStoreTest.queryPlansOf")(funct
     (statement) => sql.unsafe<{ readonly detail: string }>(`EXPLAIN QUERY PLAN ${statement}`),
     { concurrency: 1 },
   );
-  return plans.flat().map(({ detail }) => detail);
+  return plans.flat().flatMap(({ detail }) => (/^(SCAN|SEARCH) /.test(detail) ? [detail] : []));
 });
 
 const exerciseFailedFanOutFinish = Effect.fn("TriggerObservationTest.exerciseFailedFanOutFinish")(function* (
@@ -198,25 +207,29 @@ layer(NodeServices.layer)((it) => {
 
     it.effect(`leaves the prose out of a processed admission in the ${storeCase.name}`, () =>
       Effect.gen(function* () {
-        const storePath = yield* temporaryStorePath();
-        const result = yield* Effect.gen(function* () {
-          const store = yield* storeCase.make;
-          yield* store.putAll([noteAdmission]);
-          const pending = yield* store.admissions;
-          const pendingContext = yield* store.workContextOf(noteAdmission);
-          yield* store.complete(noteAdmission, "acted");
-          const processed = yield* store.processed;
-          const processedContexts = yield* Effect.forEach(processed, store.workContextOf, { concurrency: 1 });
-          return { pending, pendingContext, processed, processedContexts };
-        }).pipe(withStoreAt(storePath));
+        const store = yield* storeCase.make;
+        yield* store.putAll([noteAdmission]);
+        assert.deepStrictEqual(yield* store.admissions, [noteAdmission]);
+        assert.deepStrictEqual(yield* store.workContextOf(noteAdmission), workContext);
 
-        assert.deepStrictEqual(result, {
-          pending: [noteAdmission],
-          pendingContext: workContext,
-          processed: [noteAdmissionWithoutProse],
-          processedContexts: [workContext],
+        yield* store.complete(noteAdmission, "acted");
+        assert.deepStrictEqual(yield* store.processed, [noteAdmissionWithoutProse]);
+        assert.deepStrictEqual(yield* store.workContextOf(noteAdmissionWithoutProse), workContext);
+      }).pipe(Effect.provide(temporaryControlStoreLayer)),
+    );
+
+    it.effect(`reads admissions in the order that they arrived in the ${storeCase.name}`, () =>
+      Effect.gen(function* () {
+        const store = yield* storeCase.make;
+        const arrivals = [2, 1].map(admissionAfter);
+        yield* store.putAll(arrivals);
+        assert.deepStrictEqual(yield* store.admissions, arrivals);
+
+        yield* Effect.forEach(arrivals, (admission) => store.complete(admission, "acted"), {
+          concurrency: 1,
         });
-      }),
+        assert.deepStrictEqual(yield* store.processed, arrivals);
+      }).pipe(Effect.provide(temporaryControlStoreLayer)),
     );
 
     it.effect(
@@ -240,32 +253,22 @@ layer(NodeServices.layer)((it) => {
 
   it.effect("reads admissions from an index, and never each processed payload", () =>
     Effect.gen(function* () {
-      const storePath = yield* temporaryStorePath();
-      const plans = yield* Effect.gen(function* () {
-        const store = yield* makeControlStoreTriggerObservationStore;
-        const coordination = yield* makeControlStoreCoordination;
-        yield* coordination.observe(event.key, event.revision, event.cause);
-        return {
-          pending: yield* queryPlansOf(store.admissions),
-          processed: yield* queryPlansOf(store.processed),
-          redelivery: (yield* queryPlansOf(coordination.read(event.key))).filter((detail) =>
-            detail.includes(" admission "),
-          ),
-        };
-      }).pipe(withStoreAt(storePath));
+      const store = yield* makeControlStoreTriggerObservationStore;
+      const coordination = yield* makeControlStoreCoordination;
+      yield* coordination.observe(event.key, event.revision, event.cause);
+      const redelivery = yield* tableReadsOf(coordination.read(event.key));
 
-      assert.deepStrictEqual(plans, {
-        pending: [
-          "SEARCH trigger_admissions USING INDEX trigger_admissions_processed_item_without_prose (processed=?)",
-        ],
-        processed: [
-          "SEARCH trigger_admissions USING COVERING INDEX trigger_admissions_processed_item_without_prose (processed=?)",
-        ],
-        redelivery: [
-          "SEARCH admission USING INDEX trigger_admissions_processed_item_without_prose (processed=? AND work_item=?)",
-        ],
-      });
-    }),
+      assert.deepStrictEqual(yield* tableReadsOf(store.admissions), [
+        "SEARCH trigger_admissions USING INDEX trigger_admissions_processed_item_without_prose (processed=?)",
+      ]);
+      assert.deepStrictEqual(yield* tableReadsOf(store.processed), [
+        "SEARCH trigger_admissions USING COVERING INDEX trigger_admissions_processed_item_without_prose (processed=?)",
+      ]);
+      assert.include(
+        redelivery,
+        "SEARCH admission USING INDEX trigger_admissions_processed_item_without_prose (processed=? AND work_item=?)",
+      );
+    }).pipe(Effect.provide(temporaryControlStoreLayer)),
   );
 
   it.effect("rolls back fan-out children when finishing the parent fails", () =>

@@ -41,10 +41,7 @@ import {
   workflowService,
   observationWith,
 } from "./trigger-observation-fixtures";
-import {
-  makeMemoryTriggerObservationStore,
-  type TriggerObservationStoreService,
-} from "./trigger-observation-store";
+import { makeMemoryTriggerObservationStore } from "./trigger-observation-store";
 import {
   type SourceFailure,
   type SweepCandidate,
@@ -102,6 +99,14 @@ const parkedCoordination = Effect.fn("TriggerObservationTest.parkedCoordination"
       ),
   } satisfies CoordinationService;
 });
+
+type AdmissionChange = (
+  store: Effect.Success<typeof makeMemoryTriggerObservationStore>,
+  admission: TriggerAdmission,
+) => Effect.Effect<void>;
+const leaveAdmission: AdmissionChange = () => Effect.void;
+const processAdmission: AdmissionChange = (store, admission) => store.complete(admission, "acted");
+const withdrawAdmission: AdmissionChange = (store, admission) => store.complete(admission, "withdrawn");
 
 describe("TriggerObservation", () => {
   it.effect("sweeps 60 parked idle issues across two ticks without repeating the first 50", () =>
@@ -301,13 +306,14 @@ describe("TriggerObservation", () => {
   );
 
   it.effect.each([
-    { row: "pending", settle: () => Effect.void },
+    { row: "a pending admission", beforeSweep: leaveAdmission, duringSweep: leaveAdmission },
+    { row: "a processed admission", beforeSweep: processAdmission, duringSweep: leaveAdmission },
     {
-      row: "processed",
-      settle: (store: TriggerObservationStoreService, admission: TriggerAdmission) =>
-        store.complete(admission, "acted"),
+      row: "an admission withdrawn during the sweep",
+      beforeSweep: leaveAdmission,
+      duringSweep: withdrawAdmission,
     },
-  ])("sweeps a parked pull request from its $row admission, with its Work context", ({ settle }) =>
+  ])("sweeps a parked pull request with the Work context of $row", ({ beforeSweep, duringSweep }) =>
     Effect.gen(function* () {
       const start = Date.UTC(2026, 0, 1);
       yield* TestClock.setTime(start);
@@ -333,11 +339,14 @@ describe("TriggerObservation", () => {
         lineage: { ...lineage, root: yield* Schema.decodeEffect(LineageId)(keyOf(pullRequestKey)) },
       } satisfies TriggerAdmission;
       yield* store.putAll([admission]);
-      yield* settle(store, admission);
+      yield* beforeSweep(store, admission);
       const parked = yield* parkedCoordination(start - 60 * 86_400_000);
       const observation = yield* observationWith({
         workflows: workflowService(yield* Ref.make(record(true, sweepDocument))),
-        coordination: parked,
+        coordination: {
+          ...parked,
+          read: (ref) => parked.read(ref).pipe(Effect.tap(duringSweep(store, admission))),
+        },
         sources: [clockSource],
         store,
         bus: yield* makeDaemonEventBus,
