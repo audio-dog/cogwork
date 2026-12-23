@@ -1,0 +1,339 @@
+[
+  {
+    "id": "CO-19.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with three attached images. The images show above the bubble in two columns. A click on the second image opens its preview.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-232"]
+  },
+  {
+    "id": "CO-19.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches the image `shot.png` in the composer of the built app. The tile of 64px shows the picture of the file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-286", "MA-624"]
+  },
+  {
+    "id": "CO-19.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attached the image `shot.png` in the composer and clicks its tile. A preview shows the image, with the name \"shot.png\" below it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerAttachmentStrip.tsx#L250"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-286"]
+  },
+  {
+    "id": "CO-19.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent read three images, and the timeline shows them as a strip of thumbnails. A person clicks the second thumbnail. A preview shows the second image.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["LP-216"]
+  },
+  {
+    "id": "CO-19.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attached the video `clip.mp4` in the composer and clicks its tile \"Play clip.mp4\". A preview shows the video with its player controls and the button \"Close video preview\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerAttachmentStrip.tsx#L394",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ExpandedImageDialog.tsx#L317"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-19.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached video `clip.mp4`. The person clicks the video in the bubble. A preview shows the video with its player controls.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the preview of the image `shot.png` and right-clicks the image. The person clicks \"Save image\" in the menu. The disk has a new file with the same picture.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L184"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the preview of the video `clip.mp4` and right-clicks the video. The person clicks \"Save video\" in the menu. The disk has a new file with the same content.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L184"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image from the file `docs/chart.png` of the working folder. A person right-clicks the image and clicks \"Copy full path\". The clipboard has the absolute path of the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L170"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image from the file `docs/chart.png` of the working folder. A person right-clicks the image and clicks \"Copy relative path\". The clipboard has `docs/chart.png`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L34",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L172"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has an image. A person right-clicks the image and clicks \"Copy image\". The clipboard has the picture.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/media/MediaActions.tsx#L190"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-19.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attached the image `shot.png` in the composer and opened its preview. The preview has no button \"Draw on image\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/composer.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "CO-19",
+    "cites": []
+  },
+  {
+    "id": "CO-20.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of the thread \"Fix the login\" and opens the thread \"Add the tests\". The composer of \"Add the tests\" is empty. The person opens \"Fix the login\" again, and its composer shows \"Next step\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the text \"Look at\", a file chip, a quote chip with a comment, and an attached image. A person opens a different thread and then the first thread again. The composer shows the text, the two chips with the comment, and the image.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of a thread and does not send it. The app starts again on the same Data folder, and the person opens the thread. The composer shows \"Next step\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/composerDraftStore.ts#L120"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  },
+  {
+    "id": "CO-20.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen and opens a thread. The person clicks the row of the draft in the thread list. The main view shows the home screen with \"Fix the test\" in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread list has a row for a draft with the text \"Fix the test\", and the home screen shows this draft. A person sends it. The thread list has one row for the new thread and no row for the draft.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen and presses Cmd+N (Ctrl+N on Windows and Linux). The home screen shows an empty composer, and the thread list has a row for the draft \"Fix the test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useHandleNewThread.ts#L291"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the home screen, types no text, and opens a thread. The thread list has no row for a draft.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person typed \"Fix the test\" in the composer of the home screen, opened a thread, and clicks \"Discard draft\" on the row of the draft. The row goes. The person clicks \"New thread\", and the composer of the home screen is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Fix the test\" in the composer of the home screen and opens a thread. The app starts again on the same Data folder. The thread list has the row of the draft \"Fix the test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the Project \"docs-site\" and the Permission mode \"Supervised\" on the home screen, types \"Fix the test\", and opens a thread. The person clicks the row of the draft in the thread list. The home screen shows \"docs-site\" and \"Supervised\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-219"]
+  },
+  {
+    "id": "CO-20.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of the thread \"Fix the login\" and opens a different thread. The card of \"Fix the login\" shows an icon with the name \"Unsent draft\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4205"]
+  },
+  {
+    "id": "CO-20.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of the thread \"Fix the login\" shows the icon \"Unsent draft\". A person points at the card and clicks \"Discard draft\". The icon goes, and the composer of \"Fix the login\" is empty.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4205"]
+  },
+  {
+    "id": "CO-20.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person discarded the text of the thread \"Fix the login\" with \"Discard draft\" on its card. The footer row of the sidebar shows \"Discarded,\" and \"Undo\". A person clicks \"Undo\", and the composer of \"Fix the login\" has its text again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4205"]
+  },
+  {
+    "id": "CO-20.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of the thread \"Fix the login\", and this thread stays open. The card of \"Fix the login\" does not show the icon \"Unsent draft\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": ["AS-4205"]
+  },
+  {
+    "id": "CO-20.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Next step\" in the composer of a thread and sends it. The composer is empty. The person opens a different thread and then this thread again, and the composer stays empty.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L35"
+    ],
+    "proof": "scenario",
+    "feature": "CO-20",
+    "cites": []
+  }
+]

@@ -24,6 +24,207 @@
     },
     "reads": ["https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"],
     "notHere": [],
-    "toOthers": []
+    "toOthers": [
+      {
+        "row": "MA-732",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "AQ-01"
+      },
+      {
+        "row": "MA-1206",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SK-18",
+        "feature": "MO-05"
+      },
+      {
+        "row": "SK-06",
+        "feature": "MS-04"
+      },
+      {
+        "row": "MA-1127",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-1205",
+        "feature": "MS-06"
+      },
+      {
+        "row": "CD-02",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-01",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-02",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-10",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-13",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-16",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SK-17",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-109",
+        "feature": "MS-06"
+      },
+      {
+        "row": "MA-1129",
+        "feature": "MS-06"
+      },
+      {
+        "row": "HC-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "PM-36",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-CH-14",
+        "feature": "MS-06"
+      },
+      {
+        "row": "SP-TO-154",
+        "feature": "MS-06"
+      },
+      {
+        "row": "AS-4201",
+        "feature": "MS-06"
+      },
+      {
+        "row": "AS-4203",
+        "feature": "MS-06"
+      },
+      {
+        "row": "HC-20",
+        "feature": "SH-09"
+      },
+      {
+        "row": "AS-4201",
+        "feature": "TC-13"
+      },
+      {
+        "row": "AS-4201",
+        "feature": "MO-01"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-05"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "CO-05"
+      },
+      {
+        "row": "SP-D10",
+        "feature": "CO-05"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-06"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "CO-09"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-09"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "TE-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "TE-04"
+      },
+      {
+        "row": "AS-4202",
+        "feature": "DI-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "DI-04"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-28"
+      },
+      {
+        "row": "MA-434",
+        "feature": "CO-23"
+      },
+      {
+        "row": "LP-233",
+        "feature": "CO-23"
+      },
+      {
+        "row": "MA-434",
+        "feature": "TC-05"
+      },
+      {
+        "row": "MA-621",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-624",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-444",
+        "feature": "CO-03"
+      },
+      {
+        "row": "MA-614",
+        "feature": "TL-5"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "TL-5"
+      },
+      {
+        "row": "SP-AP-181",
+        "feature": "ST-09"
+      },
+      {
+        "row": "AS-4204",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "SP-AP-152",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "SP-AP-57",
+        "feature": "DI-07a"
+      },
+      {
+        "row": "AS-4205",
+        "feature": "TH-08"
+      },
+      {
+        "row": "AS-4205",
+        "feature": "TH-11"
+      }
+    ]
   }
 ]
