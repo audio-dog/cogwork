@@ -1,0 +1,19 @@
+packages/engine/src/maintenance-request-counts.test.ts
+  s_c8d82926218d7d::t_17aa1c4aee5ed0 1-378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "abe7f3950d4babd6bd991c9b2a9df3c943bcb4b6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
