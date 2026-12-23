@@ -49,10 +49,6 @@
         "reason": "Not AU-14: the answer for a Workflow that is off is in the result of `work-items`, which IS-07 builds."
       },
       { "row": "AS-7110", "reason": "Not AU-14: the row is about the page of a Work item (AU-06)." },
-      {
-        "row": "AS-7111",
-        "reason": "Not AU-14: AS-7010 has the lower number and gives the reasons of a wait."
-      },
       { "row": "AS-5209", "reason": "Not AU-16: the notifications of a closed window are a part of NO-01." },
       {
         "row": "MA-1131",
@@ -92,7 +88,6 @@
       { "row": "SP-GE-60", "feature": "NO-01" },
       { "row": "SS-33", "feature": "US-01" },
       { "row": "SS-02", "feature": "US-01" },
-      { "row": "SS-02", "feature": "AU-05" },
       { "row": "TO-08", "feature": "AU-05" },
       { "row": "TO-A2", "feature": "AU-05" },
       { "row": "SL-27", "feature": "AU-05" },
