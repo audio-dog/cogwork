@@ -1,0 +1,355 @@
+[
+  {
+    "id": "ST-07.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person installed a collection \"Night Pack\" with the light variants \"Dawn\" and \"Noon\" and one dark variant. The group \"Light and dark theme variants\" of its card has the button \"Choose light variant, 2 options, currently Dawn\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L192"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of the collection \"Night Pack\" has the light variants \"Dawn\" and \"Noon\". A person moves the pointer to its light circle and clicks \"Use Noon for light mode\". The app shows the colors of \"Noon\" in light mode, and the theme of dark mode does not change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L257"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.74",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the card of the collection \"Night Pack\", not on a circle and not on a button. The tooltip is \"Use the first variants for light and dark\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L448"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.75",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The collection \"Night Pack\" has the light variants \"Dawn\" and \"Noon\" and the dark variant \"Midnight\". A person clicks its card, not on a circle and not on a button. \"Dawn\" is the theme of light mode, and \"Midnight\" is the theme of dark mode.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L461"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164"]
+  },
+  {
+    "id": "ST-07.76",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Export Rosewood\". The file `rosewood.json` is on the disk, and it has the name, the appearance, the colors and the CSS of \"Rosewood\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L845"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-227"]
+  },
+  {
+    "id": "ST-07.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person exported and then removed the theme \"Rosewood\". The person clicks \"Add theme\", chooses the file `rosewood.json`, and clicks \"Add theme\" in the dialog. The grid has the card \"Rosewood\" with the same colors.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-227"]
+  },
+  {
+    "id": "ST-07.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two circles of \"Cogwork\" are selected, and the custom theme \"Rosewood\" has only a light palette. A person clicks the card \"Rosewood\". The circle of \"Rosewood\" and the dark circle of \"Cogwork\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L865"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-228"]
+  },
+  {
+    "id": "ST-07.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two circles of \"Cogwork\" are selected, and the custom theme \"Dusk\" has the two palettes. A person clicks the card \"Dusk\". The two circles of \"Dusk\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L865"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-228"]
+  },
+  {
+    "id": "ST-07.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Remove Rosewood\". A dialog shows \"Remove “Rosewood”?\", the text \"You can bring it back anytime by importing its JSON file.\", and the buttons \"Cancel\" and \"Remove theme\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L963"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-165"]
+  },
+  {
+    "id": "ST-07.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Remove “Rosewood”?\" is open. A person clicks \"Cancel\". The dialog closes, and the card \"Rosewood\" is in the grid.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L1028"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-165"]
+  },
+  {
+    "id": "ST-07.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Rosewood\" is the theme of light mode and of dark mode. A person clicks \"Remove Rosewood\" and then \"Remove theme\". The card goes, the two circles of \"Cogwork\" are selected, and the app shows the colors of \"Cogwork\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L617"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-165", "SP-AP-229"]
+  },
+  {
+    "id": "ST-07.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Rosewood\" is the theme of light mode, and \"Ember\" is the theme of dark mode. A person removes \"Rosewood\". The light circle of \"Cogwork\" and the dark circle of \"Ember\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L628"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-229"]
+  },
+  {
+    "id": "ST-07.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Remove themes from Night Pack\". The dialog shows \"Remove themes from “Night Pack”?\", the text \"Select the variants you want to remove. You can restore them by importing the extension again.\", and the button \"Remove selected\", which is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L966"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-165"]
+  },
+  {
+    "id": "ST-07.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Remove themes from “Night Pack”?\" is open. A person selects one of three variants and clicks \"Remove selected (1)\". The card \"Night Pack\" stays with the two other variants.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L1036"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-165"]
+  },
+  {
+    "id": "ST-07.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Add theme\" on the page Appearance. The dialog \"Add a theme\" opens. It has the search of community themes, then the line \"or import a file\", then the area \"Theme file\" and the field \"Theme JSON\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L457"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-11", "SP-AP-162", "SP-AP-215", "SP-AP-196"]
+  },
+  {
+    "id": "ST-07.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add a theme\" is open. The area \"Theme file\" shows \"Drop Cogwork or VS Code .json files\" and the button \"Choose files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L547"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216"]
+  },
+  {
+    "id": "ST-07.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Choose files\" and chooses the file `rosewood.json`. The area \"Theme file\" shows \"rosewood.json\", the field \"Theme JSON\" has the text of the file, and the grid has no new card.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L248"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216", "SP-AP-217"]
+  },
+  {
+    "id": "ST-07.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drags a file over the area \"Theme file\". The border of the area is in the ring color.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L548"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216"]
+  },
+  {
+    "id": "ST-07.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops the files of the themes \"Rosewood\" and \"Dusk\" on the area \"Theme file\". The grid has the two cards, the dialog closes, and a toast shows \"2 themes added\" and \"Rosewood, Dusk\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L278",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L909"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216", "SP-AP-222"]
+  },
+  {
+    "id": "ST-07.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses the file of a VS Code color theme in the dialog \"Add a theme\" and clicks \"Add theme\". The grid has a card with the name of the VS Code theme.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/vscodeThemeImport.ts#L1"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-216"]
+  },
+  {
+    "id": "ST-07.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Theme JSON\" is empty. Its placeholder has `\"version\": 1`, `\"name\": \"Rosewood\"`, `\"appearance\": \"light\"` and `\"colors\": { ... }`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L140"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-217"]
+  },
+  {
+    "id": "ST-07.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes a theme file of 20,001 characters into the field \"Theme JSON\". The field shows the text in one color.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L110"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-217"]
+  },
+  {
+    "id": "ST-07.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Theme JSON\" is empty. The button \"Add theme\" of the dialog is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L567"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-218"]
+  },
+  {
+    "id": "ST-07.95",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Theme JSON\" has a theme. A person clicks \"Cancel\". The dialog closes, and the grid has no new card.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L568"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-218"]
+  },
+  {
+    "id": "ST-07.96",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes the theme \"Rosewood\", which has only light colors, into \"Theme JSON\" and clicks \"Add theme\". The dialog closes, a toast shows \"Rosewood added\" and \"It’s now your light theme.\", and the circle of \"Rosewood\" is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L934"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-222"]
+  },
+  {
+    "id": "ST-07.97",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes the theme \"Dusk\", which has only dark colors, into \"Theme JSON\" and clicks \"Add theme\". A toast shows \"Dusk added\" and \"It’s now your dark theme.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L934"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-222"]
+  },
+  {
+    "id": "ST-07.98",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes the theme \"Dawn\", which has light and dark colors, into \"Theme JSON\" and clicks \"Add theme\". A toast shows \"Dawn added\" and \"It’s now active.\", and the two circles of \"Dawn\" are selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L950"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-222", "SP-AP-166"]
+  }
+]

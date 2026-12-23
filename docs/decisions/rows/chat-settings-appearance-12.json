@@ -1,0 +1,79 @@
+[
+  {
+    "id": "ST-28.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"All projects\" is selected, and \"Response streaming\" is \"Wait for the full response\". A person clicks the reset button \"Reset Response streaming to default\", which has the tooltip \"Reset to default\". The select shows \"Show finished paragraphs\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-2", "SP-FR-110"]
+  },
+  {
+    "id": "ST-28.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" has `threads.responseStreaming`, and \"docs\" is selected on the page Threads. A person opens \"Advanced\" in the section \"Text generation\". The row \"Response streaming\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-102", "SP-TH-128", "SP-FR-134", "SP-FR-146"]
+  },
+  {
+    "id": "ST-28.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse, and \"Advanced\" of the section \"Text generation\" is open. A person clicks the select \"Response streaming\". The list does not open, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-4", "SP-FR-116", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "ST-28.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `\"live\"` for `threads.responseStreaming`. A person opens \"Advanced\" in the section \"Text generation\". The select \"Response streaming\" shows \"Show finished paragraphs\", and the row shows \"settings.jsonc \"live\" is not valid. Expected \"turn\", \"paragraph\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-5", "SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "ST-28.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Response streaming\" is \"Wait for the full response\". A person changes the file `settings.jsonc` by hand, and the file does not parse. The agent then sends one full paragraph, and its turn is open. The timeline shows no text of the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "ST-28.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Advanced\" of the section \"Text generation\" is closed. A person searches \"Response streaming\" in Settings and clicks the result, which has \"Threads › Text generation\" below it. \"Advanced\" is open, and the row \"Response streaming\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-6", "SP-TH-71"]
+  },
+  {
+    "id": "ST-28.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has a different value for \"Response streaming\" than the machine. A person selects \"All projects\" on the page Threads and opens \"Advanced\" in the section \"Text generation\". The select shows the value of the machine, and not \"Mixed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["LO-44"]
+  }
+]

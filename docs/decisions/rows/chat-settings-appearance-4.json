@@ -1,0 +1,352 @@
+[
+  {
+    "id": "ST-07.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open, and the keyboard focus is in the composer of a thread. A person presses Escape. The theme editor stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1214"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-213"]
+  },
+  {
+    "id": "ST-07.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Ocean\" is the theme, and a person changed \"Background\" in the theme editor. The person clicks \"Close the theme editor\". The app shows the colors of \"Ocean\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L496"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-200"]
+  },
+  {
+    "id": "ST-07.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Ocean\" is the theme, and a person changed \"Background\" in the theme editor. The person clicks \"Cancel\". The panel closes, the app shows the colors of \"Ocean\", and the page Appearance has no new card.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1344"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210", "SP-AP-200"]
+  },
+  {
+    "id": "ST-07.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open. A person clicks the fold \"Custom CSS\". The text \"Saved with this theme and included when you export it. Rules that load remote files are ignored.\" and the text area \"Custom CSS\" show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1320"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209", "AS-3305"]
+  },
+  {
+    "id": "ST-07.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fold \"Custom CSS\" is open. A person types a rule that gives the chat header a red background. The chat header of an open thread is red.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L485"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209", "SP-AP-200"]
+  },
+  {
+    "id": "ST-07.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area \"Custom CSS\" is empty. A person types a line of 6 characters, presses Enter, and types 2 characters. The foot of the text area shows \"CSS\" and \"Ln 2, Col 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L18"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus goes into the text area \"Custom CSS\". The hint is \"Tab indents. Shift+Tab unindents. Press Escape, then Tab to leave.\", and Tab puts spaces before the text of the line.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L42"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the text area \"Custom CSS\". A person presses Shift+Tab in a line that starts with two spaces. The line starts with no space.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L49"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is in the text area \"Custom CSS\". A person presses Escape and then Tab. The hint is \"Tab moves to the next control.\", the focus leaves the text area, and the theme editor stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L36"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209", "SP-AP-213"]
+  },
+  {
+    "id": "ST-07.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area \"Custom CSS\" is empty. The button \"Clear CSS\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L118"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The text area \"Custom CSS\" has a rule. A person clicks \"Clear CSS\". The text area is empty, and the rule has no effect on the app.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeCssEditor.tsx#L119"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" has CSS. A person clicks \"Edit Rosewood\". The fold \"Custom CSS\" is open, and the text area has the CSS.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L429"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `@import url(\"https://example.com/a.css\");` and a rule that gives the chat header a red background into \"Custom CSS\". The chat header is red, and the app sends no request to `example.com`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/themeCss.ts#L1"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-209"]
+  },
+  {
+    "id": "ST-07.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open, and the field \"Theme name\" is empty. The button \"Create theme\" at the foot of the panel is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1347"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210"]
+  },
+  {
+    "id": "ST-07.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"Rosewood\" as the name and clicks \"Create theme\" at the foot of the panel. The panel closes, the grid has the card \"Rosewood\" after the six cards, and the app shows the colors of \"Rosewood\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorHost.tsx#L61"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210", "SP-AP-212", "SP-AP-164"]
+  },
+  {
+    "id": "ST-07.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person creates the theme \"Rosewood\" and starts the app again. The page Appearance has the card \"Rosewood\", and the Data folder has the file `themes/rosewood.json`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-214", "AS-3303"]
+  },
+  {
+    "id": "ST-07.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" is active. A person clicks \"Edit Rosewood\", changes \"Background\", and clicks \"Save changes\". The panel closes, and the app has the new background color.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorHost.tsx#L51"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210", "SP-AP-212"]
+  },
+  {
+    "id": "ST-07.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" is not active. A person clicks \"Edit Rosewood\", changes \"Background\", and clicks \"Save changes\". The app shows the colors of the active theme.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorHost.tsx#L51"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-212"]
+  },
+  {
+    "id": "ST-07.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" has only a light palette. A person opens \"Create theme\", types \"Rosewood\", and clicks \"Add dark palette\" at the foot of the panel. The grid has one card \"Rosewood\", with a light circle and a dark circle.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1354"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210", "SP-AP-202"]
+  },
+  {
+    "id": "ST-07.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Dusk\" has only a dark palette. A person opens \"Create theme\", types \"Dusk\", and clicks \"Add light palette\" at the foot of the panel. The grid has one card \"Dusk\", with a light circle and a dark circle.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1354"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210", "SP-AP-202"]
+  },
+  {
+    "id": "ST-07.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Dawn\" has only a light palette, and the custom theme \"Dusk\" has only a dark palette. A person edits \"Dawn\", types \"Dusk\" as its name, and clicks \"Merge into “Dusk”\". The grid has the card \"Dusk\" with two circles, and no card \"Dawn\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L830"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-210"]
+  },
+  {
+    "id": "ST-07.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" has a light palette and a dark palette. A person opens \"Create theme\", types \"Rosewood\", and clicks the primary button. The panel shows \"“Rosewood” already has light and dark palettes. Pick another name.\" below the name.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L883"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-211"]
+  },
+  {
+    "id": "ST-07.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" has only a light palette and has CSS. A person opens \"Create theme\", types \"Rosewood\", types a different CSS, and clicks \"Add dark palette\". The panel shows \"“Rosewood” has different custom CSS. Use the same CSS or pick another name.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L803"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-211"]
+  },
+  {
+    "id": "ST-07.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The panel shows an error below the name. A person changes the name. The error goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L960"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-211"]
+  },
+  {
+    "id": "ST-07.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page Appearance has the custom theme \"Rosewood\". Its card has four buttons, \"Duplicate Rosewood\", \"Edit Rosewood\", \"Export Rosewood\" and \"Remove Rosewood\", with the tooltips \"Duplicate theme\", \"Edit theme\", \"Export theme file\" and \"Remove theme\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L353"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-226", "SP-AP-164"]
+  },
+  {
+    "id": "ST-07.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance. The card \"Cogwork\" and the card \"Ocean\" have one button each, \"Duplicate Cogwork\" and \"Duplicate Ocean\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L775"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-226", "SP-AP-194", "SP-AP-12"]
+  },
+  {
+    "id": "ST-07.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person installed a collection \"Night Pack\" with two light variants and one dark variant. The grid has one card \"Night Pack\". Its last button is \"Remove themes from Night Pack\", with the tooltip \"Remove themes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L461"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-164", "SP-AP-226"]
+  }
+]

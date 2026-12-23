@@ -1,0 +1,409 @@
+[
+  {
+    "id": "ST-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance of Settings on a new Data folder. Below the heading \"Color scheme\", the group \"Appearance mode\" has the tiles \"System\", \"Light\" and \"Dark\", in this order, and \"System\" is selected.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-2", "SP-AP-3", "SP-AP-4", "SP-AP-5", "SP-AP-6", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app shows light colors, and the tile \"System\" is selected. A person clicks the tile \"Dark\". The full app shows dark colors at once, and only the tile \"Dark\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-6", "SP-AP-7", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system has dark colors, and the tile \"System\" is selected. A person clicks the tile \"Light\". The full app shows light colors, and only the tile \"Light\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-5", "SP-AP-7", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system has dark colors. A person opens the app on a new Data folder. The app shows dark colors.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-4", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tile \"System\" is selected, and the app shows light colors. The system changes from light to dark while the app runs. The app shows dark colors.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-160"]
+  },
+  {
+    "id": "ST-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the tile \"Dark\" and starts the app again. The app shows dark colors, and the tile \"Dark\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-160", "SP-Q106"]
+  },
+  {
+    "id": "ST-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the tile \"Dark\". The file `settings.jsonc` of the Data folder has the color scheme `dark`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-Q106", "SET-23", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the keyboard focus to the tile \"Light\". An outline shows inside the tile.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-7"]
+  },
+  {
+    "id": "ST-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance. The accessible names of the three tiles are \"Follow the system appearance\", \"Use light mode\" and \"Use dark mode\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-4", "SP-AP-5", "SP-AP-6"]
+  },
+  {
+    "id": "ST-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. Below the heading \"Themes\", the grid has six cards, in this order: \"Cogwork\", \"T3 Chat\", \"Grove\", \"Ocean\", \"Ember\", \"Iris\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-9", "SP-AP-12", "SP-AP-184", "SP-Q101", "LO-2"]
+  },
+  {
+    "id": "ST-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The light circle of the card \"Cogwork\" has a badge with a sun, its dark circle has a badge with a moon, and no circle of a different card has a badge.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-12", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two circles of \"Cogwork\" are selected. A person clicks the card \"Ocean\", not on a circle and not on a button. The two circles of \"Ocean\" are selected, and the circles of \"Cogwork\" are not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-14", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app shows light colors. A person clicks the card \"Ocean\". The full app shows the light colors of \"Ocean\" at once.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-14", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two circles of \"Cogwork\" are selected. A person clicks the light circle of \"Grove\". The light circle of \"Grove\" is selected, the light circle of \"Cogwork\" is not, and the dark circle of \"Cogwork\" stays selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-16", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two circles of \"Cogwork\" are selected. A person clicks the dark circle of \"Ember\". The dark circle of \"Ember\" is selected, and the light circle of \"Cogwork\" stays selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-17", "SP-AP-19"]
+  },
+  {
+    "id": "ST-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Grove\" is the theme of light mode, and \"Ember\" is the theme of dark mode. A person clicks the tile \"Light\" and then the tile \"Dark\". The app shows the light colors of \"Grove\", and then the dark colors of \"Ember\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-16", "SP-AP-17", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Grove\" is the theme of light mode, and \"Ember\" is the theme of dark mode. A person starts the app again. The light circle of \"Grove\" and the dark circle of \"Ember\" are selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-160", "SP-Q106"]
+  },
+  {
+    "id": "ST-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the card \"Ocean\". The drawing of the tile \"Light\" has the light colors of \"Ocean\", and the drawing of the tile \"Dark\" has its dark colors.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-8", "SP-AP-14"]
+  },
+  {
+    "id": "ST-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. In the circles of the card \"Cogwork\" and in the drawings of the tiles, the action color is the primary color of the app, near-black in light mode and near-white in dark mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-8", "SP-AP-20", "AS-3314"]
+  },
+  {
+    "id": "ST-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the card \"Ocean\", not on a circle and not on a button. The tooltip \"Use for both light and dark\" shows above the card.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-15"]
+  },
+  {
+    "id": "ST-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the light circle of \"Ocean\". The only tooltip that shows is \"Use for light mode only\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-18", "SP-AP-168"]
+  },
+  {
+    "id": "ST-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the dark circle of \"Ocean\". The only tooltip that shows is \"Use for dark mode only\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-18", "SP-AP-168"]
+  },
+  {
+    "id": "ST-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button \"Duplicate Ocean\" of the card \"Ocean\". The only tooltip that shows is \"Duplicate theme\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-168"]
+  },
+  {
+    "id": "ST-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the keyboard focus to the light circle of \"Ocean\". The tooltip \"Use for light mode only\" shows above the circle.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-18"]
+  },
+  {
+    "id": "ST-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the keyboard focus to the name \"Ocean\" of the card and presses Enter. The two circles of \"Ocean\" are selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-21", "SP-AP-14"]
+  },
+  {
+    "id": "ST-06.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme \"Ocean\" is not selected. The accessible name of its name button is \"Use Ocean theme\", and those of its circles are \"Use Ocean light mode\" and \"Use Ocean dark mode\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-21", "SP-AP-16", "SP-AP-17"]
+  },
+  {
+    "id": "ST-06.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Ocean\" is the theme of light mode and of dark mode. The accessible name of its name button is \"Use Ocean theme, currently active\", and that of its light circle is \"Use Ocean for light mode, currently active\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-AP-167"]
+  },
+  {
+    "id": "ST-06.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, the focus is not in a terminal, and the color scheme is \"System\". A person presses `Mod+Alt+Shift+A` two times. The app shows light colors, and then dark colors.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L73"
+    ],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-71"]
+  },
+  {
+    "id": "ST-06.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the color scheme is \"Dark\". A person presses `Mod+Alt+Shift+A`. The color scheme is \"System\", and a toast shows \"Appearance: System\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/shortcuts/commandPaletteCommands.ts#L87"
+    ],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-71"]
+  },
+  {
+    "id": "ST-06.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of a thread. A person presses `Mod+Alt+Shift+A`. The colors of the app do not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-71"]
+  },
+  {
+    "id": "ST-06.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the focus is not in a terminal. A person presses `Mod+Alt+A`. The command palette opens with the list \"Change theme\", which has the six themes of the page Appearance.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThemeItems.tsx#L72"
+    ],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-72"]
+  },
+  {
+    "id": "ST-06.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list \"Change theme\" of the command palette is open. A person selects \"Ocean\". The app shows the colors of \"Ocean\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThemeItems.tsx#L115"
+    ],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-72", "SP-AP-160"]
+  },
+  {
+    "id": "ST-06.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is in the terminal of a thread. A person presses `Mod+Alt+A`. The command palette does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["KB-72"]
+  },
+  {
+    "id": "ST-06.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads of Settings. A person opens the page Appearance. The page starts with the heading \"Appearance\", and it has no text \"Applying settings for\" and no Project picker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-Q106", "SP-Q4", "SP-AP-195", "SP-FR-69"]
+  },
+  {
+    "id": "ST-06.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads of Settings. A person opens the page Appearance and clicks the card \"Ocean\". The file `settings.jsonc` at the root of the Data folder has the theme, and the Settings file of the Project does not.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["SP-Q106", "SP-FR-69"]
+  },
+  {
+    "id": "ST-06.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The color scheme is \"Dark\". A person clicks the reset button \"Reset Color scheme to default\", which has the tooltip \"Reset to default\". The tile \"System\" is selected, and the file `settings.jsonc` has no color scheme.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-06",
+    "cites": ["AS-3301", "SP-AP-236", "SP-FR-110"]
+  }
+]

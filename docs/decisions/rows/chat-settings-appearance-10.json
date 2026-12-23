@@ -1,0 +1,386 @@
+[
+  {
+    "id": "ST-11.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The panels of the drawing \"Replay panel animation preview\" are closed. A person clicks the button again. The drawing shows the sidebar, the right panel and the composer strip.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-60"]
+  },
+  {
+    "id": "ST-11.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses the pointer on the thumb of \"Panel animation duration\", moves it to 200 ms, and does not release it. The value box shows \"200 ms\", and the file `settings.jsonc` has no panel animation time. The person releases the pointer, and the file has 200.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-170", "SP-AP-61", "AS-3306"]
+  },
+  {
+    "id": "ST-11.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system asks for less motion, and \"Panel animations\" is 400 ms. A person clicks \"Toggle right panel\". The right panel is open at its full width at once.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/panelAnimations.ts#L38"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-234", "SP-AP-169", "AS-3313"]
+  },
+  {
+    "id": "ST-11.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Advanced\" of the section \"Interface\" on a new Data folder. The switch \"Keep composer context visible in active threads\" is off, and the row \"Composer context\" has the description \"Keep branch and worktree controls below the composer after a thread starts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-63", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Composer context\" is off. A person sends the first message of a new thread. The branch control and the worktree control below the composer go.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-63", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Composer context\" is on. A person sends the first message of a new thread. The branch control and the worktree control stay below the composer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L27"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-63", "SP-AP-169"]
+  },
+  {
+    "id": "ST-11.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Render math\" is on. A person clicks the button \"Reset Render math to default\". The switch is off, and the file `settings.jsonc` has no `interface.mathRendering`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-195", "SP-FR-110"]
+  },
+  {
+    "id": "ST-11.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Composer context\" on and off again. The row shows its reset button, and the row \"Panel animations\", which nobody changed, shows none.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-195", "SP-FR-110", "SP-FR-112"]
+  },
+  {
+    "id": "ST-11.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `500` for `interface.panelAnimationDurationMs`. A person opens \"Advanced\" of the section \"Interface\". The value box shows \"0 ms\", and the row shows \"settings.jsonc 500 is not valid. Expected a number from 0 to 400. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-170", "SP-FR-132", "SP-FR-146", "AS-3306"]
+  },
+  {
+    "id": "ST-11.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `null` for `interface.panelAnimationDurationMs`. A person opens \"Advanced\" of the section \"Interface\". The row shows \"settings.jsonc null is not valid. Expected a number from 0 to 400. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-170", "AS-3306"]
+  },
+  {
+    "id": "ST-11.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `110` for `interface.panelAnimationDurationMs`. A person opens \"Advanced\" of the section \"Interface\". The value box shows \"110 ms\", and the row shows no warning text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L176"
+    ],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-170"]
+  },
+  {
+    "id": "ST-11.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person clicks the button \"11 of 14 on\" of the row \"Thread details\". The menu does not open, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-182", "SP-FR-116", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "ST-11.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has a text in place of the thread details items. A person opens the page Appearance. The button shows \"11 of 14 on\", and the row \"Thread details\" shows a warning text that starts with \"settings.jsonc\" and ends with \"The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-182", "SP-AP-236", "SP-FR-146"]
+  },
+  {
+    "id": "ST-11.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"scripts\" in Settings. The results have \"Thread details\", with \"Appearance › Interface\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-11",
+    "cites": ["SP-AP-34"]
+  },
+  {
+    "id": "ST-12.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Chat of Settings on a new Data folder. The section \"Subagents and side chats\" has one row, \"Open subagents and side chats in\", and its select shows \"Side panel\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-9", "SP-CH-10", "SP-CH-18"]
+  },
+  {
+    "id": "ST-12.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select \"Open subagents and side chats in\". The list has \"Side panel\" and \"Main view\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-10"]
+  },
+  {
+    "id": "ST-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Open subagents and side chats in\" has the value \"Side panel\". Its description is \"Where a click opens a subagent or a side chat. ⌘-click or middle-click opens it in the main view instead.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-11", "SP-CH-18", "SP-CH-22"]
+  },
+  {
+    "id": "ST-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Main view\" in the row \"Open subagents and side chats in\". The description is at once \"Where a click opens a subagent or a side chat. ⌘-click or middle-click opens it in the side panel instead.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-11", "SP-FR-94", "SP-CH-22"]
+  },
+  {
+    "id": "ST-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Main view\" in the row \"Open subagents and side chats in\", opens a thread with a Subagent, and clicks the Subagent in the section \"Lineage\" of the details card. The main view shows the thread of the Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md#L28"
+    ],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-14", "SP-CH-10"]
+  },
+  {
+    "id": "ST-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Main view\" in the row \"Open subagents and side chats in\" and starts the app again. The select shows \"Main view\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-14", "SP-CH-10"]
+  },
+  {
+    "id": "ST-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Project is selected on the page Threads of Settings. A person opens the page Chat. The page starts with the heading \"Chat\", and it has no text \"Applying settings for\" and no Project picker.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-20", "SP-Q4", "SP-FR-69"]
+  },
+  {
+    "id": "ST-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Chat of Settings. The page has no section \"Screen reader\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-19"]
+  },
+  {
+    "id": "ST-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Chat of Settings and clicks \"Advanced\", the last line of the section \"Composer\". The row \"Show skills in slash menu\" shows below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-4"]
+  },
+  {
+    "id": "ST-12.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The value of \"Open subagents and side chats in\" is \"Main view\". A person clicks the reset button \"Reset Open subagents and side chats in to default\". The select shows \"Side panel\", and the reset button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-20", "SP-FR-110"]
+  },
+  {
+    "id": "ST-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Main view\" and then \"Side panel\" in the row \"Open subagents and side chats in\". The row shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-20", "SP-FR-110", "SP-GE-45"]
+  },
+  {
+    "id": "ST-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person clicks the select \"Open subagents and side chats in\". The list does not open, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-116", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "ST-12.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `\"window\"` for `sideThreads.openTarget`. A person opens the page Chat. The select shows \"Side panel\", and the row shows \"settings.jsonc \"window\" is not valid. Expected \"panel\", \"main\". The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-FR-132", "SP-FR-146"]
+  },
+  {
+    "id": "ST-12.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"middle click\" in Settings. The result \"Open subagents and side chats in\" has \"Chat › Subagents and side chats\" below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-12",
+    "cites": ["SP-CH-10"]
+  },
+  {
+    "id": "ST-26.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. In the section \"Interface\", the row \"Contrast\" has the description \"Adjust the contrast of colors and borders across the interface.\", and its value box shows \"100%\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-25", "SP-AP-26", "SP-AP-28"]
+  },
+  {
+    "id": "ST-26.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slider \"Contrast\" is at 100 and has the focus. A person presses Arrow Right. The value box shows \"105%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-27", "SP-AP-28", "SP-D13", "SP-AP-188"]
+  },
+  {
+    "id": "ST-26.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slider \"Contrast\" has the focus. A person presses Home and then End. The value box shows \"50%\", and then \"200%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-27", "SP-AP-28"]
+  },
+  {
+    "id": "ST-26.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses the pointer on the thumb of \"Contrast\", moves it to 200, and does not release it. The borders of the app have a stronger color than at 100%.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-169", "SP-AP-27"]
+  },
+  {
+    "id": "ST-26.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses the pointer on the thumb of \"Contrast\", moves it to 150, and does not release it. The value box shows \"150%\", and the file `settings.jsonc` has no `interface.contrast`. The person releases the pointer, and the file has 150.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-170", "SP-AP-27", "AS-3306"]
+  },
+  {
+    "id": "ST-26.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The row \"Glass opacity\" has the description \"Higher values make menus, dialogs, and the composer more solid.\", and its value box shows \"80%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-29", "SP-AP-31"]
+  }
+]

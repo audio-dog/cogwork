@@ -1,0 +1,397 @@
+[
+  {
+    "id": "ST-26.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The slider \"Glass opacity\" is at 80 and has the focus. A person presses Arrow Left, then Home, then End. The value box shows \"75%\", then \"40%\", then \"100%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-30", "SP-AP-31", "SP-D13", "SP-AP-188"]
+  },
+  {
+    "id": "ST-26.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sets \"Glass opacity\" to 100% and opens a menu above a thread. The menu shows nothing of the messages behind it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-169", "SP-AP-30"]
+  },
+  {
+    "id": "ST-26.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sets \"Glass opacity\" to 40%. The composer, a menu and a dialog are more transparent than at 80%.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-169", "SP-AP-30"]
+  },
+  {
+    "id": "ST-26.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses the pointer on the thumb of \"Glass opacity\", moves it to 60, and does not release it. The composer is more transparent, and the file `settings.jsonc` has no `interface.glassOpacity`. The person releases the pointer, and the file has 60.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-170", "SP-AP-30", "AS-3306"]
+  },
+  {
+    "id": "ST-26.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The row \"HTML preview width\" has the description \"Let HTML previews in a chat grow wider than its messages, which stay centered.\", and its select shows \"Match chat\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33"]
+  },
+  {
+    "id": "ST-26.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select \"HTML preview width\". The list has \"Match chat (default)\", \"Wide\" and \"Full\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33"]
+  },
+  {
+    "id": "ST-26.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1,800 px wide, and a reply has an HTML preview. A person selects \"Full\" in \"HTML preview width\". The HTML preview is as wide as the chat column, and the messages keep their width and stay in the center.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "ST-26.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"HTML preview width\" is \"Match chat\", and a reply has an HTML preview. The HTML preview is not wider than the messages.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "ST-26.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1,800 px wide, and a reply has an HTML preview. A person selects \"Wide\" in \"HTML preview width\". The HTML preview is wider than the messages, and it is not as wide as with \"Full\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33", "SP-AP-169"]
+  },
+  {
+    "id": "ST-26.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens \"Advanced\" of the section \"Typography\" on a new Data folder. The row \"Font smoothing\" has the description \"Use thinner grayscale text smoothing instead of the macOS default.\", and its switch is on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-155"]
+  },
+  {
+    "id": "ST-26.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns \"Font smoothing\" off. The text of the window has the smoothing of macOS, and not the grayscale smoothing.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/appearanceFonts.ts#L110"
+    ],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-155", "SP-AP-180"]
+  },
+  {
+    "id": "ST-26.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance and each \"Advanced\" of the page. No row has the title \"Environment identification\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-193"]
+  },
+  {
+    "id": "ST-26.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Contrast\" is 150%. A person clicks the button \"Reset Contrast to default\", which has the tooltip \"Reset to default\". The value box shows \"100%\", and the file `settings.jsonc` has no `interface.contrast`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-195", "SP-FR-110"]
+  },
+  {
+    "id": "ST-26.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `100` for `interface.contrast`. A person opens the page Appearance. The row \"Contrast\" shows its reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-GE-45", "SP-AP-195", "SP-FR-110"]
+  },
+  {
+    "id": "ST-26.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Appearance on a new Data folder. The rows \"Contrast\", \"Glass opacity\" and \"HTML preview width\" show no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-112"]
+  },
+  {
+    "id": "ST-26.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `300` for `interface.contrast`. A person opens the page Appearance. The value box shows \"100%\", and the row shows \"settings.jsonc 300 is not valid. Expected a number from 50 to 200. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-170", "SP-FR-132", "SP-FR-146", "AS-3306"]
+  },
+  {
+    "id": "ST-26.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `null` for `interface.glassOpacity`. A person opens the page Appearance. The value box shows \"80%\", and the row shows \"settings.jsonc null is not valid. Expected a number from 40 to 100. The value is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-170", "AS-3306"]
+  },
+  {
+    "id": "ST-26.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` has `103` for `interface.contrast`. A person opens the page Appearance. The value box shows \"103%\", and the row shows no warning text.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/contracts/src/settings.ts#L169"
+    ],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-170"]
+  },
+  {
+    "id": "ST-26.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse. A person moves the keyboard focus to the slider \"Contrast\" and presses Arrow Right. The value box shows the value of before, and a tooltip shows \"settings.jsonc does not parse. Repair the file to change this setting.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-116", "SP-FR-117", "SP-FR-172"]
+  },
+  {
+    "id": "ST-26.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Glass opacity\" is 40%. A person changes the file `settings.jsonc` by hand, and the file does not parse. The composer has the same transparency as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-FR-251"]
+  },
+  {
+    "id": "ST-26.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"transparency\" in Settings. The results have \"Glass opacity\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-29"]
+  },
+  {
+    "id": "ST-26.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"artifact\" in Settings. The results have \"HTML preview width\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-33"]
+  },
+  {
+    "id": "ST-26.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person searches \"anti aliasing\" in Settings and clicks the result \"Font smoothing\". \"Advanced\" of the section \"Typography\" is open, and the row \"Font smoothing\" has the focus.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-155"]
+  },
+  {
+    "id": "ST-26.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sets \"Contrast\" to 150% and starts the app again. The value box shows \"150%\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-26",
+    "cites": ["SP-AP-169", "SP-AP-26"]
+  },
+  {
+    "id": "ST-28.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings on a new Data folder and clicks \"Advanced\" in the section \"Text generation\". The row \"Response streaming\" shows \"Show finished paragraphs\" and the description \"Each paragraph or code block appears as soon as it is complete.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-77", "SP-TH-72", "SP-TH-70"]
+  },
+  {
+    "id": "ST-28.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the select \"Response streaming\". The list has \"Wait for the full response\" and \"Show finished paragraphs\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-77"]
+  },
+  {
+    "id": "ST-28.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Wait for the full response\" in the row \"Response streaming\". The description is at once \"Text appears once the agent finishes its turn.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-FR-94"]
+  },
+  {
+    "id": "ST-28.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting was changed. The agent sent one full paragraph and the first half of a second paragraph, and its turn is open. The timeline shows the first paragraph and not the second.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-90", "LP-235"]
+  },
+  {
+    "id": "ST-28.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting was changed. The agent sent the first two lines of a code block with no end, and its turn is open. The timeline does not show the code block.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-90"]
+  },
+  {
+    "id": "ST-28.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting was changed. The agent sent the first two lines of a code block, and then the end of the code block. The timeline shows the full code block while the turn is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-90", "LP-235"]
+  },
+  {
+    "id": "ST-28.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Response streaming\" is \"Wait for the full response\". The agent sent two full paragraphs, and its turn is open. The timeline shows no text of the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-90"]
+  },
+  {
+    "id": "ST-28.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Response streaming\" is \"Wait for the full response\", and the agent sent two full paragraphs. The turn ends. The timeline shows the two paragraphs.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-76", "SP-TH-90"]
+  },
+  {
+    "id": "ST-28.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No setting was changed, and the timeline shows the first paragraph of a reply whose turn is open. The daemon stops and starts again. The timeline shows the same paragraph one time.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SS-53"]
+  },
+  {
+    "id": "ST-28.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Response streaming\" is \"Wait for the full response\" for the Project \"docs\", and it was not changed for the machine. The agent of a thread of \"docs\" and the agent of a thread of a different Project each sent one full paragraph, and the two turns are open. Only the timeline of the second thread shows the paragraph.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/settings.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-FR-111", "SP-TH-90"]
+  },
+  {
+    "id": "ST-28.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" is selected on the page Threads and has its own value for \"Response streaming\". A person clicks the reset button of the row, which has the tooltip \"Reset to inherited value\". The row shows the value of the machine.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-28",
+    "cites": ["SP-TH-2", "SP-FR-111"]
+  }
+]
