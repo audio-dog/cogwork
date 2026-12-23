@@ -118,13 +118,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends the first message of a thread with a new worktree, and the setup command of the worktree did not end. The last row of the timeline shows \"Setting up worktree…\" with a shimmer, and it does not show \"Working for\".",
+    "words": "The setup action of a Project has \"Wait for it to finish before the agent starts\" on. A person sends the first message of a thread with a new worktree, and the setup action did not end. The last row of the timeline shows \"Setting up worktree…\" with a shimmer, and it does not show \"Working for\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L346-L363"
     ],
     "proof": "scenario",
     "feature": "TC-15",
-    "cites": ["LP-208"]
+    "cites": ["LP-208", "SP-PR-106"]
   },
   {
     "id": "TC-15.9",
@@ -142,7 +142,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Tool calls in chat\" is \"Zen\", and the agent works and has no text of a reply. The first line of the working row shows \"Thinking\", and \"Working for\" and a time are below it.",
+    "words": "\"Tool calls in chat\" is \"Zen\", and the agent works and has no text of a reply and no reasoning text. The first line of the working row shows \"Thinking\", and \"Working for\" and a time are below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-15",
