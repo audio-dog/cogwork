@@ -1,0 +1,23 @@
+docs/decisions/areas/chat-composer-input-mentions.json
+  s_c8d82926218d7d::t_120f9de3b6ddb6 7,18-25
+docs/decisions/rows/chat-composer-input-mentions-assumptions-1.json
+  s_c8d82926218d7d::t_a1f9e638cf7f98 68-69,73
+docs/spec/chat/composer-input-mentions.md
+  s_c8d82926218d7d::t_7cf1ebf8d76bff 70-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "74f6f214eb7f43b93551fa920cae70e48fb2a198",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
