@@ -151,7 +151,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-62", "SP-PR-119"]
+    "cites": ["SP-PR-62", "SP-PR-119", "SP-PR-75"]
   },
   {
     "id": "PJ-08.58",

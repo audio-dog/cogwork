@@ -276,5 +276,38 @@
     "proof": "scenario",
     "feature": "PJ-09",
     "cites": ["SP-PR-88", "SP-FR-144"]
+  },
+  {
+    "id": "PJ-05.73",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"cogwork\" sets the ignore of \"vendor/sdk\" to `true`. A person selects \"cogwork\" on the page Projects of Settings. The section \"Repositories\" has the row \"sdk\", and no row with the badge \"Prototype option\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-05",
+    "cites": ["SP-PR-135"]
+  },
+  {
+    "id": "PJ-08.128",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the action \"Lint\" with \"All projects\" selected on the page Projects of Settings. The app starts again. The section \"Actions\" shows \"Lint\" with its command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-08",
+    "cites": ["SP-PR-256", "SP-PR-207"]
+  },
+  {
+    "id": "PJ-09.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file offers the actions \"Install\", \"test\", \"Storybook\" and \"Clean\", and the person has only the action \"Test\". A person selects the Project on the page Projects of Settings and clicks \"Import scripts\". The menu has the items \"Install\", \"Storybook\" and \"Clean\", and no item \"test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PJ-09",
+    "cites": ["SP-PR-85", "SP-PR-78"]
   }
 ]
