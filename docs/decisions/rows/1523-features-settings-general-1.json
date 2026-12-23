@@ -60,8 +60,35 @@
     "proof": "scenario",
     "answer": "In",
     "does": "One Update button in the sidebar updates providers, servers, and the desktop app. A Stable or Nightly track. Release notes. Changed: I found no tray icon. `desk/` has no `Tray` use (S, search). Updates are in the menu and the sidebar only.",
-    "files": ["docs/user/updating.md", "apps/web/src/components/sidebar/UpdateEverythingDialog.tsx"],
-    "bears": ["SP-HA-45", "SP-HA-69", "SP-HA-212", "SP-HA-213", "SP-HA-13", "SP-HA-301"]
+    "files": [
+      "docs/user/updating.md",
+      "apps/web/src/components/ProviderUpdatesAction.tsx",
+      "apps/web/src/components/ProviderUpdateLaunchNotification.logic.ts",
+      "apps/web/src/components/settings/ProviderInstanceCard.tsx",
+      "apps/web/src/components/sidebar/SidebarChrome.tsx",
+      "apps/web/src/components/sidebar/SidebarUpdatePill.tsx",
+      "apps/web/src/components/sidebar/SidebarProviderUpdatePill.tsx",
+      "apps/web/src/components/sidebar/useUpdateEverything.ts",
+      "apps/web/src/components/sidebar/UpdateEverythingDialog.tsx",
+      "apps/server/src/provider/providerMaintenanceRunner.ts",
+      "packages/provider-core/src/server/maintenanceResolver.ts"
+    ],
+    "bears": [
+      "SP-HA-45",
+      "SP-HA-69",
+      "SP-HA-212",
+      "SP-HA-213",
+      "SP-HA-13",
+      "SP-HA-301",
+      "SP-HA-221",
+      "SP-HA-224",
+      "SP-HA-225",
+      "SP-HA-226",
+      "SP-HA-228",
+      "SP-HA-314",
+      "AS-2331",
+      "AS-3401"
+    ]
   },
   {
     "id": "ST-26",

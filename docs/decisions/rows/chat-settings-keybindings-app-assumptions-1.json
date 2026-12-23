@@ -1,0 +1,192 @@
+[
+  {
+    "id": "AS-3401",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "ST-14a is the update button for the Harness CLIs, and in t3code that button is in the footer of the sidebar. LP-9 gives the footer three buttons and no update button, and SP-HA-13 puts \"Update all\" on the page Harnesses. The spec assumes both places. While a Harness CLI has an update, the footer shows a fourth icon button, \"Update\", at its right end. Its tooltip is \"Update\" and the labels of the Harnesses, for example \"Update Codex, Claude\". A click does what \"Update all\" does, with no dialog. With no update, the footer is the footer of LP-9. The other choice: the page Harnesses is the only place, and the sidebar has no such button.",
+    "reason": "The inventory names the button in the sidebar as the main thing of ST-14. LP-9 shows a state with no update. The dialog of t3code tells which machines restart, and an update of a CLI restarts nothing. The tooltip follows SP-HA-14.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3402",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "ST-24 is In, and its text has the menu item \"Check for Updates\". ST-14b, the update of the desktop app, is Later. The spec assumes that the menu bar has no item \"Check for Updates...\". This item is the only item of the menu \"Help\" of t3code, so the menu bar has no menu \"Help\". The other choice: a menu \"Help\" with an item that opens the page of the releases in the browser.",
+    "reason": "SP-AB-29 takes the update button away from the page About for the same reason.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3403",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SET-11 says that the desktop menu reads the list of App commands, and SP-FR-229 asks for an App command with a keybinding that opens Settings. No item of the menu of t3code is in the list of App commands (KB-1 to KB-89). The spec assumes one more App command: `settings.open`, with the label \"Settings: Open\", the default key `Mod+,` and no condition. The item \"Settings...\" of the menu runs it and shows its key. When the person takes the key away, the item shows no key. The other items of the menu keep the fixed keys of t3code, and a person cannot change them. The other choice: each item of the menu is an App command, with a row on the page Keybindings.",
+    "reason": "SP-KB-Q5 and SP-KB-230 give a rule for the key of a menu item, and the rule needs an item that is an App command. t3code gives `CmdOrCtrl+,` to \"Settings...\" (`DesktopApplicationMenu.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3404",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-Q11 asks for four App commands with no default key: one that opens and closes the Workflows, and one for each filter of the sidebar. No row gives an id or a label. The spec assumes `workflows.toggle` (\"Workflows: Toggle\"), `threadFilter.chats` (\"Thread Filter: Chats\"), `threadFilter.runs` (\"Thread Filter: Runs\") and `threadFilter.needsYou` (\"Thread Filter: Needs You\"). The command of a filter does what a click on its chip does. The commands are in the group \"Other\". The other choice: ids that start with `sidebar.`, which puts the commands in the group \"Navigation\".",
+    "reason": "The labels come from the ids with the rule of SP-KB-31, and the group comes from SP-KB-26. The three filters are the chips of WR-11.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3405",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-Q2 says that no default shows a conflict warning. SP-KB-67 gives a conflict when one of two equal keys has no condition, and on macOS KB-28 and KB-30 have no condition and the same keys as KB-64 and KB-66. So four default rows show a warning. The spec assumes that the defaults of \"Thread: Next\" and \"Thread: Previous\" have the condition `!terminalFocus || !isMac`. The keys then work as before on each system, and the rule for a conflict stays the rule of SP-KB-67. The other choice: a default never shows a conflict with a different default.",
+    "reason": "SP-KB-Q2 is newer than KB-28 and KB-30, and it asks for a test that fails when two defaults conflict. With no change of the defaults, that test fails. The commands of the terminal have these keys only with the focus in a terminal on macOS.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3406",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-209 says that the page shows the defaults when `keybindings.jsonc` does not parse. SET-24 says that a file that does not parse changes no value, and MA-1141 keeps a copy of the last good keybindings. The spec assumes that the rules that Cogwork read last stay in use and stay on the page. Without a copy, the defaults apply. While the file does not parse, the page changes nothing: \"Add keybinding\", the key buttons, the condition buttons and the row menus are disabled, and the banner names the problem. The other choice: the page shows the defaults, and the keys of the person stop until the file is correct.",
+    "reason": "SET-24 gives the reason: a typing error does not change what the app does. SP-FR-131 makes each control read-only for a Settings file that does not parse.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3407",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-332 puts each problem of `keybindings.jsonc` into the banner and at the row of the rule, and no row gives the words. The spec assumes the form of SP-FR-141. The name of the file in the banner is \"Keybindings file\". A line of the banner is \"Rule {n}\", the kind, and the message, and {n} is the place of the rule in the file, from 1. The kinds are: \"Key not valid\" with \"\"{key}\" is not a key that Cogwork can use. The rule is ignored.\"; \"Condition not valid\" with \"\"{when}\" is not a correct condition. The rule is ignored.\"; \"Unknown command\" with \"Cogwork has no command \"{command}\". The rule is ignored.\"; \"Too long\" with \"A key has at most 64 characters, and a condition has at most 256 characters and 64 levels. The rule is ignored.\"; and \"Too many rules\" with \"Cogwork reads the first 256 rules. The rules after them are ignored.\". The row shows the file name and the message, as in SP-FR-146. The banner has the button \"Open keybindings.jsonc\", and only the page Keybindings shows these problems. The other choice: the banner shows only the file name and the count of the rules that are not valid.",
+    "reason": "SP-FR-141 and SP-FR-146 give the form for a key of a Settings file. A rule has no key of its own, so its place in the list names it. The limits are those of SP-KB-Q9.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3408",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-331 leaves open what a rule shows when a later version of Cogwork no longer has its default or its command. The spec assumes two answers. A rule that removes a default that is gone gives no problem: it shows as a usual row with the condition `false` (SP-KB-329). A rule whose command is gone is a file problem, as each rule with an unknown command (SP-KB-221). The other choice: the two rules are ignored with no message.",
+    "reason": "The first rule changes nothing that a person wants. The second rule was a key that a person used, and it stops.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3409",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-340 asks for a message at the row for a rule that the page cannot save, and it leaves the words open. The spec assumes two messages. A condition above the limit shows \"A condition can have at most 256 characters.\" below the field \"When expression\", and \"Save\" is disabled. A save above the limit of the rules is refused: the row stays open and shows \"Cogwork keeps at most 256 keybindings. Remove one to add one.\". A rule that is in the file already needs no message, because Cogwork writes it one time (SP-KB-330). The other choice: only the toast \"Unable to save keybinding\" shows.",
+    "reason": "SP-KB-340 wants the message at the row. t3code drops the oldest rule at the limit, and SET-08 says that Cogwork never deletes what a person wrote.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3410",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-114 says that a click on the search entry of a command with no row scrolls nothing, and SP-KB-214 says that the click goes somewhere: to the top of the page, or to the row \"New keybinding\" with the command selected. The spec assumes the top of the page. The other choice: the row \"New keybinding\" opens with the command selected.",
+    "reason": "SP-KB-114 is the state of the prototype, which SP-KB-214 replaces for the build. t3code goes to the top of the page (`settingsSearch.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3411",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-112 says that the search entries of the commands do not change with the rules of the person, and SP-KB-216 says that the search terms hold the keys that work now. SP-KB-216 leaves open if the label \"⌘K\" is a term. The spec assumes that the terms are the command id, the default keys and the keys that work now, in the form of the library, and that \"⌘K\" finds nothing. The other choice: the label of the key is a term too.",
+    "reason": "SP-KB-216 is what the build adds to the prototype. The search of t3code has no key label as a term (`settingsSearch.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3412",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Scenario cannot reach the states of the page Keybindings that last for an instant, and it cannot make a write fail. A module test shows them. Before the first read of the file ends, the page shows two skeleton blocks in place of the groups, and the toolbar shows. While a write runs, the button \"Save\" shows \"Saving\" and is disabled, and the items of the row menu of the same command are disabled. The row \"New keybinding\" closes only after a save that succeeds. When a save fails, the toast has the title \"Unable to save keybinding\" and the error, or \"The keybinding was not saved.\", and the draft stays. When a remove fails, the toast has the title \"Unable to remove keybinding\" and the error, or \"The keybinding was not removed.\". The other choice: a person checks these states by hand.",
+    "reason": "SP-KB-15, SP-KB-205, SP-KB-206 and SP-KB-207 give the states and the words.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-KB-15", "SP-KB-205", "SP-KB-206", "SP-KB-207"]
+  },
+  {
+    "id": "AS-3413",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-KB-223 asks what a row shows for a key that the recorder knows only by its position, such as `Alt+[Slash]`. A Scenario sends keys of a US layout, so it cannot record such a key. The spec assumes that the row shows the character of that position in the keyboard layout of the person, and \"Slash\", the name of the position, when the layout gives none. A module test with the recorder of the library shows this. The same test shows that a held key and a key press during a text composition record nothing (SP-KB-45), that a paste gives a draft, and that Space gives `Space`. It shows the key caps of Windows and Linux: \"Ctrl\", \"Alt\", \"Shift\", and \"Win\" or \"Super\" for `Meta` (SP-KB-40). The test sets `platform`, and the package file has the exact version of the library (SP-KB-235). The other choice: the row shows the text of the file, `Alt+[Slash]`.",
+    "reason": "SP-KB-38 says that the key caps follow the keyboard layout of the person. A person knows the character on the key, and not the name of its position.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-KB-40", "SP-KB-223", "SP-KB-235"]
+  },
+  {
+    "id": "AS-3414",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Scenario runs on Linux in CI and on macOS on the machine of the maintainer, so a line of ST-24 names only an item that is on both. A test of the main process shows the rest, with the words of t3code. On macOS: the menu \"Cogwork\" with \"About Cogwork\", \"Settings...\", \"Services\", \"Hide Cogwork\", \"Hide Others\", \"Show All\" and \"Quit Cogwork\"; \"Close Window\" in \"File\", with no key; \"Speech\" with \"Start Speaking\" and \"Stop Speaking\" in \"Edit\"; \"Bring All to Front\" in \"Window\". On Windows and Linux: \"Settings...\" and \"Exit\" or \"Quit\" in \"File\", and a tap on Alt alone opens the menu. On each system: \"Toggle Developer Tools\" has the key `Alt+Command+I` or `Ctrl+Shift+I`; a right-click on a wrong word shows at most five suggestions, or \"No suggestions\"; and `Mod+W` never closes the window. The other choice: no proof for these items.",
+    "reason": "AS-2333 gives the limit of a Scenario. The spelling suggestions need a dictionary that Electron downloads on Linux, and the proxy of a Scenario refuses the host (FG-02).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3415",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Scenario cannot reach three states of the page About. A module test shows them. Each button of the row \"cogwork command\" is disabled while an install, a remove or the first read of the state runs. The row does not show on a platform that does not support the install. When the copy of the version fails, a toast has the title \"Could not copy version\" and the error text. The other choice: a person checks these states by hand.",
+    "reason": "SP-AB-17, SP-AB-19 and SP-AB-25 give the states and the words. The clipboard of a Scenario does not fail.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-AB-17", "SP-AB-19", "SP-AB-25"]
+  },
+  {
+    "id": "AS-3416",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AB-8 says that the start state of the row \"cogwork command\" is \"not installed\". t3code installs its command at the first start of a new install (`installOnFirstLaunch` in `DesktopCliCommand.ts`). The spec assumes that Cogwork makes no link before a person clicks \"Install\". The other choice: Cogwork installs the command at its first start, as t3code does, and the row starts with \"Remove\".",
+    "reason": "ST-29 is the install from Settings, and SP-AB-9 has the button \"Install\". A link in a folder of the person is a change that the person asks for.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3417",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-AB-25 hides the row \"cogwork command\" where the install is not supported, and in t3code that is also each app that is not a package. A Scenario starts the built app, and that app is not a package. The spec assumes that the row shows and works in each built app, and that only the development server hides it. The link then leads to the CLI of that build. The other choice: the row shows only in a package, and no Scenario proves it.",
+    "reason": "Each line of the row needs an app that a Scenario can start. `main/index.ts` finds the CLI entry of a built app in the repository when the app is not a package.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
