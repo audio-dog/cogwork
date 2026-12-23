@@ -1,0 +1,39 @@
+docs/decisions/areas/chat-share-handoff.json
+  s_c8d82926218d7d::t_225bf2cd47d24b 82-97
+docs/decisions/audits/chat-share-handoff-1-a.json
+  s_c8d82926218d7d::t_9c0ebc9043cc85 14-18,24-28,34-38,44-48,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,194-198,204-208,224-228,234-238,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348,354-358,364-368,374-378,384-388
+docs/decisions/rows/1523-features-search-handoff-1.json
+  s_c8d82926218d7d::t_f3a47531e7346a 255-260,288-290,364-366,382-384
+docs/decisions/rows/1523-features-source-control-3.json
+  s_c8d82926218d7d::t_72ee519482fa49 357-368
+docs/decisions/rows/1523-features-timeline-4.json
+  s_c8d82926218d7d::t_66e6ad9236d504 1-27
+docs/decisions/rows/chat-share-handoff-1.json
+  s_c8d82926218d7d::t_5c90b2c39eeb99 123,125-126,137,139-140,245,351-354,357
+docs/decisions/rows/chat-share-handoff-2.json
+  s_c8d82926218d7d::t_cd1a16197a3455 73-76,108,185,200,262
+docs/decisions/rows/chat-share-handoff-3.json
+  s_c8d82926218d7d::t_b2b3a5da454c9e 241
+docs/decisions/rows/chat-share-handoff-4.json
+  s_c8d82926218d7d::t_e2b696151a8016 55-244
+docs/decisions/rows/chat-share-handoff-5.json
+  s_c8d82926218d7d::t_b722e7143edb54 1-182
+docs/decisions/rows/chat-share-handoff-assumptions-1.json
+  s_c8d82926218d7d::t_4ae68195de39fe 29,56-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1991eb0145a5c3fcf023d9ae8cf1b1f0b16a198",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
