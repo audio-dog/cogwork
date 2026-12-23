@@ -4,18 +4,82 @@
     "spec": "chat",
     "about": "GitHub Issues, Linear, and Work items in a thread",
     "features": ["IS-01", "IS-02", "IS-03a", "IS-03b", "IS-04", "IS-05", "IS-06", "IS-07"],
-    "rows": [],
-    "assumptionIds": {
-      "prefix": "AS",
-      "from": 5101,
-      "to": 5199
-    },
+    "rows": ["WI-06", "WI-09", "WI-11"],
+    "assumptionIds": { "prefix": "AS", "from": 5101, "to": 5199 },
     "reads": [
       "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md",
       "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
       "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "SP-SC-91",
+        "reason": "Not IS-06: the row is about the teams of a Project on the Settings page, which IS-04 lists, and not about a link to a thread."
+      },
+      {
+        "row": "SP-SC-124",
+        "reason": "Not IS-06: the row is about the team for a new issue, which IS-04 lists, and not about a link to a thread."
+      },
+      {
+        "row": "SP-SC-47",
+        "reason": "Not IS-06: the text counts the Projects with a Linear team, which IS-04 lists. A link to a thread does not change it."
+      },
+      {
+        "row": "SP-SC-57",
+        "reason": "Not IS-06: the row \"Projects\" is about the teams of a Project, which IS-04 lists."
+      },
+      {
+        "row": "SP-SC-58",
+        "reason": "Not IS-06: the select gives a Project its teams, which IS-04 lists. It links no Work item to a thread."
+      },
+      { "row": "SP-SC-59", "reason": "Not IS-06: the text of the select of the teams, which IS-04 lists." },
+      {
+        "row": "SP-SC-60",
+        "reason": "Not IS-06: the options of the select of the teams, which IS-04 lists."
+      },
+      {
+        "row": "AS-5102",
+        "reason": "Not IS-01: the row gives the text of a Settings row of IS-04, and names IS-01 only as Later."
+      },
+      {
+        "row": "AS-5108",
+        "reason": "Not IS-01 and not IS-02: the row is about the dialog of IS-06, and names the two only as Later."
+      },
+      {
+        "row": "AS-5110",
+        "reason": "Not IS-02: the row is about the row of a linked issue of IS-06, and names IS-02 only as Later."
+      }
+    ],
+    "toOthers": [
+      { "row": "PM-22", "feature": "AU-07a" },
+      { "row": "PM-23", "feature": "AU-07a" },
+      { "row": "AS-5101", "feature": "AU-07a" },
+      { "row": "WI-01", "feature": "AU-07a" },
+      { "row": "WI-02", "feature": "AU-07a" },
+      { "row": "WI-03", "feature": "AU-07a" },
+      { "row": "WI-04", "feature": "AU-07a" },
+      { "row": "WI-05", "feature": "AU-07a" },
+      { "row": "WI-07", "feature": "AU-07a" },
+      { "row": "WI-08", "feature": "AU-07a" },
+      { "row": "WI-10", "feature": "AU-07a" },
+      { "row": "MA-521", "feature": "AU-07a" },
+      { "row": "MA-522", "feature": "AU-07a" },
+      { "row": "CM-07", "feature": "AU-07a" },
+      { "row": "DL-06", "feature": "AU-06" },
+      { "row": "DL-06", "feature": "AU-08" },
+      { "row": "AS-5114", "feature": "AU-06" },
+      { "row": "AS-5105", "feature": "AU-14" },
+      { "row": "AS-5111", "feature": "AU-14" },
+      { "row": "AS-5109", "feature": "SC-09" },
+      { "row": "AS-5109", "feature": "SC-10" },
+      { "row": "AS-5108", "feature": "SH-13" },
+      { "row": "AS-5110", "feature": "SH-13" },
+      { "row": "AS-5108", "feature": "ST-04" },
+      { "row": "AS-5106", "feature": "MS-07" },
+      { "row": "SP-SC-106", "feature": "SC-01a" },
+      { "row": "SP-SC-123", "feature": "SC-01a" },
+      { "row": "SP-SC-123", "feature": "SC-02" },
+      { "row": "SP-SC-126", "feature": "SC-01a" }
+    ]
   }
 ]

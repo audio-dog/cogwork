@@ -1,0 +1,157 @@
+[
+  {
+    "id": "AS-5101",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-22 gives a Project zero or one Issue tracker, PM-38 says that the person sets it, and the accepted Settings pages have no control for it: GitHub Issues has no row (SP-Q305), and Linear has only the teams of each Project (SP-SC-58). The spec assumes that Cogwork derives the tracker. A Project with one Linear team or more has the tracker Linear. A Project with no Linear team and with a Repository on GitHub that is not ignored has the tracker GitHub. Each other Project has none. A disconnect of Linear does not change the tracker of a Project that has a team. The other choice: a row \"Issue tracker\" on the page Projects, with \"GitHub Issues\", \"Linear\" and \"None\".",
+    "reason": "The maintainer accepted the pages with no such control. The rule needs no new control, and a Project never has two trackers.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5102",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The description of the row \"Projects\" (SP-SC-57) says that the Linear issues \"list beside the repository's own\". PM-22 gives a Project one Issue tracker at most, and Cogwork has no list of issues (IS-01 is Later). The spec assumes that the description loses that part: \"Pick one or more Linear teams for each project. Agents file new issues in the first one unless asked for another.\" The other choice: the text stays as the prototype has it, and a Project with Linear teams also reads its GitHub issues.",
+    "reason": "PM-22 is a decision of the maintainer about the behaviour, and the prototype took the text from t3code, which has no such limit.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5103",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-90 leaves open what occurs with the Linear teams of the Projects when a person disconnects Linear. In the prototype the teams come back after a new connect (SP-SC-56). In t3code a disconnect removes them. The spec assumes that Cogwork keeps the teams: the rows do not show while Linear is not connected, and they show the same teams after a new connect. The other choice: a disconnect removes the teams of each Project.",
+    "reason": "SP-SC-56 states the behaviour of the prototype. The disconnect asks for no confirmation, so a wrong click loses no teams. By AS-5101, a removal would also change the Issue tracker of each Project to GitHub.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5104",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-SC-124 asks for a way to select the team in which an agent files a new issue, and no row gives the control. The spec assumes one more row below the row of a Project with two teams or more. Its title is \"Team for new issues\", and it has a select with the aria label \"Team for new issues in {project}\" and the teams of the Project as options. The select shows the first team. A selection moves that team to the first place, so the button of the teams shows it first. A Project with one team or none has no such row. The other choice: no control, so a person changes the first team only with a remove and a new add.",
+    "reason": "SP-SC-58 says that the first team is the team for new issues. The row keeps one fact, the order of the teams.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5105",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "An agent files a Linear issue with the Linear MCP server (TO-02), and that server does not know the teams of a Project. No row says how the agent gets the team for new issues (SP-SC-124). The spec assumes that the Tool `projects` (PM-35) gives it: a read of a Project gives its Issue tracker, its Linear teams in their order, and the team for new issues. A change of a Project can also set the teams, in Full access outside plan mode. The other choice: Cogwork writes the team into the text that each thread gets at its start (CD-03).",
+    "reason": "PM-35 makes `projects` the Tool that reads and changes a Project. FS-R2: the agent can change the teams, because the person can.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5106",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Plugin holds its MCP servers and the Connection that each one needs (DL-09), and the Linear Plugin has a secret and a Linear Connection (RD-1817). The Settings pages have no page for Connections (SP-FR-253), and one field for a Linear key (SP-SC-55). The spec assumes one key: the key of that field is the Linear Connection. Cogwork uses it to read the issues and gives it to the Linear MCP server, and a disconnect removes it for the two. The other choice: the MCP server has a key of its own, which a person saves on the page Tools.",
+    "reason": "A person has one place for a Linear key. On `main`, the Linear Plugin requires the Connection \"linear\" and takes the same key (read in source, `packages/engine/plugins/bundles/linear/`).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-5107",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Three states of the section \"Issue trackers\" are too short for a Scenario, or come from a fault inside Cogwork. While Cogwork checks a key, the field for the key and \"Disconnect Linear\" are disabled (SP-SC-88). While Cogwork reads the tracker and its teams, the section shows a placeholder in place of its content (SP-SC-89, SP-SC-91). When Cogwork cannot read its own record of the tracker, the section shows one row with the title \"Could not load issue trackers\", the error text, and the button \"Retry\", which reads again. The spec assumes that a test of the module proves the three. The other choice: a Scenario ability that holds an answer of the daemon.",
+    "reason": "SP-SC-88, SP-SC-89 and SP-SC-91 name the states. A Scenario cannot start from a fault inside Cogwork or from a state that lasts for an instant.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": ["SP-SC-89"]
+  },
+  {
+    "id": "AS-5108",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "CM-42 says that a person can link a Work item to a thread. In t3code that control is on the page of the issue, and the page is Later (IS-01, IS-02). The spec assumes that the tab \"Linked\" has the button \"Link issue\" beside \"Link pull request\", and that the command palette has \"Link issue to thread\" while a thread is open. Each opens the dialog \"Link issue\", in the form of the t3code dialog \"Link pull request\": the text \"Attach an issue to this thread by its URL, or by its key in the issue tracker of this thread's project.\", the field \"Issue URL or #42\", \"Cancel\" and \"Link\". For a different text it shows \"Use an issue URL, or its key such as #42 or ENG-42.\" The menu of the row of a linked issue has \"Unlink from thread\". The other choice: only the agent links a Work item.",
+    "reason": "CM-42 names a person as a maker of a link. t3code has this dialog for a pull request, so the two kinds of a link get one form.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5109",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `thread-link`. For a Work item, the input has `thread` (optional: with no value, the thread of the agent), `workItem` (its URL, or its key in the Issue tracker of the Project of the thread: `#7`, `acme/example#7` or `ENG-42`), and `linked` (true or false, and true with no value). `linked: false` removes the link. The result has the Work item, its title, and if the link was there before the call. For a pull request, `thread` and `linked` are the same, and `pullRequest` takes the place of `workItem`. The links of a thread are in the result of `thread-read`. The other choice: one Tool for each act, as `link_issue`, `unlink_issue` and `list_thread_issues` of t3code.",
+    "reason": "TO-30: a Cogwork Tool that writes sets a state, and \"already so\" is a success. It has the form of the input of `thread-update` (AS-401).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-5110",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A row of a linked issue opens the page of the issue inside t3code. Cogwork has no page for an issue (IS-02 is Later), and no row says what a click does. The spec assumes that a click on the row of a linked Work item opens the page of the item on GitHub or Linear in the browser. The other choice: the row has no click.",
+    "reason": "The row of t3code is a link to the URL of the issue, and that link opens in the browser when the app cannot show an issue (read in source, `ThreadDetailsIssueRows.tsx`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5111",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `work-items`. The input has `project` (optional: with no value, the Project of the thread), `workItem` (optional: its URL, or its key in the Issue tracker of the Project: `#7`, `acme/example#7` or `ENG-42`), and `startOver` (optional: AS-5112). With a `workItem`, the result has the key, the URL, the title and the state of the item, its Claim with its holder, the Work item state with its owner and its reason for each Workflow that is on, its Runs, its threads (of a Run, and linked), and its pull requests. A key with no Repository, such as `#7`, is a Tool failure in a Project with two Repositories or more. With no `workItem`, the result lists the Work items of the Project that wait in the queue, have an active Run, or need the person. The other choice: one Tool for a list and one for a read.",
+    "reason": "TO-11 names the facts: \"who holds the Claim, why an item waits, its threads\". NW-10 leaves the items that do not match out of the first build.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-5112",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DL-06 puts a preview before Start over, and no row says how the Tool `work-items` gives it, because an agent has no dialog. The spec assumes two calls. `startOver: \"preview\"` changes nothing, and it gives the list of each thing that Start over removes and an ID of that list. A second call with `startOver` and this ID does the act. When a thing of the list changed since the preview, or when no such preview exists, the second call removes nothing and gives a Tool failure with a new preview. The other choice: one call that starts the item over and returns the list of what it removed.",
+    "reason": "DL-06 names the rule \"Approval names what it approves\".",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5113",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Start over deletes the threads of the Runs of a Work item (DL-06), and an agent of a Run in Full access has the Tool `work-items`. No row says what occurs when that agent starts its own Work item over. The spec assumes that Cogwork refuses it: the call gives a Tool failure, and nothing changes. The other choice: the act stops the Run of the agent and deletes its thread.",
+    "reason": "The agent would delete the thread in which it works, and nobody would read the result. A person or the agent of a different thread can do it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5114",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DL-06 says that at a Start over each module that holds knowledge of the item drops it, and that a chat thread on the same worktree folder keeps its conversation. No row says if the link of a chat thread to the Work item goes. The spec assumes that the link stays. The other choice: Start over removes each link to the item.",
+    "reason": "A link is information only (CM-07), and it is a fact of the thread. The Work item itself stays on the tracker.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

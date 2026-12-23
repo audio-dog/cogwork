@@ -1,0 +1,371 @@
+[
+  {
+    "id": "IS-04.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the Linear team \"Engineering\". A person clicks \"Disconnect Linear\", and then saves a key of the same workspace. The row of \"cogwork\" shows \"Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-56", "SP-SC-90", "AS-5103"]
+  },
+  {
+    "id": "IS-04.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and the details of its row are open. A person looks at the details. The row \"Projects\" has the description \"Pick one or more Linear teams for each project. Agents file new issues in the first one unless asked for another.\", and it has no control.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-57", "AS-5102"]
+  },
+  {
+    "id": "IS-04.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and the app has the Projects \"cogwork\", \"docs-site\" and \"billing-api\". A person opens the details of the row \"Linear\". Below \"Projects\" there is one row for each Project, in the order of the list of Projects, and each select shows \"Not bound\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-52", "SP-SC-58", "SP-SC-59"]
+  },
+  {
+    "id": "IS-04.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Linear workspace has the teams \"Engineering\" with the key \"ENG\", \"Design\" with the key \"DES\" and \"Platform\" with the key \"PLT\". A person opens the select \"Linear team for cogwork\". The menu has the options \"Engineering (ENG)\", \"Design (DES)\" and \"Platform (PLT)\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "SP-SC-60", "SP-SC-91"]
+  },
+  {
+    "id": "IS-04.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of the select \"Linear team for cogwork\" is open, and no team has a check. A person clicks \"Engineering (ENG)\". The option gets a check, the menu stays open, and the button shows \"Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "SP-SC-59", "SP-SC-60"]
+  },
+  {
+    "id": "IS-04.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the team \"Engineering\", and the menu of its select is open. A person clicks \"Engineering (ENG)\". The check goes, and the button shows \"Not bound\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "SP-SC-59", "SP-SC-60"]
+  },
+  {
+    "id": "IS-04.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project has a Linear team. A person selects first \"Design (DES)\" and then \"Engineering (ENG)\" for \"cogwork\". The button shows \"Design, Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "SP-SC-59"]
+  },
+  {
+    "id": "IS-04.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project has a Linear team. A person selects \"Engineering (ENG)\" for \"cogwork\". The text below \"Linear\" changes at once to \"Connected as Sam Rivera · 1 project linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-47", "SP-SC-58"]
+  },
+  {
+    "id": "IS-04.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the team \"Engineering\". A person selects \"Design (DES)\" for \"docs-site\". The text below \"Linear\" is \"Connected as Sam Rivera · 2 projects linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-47"]
+  },
+  {
+    "id": "IS-04.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected the teams \"Engineering\" and \"Design\" for \"cogwork\". The app quits and starts again. The row of \"cogwork\" shows \"Engineering, Design\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-91"]
+  },
+  {
+    "id": "IS-04.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the team \"Design (DES)\", and Linear then has no team with the key \"DES\". A person opens the details of the row \"Linear\". The button of the select for \"cogwork\" shows \"DES\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-59"]
+  },
+  {
+    "id": "IS-04.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" holds two Repositories. A person opens the details of the row \"Linear\". There is one row \"cogwork\", with one select.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "FS-A6"]
+  },
+  {
+    "id": "IS-04.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and its workspace has no team. A person opens the details of the row \"Linear\". The details show \"Personal API key\", and no row \"Projects\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/IssueTrackerSettings.tsx#L346"
+    ],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-91"]
+  },
+  {
+    "id": "IS-04.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and the app has no Project. A person opens the details of the row \"Linear\". The row \"Projects\" shows, with no row below it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-92"]
+  },
+  {
+    "id": "IS-04.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the teams \"Engineering\" and \"Design\", in this order. A person looks at the row below that of \"cogwork\". The row has the title \"Team for new issues\", and its select \"Team for new issues in cogwork\" shows \"Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-124", "AS-5104"]
+  },
+  {
+    "id": "IS-04.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the teams \"Engineering\" and \"Design\", in this order. A person selects \"Design\" in \"Team for new issues in cogwork\". The button of the select \"Linear team for cogwork\" shows \"Design, Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-58", "SP-SC-124", "AS-5104"]
+  },
+  {
+    "id": "IS-04.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has only the team \"Engineering\". A person looks at the details of the row \"Linear\". There is no row \"Team for new issues\" below \"cogwork\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["AS-5104"]
+  },
+  {
+    "id": "IS-04.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the teams \"Design\" and \"Engineering\", in this order. The agent of a thread calls the Tool `projects` to read \"cogwork\". The agent gets the Issue tracker Linear, the teams \"DES\" and \"ENG\" in this order, and \"DES\" as the team for new issues.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-124", "AS-5105"]
+  },
+  {
+    "id": "IS-04.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has no Linear team. The agent of a thread in Full access calls the Tool `projects` to give \"cogwork\" the team \"ENG\". The row of \"cogwork\" in the details of \"Linear\" shows \"Engineering\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["AS-5105"]
+  },
+  {
+    "id": "IS-04.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the Linear team \"Engineering\", and Linear has the issue ENG-42 \"The export stops\". The agent of a thread in the Project calls the Tool `work-items` with `ENG-42`. The agent gets the title \"The export stops\" and the state of the issue.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L56"
+    ],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["PM-23", "PM-22", "AS-5101"]
+  },
+  {
+    "id": "IS-04.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"cogwork\" has the Linear teams \"Engineering\" and \"Design\", and Linear has the issue DES-3 \"The new icons\". The agent of a thread in the Project calls the Tool `work-items` with `DES-3`. The agent gets the title \"The new icons\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["PM-23"]
+  },
+  {
+    "id": "IS-04.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page \"Source control & issues\" and selects the Project \"docs-site\" in the sentence below the heading. The section \"Issue trackers\" shows the same row \"Linear\" as with \"All projects\", and the person can open its details and select a team.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-106"]
+  },
+  {
+    "id": "IS-04.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"linear\" into the search field of Settings and opens the result \"Linear\". The page \"Source control & issues\" opens at the row \"Linear\", and its details are open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-93"]
+  },
+  {
+    "id": "IS-04.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The details of the row \"Linear\" are closed. A person types \"linear\" into the search field of Settings and opens the result \"Issue trackers\". The page scrolls to the heading \"Issue trackers\", and the details of the row \"Linear\" stay closed.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-43", "SP-SC-93"]
+  },
+  {
+    "id": "IS-04.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and the details of its row are open. A person looks at the section \"Issue trackers\". It has no row \"Another account\", no button \"Add account\" and no second row \"Linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-04",
+    "cites": ["SP-SC-114"]
+  },
+  {
+    "id": "IS-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "GitHub has the issue #7 \"The login fails\" in the Repository of the Project. The agent of a thread calls the Tool `thread-link` with the URL of the issue. The tab \"Linked\" of the right panel shows a row with an icon, \"The login fails\" and \"Issue\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md#L58"
+    ],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["TO-11", "CM-42", "LP-152"]
+  },
+  {
+    "id": "IS-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a link to the issue #7. The agent calls the Tool `thread-link` with the URL of the same issue. The agent gets a success, and the tab \"Linked\" has one row for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["TO-30"]
+  },
+  {
+    "id": "IS-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of the thread \"Plan the release\" calls the Tool `thread-link` with the URL of the issue #7 and the thread \"Repair the login\". The tab \"Linked\" of \"Repair the login\" shows the issue, and that of \"Plan the release\" does not show it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["TO-10"]
+  },
+  {
+    "id": "IS-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a link to the issue #7. The agent calls the Tool `thread-link` with the URL of the issue and `linked` with the value false. The row of the issue goes from the tab \"Linked\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["FS-R2"]
+  },
+  {
+    "id": "IS-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "GitHub has no issue #999 in the Repository of the Project. The agent calls the Tool `thread-link` with the URL of the issue #999. The agent gets a Tool failure, and the tab \"Linked\" has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["TO-40"]
+  },
+  {
+    "id": "IS-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Linked\" of the right panel is open. A person clicks \"Link issue\". The dialog \"Link issue\" opens with \"Attach an issue to this thread by its URL, or by its key in the issue tracker of this thread's project.\", and the focus is in the field \"Issue URL or #42\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["AS-5108"]
+  },
+  {
+    "id": "IS-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Link issue\" is open. A person types the URL of the issue #7 \"The login fails\" and clicks \"Link\". The dialog closes, and the tab \"Linked\" shows a row with \"The login fails\" and \"Issue\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["CM-42", "AS-5108"]
+  },
+  {
+    "id": "IS-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Issue tracker of the Project is GitHub, and the dialog \"Link issue\" is open. A person types \"#7\" and presses Enter. The tab \"Linked\" shows a row for the issue #7.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "IS-06",
+    "cites": ["AS-5108"]
+  }
+]
