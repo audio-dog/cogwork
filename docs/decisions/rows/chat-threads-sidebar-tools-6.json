@@ -279,7 +279,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know. The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "words": "The layout in the file `settings.jsonc` has a chip that Cogwork does not know. The row \"Sidebar thread rows\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
@@ -290,44 +290,44 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" two times. The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" two times. The row \"Sidebar thread rows\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-176", "AS-407"]
+    "cites": ["SP-AP-176", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-40.92",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout in the file `settings.jsonc` has no \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "words": "The layout in the file `settings.jsonc` has no \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-176", "AS-407"]
+    "cites": ["SP-AP-176", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-40.93",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout in the file `settings.jsonc` has \"Thread title\" in the lane \"Hidden\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "words": "The layout in the file `settings.jsonc` has \"Thread title\" in the lane \"Hidden\". The row \"Sidebar thread rows\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-176", "AS-407"]
+    "cites": ["SP-AP-176", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-40.94",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" with the form of \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
+    "words": "The layout in the file `settings.jsonc` has the chip \"Harness\" with the form of \"Thread title\". The row \"Sidebar thread rows\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a layout of the thread rows. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",
-    "cites": ["SP-AP-176", "AS-407"]
+    "cites": ["SP-AP-176", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-40.95",

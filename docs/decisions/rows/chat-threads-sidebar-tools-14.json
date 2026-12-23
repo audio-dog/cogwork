@@ -288,11 +288,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a snooze option of 0 minutes. The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "words": "The file `settings.jsonc` has a snooze option of 0 minutes. The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-95", "AS-407"]
+    "cites": ["SP-TH-95", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-46.110",

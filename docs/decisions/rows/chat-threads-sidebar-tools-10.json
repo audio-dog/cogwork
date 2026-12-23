@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "words": "The file `settings.jsonc` has a list of 9 snooze options. The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
@@ -37,44 +37,44 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a snooze option of 31 days. The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "words": "The file `settings.jsonc` has a snooze option of 31 days. The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-95", "AS-407"]
+    "cites": ["SP-TH-95", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-46.71",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a snooze option with the time \"9:00\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "words": "The file `settings.jsonc` has a snooze option with the time \"9:00\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-95", "AS-407"]
+    "cites": ["SP-TH-95", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-46.72",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `settings.jsonc` has a snooze option with the day \"someday\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
+    "words": "The file `settings.jsonc` has a snooze option with the day \"someday\". The person opens the Threads page. The row \"Snooze options\" shows a warning text that starts with \"settings.jsonc\" and ends with \"is not valid. Expected a list of up to 8 snooze options. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-95", "AS-407"]
+    "cites": ["SP-TH-95", "AS-407", "SP-FR-146"]
   },
   {
     "id": "TH-46.73",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The person types \"remind\" in the search field of Settings. The results show \"Snooze options\".",
+    "words": "The person types \"remind\" in the search field of Settings. The result \"Snooze options\" has \"Threads › Snooze\" below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-57"]
+    "cites": ["SP-TH-57", "SP-TH-6"]
   },
   {
     "id": "TH-46.74",

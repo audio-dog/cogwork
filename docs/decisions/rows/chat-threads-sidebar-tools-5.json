@@ -272,7 +272,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The content of the dialog \"Sidebar thread rows\" is higher than the window, and a chip has the keyboard focus. The person presses Arrow Down. The dialog does not scroll.",
+    "words": "The dialog \"Sidebar thread rows\" is so small that its content scrolls, and the chip \"Project name\" has the keyboard focus. The person presses Arrow Right, and then Arrow Left. The content of the dialog stays at the same scroll position.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-40",

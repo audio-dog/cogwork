@@ -417,6 +417,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-46",
-    "cites": ["SP-TH-131", "SP-FR-116", "SP-FR-172", "AS-405"]
+    "cites": ["SP-TH-131", "SP-FR-116", "SP-FR-172", "AS-405", "SP-FR-118"]
   }
 ]
