@@ -1,0 +1,41 @@
+docs/decisions/areas/workflows-workflows-page.json
+  s_c8d82926218d7d::t_a50cfdca5c5f23 25-29,90-91,96-102,104-105,108-109,112-113,116-117,120-121,124-125,128-129,132-133,136-137,140-141,144-145,147-148,150-151,153-205
+docs/decisions/audits/workflows-workflows-page-1-a.json
+  s_c8d82926218d7d::t_52483ac46566a0 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258
+docs/decisions/rows/1523-features-automation-model-1.json
+  s_c8d82926218d7d::t_0f3385640a8b60 251-254,490-555
+docs/decisions/rows/workflows-workflows-page-1.json
+  s_c8d82926218d7d::t_ff6aee88f589e3 81,268
+docs/decisions/rows/workflows-workflows-page-2.json
+  s_c8d82926218d7d::t_ad49b760a8b142 110,227,231,370
+docs/decisions/rows/workflows-workflows-page-3.json
+  s_c8d82926218d7d::t_987fdd299dbcec 18,22,40,44,51,55,66,253,264,275,282,286,293,297,308
+docs/decisions/rows/workflows-workflows-page-4.json
+  s_c8d82926218d7d::t_405614d4b6d957 11,18,22,282,286,396
+docs/decisions/rows/workflows-workflows-page-5.json
+  s_c8d82926218d7d::t_6f4c7ad2f4a739 231,242,253,264,282,286,293,297
+docs/decisions/rows/workflows-workflows-page-6.json
+  s_c8d82926218d7d::t_b3a2e1380297a2 40,44,73,77,84,88,106,110,187,205,209,216,231,253,271,275,282,297,319,341,359,363,381,385
+docs/decisions/rows/workflows-workflows-page-7.json
+  s_c8d82926218d7d::t_ad27a48221c559 22,122-297
+docs/decisions/rows/workflows-workflows-page-assumptions-1.json
+  s_c8d82926218d7d::t_f150ef33b8be45 20-21,34-35,61
+docs/decisions/rows/workflows-workflows-page-assumptions-2.json
+  s_c8d82926218d7d::t_b91a4b35a69bd6 40-41,70-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2b9f84b974ccb1e18c3a283eaf062937f8abb16d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
