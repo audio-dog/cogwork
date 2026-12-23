@@ -86,6 +86,20 @@ Write `docs/spec/<spec>/<slug>.md`:
 - `rows` parts for the rows of `rows` in your area record that bear on no feature of any area, with one line of reason in your report.
 - Leave each part empty between its two marks. The prose states no decision and no behaviour.
 
+## An area with no feature
+
+An area with no feature places rows: the rows of the storage, of the proof, of the deletion list. Tasks 2 to 4 do not apply. For each row of `rows` in your record, and for each row that the link check lists:
+
+1. **It bears on a feature** (the agent that builds the feature needs it): add it to `toOthers` with that feature. Search the features by the subject of the row, in each area and outside the areas.
+2. **It bears on no feature** (a rule of how the product is built, tested or stored; a fact of a tool): it stays in `rows`, and a `rows` part of your spec file names it. A row can be in `rows` and in `toOthers`: then it is in your `rows` part, and the feature lists it later.
+3. **It is not the work of this area:** `notHere`, with the reason.
+
+You can take a row that is in no `rows` and in no source of `reads` when its subject is the subject of your area and no feature lists it: add it to `rows`, and name it in your report, because the plan of the areas did not give it to you.
+
+The spec file has one section for each subject, with a short prose and a `rows` part. Split it into `<slug>-2.md` and so on, so that each file with its printed text is below 20,000 bytes: an area with no feature commits its files with the printed text. Where the rows do not decide a thing that a builder needs (an ability of a test tool, a limit, a name), write an assumption (task 5).
+
+The report of such an area gives: the count of rows in `rows` parts, each `toOthers` entry that you are not sure of, each `notHere` entry, each row that you took from outside your record, and each assumption.
+
 ## Check and commit
 
 ```sh

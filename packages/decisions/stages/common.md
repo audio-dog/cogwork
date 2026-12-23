@@ -93,6 +93,8 @@ Each assumption is in the `bears` of each feature of your area that it bears on.
 
 A Scenario starts the built app on a new Data folder and drives its window. A line is a step of a Scenario, so its start and its result are things that a Scenario can reach and check.
 
+The list below is what the build gives a Scenario, and not what `packages/scenarios` has today. The rows of the area `verification-proof` hold each ability (its section "What a Scenario can do"), and a ticket builds each one before the tickets that use it. When a line of your area needs a thing that is not in the list, say so in your report: it becomes a row of that area.
+
 A line can start from:
 
 - an act of a person in the window: a click, a key, a text, a drag, a change of the window size;
