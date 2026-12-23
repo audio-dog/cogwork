@@ -1,0 +1,326 @@
+[
+  {
+    "id": "AU-01.56",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is off. At 10:00 a person opens the menu \"…\" and clicks \"Run now\". The timeline of the thread shows the message, and the switch still has the word \"Off\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1110"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-35", "WE-11", "WE-16"]
+  },
+  {
+    "id": "AU-01.57",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" starts a Run each day at 09:00, and it is off. At 10:00 a person opens the menu \"…\" and clicks \"Run now\". The thread list shows a new thread of a Run of \"Check the links\", and the switch still has the word \"Off\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1110"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WM-35", "WE-11", "WE-16"]
+  },
+  {
+    "id": "AU-01.58",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\", chooses no thread, and opens the view \"Text\". The front matter has the line \"sends-to:\" with no value after it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2910", "MA-511"]
+  },
+  {
+    "id": "AU-01.59",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" has the Trigger \"Each day at 09:00\". At 10:00 a person clicks \"Run now\" in the menu \"…\" and opens the thread of the new Run. The Run banner shows \"Check the links\", and it does not show \"Each day at 09:00\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2920", "WM-35"]
+  },
+  {
+    "id": "AU-01.60",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00. A person archives the thread, opens the Workflow and clicks \"Run now\" in the menu \"…\". A toast shows the title \"Could not run automation\" and the text \"That thread is archived. Unarchive it or pick another destination.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadAutomationsPanel.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2921", "WM-22"]
+  },
+  {
+    "id": "AU-01.61",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person made a new Workflow and did not save it. A person opens the menu \"…\" of the header. The item \"Run now\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2921", "WE-Q9"]
+  },
+  {
+    "id": "AU-01.62",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" started a Run at 09:00, and the Run still works at 09:12. A person opens the Workflow. The header shows \"Last run 12m ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-12", "AS-2922"]
+  },
+  {
+    "id": "AU-01.63",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Check the links\" started no Run. A person opens the Workflow. The header shows \"No Run yet\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-header.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-12"]
+  },
+  {
+    "id": "AU-01.64",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sent its last message on Friday 18 December at 09:00. A person opens the Workflow on Saturday 19 December at 10:00. The header shows \"Last sent 1d ago\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2922", "AS-2906"]
+  },
+  {
+    "id": "AU-01.65",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person made a new Workflow, did not save it, and wrote the instructions \"Find the dead links.\" The agent of the conversation beside the editor creates the Workflow \"Triage\". The list of Workflows has the row \"Triage\", and the editor still shows the new Workflow with \"Find the dead links.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2924"]
+  },
+  {
+    "id": "AU-01.66",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\", and changes the label of the Trigger to \"bug\". The person clicks the request \"Triage each new issue\", and the agent creates the Workflow \"Triage\". The list of Workflows has the row \"Triage\" and no row \"New Workflow\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-provider.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2924", "WE-97"]
+  },
+  {
+    "id": "AU-03.16",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Trigger of \"Morning summary\" sent a message to the open thread. A person changes the name of the Workflow to \"Daily summary\", saves it, and opens the thread again. The folded message shows \"Daily summary · Each weekday at 09:00\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L355"
+    ],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["WE-107", "CM-11"]
+  },
+  {
+    "id": "AU-03.17",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" has the Trigger \"Each weekday at 09:00\", and a person clicked its \"Run now\". The folded message in the timeline shows a calendar icon, \"Morning summary\" and the first line of the message, and it does not show \"Each weekday at 09:00\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["AS-2920", "CM-11"]
+  },
+  {
+    "id": "AU-04.41",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent listed the Workflows \"Morning summary\", which is on and has the revision 1, and \"Review\", which is off and has the revision 2. A person clicks the quiet line \"Listed 2 Workflows\". The line opens and shows \"Morning summary\" with \"On\" and \"revision 1\", and \"Review\" with \"Off\" and \"revision 2\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-quiet.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104", "AS-2911"]
+  },
+  {
+    "id": "AU-04.42",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\" from revision 1 to revision 2, and then a person saved revision 3. The card \"Workflow changed\" in the timeline shows \"A newer revision exists\", and its \"Undo\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WE-Q3", "WM-21"]
+  },
+  {
+    "id": "AU-04.43",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The card \"Workflow changed\" of \"Morning summary\" shows \"revision 1 → 2\". A person clicks \"Undo\". The card shows \"Undone\", and its \"Undo\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WE-Q3"]
+  },
+  {
+    "id": "AU-04.44",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\", and then a person deleted the Workflow. The card \"Workflow changed\" in the timeline shows \"Deleted\", and its \"Undo\" and \"Open in the editor\" are disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102"]
+  },
+  {
+    "id": "AU-04.45",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\" from revision 1 to revision 2. A person clicks \"Keep\" in the notice of the editor and opens the thread. The \"Undo\" of the card \"Workflow changed\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-102", "WE-Q3"]
+  },
+  {
+    "id": "AU-04.46",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows the notice \"The chat agent changed this Workflow\". A person changes one word of the text and clicks \"Save\". The notice goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18", "WE-Q3"]
+  },
+  {
+    "id": "AU-04.47",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent created \"Morning summary\", and then a person deleted the Workflow. The card \"New Workflow\" in the timeline shows \"Deleted\" in the place of \"On\" or \"Off\", and its \"Open in the editor\" is disabled.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-chat-cards.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-100", "WE-101"]
+  },
+  {
+    "id": "AU-04.48",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\" from revision 1 to revision 2, and then to revision 3. A person clicks \"Undo\" in the notice of the editor. The editor shows the text of revision 2 and \"Revision 4\", and the notice goes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18", "WE-Q3"]
+  },
+  {
+    "id": "AU-07a.111",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chain Trigger on \"Review\" has a match on \"verdict\" with the value \"rejected\", which the field cannot have, and a match on \"score\", which the result does not have. A person opens the Workflow. The red banner has two lines: `This Workflow does not run: The field \"verdict\" of \"Review\" cannot have the value \"rejected\"`, and `The result of \"Review\" has no field \"score\" that a match can read`. Each line has \"Show\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-notices.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-19", "WE-27", "WE-42"]
+  },
+  {
+    "id": "AU-07a.112",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow has one Trigger. A person puts the pointer on its row and clicks \"Remove this Trigger\". The section \"When\" has no row, and the quiet line below the save control starts with \"A save refuses this text.\" and ends with \"A Workflow needs a Trigger\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-document-read.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-34", "WE-14", "WM-30"]
+  },
+  {
+    "id": "AU-07a.113",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The open Workflow is the only one that starts a Run. A person clicks \"+ Trigger\" and then \"A Run of a Workflow ended\". The section \"When\" has one more row, \"A Run of a Workflow ended\", and the quiet line below the save control starts with \"A save refuses this text.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-37", "WE-35", "WE-14"]
+  },
+  {
+    "id": "AU-07a.114",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Slack Connection exists, and the section \"When\" shows \"A message in a channel\". A person clicks \"a channel\". The menu has no channel, and it shows \"No options\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-catalog-menu.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-2917"]
+  },
+  {
+    "id": "AU-07a.115",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Time format\" of the General page is \"12-hour\", and a Workflow has the Trigger `schedule.daily` at \"09:00\" on the weekdays 1 to 5. A person opens the Workflow. The section \"When\" shows \"Each weekday at 09:00\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WE-30", "MA-537"]
+  }
+]

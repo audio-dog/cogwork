@@ -1,0 +1,83 @@
+[
+  {
+    "id": "AS-2919",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MA-537 gives no time zone for `at` of `schedule.daily` and of `schedule.once`. A Scenario has only the time zone UTC (AS-2322), so no line can show this rule. `at` is a time in the time zone of the computer on which the daemon runs, and `weekdays` are the days in that time zone. The engine calculates each next time in the time zone of that moment, so \"09:00\" stays 09:00 after the change to summer time. `schedule.every` counts elapsed time. The other choice: the document has a key for the time zone, as the entry `schedule.daily` of `main` has the parameter `zone`.",
+    "reason": "CD-07: t3code reads the local time zone of the server for each calculation (`localNow` in `ScheduledTaskService.ts`), and `Schedule.ts` sets the time of day in that time zone. MA-537 has no key for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L354",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/project-settings.md"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2920",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-35 says that \"Run now\" is a command and not a Trigger. CM-11 has three senders of a message (a person, a Trigger, an agent), and WE-107 and WR-61 show the sentence of the Trigger. No row says what a message or a Run of \"Run now\" shows. The message has the sender of a message of a Trigger, with the Workflow and with no Trigger entry. The folded message shows the calendar icon, the name of the Workflow and the first line. The Run banner shows the name of the Workflow, and the Work item when the Run has one. The two show no sentence of a Trigger. The same is true when the agent starts the Workflow with the Tool `runs`. The other choice: the first Trigger of the document is the sender, and the two show its sentence.",
+    "reason": "A message of 10:00 with the sentence \"Each weekday at 09:00\" is not true. t3code sends the message of \"Run now\" as a message of the task also, and shows only the title of the task (`TimelineUserMessageRow.tsx`).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L349"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2921",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-22 stops the Runs of a Workflow that a Diagnostic stops, and WE-Q9 disables the switch of a Workflow with no save. No row says what \"Run now\" does for the two. For a Workflow that a Diagnostic stops, \"Run now\" sends no message and starts no Run, also not later. A toast shows the title \"Could not run automation\" and the message of the Diagnostic. The call of the Tool `runs` fails with the same message. For a Workflow with no save, the item \"Run now\" is disabled. The other choice: \"Run now\" is disabled for the two, and no toast shows.",
+    "reason": "The banner of WE-19 gives the cause already, but the Tool and the CLI need the failure as data (**Report a normal failure as data**). The title is the text of t3code for a \"Run now\" that fails (CD-08, `ThreadAutomationsPanel.tsx`).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadAutomationsPanel.tsx"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2922",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-12 shows \"Last run {time}\", and AS-2906 shows \"Last sent {time}\". The data of the prototype has three forms for the time: \"12m ago\", \"09:00\" and \"Yesterday\". The two show one form, the relative time of t3code: \"just now\", \"12m ago\", \"1h ago\", \"3d ago\". The time of a Run is its start. The time stays current while the Workflow is open. The other choice: the time of day for today (\"09:00\"), then \"Yesterday\", then the date.",
+    "reason": "Seven of the ten Workflows of the prototype have the relative form, one has \"09:00\", and one has \"Yesterday\". t3code has one form for a time in the past (`formatRelativeTimeLabel`), and `lastRunAt` of a task is the start (CD-07). The form does not depend on the time zone or on \"Time format\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-data.ts",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/timestampFormat.ts#L363"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2923",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-18, WE-84, WE-102 and WE-Q3 need the text before a change of the chat agent and the fact that the agent made the change. WM-21 keeps only the revisions that a Run used. The Control store keeps one record for each Workflow: the newest change that the Tool `workflows` made, with its revision, the thread of the agent, and the text before it (no text for a `create` of a new name). \"Undo\" of the notice and \"Undo\" of the card read this record. \"Keep\", \"Undo\", and a save by a person (in the editor or in the CLI) remove it. A new change of the agent replaces it. For the line diff of the card, the timeline keeps the text before with the Tool call, and the result that the agent gets does not have this text. The other choice: the store keeps each revision with its author and its text.",
+    "reason": "The prototype has this one record (`agentChange` in `workflow-editor-prototype-provider.tsx`). **The ask bounds the design:** no row asks for a history of the revisions. The card of an old change still shows its diff.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-provider.tsx"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-2924",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-97 says that a click on a request makes the agent write the whole document, and WE-Q4 calls it the first text that the agent wrote into a new Workflow. A new Workflow has no save (WE-4), so the agent has only `create` (WM-70), and no row connects the two. When the agent of the conversation beside a new Workflow with empty instructions calls `create`, the created Workflow takes the place of the new one: the editor shows it, and the new one goes, also when a person changed its Trigger or a chip. When the new Workflow has instructions, it stays with its text, and the created Workflow is one more row of the list. The other choice: the two Workflows stay in each case, and the person deletes the empty one.",
+    "reason": "The prototype writes the first text of the agent into the new Workflow when its instructions are empty (`isNew` in `workflow-editor-prototype-variant-c-provider.tsx`), and the script changes nothing when a person has other text that is not saved. The text of a person is not lost.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-provider.tsx",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-c-agent.ts"
+    ],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

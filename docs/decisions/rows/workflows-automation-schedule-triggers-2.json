@@ -176,11 +176,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Workflow \"Morning summary\" sent its message at 09:00. A person opens the Workflow at 10:00. The header shows \"Last sent 09:00\".",
+    "words": "The Workflow \"Morning summary\" sent its message at 09:00. A person opens the Workflow at 10:00. The header shows \"Last sent 1h ago\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-01",
-    "cites": ["AS-2906", "WE-12"]
+    "cites": ["AS-2906", "WE-12", "AS-2922"]
   },
   {
     "id": "AU-01.47",
