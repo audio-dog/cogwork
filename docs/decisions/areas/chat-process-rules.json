@@ -105,7 +105,8 @@
       "R-12",
       "R-13",
       "R-14",
-      "MA-1105"
+      "MA-1105",
+      "CD-05"
     ],
     "assumptionIds": {
       "prefix": "AS",
@@ -446,15 +447,7 @@
       },
       {
         "row": "AS-7903",
-        "feature": "AU-22"
-      },
-      {
-        "row": "AS-7903",
         "feature": "TL-2"
-      },
-      {
-        "row": "AS-7903",
-        "feature": "TH-18"
       },
       {
         "row": "MA-302",
@@ -579,6 +572,38 @@
       {
         "row": "QG-3",
         "feature": "GI-09"
+      },
+      {
+        "row": "AS-7804",
+        "feature": "AU-22"
+      },
+      {
+        "row": "AS-7804",
+        "feature": "TH-18"
+      },
+      {
+        "row": "AS-7901",
+        "feature": "TH-01"
+      },
+      {
+        "row": "MA-1204",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-1302",
+        "feature": "TC-01"
+      },
+      {
+        "row": "MA-308",
+        "feature": "MS-07"
+      },
+      {
+        "row": "MA-308",
+        "feature": "AU-05"
+      },
+      {
+        "row": "MA-308",
+        "feature": "PJ-01"
       }
     ]
   }

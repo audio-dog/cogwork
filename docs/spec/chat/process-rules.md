@@ -7,7 +7,7 @@ of them. An agent that builds a ticket needs them to put its code in the correct
 
 | File                         | Subject                                                   |
 | ---------------------------- | --------------------------------------------------------- |
-| This file                    | The documents of the direction                            |
+| This file                    | The documents of the direction, the form of a spec file   |
 | [File 2](process-rules-2.md) | The packages, the modules and the checks of the structure |
 | [File 3](process-rules-3.md) | What goes and what stays                                  |
 | [File 4](process-rules-4.md) | The Data folder, the Thread store, and the open question  |
@@ -71,6 +71,17 @@ has an assumption.
 - **PD-26** (decision, chat only, proof: none, deferred) The old spec named the **Cogwork Bot** with the chat surface. The charting session did not decide it. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119)
 - **AS-7902** (assumption, open, chat only, proof: none, a thing that the build does not make) PD-26 says that no session decided the Cogwork Bot, which posts in Slack about the state of Cogwork. The spec assumes that the build makes no Cogwork Bot. The other choice: the chat spec gets a feature for it. · Reason: No feature of the inventory is a bot, and DL-07 removes the Slack write actions. NO-01 and AU-06 tell the person what needs an answer. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119)
 - **PD-27** (decision, shared, proof: none, deferred to the layout prototype and #1532) `README.md`, `GLOSSARY-MAP.md` and the desktop glossary name the desktop app "mission control". The layout prototype and [Grill: what the rework deletes, and the target code structure](https://github.com/audio-dog/cogwork/issues/1532) decide if that name stays. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119)
-- **AS-7901** (assumption, open, shared, proof: document) PD-21 takes the name "mission control" out of the direction, and PD-27 leaves its use in `README.md`, `GLOSSARY-MAP.md` and the desktop glossary to two tickets that did not decide it. The spec assumes that the name goes from these documents and from `apps/desktop/GLOSSARY-surfaces.md`: they say "the desktop app". An ADR and an old spec keep the name, because they are records. The other choice: the documents keep "mission control" as the name of the desktop app. · Reason: It follows PD-21. The two tickets that PD-27 names are closed, and no row of them has the name. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119)
+- **AS-7901** (assumption, open, shared, proof: document) PD-21 takes the name "mission control" out of the direction, and PD-27 leaves its use in `README.md`, `GLOSSARY-MAP.md` and the desktop glossary to two tickets that did not decide it. PD-23 keeps these documents as a description of the code on `main`. The spec assumes that the build ticket of TH-01, which puts the chat in the place of the Feed as the home screen (RD-908), changes the name in `README.md`, `GLOSSARY-MAP.md` and `apps/desktop/GLOSSARY.md`: they then say "the desktop app". Before that ticket, the documents do not change. The entry **Feed** of `apps/desktop/GLOSSARY-surfaces.md` goes with the ticket that deletes the Feed (RD-633). An ADR and an old spec keep the name, because they are records. The other choice: the documents keep "mission control" as the name of the desktop app. · Reason: It follows PD-21, and PD-24: the ticket that replaces a mechanism changes its documents. The two tickets that PD-27 names are closed, and no row of them has the name. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119)
+<!-- prettier-ignore-end -->
+<!-- decisions:end -->
+
+## The form of a spec file
+
+This row says how the rows of one large feature go into more than one spec file.
+
+<!-- decisions:rows CD-05 -->
+<!-- `pnpm decisions print` writes this part from the rows. Do not edit it. -->
+<!-- prettier-ignore-start -->
+- **CD-05** (decision, shared, proof: none, a rule of the decisions script; the tests of the script check it, and the proof scan does not read them) A `rows` part of a spec file can name an acceptance line or a row of the `bears` of a feature. `pnpm decisions print` then writes the words of that row in the `rows` part. Under each feature of the same spec, it writes one line for the file of the part, with a link and the IDs. So the rows of one large feature can be in more than one file, and each file stays below the limit of the commit hook (20,000 bytes). · Reason: The maintainer decided (2026-12-21): split in print, and keep the file limit for the spec files. `print` wrote a feature with each row of its `bears` as one block that no author could split: ST-03 was 54,000 bytes with 102 rows [R]. · Sources: [1](https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547)
 <!-- prettier-ignore-end -->
 <!-- decisions:end -->

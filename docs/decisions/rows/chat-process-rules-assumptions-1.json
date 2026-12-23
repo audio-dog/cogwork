@@ -4,8 +4,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "shared",
-    "words": "PD-21 takes the name \"mission control\" out of the direction, and PD-27 leaves its use in `README.md`, `GLOSSARY-MAP.md` and the desktop glossary to two tickets that did not decide it. The spec assumes that the name goes from these documents and from `apps/desktop/GLOSSARY-surfaces.md`: they say \"the desktop app\". An ADR and an old spec keep the name, because they are records. The other choice: the documents keep \"mission control\" as the name of the desktop app.",
-    "reason": "It follows PD-21. The two tickets that PD-27 names are closed, and no row of them has the name.",
+    "words": "PD-21 takes the name \"mission control\" out of the direction, and PD-27 leaves its use in `README.md`, `GLOSSARY-MAP.md` and the desktop glossary to two tickets that did not decide it. PD-23 keeps these documents as a description of the code on `main`. The spec assumes that the build ticket of TH-01, which puts the chat in the place of the Feed as the home screen (RD-908), changes the name in `README.md`, `GLOSSARY-MAP.md` and `apps/desktop/GLOSSARY.md`: they then say \"the desktop app\". Before that ticket, the documents do not change. The entry **Feed** of `apps/desktop/GLOSSARY-surfaces.md` goes with the ticket that deletes the Feed (RD-633). An ADR and an old spec keep the name, because they are records. The other choice: the documents keep \"mission control\" as the name of the desktop app.",
+    "reason": "It follows PD-21, and PD-24: the ticket that replaces a mechanism changes its documents. The two tickets that PD-27 names are closed, and no row of them has the name.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
     "proof": "document",
     "state": "open"
@@ -18,7 +18,9 @@
     "words": "PD-26 says that no session decided the Cogwork Bot, which posts in Slack about the state of Cogwork. The spec assumes that the build makes no Cogwork Bot. The other choice: the chat spec gets a feature for it.",
     "reason": "No feature of the inventory is a bot, and DL-07 removes the Slack write actions. NO-01 and AU-06 tell the person what needs an answer.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119"],
-    "proof": { "none": "a thing that the build does not make" },
+    "proof": {
+      "none": "a thing that the build does not make"
+    },
     "state": "open"
   },
   {
@@ -26,10 +28,12 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "shared",
-    "words": "Two measurements of the Thread store name a possible change and leave it open: an idle session that the host keeps for longer (IN-05), and a removal of the records of a log in ranges (IN-06). The spec assumes that the first build makes neither change: `lifecycle.closeIdleSessionsAfterMs` keeps its default, and each removal of a conversation is one `deleteLog`. The check of MA-1302 on the machine of the maintainer shows if a change is necessary. The other choice: the first build removes a log above 80 MB in ranges, so that no removal blocks the daemon for more than 50 ms.",
-    "reason": "A long agent session is about 0.5 MB of log (IN-08), so a thread of 80 MB is rare. TM-01 also keeps the default of the package.",
+    "words": "IN-05 says that a thread of short visits gets no snapshot, so its open reads each record, and that the host can keep an idle session for longer if that is too slow. The measurement leaves it open. The spec assumes that the first build does not keep an idle session for longer: `lifecycle.closeIdleSessionsAfterMs` keeps its default. The check of MA-1302 on the machine of the maintainer shows if a change is necessary. The other choice: the first build sets a longer time, so that a thread of short visits gets a snapshot.",
+    "reason": "IN-05 gives 2.4 ms for each MB of log with no long block, and a long agent session is about 0.5 MB (IN-08). TM-01 also keeps the default of the package. AS-7804 has the other open point of the measurement, the removal of a large log.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972"],
-    "proof": { "none": "the build adds nothing, and MA-1302 is the check" },
+    "proof": {
+      "none": "the build adds nothing, and MA-1302 is the check"
+    },
     "state": "open"
   }
 ]
