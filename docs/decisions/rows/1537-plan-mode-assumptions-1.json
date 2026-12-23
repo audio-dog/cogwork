@@ -1,0 +1,35 @@
+[
+  {
+    "id": "AS-3001",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the Tool `thread-start` starts a thread \"also in plan mode or as a fork\", and that the spec gives each Tool its exact input. No row gives the input for plan mode, or says if one call can ask for plan mode and for a fork. The spec assumes that the input has the optional field `planMode` (true or false), and that one call can ask for plan mode and for a fork. The other choice: one call asks for plan mode or for a fork, and not for both.",
+    "reason": "HI-50 makes plan mode an input of a turn, so it does not depend on the relation of the new thread to its parent (CM-30). A thread that an agent starts with no fork has no row in the list (WR-Q3). Thus a fork is the chat thread that can show the status of PL-03 in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3002",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-A3 gives 2 reminders to a child thread that owes a result, and MA-509 gives no reminder to a Run whose plan waits. WM-06 gives the plan of a child thread to the parent agent. No row says if a child thread that gave its plan gets a reminder. The spec assumes that it gets none: the wake turn of the parent has the full text of the plan, and the child waits for a message. The other choice: the child gets the 2 reminders, and then the wake turn of the parent says \"no result\".",
+    "reason": "WM-06: a plan goes to the one who started the thread. MA-509 gives the same rule for the person and a Run. A reminder asks the agent for a result that it cannot have before the plan is accepted.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3003",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WM-06 gives the plan of a thread that an agent started to the parent agent, and HI-51 ends plan mode with a message of the person. No row says what a message of the parent agent does. The spec assumes that a message that the parent agent sends with the Tool `thread-send` accepts or changes the plan: it ends plan mode, as a message of the person does. When the thread of the parent agent is in plan mode, its message does not end plan mode in the child thread. The other choice: a message of an agent never ends plan mode, as in t3code, and only a person accepts the plan.",
+    "reason": "WM-06: the one who started the thread gets the plan, so the parent agent is the one who answers it. In t3code the parent agent does not get the plan, so its rule is not for this case. AM-03 and SL-05: a child thread cannot have more than its parent.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

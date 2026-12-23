@@ -12,8 +12,45 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A thread has an interaction mode: `default` or `plan`. `/plan` and `/default` are t3code slash commands. In plan mode the agent makes a plan and does not edit. I did not find the control that sets it (see the notes). Changed: `/plan` and `/default` are not offered in a client. No web or mobile control sets `plan`. CO-10 names the same two commands.",
-    "files": ["packages/contracts/src/providerPolicy.ts", "packages/shared/src/composerTrigger.ts"],
-    "bears": ["HI-50", "HI-51", "FS-D6"]
+    "files": [
+      "packages/contracts/src/providerPolicy.ts",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/server/src/orchestration-v2/Orchestrator.ts",
+      "apps/server/src/orchestration-v2/RuntimePolicy.ts",
+      "apps/server/src/orchestration-v2/ProviderSessionTransitionPolicy.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
+    "bears": [
+      "HI-50",
+      "HI-51",
+      "FS-D6",
+      "HI-A4",
+      "HI-52",
+      "SL-16",
+      "HC-12",
+      "HT-1201",
+      "HT-1202",
+      "HT-405",
+      "ET-13",
+      "HI-03",
+      "HI-48",
+      "PO-22",
+      "PO-23",
+      "HC-14",
+      "MA-1005",
+      "PH-70",
+      "AM-02",
+      "TO-09",
+      "GC-22",
+      "AM-04",
+      "EN-17",
+      "EN-18",
+      "MA-Q3",
+      "AS-3003"
+    ]
   },
   {
     "id": "PL-02",
@@ -28,8 +65,33 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The plan shows as a card. The person expands it, copies it, downloads it as Markdown, saves it to the workspace, or quotes from it.",
-    "files": ["apps/web/src/components/chat/ProposedPlanCard.tsx"],
-    "bears": ["HI-52", "LP-240"]
+    "files": [
+      "apps/web/src/components/chat/ProposedPlanCard.tsx",
+      "apps/web/src/proposedPlan.ts",
+      "packages/shared/src/proposedPlanText.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
+      "apps/web/src/components/chat/AssistantCitationSource.tsx",
+      "apps/web/src/components/chat/citationProcedure.ts",
+      "apps/web/src/session-logic.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
+    "bears": [
+      "HI-52",
+      "LP-240",
+      "HC-13",
+      "ET-13",
+      "HT-1201",
+      "FS-D6",
+      "LP-217",
+      "LP-239",
+      "LP-290",
+      "MA-420",
+      "MA-421",
+      "MA-422"
+    ]
   },
   {
     "id": "PL-03",
@@ -44,8 +106,26 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The thread row shows that a plan waits for the person. Changed: \"Plan Ready\" needs the mode `plan` (S `web/components/Sidebar.logic.ts:1348`). A person cannot set it, so the status shows only for PL-05 threads. I did not confirm this in a running app.",
-    "files": ["apps/web/src/components/Sidebar.logic.ts"],
-    "bears": ["HI-52"]
+    "files": [
+      "apps/web/src/components/Sidebar.logic.ts",
+      "apps/web/src/components/ThreadStatusIndicators.tsx",
+      "packages/client-runtime/src/state/threadInbox.ts",
+      "apps/server/src/orchestration-v2/ProjectionStore.ts"
+    ],
+    "bears": [
+      "HI-52",
+      "WR-46",
+      "WR-Q2",
+      "AS-308",
+      "HT-1201",
+      "HI-51",
+      "WR-Q3",
+      "WR-39",
+      "WR-A4",
+      "MA-323",
+      "MA-325",
+      "AS-3001"
+    ]
   },
   {
     "id": "PL-04",
@@ -59,8 +139,31 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The thread details show the todo list of the agent and how many items are done.",
-    "files": ["docs/user/providers-claude.md", "apps/web/src/components/chat/ThreadDetailsTasks.tsx"],
-    "bears": ["PH-70", "TH-24", "LP-293"]
+    "files": [
+      "docs/user/providers-claude.md",
+      "apps/web/src/components/chat/ThreadDetailsTasks.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/threadDetailsItems.ts",
+      "apps/web/src/session-logic.ts",
+      "apps/server/src/orchestration-v2/ProviderEventIngestor.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts",
+      "packages/provider-cursor/src/server/adapter.ts"
+    ],
+    "bears": [
+      "PH-70",
+      "TH-24",
+      "LP-293",
+      "HT-104",
+      "ET-14",
+      "MA-412",
+      "MA-419",
+      "MA-423",
+      "MA-420",
+      "MA-421",
+      "MA-422",
+      "SP-AP-48"
+    ]
   },
   {
     "id": "PL-05",
@@ -74,7 +177,50 @@
     "proof": "scenario",
     "answer": "In",
     "does": "An agent starts a thread in plan mode, or a workflow step sets it.",
-    "files": ["docs/user/workflows.md"],
-    "bears": ["HI-50", "SP-14", "WM-06", "TO-11", "FS-D6", "SL-16"]
+    "files": [
+      "docs/user/workflows.md",
+      "apps/server/src/mcp/toolkits/project/tools.ts",
+      "apps/server/src/mcp/toolkits/project/handlers.ts",
+      "apps/server/src/mcp/McpToolAccess.ts",
+      "apps/server/src/mcp/OrchestratorMcpService.ts",
+      "apps/server/src/mcp/delegatedTaskModes.ts",
+      "apps/server/src/orchestration-v2/DispatchModeLimit.ts",
+      "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
+      "apps/server/src/workflows/workflowAgent.ts",
+      "apps/server/src/workflows/WorkflowAgentThreads.ts"
+    ],
+    "bears": [
+      "HI-50",
+      "SP-14",
+      "WM-06",
+      "TO-11",
+      "FS-D6",
+      "SL-16",
+      "HI-51",
+      "HI-52",
+      "HC-12",
+      "HT-1201",
+      "MA-509",
+      "TO-08",
+      "TO-A3",
+      "TO-60",
+      "HI-63",
+      "AM-03",
+      "SL-05",
+      "CM-12",
+      "CM-30",
+      "WR-Q3",
+      "WM-20",
+      "NW-40",
+      "SL-25",
+      "WR-35",
+      "WR-Q2",
+      "MA-323",
+      "MA-325",
+      "MA-Q3",
+      "AS-3001",
+      "AS-3002",
+      "AS-3003"
+    ]
   }
 ]

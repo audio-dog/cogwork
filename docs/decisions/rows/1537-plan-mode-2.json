@@ -1,0 +1,203 @@
+[
+  {
+    "id": "PL-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode gives a plan with the first heading \"Split the parser\". The timeline shows a card with the badge \"Plan\" and the title \"Split the parser\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240", "HI-52"]
+  },
+  {
+    "id": "PL-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread on Claude Code is not in plan mode, and its agent calls `ExitPlanMode` with a plan. The timeline shows the plan card with the text of the plan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L65"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["HI-52", "ET-13"]
+  },
+  {
+    "id": "PL-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent gives a plan of 901 characters in 10 lines. The plan card is folded, and it shows the button \"Expand plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent gives a plan of 21 lines with 300 characters. The plan card is folded, and it shows the button \"Expand plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent gives a plan of 900 characters in 20 lines. The plan card shows the full plan, and it has no button \"Expand plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan card of a plan of 40 lines is folded. A person clicks \"Expand plan\". The card shows the last line of the plan, and its button is \"Collapse plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan card of a plan of 40 lines is open. A person clicks \"Collapse plan\". The card does not show the last line of the plan, and its button is \"Expand plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows a plan card. A person clicks the button \"Plan actions\" of the card. A menu opens with the items \"Copy to clipboard\", \"Download as markdown\" and \"Save to workspace\", in this order.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan card of a plan of 40 lines is folded, and its menu \"Plan actions\" is open. A person clicks \"Copy to clipboard\". The clipboard gets all 40 lines of the plan as Markdown.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Plan actions\" of a plan card is open. A person clicks \"Download as markdown\". The computer gets a Markdown file with the full text of the plan.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Plan actions\" of a plan card is open. A person clicks \"Save to workspace\". A dialog opens with the title \"Save plan to workspace\", the field \"Workspace path\", and the buttons \"Cancel\" and \"Save\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in the Project folder, and the dialog \"Save plan to workspace\" of its plan is open. A person types \"docs/parser-plan.md\" in the field \"Workspace path\" and clicks \"Save\". The Project folder has the file `docs/parser-plan.md` with the full text of the plan.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Save plan to workspace\" is open. A person clicks \"Cancel\". The dialog closes, and the Project folder has no new file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-tool-cards-plan.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240"]
+  },
+  {
+    "id": "PL-02.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows a plan card whose plan waits for the person. The card and its menu \"Plan actions\" have no button and no item \"Implement\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-240", "FS-D6"]
+  },
+  {
+    "id": "PL-02.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline shows a plan card. A person selects \"split the lexer\" in the text of the plan. A toolbar with the name \"Selection actions\" shows, and it has the button \"Cite\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-239"]
+  },
+  {
+    "id": "PL-02.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected \"split the lexer\" in the text of a plan card, and the toolbar \"Selection actions\" shows. The person clicks \"Cite\". The composer shows a chip with the quote \"split the lexer\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L37"
+    ],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-239", "LP-290"]
+  },
+  {
+    "id": "PL-02.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn worked for 2 minutes with tool calls and ended with a plan. The timeline shows the folded line \"Worked for 2m\", and the plan card stays in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-02",
+    "cites": ["LP-217"]
+  }
+]

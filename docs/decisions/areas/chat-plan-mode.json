@@ -17,12 +17,222 @@
       "MA-412",
       "MA-419"
     ],
-    "assumptionIds": { "prefix": "AS", "from": 3001, "to": 3099 },
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3001,
+      "to": 3099
+    },
     "reads": [
       "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
       "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md"
     ],
-    "notHere": [],
-    "toOthers": []
+    "notHere": [
+      {
+        "row": "HI-01",
+        "reason": "It is the rule for a control that a Harness does not have, which MO-14, TC-03 and TC-04 list. Plan mode has no control for a person (FS-D6)."
+      },
+      {
+        "row": "HI-02",
+        "reason": "It is the effect of Stop on a thread, which TC-06 and SA-04 list. No row gives plan mode an effect of its own on Stop."
+      },
+      {
+        "row": "HI-04",
+        "reason": "It defines the activity of a thread, which TH-23 and SA-06 list. HI-52 gives \"Plan Ready\" its own conditions, and MA-509 gives the wait of a Run."
+      },
+      {
+        "row": "HI-05",
+        "reason": "It is about the result of a Run at the end of a turn, which AU-17 lists. MA-509 gives the case of a plan."
+      },
+      { "row": "HI-06", "reason": "It continues a thread after a restart, which TC-09 lists." },
+      {
+        "row": "HI-07",
+        "reason": "It gives the terms activity, background work and wake turn for documents, which TH-15 lists."
+      },
+      {
+        "row": "HI-08",
+        "reason": "It is the frame of the design work: two systems on one shared layer. It decides no behaviour that a feature builds."
+      },
+      {
+        "row": "HI-10",
+        "reason": "It is the module that holds a session, which TC-06 lists. A builder of plan mode calls it as each other feature does."
+      },
+      {
+        "row": "HI-11",
+        "reason": "It is the function that calculates the activity, which TH-23 and SA-06 list."
+      },
+      {
+        "row": "HI-12",
+        "reason": "It is the general form of a capability, which TC-03 lists. HC-12 and HC-13 give the two capabilities of plan mode."
+      },
+      { "row": "HI-20", "reason": "It is the delivery of a steer on each Harness, which TC-03 lists." },
+      { "row": "HI-21", "reason": "It is a steer that waits when the process ends, which TC-03 lists." },
+      { "row": "HI-22", "reason": "It is a late steer on Claude Code, which TC-03 lists." },
+      {
+        "row": "HI-23",
+        "reason": "It is a message that a Harness cannot take as a steer, which TC-02 and TC-03 list."
+      },
+      { "row": "HI-24", "reason": "It is the queue of a chat thread, which TC-02 and TC-05 list." },
+      { "row": "HI-25", "reason": "It is the start of the next queued message, which TC-02 lists." },
+      {
+        "row": "HI-26",
+        "reason": "It is a message of a Trigger to an existing thread, which AU-03 and TC-02 list."
+      },
+      { "row": "HI-30", "reason": "It is the stop of a turn on each Harness, which TC-06 and SA-04 list." },
+      { "row": "HI-31", "reason": "It is the button \"Force stop\", which TC-07 lists." },
+      { "row": "HI-32", "reason": "It is a stop with a steer in delivery, which TC-06 lists." },
+      {
+        "row": "HI-40",
+        "reason": "It is the model of a request, which AQ-01 and AQ-04 list. A plan is an event and not a request (HI-52)."
+      },
+      {
+        "row": "HI-41",
+        "reason": "It is the set of answers to an approval request, which AQ-01 and AQ-02 list."
+      },
+      { "row": "HI-42", "reason": "It is the answer \"Always allow this session\", which AQ-01 lists." },
+      { "row": "HI-43", "reason": "It is about an answer that writes a lasting rule, which AQ-01 lists." },
+      {
+        "row": "HI-44",
+        "reason": "It says that a request has no timer, which AQ-01 and AQ-04 list. A plan is not a request (HI-52)."
+      },
+      {
+        "row": "HI-45",
+        "reason": "It is a message that a person types while an approval request waits, which AQ-10 lists."
+      },
+      {
+        "row": "HI-46",
+        "reason": "It is the answer to an agent question in the composer, which AQ-04 and AQ-06 list."
+      },
+      { "row": "HI-47", "reason": "It is a request whose Harness process is gone, which AQ-12 lists." },
+      { "row": "HI-49", "reason": "CU-04 replaces it, and AQ-01 lists it." },
+      { "row": "HI-53", "reason": "It is the button \"Resume\" of an interrupted turn, which TC-08 lists." },
+      { "row": "HI-54", "reason": "It is the continuation message after a restart, which TC-09 lists." },
+      {
+        "row": "HI-55",
+        "reason": "It is compaction, goals, `/clear` and the restart of the session, which TC-11, TC-12, TC-13 and TC-16 list."
+      },
+      { "row": "HI-56", "reason": "It is a failed preparation of the working folder, which TC-10 lists." },
+      { "row": "HI-60", "reason": "It is the list of background work, which SA-01 and SA-06 list." },
+      {
+        "row": "HI-61",
+        "reason": "It says what holds a session, which SA-01 and SA-06 list. A plan holds no session."
+      },
+      { "row": "HI-62", "reason": "It is the mark Tool, which SA-06b and SA-09 list." },
+      { "row": "HI-64", "reason": "It is a message while only background work runs, which SA-06 lists." },
+      { "row": "HI-A1", "reason": "It is the default of steer or queue, which TC-04 and CO-10 list." },
+      { "row": "HI-A5", "reason": "It is a steer with a file on Cursor, which TC-03 lists." },
+      { "row": "HI-A6", "reason": "It is the time before \"Force stop\" shows, which TC-07 lists." },
+      {
+        "row": "HI-A8",
+        "reason": "It is about a held queue and a wake turn after a Stop, which TC-02 lists."
+      },
+      { "row": "LP-227", "reason": "It is the bubble of a message of the person, which TL-9 lists." },
+      {
+        "row": "LP-228",
+        "reason": "It is the fold of a long message of the person, which TL-9 lists. The fold of the plan card is in LP-240."
+      },
+      { "row": "LP-229", "reason": "It is the mark above a steer, which TC-03 lists." },
+      {
+        "row": "LP-230",
+        "reason": "It is \"Edit from here\" on a message of the person, which CO-23 and DI-09 list."
+      },
+      {
+        "row": "LP-231",
+        "reason": "It is \"Copy message\" and the time of a message, which SH-07 and TL-12 list. The plan card has its own copy item in LP-240."
+      },
+      {
+        "row": "LP-232",
+        "reason": "It is the attachments of a message of the person, which CO-03 and CO-19 list."
+      },
+      { "row": "LP-233", "reason": "It is the context chips in the bubble of a message, which CO-12 lists." },
+      { "row": "LP-234", "reason": "It is the message of a Trigger, which AU-03 lists." },
+      { "row": "LP-235", "reason": "It is the stream of a reply, which TC-01 lists." },
+      {
+        "row": "LP-236",
+        "reason": "It is the row of actions below a reply, which TH-28, CO-28 and SH-07 list."
+      },
+      {
+        "row": "LP-238",
+        "reason": "It is a message that the agent sends before its turn ends, which TL-10 lists."
+      },
+      { "row": "LP-241", "reason": "It is an HTML render, which BR-10 lists." },
+      { "row": "LP-242", "reason": "It is the worktree setup card, which GI-07 lists." },
+      {
+        "row": "LP-243",
+        "reason": "It is the text format of Markdown, which TL-6 lists. Its task list is a list in a text, and not the task list of the agent (PL-04)."
+      },
+      { "row": "LP-244", "reason": "It is the callouts of Markdown, which TL-6 lists." },
+      { "row": "LP-245", "reason": "It is a code block, which TL-4 and TE-08 list." },
+      { "row": "LP-246", "reason": "It is a table in a reply, which TL-6 and SH-07 list." },
+      { "row": "LP-247", "reason": "It is a section of Markdown that opens and closes, which TL-6 lists." },
+      { "row": "LP-248", "reason": "It is a Mermaid diagram and math, which BR-12 lists." },
+      { "row": "LP-249", "reason": "It is an image in a reply, which CO-19 lists." },
+      { "row": "LP-250", "reason": "It is a web link in a reply, which TL-5 lists." },
+      { "row": "LP-251", "reason": "It is the chip of a file path, which TL-5 lists." },
+      { "row": "LP-252", "reason": "It is the chip of a thread link, which TL-5 and CO-06 list." },
+      { "row": "LP-253", "reason": "It is the chip of a skill, which CO-11 lists." }
+    ],
+    "toOthers": [
+      { "row": "HI-03", "feature": "AQ-04" },
+      { "row": "HI-03", "feature": "SA-06b" },
+      { "row": "HI-13", "feature": "SA-06" },
+      { "row": "HI-63", "feature": "SA-06" },
+      { "row": "HI-65", "feature": "TC-09" },
+      { "row": "HI-65", "feature": "AQ-12" },
+      { "row": "HI-A2", "feature": "SA-06" },
+      { "row": "HI-A3", "feature": "AQ-10" },
+      { "row": "HI-A7", "feature": "AQ-01" },
+      { "row": "HI-50", "feature": "MO-05" },
+      { "row": "HI-51", "feature": "MO-05" },
+      { "row": "HC-14", "feature": "MO-05" },
+      { "row": "MA-1005", "feature": "MO-05" },
+      { "row": "MA-1006", "feature": "MO-05" },
+      { "row": "MA-1006", "feature": "AQ-01" },
+      { "row": "MA-1007", "feature": "AQ-01" },
+      { "row": "MA-1007", "feature": "MO-05" },
+      { "row": "MA-1008", "feature": "TC-03" },
+      { "row": "PO-23", "feature": "MO-05" },
+      { "row": "HC-10", "feature": "AQ-04" },
+      { "row": "HT-405", "feature": "AQ-04" },
+      { "row": "HT-1202", "feature": "MS-04" },
+      { "row": "EN-17", "feature": "MS-04" },
+      { "row": "MA-Q3", "feature": "MS-04" },
+      { "row": "MA-Q3", "feature": "SA-06b" },
+      { "row": "MA-Q3", "feature": "TL-10" },
+      { "row": "MA-1001", "feature": "AQ-07" },
+      { "row": "FS-D6", "feature": "CO-10" },
+      { "row": "FS-D6", "feature": "CO-21" },
+      { "row": "LP-237", "feature": "TC-01" },
+      { "row": "LP-237", "feature": "TC-06" },
+      { "row": "LP-254", "feature": "TL-5" },
+      { "row": "WM-06", "feature": "SA-02" },
+      { "row": "WM-06", "feature": "NO-01" },
+      { "row": "MA-325", "feature": "NO-01" },
+      { "row": "SL-05", "feature": "SA-05" },
+      { "row": "TO-A3", "feature": "SA-02" },
+      { "row": "TO-A3", "feature": "AU-17" },
+      { "row": "HI-63", "feature": "SA-02" },
+      { "row": "AS-3001", "feature": "SA-02" },
+      { "row": "AS-3001", "feature": "TH-28" },
+      { "row": "AS-3003", "feature": "SA-02" },
+      { "row": "AS-3002", "feature": "SA-02" },
+      { "row": "AS-3002", "feature": "AU-17" },
+      { "row": "MA-509", "feature": "AU-17" },
+      { "row": "WR-35", "feature": "AU-06" },
+      { "row": "WR-39", "feature": "AU-06" },
+      { "row": "WR-A4", "feature": "AU-06" },
+      { "row": "WE-69", "feature": "AU-05" },
+      { "row": "WE-D7", "feature": "AU-05" },
+      { "row": "NW-40", "feature": "AU-05" },
+      { "row": "SL-25", "feature": "AU-05" },
+      { "row": "HT-1201", "feature": "AU-05" },
+      { "row": "HC-12", "feature": "AU-05" },
+      { "row": "MA-419", "feature": "TL-8" },
+      { "row": "MA-420", "feature": "TC-12" },
+      { "row": "MA-420", "feature": "TL-8" },
+      { "row": "MA-421", "feature": "TC-12" },
+      { "row": "MA-421", "feature": "TL-8" },
+      { "row": "MA-422", "feature": "TC-12" },
+      { "row": "MA-422", "feature": "TL-8" }
+    ]
   }
 ]
