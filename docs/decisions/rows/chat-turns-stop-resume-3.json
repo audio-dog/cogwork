@@ -128,7 +128,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-11",
-    "cites": ["HI-55", "HI-01", "LP-289"]
+    "cites": ["HI-55", "HI-01", "LP-289", "TS-05"]
   },
   {
     "id": "TC-11.11",
@@ -227,7 +227,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Harness compacts the conversation of a thread. The working row at the end of the timeline shows \"Compacting for\" and the time.",
+    "words": "The Harness compacts the conversation of a thread. The working row at the end of the timeline shows \"Compacting for\" and the time, with a shimmer.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-12",

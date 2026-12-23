@@ -67,14 +67,16 @@
       {
         "row": "MA-428",
         "reason": "Not TC-09: a known gap in the token counts of a turn that a daemon stop cut. US-01 and TC-01 list it, and it asks for no build."
+      },
+      {
+        "row": "PO-A6",
+        "reason": "AQ-03: Cogwork declines a request that a Harness cannot keep open when no turn runs. AQ-03 lists it, and no feature here makes a request."
       }
     ],
     "toOthers": [
       { "row": "CP-09", "feature": "TC-01" },
       { "row": "HI-10", "feature": "TC-01" },
       { "row": "HI-13", "feature": "TC-01" },
-      { "row": "HI-13", "feature": "SA-06b" },
-      { "row": "HI-65", "feature": "TL-11" },
       { "row": "MA-1020", "feature": "AQ-01" },
       { "row": "PO-01", "feature": "TC-01" },
       { "row": "PO-01", "feature": "AQ-01" },
@@ -89,7 +91,6 @@
       { "row": "PO-13", "feature": "TC-01" },
       { "row": "PO-15", "feature": "TC-01" },
       { "row": "PO-16", "feature": "TC-01" },
-      { "row": "PO-16", "feature": "SA-06b" },
       { "row": "PO-20", "feature": "TC-01" },
       { "row": "PO-21", "feature": "TC-01" },
       { "row": "PO-22", "feature": "TC-01" },
@@ -99,7 +100,6 @@
       { "row": "PO-30", "feature": "TC-01" },
       { "row": "PO-32", "feature": "TC-01" },
       { "row": "PO-33", "feature": "MO-02" },
-      { "row": "PO-34", "feature": "TC-06" },
       { "row": "PO-35", "feature": "TC-01" },
       { "row": "PO-40", "feature": "SA-06" },
       { "row": "PO-40", "feature": "TL-11" },
@@ -109,7 +109,6 @@
       { "row": "PO-50", "feature": "TC-01" },
       { "row": "PO-50", "feature": "MS-04" },
       { "row": "PO-51", "feature": "MS-04" },
-      { "row": "PO-52", "feature": "MS-02" },
       { "row": "PO-52", "feature": "PS-12" },
       { "row": "PO-60", "feature": "AQ-01" },
       { "row": "PO-61", "feature": "AQ-01" },
@@ -119,8 +118,6 @@
       { "row": "PO-A2", "feature": "SA-06" },
       { "row": "PO-A3", "feature": "MS-04" },
       { "row": "PO-A3", "feature": "MS-07" },
-      { "row": "PO-A6", "feature": "AQ-01" },
-      { "row": "PO-A6", "feature": "AQ-03" },
       { "row": "SL-25", "feature": "SA-06" },
       { "row": "SL-12", "feature": "TC-06" },
       { "row": "SL-13", "feature": "TC-06" },
@@ -137,7 +134,6 @@
       { "row": "MA-415", "feature": "TL-7" },
       { "row": "MA-418", "feature": "PS-10a" },
       { "row": "SP-HA-229", "feature": "PS-10a" },
-      { "row": "HE-05", "feature": "SA-06b" },
       { "row": "LP-222", "feature": "TL-11" },
       { "row": "LP-217", "feature": "TL-7" },
       { "row": "HI-06", "feature": "SA-06" },
