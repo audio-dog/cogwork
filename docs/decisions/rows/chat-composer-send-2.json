@@ -1,0 +1,388 @@
+[
+  {
+    "id": "CO-22.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the list of the row \"Send shortcut\" on the page Chat of Settings. The list shows \"Enter\", \"⌘ + Enter for multiline prompts\" and \"⌘ + Enter always\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3", "SP-CH-21", "AS-4301"]
+  },
+  {
+    "id": "CO-22.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\". A person opens the list of the row \"Send shortcut\". The item \"⌘ + Enter always\" has the selected mark, and the other two items have no mark.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-17"]
+  },
+  {
+    "id": "CO-22.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"⌘ + Enter always\" in the row \"Send shortcut\". The machine Settings file has the key `composer.sendShortcut` with the value `mod-enter`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3"]
+  },
+  {
+    "id": "CO-22.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of an open thread has the text \"Fix the test\". A person selects \"⌘ + Enter always\" in the row \"Send shortcut\" on the page Chat of Settings, goes back to the thread, and presses Enter in the composer. The composer has a new line, and the timeline shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "CO-22.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\". The row \"Follow-up behavior\" on the page Chat of Settings shows the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-8"]
+  },
+  {
+    "id": "CO-22.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"⌘ + Enter for multiline prompts\" in the row \"Send shortcut\". The row \"Follow-up behavior\" shows the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter for single-line prompts or ⌘ + Shift + Enter for multiline prompts to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-8", "SP-CH-21", "AS-4301"]
+  },
+  {
+    "id": "CO-22.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"⌘ + Enter always\" in the row \"Send shortcut\". The row \"Follow-up behavior\" shows the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Shift + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-8", "SP-CH-21", "AS-4301"]
+  },
+  {
+    "id": "CO-22.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\". A person changes the row \"Follow-up behavior\" from \"Steer\" to \"Queue\". The description of the row does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-8"]
+  },
+  {
+    "id": "CO-22.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the value `space` for the key `composer.sendShortcut`. A person opens the page Chat of Settings. The row \"Follow-up behavior\" shows the description \"Queue follow-ups while the agent runs or steer the current run. Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-8"]
+  },
+  {
+    "id": "CO-22.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message and presses Enter. The timeline shows the message with the mark \"Steer\", and no queued message shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["LP-282"]
+  },
+  {
+    "id": "CO-22.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message and presses Mod+Enter. The message shows as a queued message at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["LP-282", "KB-43", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "KB-43", "SP-CH-14"]
+  },
+  {
+    "id": "CO-22.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message and presses Mod+Enter. The timeline shows the message with the mark \"Steer\", and no queued message shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "KB-43"]
+  },
+  {
+    "id": "CO-22.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message of one line and presses Mod+Enter. The message shows as a queued message at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "KB-43", "SP-CH-8"]
+  },
+  {
+    "id": "CO-22.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter for multiline prompts\", \"Follow-up behavior\" is \"Steer\", and the open thread works. A person types a message of two lines and presses Mod+Shift+Enter. The message shows as a queued message at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "KB-43", "SP-CH-8"]
+  },
+  {
+    "id": "CO-22.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", and a person opens the \"Command\" menu of the Keybindings page. The item \"Composer: Opposite Queue or Steer Action\" shows the key caps of Mod+Shift+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "SP-CH-15", "KB-43"]
+  },
+  {
+    "id": "CO-22.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\", and a person opens the Keybindings page. The row \"Composer: Opposite Queue or Steer Action\" shows the key caps of Mod+Enter.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217", "SP-CH-15", "KB-43"]
+  },
+  {
+    "id": "CO-22.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has a rule for `composer.sendAlternate` with the key `Mod+Enter`. A person changes \"Send shortcut\" from \"Enter\" to \"⌘ + Enter always\". The file does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-KB-217"]
+  },
+  {
+    "id": "CO-22.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"Enter\". A person gives the command \"Composer: Opposite Queue or Steer Action\" the key Mod+Shift+Y on the Keybindings page and opens the page Chat. The description of \"Follow-up behavior\" still has \"Press ⌘ + Enter to do the opposite for one message.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-21", "AS-4301"]
+  },
+  {
+    "id": "CO-23.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread has one turn. A person puts the pointer on the message \"Fix the test\". Below the message, the time, \"Edit from here\" and \"Copy message\" show.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230", "LP-231"]
+  },
+  {
+    "id": "CO-23.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread is open. A person clicks \"Edit from here\" below a message. The dialog \"Edit from here?\" shows the buttons \"Cancel\", \"Revert files too\" and \"Revert and keep changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread has two turns. A person clicks \"Edit from here\" below the second message, then \"Revert and keep changes\". The timeline shows the first turn, and it does not show the second message and its reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second message of an idle thread is \"Fix the test\", and the composer is empty. A person clicks \"Edit from here\" below it, then \"Revert and keep changes\". The composer has the text \"Fix the test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second message of an idle thread has the attached image \"login.png\", and the composer is empty. A person clicks \"Edit from here\" below it, then \"Revert and keep changes\". The composer has the attachment \"login.png\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-messages-person.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second turn of an idle thread changed the file `notes.md`. A person clicks \"Edit from here\" below the second message, then \"Revert and keep changes\". The file `notes.md` on the disk keeps the change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread works in a worktree folder that no other thread uses, and its second turn changed the file `notes.md`. A person clicks \"Edit from here\" below the second message, then \"Revert files too\". The file `notes.md` on the disk has the text from before the second turn, and the timeline does not show the second message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230", "GC-50", "GC-53"]
+  },
+  {
+    "id": "CO-23.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Edit from here?\" is open for the second message of a thread. A person clicks \"Cancel\". The dialog closes, the timeline shows the two turns, and the composer has the same text as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "CO-23.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works. \"Edit from here\" below each message is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230", "GC-A6", "GC-53"]
+  },
+  {
+    "id": "CO-23.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread waits for an approval. \"Edit from here\" below each message is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230", "HM-26"]
+  },
+  {
+    "id": "CO-23.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn while one message was in the queue, so the queued message is held. A person puts the pointer on the button \"Edit from here\" below an earlier message. The button is disabled, and its tooltip shows \"Send or remove the queued messages first\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["AS-4302", "HM-26"]
+  },
+  {
+    "id": "CO-23.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped a turn while one message was in the queue, and then clicks \"Remove from queue\" on the queued message. \"Edit from here\" below an earlier message is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["AS-4302", "HM-26"]
+  },
+  {
+    "id": "CO-23.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sends a message with a file chip `login.ts`. The bubble of the message in the timeline shows the chip `login.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-233", "MA-434"]
+  },
+  {
+    "id": "CO-23.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with a file chip `login.ts`. The app restarts, and the person opens the thread. The bubble of the message shows the chip `login.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-composer.md#L38"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["MA-434", "LP-233"]
+  },
+  {
+    "id": "CO-23.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as succeeded, and its thread is open. A person opens the folded message that the Trigger sent, clicks \"Edit from here\", then \"Revert and keep changes\". The timeline shows no message, and the composer has the text of the message of the Trigger.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["GC-51", "LP-234", "LP-230"]
+  }
+]
