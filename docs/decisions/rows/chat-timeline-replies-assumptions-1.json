@@ -1,0 +1,24 @@
+[
+  {
+    "id": "AS-5601",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-243 gives a task list in a reply the control \"Toggle task\", and no row says what a click does. In the prototype a click changes the checkbox in the window. In t3code the checkbox of a reply is read-only, and \"Toggle task\" is only on a text that a person can change. A click on the checkbox changes it in the window and does nothing else: the message in the log does not change, and the agent gets nothing. After a restart of the app, the checkbox shows the text of the agent again. The other choice: the checkbox of a reply is read-only, and it has no name \"Toggle task\".",
+    "reason": "LP-243 names the control and the prototype changes the checkbox (`layout-prototype-markdown-blocks.tsx`). The log of a thread keeps each reply as the Harness wrote it (SS-20), so nothing can hold the change.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-5602",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-220 says that a steer cuts off the reply before it, and that the reply goes into the box \"Attempt 1 · Cut off by a steer\". HE-17 says that no Harness ends an attempt for a steer, and MA-427 gives a steer that the agent reads its place inside the turn. The box shows only when a steer ends the turn and a new turn starts with it, for example a steer with a file on Cursor (HI-A5). When the agent reads a steer inside the turn, the work before the steer folds below \"Worked for {time}\", with the time of the whole turn. The work after the steer folds below its own line \"Continued for {time}\", under the steer. The other choice: each steer puts the work before it into the box.",
+    "reason": "HE-17 is a finding from the three Harnesses, and MA-427 is later than LP-220. The description of TL-1 has the two forms, \"Continued for…\" for work after a steer and a different one for an attempt that a steer stopped.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
