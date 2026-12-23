@@ -15,7 +15,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "The prototype shows the chips of LP-290 in a row above the text, because its field is a plain text field, and the description of CO-12 says that a chip shows at the cursor. A chip of the composer is a part of the text: it goes to the place of the cursor, it is one unit, and Backspace immediately after it removes it. Each chip also has the remove button of the prototype: \"Remove {label}\" on a context chip, and \"Remove citation\" on a quote. Images and files that a person attaches stay above the text (LP-286). The other choice: all the chips are in a row above the text.",
+    "words": "AS-4101 puts the chip of a file, a folder, a thread, a Project and a pull request into the text, and AS-4102 does the same for an attached file that is not an image. The two do not name the chip of a Skill and the chip of a quote, and the prototype shows both in a row above the text. These two chips are also in the text, at the place of the cursor. Each chip of the composer is one unit, and Backspace immediately after it removes it. Each chip also has the remove button of the prototype: \"Remove {label}\" on a context chip, and \"Remove citation\" on a quote. The other choice: the Skills and the quotes are in a row above the text, and only the button removes a chip.",
     "reason": "The comment in `layout-prototype-composer-parts-chips.tsx` says that t3code writes the chips in its rich prompt and that this prompt is plain text. SP-AP-132 and WE-D4 show the chips in the text, and WE-G1 builds with Tiptap. LP-290 asks for a remove control, which t3code does not have.",
     "sources": [],
     "proof": "scenario",
@@ -50,6 +50,28 @@
     "system": "chat",
     "words": "CO-20 says that each thread keeps its draft. AS-219 gives a row of the thread list to the draft of a new thread only, and the cards of the prototype show no mark for a thread that exists and has text that a person did not send. The card of such a thread shows the icon \"Unsent draft\" while a different thread is open. On hover it also shows the button \"Discard draft\", which empties the composer of the thread and shows \"Discarded,\" and \"Undo\". The other choice: the card has no mark, and a person sees the text only in the thread.",
     "reason": "t3code has this icon and this button (`sidebar/SidebarThreadRow.tsx`), and AS-219 takes the same behaviour for a new thread. With no mark, a person can forget a text in a thread.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4206",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-233 gives each context chip in the bubble a tooltip, and no row gives the text of the tooltip of a Skill chip. The prototype has a text for a file, a thread and a pull request, and none for a Skill. In t3code the Skill chip has only the popover of LP-253. The tooltip of a Skill chip shows the description of the Skill, or its name when it has no description. The other choice: a Skill chip has the popover and no tooltip.",
+    "reason": "LP-233 names the Skill among the chips with a tooltip. The tooltips of the other chips show what the short label does not say, such as the full path of a file.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4207",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-1101 says that a person who deletes `cache/` loses each value that is only in the Local Storage of the window. t3code keeps the drafts there, and no row says where Cogwork keeps them. A draft, with its attachments, is a value that a person must not lose. It is a record at the root of the Data folder, and not in `cache/`, so it stays when a person deletes `cache/`. The other choice: the drafts are only in the Local Storage, and a person who deletes `cache/` loses them.",
+    "reason": "DF-03 permits a person to delete `cache/`, because the data in it is safe to delete. A text that a person wrote and did not send is in no other place.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

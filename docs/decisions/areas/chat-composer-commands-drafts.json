@@ -23,7 +23,28 @@
       "to": 4299
     },
     "reads": ["https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "AS-7018",
+        "reason": "Not CO-20: the row is about a change of a Workflow in the editor (AU-05), and it names CO-20 only as an example."
+      },
+      {
+        "row": "MA-614",
+        "reason": "Not CO-11: the row gives the colour of links and file chips, and a Skill chip is neither one. CO-12 and TL-5 have it."
+      },
+      {
+        "row": "HT-1101",
+        "reason": "Not CO-10: the row is about the message that a selected Skill sends. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "MA-1205",
+        "reason": "Not CO-10: the row is about the name of a Skill in the message on each Harness. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      },
+      {
+        "row": "SK-07",
+        "reason": "Not CO-10: the row is about how a selected Skill loads. MS-06 has it for the `/` menu, and CO-11 for the `$` menu."
+      }
+    ],
     "toOthers": [
       {
         "row": "MA-732",

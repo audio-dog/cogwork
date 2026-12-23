@@ -1,0 +1,377 @@
+[
+  {
+    "id": "CO-10.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has one turn. A person types `/bt` in the empty composer and presses Enter on \"/btw\". The composer has the text \"/btw \" with no chip, and the right panel shows no side chat.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-313", "LP-289"]
+  },
+  {
+    "id": "CO-10.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread of an active Run is open. A person types `/cl` in the empty composer. The menu does not show \"/clear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-6002"]
+  },
+  {
+    "id": "CO-10.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works on a goal in the open thread on Codex, and the Scenario holds the turn. A person sends `/goal pause`. The end of the timeline shows \"Goal paused\", and the timeline shows no queued message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-5903", "HI-A1"]
+  },
+  {
+    "id": "CO-10.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Show skills in slash menu\" on the page Chat of Settings is off, and the fake Claude Code reports the command `/review` and the Skill `deploy`. A person types `/` in the empty composer. The menu shows \"/review\", and it does not show \"deploy\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "CO-10.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code reports a Skill of Cogwork in its list of commands with the name `cogwork:<name>` and the alias `<name>`. A person types `/` in the empty composer. The menu shows one row for this Skill.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["MA-1127"]
+  },
+  {
+    "id": "CO-10.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Claude Code reports the Skill `notes:summary` of a plugin of the person. The person types `/` in the empty composer. The menu shows the Skill of the plugin.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["SP-TO-154"]
+  },
+  {
+    "id": "CO-10.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread uses Codex. A person types `/com` in the empty composer. The menu shows \"/compact\", and it does not show \"/compress\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-10",
+    "cites": ["AS-5902"]
+  },
+  {
+    "id": "CO-11.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The fake Harness reports the Skills `deploy` and `release`. A person types `$` in the composer, and the first row of the menu has the highlight. The person presses the down arrow key one time and then the up arrow key one time. The highlight goes to the second row and then back to the first row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-11.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Run now\", and the cursor is before \"now\". A person types `$dep` and presses Enter on the Skill `deploy`. The chip \"deploy\" is on the line of the text, between \"Run\" and \"now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["AS-4202", "AS-4101"]
+  },
+  {
+    "id": "CO-11.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Run\" and the chip of the Skill `deploy`. A person clicks \"Remove deploy\" on the chip. The chip goes, and the text \"Run\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["LP-290"]
+  },
+  {
+    "id": "CO-11.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the chip of the Skill `deploy`. The app starts again on the same Data folder, and the person opens the thread. The bubble of the message shows the chip \"deploy\" with its icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["MA-434", "LP-233"]
+  },
+  {
+    "id": "CO-11.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/.cursor/plugins` has a plugin with the Skill `release-notes`, and the open thread uses Cursor. A person types `$` in the composer. The menu shows \"release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-11",
+    "cites": ["AS-6505"]
+  },
+  {
+    "id": "CO-12.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Read\". A person attaches the image `shot.png` and the file `notes.md`. The image is a tile above the text, and the file is the chip \"notes.md\" in the text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-12.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the files `data.json`, `README.md` and `main.css` to the composer with `@`. The three chips show the JSON icon, the Markdown icon and the CSS icon.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["SP-AP-135", "SP-AP-181"]
+  },
+  {
+    "id": "CO-12.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds the file `data.zzz` to the composer with `@`. The chip shows the icon of a general file.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-12",
+    "cites": ["SP-AP-135", "SP-AP-181"]
+  },
+  {
+    "id": "CO-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Change now\", and the cursor is before \"now\". A person selects \"the port is 9334\" in a reply and clicks \"Cite\". The quote chip is on the line of the text, between \"Change\" and \"now\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["AS-4202", "AS-4101"]
+  },
+  {
+    "id": "CO-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Change it\" and then a quote chip, and the cursor is immediately after the chip. A person presses Backspace one time. The full chip goes, and the text \"Change it\" stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["AS-4202"]
+  },
+  {
+    "id": "CO-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open in the window. The client of the Scenario sends \"Change it\" to this thread with a quote \"the port is 9334\" that has the comment \"Why this port?\". The bubble in the window shows \"the port is 9334\", \"Why this port?\" and \"Change it\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-13",
+    "cites": ["MA-434"]
+  },
+  {
+    "id": "CO-14.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent \"First\" in the open thread, and presses the up arrow key one time in the empty composer. The person types \"X\". The composer shows \"XFirst\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-composer.tsx#L177"
+    ],
+    "proof": "scenario",
+    "feature": "CO-14",
+    "cites": ["LP-289"]
+  },
+  {
+    "id": "CO-18.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Menlo\" in \"Monospace font family\" on the page Appearance of Settings, and opens the preview of the attached file `a.ts`. The text of the file shows in \"Menlo\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["SP-AP-180", "SP-AP-136", "SP-AP-141"]
+  },
+  {
+    "id": "CO-18.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The preview of an attached Markdown file with a heading and a list shows the Markdown text. A person clicks \"Show rendered markdown\". The preview shows the heading and the list with their format.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L107"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The preview of an attached HTML file shows the HTML text. A person clicks \"Show rendered page\". The preview shows the page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L109"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The preview of an attached CSV file with 2 columns and 3 rows shows the text of the file. A person clicks \"Show table\". The preview shows a table with 2 columns.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L108"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person attaches the audio file `note.mp3` and opens its preview. The preview shows \"No preview for this file\", \"Save it to open in an app that supports mp3 files.\" and the button \"Save file\", and no player.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204"]
+  },
+  {
+    "id": "CO-18.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached audio file `note.mp3`. The bubble of the message shows the name \"note.mp3\" and no player.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4204", "MA-621"]
+  },
+  {
+    "id": "CO-18.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the preview of an attached Markdown file of 2,097,152 bytes. The person clicks \"Copy preview\". The clipboard has the first 1 MB of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L548"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached file `data.json`. The person points at the button \"Download data.json\" beside the file in the bubble. A tooltip shows \"Download data.json\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L1120"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached file `data.json`. The person clicks \"Download data.json\" in the bubble. The disk has a new file `data.json` with the same content.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineUserMessageRow.tsx#L1120"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel shows the tab \"data.json\" of a file of a sent message, and the composer is empty. A person clicks \"Add to chat\" in the header of the tab. The composer has the chip \"data.json\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L594"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4102"]
+  },
+  {
+    "id": "CO-18.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person sent a message with the attached file `data.json`, and the stored file is no longer in the Data folder. The person clicks \"data.json\" in the bubble. The right panel shows \"The attachment is unavailable.\" and the button \"Try again\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L263",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/fileSurfaceChrome.tsx#L193"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel shows \"The attachment is unavailable.\" for the file `data.json` of a sent message, and the stored file is again in the Data folder. A person clicks \"Try again\". The panel shows the content of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/fileSurfaceChrome.tsx#L193"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": []
+  },
+  {
+    "id": "CO-18.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel shows the attached Markdown file of a sent message with its format, and the focus is in the preview. A person presses `Mod+F`. A bar opens above the text with the field \"Find in file\", and the focus is in the field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/AttachmentFilePreview.tsx#L401"
+    ],
+    "proof": "scenario",
+    "feature": "CO-18",
+    "cites": ["AS-4503"]
+  }
+]

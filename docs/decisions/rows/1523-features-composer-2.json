@@ -25,7 +25,18 @@
       "apps/web/src/components/chat/TimelineUserMessageRow.tsx",
       "apps/web/src/components/chat/TimelineWorkGroupRows.tsx"
     ],
-    "bears": ["LP-232", "LP-249", "LP-286", "MA-624", "LP-216", "SS-51", "AS-4204"]
+    "bears": [
+      "LP-232",
+      "LP-249",
+      "LP-286",
+      "MA-624",
+      "LP-216",
+      "SS-51",
+      "AS-4204",
+      "AS-4102",
+      "MA-628",
+      "CS-05"
+    ]
   },
   {
     "id": "CO-20",
@@ -48,9 +59,11 @@
       "apps/web/src/lib/discardComposerDraft.ts",
       "apps/web/src/components/sidebar/SidebarDraftBlock.tsx",
       "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
-      "apps/web/src/components/ChatView.tsx"
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/components/Sidebar.tsx",
+      "apps/web/src/components/threadActionMenu.logic.ts"
     ],
-    "bears": ["AS-219", "AS-4205"]
+    "bears": ["AS-219", "AS-4205", "AS-4102", "AS-4207", "MA-444", "MA-624", "MA-1101", "SP-FR-258"]
   },
   {
     "id": "CO-21",
