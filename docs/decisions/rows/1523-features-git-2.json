@@ -139,8 +139,18 @@
     "proof": "scenario",
     "answer": "In",
     "does": "When the branch is behind its upstream, the Git action is Pull. A diverged branch shows a hint only.",
-    "files": ["apps/web/src/components/GitActionsControl.logic.ts"],
-    "bears": ["GC-60", "GC-A1"]
+    "files": [
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "apps/web/src/components/GitActionsControl.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/ThreadRepositorySections.tsx",
+      "apps/web/src/state/sourceControlActions.ts",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts"
+    ],
+    "bears": ["GC-60", "GC-A1", "GC-44", "AS-4803", "GC-15", "SP-AP-41", "LP-293"]
   },
   {
     "id": "GI-20",
@@ -154,8 +164,17 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A commit, push, or pull request on the default branch asks first. The person continues, or selects \"Check out feature branch & continue\".",
-    "files": [],
-    "bears": ["GC-62"]
+    "files": [
+      "apps/web/src/components/GitActionsControl.logic.ts",
+      "apps/web/src/components/GitActionsControl.tsx",
+      "packages/client-runtime/src/state/gitActions.ts",
+      "packages/shared/src/git.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/git/GitManager.ts",
+      "apps/server/src/git/sharedCheckoutGuard.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
+    "bears": ["GC-62", "SP-20", "AS-4803", "GC-18", "AS-4801", "AS-4804", "GC-60", "GC-61", "SP-AP-41"]
   },
   {
     "id": "GI-21",
@@ -171,9 +190,16 @@
     "does": "A Local thread shows \"Branch changed from X\" when the checkout is on a different branch. \"Restore branch\" switches back after a warning about uncommitted changes.",
     "files": [
       "apps/web/src/components/chat/ThreadActivityBanners.tsx",
-      "apps/web/src/components/chat/ChatOverlayHosts.tsx"
+      "apps/web/src/components/chat/ChatOverlayHosts.tsx",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/components/ChatView.logic.ts",
+      "apps/web/src/components/BranchToolbar.logic.ts",
+      "apps/web/src/components/chat/useThreadLifecycle.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/git/sharedCheckoutGuard.ts"
     ],
-    "bears": ["GC-18", "LP-269"]
+    "bears": ["GC-18", "LP-269", "GC-44", "LP-266", "AS-4801", "LP-267"]
   },
   {
     "id": "GI-22",
@@ -189,9 +215,11 @@
     "does": "A linked pull request with conflicts shows Resolve. The tooltip says the conflicts are resolved in this thread, or the branch is checked out in a new thread.",
     "files": [
       "apps/web/src/components/chat/ThreadDetailsPrRow.tsx",
-      "apps/web/src/components/pullRequest/PullRequestDetailActions.tsx"
+      "apps/web/src/components/chat/ThreadDetailsPrRows.tsx",
+      "apps/web/src/components/pullRequest/pullRequestDetail.logic.ts",
+      "apps/web/src/components/pullRequest/usePullRequestActions.ts"
     ],
-    "bears": ["GC-A1", "GC-15"]
+    "bears": ["GC-A1", "GC-15", "LP-293", "GC-71", "GC-72", "SP-AP-40"]
   },
   {
     "id": "GI-23",
@@ -205,8 +233,28 @@
     "proof": "scenario",
     "answer": "In",
     "does": "After cleanup removed a worktree, the next turn or terminal makes it again from its branch.",
-    "files": ["apps/server/src/workspace/restoreMissingWorktree.ts"],
-    "bears": ["GC-16"]
+    "files": [
+      "apps/server/src/workspace/restoreMissingWorktree.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/server/src/orchestration-v2/ProviderTurnStartService.ts",
+      "apps/server/src/orchestration-v2/ThreadManagementService.ts",
+      "apps/server/src/ws.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/web/src/components/chat/WorktreeSetupCard.tsx"
+    ],
+    "bears": [
+      "GC-16",
+      "GC-12",
+      "SP-WT-92",
+      "GC-03",
+      "CM-02",
+      "GC-17",
+      "GC-06",
+      "HI-56",
+      "AS-4802",
+      "MA-517",
+      "SP-07"
+    ]
   },
   {
     "id": "GI-24",
@@ -222,8 +270,8 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The agent reads the worktree of its thread (`t3_worktree_status`) and lists branches and checkouts (`t3_worktree_list`).",
-    "files": ["apps/server/src/mcp/toolkits/worktree/tools.ts"],
-    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17"]
+    "files": ["apps/server/src/mcp/toolkits/worktree/tools.ts", "apps/server/src/mcp/WorktreeMcpService.ts"],
+    "bears": ["FS-R2", "TO-01", "TO-03", "GC-23", "SP-17", "GC-01"]
   },
   {
     "id": "GI-25",
@@ -237,7 +285,16 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A setting gives the interval, in seconds, at which t3code refreshes remote branch status. ST-15 has the profile only.",
-    "files": ["apps/web/src/components/settings/BackgroundActivitySettings.tsx"],
+    "files": [
+      "apps/web/src/components/settings/BackgroundActivitySettings.tsx",
+      "apps/web/src/components/settings/IntervalSecondsField.tsx",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "packages/shared/src/backgroundActivitySettings.ts",
+      "packages/contracts/src/settings.ts",
+      "apps/server/src/vcs/VcsAutomaticFetchInterval.ts",
+      "apps/server/src/vcs/VcsStatusBroadcaster.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts"
+    ],
     "bears": [
       "FS-R1",
       "GC-44",
@@ -248,7 +305,40 @@
       "SP-SC-7",
       "SP-SC-8",
       "SP-SC-9",
-      "SP-Q301"
+      "SP-Q301",
+      "SP-SC-1",
+      "SP-SC-101",
+      "SP-Q300",
+      "SP-FR-102",
+      "SP-FR-103",
+      "SP-SC-104",
+      "LO-38",
+      "SP-FR-108",
+      "SP-FR-226",
+      "SP-FR-104",
+      "SP-FR-105",
+      "SP-SC-102",
+      "SP-SC-11",
+      "SP-FR-112",
+      "SP-FR-109",
+      "SP-FR-110",
+      "SP-FR-113",
+      "SP-SC-10",
+      "SP-SC-2",
+      "SP-FR-115",
+      "SET-19",
+      "SP-FR-117",
+      "SP-FR-132",
+      "SP-SC-125",
+      "SP-FR-144",
+      "SP-FR-146",
+      "SP-FR-134",
+      "SP-FR-116",
+      "SP-SC-100",
+      "SP-SC-77",
+      "SP-SC-119",
+      "LO-16",
+      "SP-FR-168"
     ]
   }
 ]

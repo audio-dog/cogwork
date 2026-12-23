@@ -1,0 +1,46 @@
+[
+  {
+    "id": "AS-4801",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-18 says that a Local thread records the branch of its first turn, and the tooltip of the banner in the prototype says \"This thread last ran on {branch}. Sending will continue on {branch}.\" The spec assumes that a message on a different branch makes that branch the recorded branch of the thread, and that a branch that a Git action of the thread makes does the same. The banner then goes, and Cogwork compares a later change of the branch with the new one. The other choice: the recorded branch stays that of the first turn, and the banner shows until the person restores the branch or dismisses the banner.",
+    "reason": "The words of the prototype banner are true only with the last branch. t3code writes the branch of the folder into the thread at each send on a different branch (read in source, `useComposerSend.ts`).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4802",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-16 says that Cogwork makes a removed worktree folder again from its local branch, and that the card of GC-06 shows when the branch is gone. No row says what occurs when only the local branch is gone and the remote has the branch. The spec assumes that the card shows also in this case, and that Cogwork makes no local branch by itself. The other choice: Cogwork makes the local branch again from the branch of the remote, as t3code does.",
+    "reason": "GC-16 names the local branch, and GC-06 gives the choice to the person when Cogwork cannot make the folder. The branch of the remote can have other commits than the local branch had.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4803",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "t3code has two texts for the Git action of a branch that diverged and for the question on the default branch. Its desktop UI says \"ref\" (\"Sync ref\", \"Push to default ref?\"), and its shared module `gitActions.ts` says \"branch\" (\"Sync branch\", \"Push to default branch?\"). The spec assumes the text with \"branch\". The other choice: the text with \"ref\".",
+    "reason": "GC-62 says \"default branch\". t3code says \"ref\" because it also has Jujutsu bookmarks. Cogwork has no Jujutsu (LO-39), and SP-SC-111 removes a Jujutsu word from a text of t3code for this reason.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4804",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-62 says that a pull request on the default branch asks first. In t3code the item \"Create PR\" is disabled on the default branch, so no control of the window starts that action there. The spec assumes that the item is disabled also in Cogwork, and that the question covers \"Push\" and \"Commit & push\". The check before an action covers each action that opens a pull request, so a control that a later ticket adds also asks. The other choice: with a local change on the default branch, the Git action is \"Commit, push & create PR\", and it asks first.",
+    "reason": "GitHub does not permit a pull request from a branch to the same branch, so \"continue\" has no result there. A person gets a new branch from the question of \"Commit & push\", and \"Create PR\" is then available.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]
