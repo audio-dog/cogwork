@@ -142,24 +142,26 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent runs `gh pr comment 12 --body \"Done\"` in a turn. The activity log of the thread shows the command.",
+    "words": "The agent runs `gh pr comment 12 --body \"Done\"` in a turn. The pull request #12 on the fake GitHub has the comment \"Done\" from the account of `gh`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
     ],
     "proof": "scenario",
     "feature": "SC-11a",
-    "cites": ["TO-01", "NW-52"]
+    "cites": ["TO-02", "SP-17", "MA-807"]
   },
   {
     "id": "SC-11a.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the terminal of a thread and runs `gh pr view 12`. The terminal shows the title of the pull request #12 of the fake GitHub.",
-    "sources": [],
+    "words": "The pull request #12 of the fake GitHub has the title \"Fix the login\". The agent runs `gh pr view 12` in a turn. The output of the command has \"Fix the login\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
     "proof": "scenario",
     "feature": "SC-11a",
-    "cites": ["MA-807"]
+    "cites": ["TO-02", "TO-03", "MA-807"]
   },
   {
     "id": "SC-11a.3",
@@ -225,7 +227,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11a",
-    "cites": ["TO-11"]
+    "cites": ["TO-11", "AS-7024"]
   },
   {
     "id": "SC-11a.9",
@@ -247,6 +249,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SC-11a",
-    "cites": ["TO-11"]
+    "cites": ["TO-11", "AS-7024"]
   }
 ]

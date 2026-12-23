@@ -91,6 +91,26 @@
       {
         "row": "NW-A3",
         "reason": "AU-07a lists it: an occurrence that a Run got is done when the Run ends."
+      },
+      {
+        "row": "SP-SC-91",
+        "reason": "IS-04 lists it: the Linear teams of a Project."
+      },
+      {
+        "row": "RD-621",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "RD-622",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "RD-903",
+        "reason": "Not SC-01a: the row is about the page Connections of Slack, Granola, Notion and Magic Patterns, which has no GitHub (AS-7402). The row is for MS-07."
+      },
+      {
+        "row": "AS-5109",
+        "reason": "Not SC-09 and not SC-10: AS-4907 has the lower number and decides the input of `thread-link`. The row is for IS-06."
       }
     ],
     "toOthers": [
@@ -211,10 +231,6 @@
         "feature": "IS-04"
       },
       {
-        "row": "SP-SC-91",
-        "feature": "IS-04"
-      },
-      {
         "row": "SP-SC-92",
         "feature": "IS-04"
       },
@@ -252,14 +268,6 @@
       },
       {
         "row": "SP-SC-90",
-        "feature": "IS-06"
-      },
-      {
-        "row": "SP-SC-91",
-        "feature": "IS-06"
-      },
-      {
-        "row": "SP-SC-124",
         "feature": "IS-06"
       },
       {

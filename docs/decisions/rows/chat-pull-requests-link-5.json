@@ -132,13 +132,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No Project has the Repository `acme/other`. A person pastes `https://github.com/acme/other/pull/3` in the dialog \"Link pull request\". The dialog shows \"No project on this machine can read github.com/acme/other.\", and \"Link\" is disabled.",
+    "words": "No Project has the Repository `acme/other`, which has the pull request #3. A person pastes `https://github.com/acme/other/pull/3` in the dialog \"Link pull request\" and clicks \"Link\". The dialog closes, and the tab \"Linked\" has a row with the pull request #3.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/pullRequestLinkInput.ts#L94"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/usePullRequestLinking.ts#L40"
     ],
     "proof": "scenario",
     "feature": "SC-09",
-    "cites": ["AS-4901"]
+    "cites": ["CM-42"]
   },
   {
     "id": "SC-09.13",
@@ -292,7 +292,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SC-09",
-    "cites": ["CM-42", "GC-71", "PM-24"]
+    "cites": ["CM-42", "GC-71", "PM-24", "PM-33"]
   },
   {
     "id": "SC-09.25",

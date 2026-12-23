@@ -1,0 +1,305 @@
+[
+  {
+    "id": "SC-01a.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page \"Source control & issues\" is open, `gh` has a login for github.com, and \"Use GitHub on github.com\" is on. An editor writes `\"sourceControl.hosts.github.com.enabled\": false` in the machine Settings file. The switch is off.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-100", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the details of the row \"GitHub\". The password field with the label \"Token\" has the accessible name \"GitHub token\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-29"]
+  },
+  {
+    "id": "SC-01a.84",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off. A person turns it on, and opens the sources of the Add Project browser. The browser has the row \"GitHub repository\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-22", "SP-SC-86"]
+  },
+  {
+    "id": "SC-01a.85",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off. A person turns it on, and opens the dialog \"Publish repository\". The step \"Provider\" has the card \"GitHub\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-22", "SP-SC-86"]
+  },
+  {
+    "id": "SC-01a.86",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A token is saved for github.com. A person turns off the switch of each GitHub host. The status dot on the GitHub icon is green.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-19"]
+  },
+  {
+    "id": "SC-01a.87",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Token\" has a token. A person types three spaces in the empty field \"Host\". The button \"Save\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-31"]
+  },
+  {
+    "id": "SC-01a.88",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Tokens are saved for github.com and github.acme.dev, and the field \"Host\" has \"github.com\". A person clicks \"Remove\". The line below the fields is \"Saved for github.acme.dev.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-32", "SP-SC-30"]
+  },
+  {
+    "id": "SC-01a.89",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Host\" has \"not a host\", and the field \"Token\" has a token. A person clicks \"Save\". The field \"Host\" still has \"not a host\", and the field \"Token\" still has a text.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-85", "AS-4903"]
+  },
+  {
+    "id": "SC-01a.90",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No token is saved, and a person typed a token in the field \"Token\" with no click on \"Save\". The app starts again, and the person opens the details of the row \"GitHub\". The field \"Token\" is empty with the placeholder \"Not set\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["AS-4904"]
+  },
+  {
+    "id": "SC-01a.91",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns off \"Offer GitHub when adding or publishing a project\". The machine Settings file has a key for the switch with the value `false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-86", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.92",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has a login for github.com. A person turns off \"Use GitHub on github.com\". The machine Settings file has `\"sourceControl.hosts.github.com.enabled\": false`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-87", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.93",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "`gh` has the logins \"octocat\" and \"octo-work\" for github.com. A person picks \"octo-work\" in the select \"GitHub account for github.com\". The machine Settings file has `\"sourceControl.hosts.github.com.login\": \"octo-work\"`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["SP-SC-87", "SP-SC-116"]
+  },
+  {
+    "id": "SC-01a.94",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A token is saved for github.com. A person opens the page \"Connections\" of Settings. The page has no row for GitHub.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-01a",
+    "cites": ["AS-7402"]
+  },
+  {
+    "id": "SC-02.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has \"Custom instructions\" with \"Keep it plain.\", and the Project \"docs\" has \"Custom instructions\" with \"Write in French.\" A person selects \"docs\" on the page \"Source control & issues\". The text area shows \"Write in French.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67"]
+  },
+  {
+    "id": "SC-02.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of a thread is on GitHub with a commit that \"main\" does not have, and it has no pull request. A person clicks \"Create PR\" in the Git actions of the thread. The fake GitHub has an open pull request from that branch.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["GC-60"]
+  },
+  {
+    "id": "SC-02.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"write my own\" in the search field of Settings. The results have \"Commit and pull request writing\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-62"]
+  },
+  {
+    "id": "SC-02.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"change request description\" in the search field of Settings. The results have \"Follow pull request templates\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-71"]
+  },
+  {
+    "id": "SC-02.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project has the key `sourceControl.writingInstructions`. A person selects the Project on the page \"Source control & issues\". The row \"Commit and pull request writing\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-67", "SP-SC-115", "SP-SC-125", "SP-FR-146"]
+  },
+  {
+    "id": "SC-02.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of a Project has the key `sourceControl.followPullRequestTemplates`. A person selects the Project on the page \"Source control & issues\" and opens \"Advanced\". The row \"Follow pull request templates\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-02",
+    "cites": ["SP-SC-71", "SP-SC-115", "SP-FR-146"]
+  },
+  {
+    "id": "SC-09.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread has the Repositories `web` and `api`, and the row \"api\" is open in the part \"Repositories\" of the details card. A person types \"#12\" in the dialog \"Link pull request\". Below the field, the dialog shows \"github.com/acme/api #12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["MA-905", "AS-4605", "AS-4910"]
+  },
+  {
+    "id": "SC-09.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread has two Repositories. The agent calls the Tool `thread-link` with the pull request `12`. The Tool call gives a failure that asks for the URL, and the tab \"Linked\" has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-40", "MA-905", "AS-4910"]
+  },
+  {
+    "id": "SC-09.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "On the fake GitHub, the branch `fix/login` has the merged pull request #12 and the closed pull request #13, and no open one. A person starts a thread on that branch, and the clock moves 5 minutes forward. The tab \"Linked\" has no row for #12 and no row for #13.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["GC-71"]
+  },
+  {
+    "id": "SC-09.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the thread is `acme/example`. The agent calls the Tool `thread-link` with the pull request `12`. The tab \"Linked\" has a row with the pull request #12 of `acme/example`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "AS-4907"]
+  },
+  {
+    "id": "SC-10.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12, which is open. A person settles the thread, opens it from the shelf \"Settled\" of the sidebar, and opens the menu \"Actions for #12\" in the tab \"Linked\". The menu has no \"Watch for changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/threadPullRequestCompatibility.ts#L17"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A settled thread has the linked pull request #12, which is open. The agent of a different thread calls the Tool `thread-link` with the settled thread, #12 and `watch: true`. The Tool call gives a failure, and the row of #12 in the tab \"Linked\" of the settled thread has no icon \"Watching\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L4820"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "TO-11", "TO-40"]
+  },
+  {
+    "id": "SC-11a.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The check \"test\" of the pull request #12 failed on the fake GitHub, and its log has the line \"1 test failed\". The agent runs `gh run view` with `--log-failed` for the run of that check. The output of the command has \"1 test failed\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["TO-01", "TO-03", "MA-807"]
+  },
+  {
+    "id": "SC-11a.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The check \"test\" of the pull request #12 failed on the fake GitHub. The agent runs `gh run rerun` for the run of that check. The fake GitHub shows that the check \"test\" runs again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-11a",
+    "cites": ["NW-52", "MA-807"]
+  }
+]

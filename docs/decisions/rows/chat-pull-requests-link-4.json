@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The select has \"Custom instructions\", no instructions are saved, and the last commit has the subject \"Repair the old login\". A person clicks \"Push & create PR\". The request for the text that the fake Harness gets has neither \"Repair the old login\" nor \"Conventional Commit\".",
+    "words": "A commit that is on \"main\", and that the pull request does not have, has the subject \"Repair the old login\". The select has \"Custom instructions\" with no saved instructions, and a person clicks \"Push & create PR\". The request for the text that the fake Harness gets has neither \"Repair the old login\" nor \"Conventional Commit\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/git/GitManager.ts#L1196"
     ],
@@ -358,11 +358,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of a Project has the key `sourceControl.writingStyle`. A person selects the Project on the page \"Source control & issues\". The row \"Commit and pull request writing\" shows \"This file cannot hold this setting. The key is ignored.\"",
+    "words": "The Project file of a Project has the key `sourceControl.writingStyle`. A person selects the Project on the page \"Source control & issues\". The row \"Commit and pull request writing\" shows \".cogwork/settings.jsonc This file cannot hold this setting. The key is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "SC-02",
-    "cites": ["SP-SC-115"]
+    "cites": ["SP-SC-115", "SP-FR-146"]
   },
   {
     "id": "SC-02.60",
