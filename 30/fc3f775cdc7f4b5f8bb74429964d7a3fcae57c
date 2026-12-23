@@ -1,0 +1,25 @@
+docs/decisions/areas/chat-timeline-lines.json
+  s_c8d82926218d7d::t_b16290f52d89e1 7,63-66
+docs/decisions/rows/1523-features-timeline-7.json
+  s_c8d82926218d7d::t_f44a34168ca3fa 115-116,267-269
+docs/decisions/rows/1537-timeline-lines-4.json
+  s_c8d82926218d7d::t_70dbc50c57d57d 328-338
+docs/spec/chat/timeline-lines.md
+  s_c8d82926218d7d::t_77c733974ff4dc 54-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "30fc3f775cdc7f4b5f8bb74429964d7a3fcae57c",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
