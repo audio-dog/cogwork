@@ -201,7 +201,7 @@
         "words": "AS-4609 (composer while the card shows a failure), AS-4610 and AS-5406 (folder and terminal of \"Open terminal\" on the card) bear on TC-10 and are not in its bears, so the ticket of TC-10 does not get them.",
         "source": "AS-4609",
         "verdict": "not-covered",
-        "rows": ["AS-4609", "AS-4610", "AS-5406"],
+        "rows": ["AS-4609", "AS-4610"],
         "resolution": {
           "kind": "fixed",
           "rows": ["TC-10.5", "TC-10.9"]

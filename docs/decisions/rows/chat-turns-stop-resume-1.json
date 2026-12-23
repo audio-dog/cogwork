@@ -250,7 +250,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The timeline shows an error row with the button \"Resume\". A person clicks \"Resume\". The agent works again in the thread, and the timeline shows no new message of the person.",
+    "words": "The Harness reported an error during a turn, and the timeline shows an error row with the button \"Resume\". A person clicks \"Resume\". The agent works again in the thread, and the timeline shows no new message of the person.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-08",

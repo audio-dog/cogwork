@@ -74,7 +74,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-10",
-    "cites": ["GC-06", "AS-4610", "AS-5406"]
+    "cites": ["GC-06", "AS-4610"]
   },
   {
     "id": "TC-11.14",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-12",
-    "cites": ["HI-01", "HI-23", "LP-281"]
+    "cites": ["HI-01", "HI-23", "LP-281", "TS-05"]
   },
   {
     "id": "TC-12.28",
