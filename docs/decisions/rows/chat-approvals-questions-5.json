@@ -1,0 +1,343 @@
+[
+  {
+    "id": "AQ-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes an image into the composer for the answer to a question and presses Enter with no text. The fake Harness gets the path of the saved image as the answer, and the file at the path is the image.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["MA-444"]
+  },
+  {
+    "id": "AQ-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes no own answer. The composer has no button \"Attach files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ChatComposer.tsx#L1467-L1471"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows a question that takes no own answer. A person drops `log.txt` on the composer, and a toast shows \"This question cannot accept attachments.\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/useComposerAttachmentIntake.ts#L172-L183"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer shows the first of two questions, and the composer shows the tile of `log.txt`. A person goes to the second question, and the composer does not show the tile. The person clicks \"Previous\", and the composer shows the tile again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer of a thread has the tile of `notes.txt` in its draft, and the agent asks a question. The composer does not show `notes.txt` while the question shows, and after the answer it shows `notes.txt` again.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/question-attachments.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer shows the tile of `log.txt` for the answer to a question. A person clicks an option in the drawer, and the fake Harness gets the option and no path, and the composer then shows `log.txt` in the draft of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/questionAttachments.ts#L336-L361"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered a question with \"See the log\", an image and `log.txt`. A click on the line of the answer in the timeline shows the question, \"See the log\", the image, and a link with the name `log.txt`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkEntryRow.tsx#L901-L963"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person answered the question \"Old name\" with `log.txt` and no text. The line of the answer in the timeline shows `log.txt`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/work-log/userInput.ts#L57-L80"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": []
+  },
+  {
+    "id": "AQ-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread asks a question that does not block the turn. A person answers it with `log.txt` during the turn, and the fake Harness gets a steer with `log.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-05",
+    "cites": ["MA-1008"]
+  },
+  {
+    "id": "AQ-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread asks a question that does not block the turn, with the options \"Yes\" and \"No\", and it continues to work. The drawer above the composer shows the question and its options, and the timeline shows the new work of the turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["LP-261", "HI-46", "HI-48"]
+  },
+  {
+    "id": "AQ-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread asks a question that does not block the turn. The timeline does not show the text of the question as a reply of the agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HE-15", "ET-21"]
+  },
+  {
+    "id": "AQ-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn shows, and the turn runs. A person clicks an option in the drawer, and the drawer goes and the fake Harness gets the answer as a steer of the turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "AQ-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn shows, and the turn runs. A person types \"Only the first one\" in the composer and presses Enter, and the fake Harness gets \"Only the first one\" as a steer of the turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "AQ-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asked a question that does not block the turn, and the turn ended. The drawer above the composer continues to show the question.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/providers-codex.md#L51"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "AQ-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn ended, and its question continues to show. A person clicks an option in the drawer, and a new turn starts with the answer as its message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-46"]
+  },
+  {
+    "id": "AQ-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn shows. A person clicks \"Dismiss question without answering\", and the drawer goes and the fake Harness gets no message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/providers-codex.md#L51"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["LP-261"]
+  },
+  {
+    "id": "AQ-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread runs, and a question that does not block it waits. The card of the thread is in the shelf \"Working\", which is open, and it shows \"Working\" and not \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["MA-1004", "AS-6104"]
+  },
+  {
+    "id": "AQ-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asked a question that does not block the turn, the turn ended, and the thread is not open. The row of the thread in the list shows \"Done\", and not \"Input\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["AS-6104", "MA-1004"]
+  },
+  {
+    "id": "AQ-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn waits, and the turn runs. A person clicks \"Stop generation\", and the drawer goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-02"]
+  },
+  {
+    "id": "AQ-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn ended, and its question waits. The clock moves 24 hours forward, and the drawer continues to show the question.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["HI-44"]
+  },
+  {
+    "id": "AQ-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A question that does not block the turn waits, and the turn stops at a usage limit. Above the composer, the banner \"Usage limit reached\" and the drawer of the question show together.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-06",
+    "cites": ["LP-267"]
+  },
+  {
+    "id": "AQ-07.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of a thread has the hook `.husky/pre-push`, the thread is in \"Supervised\" on Claude Code, and its branch is `fix/login`. The agent calls the Tool `publish-pull-request` with the title \"Fix the login\". The timeline shows \"Run this repository's push hooks?\", \"Branch\" with `fix/login`, and \"Hook file\" with `.husky/pre-push`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["LP-257", "GC-63", "AM-04", "MA-1001", "TO-11", "MA-1009"]
+  },
+  {
+    "id": "AQ-07.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Git configuration of a Repository has a hook for `pre-push` with the command `pnpm lint`, and the thread is in \"Supervised\" on Claude Code. The agent calls the Tool `publish-pull-request`, and the question shows \"Configured hook\" with `pnpm lint`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["LP-257"]
+  },
+  {
+    "id": "AQ-07.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. It shows \"Waiting for approval\" and the buttons \"Decline\", \"Approve\" and \"More approval options\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["LP-255"]
+  },
+  {
+    "id": "AQ-07.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"More approval options\", and the menu shows \"Cancel\", and it does not show \"Always allow this session\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["MA-1001"]
+  },
+  {
+    "id": "AQ-07.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. The remote does not have the branch, and the fake GitHub got no pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63"]
+  },
+  {
+    "id": "AQ-07.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits, and the hook writes the file `hook-ran`. A person clicks \"Approve\", and the file exists, the remote has the branch, and the fake GitHub gets the pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["GC-63"]
+  },
+  {
+    "id": "AQ-07.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The question about the push hooks waits. A person clicks \"Approve\", and it becomes the line \"Push hooks approval · Approved\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-requests-approvals.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AQ-07",
+    "cites": ["LP-255"]
+  }
+]
