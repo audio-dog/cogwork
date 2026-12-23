@@ -1,0 +1,48 @@
+packages/decisions/src/checkout.ts
+  s_c8d82926218d7d::t_33f94faa1eb334 9
+  s_c8d82926218d7d::t_6f4c1f8ea71bef 20,31
+  s_c8d82926218d7d::t_2a4b8a8f213713 85-86
+packages/decisions/src/map.ts
+  s_c8d82926218d7d::t_33f94faa1eb334 38-40,65-71,73-76
+  s_c8d82926218d7d::t_2a4b8a8f213713 1-37,41-64,72,77
+packages/decisions/src/github.ts
+  s_c8d82926218d7d::t_2a4b8a8f213713 8,15,42-54,92-111,150-166,205-216
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_6f4c1f8ea71bef 18,28,275-287,289
+  s_c8d82926218d7d::t_33f94faa1eb334 288,290
+  s_c8d82926218d7d::t_48a72557aab859 291
+packages/decisions/src/main.ts
+  s_c8d82926218d7d::t_2a4b8a8f213713 8,16
+packages/decisions/src/commands.test.ts
+  s_c8d82926218d7d::t_2a4b8a8f213713 49
+packages/decisions/src/map.test.ts
+  s_c8d82926218d7d::t_33f94faa1eb334 43-50,55-57
+  s_c8d82926218d7d::t_6f4c1f8ea71bef 1-42,51-54,58-60
+packages/decisions/stages/map-check.md
+  s_c8d82926218d7d::t_5929c247a104a7 1-60
+packages/decisions/stages/map-triage.md
+  s_c8d82926218d7d::t_5929c247a104a7 1-159
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_5929c247a104a7 121-153
+  s_c8d82926218d7d::t_72c55349f1194d 154
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_5929c247a104a7 49
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_2a4b8a8f213713 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e46ea615c949f59cef71434f909fd35bbb8defb7",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
