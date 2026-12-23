@@ -96,22 +96,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person queues the message \"Then run the tests\" while the agent works, and presses Stop. The queued message stays above the composer, and \"Edit from here\" under each sent message is disabled.",
+    "words": "A person queues the message \"Then run the tests\" while the agent works, and clicks \"Stop generation\". The person points at \"Edit from here\" under an earlier sent message. The button is disabled, and its tooltip shows \"Send or remove the queued messages first\".",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["HM-26", "AS-4502"]
+    "cites": ["HM-26", "AS-4302"]
   },
   {
     "id": "DI-09.10",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person queued a message, pressed Stop, and then removes the queued message. \"Edit from here\" under each sent message is enabled.",
+    "words": "A person queued a message, clicked \"Stop generation\", and then removes the queued message. \"Edit from here\" under each sent message is enabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["HM-26", "AS-4502"]
+    "cites": ["HM-26", "AS-4302"]
   },
   {
     "id": "DI-09.11",
@@ -131,11 +131,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The turn of a thread on Claude Code ended, and a dev server of the agent runs in the background. A person presses Stop. \"Edit from here\" under the sent message is enabled.",
+    "words": "The turn of a thread on Claude Code ended, and the command `npm run dev` of the agent runs in the background. A person clicks \"Stop\" in the line \"Running · npm run dev\" at the end of the timeline. \"Edit from here\" under the sent message is enabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-09",
-    "cites": ["PO-04", "AS-4507"]
+    "cites": ["PO-04", "AS-4507", "LP-273"]
   },
   {
     "id": "DI-09.13",
@@ -347,5 +347,16 @@
     "proof": "scenario",
     "feature": "DI-09",
     "cites": ["HT-718", "GC-52"]
+  },
+  {
+    "id": "DI-09.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person rewound a thread of three turns to its second sent message, and sends \"Try a different way\". The timeline shows the first turn, \"Try a different way\" and its reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-52", "HT-704"]
   }
 ]

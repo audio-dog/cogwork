@@ -15,8 +15,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "HM-26 says that Cogwork refuses a rewind with a queued message or with an open request. LP-230 disables \"Edit from here\" only while the thread works, and t3code does not refuse these cases. A queued message can wait with no turn, because a Stop holds the queue (HI-02). \"Edit from here\" is disabled while the thread has a queued message or an open approval request or question, as it is while the thread works. The other choice: the button stays enabled, and a click shows an error in the alert at the top of the timeline.",
-    "reason": "HM-26 is the refusal. LP-230 shows a refusal of the same kind as a disabled button. A button that always fails is worse than a disabled one.",
+    "words": "HM-26 says that Cogwork refuses a rewind with an open request. LP-230 disables \"Edit from here\" only while the thread works, and t3code does not refuse this case. A request can wait with no turn: a question of the agent that does not block the turn stays after the end of the turn (HI-46). \"Edit from here\" is disabled while the thread has an open approval request or question, with the tooltip \"Answer the open request first\". The other choice: the button stays enabled, and a click shows an error in the alert at the top of the timeline.",
+    "reason": "HM-26 is the refusal. LP-230 shows a refusal of the same kind as a disabled button, and HI-01 gives a disabled control its cause. AS-4302 has the same form for a queued message.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -50,17 +50,6 @@
     "system": "chat",
     "words": "DI-15 has the action \"open in the browser panel\" for an HTML file and a PDF file, and the built-in browser is Later (BR-01). FS-A2 sends each other link and address to the system browser, and it does not name a file. The header of the file viewer has the button \"Open file in browser\" for an HTML file and for a PDF file, and it opens the file in the system browser. The other choice: no such button until the built-in browser is built.",
     "reason": "FS-A2 gives the same answer for each other thing that t3code opens in its built-in browser. The label of t3code is \"Open file in preview browser\", and Cogwork has no preview browser.",
-    "sources": [],
-    "proof": "scenario",
-    "state": "open"
-  },
-  {
-    "id": "AS-4506",
-    "ticket": 1537,
-    "kind": "assumption",
-    "system": "chat",
-    "words": "GC-43 says that the turn diff in a shared folder can hold the changes of a different thread, and that the turn says so. No row gives the words or the place, and t3code shows nothing. When a turn of a different thread ran in the same working folder during the turn, a note above the diff of that turn shows \"This turn can include changes of another thread in the same folder.\" The note shows in the tab \"Diff\" with the turn as the source, and not in the timeline. The other choice: the note shows for each turn of a folder that more than one thread uses.",
-    "reason": "t3code puts each other limit of a diff in a note at that place, for example \"This preview exceeds the size limit. Changes shown are incomplete.\" The counts and the files of the turn show there.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

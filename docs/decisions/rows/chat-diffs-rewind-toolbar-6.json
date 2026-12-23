@@ -1,74 +1,358 @@
 [
   {
-    "id": "DI-16.17",
+    "id": "DI-15.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Find in PDF\" is open. A person types \"zzz\", and the PDF does not have it. The bar shows \"0/0\", and \"Next matching page\" is disabled.",
+    "words": "A person right-clicks a file in the file tree and clicks \"Copy path\". The clipboard has the absolute path of the file.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L685"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L294"
     ],
     "proof": "scenario",
-    "feature": "DI-16",
+    "feature": "DI-15",
     "cites": ["GC-A1"]
   },
   {
-    "id": "DI-16.18",
+    "id": "DI-15.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Find in PDF\" is open. A person presses Escape. The bar closes.",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree, clicks \"Copy mention\", and pastes into the composer. The composer has a chip of the file `src/a.ts`.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L574"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L269"
     ],
     "proof": "scenario",
-    "feature": "DI-16",
+    "feature": "DI-15",
     "cites": ["GC-A1"]
   },
   {
-    "id": "DI-16.19",
+    "id": "DI-15.6",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Find in PDF\" is open for a PDF that has more than 4 MB of text. A person types \"zzz\", and no page has it. A message below the field shows \"This PDF has too much text to search. Save it to search in another app.\"",
+    "words": "The composer has the text \"Look at\". A person right-clicks the file `src/a.ts` in the file tree and clicks \"Add to chat\". The composer has \"Look at\" and then a chip of the file `src/a.ts`.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L528"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L314"
     ],
     "proof": "scenario",
-    "feature": "DI-16",
+    "feature": "DI-15",
     "cites": ["GC-A1"]
   },
   {
-    "id": "DI-16.20",
+    "id": "DI-15.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file viewer shows `README.md` in the right panel, and the focus is in the composer. A person presses `Mod+F`. The bar \"Find in thread\" opens, and the bar \"Find in file\" does not open.",
-    "sources": [],
+    "words": "A person right-clicks a file in the file tree and clicks \"Download\". Cogwork saves a copy of the file with the same name and the same content.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L287"
+    ],
     "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["KB-12"]
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
   },
   {
-    "id": "DI-16.21",
+    "id": "DI-15.8",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file viewer shows `README.md` in the right panel, and the focus is in the viewer. A person presses `Mod+F`. The bar \"Find in thread\" does not open.",
-    "sources": [],
+    "words": "A person right-clicks a file in the file tree, and selects an editor in \"Open with\". Cogwork opens the file in that editor.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
     "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["KB-12", "AS-4503"]
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
   },
   {
-    "id": "DI-16.22",
+    "id": "DI-15.9",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person gives \"Chat: Find\" the key `Mod+Shift+F` on the page Keybindings of Settings, and then opens `README.md` in the file viewer. The person presses `Mod+F` with the focus in the viewer. The bar \"Find in file\" opens.",
+    "words": "\"Word wrap\" is on in Settings. A person opens the file `src/a.ts` in the file viewer. The header of the viewer has the buttons \"Disable word wrap\", \"Copy contents\" and \"Save file\", and it does not have \"Open file in browser\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1770"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "AS-4505", "SP-AP-152"]
+  },
+  {
+    "id": "DI-15.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings, and the file viewer shows a file with a line that is longer than the viewer is wide. A person clicks \"Disable word wrap\" in the header. The long line does not wrap, and the button has the name \"Enable word wrap\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1772"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["SP-AP-152", "GC-A1"]
+  },
+  {
+    "id": "DI-15.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off in Settings, and a person opens a file with a line that is longer than the viewer is wide. The long line does not wrap, and the header has the button \"Enable word wrap\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1772"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-15.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `README.md` as rendered Markdown. The header has no button for word wrap. A person clicks \"Show markdown source\", and the header has the button \"Disable word wrap\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1496"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Copy contents\" in the header of the file viewer. The clipboard has the text of the file, and the button has the name \"Copied\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1804"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows a text file of 2 MB. A person clicks \"Copy contents\" in the header. The clipboard has the full text of the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2184"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Save file\" in the header of the file viewer. Cogwork saves a copy of the file with the same name and the same content.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1829"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `report.html`. A person clicks \"Open file in browser\" in the header. The system browser opens the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1822"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["AS-4505", "FS-A2"]
+  },
+  {
+    "id": "DI-15.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the editors Cursor and VS Code, and the person used VS Code last. The file viewer shows `src/a.ts`. A person clicks \"Open file in preferred editor\" in the header. VS Code gets the path of `src/a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L259"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["SP-Q511", "CD-04"]
+  },
+  {
+    "id": "DI-15.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the editors Cursor and VS Code, and the file viewer shows `src/a.ts`. A person clicks \"Choose editor\" in the header. The menu shows \"Cursor\", \"VS Code\" and the file manager of the system (\"Finder\" on macOS), and it shows no editor that the machine does not have.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L329"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person used VS Code last, and the file viewer shows `src/a.ts`. A person selects \"Cursor\" in the menu \"Choose editor\", and then clicks \"Open file in preferred editor\". Cursor gets the path of `src/a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L204"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["SP-Q511", "CD-04"]
+  },
+  {
+    "id": "DI-15.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected the file manager in the menu \"Choose editor\" of the file viewer, which shows `src/a.ts`. The person clicks \"Open file in preferred editor\". The file manager shows `src/a.ts` in its folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.logic.ts#L28"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree and clicks \"Open\". The system opens `src/a.ts` with the default program for the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree, and clicks \"Reveal in Finder\" (\"Reveal in Files\" on Linux). The file manager of the system shows `src/a.ts` in its folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `manual.pdf`. A person clicks \"Open file in browser\" in the header. The system browser opens the file.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1600"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["AS-4505", "FS-A2"]
+  },
+  {
+    "id": "DI-15.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows `manual.pdf`. A person clicks \"Save file\" above the pages. Cogwork saves a copy of the file with the same name and the same content.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L396"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent asks a question with options that takes no own answer, so the composer takes no text. A person right-clicks a file in the file tree and clicks \"Add to chat\". A toast shows \"Unable to add to chat\" and \"The chat isn't ready to accept input right now.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L316"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings. A person clicks \"Disable word wrap\" in the header of the file viewer, and then opens the page Appearance of Settings. The switch \"Word wrap\" is still on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1369"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-15.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the picture `logo.png` in the file viewer. The header has \"Save file\", and it does not have \"Copy contents\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1518"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens `manual.pdf` in the file viewer. The viewer has \"Save file\", and it does not have \"Copy contents\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1518"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens a text file with no text in the file viewer. The header has \"Save file\", and it does not have \"Copy contents\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1518"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file viewer shows \"No preview for this file\" for `backup.zip`. A person clicks \"Save file\". Cogwork saves a copy of the file with the same name and the same content.",
     "sources": [],
     "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["AS-4503"]
+    "feature": "DI-15",
+    "cites": ["AS-4404"]
   }
 ]

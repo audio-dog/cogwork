@@ -14,7 +14,24 @@
       "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7822631340",
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
     ],
-    "notHere": [],
+    "notHere": [
+      {
+        "row": "AS-4204",
+        "reason": "Not DI-17: the row is about the preview of an attached file (CO-18), and it says what shows while DI-17 is Later."
+      },
+      {
+        "row": "AS-4404",
+        "reason": "Not DI-17: the row says what the file viewer shows while DI-17 is Later, and DI-07a builds that view."
+      },
+      {
+        "row": "AS-4402",
+        "reason": "Not DI-13: the row selects the Repository that the pane shows first (DI-01), and the base ref is that of the Repository in the picker."
+      },
+      {
+        "row": "SP-SC-119",
+        "reason": "Not DI-13: the row is about the interval at which the diff pane reads the Git status again, and DI-01 has it."
+      }
+    ],
     "toOthers": [
       { "row": "GC-51", "feature": "CO-23" },
       { "row": "HM-26", "feature": "CO-23" },
@@ -39,7 +56,6 @@
       { "row": "MA-318", "feature": "DI-08" },
       { "row": "LP-150", "feature": "DI-01" },
       { "row": "SP-SC-119", "feature": "DI-01" },
-      { "row": "AS-4506", "feature": "DI-01" },
       { "row": "KB-12", "feature": "DI-02" },
       { "row": "AS-4503", "feature": "DI-02" },
       { "row": "AS-4505", "feature": "DI-07a" },

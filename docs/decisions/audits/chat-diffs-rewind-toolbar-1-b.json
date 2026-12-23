@@ -11,43 +11,71 @@
         "words": "The context menu of a file name in a diff header has \"Open\" and \"Reveal in Finder\" (\"Reveal in Files\" on Linux). No line says what a click on each does: \"Open\" opens the file with the default program of the system, \"Reveal\" shows it in the file manager (t3code fileContextMenu.ts, activate).",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-14.19"]
+        "rows": ["DI-14.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.27", "DI-14.28"]
+        }
       },
       {
         "words": "A failed load of the diff of one file shows the button \"Retry loading diff\" in its header, and a click loads it again (t3code DiffFileStatus.tsx). No line and no assumption. Write the line if a Scenario can make the load fail, else an assumption with the proof module-test.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-14.21"]
+        "rows": ["DI-14.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.29", "DI-14.30"]
+        }
       },
       {
         "words": "Before the click, the tooltip of the button \"Copy file path\" shows \"Copy path\" (t3code DiffFilePathCopyButton.tsx). DI-14.18 has only the tooltip \"Copied\".",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-14.18"]
+        "rows": ["DI-14.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.26"]
+        }
       },
       {
         "words": "DI-14.10 and DI-14.12 name the wrap button \"Disable line wrapping\", which is its tooltip. The accessible name is \"Disable diff line wrapping\" or \"Enable diff line wrapping\" (DiffPanel.tsx#L1781), and DI-14.11 uses that name. A Scenario that finds the button by the words of DI-14.10 or DI-14.12 finds none. Name the button as DI-14.11 does, and give the tooltips as tooltips.",
         "source": "GC-A1",
         "verdict": "wrong",
-        "rows": ["DI-14.10", "DI-14.11", "DI-14.12"]
+        "rows": ["DI-14.10", "DI-14.11", "DI-14.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.10", "DI-14.12", "DI-14.25"]
+        }
       },
       {
         "words": "DI-14.3 ends in \"the toolbar has one of the two buttons\". This is not a result with exact words. With the default \"Collapsed\", the button is \"Expand all files\". The line also has two checks in one.",
         "source": "SP-DI-4",
         "verdict": "wrong",
-        "rows": ["DI-14.3"]
+        "rows": ["DI-14.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.3", "DI-14.24"]
+        }
       },
       {
         "words": "DI-14.21 says \"a diff that is larger than the limit for one file\" with no number. t3code: 1 MiB for one file (GitVcsDriverCore.ts REVIEW_DIFF_FILE_MAX_OUTPUT_BYTES). Give a size that a Scenario writes.",
         "source": "GC-A1",
         "verdict": "wrong",
-        "rows": ["DI-14.21"]
+        "rows": ["DI-14.21"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-14.21"]
+        }
       },
       {
         "words": "DI-14.22 says \"a diff that is larger than the size limit of the preview\" with no number, and it repeats DI-01.35, which says \"more than 10 MB\". Give the same number, or remove the line and keep DI-01.35.",
         "source": "GC-A1",
         "verdict": "wrong",
-        "rows": ["DI-14.22", "DI-01.35"]
+        "rows": ["DI-14.22", "DI-01.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": []
+        }
       }
     ]
   },
@@ -63,55 +91,91 @@
         "words": "The header of the file viewer has the editor picker of t3code: the button \"Open file in preferred editor\" and the menu \"Choose editor\" (FilePreviewPanel.tsx OpenInPicker, chat/OpenInPicker.tsx#L259). No line of any feature states it for the viewer: GI-15.3 to GI-15.5 are about the details card. OpenInPicker.tsx is also not in files of DI-15.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-15.9", "GI-15"]
+        "rows": ["DI-15.9", "GI-15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.17", "DI-15.18", "DI-15.19", "DI-15.20"]
+        }
       },
       {
         "words": "The file tree menu has \"Open\" and \"Reveal in Finder\" (\"Reveal in Files\" on Linux). No line says what a click on each does (default program of the system; file manager). Only \"Open with\" has an effect line (DI-15.8).",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-15.1", "DI-15.8"]
+        "rows": ["DI-15.1", "DI-15.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.21", "DI-15.22"]
+        }
       },
       {
         "words": "DI-15.2: the folder menu in t3code also has \"Open\", \"Reveal in Finder\" and \"Open with\" (FileBrowserPanel.tsx builds the file items for a directory too). The line names only \"Copy path\", \"Copy mention\" and \"Add to chat\", so a builder can leave the three out.",
         "source": "GC-A1",
         "verdict": "in-part",
-        "rows": ["DI-15.2"]
+        "rows": ["DI-15.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.2"]
+        }
       },
       {
         "words": "AS-4505 gives \"Open file in browser\" to an HTML file and to a PDF file. DI-15.16 has only report.html. No line has the button for a PDF, which has its own viewer header.",
         "source": "AS-4505",
         "verdict": "in-part",
-        "rows": ["DI-15.16", "AS-4505"]
+        "rows": ["DI-15.16", "AS-4505"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.23"]
+        }
       },
       {
         "words": "The header of a PDF has its own button \"Save file\" (FilePreviewPanel.tsx WorkspacePdfSaveAction). DI-15.15 is a text file only, and no line has Save for a PDF.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-15.15"]
+        "rows": ["DI-15.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.24"]
+        }
       },
       {
         "words": "\"Add to chat\" of the file tree while the composer takes no input (for example an open question of the agent) shows the toast \"Unable to add to chat\" with \"The chat isn't ready to accept input right now.\" (FileBrowserPanel.tsx#L316). TE-04.14 has the terminal case only.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-15.6"]
+        "rows": ["DI-15.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.25"]
+        }
       },
       {
         "words": "The word wrap button of the file viewer changes the view only: the switch \"Word wrap\" in Settings keeps its value (FilePreviewPanel.tsx wordWrapOverride). The diff has this line (DI-14.12), the viewer has none.",
         "source": "SP-AP-152",
         "verdict": "not-covered",
-        "rows": ["DI-15.10"]
+        "rows": ["DI-15.10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.26"]
+        }
       },
       {
         "words": "The header of the viewer has no \"Copy contents\" for an image, a PDF, other media or an empty file (FilePreviewPanel.tsx copyableContents). No line has this condition; DI-15.9 is a text file.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-15.9", "DI-15.13"]
+        "rows": ["DI-15.9", "DI-15.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.27", "DI-15.28", "DI-15.29"]
+        }
       },
       {
         "words": "DI-15.9 says \"and the button for word wrap\" and does not quote it. With the default, the name is \"Disable word wrap\".",
         "source": "GC-A1",
         "verdict": "wrong",
-        "rows": ["DI-15.9"]
+        "rows": ["DI-15.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-15.9"]
+        }
       }
     ]
   },
@@ -127,49 +191,81 @@
         "words": "A PDF marks the matches on the page itself (PdfViewer.tsx, class pdf-find-match). DI-16.14 to DI-16.16 check only the count and the page in view, so a builder can ship a find with no mark.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.14", "DI-16.15"]
+        "rows": ["DI-16.14", "DI-16.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.23"]
+        }
       },
       {
         "words": "The find ignores letter case in rendered Markdown (packages/shared/src/threadSearch.ts) and in a PDF (pdfLayout.ts). No line uses a different case.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.2", "DI-16.14"]
+        "rows": ["DI-16.2", "DI-16.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.24", "DI-16.25"]
+        }
       },
       {
         "words": "In \"Find in file\", \"Next match\" at the last match goes to the first, and \"Previous match\" at the first goes to the last (RenderedMarkdownFind.logic.ts stepFindMatch). No line has this case.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.3", "DI-16.5"]
+        "rows": ["DI-16.3", "DI-16.5"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.26", "DI-16.27"]
+        }
       },
       {
         "words": "Escape or \"Close find\" gives the focus back: in Markdown to the part that had it before the bar opened (RenderedMarkdownFind.tsx closeFind), in a PDF to the page area (PdfViewer.tsx closeFind). DI-16.9, DI-16.10 and DI-16.18 do not say where the focus goes.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.9", "DI-16.10", "DI-16.18"]
+        "rows": ["DI-16.9", "DI-16.10", "DI-16.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.28", "DI-16.29", "DI-16.30", "DI-16.31"]
+        }
       },
       {
         "words": "With the field \"Find in file\" empty, no count shows, and \"Previous match\" and \"Next match\" are disabled. DI-16.1 lists the buttons and no state.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.1"]
+        "rows": ["DI-16.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.32"]
+        }
       },
       {
         "words": "A click on \"Close find\" of \"Find in PDF\" closes the bar. DI-16.13 shows the button, and only Escape has a line (DI-16.18).",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.13", "DI-16.18"]
+        "rows": ["DI-16.13", "DI-16.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.31"]
+        }
       },
       {
         "words": "Mod+F while \"Find in PDF\" is open puts the focus in the field and selects the text (PdfViewer.tsx#L585). DI-16.12 has this for Markdown only.",
         "source": "GC-A1",
         "verdict": "not-covered",
-        "rows": ["DI-16.12", "DI-16.13"]
+        "rows": ["DI-16.12", "DI-16.13"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.33"]
+        }
       },
       {
         "words": "AS-4503 says that Mod+F of the file viewer is not on the page Keybindings, and SP-Q505 says that the group \"Preview & diff\" holds only \"Diff: Toggle\". No line shows that the page has no command for the find in a file.",
         "source": "AS-4503",
         "verdict": "not-covered",
-        "rows": ["AS-4503", "SP-Q505"]
+        "rows": ["AS-4503", "SP-Q505"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-16.34"]
+        }
       }
     ]
   }

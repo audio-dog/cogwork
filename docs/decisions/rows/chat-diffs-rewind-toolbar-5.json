@@ -1,348 +1,345 @@
 [
   {
-    "id": "DI-15.7",
+    "id": "DI-14.7",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person right-clicks a file in the file tree and clicks \"Download\". Cogwork saves a copy of the file with the same name and the same content.",
+    "words": "\"Diff layout\" is \"Stacked\". A person clicks \"Split diff view\" in the group \"Diff layout\" of the diff toolbar. The diff shows the old lines and the new lines side by side.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L287"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1758"
     ],
     "proof": "scenario",
-    "feature": "DI-15",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Stacked\". A person clicks \"Split diff view\" in the diff toolbar, and then opens the page \"Diffs & pull requests\" of Settings. The row \"Diff layout\" shows \"Split\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Split\". A person clicks \"Stacked diff view\" in the diff toolbar. The diff shows the old lines and the new lines in one column.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1770"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings, and the diff has a line that is longer than the panel is wide. A person clicks \"Disable diff line wrapping\" in the diff toolbar. The long line does not wrap, and the button has the name \"Enable diff line wrapping\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1781"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off in Settings, and a person opens a diff that has a line longer than the panel is wide. The long line does not wrap, and the toolbar has the button \"Enable diff line wrapping\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1781"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings. A person clicks \"Disable diff line wrapping\" in the diff toolbar, and then opens the page Appearance of Settings. The switch \"Word wrap\" is still on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1786"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Hide whitespace changes\" is on, and a turn changed only spaces in `a.ts`. A person clicks \"Show whitespace changes\" in the diff toolbar. The diff shows `a.ts`, and the button has the name \"Hide whitespace changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1808"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-3"]
+  },
+  {
+    "id": "DI-14.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts` collapsed. A person clicks \"Expand src/a.ts\" in the header of the file. The file shows its changed lines, and the button has the name \"Collapse src/a.ts\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L188"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
     "cites": ["GC-A1"]
   },
   {
-    "id": "DI-15.8",
+    "id": "DI-14.15",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person right-clicks a file in the file tree, and selects an editor in \"Open with\". Cogwork opens the file in that editor.",
+    "words": "A diff shows the file `src/a.ts` expanded. A person points at the button at the start of the header of the file. The tooltip shows \"Collapse diff\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L208"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts` expanded. A person clicks an empty place in the header of the file. The file is collapsed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/diffHeaderClick.ts#L17"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts`. A person clicks the name of the file in its header. The right panel shows the file `src/a.ts` in the file viewer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1966"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Copy file path\" in the header of `src/a.ts` in a diff. The clipboard has \"src/a.ts\", and the tooltip of the button shows \"Copied\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffFilePathCopyButton.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the name of a file in the header of a diff. A menu opens with \"Open\", \"Reveal in Finder\" (\"Reveal in Files\" on Linux) and \"Open with\", and \"Open with\" has one item for each installed editor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L73"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the name of a file in the header of a diff, and selects an editor in \"Open with\". Cogwork opens the file in that editor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" has a file with a diff of 2 MB. A person expands the file. Its header has the button \"Partial diff preview\" with the tooltip \"This file is too large to show in full. Counts include all changes.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileStatus.tsx#L6",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/vcs/GitVcsDriverCore.ts#L136"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`, and the Repository picker of the tab \"Diff\" shows `web` with the source \"Uncommitted\". A person adds a file to `web` and clicks \"Refresh diff\". The diff shows the new file of `web`, and no file of `api`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["MA-905", "GC-44"]
+  },
+  {
+    "id": "DI-14.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Uncommitted\" for a Repository with no change, and \"Default diff file state\" is \"Collapsed\". A person adds a file with a different program and clicks \"Refresh diff\". The toolbar has the button \"Expand all files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1737"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "SP-DI-4"]
+  },
+  {
+    "id": "DI-14.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings. A person points at the button \"Disable diff line wrapping\" in the diff toolbar. The tooltip shows \"Disable line wrapping\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1790"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "SP-AP-152"]
+  },
+  {
+    "id": "DI-14.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person points at the button \"Copy file path\" in the header of a file in a diff. The tooltip shows \"Copy path\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffFilePathCopyButton.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-14.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the name `src/a.ts` in the header of a diff, and clicks \"Open\". The system opens `src/a.ts` with the default program for the file.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
     ],
     "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["GC-A1"]
+    "feature": "DI-14",
+    "cites": ["GC-A1", "CD-04"]
   },
   {
-    "id": "DI-15.9",
+    "id": "DI-14.28",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the file `src/a.ts` in the file viewer. The header of the viewer has the buttons \"Copy contents\" and \"Save file\" and the button for word wrap, and it does not have \"Open file in browser\".",
+    "words": "A person right-clicks the name `src/a.ts` in the header of a diff, and clicks \"Reveal in Finder\" (\"Reveal in Files\" on Linux). The file manager of the system shows `src/a.ts` in its folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-14.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" shows five changed files, and each one is collapsed. The disk then refuses a read of the last file. A person expands the last file. Its header has the button \"Retry loading diff\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileStatus.tsx#L14",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/useReviewFilePatches.ts#L20"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-14.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The header of a file in a diff has the button \"Retry loading diff\", because the disk refused a read of the file. The disk permits the read again. A person clicks \"Retry loading diff\". The file shows its changed lines, and the button does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileStatus.tsx#L15"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1", "CD-04"]
+  },
+  {
+    "id": "DI-15.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree of the tab \"Files\". A menu opens with \"Open\", \"Reveal in Finder\" (\"Reveal in Files\" on Linux), \"Open with\", \"Download\", \"Copy path\", \"Copy mention\" and \"Add to chat\", in this order.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1770"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["GC-A1", "AS-4505"]
-  },
-  {
-    "id": "DI-15.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Word wrap\" is on in Settings, and the file viewer shows a file with a line that is longer than the viewer is wide. A person clicks \"Disable word wrap\" in the header. The long line does not wrap, and the button has the name \"Enable word wrap\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1772"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["SP-AP-152", "GC-A1"]
-  },
-  {
-    "id": "DI-15.11",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Word wrap\" is off in Settings, and a person opens a file with a line that is longer than the viewer is wide. The long line does not wrap, and the header has the button \"Enable word wrap\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1772"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["SP-AP-152"]
-  },
-  {
-    "id": "DI-15.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file viewer shows `README.md` as rendered Markdown. The header has no button for word wrap. A person clicks \"Show markdown source\", and the header has the button \"Disable word wrap\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1496"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L261"
     ],
     "proof": "scenario",
     "feature": "DI-15",
     "cites": ["GC-A1"]
   },
   {
-    "id": "DI-15.13",
+    "id": "DI-15.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person clicks \"Copy contents\" in the header of the file viewer. The clipboard has the text of the file, and the button has the name \"Copied\".",
+    "words": "A person right-clicks a folder in the file tree. The menu has \"Open\", \"Reveal in Finder\" (\"Reveal in Files\" on Linux), \"Open with\", \"Copy path\", \"Copy mention\" and \"Add to chat\", in this order, and it does not have \"Download\" and \"Open preview\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L265"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `README.md` in the file tree, and clicks the first item, \"Open preview\". The right panel shows the rendered Markdown of `README.md`.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1804"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L263"
     ],
     "proof": "scenario",
     "feature": "DI-15",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-15.14",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file viewer shows a text file of 2 MB. A person clicks \"Copy contents\" in the header. The clipboard has the full text of the file.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2184"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-15.15",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A person clicks \"Save file\" in the header of the file viewer. Cogwork saves a copy of the file with the same name and the same content.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1829"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-15.16",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file viewer shows `report.html`. A person clicks \"Open file in browser\" in the header. The system browser opens the file.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1822"
-    ],
-    "proof": "scenario",
-    "feature": "DI-15",
-    "cites": ["AS-4505", "FS-A2"]
-  },
-  {
-    "id": "DI-16.1",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file viewer shows `README.md` as rendered Markdown, and the focus is in the viewer. A person presses `Mod+F`. A bar opens above the text with the field \"Find in file\" and the buttons \"Previous match\", \"Next match\" and \"Close find\", and the focus is in the field.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L24",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L496"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1", "AS-4503"]
-  },
-  {
-    "id": "DI-16.2",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" is open for a file that has the word \"token\" three times. A person types \"token\". The bar shows \"1/3\", and the text shows the three matches with a mark.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L24",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L538"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.3",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" shows \"1/3\". A person presses Enter in the field. The bar shows \"2/3\", and the second match is in view.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L526"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.4",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" shows \"2/3\". A person presses Shift+Enter in the field. The bar shows \"1/3\", and the first match is in view.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L526"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.5",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" shows \"1/3\". A person clicks \"Next match\", and then \"Previous match\". The bar shows \"2/3\", and then \"1/3\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L553"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.6",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" is open. A person types \"zzz\", and the file does not have it. The bar shows \"0/0\" in the destructive colour, and \"Previous match\" and \"Next match\" are disabled.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L535"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.7",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Markdown file is so long that its last section is not in view, and only that section has the word \"appendix\". A person types \"appendix\" into \"Find in file\". The bar shows \"1/1\", and the viewer scrolls to the word.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L262"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.8",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "A Markdown file has a closed section that a reader can open, and only that section has the word \"secret\". A person types \"secret\" into \"Find in file\". The section opens, and the match is in view.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L268"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.9",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" is open with a text. A person presses Escape. The bar closes, and the text shows no mark.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L464"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.10",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" is open with a text. A person clicks \"Close find\". The bar closes, and the text shows no mark.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L562"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.11",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" is open for `README.md`. A person opens the file `NOTES.md` in the same viewer. The bar is closed.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L190"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.12",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in file\" has the text \"token\", and the focus is in the rendered text. A person presses `Mod+F`. The focus is in the field, and the text \"token\" is selected.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/RenderedMarkdownFind.tsx#L397"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.13",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The file viewer shows a PDF of two pages, and the focus is in it. A person presses `Mod+F`. A bar opens on the PDF with the field \"Find in PDF\" and the button \"Close find\", and the focus is in the field.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L24",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L652"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1", "AS-4503"]
-  },
-  {
-    "id": "DI-16.14",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in PDF\" is open for a PDF of three pages, and the word \"invoice\" is on page 1 and on page 3. A person types \"invoice\". The bar shows \"1/2\", and the button \"Next matching page\" shows.",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L24",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L685"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.15",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in PDF\" shows \"1/2\" for matches on page 1 and on page 3. A person clicks \"Next matching page\". The bar shows \"2/2\", and page 3 is in view.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L692"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
-    "cites": ["GC-A1"]
-  },
-  {
-    "id": "DI-16.16",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "\"Find in PDF\" shows \"2/2\" for matches on page 1 and on page 3. A person presses Enter in the field. The bar shows \"1/2\", and page 1 is in view.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L677"
-    ],
-    "proof": "scenario",
-    "feature": "DI-16",
     "cites": ["GC-A1"]
   }
 ]
