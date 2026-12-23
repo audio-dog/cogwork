@@ -64,7 +64,11 @@
       "AS-6801",
       "AS-6802",
       "AS-6803",
-      "AS-6804"
+      "AS-6804",
+      "AS-3201",
+      "SP-KB-232",
+      "ES-13",
+      "MA-430"
     ]
   },
   {
@@ -211,7 +215,11 @@
       "CD-04",
       "AS-6803",
       "AS-6804",
-      "AS-6806"
+      "AS-6806",
+      "SP-HA-247",
+      "AS-7705",
+      "MA-104",
+      "HM-28"
     ]
   },
   {
@@ -229,6 +237,7 @@
     "does": "`/usage-limits` shows the limits of the current model with no agent run. A row in the thread details shows them also.",
     "files": [
       "docs/user/usage.md",
+      "apps/web/src/components/ChatView.tsx",
       "apps/web/src/components/chat/useUsageLimitsPanel.ts",
       "apps/web/src/components/chat/ComposerUsageLimits.tsx",
       "apps/web/src/components/usage/UsageLimits.tsx",
@@ -345,7 +354,12 @@
       "MA-312",
       "MA-1301",
       "AS-6803",
-      "AS-6807"
+      "AS-6807",
+      "MA-413",
+      "MA-420",
+      "MA-421",
+      "MA-422",
+      "MA-623"
     ]
   },
   {

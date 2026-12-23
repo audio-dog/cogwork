@@ -91,19 +91,6 @@
     "cites": []
   },
   {
-    "id": "US-01.43",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The date is 16 December, and the page Usage shows the view \"Cost\" with the period \"30 days\" in a window that is 1600 pixels wide. The header shows \"Nov 17 to Dec 16\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L387"
-    ],
-    "proof": "scenario",
-    "feature": "US-01",
-    "cites": []
-  },
-  {
     "id": "US-01.44",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -121,7 +108,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The custom price of a model is $1 for input and $0.10 for cache read. One turn with the model used 200,000 cached input tokens. The section \"Totals\" shows \"Cache savings\" with \"$0.18\".",
+    "words": "The custom price of a model is $1 for input, $5 for output and $0.10 for cache read. One turn with the model used 200,000 cached input tokens. The section \"Totals\" shows \"Cache savings\" with \"$0.18\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L880",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/usage/usagePricing.ts#L407"
@@ -175,7 +162,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A turn ran at the speed \"Fast\", and the price list has a higher price for this speed. The view \"Cost\" has the section \"Cost by speed\" with \"Fast\", and with \"Premium\" and the amount that the speed added.",
+    "words": "A turn on Codex ran at the speed \"Fast\", and the price list has a higher price of the model for this speed. The view \"Cost\" has the section \"Cost by speed\" with \"Fast\", and with \"Premium\" and the amount that the speed added.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L905",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L166"
@@ -216,7 +203,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The section \"Breakdown\" shows the choice \"Model\". A person clicks \"Day\". The table has one row for each day with a turn, the newest first, with the columns \"Day\", one column for each Harness, \"Total\" and \"Tokens\".",
+    "words": "Turns on Claude Code ran on two days, and no turn ran on Codex or Cursor. The section \"Breakdown\" shows the choice \"Model\". A person clicks \"Day\". The table has one row for each of the two days, the newest first, with the columns \"Day\", \"Claude Code\", \"Total\" and \"Tokens\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1031"
     ],
@@ -242,7 +229,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A turn ran with a model that has no price in the price list and no custom price. The row of the model in the section \"Breakdown\" shows \"Unpriced\" in the column \"Cost\" and nothing in the column \"Share\".",
+    "words": "A turn on Codex ran with the model `test-model`, which has no price in the price list and no custom price, and the Harness gave no cost. The page Usage shows the view \"Cost\". The row \"test-model\" in the section \"Breakdown\" shows \"Unpriced\" in the column \"Cost\" and nothing in the column \"Share\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1009"
     ],
@@ -255,7 +242,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "One of two turns ran with a model that has no price. A person moves the pointer to the button \"Unpriced usage details\" in the view \"Cost\". The text \"API estimate excludes 50.0% unpriced records.\" shows.",
+    "words": "Two turns ran on Codex. The model of one turn has a custom price, and the model of the other turn has no price in the price list and no custom price, and the Harness gave no cost. A person moves the pointer to the button \"Unpriced usage details\" in the view \"Cost\". The text \"API estimate excludes 50.0% unpriced records.\" shows.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L733"
     ],
@@ -308,7 +295,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog of a model with no price is open on the page Usage. \"Cost\" shows \"Unpriced\", and the dialog has no \"Per 1M tokens\" and no \"Cost by type\".",
+    "words": "The dialog of the model `test-model` is open on the page Usage. The model has no price in the price list and no custom price, and the Harness gave no cost. \"Cost\" shows \"Unpriced\", and the dialog has no \"Per 1M tokens\" and no \"Cost by type\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsageModelDialog.tsx#L64"
     ],
@@ -376,6 +363,19 @@
     "words": "A person removes the check of \"All providers\" in the menu of the page Usage. No item has a check, and the text of the menu button is \"No providers\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/UsagePage.tsx#L1401"
+    ],
+    "proof": "scenario",
+    "feature": "US-01",
+    "cites": []
+  },
+  {
+    "id": "US-01.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the check of \"Codex\" in the menu \"All providers\", closes the page Usage and opens it again. \"Codex\" has no check.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/usage/usagePagePreferences.ts#L10"
     ],
     "proof": "scenario",
     "feature": "US-01",
