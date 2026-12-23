@@ -12,8 +12,22 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The command palette searches threads by title, branch, pull request, project, and message text. Quotes give an exact phrase.",
-    "files": ["docs/user/thread-sidebar.md", "packages/contracts/src/threadSearch.ts"],
-    "bears": ["SS-30", "SS-34", "WR-Q4"]
+    "files": [
+      "apps/web/src/components/CommandPalette.tsx",
+      "apps/web/src/components/CommandPalette.logic.ts",
+      "apps/web/src/components/CommandPaletteThreadItems.tsx",
+      "apps/web/src/components/CommandPaletteResults.tsx",
+      "apps/web/src/components/ThreadSearchMatch.tsx",
+      "apps/web/src/components/ThreadCommandSubtitle.tsx",
+      "apps/web/src/components/CommandPalette.drag.ts",
+      "apps/web/src/state/queries.ts",
+      "packages/client-runtime/src/state/threadSearch.ts",
+      "packages/shared/src/paletteSearch.ts",
+      "packages/shared/src/paletteSearchCopy.ts",
+      "apps/server/src/orchestration-v2/ThreadSearch.ts",
+      "apps/server/src/orchestration-v2/messageSearchIndex.ts"
+    ],
+    "bears": ["SS-30", "SS-34", "WR-Q4", "LP-226", "AS-6301", "AS-6303"]
   },
   {
     "id": "SH-02",
@@ -28,8 +42,21 @@
     "proof": "scenario",
     "answer": "In",
     "does": "`mod+f` searches the messages and plans of the open thread. `Enter` moves to the next match.",
-    "files": ["docs/user/keybindings.md", "apps/web/src/components/chat/ThreadFindBar.tsx"],
-    "bears": ["SS-34", "LP-226"]
+    "files": [
+      "apps/web/src/components/chat/ThreadFindBar.tsx",
+      "apps/web/src/components/chat/ThreadFindProvider.tsx",
+      "apps/web/src/components/chat/threadFindStore.ts",
+      "apps/web/src/components/chat/useThreadFind.ts",
+      "apps/web/src/components/chat/useThreadFindNavigation.ts",
+      "apps/web/src/components/chat/threadFind.ts",
+      "apps/web/src/components/chat/threadFindHighlights.ts",
+      "apps/web/src/components/chat/useThreadFindPositionReader.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/components/chat/MessagesTimeline.tsx",
+      "apps/server/src/orchestration-v2/ThreadFind.ts",
+      "packages/shared/src/threadFindText.ts"
+    ],
+    "bears": ["SS-34", "LP-226", "KB-12", "SP-KB-224", "LP-292", "LP-203", "LP-205", "LP-217", "PH-A3"]
   },
   {
     "id": "SH-03",
@@ -46,9 +73,16 @@
     "does": "A dialog searches the content of the project files.",
     "files": [
       "apps/web/src/components/search/ProjectContentSearchDialog.tsx",
-      "packages/contracts/src/keybindings.ts"
+      "apps/web/src/components/search/HighlightedSearchLine.tsx",
+      "apps/web/src/components/CommandPaletteContent.tsx",
+      "apps/web/src/components/CommandPalette.tsx",
+      "apps/web/src/shortcuts/commandPaletteCommands.ts",
+      "apps/web/src/hooks/useActiveProjectTarget.ts",
+      "apps/web/src/state/queries.ts",
+      "apps/server/src/workspace/WorkspaceEntries.ts",
+      "apps/server/src/workspace/WorkspaceSearchIndex.ts"
     ],
-    "bears": []
+    "bears": ["KB-6", "SP-KB-224", "GC-01", "PM-20", "AS-6305", "AS-6306"]
   },
   {
     "id": "SH-08",

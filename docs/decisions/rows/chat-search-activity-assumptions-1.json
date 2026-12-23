@@ -1,0 +1,68 @@
+[
+  {
+    "id": "AS-6301",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-Q4 says that the thread of a Run matches by the Workflow and by the Work item. The palette shows the field that matched in the second line of a result (for example \"Branch: fix/login\"), and no row gives the words for these two fields. The spec assumes \"Workflow: {name of the Workflow}\" and \"Work item: {number} {title}\". The other choice: the second line shows the Project and the branch, and does not say why the thread matched.",
+    "reason": "The form of the other fields of t3code (`paletteSearchCopy.ts`). Workflow and Work item are the terms of the glossary.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6302",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-210 gives the summary line \"Read 3 files, searched files\", and the component of the prototype writes \"Read 3 files and searched files\" for the same calls. The spec assumes the text of the component: two actions with \"and\"; three or more with commas and \"and\" before the last one; two named actions at most, and then \"performed {n} other actions\". The other choice: a comma between all actions.",
+    "reason": "The function `summarizeToolGroup` of `layout-prototype-work-log-summaries.ts`, which has the words of t3code. The row is a short form of it.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6303",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WR-Q4 says that the search in the sidebar narrows the list of the filter that is on, and that a queued entry matches only while \"Runs\" is on. No row says if the filter or the Project scope of the sidebar changes the command palette. The spec assumes that the command palette searches all threads that a person can open, with each filter and each Project scope, and that it never shows a queued entry, because a queued entry has no thread. The other choice: the palette follows the filter and the Project scope.",
+    "reason": "The palette of t3code searches the threads of all Projects. A result of the palette opens a thread, and a queued entry has none (WR-A3).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6304",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HE-12, ET-12 and MA-420 say that reasoning text is not proven on Claude Code and that the option of Codex is not verified. No case of the Harness test set has reasoning text. The spec assumes one more case for the three Harnesses: a turn with reasoning gives the reasoning text in parts, before the reply. The Claude Code adapter sets `thinking: { type: \"adaptive\", display: \"summarized\" }`. The Codex adapter sends `summary: \"auto\"` with `turn/start` when the Codex configuration of the person has no value. A reasoning block with no text gives no row in the timeline. The other choice: no case, and the first live run shows if the text comes.",
+    "reason": "SH-06 is In for each Harness. The two options are those of t3code (`ClaudeAdapterV2.ts`, `CodexAdapterV2.ts`).",
+    "sources": [],
+    "proof": "harness-case",
+    "state": "open"
+  },
+  {
+    "id": "AS-6305",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder (CM-41), and Cogwork has no hidden Project. t3code has a hidden Project for such a thread, so its search dialog works there. The spec assumes that the dialog searches the Scratch folder of the open thread, with the placeholder \"Search in this folder\" and the name \"Search file contents in this folder\". A new thread with no Project and no folder shows \"Open a project to search its files.\" The other choice: a thread in a Scratch folder also shows that text.",
+    "reason": "GC-01: a thread has one working folder, and the search is a search of that folder. The result is that of t3code.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-6306",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A Project folder can hold many Repositories, an ignored Repository keeps its files in the folder (PM-20), and an External folder is outside the Project folder (PM-19). No row says which of them the search in the files reads. The spec assumes that the dialog searches each file below the working folder of the thread that Git does not ignore, in each Repository there, also in a Repository that the person ignored. It does not search an External folder that is outside the working folder. The other choice: it leaves out the ignored Repositories, or it adds the External folders.",
+    "reason": "PM-20 lists what an ignore changes: the pickers, the worktrees and the Runs. It does not name the search. t3code searches one folder.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

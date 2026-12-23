@@ -1,0 +1,372 @@
+[
+  {
+    "id": "SH-01.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has the threads \"Repair the login test\" and \"Write the changelog\". A person types \"login\" in the command palette. The group \"Threads\" shows \"Repair the login test\", and not \"Write the changelog\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L669"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4"]
+  },
+  {
+    "id": "SH-01.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works on the branch \"fix/reconnect\", and its title does not have that text. A person types \"fix/reconnect\" in the command palette. The group \"Threads\" shows the thread with the second line \"Branch: fix/reconnect\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearchCopy.ts#L8"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4"]
+  },
+  {
+    "id": "SH-01.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12 with the title \"Keep the socket open\". A person types \"#12\" in the command palette. The group \"Threads\" shows the thread with the second line \"PR: #12 Keep the socket open\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1449"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4"]
+  },
+  {
+    "id": "SH-01.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has one thread, and its title does not have that text. A person types \"docs\" in the command palette. The group \"Threads\" shows the thread with the second line \"Project: docs\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearchCopy.ts#L9"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4"]
+  },
+  {
+    "id": "SH-01.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a linked pull request. A person pastes the full URL of the pull request into the command palette. The group \"Threads\" shows the thread with a second line that starts with \"ID or link:\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearchCopy.ts#L11"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of the person in a thread has the word \"tokenizer\", and the title of the thread does not. The person types \"tokenizer\" in the command palette. The group \"In messages\" shows the thread. Its second line has \"You:\" and the text of the message near the word, with \"tokenizer\" in bold.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L12",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadSearchMatch.tsx#L49",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L740"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["SS-34"]
+  },
+  {
+    "id": "SH-01.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply of the agent in a thread has the word \"tokenizer\", and the title of the thread and the messages of the person do not. A person types \"tokenizer\" in the command palette. The group \"In messages\" shows the thread. Its second line has \"Agent:\" and the text of the reply near the word, with \"tokenizer\" in bold.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadSearchMatch.tsx#L49"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["SS-34"]
+  },
+  {
+    "id": "SH-01.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread A has the message \"Repair the login test\". The thread B has the message \"Test the new login page\". A person types \"login test\" with the quotation marks in the command palette. The group \"In messages\" shows A, and not B.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["SS-34"]
+  },
+  {
+    "id": "SH-01.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person typed \"login\" in the command palette, and the group \"Threads\" shows \"Repair the login test\". The person clicks the result. The palette closes, and the chat column shows the thread.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L12"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message of a thread has the word \"tokenizer\". A person types \"tokenizer\" in the command palette and clicks the result in the group \"In messages\". The chat column shows the thread with the bar \"Find in thread\" open and \"tokenizer\" in its field.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadItems.tsx#L263"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["LP-226"]
+  },
+  {
+    "id": "SH-01.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The word \"tokenizer\" is in the title of a thread and in a message of the same thread. A person types \"tokenizer\" in the command palette. The palette shows the thread one time, in the group \"Threads\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L616"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run of the Workflow \"Nightly triage\" has a thread, and its title does not have that text. A person types \"Nightly triage\" in the command palette. The group \"Threads\" shows the thread of the Run with the second line \"Workflow: Nightly triage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4", "AS-6301"]
+  },
+  {
+    "id": "SH-01.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run for the Work item #398 \"Repair the parser\" has a thread, and its title does not have that number. A person types \"#398\" in the command palette. The group \"Threads\" shows the thread of the Run with the second line \"Work item: #398 Repair the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4", "AS-6301"]
+  },
+  {
+    "id": "SH-01.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run started from a Trigger, and only the Trigger has the word \"webhook-sync\". A person types \"webhook-sync\" in the command palette. The palette does not show the thread of the Run.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4"]
+  },
+  {
+    "id": "SH-01.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" of the sidebar is on, and the Work item \"Repair the parser\" waits in the queue and has no thread. A person types \"parser\" in the command palette. The palette does not show the Work item.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["WR-Q4", "AS-6303"]
+  },
+  {
+    "id": "SH-01.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" of the sidebar is on, and a chat thread has the title \"Repair the login test\". A person types \"login\" in the command palette. The group \"Threads\" shows the chat thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["AS-6303"]
+  },
+  {
+    "id": "SH-01.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project scope of the sidebar has only \"docs\", and the Project \"cogwork\" has the thread \"Repair the login test\". A person types \"login\" in the command palette. The group \"Threads\" shows \"Repair the login test\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": ["AS-6303"]
+  },
+  {
+    "id": "SH-01.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Settled\" of the sidebar is closed and has the thread \"Repair the login test\". A person types \"login\" in the command palette. The group \"Threads\" shows the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSearch.ts#L103"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The shelf \"Snoozed\" of the sidebar is closed and has the thread \"Repair the login test\". A person types \"login\" in the command palette. The group \"Threads\" shows the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSearch.ts#L103"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Repair the login test\" is archived. A person types \"login\" in the command palette. The palette does not show the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSearch.ts#L111"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A side chat has the title \"Ask about the login test\". A person types \"login\" in the command palette. The palette does not show the side chat.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/state/threadSearch.ts#L114"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No command, Project, setting or thread has the text \"zzzz\". A person types \"zzzz\" in the command palette. The palette shows \"No matching commands, projects, or threads.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteResults.tsx#L49"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread A is open, and the person opened B before A and C before B. The person opens the command palette and types nothing. The group \"Recent Threads\" shows B and then C, and not A.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L873",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1144"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person opened 14 threads, one after the other. The person opens the command palette and types nothing. The group \"Recent Threads\" has 12 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L47"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command palette shows the group \"Recent Threads\". The person types \"login\". The group \"Recent Threads\" does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L651"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Repair the login test\" of the Project \"cogwork\" is on the branch \"fix/login\", and its last message of the person is 2 hours old. A person types \"login test\" in the command palette. The result shows the title, a second line with the icon of the Project, \"cogwork\" and \"fix/login\", and \"2h\" at its end.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadCommandSubtitle.tsx#L33",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L538"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Repair the login test\" is open. A person types \"login test\" in the command palette. The second line of the result has \"Current thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadCommandSubtitle.tsx#L107"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A message with the word \"tokenizer\" is 3 days old, and the last message of its thread is 2 hours old. A person types \"tokenizer\" in the command palette. The result in the group \"In messages\" shows \"3d\" at its end.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteThreadItems.tsx#L253"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  },
+  {
+    "id": "SH-01.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The titles of 25 threads have the word \"parser\". A person types \"parser\" in the command palette. The group \"Threads\" has 20 threads.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1652"
+    ],
+    "proof": "scenario",
+    "feature": "SH-01",
+    "cites": []
+  }
+]

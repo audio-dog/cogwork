@@ -1,0 +1,140 @@
+[
+  {
+    "id": "SH-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\". The agent asks for the approval of a command. The timeline shows the approval request with \"Waiting for approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14", "LP-255"]
+  },
+  {
+    "id": "SH-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". The agent asks for the approval of a command. The timeline shows the approval request with \"Waiting for approval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14", "LP-255"]
+  },
+  {
+    "id": "SH-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". The agent asks the person a question with two options. The thread shows the question with its options.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Zen\". A turn ends with an error of the Harness. The timeline shows the row of the error.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13", "SP-CH-14"]
+  },
+  {
+    "id": "SH-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Tool calls in chat\" is \"Hide all\", and the work of a thread has the command `pnpm lint`. The person selects \"Show all\", opens the thread, and opens the work of the turn. The timeline shows the row of the command.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-14"]
+  },
+  {
+    "id": "SH-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The person selected \"Zen\" in \"Tool calls in chat\". The person starts the app again on the same Data folder and opens the page Chat of Settings. The select shows \"Zen\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-05",
+    "cites": ["SP-CH-13"]
+  },
+  {
+    "id": "SH-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Harness sends a reasoning text, and the text has not ended. The person looks at the timeline. A row shows \"Thinking\" with a shimmer.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-209"]
+  },
+  {
+    "id": "SH-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works. The Harness sent the reasoning text \"I read the parser first.\" and then a reply. The timeline shows one line \"I read the parser first.\" in place of \"Thinking\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-209"]
+  },
+  {
+    "id": "SH-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The timeline has the closed row of a reasoning text of three paragraphs. The person clicks the row. The row shows \"Thought\", and the full text is below it in italics in a box.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-search-and-remote.md#L17"
+    ],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-209"]
+  },
+  {
+    "id": "SH-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row \"Thought\" of a reasoning text is open. The person clicks the row. The box closes, and the row shows the preview line again.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-209"]
+  },
+  {
+    "id": "SH-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread works. The Harness sent a reasoning text, then a command, and then a reply. The timeline shows the row of the reasoning, then the row of the command, and then the reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["LP-201", "LP-209"]
+  },
+  {
+    "id": "SH-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Claude Code turn has a reasoning block with no text and then a reply. The turn ends. The timeline has no row for the reasoning.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SH-06",
+    "cites": ["HE-12", "AS-6304"]
+  }
+]
