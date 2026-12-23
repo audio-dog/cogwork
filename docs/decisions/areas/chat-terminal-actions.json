@@ -15,6 +15,10 @@
       {
         "row": "TO-21",
         "reason": "Not TE-13: the row is about the MCP server entry of the Cogwork Tools, and its \"TE-02\" and \"TE-13\" are results of the Tool endpoint prototype, not the features of the terminal."
+      },
+      {
+        "row": "AS-5404",
+        "reason": "Not TE-13: the row is about the environment that each Harness adapter gives to the commands of the agent, and not about a terminal. It is for TE-06, which lists it."
       }
     ],
     "toOthers": [

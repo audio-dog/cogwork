@@ -11,19 +11,31 @@
         "words": "PF-18: a command gets the variables of t3code with the prefix \"COGWORK_\". t3code puts the Project root also into each terminal that a person opens in a thread with a Project, not only into a Project action (PersistentThreadTerminals.tsx, projectScriptRuntimeEnv; CD-07). No line shows COGWORK_PROJECT_ROOT in such a terminal: TE-13.4 is an action. The \"does\" of TE-13 says \"Project actions also get\", so a build that sets it only for actions passes each line. Add a line: a person opens a terminal of a thread with a Project and writes $COGWORK_PROJECT_ROOT to a file; the file has the path of the Project folder.",
         "source": "PF-18",
         "verdict": "in-part",
-        "rows": ["TE-13.4", "PF-18"]
+        "rows": ["TE-13.4", "PF-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-13.9"]
+        }
       },
       {
         "words": "PF-18 with CD-07: a terminal that a person opens in a thread with a worktree folder has COGWORK_WORKTREE_PATH with the path of that folder, as in t3code (PersistentThreadTerminals.tsx). Only TE-13.5 has the variable, and it is a Project action. Add a line for a terminal that a person opens.",
         "source": "PF-18",
         "verdict": "in-part",
-        "rows": ["TE-13.5", "PF-18"]
+        "rows": ["TE-13.5", "PF-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-13.10"]
+        }
       },
       {
         "words": "AS-5501: a terminal of a thread with no Project has COGWORK_THREAD_ID. TE-13.8 checks only that COGWORK_PROJECT_ROOT is not there. No line checks the thread ID in a thread with no Project (TE-13.1 and TE-13.2 do not use such a thread).",
         "source": "AS-5501",
         "verdict": "in-part",
-        "rows": ["TE-13.8", "AS-5501"]
+        "rows": ["TE-13.8", "AS-5501"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["TE-13.11"]
+        }
       }
     ]
   }

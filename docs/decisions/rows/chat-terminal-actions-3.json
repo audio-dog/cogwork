@@ -17,7 +17,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The output of a command shows in a terminal, and the focus is in the terminal. A person presses Cmd+K on macOS. The terminal shows an empty prompt and not the output.",
+    "words": "The output of a command shows in a terminal, and the focus is in the terminal. A person presses Cmd+K on macOS. The terminal shows an empty prompt and not the output, and the command palette does not open.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/keybindings.ts#L573"
     ],
@@ -112,7 +112,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TE-12",
-    "cites": ["KB-64", "KB-63", "SP-KB-Q4", "SP-KB-227", "SP-KB-311"]
+    "cites": ["KB-64", "KB-63", "SP-KB-Q4", "SP-KB-227", "SP-KB-311", "AS-3405"]
   },
   {
     "id": "TE-12.22",
@@ -123,7 +123,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TE-12",
-    "cites": ["KB-66", "KB-65", "SP-KB-Q4", "SP-KB-227", "SP-KB-311"]
+    "cites": ["KB-66", "KB-65", "SP-KB-Q4", "SP-KB-227", "SP-KB-311", "AS-3405"]
   },
   {
     "id": "TE-12.23",
@@ -329,5 +329,42 @@
     "proof": "scenario",
     "feature": "TE-13",
     "cites": ["AS-5501", "CM-41", "GC-01"]
+  },
+  {
+    "id": "TE-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person opens a terminal of the thread and runs `echo \"$COGWORK_PROJECT_ROOT\" > root.txt`. The file \"root.txt\" in the worktree folder has the path of the Project folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PersistentThreadTerminals.tsx#L155"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread works in a worktree folder. A person opens a terminal of the thread and runs `echo \"$COGWORK_WORKTREE_PATH\" > worktree.txt`. The file \"worktree.txt\" in the worktree folder has the path of the worktree folder.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/PersistentThreadTerminals.tsx#L155"
+    ],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["PF-18", "GC-01"]
+  },
+  {
+    "id": "TE-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project. A person opens a terminal of the thread and runs `echo \"$COGWORK_THREAD_ID\" > id.txt`. The file \"id.txt\" in the Scratch folder has the ID of the thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-13",
+    "cites": ["AS-5501", "PF-18", "CM-41", "GC-01"]
   }
 ]

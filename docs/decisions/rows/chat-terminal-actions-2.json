@@ -51,7 +51,18 @@
     ],
     "proof": "scenario",
     "feature": "TE-10",
-    "cites": []
+    "cites": ["AS-5401"]
+  },
+  {
+    "id": "TE-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Terminal\" of the right panel shows its only terminal. A person starts \"sleep 600\" in it. The label of the tab stays \"Terminal\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-10",
+    "cites": ["AS-5401"]
   },
   {
     "id": "TE-11.1",
@@ -195,6 +206,28 @@
     "cites": ["AS-5502", "WR-31", "WR-Q12"]
   },
   {
+    "id": "TE-11.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run ended as done, the person read its thread, and \"sleep 600\" in a terminal of the thread kept the thread in the open list. The person ends \"sleep 600\", and the clock moves 1 hour forward. The thread is in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["AS-5502", "WR-31", "WR-Q12"]
+  },
+  {
+    "id": "TE-11.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"sleep 600\" runs in a terminal of a thread that has a link to an open pull request. The pull request closes on GitHub with no merge. The card of the thread is in the open list, and not in the shelf \"Settled\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-11",
+    "cites": ["SP-TH-59", "SP-TH-88"]
+  },
+  {
     "id": "TE-12.1",
     "ticket": 1537,
     "kind": "acceptance-line",
@@ -225,7 +258,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Text is selected in \"Terminal 1\". A person right-clicks in the terminal and clicks \"Add to chat\". The composer shows a context chip whose label starts with \"Terminal 1\", and the terminal has no selection.",
+    "words": "Text is selected on line 3 of \"Terminal 1\". A person right-clicks in the terminal and clicks \"Add to chat\". The composer shows the context chip \"Terminal 1 line 3\", and the terminal has no selection.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L440",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L984"
