@@ -205,6 +205,12 @@ describe("the link stage of an area", () => {
     expect(check(evidenceOf(ofTheRuns, withThreads({ notHere })), "link")).toEqual([]);
   });
 
+  it("accepts a row of a source when the area has it in `rows`: the area with no feature places it", () => {
+    const ofTheRuns = listedBy("AU-03", fromCatalog({ ...nameDecision, id: id("WR-12") }));
+
+    expect(check(evidenceOf(ofTheRuns, withThreads({ rows: [id("WR-12")] })), "link")).toEqual([]);
+  });
+
   it("reports a row that names a feature of the area when that feature does not list it", () => {
     const naming: Row = { ...nameDecision, id: id("GC-7"), words: "TH-27 does not rename the branch." };
     const notHere = [{ row: naming.id, reason: "It is a rule of the branch name." }];
