@@ -1,0 +1,347 @@
+[
+  {
+    "id": "DI-14.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Default diff file state\" is \"Collapsed\", and a person opens the tab \"Diff\" for a turn that changed two files. The two files are collapsed, and the toolbar has the button \"Expand all files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1744"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-4"]
+  },
+  {
+    "id": "DI-14.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The two files of a diff are collapsed. A person clicks \"Expand all files\" in the toolbar. Each file shows its changed lines, and the button has the name \"Collapse all files\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1744"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One of the two files of a diff is expanded. A person clicks \"Collapse all files\" in the toolbar. The two files are collapsed, and the button has the name \"Expand all files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/diffCollapse.ts#L9"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Stacked\". A person clicks \"Split diff view\" in the group \"Diff layout\" of the diff toolbar. The diff shows the old lines and the new lines side by side.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1758"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Stacked\". A person clicks \"Split diff view\" in the diff toolbar, and then opens the page \"Diffs & pull requests\" of Settings. The row \"Diff layout\" shows \"Split\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Diff layout\" is \"Split\". A person clicks \"Stacked diff view\" in the diff toolbar. The diff shows the old lines and the new lines in one column.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1770"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-2"]
+  },
+  {
+    "id": "DI-14.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is on in Settings, and the diff has a line that is longer than the panel is wide. A person clicks \"Disable line wrapping\" in the diff toolbar. The long line does not wrap, and the tooltip of the button shows \"Enable line wrapping\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1781"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Word wrap\" is off in Settings, and a person opens a diff that has a line longer than the panel is wide. The long line does not wrap, and the toolbar has the button \"Enable diff line wrapping\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1781"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Disable line wrapping\" in the diff toolbar, and then opens the page Appearance of Settings. The switch \"Word wrap\" is still on.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1786"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-AP-152"]
+  },
+  {
+    "id": "DI-14.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Hide whitespace changes\" is on, and a turn changed only spaces in `a.ts`. A person clicks \"Show whitespace changes\" in the diff toolbar. The diff shows `a.ts`, and the button has the name \"Hide whitespace changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1808"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["SP-DI-11", "SP-DI-3"]
+  },
+  {
+    "id": "DI-14.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts` collapsed. A person clicks \"Expand src/a.ts\" in the header of the file. The file shows its changed lines, and the button has the name \"Collapse src/a.ts\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L188"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts` expanded. A person points at the button at the start of the header of the file. The tooltip shows \"Collapse diff\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L208"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts` expanded. A person clicks an empty place in the header of the file. The file is collapsed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/diffHeaderClick.ts#L17"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff shows the file `src/a.ts`. A person clicks the name of the file in its header. The right panel shows the file `src/a.ts` in the file viewer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1966"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Copy file path\" in the header of `src/a.ts` in a diff. The clipboard has \"src/a.ts\", and the tooltip of the button shows \"Copied\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffFilePathCopyButton.tsx#L39"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the name of a file in the header of a diff. A menu opens with \"Open\", \"Reveal in Finder\" (\"Reveal in Files\" on Linux) and \"Open with\", and \"Open with\" has one item for each installed editor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L73"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the name of a file in the header of a diff, and selects an editor in \"Open with\". Cogwork opens the file in that editor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/fileContextMenu.ts#L149"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The source \"Uncommitted\" has a file whose diff is larger than the limit for one file. A person expands the file. Its header has the button \"Partial diff preview\" with the tooltip \"This file is too large to show in full. Counts include all changes.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/DiffFileStatus.tsx#L6"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn made a diff that is larger than the size limit of the preview. A person selects the source \"Latest turn\" in the tab \"Diff\". A note above the diff shows \"This preview exceeds the size limit. Changes shown are incomplete.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1894"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`, and the Repository picker of the tab \"Diff\" shows `web` with the source \"Uncommitted\". A person adds a file to `web` and clicks \"Refresh diff\". The diff shows the new file of `web`, and no file of `api`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["MA-905", "GC-44"]
+  },
+  {
+    "id": "DI-15.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree of the tab \"Files\". A menu opens with \"Open\", \"Reveal in Finder\" (\"Reveal in Files\" on Linux), \"Open with\", \"Download\", \"Copy path\", \"Copy mention\" and \"Add to chat\", in this order.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L261"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a folder in the file tree. The menu has \"Copy path\", \"Copy mention\" and \"Add to chat\", and it does not have \"Download\" and \"Open preview\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L265"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `README.md` in the file tree, and clicks the first item, \"Open preview\". The right panel shows the rendered Markdown of `README.md`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L263"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks a file in the file tree and clicks \"Copy path\". The clipboard has the absolute path of the file.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L294"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person right-clicks the file `src/a.ts` in the file tree, clicks \"Copy mention\", and pastes into the composer. The composer has a chip of the file `src/a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L269"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-15.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The composer has the text \"Look at\". A person right-clicks the file `src/a.ts` in the file tree and clicks \"Add to chat\". The composer has \"Look at\" and then a chip of the file `src/a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L23",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBrowserPanel.tsx#L314"
+    ],
+    "proof": "scenario",
+    "feature": "DI-15",
+    "cites": ["GC-A1"]
+  }
+]

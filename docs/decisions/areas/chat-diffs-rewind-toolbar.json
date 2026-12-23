@@ -15,6 +15,36 @@
       "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7821314143"
     ],
     "notHere": [],
-    "toOthers": []
+    "toOthers": [
+      { "row": "GC-51", "feature": "CO-23" },
+      { "row": "HM-26", "feature": "CO-23" },
+      { "row": "AS-4502", "feature": "CO-23" },
+      { "row": "PO-04", "feature": "CO-23" },
+      { "row": "AS-4507", "feature": "CO-23" },
+      { "row": "MA-929", "feature": "SH-09" },
+      { "row": "MA-246", "feature": "SH-09" },
+      { "row": "HM-15", "feature": "SH-09" },
+      { "row": "HM-16", "feature": "SH-09" },
+      { "row": "HM-17", "feature": "SH-09" },
+      { "row": "LP-214", "feature": "TL-8" },
+      { "row": "EF-1", "feature": "TL-8" },
+      { "row": "MA-410", "feature": "TL-8" },
+      { "row": "HM-10", "feature": "DI-08" },
+      { "row": "HM-11", "feature": "DI-08" },
+      { "row": "HM-12", "feature": "DI-08" },
+      { "row": "HM-13", "feature": "DI-08" },
+      { "row": "GC-43", "feature": "DI-08" },
+      { "row": "MA-Q10", "feature": "DI-08" },
+      { "row": "MA-317", "feature": "DI-08" },
+      { "row": "MA-318", "feature": "DI-08" },
+      { "row": "LP-150", "feature": "DI-01" },
+      { "row": "SP-SC-119", "feature": "DI-01" },
+      { "row": "AS-4506", "feature": "DI-01" },
+      { "row": "KB-12", "feature": "DI-02" },
+      { "row": "AS-4503", "feature": "DI-02" },
+      { "row": "AS-4505", "feature": "DI-07a" },
+      { "row": "SP-AP-152", "feature": "DI-05" },
+      { "row": "AS-4504", "feature": "SH-04" }
+    ]
   }
 ]

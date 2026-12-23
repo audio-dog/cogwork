@@ -1,0 +1,79 @@
+[
+  {
+    "id": "AS-4501",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-53 says that the dialog \"Edit from here?\" tells the person that staged changes do not stay staged and that commits and pushes stay, and that there is no redo. The prototype and t3code have a text with none of the three. The dialog shows the text of the prototype and then three more sentences: \"Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert files too” also undoes your own edits. Staged changes do not stay staged. Commits and pushes after this message stay. You cannot undo this.\" The text is the same when \"Revert files too\" is disabled. When the Project folder is not a Repository, the text and the button \"Revert repositories too\" of t3code replace the third sentence and \"Revert files too\", and the last three sentences stay. The other choice: the three sentences show only when \"Revert files too\" is enabled.",
+    "reason": "The first three sentences are those of the prototype (LP-230). The other sentences are the facts of GC-53 in short words. One text needs no rule for the state of a button.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4502",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HM-26 says that Cogwork refuses a rewind with a queued message or with an open request. LP-230 disables \"Edit from here\" only while the thread works, and t3code does not refuse these cases. A queued message can wait with no turn, because a Stop holds the queue (HI-02). \"Edit from here\" is disabled while the thread has a queued message or an open approval request or question, as it is while the thread works. The other choice: the button stays enabled, and a click shows an error in the alert at the top of the timeline.",
+    "reason": "HM-26 is the refusal. LP-230 shows a refusal of the same kind as a disabled button. A button that always fails is worse than a disabled one.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4503",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DI-16 needs `Mod+F` in the file viewer. In t3code this is the App command `preview.find`, which a person can change on the page Keybindings. The list of the App commands of Cogwork does not have `preview.find`: the group \"Preview & diff\" holds only \"Diff: Toggle\" (SP-Q505). KB-12 keeps the condition `!previewFocus`, so \"Chat: Find\" does not take the key in the viewer. `Mod+F` is a fixed key of the file viewer: it opens \"Find in file\" or \"Find in PDF\", it is not on the page Keybindings, and a change of \"Chat: Find\" does not change it. The same applies to the find in a diff (DI-02). The other choice: the list gets the App command `preview.find`, with the label \"Preview: Find on Page\", the key `Mod+F` and the condition `previewFocus`.",
+    "reason": "SP-Q505 and the KB rows are the full list of the App commands, and none of them is a find in a file. The command of t3code also serves the built-in browser, which is Later (BR-01).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4504",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "LP-214 says that an edit shows \"Open diff\", which opens the tab \"Diff\". A thread whose working folder has no Repository has no tab \"Diff\" (GC-41, AS-304). In such a thread, the row of an edit shows the path and the counts of lines, and it has no button \"Open diff\". The other choice: \"Open diff\" opens a tab with the diff of that one edit, as in t3code, also when the folder has no Repository.",
+    "reason": "GC-41 says that such a thread has no diff pane. A button that opens a tab that does not exist is a dead end.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4505",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "DI-15 has the action \"open in the browser panel\" for an HTML file and a PDF file, and the built-in browser is Later (BR-01). FS-A2 sends each other link and address to the system browser, and it does not name a file. The header of the file viewer has the button \"Open file in browser\" for an HTML file and for a PDF file, and it opens the file in the system browser. The other choice: no such button until the built-in browser is built.",
+    "reason": "FS-A2 gives the same answer for each other thing that t3code opens in its built-in browser. The label of t3code is \"Open file in preview browser\", and Cogwork has no preview browser.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4506",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "GC-43 says that the turn diff in a shared folder can hold the changes of a different thread, and that the turn says so. No row gives the words or the place, and t3code shows nothing. When a turn of a different thread ran in the same working folder during the turn, a note above the diff of that turn shows \"This turn can include changes of another thread in the same folder.\" The note shows in the tab \"Diff\" with the turn as the source, and not in the timeline. The other choice: the note shows for each turn of a folder that more than one thread uses.",
+    "reason": "t3code puts each other limit of a diff in a note at that place, for example \"This preview exceeds the size limit. Changes shown are incomplete.\" The counts and the files of the turn show there.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4507",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PO-04 says that Cogwork refuses a change that needs a new process while background work runs, and its list does not have the rewind. A rewind on Claude Code and on Cursor ends the process (GC-52, PH-82), and background work ends with it. A dev server does not make a thread work (HI-61), so LP-230 does not disable \"Edit from here\". On Claude Code and on Cursor, \"Edit from here\" is disabled while an item of background work runs in the process of the thread, and its tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\" On Codex it stays enabled, because `thread/revert` needs no new process. The other choice: the rewind ends the background work with no question.",
+    "reason": "PO-04 is the rule for each other change that needs a new process, and it says that the control is disabled and shows the cause. The text is that of t3code for such a change.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

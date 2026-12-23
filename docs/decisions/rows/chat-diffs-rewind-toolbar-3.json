@@ -1,0 +1,352 @@
+[
+  {
+    "id": "DI-12.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts` with the edit tool, and it made the file `b.txt` of 5 lines with a shell command. A person selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+7\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43", "HT-901", "HM-10"]
+  },
+  {
+    "id": "DI-12.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts`, and it merged a branch that adds the file `c.txt`. A person selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+2\" and \"-0\", and the tab does not show `c.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-12.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts`. A person then adds 10 lines to `a.ts` by hand, and selects the source \"Latest turn\" in the tab \"Diff\". The toolbar shows \"+2\" and \"-0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["GC-43"]
+  },
+  {
+    "id": "DI-12.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn added 2 lines to `a.ts` and 5 lines to `b.ts`. A person selects the source \"Latest turn\" in the tab \"Diff\". The row of `a.ts` shows \"+2\", and the row of `b.ts` shows \"+5\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["LP-150", "GC-43"]
+  },
+  {
+    "id": "DI-12.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" in \"Diff colors\" on the page \"Diffs & pull requests\" of Settings, and opens the row of an edit in the activity log. The count of the added lines is blue, and the count of the removed lines is orange.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["SP-DI-11", "SP-DI-12", "SP-DI-5", "SP-DI-8"]
+  },
+  {
+    "id": "DI-12.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Blue & orange\" in \"Diff colors\", and opens the tab \"Diff\" of a thread. The counts in the toolbar have the same two colours as the added lines and the removed lines of the diff.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["SP-DI-11", "SP-DI-12"]
+  },
+  {
+    "id": "DI-12.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same worktree folder, and the turns of the two threads ran at the same time. A person selects the source \"Latest turn\" in the tab \"Diff\" of one thread. A note above the diff shows \"This turn can include changes of another thread in the same folder.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-12",
+    "cites": ["AS-4506", "GC-43"]
+  },
+  {
+    "id": "DI-13.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on the branch `feature`, and its base branch is `main`. A person opens the tab \"Diff\" with the source \"Changes\". The toolbar shows \"feature\", an arrow, and a button with the text \"main\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1561"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-13.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\" of the branch `feature` against `main`. The button of the base ref has the accessible name \"Change comparison target. Currently main\". A person points at the name of the branch, and a tooltip shows \"feature → main\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1577",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1604"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person makes the right panel so narrow that the area of the two refs is below 20rem. The toolbar shows \"vs\" and the button of the base ref, and it does not show the name of the branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1582"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\". A person selects the source \"Uncommitted\". The toolbar has no button for the base ref.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L860"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\", and no person selected a base ref. A person clicks the button of the base ref. A list opens with the field \"Search refs...\", the headings \"Branch\" and \"Remote\", and \"Automatic\" as the first item, which is selected.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1613"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch `feature` has the file `a.txt` that `release` does not have and that `main` has. A person selects `release` in the list of base refs. The button shows \"release\", and the diff shows `a.txt`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L21"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected `release` as the base ref. The person opens the list and selects \"Automatic\". The button shows the base branch of the thread, and the diff is against that branch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1597"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch `main` got a commit with the file `later.txt` after the branch `feature` started from it. A person opens the tab \"Diff\" of a thread on `feature` with the source \"Changes\". The diff does not show `later.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "DI-13.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is on the branch `feature`. A person opens the list of base refs. The list does not have `feature`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L895"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the branch `release` and the remote branch `origin/release`. A person opens the list of base refs. The list has one row \"release\" with the switch \"Use remote version of release\", which is off.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1665"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns on the switch \"Use remote version of release\" in the list of base refs. The button of the base ref shows \"origin/release\", and the diff is against the remote branch.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1669"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The base ref is `origin/release`. A person turns off the switch \"Use remote version of release\" in the list. The button of the base ref shows \"release\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1669"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository has the remote branch `origin/old` and no local branch `old`. A person opens the list of base refs and points at the check mark in the row \"origin/old\". The tooltip shows \"Remote only\", and the row has no switch.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1677"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of base refs is open, and the Repository has the branches `main` and `release`. A person types \"rel\" into \"Search refs...\". The list shows \"release\", and it does not show \"main\" and \"Automatic\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L907"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The list of base refs is open. A person types \"zzz\" into \"Search refs...\", and no ref has these letters. The list shows \"No matching refs.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1630"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected `release` as the base ref in one thread. The person opens the tab \"Diff\" of a second thread with the source \"Changes\", and then the first thread again. The second thread shows its own base branch, and the first thread shows \"release\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffPanelStore.ts#L106"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-13.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`, and only `web` has the branch `design`. A person selects `web` in the Repository picker of the tab \"Diff\" and opens the list of base refs. The list has \"design\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-13.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selected `release` as the base ref of the Repository `api`. The person selects `web` in the Repository picker of the tab \"Diff\". The button of the base ref shows the base branch of `web`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1242"
+    ],
+    "proof": "scenario",
+    "feature": "DI-13",
+    "cites": ["MA-905"]
+  },
+  {
+    "id": "DI-14.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Uncommitted\". A person changes `a.ts` with a different program and clicks \"Refresh diff\" in the toolbar. The diff shows the new change of `a.ts`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/git-diffs-terminal.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1721"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-44", "GC-A1"]
+  },
+  {
+    "id": "DI-14.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Uncommitted\", and a person selects the source \"Latest turn\". The toolbar has no button \"Refresh diff\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1721"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  },
+  {
+    "id": "DI-14.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Uncommitted\" for a Repository with no change. The toolbar has \"Refresh diff\", and it has no button \"Collapse all files\" and no button \"Expand all files\". The person adds a file and clicks \"Refresh diff\", and the toolbar has one of the two buttons.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1737"
+    ],
+    "proof": "scenario",
+    "feature": "DI-14",
+    "cites": ["GC-A1"]
+  }
+]

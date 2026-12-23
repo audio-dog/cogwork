@@ -1,0 +1,351 @@
+[
+  {
+    "id": "DI-09.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has two turns that ended, with the sent messages \"Add a test\" and \"Rename the file\". A person clicks \"Edit from here\" under \"Rename the file\", and then \"Revert and keep changes\". The timeline shows \"Add a test\" and its reply, and it does not show \"Rename the file\" and its reply.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230", "GC-52"]
+  },
+  {
+    "id": "DI-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Edit from here\" under the sent message \"Rename the file\", and then \"Revert and keep changes\". The composer has the text \"Rename the file\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L43"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "DI-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Edit from here\" under a sent message that has an image, and then \"Revert and keep changes\". The composer has the text and the image of the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230", "AS-4501"]
+  },
+  {
+    "id": "DI-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in a worktree folder has a turn that ended. A person clicks \"Edit from here\" under its sent message. The dialog \"Edit from here?\" opens with the buttons \"Cancel\", \"Revert files too\" and \"Revert and keep changes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "DI-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in a worktree folder has a turn that ended. A person clicks \"Edit from here\" under its sent message. The dialog shows \"Rewind chat to before this message. Your prompt and attachments return to the composer. “Revert files too” also undoes your own edits. Staged changes do not stay staged. Commits and pushes after this message stay. You cannot undo this.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-53", "AS-4501"]
+  },
+  {
+    "id": "DI-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Edit from here?\" is open for the last sent message of a thread. A person clicks \"Cancel\". The dialog closes, and the timeline continues to show the message and its reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230"]
+  },
+  {
+    "id": "DI-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a thread that has an earlier turn. A person points at the sent message of the earlier turn. Its button \"Edit from here\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230", "GC-A6"]
+  },
+  {
+    "id": "DI-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An approval request waits in a thread that has an earlier turn. A person points at the sent message of the earlier turn. Its button \"Edit from here\" is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["HM-26", "AS-4502"]
+  },
+  {
+    "id": "DI-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person queues the message \"Then run the tests\" while the agent works, and presses Stop. The queued message stays above the composer, and \"Edit from here\" under each sent message is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["HM-26", "AS-4502"]
+  },
+  {
+    "id": "DI-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person queued a message, pressed Stop, and then removes the queued message. \"Edit from here\" under each sent message is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["HM-26", "AS-4502"]
+  },
+  {
+    "id": "DI-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread on Claude Code ended, and a dev server of the agent runs in the background. A person points at \"Edit from here\" under the sent message. The button is disabled, and its tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Orchestrator.ts#L5303"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["PO-04", "AS-4507"]
+  },
+  {
+    "id": "DI-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread on Claude Code ended, and a dev server of the agent runs in the background. A person presses Stop. \"Edit from here\" under the sent message is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["PO-04", "AS-4507"]
+  },
+  {
+    "id": "DI-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread on Codex ended, and a dev server of the agent runs in the background. A person points at the sent message. \"Edit from here\" is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["AS-4507"]
+  },
+  {
+    "id": "DI-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second turn of a thread in a worktree folder changed `a.txt` and added `b.txt`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert files too\". `a.txt` has its text from the end of the first turn, and `b.txt` is not on the disk.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-53", "GC-50", "GC-40", "LP-230"]
+  },
+  {
+    "id": "DI-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second turn of a thread in a worktree folder changed `a.txt`. A person clicks \"Edit from here\" under the second sent message, and then \"Revert and keep changes\". `a.txt` keeps the text of the second turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["LP-230", "GC-50"]
+  },
+  {
+    "id": "DI-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "After the last turn of a thread in a worktree folder, a person changes `c.txt` by hand. The person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". `c.txt` has its text from before that message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-53", "AS-4501"]
+  },
+  {
+    "id": "DI-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "After the last turn of a thread in a worktree folder, a person changes `c.txt` and stages it with `git add`. The person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". `git diff --cached` in the folder gives no change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-53"]
+  },
+  {
+    "id": "DI-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The second turn of a thread in a worktree folder made a commit. A person clicks \"Edit from here\" under the second sent message, and then \"Revert files too\". The commit is still the last commit of the branch, and the files have their text from the end of the first turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-53"]
+  },
+  {
+    "id": "DI-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Local mode has a turn that ended, and no other thread uses its folder. A person clicks \"Edit from here\" under its sent message. \"Revert files too\" is disabled, and \"Revert and keep changes\" is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "LP-230"]
+  },
+  {
+    "id": "DI-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with no Project has a turn that ended. A person clicks \"Edit from here\" under its sent message. \"Revert files too\" is disabled, and \"Revert and keep changes\" is enabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-41", "GC-50"]
+  },
+  {
+    "id": "DI-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same worktree folder, and no turn runs. A person clicks \"Edit from here\" under the last sent message of one thread, and then \"Revert files too\". The alert at the top of the timeline shows \"File restore requires an isolated worktree. This workspace may contain changes from another thread or a side chat. Rewind the conversation without restoring files instead, or delete side chats you no longer need.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/CheckpointRestoreSafety.ts#L21"
+    ],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334", "LP-265"]
+  },
+  {
+    "id": "DI-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same worktree folder, and no turn runs. A person clicks \"Edit from here\" under the last sent message of one thread, and then \"Revert files too\". The timeline continues to show the message and its reply, and no file of the folder changes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334"]
+  },
+  {
+    "id": "DI-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads work in the same worktree folder, and a person archived one of them. The person clicks \"Edit from here\" under the last sent message of the other thread, and then \"Revert files too\". No file of the folder changes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334"]
+  },
+  {
+    "id": "DI-09.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two threads worked in the same worktree folder, and a person deleted one of them and kept the folder. The person clicks \"Edit from here\" under the last sent message of the other thread, and then \"Revert files too\". The files that the last turn changed have their text from before that message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334"]
+  },
+  {
+    "id": "DI-09.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in a worktree folder has an idle side chat that has only replies and changed no file. A person clicks \"Edit from here\" under the last sent message of the thread, and then \"Revert files too\". The files that the last turn changed have their text from before that message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50"]
+  },
+  {
+    "id": "DI-09.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in a worktree folder has an idle side chat that changed a file of the folder. A person clicks \"Edit from here\" under the last sent message of the thread, and then \"Revert files too\". No file of the folder changes, and the timeline continues to show the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334"]
+  },
+  {
+    "id": "DI-09.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent works in a side chat of a thread in a worktree folder, and the side chat changed no file. A person clicks \"Edit from here\" under the last sent message of the thread, and then \"Revert files too\". No file of the folder changes, and the timeline continues to show the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50", "MA-334"]
+  },
+  {
+    "id": "DI-09.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The last turn of a thread in a worktree folder started a Subagent, and the Subagent ended. A person clicks \"Edit from here\" under the last sent message, and then \"Revert files too\". The files that the last turn changed have their text from before that message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-50"]
+  },
+  {
+    "id": "DI-09.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has two turns. A person clicks \"Edit from here\" under the first sent message, and then \"Revert and keep changes\". The timeline shows no message, and the composer has the text of the first message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["GC-52", "LP-230", "HT-709"]
+  },
+  {
+    "id": "DI-09.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn has the sent message \"Add a test\" and the steer \"Use Vitest\". A person clicks \"Edit from here\" under \"Add a test\", and then \"Revert and keep changes\". The timeline shows no part of that turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["MA-Q7", "GC-52"]
+  },
+  {
+    "id": "DI-09.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person stopped the second turn of a thread, and a third turn ended. The person clicks \"Edit from here\" under the third sent message, and then \"Revert and keep changes\". The timeline ends with the second turn, and a new message gets a reply.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-09",
+    "cites": ["HT-718", "GC-52"]
+  }
+]
