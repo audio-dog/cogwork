@@ -1,0 +1,23 @@
+packages/engine/src/github/client-pulls.ts
+  s_c8d82926218d7d::t_d41cfdab4c027f 94-95,97,99,102-104,132,135-140,143-146
+packages/engine/src/github/request-count-fixtures.ts
+  s_c8d82926218d7d::t_4db3f95cd4f17c 247-248
+packages/engine/src/maintenance-request-counts.test.ts
+  s_c8d82926218d7d::t_a67d92e48aa9b6 59,61,274,343-345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ece6e6414391b80fe8ceaadede4cc64598ec437d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
