@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-subagents-2.json
+  s_c8d82926218d7d::t_e288583fc1fb2b 1-183
+docs/decisions/areas/chat-subagents.json
+  s_c8d82926218d7d::t_752e2af5dddf43 19,55-136
+docs/decisions/rows/1523-features-subagents-1.json
+  s_c8d82926218d7d::t_00eef337ab559f 15-63,79-132,148-157,172-219,236-241,243
+docs/decisions/rows/1523-features-subagents-2.json
+  s_c8d82926218d7d::t_fb1f718aecb046 1-317
+docs/decisions/rows/chat-subagents-1.json
+  s_c8d82926218d7d::t_25122c04abf4da 1-397
+docs/decisions/rows/chat-subagents-2.json
+  s_c8d82926218d7d::t_4c5dbd32a4291f 1-382
+docs/decisions/rows/chat-subagents-3.json
+  s_c8d82926218d7d::t_e89b16c09c5d4c 1-407
+docs/decisions/rows/chat-subagents-4.json
+  s_c8d82926218d7d::t_a3cab1085c6f1f 1-164
+docs/decisions/rows/chat-subagents-assumptions-1.json
+  s_c8d82926218d7d::t_4221f38a1567ea 1-112
+docs/spec/chat/subagents.md
+  s_c8d82926218d7d::t_256294eb66e25c 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32c9086fc45e3b2429f3a69d96bda5441ab087fe",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
