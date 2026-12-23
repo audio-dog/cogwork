@@ -1,0 +1,31 @@
+docs/decisions/areas/chat-process-rules.json
+  s_c8d82926218d7d::t_bc8abf349d6d50 7-109,140-583
+docs/decisions/rows/chat-process-rules-assumptions-1.json
+  s_c8d82926218d7d::t_16ae2ea07b9459 1-35
+docs/spec/chat/process-rules-2.md
+  s_c8d82926218d7d::t_4180b128b32e61 1-58
+docs/spec/chat/process-rules-3.md
+  s_c8d82926218d7d::t_160d5ed2f0eebd 1-55
+docs/spec/chat/process-rules-4.md
+  s_c8d82926218d7d::t_88efc15c004a2f 1-62
+docs/spec/chat/process-rules-5.md
+  s_c8d82926218d7d::t_fea4164496b5c4 1-26
+docs/spec/chat/process-rules.md
+  s_c8d82926218d7d::t_acd91fff4c6302 1-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b381b2e091fbacf470ad384c84cab677e2d58c0",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
