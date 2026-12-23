@@ -169,7 +169,11 @@
       { "row": "LP-250", "reason": "It is a web link in a reply, which TL-5 lists." },
       { "row": "LP-251", "reason": "It is the chip of a file path, which TL-5 lists." },
       { "row": "LP-252", "reason": "It is the chip of a thread link, which TL-5 and CO-06 list." },
-      { "row": "LP-253", "reason": "It is the chip of a skill, which CO-11 lists." }
+      { "row": "LP-253", "reason": "It is the chip of a skill, which CO-11 lists." },
+      {
+        "row": "SL-39",
+        "reason": "Not PL-01: plan mode has no control for a person (FS-D6), and HC-12 gives it to each Harness. The Diagnostic of a Workflow is for AU-05, and the rule for a control is for MO-14 and TC-03."
+      }
     ],
     "toOthers": [
       { "row": "HI-03", "feature": "AQ-04" },
