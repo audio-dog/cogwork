@@ -51,6 +51,26 @@
       {
         "row": "HI-56",
         "reason": "Not TC-14: the row is about TC-10, and its words on TC-14 only name the ticket that decided the usage limits."
+      },
+      {
+        "row": "SP-HA-248",
+        "reason": "Not TC-14: the row is about the line of an account on the Settings page of the Harnesses, which PS-01 builds. TC-14 has the rule itself in HA-19 and HA-20."
+      },
+      {
+        "row": "SP-TH-85",
+        "reason": "Not TC-14: the row is about the start of a Run on the fallback model and the row of the setting, which PJ-17 and AU-05 build."
+      },
+      {
+        "row": "SP-TH-29",
+        "reason": "Not TC-14: the row is the switch \"Runs use the fallback model\" on the page Threads, which PJ-17 builds."
+      },
+      {
+        "row": "MA-414",
+        "reason": "Not TC-14 and not TC-15: the row is about the retry row in the timeline, which TL-11 builds. HA-19 and HT-1009 tell TC-14 that a short rate limit is no usage limit, and LP-208 keeps the working row of TC-15."
+      },
+      {
+        "row": "MA-1304",
+        "reason": "Not TC-17: the row names scenarios of t3code that the build does not add as Harness cases. The queue module and its test are for TC-02."
       }
     ],
     "toOthers": [
@@ -121,7 +141,12 @@
       { "row": "PO-41", "feature": "SA-06" },
       { "row": "PO-41", "feature": "TC-08" },
       { "row": "LP-224", "feature": "TL-1" },
-      { "row": "AS-6001", "feature": "TC-02" }
+      { "row": "AS-6001", "feature": "TC-02" },
+      { "row": "AS-6007", "feature": "CO-03" },
+      { "row": "AS-6007", "feature": "AQ-04" },
+      { "row": "AS-6007", "feature": "AQ-06" },
+      { "row": "AS-6002", "feature": "CO-10" },
+      { "row": "AS-6002", "feature": "ST-04" }
     ]
   }
 ]

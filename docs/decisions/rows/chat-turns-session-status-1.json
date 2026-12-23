@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has one earlier turn. A person picks \"/clear\" in the menu of the composer. The banner above the composer shows \"Your next message starts a fresh session\" and no other text.",
+    "words": "A thread has one earlier turn. A person picks \"/clear\" in the menu of the composer. The banner above the composer shows \"Your next message starts a fresh session\" and the button \"Keep the current session\", and no other text.",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-13",
-    "cites": ["LP-270", "LP-289", "LP-D4"]
+    "cites": ["LP-270", "LP-289", "LP-D4", "AS-4201"]
   },
   {
     "id": "TC-13.3",
@@ -30,7 +30,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-13",
-    "cites": ["LP-289", "HI-55"]
+    "cites": ["LP-289", "HI-55", "AS-4201"]
   },
   {
     "id": "TC-13.4",
@@ -116,7 +116,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A command runs in the background of an idle thread. The person types \"/\" in the composer. The item \"/clear\" shows disabled, with a cause that ends with \"Wait for them to finish, or press Stop, then try again.\"",
+    "words": "A command runs in the background of an idle thread. The person types \"/\" in the composer. The item \"/clear\" shows disabled, with the text \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-13",
