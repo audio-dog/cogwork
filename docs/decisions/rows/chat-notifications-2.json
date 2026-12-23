@@ -107,7 +107,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["SL-31", "HA-27", "HA-28"]
+    "cites": ["HA-28", "SL-31", "AS-5201"]
   },
   {
     "id": "NO-01.43",
@@ -125,11 +125,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A system notification shows with the title \"Claude · Work is signed out\" and the text \"3 Workflows wait for it.\".",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. Three Workflows that are on select the account \"Claude · Work\". The account is signed out. A system notification shows with the title \"Cogwork needs you\" and the text \"Claude · Work is signed out. 3 Workflows wait for it.\".",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["HA-15", "NW-07", "AS-5211"]
+    "cites": ["HA-15", "NW-07", "SP-HA-328", "AS-5212"]
   },
   {
     "id": "NO-01.45",
@@ -147,11 +147,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. One Workflow that is on selects the account \"Claude · Work\". The CLI of the account is not installed. A system notification shows with the title \"Claude · Work is not installed\" and the text \"1 Workflow waits for it.\".",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. One Workflow that is on selects the account \"Claude · Work\". The CLI of the account is not installed. A system notification shows with the title \"Cogwork needs you\" and the text \"Claude · Work is not installed. 1 Workflow waits for it.\".",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["HA-15", "AS-5211"]
+    "cites": ["HA-15", "SP-HA-328", "AS-3518", "AS-5212"]
   },
   {
     "id": "NO-01.47",
@@ -184,18 +184,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["SP-HA-246", "AS-5211"]
+    "cites": ["SP-HA-246", "AS-3518"]
   },
   {
     "id": "NO-01.50",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects a Cursor account whose sign-in expires in 8 days. The clock moves 1 day forward. A system notification shows with the title \"Cursor sign-in expires on {day} {month}\", with the date of the end of the sign-in, and the text \"1 Workflow uses it.\".",
+    "words": "\"Thread notifications\" is \"Notifications only\", and the window is closed. A Workflow that is on selects the Cursor account \"Cursor\", and its sign-in expires in 8 days. The clock moves 1 day forward. A system notification shows with the title \"Cogwork needs you\" and the text \"The sign-in of Cursor expires on {day} {month}.\", with the date of the end of the sign-in.",
     "sources": [],
     "proof": "scenario",
     "feature": "NO-01",
-    "cites": ["HA-14", "SP-HA-245", "AS-5211"]
+    "cites": ["HA-14", "SP-HA-245", "AS-3518", "AS-5212"]
   },
   {
     "id": "NO-01.51",
