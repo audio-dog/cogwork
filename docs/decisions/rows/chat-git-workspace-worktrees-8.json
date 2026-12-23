@@ -169,7 +169,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Two threads have a worktree folder and no activity for 31 days: one in \"cogwork\" and one in \"docs-site\". A person selects \"cogwork\" on the page and clicks \"Delete now\". No question shows, and the two folders are not on the disk.",
+    "words": "The pull requests of two worktree folders merged on the fake GitHub after the last cleanup: one in \"cogwork\" and one in \"docs-site\". A person selects \"cogwork\" on the page and clicks \"Delete now\". No question shows, and the two folders are not on the disk.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-09",
@@ -180,11 +180,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A worktree folder of 3 MB meets a cleanup rule. A person clicks \"Delete now\". The row shows \"Last run just now. 3 MB recovered.\"",
+    "words": "The pull request of a worktree folder merged on the fake GitHub after the last cleanup, and the folder has a file of 20 MB that Git ignores. A person clicks \"Delete now\". The row shows \"Last run just now. 20 MB recovered.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-09",
-    "cites": ["SP-WT-36", "SP-WT-65"]
+    "cites": ["SP-WT-36", "SP-WT-65", "AS-4622"]
   },
   {
     "id": "GI-09.42",
@@ -345,7 +345,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An inactive worktree folder has a change that is not committed, and a cleanup ran. A person opens \"Last run\". The result shows \"The worktree has uncommitted changes.\"",
+    "words": "An inactive worktree folder has a change that is not committed, and a cleanup ran. A person opens \"Last run\". The result shows \"The worktree has uncommitted changes.\" and the size of the folder at the right.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-09",

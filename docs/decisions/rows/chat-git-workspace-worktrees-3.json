@@ -309,7 +309,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "`settings.jsonc` has \"custom\" for the naming, \"ts\" for the prefix, and a text for the instructions. A person clicks \"Reset Worktree branch naming to default\". The naming is \"Static prefix\", \"Branch prefix\" has \"ts\", and `settings.jsonc` still has the instructions.",
+    "words": "`settings.jsonc` has \"custom\" for the naming, \"ts\" for the prefix, and a text for the instructions. A person clicks \"Reset Worktree branch naming to default\", which has the tooltip \"Reset to default\". The naming is \"Static prefix\", \"Branch prefix\" has \"ts\", and `settings.jsonc` still has the instructions.",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-04",
@@ -379,7 +379,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-04",
-    "cites": ["SP-WT-101", "SP-WT-15"]
+    "cites": ["SP-WT-101", "SP-WT-15", "SP-FR-134"]
   },
   {
     "id": "GI-04.22",

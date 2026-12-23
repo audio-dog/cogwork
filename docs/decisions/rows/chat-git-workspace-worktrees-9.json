@@ -212,11 +212,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the page Worktrees of Settings. The description of \"Delete inactive scratch folders\" and the description of \"Delete settled scratch folders\" each end with \"Scratch files are not in Git, so deleted files cannot be recovered.\"",
+    "words": "A person opens the page Worktrees of Settings. \"Delete inactive scratch folders\" has the description \"Remove scratch folders after their threads have been inactive for this many days. Thread history is kept. Scratch files are not in Git, so deleted files cannot be recovered.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "GI-09",
-    "cites": ["SP-WT-97", "SP-WT-89"]
+    "cites": ["SP-WT-97", "SP-WT-89", "AS-4621"]
   },
   {
     "id": "GI-09.84",
@@ -227,7 +227,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-09",
-    "cites": ["AS-4618", "SP-WT-97"]
+    "cites": ["AS-4618", "SP-WT-97", "AS-4621"]
   },
   {
     "id": "GI-09.85",

@@ -4,9 +4,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setup action has \"Wait for it to finish before the agent starts\" off, and it does not end. A person sends a message with \"New worktree\". The agent gets the message, and the setup card shows the action that runs.",
+    "words": "The setup action has \"Wait for it to finish before the agent starts\" off, and it does not end. A person sends a message with \"New worktree\". The agent gets the message, and the last row of the timeline shows \"Background setup\".",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L21"
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-git-and-diffs.md#L21",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/TimelineWorkGroupRows.tsx#L401"
     ],
     "proof": "scenario",
     "feature": "GI-07",
@@ -67,7 +68,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["SP-07", "PF-13"]
+    "cites": ["SP-07", "PF-13", "SP-PR-269"]
   },
   {
     "id": "GI-07.17",
@@ -91,7 +92,7 @@
     ],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["GC-06", "NW-06"]
+    "cites": ["GC-06", "NW-06", "AS-5901"]
   },
   {
     "id": "GI-07.19",
@@ -157,7 +158,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "GI-07",
-    "cites": ["GC-06", "AS-4610"]
+    "cites": ["GC-06", "AS-4610", "AS-5406"]
   },
   {
     "id": "GI-07.25",

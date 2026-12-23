@@ -27,8 +27,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "GC-02 says that a worktree folder is for one branch name, and GC-60 lets a person switch a branch. No row says what a switch does in a thread that works in a worktree folder. A selection of a branch that no worktree has switches the worktree folder to that branch, as in t3code. The record of the folder and each thread on the folder take the new branch name. The other choice: the branch list of such a thread offers only branches that have a worktree folder.",
-    "reason": "GC-60 copies the actions of t3code, with \"create or switch a branch\". GC-14 gives the new branch name to each thread on the folder at a rename.",
+    "words": "GC-02 says that a worktree folder is for one branch name, and GC-60 lets a person switch a branch. No row says what a switch does in a thread that works in a worktree folder. A selection of a branch that no worktree has switches the worktree folder to that branch. The record of the folder and each thread on the folder take the new branch name. The default branch is different: the thread moves to the Project folder, the Project folder switches to the default branch, and the worktree folder does not change. The other choice: the branch list of such a thread offers only branches that have a worktree folder.",
+    "reason": "GC-60 copies the actions of t3code, with \"create or switch a branch\", and t3code has the two cases (`resolveBranchSelectionTarget`). GC-14 gives the new branch name to each thread on the folder at a rename.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -38,7 +38,7 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "GC-19 gives Local mode only to a Project with no Repository and to a Project folder inside a Repository. SP-PR-280 disables the option \"New worktree\" of Settings with the reason below it, and no row gives the words or the behaviour on the home screen. With no Repository, the reason is \"This project has no Git repository.\", and the home screen shows no control for the workspace. Inside a Repository, the reason is \"This folder is inside the repository at {root}. Add that folder as a project to use worktrees.\", and the menu \"Workspace\" of the home screen shows \"New worktree\" disabled with that reason. The other choice: the home screen offers \"New worktree\" for a folder inside a Repository, and the start of the thread fails with the reason, as in t3code.",
+    "words": "GC-19 gives Local mode only to a Project with no Repository and to a Project folder inside a Repository. AS-3808 gives the reason below the disabled option \"New worktree\" in Settings, and no row gives the behaviour on the home screen. With no Repository, the home screen shows no control for the workspace. Inside a Repository, the menu \"Workspace\" of the home screen shows \"New worktree\" disabled, with the reason of AS-3808 below it. The other choice: the home screen offers \"New worktree\" for a folder inside a Repository, and the start of the thread fails with the reason, as in t3code.",
     "reason": "PM-10: Cogwork names the root. SP-PR-280: a control that cannot work says why. t3code hides the control when the Project has no Repository.",
     "sources": [],
     "proof": "scenario",
@@ -71,12 +71,12 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-SC-78 and SP-SC-80 give states of the scan of Git and of the hosts that no Scenario can reach. While the scan runs, the button \"Rescan Git and hosting integrations\" does not react and shows that it works. When the scan finds nothing, the page shows \"Nothing detected yet\", and when the scan fails, \"Could not scan this machine\". The two have the text \"Install Git on this machine, add optional hosting integrations or credentials your workspace needs, then rescan.\" and the button \"Scan\". The other choice: the page shows only the rows with the last result.",
-    "reason": "The words are those of SP-SC-80, with \"this machine\" in the place of \"the server\" and of \"the server environment\". Each state lasts for an instant or starts from a fault inside Cogwork.",
+    "words": "SP-SC-78, SP-SC-79 and SP-SC-80 give states of the scan of Git and of the hosts that no Scenario can reach. While the first scan runs, the section \"Version Control\" shows skeleton rows. While a scan runs, the button \"Rescan Git and hosting integrations\" does not react and shows that it works. When the scan finds nothing, the page shows \"Nothing detected yet\", and when the scan fails, \"Could not scan this machine\". The two have the text \"Install Git on this machine, add optional hosting integrations or credentials your Project needs, then rescan.\" and the button \"Scan\". The other choice: the page shows only the rows with the last result.",
+    "reason": "The words are those of SP-SC-80, with \"this machine\" in the place of \"the server\" and of \"the server environment\", and with \"Project\" in the place of \"workspace\" (ADR 0049). Each state lasts for an instant or starts from a fault inside Cogwork.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
-    "cites": ["SP-SC-80"]
+    "cites": ["SP-SC-79", "SP-SC-80"]
   },
   {
     "id": "AS-4608",
@@ -206,6 +206,39 @@
     "system": "chat",
     "words": "GC-33 names what stops the removal of a Scratch folder: a Repository inside, or an active turn, Run or terminal. In t3code, \"Keep worktrees with local changes\" also keeps a scratch folder that has a file. In Cogwork this setting does not apply to Scratch folders, so a rule for Scratch folders removes a folder with its files. The other choice: a Scratch folder with a file stays unless the setting has \"Edited tracked files\".",
     "reason": "SP-WT-97: \"deleted files cannot be recovered\" is in the description of the two rules, so the rules delete files. The setting has a value for each Project, and a Scratch folder has no Project.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4620",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "PM-31 says that a Repository with no commit gets no worktree. No row says what a person sees for a Project whose folder is such a Repository, for example after \"Initialize Git\". The option \"New worktree\" is disabled in the menu \"Workspace\" and in the row \"Workspace\" of Settings, with the text \"This repository has no commit yet.\" below it. A thread of the Project works in the Project folder, also when the setting has \"New worktree\". After the first commit, the option is active. The other choice: the option is active, and the setup card shows the failure of Git.",
+    "reason": "SP-PR-280: a control that cannot work says why. GC-19 gives Local mode to the other two Projects with no worktree. t3code offers the option, and Git then fails.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4621",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-WT-89 asks for a Setting definition of each of the two rows for Scratch folders, and SP-WT-97 gives only the titles and the last sentence of the descriptions. The keys are `scratchFolders.cleanup.afterDays` (a whole number from 1 to 3650, or `null`) and `scratchFolders.cleanup.settledAfterDays` (a whole number from 0 to 3650, or `null`). The two have the default `null` and the scope of the machine. The descriptions start with \"Remove scratch folders after their threads have been inactive for this many days. Thread history is kept.\" and \"Remove scratch folders this many days after their thread settles. Set 0 days to remove them at the next cleanup. Thread history is kept.\" The number fields work as those of \"Delete inactive worktrees\" and \"Delete settled worktrees\". The other choice: the two rows use the keys below `worktrees.cleanup`.",
+    "reason": "The words and the limits are those of SP-WT-30, SP-WT-31, SP-WT-49 and SP-WT-50 for the same rules of worktree folders, with no sentence about branches. A Scratch folder is not a worktree folder, so its keys are not below `worktrees`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-4622",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-WT-36 and SP-WT-86 show sizes of a cleanup as \"1.3 GB\", \"812 MB\" and \"0 B\", and no row gives the rule. A size below 10 has one decimal at most, a size of 10 or more has none, and a size with a zero after the point has no decimal. The other choice: the form of t3code, \"1.30 GB\" and \"20.0 MB\".",
+    "reason": "The prototype shows \"1.3 GB\", and t3code shows \"1.30 GB\" for the same size. The prototype wins (CD-06).",
     "sources": [],
     "proof": "scenario",
     "state": "open"

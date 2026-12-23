@@ -57,7 +57,33 @@
       "SP-D19",
       "SP-WT-70",
       "SP-AP-63",
-      "AS-4604"
+      "AS-4604",
+      "PM-31",
+      "PF-02",
+      "PF-14",
+      "SP-Q208",
+      "SP-PR-245",
+      "SP-PR-250",
+      "SP-PR-267",
+      "SP-PR-277",
+      "AS-3808",
+      "AS-4620",
+      "CS-06",
+      "RD-110",
+      "RD-127",
+      "RD-129",
+      "RD-130",
+      "RD-131",
+      "RD-151",
+      "RD-201",
+      "RD-202",
+      "RD-203",
+      "RD-230",
+      "RD-231",
+      "RD-1416",
+      "RD-1419",
+      "RD-1422",
+      "RD-2015"
     ]
   },
   {
@@ -84,7 +110,19 @@
       "apps/server/src/git/sharedCheckoutGuard.ts",
       "apps/server/src/vcs/GitVcsDriverCore.ts"
     ],
-    "bears": ["GC-13", "GC-60", "GC-A1", "SP-AP-63", "KB-37", "GC-18", "GC-02", "GC-03", "PM-21", "AS-4603"]
+    "bears": [
+      "GC-13",
+      "GC-60",
+      "GC-A1",
+      "SP-AP-63",
+      "KB-37",
+      "GC-18",
+      "GC-02",
+      "GC-03",
+      "PM-21",
+      "AS-4603",
+      "PM-33"
+    ]
   },
   {
     "id": "GI-03",
@@ -110,7 +148,7 @@
       "apps/web/src/hooks/useHandleNewThread.ts",
       "apps/server/src/orchestration-v2/ThreadLaunchService.ts"
     ],
-    "bears": ["GC-03", "GC-05", "KB-42", "AS-413", "LP-75", "LP-42", "GC-15", "GC-A3", "AS-4601"]
+    "bears": ["GC-03", "GC-05", "KB-42", "AS-413", "LP-75", "LP-42", "GC-15", "GC-A3", "AS-4601", "GC-13"]
   },
   {
     "id": "GI-04",
@@ -132,7 +170,9 @@
       "packages/provider-core/src/server/textGenerationOperations.ts",
       "apps/server/src/textGeneration/TextGeneration.ts",
       "apps/server/src/orchestration-v2/ThreadLaunchService.ts",
-      "apps/server/src/vcs/GitVcsDriverCore.ts"
+      "apps/server/src/vcs/GitVcsDriverCore.ts",
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/web/src/components/settings/settingsSearch.ts"
     ],
     "bears": [
       "FS-R1",
@@ -162,7 +202,10 @@
       "GC-A2",
       "SP-SC-121",
       "AS-4611",
-      "AS-4612"
+      "AS-4612",
+      "SP-FR-134",
+      "MA-328",
+      "RD-2119"
     ]
   },
   {
@@ -185,7 +228,9 @@
       "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
       "apps/web/src/components/chat/ThreadRepositorySections.tsx",
       "packages/client-runtime/src/state/vcsAction.ts",
+      "packages/client-runtime/src/state/gitActions.ts",
       "apps/server/src/git/GitManager.ts",
+      "apps/server/src/vcs/GitVcsDriverCore.ts",
       "apps/server/src/git/linkCreatedPullRequest.ts",
       "apps/server/src/vcs/VcsStatusBroadcaster.ts",
       "apps/web/src/components/settings/SourceControlSettings.tsx",
@@ -219,7 +264,19 @@
       "SP-AP-42",
       "AS-4605",
       "AS-4606",
-      "AS-4607"
+      "AS-4607",
+      "LO-39",
+      "LO-41",
+      "PM-20",
+      "SP-SC-79",
+      "SP-SC-106",
+      "AS-4803",
+      "AS-4804",
+      "AS-4901",
+      "AS-4906",
+      "RD-131",
+      "RD-1415",
+      "RD-1805"
     ]
   },
   {
@@ -260,7 +317,7 @@
       "apps/web/src/components/chat/useWorktreeSetup.ts",
       "apps/web/src/components/chat/MessagesTimeline.tsx",
       "apps/web/src/components/chat/TimelineWorkGroupRows.tsx",
-      "apps/web/src/components/chat/V2LifecycleRow.tsx",
+      "apps/web/src/components/chat/MessagesTimeline.logic.ts",
       "apps/web/src/components/ChatView.tsx",
       "packages/client-runtime/src/worktreeSetup.ts",
       "packages/contracts/src/worktreeSetup.ts",
@@ -287,7 +344,19 @@
       "MA-1112",
       "AS-4608",
       "AS-4609",
-      "AS-4610"
+      "AS-4610",
+      "SP-PR-269",
+      "AS-5406",
+      "AS-5901",
+      "MA-328",
+      "RD-128",
+      "RD-130",
+      "RD-204",
+      "RD-230",
+      "RD-409",
+      "RD-1419",
+      "RD-1642",
+      "RD-2102"
     ]
   },
   {
@@ -312,12 +381,12 @@
       "packages/contracts/src/t3ProjectFile.ts",
       "apps/server/src/worktreesDirectory.ts",
       "apps/server/src/workspace/TaskFolders.ts",
-      "apps/server/src/vcs/GitVcsDriverCore.ts"
+      "apps/server/src/vcs/GitVcsDriverCore.ts",
+      "apps/web/src/components/settings/settingsSearch.ts"
     ],
     "bears": [
       "FS-R3",
       "GC-10",
-      "GC-31",
       "PF-05",
       "SP-WT-3",
       "SP-WT-4",
@@ -347,7 +416,15 @@
       "QG-3",
       "PF-02",
       "MA-1136",
-      "AS-4613"
+      "AS-4613",
+      "SP-PR-277",
+      "MA-328",
+      "RD-332",
+      "RD-409",
+      "RD-410",
+      "RD-730",
+      "RD-1423",
+      "RD-2119"
     ]
   },
   {
@@ -374,7 +451,9 @@
       "apps/server/src/storageCleanup.ts",
       "apps/server/src/worktreesDirectory.ts",
       "apps/server/src/vcs/worktreeRemoval.ts",
-      "apps/server/src/workspace/TaskFolders.ts"
+      "apps/server/src/workspace/TaskFolders.ts",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "apps/web/src/hooks/useThreadActions.ts"
     ],
     "bears": [
       "GC-30",
@@ -456,7 +535,23 @@
       "AS-4616",
       "AS-4617",
       "AS-4618",
-      "AS-4619"
+      "AS-4619",
+      "SS-22",
+      "PF-11",
+      "SP-PR-158",
+      "SP-D15",
+      "SP-FR-226",
+      "AS-3224",
+      "AS-3806",
+      "AS-4621",
+      "AS-4622",
+      "MA-328",
+      "RD-332",
+      "RD-409",
+      "RD-730",
+      "RD-1424",
+      "RD-1752",
+      "RD-2119"
     ]
   },
   {
