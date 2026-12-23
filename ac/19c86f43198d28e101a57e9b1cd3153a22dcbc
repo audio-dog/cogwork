@@ -1,0 +1,23 @@
+docs/decisions/map/1537.json
+  s_c8d82926218d7d::t_cf20a85e61beaf 1-54
+docs/decisions/map/1538.json
+  s_c8d82926218d7d::t_d590c206fd7f34 1-53
+docs/decisions/map/1696.json
+  s_c8d82926218d7d::t_2cb477059a4ed3 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac19c86f43198d28e101a57e9b1cd3153a22dcbc",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
