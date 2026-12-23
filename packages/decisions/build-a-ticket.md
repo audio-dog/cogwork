@@ -33,7 +33,9 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
      `docs/decisions/results/*.json`, in the pull request that holds the change.
    - `agrees: false` means the row is not built. Fix the screen and compare again. A row whose compare
      does not agree stays open in the report.
-4. **A deletion row** is proved by its structure check, as [split-into-tickets.md](split-into-tickets.md)
+4. **The printed part lists the proof that the ticket owes**, by kind. A proof that exists stays green.
+   A proof that does not exist is this ticket's to add.
+5. **A deletion row** is proved by its structure check, as [split-into-tickets.md](split-into-tickets.md)
    says.
 
 ## Build
@@ -43,6 +45,12 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   Where no row of the ticket decides a thing, the feature does it as those files do (CD-07), with the
   words of t3code (CD-08). Where a row decides it, the row wins (CD-06). Follow a call out of the named
   files when the feature needs it.
+- **Build the features of the ticket, and no other.** A row or a file with "Also of <IDs>" is also of
+  the features that the part "Features of other tickets" lists. Build from it only the part that is
+  about a feature of this ticket. Do not build a control, a state or a command of a different feature.
+- **Use what the blockers give.** The list "Blocked by" says what each blocker gives. When the ticket
+  needs a thing that no blocker gives and the base commit does not have, do not build it: report that
+  the ticket is blocked, and name the thing.
 - **Say what you took.** The body of the pull request has a part "Reference". It has one line for each
   named file: the path, and what the build took from it, or the row that changes it. Add a line for
   each file that you read and that the ticket does not name. `pnpm decisions report --pull-request`

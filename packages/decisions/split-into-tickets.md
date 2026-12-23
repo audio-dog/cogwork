@@ -20,7 +20,25 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
   `<!-- decisions:serves -->` part of the body. Nobody edits that part. For a feature, the part holds
   what the feature does in t3code, its files of t3code, its acceptance lines, and each row in its
   `bears` with its words. So the ticket holds each decision in full, and no agent follows a link to
-  find one.
+  find one. The part also holds:
+  - the proof that the ticket owes, by kind, with the picture compares. Do not write a list of proof
+    by hand;
+  - "Also of <IDs>" after a row or a file that a feature of a different ticket has also, and the list
+    of those features. The builder builds from such a row only the part that is about its own feature;
+  - each rule that no feature lists. A rule for a part of the build (the patches, one package) is in
+    the `bears` of the features that it is about, and `print` writes it only into their tickets.
+- **A blocker says what it gives.** The body has a list "Blocked by", also when the edges are native.
+  Each item names the ticket and what the ticket gives to this one:
+  `- 03: The thread list. Gives: the shelves Working, Snoozed and Settled, and the menu of a card.`
+  To find the blockers, list each thing that the acceptance lines and the rows of the ticket use and
+  that the ticket does not build: a screen, a control, a command, a store, an ability of a Scenario.
+  Each thing is in the `Gives:` of a blocker, or it is on the base commit and the planning notes name
+  its path. A row of the ticket whose code a different ticket builds makes that ticket a blocker.
+  `report` shows a blocker that has no `Gives:`.
+- **The abilities of a Scenario come first.** List what the acceptance lines need from a Scenario and
+  `packages/scenarios` does not have: data that the Scenario seeds, a clock that the Scenario moves, a
+  turn of a fake Harness that waits, asks or calls a Tool, a fake GitHub that merges a pull request.
+  One ticket gives each ability, and it blocks each ticket whose lines need the ability.
 - **A ticket is a draft first.** Write each ticket as a file `<n>-<slug>.md` in a folder outside the
   repository (`.scratch/spec-<ticket>/tickets` of the main checkout): the printed body of a ticket can
   be above the limit of the commit hook. `pnpm decisions print --drafts <folder>` writes the printed
@@ -63,20 +81,23 @@ This file is temporary. It goes with this package (AGENTS.md, "This package is t
    - "In a spec, and in no build ticket";
    - "A build ticket names no ID, or an ID that no row has";
    - "The body of a build ticket is too large for an issue";
+   - "A build ticket does not say what a blocker gives";
    - "A printed view does not agree with its rows".
      A finding in "In a spec, and in no build ticket" is a ticket to write or to extend.
 3. **Read each draft as the agent that builds it.** Start one new agent for each draft, with the draft
    and no other text of this work. It lists each place where it would guess: a thing that the ticket
    needs and does not give, two rows that disagree, a line that no Scenario can run. A place where a
    row is silent and a file of t3code gives the answer is not a guess (CD-07). Correct the spec or the
-   draft for each guess, then run step 2 again.
+   draft for each guess, then run step 2 again. Done when a second set of new agents finds no guess of
+   these kinds: a blocker that does not say what exists, a thing of a different feature that the ticket
+   seems to ask for, a proof that the ticket does not name, a line that no Scenario can run.
 4. **Quiz the maintainer** with `/to-tickets` step 7. Show the list of rows that each ticket serves.
 5. **Publish** with `/to-tickets` step 8. Use the issue body of the skill, with these sections: What to
    build, Acceptance criteria, the `Serves:` line, the body part that `print` writes, and the planning
    notes. Label each ticket `ready-for-agent`.
 6. **Run `pnpm decisions print`** after publishing, so each ticket body has its view. Then run
    `pnpm decisions report` (not `--spec`: that mode reads no ticket, and not the exit code: the exit
-   code is 0 only when the whole rework is built). It shows no finding in the four groups of step 2.
+   code is 0 only when the whole rework is built). It shows no finding in the five groups of step 2.
 
-Done when step 6 shows no finding in the four groups, each ticket is published as a sub-issue of the
+Done when step 6 shows no finding in the five groups, each ticket is published as a sub-issue of the
 spec ticket, and each blocking edge is native.

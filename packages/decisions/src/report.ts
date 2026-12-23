@@ -10,12 +10,15 @@ import {
   printTicketBody,
   servedIds,
   type SpecFile,
+  withoutFences,
 } from "./printed-view.ts";
 import { checkRows, type RowIndex, rowsOf, type SpecName, specOfFeature, specsOf } from "./row-index.ts";
 import {
   type AcceptanceLine,
   type Feature,
   harnesses,
+  isReplaced,
+  needsPicture,
   type ProofKind,
   proofKindOf,
   Result,
@@ -182,10 +185,6 @@ const flag = (group: FindingGroup, applies: (row: Row) => boolean, message: stri
 const isBehaviourOrState = (row: Row) =>
   Row.guards["prototype-item"](row) && (row.aspect === "behaviour" || row.aspect === "state");
 
-const isWordsOrLayout = (row: Row) => Row.guards["prototype-item"](row) && !isBehaviourOrState(row);
-
-const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
-
 const isReferenceThatALineProves = (row: Row) =>
   Row.guards["reference-item"](row) && proofKindOf(row) === "none";
 
@@ -237,7 +236,7 @@ const pictureFlag = (results: ReadonlyArray<Result>) => {
   );
   return flag(
     "prototype-picture",
-    (row) => isWordsOrLayout(row) && !isReplaced(row) && !agreed.has(row.id),
+    (row) => needsPicture(row) && !agreed.has(row.id),
     "no result of a picture compare says that the built screen agrees",
   );
 };
@@ -317,6 +316,25 @@ const ticketSizeFindings = (printedBody: PrintedBody, ticket: Ticket) => {
   );
 };
 
+const blockerListPattern =
+  /^(?:\*\*Blocked by:\*\*|#+ Blocked by)[ \t]*\n((?:[ \t]*\n)*(?:[ \t]*[-*] .*\n?)+)/m;
+
+const blockersOf = (body: string) =>
+  (blockerListPattern.exec(withoutFences(body))?.[1] ?? "")
+    .split("\n")
+    .map((item) => item.trim().slice(2))
+    .filter((item) => item !== "");
+
+const givesNothing = (blocker: string) => !/Gives: \S/.test(blocker) && !blocker.startsWith("None");
+
+// The builder of a ticket reads only its ticket: the name of a blocker does not say what code exists.
+const ticketBlockerFindings = (ticket: Ticket) =>
+  blockersOf(ticket.body)
+    .filter(givesNothing)
+    .flatMap((blocker) =>
+      found("ticket-blocker", ticketName(ticket), `the blocker "${blocker}" has no \`Gives:\` text`),
+    );
+
 export const printIsStale = "run `pnpm decisions print`";
 
 const ticketViewFindings = (printedBody: PrintedBody, ticket: Ticket) => {
@@ -329,6 +347,7 @@ const ticketFindings = (index: RowIndex, tickets: ReadonlyArray<Ticket>) => {
   return (ticket: Ticket) => [
     ...ticketIdFindings(index, ticket),
     ...ticketSizeFindings(printedBody, ticket),
+    ...ticketBlockerFindings(ticket),
     ...ticketViewFindings(printedBody, ticket),
   ];
 };

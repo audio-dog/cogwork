@@ -100,7 +100,8 @@ lasts for an instant. An assumption whose proof is not `scenario` holds it, with
 names in `cites` the prototype rows and the reference rows that it covers. The report then asks no
 acceptance line for those rows.
 
-A `rule` is a rule for each ticket: `print` writes each rule into each build ticket.
+A `rule` is a rule for each ticket: `print` writes it into each build ticket. A rule in the `bears` of
+a feature is only in the tickets of that feature.
 
 A `reference-item` is one behaviour of t3code that Cogwork takes and that no other row holds: a
 control, a state, an error, a key, or a thing that does not happen. Its `sources` are links to the
