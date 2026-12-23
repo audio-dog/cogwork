@@ -212,47 +212,6 @@
     "cites": []
   },
   {
-    "id": "DI-05.34",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The machine has the editors Cursor and VS Code, and the person used Cursor last. The person opens `src/a.ts` in the right panel and clicks \"Open file in preferred editor\" in the header of the file. Cursor gets the path of `src/a.ts`.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1759",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L259"
-    ],
-    "proof": "scenario",
-    "feature": "DI-05",
-    "cites": []
-  },
-  {
-    "id": "DI-05.35",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The machine has the editors Cursor and VS Code. A person clicks \"Choose editor\" in the header of an open file. A menu shows \"Cursor\" and \"VS Code\".",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1759",
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L329"
-    ],
-    "proof": "scenario",
-    "feature": "DI-05",
-    "cites": []
-  },
-  {
-    "id": "DI-05.36",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The preferred editor is Cursor. A person selects \"VS Code\" in the menu \"Choose editor\" in the header of `src/a.ts`, and then clicks \"Open file in preferred editor\". VS Code gets the path of `src/a.ts`.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/OpenInPicker.tsx#L204"
-    ],
-    "proof": "scenario",
-    "feature": "DI-05",
-    "cites": []
-  },
-  {
     "id": "DI-05.37",
     "ticket": 1537,
     "kind": "acceptance-line",

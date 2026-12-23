@@ -43,39 +43,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens a PDF that has a password. The panel shows \"This file requires a password.\", a field with the accessible name \"File password\", and \"Unlock\".",
+    "words": "A person opens a PDF that has a password. The panel shows \"This file requires a password.\" and the button \"Save file\", and no field for a password.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePasswordPrompt.tsx#L26"
     ],
     "proof": "scenario",
     "feature": "DI-07a",
-    "cites": []
-  },
-  {
-    "id": "DI-07a.31",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The panel shows \"This file requires a password.\" for a PDF. A person types a wrong password and clicks \"Unlock\". The panel shows \"Incorrect password. Try again.\"",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePasswordPrompt.tsx#L26"
-    ],
-    "proof": "scenario",
-    "feature": "DI-07a",
-    "cites": []
-  },
-  {
-    "id": "DI-07a.32",
-    "ticket": 1537,
-    "kind": "acceptance-line",
-    "system": "chat",
-    "words": "The panel shows \"This file requires a password.\" for a PDF. A person types the correct password and clicks \"Unlock\". The panel shows the first page.",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/PdfViewer.tsx#L741"
-    ],
-    "proof": "scenario",
-    "feature": "DI-07a",
-    "cites": []
+    "cites": ["AS-4204", "AS-4404"]
   },
   {
     "id": "DI-07a.33",

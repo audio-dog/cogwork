@@ -27,8 +27,7 @@
       "apps/web/src/components/files/projectFilesQueryState.ts",
       "apps/web/src/diffFileActions.ts",
       "apps/server/src/workspace/WorkspaceFileSystem.ts",
-      "apps/web/src/components/files/LargeTextViewer.tsx",
-      "apps/web/src/components/chat/OpenInPicker.tsx"
+      "apps/web/src/components/files/LargeTextViewer.tsx"
     ],
     "bears": [
       "GC-A1",
@@ -136,7 +135,8 @@
       "AS-4403",
       "AS-4404",
       "SP-AP-152",
-      "LP-248"
+      "LP-248",
+      "AS-4204"
     ]
   },
   {
@@ -154,7 +154,7 @@
     "answer": "Later",
     "does": "Rendered and raw views for Markdown, HTML, CSV, TSV; PDF; ZIP. Also Office files, EPUB, notebooks, fonts, Mermaid .",
     "files": ["docs/user/diffs.md", "apps/web/src/components/files/OfficeViewer.tsx"],
-    "bears": ["AS-4403", "AS-4404"]
+    "bears": ["AS-4403", "AS-4404", "AS-4204"]
   },
   {
     "id": "DI-08",
@@ -206,7 +206,8 @@
       "MA-905",
       "MA-Q10",
       "RD-301",
-      "RD-1930"
+      "RD-1930",
+      "MA-101"
     ]
   }
 ]

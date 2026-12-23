@@ -37,8 +37,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "DI-07b and DI-17 are Later: ZIP, Office, EPUB, notebooks, fonts, audio, video, SQLite, TAR and disk images. No row says what the file viewer shows for such a file. The spec assumes the view that t3code has for a file with no preview: \"No preview for this file\" and \"Save it to open in an app that supports {extension} files.\" A notebook is a text file, so it shows its source. The other choice: the tab \"Files\" does not open such a file.",
-    "reason": "A click on a file with no answer looks like a fault. t3code has these words for each kind that it does not know (CD-08).",
+    "words": "DI-07b and DI-17 are Later: ZIP, Office, EPUB, notebooks, fonts, audio, video, SQLite, TAR and disk images. No row says what the file viewer shows for such a file. The spec assumes the view that t3code has for a file with no preview: \"No preview for this file\" and \"Save it to open in an app that supports {extension} files.\" A notebook shows this view also. A PDF with a password shows \"This file requires a password.\" with the button \"Save file\" and no field, because the password prompt is a part of DI-17. AS-4204 decides the same for the preview of an attached file. The other choice: the tab \"Files\" does not open such a file.",
+    "reason": "A click on a file with no answer looks like a fault. t3code has these words for each kind that it does not know (CD-08). The file viewer and the preview of an attached file use one part of t3code (`AttachmentFilePreview.tsx`), so the two show the same.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
