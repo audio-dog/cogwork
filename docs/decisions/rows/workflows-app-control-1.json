@@ -51,7 +51,9 @@
     "kind": "acceptance-line",
     "system": "afk",
     "words": "The Workflow \"Check the links\" is off. The agent of a chat thread calls the Tool `runs` to start \"Check the links\" now. The thread list shows a new thread of a Run, and the switch of the Workflow still has the word \"Off\".",
-    "sources": [],
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/scheduledTasks/ScheduledTaskService.ts#L1986"
+    ],
     "proof": "scenario",
     "feature": "AU-14",
     "cites": ["WM-35"]
@@ -83,18 +85,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The limit of Runs at the same time is 1, and one Run works. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the issue 12. The result that the agent gets has the state \"Waits in the queue\" with the reason \"No free slot\".",
+    "words": "The limit of Runs at the same time is 1, and one Run works. The agent of a chat thread calls the Tool `runs` to start \"Implement\" now for the issue 12. The result that the agent gets has the state \"Waits in the queue\" with the reason \"No free slot\", and it has no id of a Run.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-14",
-    "cites": ["AS-7301", "WM-55"]
+    "cites": ["AS-7301", "WM-55", "WR-65", "AS-7010"]
   },
   {
     "id": "AU-14.9",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "One Run of \"Implement\" works, and one Run of \"Check the links\" ended as done. The agent of a chat thread calls the Tool `runs` to list the Runs. The agent gets the two Runs, each with its Workflow and with its state or its end.",
+    "words": "One Run of \"Implement\" for the issue 12 works, and one Run of \"Check the links\" ended as done. The agent of a chat thread calls the Tool `runs` to list the Runs. The agent gets the id of each Run, \"Implement\" with the issue 12 and its state, and \"Check the links\" with the end \"Done\" and no Work item.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-14",
@@ -120,7 +122,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-14",
-    "cites": ["WM-70", "WM-41"]
+    "cites": ["WM-70", "WM-41", "TO-08", "AS-7011"]
   },
   {
     "id": "AU-14.12",
@@ -219,7 +221,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-14",
-    "cites": ["NW-08", "WM-55"]
+    "cites": ["NW-08", "WM-55", "WR-65", "AS-7010", "AS-5111"]
   },
   {
     "id": "AU-14.21",

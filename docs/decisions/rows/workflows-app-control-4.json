@@ -8,7 +8,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["AM-08", "TO-60", "AS-7314"]
+    "cites": ["AM-08", "TO-60", "AS-7314", "AS-5301"]
   },
   {
     "id": "AU-17.16",
@@ -81,22 +81,22 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The agent of a Run for the issue 12 calls the Tool `result` with a failure and the retry time 14:05, and the issue still matches. The row of the thread shows \"Queued\" with \"Retry at 14:05\".",
+    "words": "The agent of a Run for the issue 12 called the Tool `result` with a failure and the retry time 14:05, and the issue still matches. A person clicks \"Runs\". The group \"Queued\" has the row of the thread with \"Queued\" and \"Retry at 14:05\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["TO-41", "AS-7312"]
+    "cites": ["TO-41", "AS-7312", "WM-43", "WR-54", "AS-311"]
   },
   {
     "id": "AU-17.23",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The view \"Text\" of a Workflow has a `result` schema with the keyword `contains`. A person clicks \"Save\". The red line below the save control shows \"The save refused this text.\" with the place of the keyword.",
+    "words": "The view \"Text\" of a Workflow has a `result` schema with the keyword `contains`. A person clicks \"Save\". The red line below the save control starts with \"The save refused this text.\" and names the line of `contains`.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-17",
-    "cites": ["MA-512"]
+    "cites": ["MA-512", "WE-14"]
   },
   {
     "id": "AU-22.1",
@@ -107,7 +107,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
-    "cites": ["SET-22", "SS-A1", "AS-7315", "MA-Q18"]
+    "cites": ["SET-22", "SS-A1", "AS-7315", "MA-Q18", "AS-7007"]
   },
   {
     "id": "AU-22.2",
@@ -136,18 +136,18 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person makes the field \"Keep conversations of Runs in days\" empty and moves the focus out of it. The field shows 1.",
+    "words": "The row \"Keep conversations of Runs\" shows 30, and the machine Settings file has no key for it. A person makes the field \"Keep conversations of Runs in days\" empty and moves the focus out of it. The field shows 30, and the file still has no key for it.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
-    "cites": ["SP-FR-102"]
+    "cites": ["AS-3211"]
   },
   {
     "id": "AU-22.5",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person turns the switch of \"Keep conversations of Runs\" off. The row shows \"Never\" in place of the number, and the machine Settings file has the value `\"never\"`.",
+    "words": "A person turns the switch of \"Keep conversations of Runs\" off. The row shows \"Never\" in place of the field and the unit \"days\", and the machine Settings file has the value `\"never\"`.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
@@ -290,7 +290,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The Usage page shows the tokens of a Run that ended. Cogwork removes the conversation of the Run. The Usage page shows the same tokens for the Run.",
+    "words": "The thread of a Run that ended used 400,000 tokens, and no other turn ran. The clock moves 31 days forward. A person opens the view \"Tokens\" of the page Usage with the period \"90 days\". The large number shows \"400K\".",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
@@ -301,11 +301,11 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The conversation of a Run has an image as an attachment. The Run ended, and the clock moves 31 days forward. The Data folder does not have the file of the image.",
+    "words": "The agent of a Run on Claude Code works in the Project folder and read an image file, and the timeline shows its thumbnail. The Run ended, and the clock moves 31 days forward. No file in the Data folder has the content of the image.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
-    "cites": ["SS-22"]
+    "cites": ["SS-22", "LP-216"]
   },
   {
     "id": "AU-22.20",
@@ -334,29 +334,29 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A person forked the thread of a Run from a response and sent no message in the thread of the Run. The clock moves 31 days forward. The fork still shows the conversation before the fork point, and the timeline of the thread of the Run has only the line of the removal.",
+    "words": "A person forked the thread of a Run from a response and sent no message in the thread of the Run. The clock moves 31 days forward, and the person opens the fork. The timeline of the fork still shows the conversation before the fork point.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
-    "cites": ["SS-02", "AS-7316"]
+    "cites": ["SS-02"]
   },
   {
     "id": "AU-22.23",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The conversation of a Run has an image, and a fork of its thread shows it. Cogwork removed the conversation, and the Data folder still has the file of the image. A person deletes the fork, and the Data folder does not have the file.",
+    "words": "The agent of a Run on Claude Code read an image, a person forked the thread of the Run after that response, and the fork shows the thumbnail of the image. The clock moves 31 days forward, and the person opens the fork again. The fork still shows the thumbnail.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
-    "cites": ["SS-02", "SS-22"]
+    "cites": ["SS-02", "LP-216"]
   },
   {
     "id": "AU-22.24",
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run ended as not done on day 1, and \"Try again\" started a second Run in the same thread, which ended on day 20. On day 35 the timeline shows the messages of the two Runs, and on day 51 it shows none.",
+    "words": "A Run ended as not done on day 1, and \"Try again\" started a second Run in the same thread, which ended on day 20. The clock moves to day 35, and a person opens the thread. The timeline shows the messages of the two Runs.",
     "sources": [],
     "proof": "scenario",
     "feature": "AU-22",
