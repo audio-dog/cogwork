@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-harness-setup-options.json
+  s_c8d82926218d7d::t_ebd1805a4e252f 33-684
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_ab786901c6ae0e 305-316,335-354
+docs/decisions/rows/1523-features-harness-setup-2.json
+  s_c8d82926218d7d::t_9e414d0c2e634f 48-58,72-85,103,134-140,155-163,177-185,196-209
+docs/decisions/rows/chat-harness-setup-options-1.json
+  s_c8d82926218d7d::t_65f7a4d3e5f693 1-380
+docs/decisions/rows/chat-harness-setup-options-2.json
+  s_c8d82926218d7d::t_08cebc734772c9 1-378
+docs/decisions/rows/chat-harness-setup-options-3.json
+  s_c8d82926218d7d::t_e379195e753c3a 1-384
+docs/decisions/rows/chat-harness-setup-options-4.json
+  s_c8d82926218d7d::t_baa9d9d4c3af58 1-237
+docs/decisions/rows/chat-harness-setup-options-assumptions-1.json
+  s_c8d82926218d7d::t_f0160905d91b84 1-69
+docs/spec/chat/harness-setup-options.md
+  s_c8d82926218d7d::t_8f5b15149f8f66 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8832b47df9446135394293b322d7556430168f65",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
