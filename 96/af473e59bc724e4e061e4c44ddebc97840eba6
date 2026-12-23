@@ -1,0 +1,41 @@
+docs/decisions/areas/chat-mcp-settings-agent.json
+  s_c8d82926218d7d::t_3ec9143c1478e8 61,93,154-169,250,254-262
+docs/decisions/audits/chat-mcp-settings-agent-1-a.json
+  s_c8d82926218d7d::t_76acd1ff4e5676 36-40,46-50,56-60,66-70,76-80,86-90,96-100,106-110,116-120,126-130,136-140,146-150,156-160,166-170,176-180,186-190,196-200,206-210,216-220,226-230,236-240,246-250,256-260,266-270,276-280,286-290,296-300,306-310,316-320,326-330,336-340,346-350,356-360,366-370,376-380,386-390,396-400,406-410,416-420,426-430,436-440,446-450
+docs/decisions/audits/chat-mcp-settings-agent-1-b.json
+  s_c8d82926218d7d::t_37e3553f401793 14-18,24-28,34-38,44-48,64-68,84-97,103-107,113-117,123-127,133-137,143-147,153-157,163-167,173-177,183-187
+docs/decisions/rows/1523-features-tools-skills-secrets-4.json
+  s_c8d82926218d7d::t_e21bd4575a0a96 1-537
+docs/decisions/rows/chat-mcp-settings-agent-2.json
+  s_c8d82926218d7d::t_57820b0065a973 139
+docs/decisions/rows/chat-mcp-settings-agent-3.json
+  s_c8d82926218d7d::t_324952b5e4387f 260
+docs/decisions/rows/chat-mcp-settings-agent-4.json
+  s_c8d82926218d7d::t_f268b2468de3b7 7,62,73,84,95,106,117,128,139,150,161,320-322,333-335,413
+docs/decisions/rows/chat-mcp-settings-agent-5.json
+  s_c8d82926218d7d::t_10c182bde6454a 7,66,174,178,196,307,331,342
+docs/decisions/rows/chat-mcp-settings-agent-6.json
+  s_c8d82926218d7d::t_f546db9e539cab 99,122-363
+docs/decisions/rows/chat-mcp-settings-agent-7.json
+  s_c8d82926218d7d::t_39ec7ff9fba528 1-321
+docs/decisions/rows/chat-mcp-settings-agent-assumptions-1.json
+  s_c8d82926218d7d::t_28e2343bbdcbce 19
+docs/spec/chat/mcp-settings-agent.md
+  s_c8d82926218d7d::t_a2472cae450805 3-7,11-12,19,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96af473e59bc724e4e061e4c44ddebc97840eba6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
