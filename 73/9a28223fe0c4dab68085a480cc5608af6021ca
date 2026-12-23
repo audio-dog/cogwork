@@ -1,0 +1,49 @@
+packages/engine/src/control-store-convergence.test.ts
+  s_c8d82926218d7d::t_acbd9663d9d472 187-240
+packages/engine/src/control-store-creation.test.ts
+  s_c8d82926218d7d::t_f5862312bfcc57 27
+packages/engine/src/control-store-schema.ts
+  s_c8d82926218d7d::t_5ea84a256b0f6b 125-128,150-154
+packages/engine/src/trigger-observation-admission.ts
+  s_c8d82926218d7d::t_a33c344e674c58 16,25-30,65
+packages/engine/src/trigger-observation-condition-state.ts
+  s_c8d82926218d7d::t_c6e503f1a36b4b 19,26,47,210
+packages/engine/src/trigger-observation-fixtures.ts
+  s_c8d82926218d7d::t_ca31e7193da952 41,341,345
+packages/engine/src/trigger-observation-store.test.ts
+  s_c8d82926218d7d::t_79a64cc0273569 1,7,9,13,20,34-58,122-140,199-221,241-270
+packages/engine/src/trigger-observation-store.ts
+  s_c8d82926218d7d::t_8d15456e33d6ff 1,9,12,20,22-26,48-54,86-103,217-225,274,302-310,336-346
+packages/engine/src/trigger-observation-subscriptions.ts
+  s_c8d82926218d7d::t_fb635d084626c9 12-17,39,68
+packages/engine/src/trigger-observation-sweep.test.ts
+  s_c8d82926218d7d::t_391a4ba5f4747d 30,44-47,303-310,321-330,332-336,370
+packages/engine/src/trigger-observation-sweep.ts
+  s_c8d82926218d7d::t_0afbcfa303b1e3 17,53,58-61,70,74,87,196,201-207
+packages/engine/src/trigger-observation.ts
+  s_c8d82926218d7d::t_856621e3b24154 30,52
+packages/engine/src/trigger-source.ts
+  s_c8d82926218d7d::t_cae2e3a5174389 23,93-103
+packages/engine/src/workflow-attention.test.ts
+  s_c8d82926218d7d::t_58f81a1f997de1 31,167,170,172
+packages/engine/src/workflow-attention.ts
+  s_c8d82926218d7d::t_98fcbe2f09a394 25,27,31,37-38,91,94,97,104-105,132,137,173,183,208,224,231,240,250-251
+packages/engine/src/workflow-run-fixtures.ts
+  s_c8d82926218d7d::t_93a172ad2a3389 49,68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "739a28223fe0c4dab68085a480cc5608af6021ca",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
