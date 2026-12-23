@@ -1,0 +1,25 @@
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_2fdedc728bf6ed 105-107
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_2fdedc728bf6ed 245-252
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_2fdedc728bf6ed 223-224,226,265
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_2fdedc728bf6ed 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "705184a783ab969ec68c03b56497c0a1093fd7f3",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
