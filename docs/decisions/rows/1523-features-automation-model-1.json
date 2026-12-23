@@ -20,7 +20,8 @@
       "apps/server/src/scheduledTasks/Schedule.ts",
       "apps/server/src/orchestration-v2/ThreadManagementService.ts",
       "apps/server/src/orchestration-v2/Orchestrator.ts",
-      "apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.ts"
+      "apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.ts",
+      "apps/web/src/components/chat/V2LifecycleRow.tsx"
     ],
     "bears": [
       "WM-04",
@@ -74,7 +75,9 @@
       "AS-2904",
       "AS-2905",
       "AS-2906",
-      "AS-2910"
+      "AS-2910",
+      "WE-14",
+      "AS-2915"
     ]
   },
   {
@@ -190,7 +193,11 @@
       "MA-513",
       "MA-537",
       "AS-2911",
-      "AS-2914"
+      "AS-2914",
+      "AS-2916",
+      "WE-18",
+      "WE-84",
+      "WE-Q4"
     ]
   },
   {
@@ -362,7 +369,18 @@
       "RD-1747",
       "RD-1812",
       "AS-2912",
-      "AS-2913"
+      "AS-2913",
+      "MA-519",
+      "WM-04",
+      "WE-14",
+      "AS-2904",
+      "AS-2918",
+      "WR-54",
+      "WR-65",
+      "NW-08",
+      "MA-1308",
+      "WE-26",
+      "AS-2917"
     ]
   },
   {

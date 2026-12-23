@@ -136,8 +136,8 @@
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "WM-32 and MA-537 name the Assignee allowlist as a filter of a Trigger with the keys `github.assignees` and `linear.assignees`, and RD-731 keeps it as a setting of the Project. No Trigger filter on `main` has these keys: the list of the Project applies to each issue and each pull request, for each Workflow. The list stays a setting of the Project and applies to each GitHub Trigger and each Linear Trigger. The document has no key for it, and the menu of the filters does not show it. The other choice: a filter of one Trigger, with its own list in the document.",
-    "reason": "NW-23 says that the allowlist stays as `main` does it. MA-537 gives no proof for the two keys, and its own words call them an inference. The pull request entries accept no filter (MA-537), and the allowlist stops their items also (MA-1108).",
+    "words": "WM-32 and MA-537 name the Assignee allowlist as a filter of a Trigger with the keys `github.assignees` and `linear.assignees`, and RD-731 keeps it as a setting of the Project. No Trigger filter on `main` has these keys: the list of the Project applies to each issue and each pull request, for each Workflow. The list stays a setting of the Project and applies to each GitHub Trigger and each Linear Trigger. For a pull request, one of the assignees of the issues that it closes is on the list, or, when it closes no issue, its author is. The document has no key for it, and the menu of the filters does not show it. The other choice: a filter of one Trigger, with its own list in the document.",
+    "reason": "NW-23 says that the allowlist stays as `main` does it. MA-537 gives no proof for the two keys, and its own words call them an inference. The pull request entries accept no filter (MA-537), and the allowlist stops their items also (MA-1108). The rule for a pull request is that of `main` (`packages/engine/src/trigger-observation-assignees.ts`).",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -147,11 +147,55 @@
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "WE-105 says that the agent creates a Workflow off, turns it on only when the person asks, and reads it again after a create that a Diagnostic stops. No row says what makes the agent do this. The daemon creates each Workflow of the Tool off. The description of the Tool `workflows` holds the other two rules: turn on only when the person asks, and, when the result of `create` has a Diagnostic that stops, tell the person the cause and ask. The other choice: a Skill of Cogwork holds the two rules.",
+    "words": "WE-105 says that the agent creates a Workflow off, turns it on only when the person asks, and reads it again after a create that a Diagnostic stops. No row says what makes the agent do this. The daemon creates each new Workflow of the Tool off (AS-2916 has the case of a name that exists). The description of the Tool `workflows` holds the other two rules: turn on only when the person asks, and, when the result of `create` has a Diagnostic that stops, tell the person the cause and ask. The other choice: a Skill of Cogwork holds the two rules.",
     "reason": "Each agent that has the Tool reads its description. A Scenario replays the turn of the agent, so it cannot show the judgment of a model.",
     "sources": [],
     "proof": "module-test",
     "state": "open",
     "cites": ["WE-105"]
+  },
+  {
+    "id": "AS-2915",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WM-22 says that the Runs of a Workflow that a Diagnostic stops wait. A Workflow that sends a message starts no Run (WM-04), and no row says what occurs with a schedule time that arrives while the Workflow is stopped, for example because its thread is archived (WM-60). The thread gets no message for that time, also not after the cause is gone. The next schedule time gives the next message. The other choice: the thread gets one message, for the last of these times, when the cause is gone.",
+    "reason": "A person who unarchives a thread to read it does not ask for a turn of the agent. t3code records the time as failed and goes to the next one (`ScheduledTaskService.ts`). AS-2901 is a different case: Cogwork did not run, and the thread was ready for the message.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2916",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "WE-Q12 says that a `create` with the name of a Workflow that exists replaces it. No row says if the Workflow stays on, and the call has no starting revision for the check of WM-21. The call makes a new revision after the newest one, and the Workflow stays on or off as it was. The other choice: the Workflow goes off, as each new Workflow of the Tool (AS-2914).",
+    "reason": "The prototype does this (`workflow-editor-prototype-provider.tsx`). The on / off is not in the document (WE-11), so a new text does not change it. \"Undo\" gives the earlier text back (WE-Q3).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2917",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "MA-537 keeps the keys of the three Slack entries, and no row gives their sentences or their controls (WE-30, WE-31). Each row has the Slack icon. The sentences are \"I am mentioned in Slack, in any channel\", \"A message in a channel\" and \"I reacted with an emoji to a message\". \"In any channel\", \"a channel\" and \"an emoji\" are the values that a person clicks. A channel is a menu of the channels of the Slack Connection, and the row then shows its name, for example \"A message in #support\". The menu of the first entry also has \"Any channel\". An emoji is the field \"Emoji\", and the row then shows \":eyes:\". \"A channel\" and \"an emoji\" have no start value, so the save refuses the text until a person sets one. The other parameters of `main` (`author`, `quiet-for`, `at-most-every`, `catch-up-at-most`) keep their keys and their defaults, and only the view \"Text\" shows them. The other choice: a person sets each parameter in the view \"Text\".",
+    "reason": "The form is that of the label, the bot and the chain in the prototype, and WE-G8 has the rule for a value with no start. The parameters are those of `packages/engine/src/slack-source.ts` on `main`, which reads only the reactions of the person. A person does not know the id of a channel, so a channel is a menu.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-2918",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "SP-08 names the person who caused the event for an opened issue, a comment and a label. Each GitHub Trigger has \"who can start a Run\" (WE-33), and no row names the person for \"Checks failed\", \"Conflicts with the base\", \"Behind a merged pull request\", \"A new commit\" and \"A new finding from a bot\". For these five entries, the person is the author of the pull request. The other choice: for a new commit, the person who pushed it, and for the four others, no rule.",
+    "reason": "`main` reads the write access of the author for each pull request Trigger (`packages/engine/src/github/pull-request-trigger-source.ts`). No person causes a failed check or a conflict. The name in a commit is a text that each person can write. The Trigger names its bot, so the bot needs no write access.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

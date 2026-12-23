@@ -80,7 +80,7 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "The section \"When\" shows \"A Run of Implement ended\". A person clicks \"ended\" and chooses \"Failed\". The row shows \"A Run of Implement failed\".",
+    "words": "The section \"When\" shows \"A Run of Implement ended\". A person clicks \"ended\" and opens a menu with \"Ended with a value\" and \"Failed\". The person chooses \"Failed\". The row shows \"A Run of Implement failed\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-parts.tsx"
     ],
@@ -288,7 +288,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-36"]
+    "cites": ["WE-36", "WM-04"]
   },
   {
     "id": "AU-07a.28",
@@ -299,7 +299,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WE-G8"]
+    "cites": ["WE-G8", "WE-14"]
   },
   {
     "id": "AU-07a.29",

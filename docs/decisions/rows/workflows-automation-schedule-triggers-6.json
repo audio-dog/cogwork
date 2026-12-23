@@ -26,13 +26,13 @@
     "ticket": 1538,
     "kind": "acceptance-line",
     "system": "afk",
-    "words": "A Run for an issue works. A person writes a new comment on the issue, and the Trigger of the Workflow is \"A person wrote a comment on an issue\". With the filter \"Runs\" on, the group \"Queued\" has the issue with the reason \"a Run is active\".",
+    "words": "A Run for an issue works. A person writes a new comment on the issue, and the Trigger of the Workflow is \"A person wrote a comment on an issue\". With the filter \"Runs\" on, the group \"Queued\" has a row for the issue with \"Queued\" and the reason \"a Run is active\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/workflow-editor-prototype-variant-a-trigger-sentence.ts"
     ],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-37", "NW-33"]
+    "cites": ["WM-37", "NW-33", "WR-54", "WR-65"]
   },
   {
     "id": "AU-07a.67",
@@ -87,7 +87,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["SP-08", "NW-50", "NW-01"]
+    "cites": ["SP-08", "NW-50", "NW-01", "NW-08"]
   },
   {
     "id": "AU-07a.72",
@@ -131,7 +131,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "AU-07a",
-    "cites": ["WM-02", "WM-33"]
+    "cites": ["WM-02", "WM-33", "MA-1308"]
   },
   {
     "id": "AU-07a.76",
@@ -213,5 +213,192 @@
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["AS-2913"]
+  },
+  {
+    "id": "AU-01.49",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Start a Run\". The conversation with the chat agent beside the editor shows three requests: \"Triage each new issue\", \"Review each pull request that an agent opens\" and \"Send me a summary each morning\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-97"]
+  },
+  {
+    "id": "AU-01.50",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor shows a new Workflow with empty instructions. A person clicks the request \"Triage each new issue\", and the agent writes a whole document with the Trigger \"A new issue\". The editor shows the name, the Trigger and the instructions of that document, and the switch has the word \"Off\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-97"]
+  },
+  {
+    "id": "AU-01.51",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" is off, and a Diagnostic stops it, because its thread is archived. A person clicks the switch. The switch has the word \"On\", and the red banner still shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-Q9", "WE-19", "WM-22"]
+  },
+  {
+    "id": "AU-01.52",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. A person deletes the Workflow, and the time becomes 09:00. The timeline of the thread shows no new message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-16"]
+  },
+  {
+    "id": "AU-01.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The red banner of \"Morning summary\" shows \"This Workflow does not run: That thread is archived. Unarchive it or pick another destination.\", and the footer of the card is out of view. A person clicks \"Show\" in the banner. The editor scrolls to the chip \"Sends to Fix the layout\", and the chip is marked.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["WE-19", "WM-22"]
+  },
+  {
+    "id": "AU-01.54",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A message of \"Morning summary\" waits in the queue of the thread, and the queue is held, because the person pressed Stop. The app starts again on the same Data folder. The message is still in the queue, and no turn starts.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2903", "SL-33"]
+  },
+  {
+    "id": "AU-01.55",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A person clicks \"New\" and then \"Send a message to a thread\", and chooses no thread. Before a save, one quiet line below the save control starts with \"A save refuses this text.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-2910", "WE-14"]
+  },
+  {
+    "id": "AU-04.29",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread replaced the text of \"Morning summary\". A person opens the Workflow. Below the switch \"Editor / Text\", a notice shows \"The chat agent changed this Workflow\", \"See the change\", \"Undo\" and \"Keep\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18"]
+  },
+  {
+    "id": "AU-04.30",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread created \"Morning summary\". A person opens the Workflow. The notice below the switch \"Editor / Text\" shows \"The chat agent created this Workflow\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18"]
+  },
+  {
+    "id": "AU-04.31",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The editor view shows the notice \"The chat agent changed this Workflow\". A person clicks \"See the change\". The view \"Text\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18"]
+  },
+  {
+    "id": "AU-04.32",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent of a chat thread changed one line of \"Morning summary\", added one line and removed one line. A person opens the view \"Text\". The gutter has a mark at the changed line, at the added line, and at the place of the removed line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-84"]
+  },
+  {
+    "id": "AU-04.33",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\" from revision 1 to revision 2. A person clicks \"Keep\" in the notice. The notice goes, and the header still shows \"Revision 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-Q3", "WE-18"]
+  },
+  {
+    "id": "AU-04.34",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The gutter of the view \"Text\" marks the lines that the agent changed. A person clicks \"Keep\" in the notice. The gutter has no mark of a change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-84", "WE-Q3"]
+  },
+  {
+    "id": "AU-04.35",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent changed \"Morning summary\" from revision 1 to revision 2. A person clicks \"Undo\" in the notice. The editor shows the text of revision 1 and \"Revision 3\", and the notice goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-18", "WE-Q3", "WM-21"]
+  },
+  {
+    "id": "AU-04.36",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent wrote the first text of the new Workflow \"Morning summary\", and no person changed it. A person clicks \"Undo\" in the notice. The list of Workflows has no row \"Morning summary\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-Q4", "WE-18"]
+  },
+  {
+    "id": "AU-04.37",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In one turn, the agent lists the Workflows and turns off \"Morning summary\". The turn ends, and its work folds. The line \"Turned off Morning summary\" is in view, and the line of the list is not in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104"]
+  },
+  {
+    "id": "AU-04.38",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "In one turn, the agent lists the Workflows and deletes \"Morning summary\". The turn ends, and its work folds. The line \"Deleted Morning summary\" is in view, and the line of the list is not in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["WE-104"]
   }
 ]
