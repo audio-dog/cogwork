@@ -58,6 +58,14 @@ Cogwork. The two diagnostic rows of the page General, which `main` has today, ar
 <!-- decisions:features ST-33 -->
 <!-- decisions:end -->
 
+## Rows with nothing to build
+
+These rows are about the tools and the fixtures of the Settings prototype, or about a question that a later
+decision removed. They belong to no feature.
+
+<!-- decisions:rows SP-FR-157, SP-FR-158, SP-FR-159, SP-FR-198, SP-FR-205, SP-FR-235, SP-FR-236, SP-FR-262, SP-Q10, SP-Q11, SP-Q10a, SP-Q11a -->
+<!-- decisions:end -->
+
 ## Not in this version
 
 <!-- decisions:out-of-scope ST-02, ST-13, ST-30 -->

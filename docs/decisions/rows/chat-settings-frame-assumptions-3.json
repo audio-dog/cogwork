@@ -33,5 +33,17 @@
     "sources": [],
     "proof": "module-test",
     "state": "open"
+  },
+  {
+    "id": "AS-3240",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-157, SP-FR-159, SP-FR-198, SP-FR-205, SP-FR-235 and SP-FR-236 are about the tools and the fixtures of the Settings prototype, and they are not product. The built app has no prototype bar with the menu \"Files\" and the link \"Exit\", no fixture value of a Settings file, and no store that holds the three Settings files only in memory. The structure checks of RD-2105 and RD-2203 prove it. SP-FR-235 has nothing more to make: the app has the one word set of SP-D15 and the one display of a problem of SP-D16. The other choice: an acceptance line for each of the six rows.",
+    "reason": "Four of the six rows say \"not product\", or name a tool of the prototype. RD-2105 and RD-2203 delete the files that hold these parts.",
+    "sources": [],
+    "proof": "structure-check",
+    "cites": ["SP-FR-157", "SP-FR-159", "SP-FR-198", "SP-FR-205", "SP-FR-235", "SP-FR-236"],
+    "state": "open"
   }
 ]

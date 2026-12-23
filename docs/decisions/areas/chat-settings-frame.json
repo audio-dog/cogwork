@@ -4,7 +4,20 @@
     "spec": "chat",
     "about": "the Settings window, its search, the command palette, the keyboard focus and the Settings files",
     "features": ["ST-01", "ST-02", "ST-04", "ST-05", "ST-31", "ST-32", "ST-33", "ST-13", "ST-30"],
-    "rows": [],
+    "rows": [
+      "SP-FR-157",
+      "SP-FR-158",
+      "SP-FR-159",
+      "SP-FR-198",
+      "SP-FR-205",
+      "SP-FR-235",
+      "SP-FR-236",
+      "SP-FR-262",
+      "SP-Q10",
+      "SP-Q11",
+      "SP-Q10a",
+      "SP-Q11a"
+    ],
     "assumptionIds": {
       "prefix": "AS",
       "from": 3201,
@@ -43,39 +56,6 @@
     ],
     "notHere": [
       {
-        "row": "SP-FR-157",
-        "reason": "A control of the prototype bar. The row says that it is not product."
-      },
-      {
-        "row": "SP-FR-158",
-        "reason": "A control of the prototype bar. The row says that it is not product."
-      },
-      {
-        "row": "SP-FR-159",
-        "reason": "A control of the prototype bar. The row says that it is not product."
-      },
-      {
-        "row": "SP-FR-198",
-        "reason": "The fixture values of the prototype. The product reads the real files and the real Projects."
-      },
-      {
-        "row": "SP-FR-205",
-        "reason": "The fixture values of the prototype. The product reads the real files and the real Projects."
-      },
-      {
-        "row": "SP-FR-262",
-        "reason": "The fixture values of the prototype. The product reads the real files and the real Projects."
-      },
-      { "row": "SP-FR-235", "reason": "The row says that nothing is left to make." },
-      {
-        "row": "SP-FR-236",
-        "reason": "The removal of the prototype parts. RD-2105 and RD-2203, which ST-01 lists, hold it for this screen."
-      },
-      { "row": "SP-Q10", "reason": "The row says that the question is gone (SP-D1)." },
-      { "row": "SP-Q11", "reason": "The row says that the question is gone (SP-D1)." },
-      { "row": "SP-Q10a", "reason": "The row says that the question is gone (SP-D1)." },
-      { "row": "SP-Q11a", "reason": "The row says that the question is gone (SP-D1)." },
-      {
         "row": "SP-D10",
         "reason": "CO-12 lists it: a file and a Skill in a prompt show with an icon. No page of Settings has a prompt."
       },
@@ -112,7 +92,6 @@
       { "row": "SP-FR-199", "feature": "PJ-10" },
       { "row": "SP-FR-200", "feature": "PJ-10" },
       { "row": "SP-FR-201", "feature": "PJ-10" },
-      { "row": "SP-FR-231", "feature": "PJ-10" },
       { "row": "SP-FR-232", "feature": "PJ-10" },
       { "row": "SP-FR-241", "feature": "PJ-10" },
       { "row": "SP-FR-242", "feature": "PJ-10" },
@@ -138,7 +117,6 @@
       { "row": "SP-D15", "feature": "PJ-10" },
       { "row": "SP-D19", "feature": "PJ-10" },
       { "row": "AS-3216", "feature": "PJ-10" },
-      { "row": "AS-412", "feature": "PJ-10" },
       { "row": "SP-FR-130", "feature": "PJ-09" },
       { "row": "SP-FR-134", "feature": "PJ-09" },
       { "row": "SP-FR-136", "feature": "PJ-09" },
@@ -174,7 +152,6 @@
       { "row": "SP-KB-Q2", "feature": "ST-03" },
       { "row": "SP-KB-Q3", "feature": "ST-03" },
       { "row": "SP-KB-Q4", "feature": "ST-03" },
-      { "row": "SP-KB-Q5", "feature": "ST-03" },
       { "row": "SP-KB-Q6", "feature": "ST-03" },
       { "row": "SP-KB-Q7", "feature": "ST-03" },
       { "row": "SP-KB-Q8", "feature": "ST-03" },
@@ -191,10 +168,8 @@
       { "row": "AS-3215", "feature": "ST-24" },
       { "row": "SP-Q508", "feature": "SH-10" },
       { "row": "SP-D6", "feature": "MO-07" },
-      { "row": "SP-Q207", "feature": "MO-07" },
       { "row": "SP-D6", "feature": "PJ-17" },
       { "row": "SP-D6", "feature": "MO-11a" },
-      { "row": "SP-Q207", "feature": "MO-03" },
       { "row": "SP-D7", "feature": "MO-06" },
       { "row": "SP-Q206", "feature": "MO-06" },
       { "row": "SP-TH-82", "feature": "MO-06" },
@@ -203,26 +178,19 @@
       { "row": "SP-D13", "feature": "ST-26" },
       { "row": "MA-624", "feature": "CO-03" },
       { "row": "MA-628", "feature": "CO-19" },
-      { "row": "MA-628", "feature": "TL-5" },
       { "row": "MA-625", "feature": "TL-9" },
       { "row": "MA-626", "feature": "TL-9" },
-      { "row": "MA-625", "feature": "TL-2" },
       { "row": "MA-626", "feature": "TL-2" },
       { "row": "SP-FR-215", "feature": "NO-04" },
       { "row": "SP-FR-114", "feature": "ST-09" },
-      { "row": "SP-FR-226", "feature": "ST-26" },
-      { "row": "AS-3211", "feature": "ST-26" },
-      { "row": "AS-3224", "feature": "ST-26" },
       { "row": "SP-FR-226", "feature": "GI-09" },
-      { "row": "AS-3211", "feature": "GI-09" },
       { "row": "AS-3224", "feature": "GI-09" },
       { "row": "SP-FR-266", "feature": "PJ-05" },
       { "row": "SP-FR-266", "feature": "PS-05" },
       { "row": "MA-1306", "feature": "AU-16" },
       { "row": "MA-1306", "feature": "AU-22" },
       { "row": "MA-1307", "feature": "AU-15" },
-      { "row": "MA-Q18", "feature": "AU-22" },
-      { "row": "AS-3204", "feature": "AU-05" }
+      { "row": "MA-Q18", "feature": "AU-22" }
     ]
   }
 ]
