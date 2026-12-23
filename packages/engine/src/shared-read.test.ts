@@ -18,7 +18,7 @@ const listWithHeldFirstRead = Effect.fn("SharedReadTest.listWithHeldFirstRead")(
         Effect.tap((read) => (read === 1 ? Deferred.await(firstEnds) : Effect.void)),
       ),
   );
-  return { list, firstEnds };
+  return { list, started, firstEnds };
 });
 
 const start = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
@@ -33,6 +33,21 @@ describe("shared read", () => {
       yield* Deferred.succeed(firstEnds, undefined);
 
       assert.deepStrictEqual([yield* Fiber.join(first), yield* Fiber.join(second)], [1, 1]);
+    }),
+  );
+
+  it.effect("sends the reads of two keys one at a time", () =>
+    Effect.gen(function* () {
+      const { list, started, firstEnds } = yield* listWithHeldFirstRead();
+      const first = yield* start(list.shared("a"));
+      const second = yield* start(list.shared("b"));
+      const startedDuringFirst = yield* Ref.get(started);
+      yield* Deferred.succeed(firstEnds, undefined);
+
+      assert.deepStrictEqual(
+        [startedDuringFirst, yield* Fiber.join(first), yield* Fiber.join(second)],
+        [1, 1, 2],
+      );
     }),
   );
 

@@ -27,8 +27,8 @@ type UnlistedItemOwnership = (
 const ungated = () => Effect.succeed(true);
 const namesAllowlisted = (allowlist: ReadonlyArray<string>, assignees: ReadonlyArray<string>) =>
   assignees.some((assignee) => allowlist.includes(assignee));
-const linkedItemKeyOf = ({ workspace, itemId }: LinkedItem) => `${workspace.config.id}
-${itemId}`;
+const linkedItemKeyOf = ({ workspace: { config, repository }, itemId }: LinkedItem) =>
+  [config.id, repository, config.issueTracker.type, config.issueTracker.connectionId, itemId].join("\n");
 
 const linkedItemIds = (
   workspace: RegisteredWorkspace,

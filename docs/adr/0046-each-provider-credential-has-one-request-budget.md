@@ -130,7 +130,8 @@ returns the last successful read when that read started less than 60 seconds ago
 provider and keeps the result. The age counts from the start of the read, because a change after the
 start can be absent from the result.
 
-- For each list, one shared read is in progress at a time. A second reader waits and uses the result.
+- One shared read of the open pull requests, and one of the open items, is in progress at a time. This
+  keeps the requests serial. A second reader of the same list waits and uses the result.
 - A failed read is not kept, and it is never an empty list. A reader that waited for it reads again
   with its own caller class, because the budget can stop one class and permit another.
 - A fresh read always asks the provider, and its result becomes the shared list. The pull request
