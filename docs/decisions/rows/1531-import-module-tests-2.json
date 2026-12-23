@@ -1,0 +1,118 @@
+[
+  {
+    "id": "HM-27",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Handoff 9: A return to an earlier Session gets only the later turns in its portable handoff. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in PH-10 and PH-11. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-28",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Limit 12: A window for one model family applies only to that family. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in HA-18. The function is pure, but the family of each model comes from the adapter of the Harness.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-29",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HI-mod 15: An archived thread does not continue after a daemon restart. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "PO-43 and PO-A4: a settled thread and a snoozed thread also do not continue. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-30",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HI-mod 16: Three continuations in a row, less than 5 minutes apart: the thread stops. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "PO-06 and PO-45: the thread shows an error row with Resume. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-31",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Account 3: An entry of the sign-in that is a link stops the start with an error. A test of the module `harness-accounts`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "HA-07: through such a link, the second account can use or change the sign-in of the first account (inference).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-32",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Skill 1: a measurement, not a case. The agent loads a Skill of Cogwork with no line in the instructions. A live run reports it, and it cannot fail the Harness test set (TS-08). The numbers that the prototypes saw: Claude Code 1 of 1, later 4 of 4. Codex 3 of 5, later 5 of 7. Cursor not run, later 8 of 8.",
+    "reason": "SK-06: on Codex a cheap model made a wrong path 2 times, and one more time it recovered. One line in the developer instructions, or the name of the Skill in the MCP `instructions`, made it 1 of 1. One run is not a rate: each prototype ran its real cases one time, or a small number of times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": {
+      "none": "a measurement: a live run reports it, and it has no pass and no fail (TS-08)"
+    }
+  },
+  {
+    "id": "HM-33",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-21: a measurement, not a case. After a result with `isError: true`, the agent corrects the call in the same turn. A live run reports it, and it cannot fail the Harness test set (TS-08). The numbers that the prototypes saw: Claude Code 3 of 3. With a prompt that gave no sign of the correct value, the agent asked the person in 1 of 2 runs. Codex and Cursor: ran, with no rate.",
+    "reason": "It is the second part of HT-8-08. One run is not a rate: each prototype ran its real cases one time, or a small number of times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": {
+      "none": "a measurement: a live run reports it, and it has no pass and no fail (TS-08)"
+    }
+  },
+  {
+    "id": "HM-34",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-26 (a check of the checkpoint and rewind prototype, not a row): a measurement, not a case. After a rewind through a portable handoff on Cursor, the agent obeys a standing instruction of the kept part. A live run reports it, and it cannot fail the Harness test set (TS-08). The numbers that the prototypes saw: 12 of 12 replies. A stricter sentence stopped `composer-2.5` in 1 of 3 runs, and `gpt-5.4-mini` in 1 of 1.",
+    "reason": "PH-40 has the text of the header that these runs selected. One run is not a rate: each prototype ran its real cases one time, or a small number of times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": {
+      "none": "a measurement: a live run reports it, and it has no pass and no fail (TS-08)"
+    }
+  },
+  {
+    "id": "HM-35",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HI-mod 18: a measurement, not a case. The memory of each live process and its children. A live run reports it, and it cannot fail the Harness test set (TS-08). The numbers that the prototypes saw: Codex: 293 MB for the process and 326 MB for its children at the start; 195 MB and 166 MB after a turn of 32 seconds. The children include the MCP servers of the person. Claude Code: passed, with no number in the table.",
+    "reason": "It is a number of the Harness, not a rate of the model. PO-12: one process for one Session, with a cost of 44 MB for Codex, 148 MB for Claude Code, and 127 to 188 MB for the Cursor program. PO-32: a gauge reports the live processes. One run is not a rate: each prototype ran its real cases one time, or a small number of times.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": {
+      "none": "a measurement: a live run reports it, and it has no pass and no fail (TS-08)"
+    }
+  }
+]

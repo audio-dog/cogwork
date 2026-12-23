@@ -1,0 +1,254 @@
+[
+  {
+    "id": "ES-1",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "Each AG-UI chunk (text, reasoning, tool, …): an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: `StreamProcessor` makes the messages.",
+    "reason": "SS-52. HE-03 ran: `SUBAGENT_*` chunks give one `subagent` part that holds the messages of the child. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-2",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`timestamp` of each chunk: an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: The time of a message. A chunk with no `timestamp` gives a message with the time of the fold.",
+    "reason": "SS-52: the fold takes the time of a message from its event, because `StreamProcessor` gives a new message the time of the fold. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-3",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`subagentRunId` and `messageId` of a child chunk: an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: The time of each message of a Subagent.",
+    "reason": "Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-4",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`RUN_STARTED`, `RUN_FINISHED` (`timestamp`): an event of the thread stream. Who reads it: the fold: no; the projector: yes; the stream service: no. What it gives: The start and the end of a turn.",
+    "reason": "The rule is in SS-31. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-5",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`RUN_ERROR` (`message`, `timestamp`): an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: The line \"The agent stopped\".",
+    "reason": "Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-6",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.input.accepted` (`inputId`, `op`, `message`): an event of the thread stream. Who reads it: the fold: yes; the projector: yes; the stream service: no. What it gives: The text of a user message; a pending input; the position of the input.",
+    "reason": "SS-51: this event can come before the first event of the turn that takes it (a queued message, a steer), so the daemon gives it as `Carried`. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-7",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.input.queued` (`delivery`): an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: A steer that waits.",
+    "reason": "SS-44: a steer that waits is pending. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-8",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.input.applied` (`operationId`): an event of the thread stream. Who reads it: the fold: yes; the projector: yes; the stream service: no. What it gives: The user message enters the timeline; the first position of a turn.",
+    "reason": "The rule is in SS-44 and SS-52. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-9",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.input.rejected`, `harness.input.settled`: an event of the thread stream. Who reads it: the fold: yes; the projector: yes; the stream service: no. What it gives: An input that failed; the end of a carried input.",
+    "reason": "SS-44: a steer is not delivered with `harness.input.settled` and `aborted`, or with `harness.input.rejected`. A carried input is an input that came before the window of the client. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-10",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.operation.started`: an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: yes. What it gives: The operations that run.",
+    "reason": "Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-11",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.operation.finished` (`status`): an event of the thread stream. Who reads it: the fold: yes; the projector: yes; the stream service: yes. What it gives: The status and the last position of a turn.",
+    "reason": "The rule is in SS-31. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-12",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.operation.resumed` (`resumedFrom`): an event of the thread stream. Who reads it: the fold: yes; the projector: yes; the stream service: yes. What it gives: The fold removes the messages of the first operation; the row of the turn joins the two.",
+    "reason": "SS-52 and SS-32. The prototype ran the recovery of the package, which runs the turn again from its input. PO-44: when the Harness took the input before the stop, a continuation message replaces the input. Not verified: if the messages of the first operation must then stay (an inference: the Harness continues and does not write the first text again). Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-13",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.usage` (`model`, `usage`): an event of the thread stream. Who reads it: the fold: no; the projector: yes; the stream service: no. What it gives: The model and the tokens of a turn.",
+    "reason": "The rule is in SS-31. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-14",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.question` (`questionId`, `message`, `schema`): an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: An approval request or an agent question. Only the `schema` says which one it is. In the build, the two request events of Cogwork take its place (PO-60, PO-61).",
+    "reason": "PO-60 and PO-61: in the build a request of a Harness is not a wait of `@tanstack/ai-harness`. It is two events of Cogwork in the log: it opens, and it ends with a reason. The prototype did not have them. The event that opens a request must have its kind as a field (HI-40): the prototype concluded the kind from the form of the answer schema. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-15",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.wait.opened`, `harness.wait.settled`: an event of the thread stream. Who reads it: the fold: yes, `harness.wait.settled` only; the projector: no; the stream service: yes. What it gives: The fold reads the end of a request (`outcome`). The stream service reads the two for a new state. In the build, the two request events of Cogwork take its place (PO-60, PO-61).",
+    "reason": "PO-60 and PO-61: in the build a request of a Harness is not a wait of `@tanstack/ai-harness`. It is two events of Cogwork in the log: it opens, and it ends with a reason. The prototype did not have them. The event that ends a request must have the answer: `harness.question.answered` of the package has only the id. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-16",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.plugin.event` (`plugin`, `name`, `value`): an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: A fact of the Cogwork plugin: the answer of a request, a change of the model.",
+    "reason": "SS-42: the plugin of Cogwork also writes the event \"the Harness process ended\" (PO-40) and the rewind event (GC-52). Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-17",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`harness.gap` (`reason`): an event of the thread stream. Who reads it: the fold: no; the projector: no; the stream service: yes. What it gives: The `Gap` item.",
+    "reason": "SS-55: with `keepLogRecords: 'all'` no gap can come, and the `Gap` item stays for a removed conversation. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  },
+  {
+    "id": "ES-18",
+    "ticket": 1728,
+    "kind": "finding",
+    "system": "shared",
+    "words": "`CUSTOM` with a name `cogwork.*`: an event of the thread stream. Who reads it: the fold: yes; the projector: no; the stream service: no. What it gives: A fact of a Harness adapter (HE-02). The prototype kept it with its cursor and showed none.",
+    "reason": "HE-02: each `CUSTOM` chunk needs a case in the reducer of Cogwork. Ran in the prototype of the thread stream. An event that the table of this prototype does not have changes nothing in the fold, the projector and the stream service.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1728-thread-stream/docs/research/thread-stream-prototype-for-other-tickets.md"
+    ],
+    "proof": {
+      "none": "a finding for the decision that cites it"
+    }
+  }
+]

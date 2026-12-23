@@ -1,0 +1,313 @@
+[
+  {
+    "id": "HM-1",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "BW-11: The mark `needs-person` gives the activity *waiting for a person*. Ran on Claude Code only. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "HI-62: the mark says \"this needs the person\". A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-2",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "BW-23: The end of a wake turn does not release a queue that is held. A test of the module `chat-queue`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "HI-26: only the person releases a held queue. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-3",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "BW-26: The record of a wake turn says that no person started it (the input id that the module made). A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "BG-14 and HI-63: the module starts a wake turn with an input id that it makes.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-4",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "BW-43: The defect that the four steps of the Stop correct (HI-32). With only `session.cancel` and no other step, the session runs the steer in delivery as a new turn. The test fails when the defect returns. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-5",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-07: A call of a Tool that the thread does not list gets a Tool failure, and the Tool does not run. A test of the module `cogwork-tools`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "TO-24: the Tool list of a thread is fixed when its Harness process starts.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-6",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-24: A result has text parts and image parts only, and the Tool list has no `outputSchema`. A test of the module `cogwork-tools`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in EN-01.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-7",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-25: Wrong input gives the same result on each protocol version from `2024-11-05`. A test of the module `cogwork-tools`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "EN-15: wrong input is a result with `isError: true` on each version.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-8",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-41: A second call with the same id gets the first result, and the Tool runs one time. A scripted client sends the second. A test of the module `cogwork-tools`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in TO-31 and EN-20. No Harness sent one id two times (EN-21). A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-9",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CT-42: Two calls with the same id at the same time run the Tool one time. A test of the module `cogwork-tools`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in TO-31.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-10",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-2 (a check of the checkpoint and rewind prototype, not a row): The line counts of each file in the turn diff are equal to the counts of the patch text. A test of the module `git`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-43 and DI-12. The source says \"for each Harness\", and HT-9-01 is that case. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-11",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-3 (a check of the checkpoint and rewind prototype, not a row): A file that a shell command made, and that is not tracked, is in the turn diff. A test of the module `git`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-40. The source says \"for each Harness\", and HT-9-01 is that case. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-12",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-4 (a check of the checkpoint and rewind prototype, not a row): `HEAD` and the branch do not move, and nothing is staged. A test of the module `git`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-40. The source says \"for each Harness\", and HT-9-01 is that case. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-13",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-5 (a check of the checkpoint and rewind prototype, not a row): A turn with no tool call has an empty turn diff, and its two checkpoints have the same tree. A test of the module `git`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-41 and GC-43. The source says \"for each Harness\", and HT-9-01 is that case. A prototype ran it with a real Harness. It is a module test, because the check is on logic of Cogwork. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-14",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-12 (a check of the checkpoint and rewind prototype, not a row): A rewind while a turn runs: Cogwork refuses it before it calls the Harness. Not run. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "GC-53: Codex does not refuse `thread/revert` while a turn runs, it stops the turn, so Cogwork makes the check itself. The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-15",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-21 (a check of the checkpoint and rewind prototype, not a row): A rewind with no call of the Harness starts a new Session. Its first prompt is the portable handoff, then \"User message:\", then the message. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in PH-40 and PH-82. It is the way of a Harness with no native rewind.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-16",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-22 (a check of the checkpoint and rewind prototype, not a row): The portable handoff holds no fact of a removed turn, and it is in the budget. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in PH-21 and PH-31.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-17",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-23 (a check of the checkpoint and rewind prototype, not a row): A second rewind to the same point gives a portable handoff with the same bytes. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-18",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-25 (a check of the checkpoint and rewind prototype, not a row): After a rewind that started a new Session, Cogwork does not resume the earlier Session. Not run. A test of the module `harness`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "PH-51: the Session record has a mark \"ended by a rewind\". On Cursor, a resume of the earlier agent answered with the removed fact (ran). The module is doubtful in the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-19",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-27 (a check of the checkpoint and rewind prototype, not a row): After a rewind, the transcript has only the kept messages, and the fold of the events from cursor 0 is equal to the transcript. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in SS-52 and SS-60.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-20",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-28 (a check of the checkpoint and rewind prototype, not a row): A client that continues from its last cursor gets the rewind as one event, and its fold is equal to the transcript. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in SS-60 and GC-52.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-21",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-29 (a check of the checkpoint and rewind prototype, not a row): The rewind deletes no row and changes no row. The cursor only increases. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "GC-52 and SS-20: no record is deleted.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-22",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-30 (a check of the checkpoint and rewind prototype, not a row): The next turn gives the adapter only the kept messages and the new message. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-52.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-23",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-31 (a check of the checkpoint and rewind prototype, not a row): After a daemon restart, two equalities hold: the fold of the events from cursor 0 is equal to the transcript, and the fold of a client that continues from its last cursor is equal to the transcript. The test does the restart two times: between the rewind and the next turn, and after the next turn. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in SS-60.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-24",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-32 (a check of the checkpoint and rewind prototype, not a row): A stop of the daemon between the two writes of the rewind: at the next open, the fold is equal to the transcript. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "It ran and failed with `session.revert`, so Cogwork does not use that call (GC-52): its plugin writes one public event and then calls `replaceTranscript`. SS-60 asks for this case.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-25",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-33 (a check of the checkpoint and rewind prototype, not a row): A rewind before the first message gives an empty transcript. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "GC-51: a person can rewind to the first message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  },
+  {
+    "id": "HM-26",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "CR-34 (a check of the checkpoint and rewind prototype, not a row): A rewind while a turn runs, with a queued message, or with an open request, is refused. A test of the module `thread-store`. It needs no Harness, so it is not in the Harness test set (TS-03): a scripted adapter, a scripted MCP client or pure logic runs it.",
+    "reason": "The rule is in GC-53.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md"
+    ],
+    "proof": "module-test"
+  }
+]

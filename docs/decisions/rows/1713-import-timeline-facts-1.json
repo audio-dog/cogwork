@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EF-1",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The diff of a file change of a tool call: a fact that each Harness adapter adds for the timeline. The adapter gives it with the structure of the tool result (HE-07), in the same carrier. Claude Code: `tool_use_result` of `Edit` and `Write` has `structuredPatch` (hunks with `oldStart`, `oldLines`, `newStart`, `newLines`, `lines`) and `gitDiff.patch`. Codex: the item `fileChange` has `changes[]`, each with `path`, `kind` (`add`, `delete`, `update`) and `diff`. Cursor: the `edit` call has `args.path`, and `result.value` with `diffString`, `linesAdded` and `linesRemoved`. A `write` call has only the new text, in `args.fileText`. Read in source; the item `fileChange` of Codex and `diffString` of Cursor also came in later runs.",
+    "reason": "Fact 5 of the 17 facts that an adapter must add. LP-214 shows the counts of added and removed lines and \"Open diff\" (DI-11, DI-12). The translators of TanStack AI drop the diff. A file that a shell command changes gives no such event.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-9-to-pl-04.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-9-to-pl-04.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "EF-2",
+    "ticket": 1713,
+    "kind": "finding",
+    "system": "shared",
+    "words": "The native ids of the Session: a fact that each Harness adapter adds for the timeline. The adapter emits them as a `CUSTOM` chunk, one time for each turn. Claude Code: the `session_id` of the `init` frame. The `uuid` of the last frame of a turn is also necessary, because a rewind gives it to `resumeSessionAt` (GC-52). Codex: the thread id and the turn id. The response of `turn/start` has the turn id, and a fork names a turn by it (`lastTurnId`, PH-02). Cursor: the agent id (`agent-<uuid>`), which `Agent.resume` takes. The ids ran on each Harness; the `CUSTOM` chunk of Codex with the turn id and the one of Cursor did not run.",
+    "reason": "Fact 17 of the 17 facts that an adapter must add. CM-22: the Session record holds the native handle. The translators of TanStack AI gave `claude-code.session-id` and `codex.session-id`, with no frame `uuid` and no Codex turn id. DL-02 removes their packages, so the adapter emits each one itself.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-events-to-add.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-claude-detail-tl-1-to-tl-8.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-codex-detail-tl-1-to-tl-8.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-events-for-timeline/docs/research/harness-events-for-timeline-cursor-detail-tl-1-to-tl-8.md"
+    ],
+    "proof": "harness-case"
+  }
+]

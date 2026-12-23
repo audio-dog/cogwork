@@ -1,0 +1,366 @@
+[
+  {
+    "id": "LO-1",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the About page: The hosted app forms: \"Switches the hosted app release channel.\", the option \"Latest\", and \"Version\" with no control in a browser. The catalog rejects it: Cogwork is a desktop app only, with no hosted app and no web client. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-2",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Appearance page: Appearance › Themes › a card for each theme that an environment publishes. The catalog rejects it: environments (other machines that run the app) are out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-3",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Appearance page: Dialog \"Sidebar thread rows\" › chip \"Environment\". The catalog rejects it: remote access is out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-4",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Appearance page: Dialog \"Sidebar thread rows\" › buttons \"One environment\" and \"Multiple environments\" above the preview. The catalog rejects it: remote access is out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-appearance-decisions.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-5",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Archive page: The label of the environment and \" · \" at the start of the description of a row. The catalog rejects it: Cogwork has one machine. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-6",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Archive page: The name of the group of a Project as the section title, when one Project is on more than one environment. The catalog rejects it: Cogwork has one machine. The title is the name of the Project. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-7",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The menu for the environment in the picker, with \"All environments\". The catalog rejects it: Cogwork has one machine. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again. SP-PR-246 and SP-AR-39 have the same rule for two pages.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-8",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The menu for the checkout in the picker. The catalog rejects it: a Project of Cogwork is one folder, with no list of checkouts (ADR 0049). So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-9",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The state \"Mixed across selected environments\" of a row and of a control. The catalog rejects it: Cogwork has one machine. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-10",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The notice \"… is not available for the selected target\" after a search jump. The catalog rejects it: it is for a setting of one environment. For a jump to a row of one Project while the machine is selected, SP-FR-223 says what the build must do. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-11",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): \"Managed by <organization>\" on a row, from an administrator policy. The catalog rejects it: many users are out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-12",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): \"This connection lacks permission to change settings…\" and \"Reconnect … to change its settings\". The catalog rejects it: remote environments are out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-13",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The sign-in block at the foot of the sidebar (T3 Connect). The catalog rejects it: not a feature of Cogwork. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-14",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The pages Voice, SnapShots, Browser, Devices, Scheduled tasks, Environments, Sharing & access, Maintenance, Labs. The catalog defers it: the page list of the ticket of the Settings pages (#1739) does not have them. So do not build it now; a later decision can add it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again. SP-FR-253 has the pages that Settings has.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Defer): nothing to build"
+    }
+  },
+  {
+    "id": "LO-15",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the frame of Settings (sidebar, header, picker, rows): The row \"Project grouping\" on General. The catalog rejects it: it combines repositories across environments. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-16",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the General page: Maintenance › Background activity: the profile and the intervals (\"Background activity profile\", \"Git fetch interval in seconds\", and the others). The catalog defers it: it is not in the prototype and not in the In list of this page. Only \"Keep awake while agents work\" came over to General. \"Git fetch interval\" is built, as a row of the page Source control & issues (SP-SC-101, SP-Q300). So do not build it now; a later decision can add it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again. The catalog of Threads rejects the select and the other rows of the same dialog. The two agree that it is not built now.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-51-to-sp-q107.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Defer): nothing to build"
+    }
+  },
+  {
+    "id": "LO-17",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Rows \"Setup unavailable\" / \"Provider setup is read-only.\" and \"Update required\" / \"Update this environment to manage {name}.\" The catalog rejects it: remote use and many users are out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-18",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Row \"Environment\" in \"Setup\" (the device that runs the provider), \"Enable {name}\". The catalog rejects it: remote use of Cogwork is out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-19",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Device tabs, \"Device unavailable\", \"No connected devices\", \"Loading provider settings\", \"Limited permissions\", managed policy locks, \"Setup unavailable\", \"Update required\". The catalog rejects it: remote use and many users are out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-20",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Text \"Model preferences and custom models are saved on the selected environment…\". The catalog rejects it: remote use of Cogwork is out of scope. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-21",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Restart notice in the row \"Status\". The catalog defers it: no decision asks for it. So do not build it now; a later decision can add it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Defer): nothing to build"
+    }
+  },
+  {
+    "id": "LO-22",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Harnesses page: Text \"It will also be turned off.\" in the reset confirm. The catalog defers it: the accepted prototype of the Harnesses page does not have it. So do not build it now; a later decision can add it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\". Without this row, the rule \"do as t3code does\" (CD-07) adds it again.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Defer): nothing to build"
+    }
+  },
+  {
+    "id": "LO-23",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Keybindings page: `useHotkeyHint` of the library (a label that shows while a modifier is held). t3code does not have it, and the catalog did not add it: the ticket of the Settings pages (#1739) does not ask for it. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\", so that a build does not add it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-339-to-sp-kb-340.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Not in t3code, not added): nothing to build"
+    }
+  },
+  {
+    "id": "LO-24",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Keybindings page: The app hotkey list of the library (`defineAppHotkeys`, `CustomHotkeys`, `useCustomHotkeys`, `findAppHotkeyConflicts`). The catalog rejects it: it has one hotkey for each id, no order of rules and no `when`. Cogwork uses the lower layer of the library (SP-D3). So do not build it.",
+    "reason": "The assessment of the library decided it. The catalog of the Settings pages names it in \"Left out\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-339-to-sp-kb-340.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Reject): nothing to build"
+    }
+  },
+  {
+    "id": "LO-28",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Keybindings page: A \"reset all\" action. t3code does not have it, and the catalog did not add it: the ticket of the Settings pages (#1739) does not ask for it. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\", so that a build does not add it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Not in t3code, not added): nothing to build"
+    }
+  },
+  {
+    "id": "LO-29",
+    "ticket": 1739,
+    "kind": "decision",
+    "system": "shared",
+    "words": "Left out of the Keybindings page: An action that resolves a conflict. t3code does not have it, and the catalog did not add it: the ticket of the Settings pages (#1739) does not ask for it. So do not build it.",
+    "reason": "The catalog of the Settings pages names it in \"Left out\", so that a build does not add it.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md"
+    ],
+    "proof": {
+      "none": "left out of Settings (Not in t3code, not added): nothing to build"
+    }
+  }
+]

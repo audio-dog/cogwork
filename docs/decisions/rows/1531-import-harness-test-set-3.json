@@ -1,0 +1,222 @@
+[
+  {
+    "id": "HT-505",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-05: A foreground command moves to the background and becomes an item (Claude Code: `backgroundTasks()`; Cursor: a steer moves it). System: shared. Capability that the case proves: Background work: command (HC-23). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: not run; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-05`.",
+    "reason": "FK-12 (2026-12-21): on Cursor with the patch, a steer moved the command `sleep 8` to the background, and the program got the start and the end of the shell. The model changed the result of this case. Claude Code refused a foreground command of the form `sleep 41; echo X`, and in one run the agent waited for a command that the driver had moved to the background.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md",
+      "https://github.com/audio-dog/cogwork/issues/1782#issuecomment-7922457883"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-506",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-06: Stop one item of two. Its OS process ends. The second item continues. No wake turn starts for the stopped item. System: shared. Capability that the case proves: Stop of one item (HC-5). Features: SA-04 (doubtful: the nearest feature). State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `BW-06`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-507",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-07: The agent calls `mark` with the id from its tool result and the mark `wait`. The id is an item of the list. After the turn the activity is *working*. When the command ends, it is *idle* after the wake turn. System: shared. Capability that the case proves: Mark Tool (HC-28). Features: SA-06b. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-10`.",
+    "reason": "The rule of the AFK system: the activity stays working until the report, then a wake turn runs, then the activity is idle. A Run does not end before that (HI-04).",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-508",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-08: The mark Tool runs in a later turn of the same process. System: shared. Capability that the case proves: Mark Tool (HC-28). Features: SA-06b. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: not run; Cursor: not run. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-13`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-509",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-09: An item ends when no turn runs. One wake turn starts, the agent gets the report, and one process ran the two turns. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-20`, `t3code claude_background_task_wake`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-510",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-10: An item ends while a turn runs. No second turn runs at the same time. Claude Code gives the notice to the turn. On Codex and Cursor the wake turn runs after the turn. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-21`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-511",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-11: No moment is *idle* between the end of an item that held the thread and the start of its wake turn. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-22`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-512",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-12: No wake turn starts for an item that was stopped, and none starts after a Stop. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-06, TC-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-24`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-513",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-13: Cogwork starts a wake turn with the report of a thread. The report reaches the agent as a message. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-25`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-514",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-5-14: The person sends a message while only background work runs. A turn starts immediately (not queued). The item continues, and it ends later. System: chat only. Capability that the case proves: Background work: command (HC-23). Features: TC-01, SA-06. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-30`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-515",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-15: The agent starts Subagents that run in the turn of their parent. The events give each Subagent, its work and its end, and the turn ends after them. System: shared. Capability that the case proves: Subagents (HC-26). Features: SA-01. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: not run. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code subagent`, `t3code subagent_v2`.",
+    "reason": "The case comes from t3code scenarios only. On Codex t3code has recordings of two Subagent protocols (`subagent`, `subagent_v2`). They are one case.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-516",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-16: A later turn of the parent continues a Subagent of an earlier turn. The Subagent is the same one, and its reply reaches the parent. System: shared. Capability that the case proves: Subagents (HC-26). Features: SA-01 (doubtful: the nearest feature). State on the real Harness, from the prototypes: Claude Code: not run (doubtful: the sources do not say if the Harness has this behaviour); Codex: not run; Cursor: the case does not apply (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code subagent_continue`.",
+    "reason": "The case comes from a t3code scenario only. SA-01 is the nearest feature. Claude Code can send a message to a Subagent (a t3code scenario of HT-5-02 does it), with no recording of this case. The sources do not say it for Cursor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-517",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-17: A Subagent starts a Subagent. The events give the two levels, each with its parent and its model. System: shared. Capability that the case proves: Subagents (HC-26). Features: SA-01. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run; Cursor: the case does not apply (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code subagent_v2_nested`, `t3code claude_nested_subagent_model`.",
+    "reason": "The case comes from t3code scenarios only. The sources do not say if a Subagent of Cursor can start a Subagent, or if Codex has a background Subagent of a Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-518",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-5-18: A Subagent of a background Subagent ends. The wake turn runs in the right thread, and the list of background work is correct. System: shared. Capability that the case proves: Wake turn (HC-27). Features: SA-01, SA-06. State on the real Harness, from the prototypes: Claude Code: not run; Codex: not run (doubtful: the sources do not say if the Harness has this behaviour); Cursor: the case does not apply. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code claude_nested_background_subagent_wake`.",
+    "reason": "The case comes from t3code scenarios only. The sources do not say if a Subagent of Cursor can start a Subagent, or if Codex has a background Subagent of a Subagent.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-519",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "chat",
+    "words": "HT-5-19: A wake turn that the Harness starts comes while a message of the person waits. The wake turn runs first, and the message runs after it. System: chat only. Capability that the case proves: Wake turn (HC-27). Features: SA-06, TC-02. State on the real Harness, from the prototypes: Claude Code: not run; Codex: the case does not apply (doubtful: the sources do not say if the Harness has this behaviour); Cursor: the case does not apply (doubtful: the sources do not say if the Harness has this behaviour). The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `t3code claude_background_wake_before_queued_prompt`.",
+    "reason": "The case comes from t3code scenarios only. On Codex and Cursor Cogwork sends the wake turn itself (HI-63), so there the order is probably a test of `chat-queue`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-601",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-6-01: Two turns of one thread. One process serves the two. The module has the true exit code and signal. The two turns use one address and one token of the endpoint. System: shared. Capability that the case proves: none. Features: none, it is a requirement of the shared layer. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `HI-mod 1`, `CT-08`, `t3code multi_turn`.",
+    "reason": "The cell of Cursor comes from the endpoint prototype (`CT-08`) only. The prototype of the Harness interaction module did not run on Cursor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-602",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-6-02: Threads run turns at the same time. Each thread has its own process, with one adapter object. Each Tool call gets its own thread. System: shared. Capability that the case proves: none. Features: none, it is a requirement of the shared layer. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed. The Recording holds the calls to the Cogwork Tool endpoint, and the fake makes them again on a replay. On Cursor the calls go through the adapter (EN-02). Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `HI-mod 2`, `CT-02`.",
+    "reason": "The cell of Cursor comes from the endpoint prototype (`CT-02`) only. The prototype of the Harness interaction module did not run on Cursor.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-603",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-6-03: A turn has a Permission mode that differs from the mode of the live process. The mode changes with no new process, and the next turn uses it (Claude Code: `setPermissionMode`; Codex: on the next turn). Absent form: a new process that resumes the Session. System: shared. Capability that the case proves: Inputs changeable in a live process (HC-14). Features: MO-05. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: does not have the capability and runs the absent form. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: nothing more: the replay of the Recording proves the case. Older ids: `BW-70`, `HI-mod 6`.",
+    "reason": "Only the Permission mode ran. The model is HT-6-11.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-process.md"
+    ],
+    "proof": "harness-case"
+  },
+  {
+    "id": "HT-604",
+    "ticket": 1531,
+    "kind": "decision",
+    "system": "shared",
+    "words": "HT-6-04: Release the process. The stop order runs: the close of the adapter, `SIGTERM`, `SIGKILL`. Each step has a time. At the end of the input and at `SIGTERM`, no OS process of an item stays. System: shared. Capability that the case proves: none. Features: none, it is a requirement of the shared layer. State on the real Harness, from the prototypes: Claude Code: ran and passed; Codex: ran and passed; Cursor: ran and passed, only with the patched `@cursor/sdk`. The Recording holds no call to the Cogwork Tool endpoint. Only a live run proves: the behaviour of the real CLI under the signal. On each pull request the fake runs as a real process, so the case also runs there. Older ids: `HI-mod 5`, `BW-61`.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-process.md"
+    ],
+    "proof": "harness-case"
+  }
+]
