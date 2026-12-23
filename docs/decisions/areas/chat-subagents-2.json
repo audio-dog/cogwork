@@ -20,7 +20,11 @@
       { "row": "WM-06", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
       { "row": "AS-3001", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
       { "row": "AS-3002", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
-      { "row": "AS-3003", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." }
+      { "row": "AS-3003", "reason": "Not SA-02: plan mode of a child thread. PL-05 lists it." },
+      { "row": "TS-05", "reason": "Not SA-06: the rule is about a control, here Stop. SA-04 lists it." },
+      { "row": "MA-414", "reason": "The retry notice of a Harness in the timeline: TL-11 lists it." },
+      { "row": "SL-29", "reason": "The end of a Run writes nothing by itself: AU-05 lists it." },
+      { "row": "WR-Q17", "reason": "The flash icon of a Run thread: TH-14, TH-15, TH-23 list it." }
     ],
     "toOthers": [
       { "row": "MA-1009", "feature": "SC-11a" },
@@ -36,11 +40,9 @@
       { "row": "TO-12", "feature": "MS-04" },
       { "row": "TO-31", "feature": "MS-04" },
       { "row": "TO-70", "feature": "MS-04" },
-      { "row": "TO-A5", "feature": "MS-04" },
       { "row": "BG-18", "feature": "MS-04" },
       { "row": "HE-09", "feature": "MS-04" },
       { "row": "MA-915", "feature": "MS-04" },
-      { "row": "MA-924", "feature": "MS-04" },
       { "row": "MA-Q3", "feature": "TL-10" },
       { "row": "TO-A6", "feature": "TL-10" },
       { "row": "HE-01", "feature": "TC-01" },
@@ -69,7 +71,6 @@
       { "row": "MA-118", "feature": "TC-06" },
       { "row": "HI-63", "feature": "TC-06" },
       { "row": "LP-273", "feature": "TC-06" },
-      { "row": "AS-5306", "feature": "TC-06" },
       { "row": "BG-20", "feature": "TC-09" },
       { "row": "HI-65", "feature": "TC-09" },
       { "row": "PO-41", "feature": "TC-09" },
@@ -84,7 +85,6 @@
       { "row": "MA-421", "feature": "TC-12" },
       { "row": "MA-422", "feature": "TC-12" },
       { "row": "LP-273", "feature": "TC-15" },
-      { "row": "MA-414", "feature": "TC-15" },
       { "row": "MA-406", "feature": "AQ-01" },
       { "row": "MA-407", "feature": "AQ-01" },
       { "row": "SL-22", "feature": "AQ-01" },
@@ -102,7 +102,6 @@
       { "row": "MA-911", "feature": "AQ-08" },
       { "row": "BG-20", "feature": "AQ-12" },
       { "row": "HI-65", "feature": "AQ-12" },
-      { "row": "LP-274", "feature": "AQ-13" },
       { "row": "MA-407", "feature": "SE-01" },
       { "row": "BG-21", "feature": "MO-05" },
       { "row": "MA-207", "feature": "MO-10" },
@@ -114,8 +113,6 @@
       { "row": "MA-411", "feature": "SH-04" },
       { "row": "HE-20", "feature": "SH-06" },
       { "row": "MA-420", "feature": "SH-06" },
-      { "row": "TO-60", "feature": "SH-15" },
-      { "row": "HT-825", "feature": "SH-15" },
       { "row": "MA-410", "feature": "DI-11" },
       { "row": "MA-419", "feature": "DI-11" },
       { "row": "MA-421", "feature": "PL-02" },
@@ -128,7 +125,6 @@
       { "row": "TO-60", "feature": "PL-05" },
       { "row": "AS-5301", "feature": "PL-05" },
       { "row": "HE-17", "feature": "TL-7" },
-      { "row": "MA-414", "feature": "TL-7" },
       { "row": "MA-416", "feature": "TL-7" },
       { "row": "HE-09", "feature": "TL-8" },
       { "row": "MA-419", "feature": "TL-8" },
@@ -145,11 +141,9 @@
       { "row": "TO-52", "feature": "AU-17" },
       { "row": "TO-A2", "feature": "AU-17" },
       { "row": "TO-A3", "feature": "AU-17" },
-      { "row": "SL-29", "feature": "IS-07" },
       { "row": "AS-5301", "feature": "TH-28" },
       { "row": "AS-5302", "feature": "TH-28" },
       { "row": "AS-5307", "feature": "TH-42" },
-      { "row": "LP-223", "feature": "TH-42" },
       { "row": "LP-277", "feature": "AU-06" },
       { "row": "WM-46", "feature": "AU-06" },
       { "row": "NW-05", "feature": "AU-06" },
@@ -185,9 +179,7 @@
       { "row": "WR-Q14", "feature": "AU-06" },
       { "row": "WR-Q15", "feature": "AU-06" },
       { "row": "WR-Q16", "feature": "AU-06" },
-      { "row": "WR-Q17", "feature": "AU-06" },
-      { "row": "WR-Q18", "feature": "AU-06" },
-      { "row": "AS-5311", "feature": "TC-15" }
+      { "row": "WR-Q18", "feature": "AU-06" }
     ]
   }
 ]
