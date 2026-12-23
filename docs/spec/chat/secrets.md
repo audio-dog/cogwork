@@ -36,7 +36,7 @@ A person or an agent gives Cogwork a key for an MCP server, for GitHub or for Li
 These rows are about the folder that holds what Cogwork writes on a machine, and about how a process
 finds it. They bear on how the app starts and how a test starts it, and on no feature of the chat spec.
 
-<!-- decisions:rows DA-01, DA-03, DA-04, DA-05, DA-06, DA-08 -->
+<!-- decisions:rows DA-03, DA-04, DA-05, DA-06, DA-08 -->
 <!-- decisions:end -->
 
 ## Not in this spec
