@@ -1,0 +1,47 @@
+docs/decisions/areas/chat-harness-setup-accounts.json
+  s_c8d82926218d7d::t_9aed77b1394753 7,44-277
+docs/decisions/rows/1523-features-harness-setup-1.json
+  s_c8d82926218d7d::t_971383f0f79d91 14-23,54-130,145-181,197-207,259-309,341-365,382-391,442-519,534-544,587-616
+docs/decisions/rows/chat-harness-setup-accounts-1.json
+  s_c8d82926218d7d::t_b93ee0c65ef256 1-393
+docs/decisions/rows/chat-harness-setup-accounts-10.json
+  s_c8d82926218d7d::t_376fc763ed432d 1-178
+docs/decisions/rows/chat-harness-setup-accounts-2.json
+  s_c8d82926218d7d::t_0c244ce53d0536 1-385
+docs/decisions/rows/chat-harness-setup-accounts-3.json
+  s_c8d82926218d7d::t_b2db84b7b512fd 1-327
+docs/decisions/rows/chat-harness-setup-accounts-4.json
+  s_c8d82926218d7d::t_0c566fe5b7219e 1-390
+docs/decisions/rows/chat-harness-setup-accounts-5.json
+  s_c8d82926218d7d::t_968aa10effe7a8 1-409
+docs/decisions/rows/chat-harness-setup-accounts-6.json
+  s_c8d82926218d7d::t_57cdaeab3fc5c7 1-395
+docs/decisions/rows/chat-harness-setup-accounts-7.json
+  s_c8d82926218d7d::t_cf3555a01bdf3e 1-398
+docs/decisions/rows/chat-harness-setup-accounts-8.json
+  s_c8d82926218d7d::t_1bbd27c28f0d9f 1-431
+docs/decisions/rows/chat-harness-setup-accounts-9.json
+  s_c8d82926218d7d::t_f37a6e430987a4 1-395
+docs/decisions/rows/chat-harness-setup-accounts-assumptions-1.json
+  s_c8d82926218d7d::t_adc85ac6aecf88 1-202
+docs/decisions/rows/chat-harness-setup-accounts-assumptions-2.json
+  s_c8d82926218d7d::t_b46a91ff32ba7d 1-57
+docs/spec/chat/harness-setup-accounts.md
+  s_c8d82926218d7d::t_6cadb71adcb222 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4747115dd03072933d6308b90ae058c202d8e94",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
