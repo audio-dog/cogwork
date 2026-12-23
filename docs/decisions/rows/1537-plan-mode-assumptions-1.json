@@ -1,0 +1,57 @@
+[
+  {
+    "id": "AS-3001",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the Tool `thread-start` starts a thread \"also in plan mode or as a fork\", and that the spec gives each Tool its exact input. The input for plan mode is as in t3code (CD-07). In t3code, a fork is a different Tool, which has no input for plan mode. No row says if one call of `thread-start` can ask for plan mode and for a fork. The spec assumes that it can. The other choice: one call asks for plan mode or for a fork, and not for both.",
+    "reason": "HI-50 makes plan mode an input of a turn, so it does not depend on the relation of the new thread to its parent (CM-30). A thread that an agent starts with no fork has no row in the list (WR-Q3). Thus a fork is the chat thread that can show the status of PL-03 in the list. Its plan also goes to the agent that started it (WM-06), and the row shows \"Plan\" while the conditions of HI-52 are true.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3002",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-A3 gives 2 reminders to a child thread that owes a result, and MA-509 gives no reminder to a Run whose plan waits. WM-06 gives the plan of a child thread to the parent agent. No row says if a child thread that gave its plan gets a reminder. The spec assumes that it gets none: the parent gets the plan in its wake turn, and the child waits for a message. The other choice: the child gets the 2 reminders, and then the wake turn of the parent says \"no result\".",
+    "reason": "WM-06: a plan goes to the one who started the thread. MA-509 gives the same rule for the person and a Run. A reminder asks the agent for a result that it cannot have before the plan is accepted.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3003",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "WM-06 gives the plan of a thread that an agent started to the parent agent, and HI-51 ends plan mode with a message of the person. No row says what a message of the parent agent does. The spec assumes that a message that the parent agent sends with the Tool `thread-send` accepts or changes the plan: it ends plan mode, as a message of the person does. When the thread of the parent agent is in plan mode, its message does not end plan mode in the child thread. The other choice: a message of an agent never ends plan mode, as in t3code, and only a person accepts the plan.",
+    "reason": "WM-06: the one who started the thread gets the plan, so the parent agent is the one who answers it. In t3code the parent agent does not get the plan, so its rule is not for this case. AM-03 and SL-05: a child thread cannot have more than its parent.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3004",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The line PL-02.10 ends in a file that the app downloads, and AS-2321 replaces the calls of the browser, an editor, the file manager, a notification and the clipboard, and not a download. The spec assumes that the fixture of a Scenario keeps each file that the window downloads in the instance folder, with no dialog of the system, and that a Scenario reads the name and the text of each such file. The other choice: no Scenario checks the download, PL-02.10 goes, and a test of the module proves the name and the text of the file.",
+    "reason": "AS-2321 gives the same rule for the other things that leave the window: nothing reaches the machine of the person, and the Scenario reads what the app gave to the system.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3005",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "The lines PL-04.1 and PL-04.3 to PL-04.10 start from a task list that the agent writes, with given tasks, and AS-2308 names the values that a Scenario gives to a turn: the task list is not one of them. The spec assumes that a Scenario gives a turn of the fake Harness one task list or more, each as the full list of its tasks with the text and the state (pending, in progress, completed) of each task, and that the fake sends each list in the form of its Harness (MA-412). The other choice: the Recording of the case HT-1-04 holds one fixed list, and these lines use the tasks of that Recording.",
+    "reason": "AS-2308 gives a Scenario the text of a reply, of a plan and of a question in the same way. MA-412: each Harness sends the task list as a full copy, so a value is one full list.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]

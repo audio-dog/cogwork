@@ -1,0 +1,305 @@
+[
+  {
+    "id": "PL-04.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Agent tasks\" is on for the details card. The agent writes a task list with \"Read the parser\" completed, \"Write the test\" in progress and \"Fix the lexer\" pending. The details card shows the section \"Tasks\" with \"1/3\" and \"Write the test\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-agent-control.md#L39",
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293", "SP-AP-48", "MA-412"]
+  },
+  {
+    "id": "PL-04.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person did not change what the details card shows, and the agent wrote a task list. The details card shows no section \"Tasks\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293", "SP-AP-48"]
+  },
+  {
+    "id": "PL-04.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent wrote a task list with 3 tasks, and the details card shows no section \"Tasks\". A person right-clicks the card and clicks \"Agent tasks\", which has no check. The card shows the section \"Tasks\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293", "SP-AP-48"]
+  },
+  {
+    "id": "PL-04.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Agent tasks\" is on for the details card, and the agent wrote no task list in the open thread. The details card shows no section \"Tasks\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "PL-04.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Tasks\" of the details card shows \"1/3\" and only the task \"Write the test\". A person clicks the button \"Expand tasks, 1 of 3 completed\". The section shows the 3 tasks of the list in the order of the list.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "PL-04.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Tasks\" of the details card shows its 3 tasks. A person clicks the button \"Collapse tasks, 1 of 3 completed\". The section shows only the task in progress.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293"]
+  },
+  {
+    "id": "PL-04.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Tasks\" of the details card shows \"1/3\" and \"Write the test\". The agent writes the list again with \"Write the test\" completed and \"Fix the lexer\" in progress. The section shows \"2/3\" and \"Fix the lexer\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["MA-412"]
+  },
+  {
+    "id": "PL-04.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open section \"Tasks\" of the details card shows 3 tasks. The agent writes a new list with the 2 tasks \"Update the guide\" and \"Open the pull request\". The section shows only the 2 new tasks.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["MA-412"]
+  },
+  {
+    "id": "PL-04.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The section \"Tasks\" of the details card shows \"2/3\". The agent writes the list again with each of the 3 tasks completed. The closed section shows \"3/3\" and \"All done\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/layout-prototype-chrome-details-tasks-usage.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["LP-293", "MA-412"]
+  },
+  {
+    "id": "PL-04.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread uses Codex, and the section \"Tasks\" of its details card shows the list of the agent. A person selects a model of Claude Code in the composer and sends a message, and the new agent writes no task list. The details card shows no section \"Tasks\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-04",
+    "cites": ["PH-70"]
+  },
+  {
+    "id": "PL-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread that is not in plan mode calls the Tool `thread-start` with a message and asks for plan mode. The fake Harness gets the first turn of the new thread in plan mode.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/agent-control.md#L99"
+    ],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["HI-50", "TO-11"]
+  },
+  {
+    "id": "PL-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-start` with a message, and in the same call it asks for a fork of its own thread and for plan mode. The fake Harness gets the first turn of the fork in plan mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["TO-11", "AS-3001"]
+  },
+  {
+    "id": "PL-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started a Subagent in plan mode with the Tool `thread-start`, and the turn of the first agent ended. The Subagent gives the plan \"Split the parser\". The fake Harness gets a message in the thread of the first agent with the plan \"Split the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "SL-16", "TO-60"]
+  },
+  {
+    "id": "PL-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Subagent that an agent started in plan mode gave its plan, and the thread of the first agent is also in plan mode. The first agent calls the Tool `thread-send` with \"Go ahead\" for the thread of the Subagent. The fake Harness gets \"Go ahead\" in plan mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["AS-3003"]
+  },
+  {
+    "id": "PL-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows the composer for a new thread. The composer has no control with the word \"Plan\" or \"Plan mode\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["FS-D6"]
+  },
+  {
+    "id": "PL-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run in plan mode exists, and its plan waits for the person. A person clicks the filter \"Needs you\". The list has a row for the thread of the Run with \"Plan\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "WR-35", "WR-Q2", "MA-325"]
+  },
+  {
+    "id": "PL-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Run in plan mode exists, and its plan waits for the person. A person opens the thread of the Run. The Run banner shows \"Plan ready\" with the icon `RiFileListLine` (a page with a list) in the warning colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "WR-Q2", "MA-325"]
+  },
+  {
+    "id": "PL-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a Run in plan mode ends with a plan, and the agent gave no result. The fake Harness gets no reminder for the missing result.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["MA-509", "WM-06"]
+  },
+  {
+    "id": "PL-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a Run waits for the person. A person sends \"Go ahead\" in the thread of the Run. The fake Harness gets \"Go ahead\" in the same thread and in the default mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "HI-51", "MA-509"]
+  },
+  {
+    "id": "PL-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a Run waits for the person. A person sends \"Keep the old parser\" in the thread of the Run. The fake Harness gets \"Keep the old parser\" in the same thread and in the default mode.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "HI-51"]
+  },
+  {
+    "id": "PL-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The filter \"Runs\" is on, and its list has one row, for a Run whose plan waits for the person. A person sends \"Go ahead\" in the thread of the Run, and the agent works. The list has one row, and it shows \"Working\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "MA-509", "NW-40"]
+  },
+  {
+    "id": "PL-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An agent started a fork of its thread in plan mode with the Tool `thread-start`, and the turn of the agent ended. The fork gives the plan \"Split the parser\". The fake Harness gets a message in the thread of the agent with the plan \"Split the parser\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["WM-06", "SL-16", "TO-60"]
+  },
+  {
+    "id": "PL-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The plan of a Run waits for the person. A person sends \"Go ahead\" in the thread of the Run. The agent gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The Run banner shows \"Done\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["MA-509", "WM-06", "WR-Q2"]
+  },
+  {
+    "id": "PL-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow has one Run, and the plan of the Run waits for the person. A person sends \"Go ahead\", the agent of the Run gives the value \"The parser is split\" with the Tool `result`, and its turn ends. The agent of a different thread calls the Tool `runs` to list the Runs of the Workflow. The fake Harness gets a Tool result with one Run, and the result of that Run is \"The parser is split\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["MA-509", "WM-06", "SL-16", "TO-11"]
+  },
+  {
+    "id": "PL-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode calls the Tool `thread-start` with a message, and it gives no value for plan mode. The fake Harness gets the first turn of the new thread in plan mode.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/delegatedTaskModes.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["SL-05"]
+  },
+  {
+    "id": "PL-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a thread in plan mode calls the Tool `thread-start` with a message, and it asks for the default mode. The call fails, and the fake Harness gets no turn of a new thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/mcp/delegatedTaskModes.ts#L76"
+    ],
+    "proof": "scenario",
+    "feature": "PL-05",
+    "cites": ["SL-05"]
+  }
+]
