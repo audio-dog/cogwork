@@ -13,7 +13,9 @@ with this package.
 - `docs/decisions/areas/*.json`: each file is a JSON array of area records. A record that grows above
   the limit of the commit hook continues in a second file with the same `slug`, `spec` and
   `assumptionIds`: the script reads the two as one record.
-- `docs/decisions/audits/*.json`: each file is a JSON array of audit records.
+- `docs/decisions/audits/*.json`: each file is a JSON array of audit records. A record that grows above
+  the limit continues in a second file with the same `area`, `round`, `feature`, `read`, `listed` and
+  `covered`, and the next items: the script reads the two as one record.
 - `docs/decisions/map/<ticket>.json`: a JSON array with one record of the map check.
 
 | Key of an area          | Value                                                                                                 |
