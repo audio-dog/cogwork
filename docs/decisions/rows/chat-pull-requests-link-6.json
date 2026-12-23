@@ -1,0 +1,363 @@
+[
+  {
+    "id": "SC-09.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. The agent calls the Tool `thread-link` with `https://github.com/acme/example/pull/12` and `linked: false`. The tab \"Linked\" has no row for the pull request #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "FS-R2", "AS-4907"]
+  },
+  {
+    "id": "SC-09.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-link` with the text \"hello\" as the pull request. The Tool call gives a failure, and the tab \"Linked\" has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "TO-40", "AS-4907"]
+  },
+  {
+    "id": "SC-09.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. A person links the pull request #14 to the same thread. The tab \"Linked\" has a row for #12 and a row for #14.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-09.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pull request #12 is linked to a thread. A person links it to a second thread. The tab \"Linked\" of each of the two threads has a row for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-09.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person linked the pull request #12 to a thread. The app starts again, and the tab \"Linked\" of the thread has the row for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-09.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow with the Trigger \"The checks of a pull request failed\" is on, and the open pull request #12 of a person with write access is linked to a chat thread. A check of #12 fails on the fake GitHub. The thread list shows the thread of a new Run for #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-07"]
+  },
+  {
+    "id": "SC-10.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12, which is open. The agent calls the Tool `thread-link` with #12 and `watch: true`. The row of #12 in the tab \"Linked\" shows an eye icon with the name \"Watching\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L255"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "TO-11", "AS-4907"]
+  },
+  {
+    "id": "SC-10.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pull request #12 is open and not linked to the thread. The agent calls the Tool `thread-link` with #12 and `watch: true`. The tab \"Linked\" has a row for #12 with the icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["TO-11", "AS-4907"]
+  },
+  {
+    "id": "SC-10.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person moves the pointer to the icon \"Watching\" in the tab \"Linked\". The tooltip is \"Watching: the agent wakes when checks finish, someone comments, or the branch conflicts\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L249"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12, which is open. A person clicks \"Watch for changes\" in the menu \"Actions for #12\" of the tab \"Linked\". The row of #12 shows the icon \"Watching\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L397"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "MA-620"]
+  },
+  {
+    "id": "SC-10.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person clicks \"Stop watching\" in the menu \"Actions for #12\" of the tab \"Linked\". The row of #12 stays and has no icon \"Watching\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L397"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "MA-620"]
+  },
+  {
+    "id": "SC-10.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Stop watching\" for the pull request #12. A check of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The agent starts no turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person moves the pointer to the eye icon of #12 in the details card. The tooltip is \"Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.\"",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L525"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "MA-620"]
+  },
+  {
+    "id": "SC-10.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person clicks \"Stop watching #12\" in the details card. The eye icon goes from the details card and from the tab \"Linked\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L518"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73", "MA-620"]
+  },
+  {
+    "id": "SC-10.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, and its thread is idle. A check of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The timeline shows \"#12: checks failed\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L463"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. The check \"test\" of #12 fails on the fake GitHub, and the clock moves 2 minutes forward. The fake Harness gets a message that starts with \"Update on pull request #12 (https://github.com/acme/example/pull/12), which Cogwork is watching for you:\" and has the name \"test\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L551"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A check of #12 fails on the fake GitHub 10 seconds after a read, and the clock moves 1 minute forward. The agent starts no turn.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, whose required checks run. The required checks pass on the fake GitHub, and the clock moves 2 minutes forward. The timeline shows \"#12: checks passed\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L464"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A different person writes a review comment on #12, and the clock moves 2 minutes forward. The timeline shows \"#12: new comments\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L467"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. #12 gets a conflict with its base on the fake GitHub, and the clock moves 2 minutes forward. The timeline shows \"#12: merge conflict\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L469"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. The merge queue of the fake GitHub removes #12 with no merge, and the clock moves 2 minutes forward. The timeline shows \"#12: removed from merge queue\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L471"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person merges #12 on the fake GitHub, and the clock moves 2 minutes forward. The timeline shows \"#12: merged, stopped watching\", and the agent starts a turn.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L533"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person merges #12 on the fake GitHub, and the clock moves 2 minutes forward. The row of #12 in the tab \"Linked\" has no icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12. A person closes #12 on the fake GitHub with no merge, and the clock moves 2 minutes forward. The timeline shows \"#12: closed, stopped watching\", and the row of #12 in the tab \"Linked\" has no icon \"Watching\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L533"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12 and works in a turn. A person presses Stop. The row of #12 in the tab \"Linked\" has no icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, and its thread is idle. A person settles the thread and then un-settles it. The row of #12 in the tab \"Linked\" has no icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches the pull request #12, and its thread is idle. A person archives the thread and then restores it from the Archive page. The row of #12 in the tab \"Linked\" has no icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Comments of a different person woke the agent 9 times in a row for the pull request #12. One more comment comes, and the clock moves 2 minutes forward. The timeline shows \"#12: new comments, stopped watching\", and the row of #12 has no icon \"Watching\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/pullRequestWatch.ts#L567"
+    ],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-10.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Comments woke the agent 9 times in a row for the pull request #12, and then a failed check woke it. One more comment comes, and the clock moves 2 minutes forward. The agent starts a turn, and the row of #12 has the icon \"Watching\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-10",
+    "cites": ["GC-73"]
+  }
+]

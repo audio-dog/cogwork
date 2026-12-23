@@ -1,0 +1,380 @@
+[
+  {
+    "id": "SC-09.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has a linked pull request. A person opens the tab \"Linked\" and clicks \"Link pull request\" at the bottom of the tab. The dialog \"Link pull request\" opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L660"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["MA-620"]
+  },
+  {
+    "id": "SC-09.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The command palette is open in a thread. A person chooses \"Link pull request to thread\". The dialog \"Link pull request\" opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1704"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Link pull request\" opens. Its empty field has the keyboard focus and the placeholder \"Pull request URL or #42\", and the button \"Link\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L164"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the thread is `acme/example` on github.com. A person types \"#12\" in the dialog \"Link pull request\". Below the field, the dialog shows \"github.com/acme/example #12\", and \"Link\" is enabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L187"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of the thread is `acme/example`. A person types \"12\" in the dialog \"Link pull request\" and clicks \"Link\". The dialog closes, and the tab \"Linked\" has a row with the pull request #12.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L187"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "GC-71"]
+  },
+  {
+    "id": "SC-09.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes `https://github.com/acme/example/pull/12` in the dialog \"Link pull request\" and presses Enter. The dialog closes, and the tab \"Linked\" has a row with the pull request #12.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L174"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "GC-71"]
+  },
+  {
+    "id": "SC-09.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The pull request #12 has the title \"Fix the login\". A person links it to the thread. The tab \"Linked\" has a row with a pull request icon, \"Fix the login\" and \"Pull request\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["LP-152", "CM-42"]
+  },
+  {
+    "id": "SC-09.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"hello\" in the dialog \"Link pull request\". The dialog shows \"Use a pull request URL, 123, or #123.\", and \"Link\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L142"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"12\" in the dialog \"Link pull request\" and then makes the field empty. The dialog shows \"Paste a pull request URL or enter 123 / #123.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L140"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has no Project. A person types \"12\" in the dialog \"Link pull request\". The dialog shows \"Paste the full pull request URL; this thread has no repository to resolve the number against.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/pullRequestLinkInput.ts#L113"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Project has the Repository `acme/other`. A person pastes `https://github.com/acme/other/pull/3` in the dialog \"Link pull request\". The dialog shows \"No project on this machine can read github.com/acme/other.\", and \"Link\" is disabled.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/pullRequestLinkInput.ts#L94"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["AS-4901"]
+  },
+  {
+    "id": "SC-09.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"12\" in the dialog \"Link pull request\" and clicks \"Cancel\". The dialog closes, and the tab \"Linked\" has no row for the pull request #12.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/LinkPullRequestDialog.tsx#L202"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has the link `https://github.com/acme/example/pull/12`, and the pull request is not linked to the thread. A person right-clicks the link. The menu has \"Link to thread\", \"Open in system browser\" and \"Copy Link\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/externalLinkContextMenu.ts#L50"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["LP-250"]
+  },
+  {
+    "id": "SC-09.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu of a pull request link in a reply is open. A person clicks \"Link to thread\". The tab \"Linked\" has a row with that pull request.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/externalLinkContextMenu.ts#L50"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "LP-250"]
+  },
+  {
+    "id": "SC-09.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has the link `https://github.com/acme/example/pull/12`, and the pull request is linked to the thread. A person right-clicks the link and clicks \"Unlink from thread\". The tab \"Linked\" has no row for the pull request #12.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/externalLinkContextMenu.ts#L51"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["LP-250"]
+  },
+  {
+    "id": "SC-09.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. A person moves the pointer to its row in the tab \"Linked\" and clicks \"Actions for #12\". The menu has \"Copy link\", \"Open\", \"Watch for changes\" and \"Unlink from thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L365"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["MA-620"]
+  },
+  {
+    "id": "SC-09.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. A person right-clicks its row in the tab \"Linked\". The menu with \"Copy link\", \"Open\", \"Watch for changes\" and \"Unlink from thread\" opens.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L181"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["MA-620"]
+  },
+  {
+    "id": "SC-09.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Actions for #12\" is open. A person clicks \"Unlink from thread\". The tab \"Linked\" has no row for the pull request #12.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L402"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-09.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Actions for #12\" is open. A person clicks \"Copy link\". The clipboard has `https://github.com/acme/example/pull/12`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L388"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": []
+  },
+  {
+    "id": "SC-09.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Actions for #12\" is open. A person clicks \"Open\". The browser of the system opens `https://github.com/acme/example/pull/12`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L392"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["LP-250"]
+  },
+  {
+    "id": "SC-09.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch of the worktree folder of a thread has no pull request. A different person opens a pull request for that branch on the fake GitHub, and the clock moves 5 minutes forward. The tab \"Linked\" has a row with that pull request.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-browser-and-hosts.md"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["GC-71", "CM-42"]
+  },
+  {
+    "id": "SC-09.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent runs `gh pr create` in the shell, and the fake GitHub has the pull request for the branch of the thread. The turn ends. The tab \"Linked\" has a row with that pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["GC-71", "CM-42"]
+  },
+  {
+    "id": "SC-09.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree folder of a thread has two Repositories on one branch. The fake GitHub gets a pull request for that branch in each Repository, and the agent ends a turn that changed the two. The tab \"Linked\" has a row for each of the two pull requests.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "GC-71", "PM-24"]
+  },
+  {
+    "id": "SC-09.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. The agent runs `gh pr merge 12` in the shell, and the pull request merges on the fake GitHub. The tab \"Linked\" still has the row of the pull request #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["GC-71", "CM-42"]
+  },
+  {
+    "id": "SC-09.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person linked the pull request #12 to a thread. A person moves the pointer to \"#12\" in its row of the tab \"Linked\". The tooltip has \"Linked by you\" and the time since the link.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L82"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42"]
+  },
+  {
+    "id": "SC-09.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent linked the pull request #12 with the Tool `thread-link`. A person moves the pointer to \"#12\" in its row of the tab \"Linked\". The tooltip has \"Linked by the agent\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L84"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "TO-11"]
+  },
+  {
+    "id": "SC-09.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the pull request #12 with \"Push & create PR\" in the thread. A person moves the pointer to \"#12\" in its row of the tab \"Linked\". The tooltip has \"Created from this thread\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/ThreadPullRequestsPanel.tsx#L83"
+    ],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["CM-42", "GC-71"]
+  },
+  {
+    "id": "SC-09.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent calls the Tool `thread-link` with `https://github.com/acme/example/pull/12`. The tab \"Linked\" has a row with the pull request #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "GC-71", "AS-4907"]
+  },
+  {
+    "id": "SC-09.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar has a second thread. The agent calls the Tool `thread-link` with that thread and `https://github.com/acme/example/pull/12`. The tab \"Linked\" of the second thread has a row with the pull request #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "TO-10", "AS-4907"]
+  },
+  {
+    "id": "SC-09.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has the linked pull request #12. The agent calls the Tool `thread-link` with the same pull request. The Tool call gives no failure, and the tab \"Linked\" has one row for the pull request #12.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-09",
+    "cites": ["TO-11", "TO-30", "AS-4907"]
+  }
+]
