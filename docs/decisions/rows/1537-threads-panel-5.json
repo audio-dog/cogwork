@@ -379,6 +379,6 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-28",
-    "cites": ["PH-A1", "PH-80", "FS-D3", "PH-61"]
+    "cites": ["PH-A1", "PH-80", "FS-D3", "PH-61", "TS-05"]
   }
 ]
