@@ -1,0 +1,53 @@
+docs/decisions/areas/chat-models-picker-permissions.json
+  s_c8d82926218d7d::t_9aff8217fe7d50 32-75
+docs/decisions/audits/chat-models-picker-permissions-1-a.json
+  s_c8d82926218d7d::t_fc84c2a898d6eb 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,204-208,214-218,234-238,244-248,254-258,264-268
+docs/decisions/audits/chat-models-picker-permissions-1-b.json
+  s_c8d82926218d7d::t_9cca2c44600fd9 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,114-118,124-128,134-138,144-148,154-158,164-168,174-178,194-198,204-208,214-218,234-238,244-248,254-258,264-268
+docs/decisions/audits/chat-models-picker-permissions-1-c.json
+  s_c8d82926218d7d::t_1707ddada50971 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,244-248,254-258
+docs/decisions/rows/1523-features-models-1.json
+  s_c8d82926218d7d::t_bf9891238e499e 138-161,212-223,267-270,296-297,299,390-402
+docs/decisions/rows/1523-features-models-picker-1.json
+  s_c8d82926218d7d::t_d4fd158d634f7c 1-197
+docs/decisions/rows/chat-models-picker-permissions-1.json
+  s_c8d82926218d7d::t_0579c66ef13237 13,72,160,200,206,318
+docs/decisions/rows/chat-models-picker-permissions-10.json
+  s_c8d82926218d7d::t_d32aa241464d49 1-357
+docs/decisions/rows/chat-models-picker-permissions-11.json
+  s_c8d82926218d7d::t_e55f6044508163 1-341
+docs/decisions/rows/chat-models-picker-permissions-12.json
+  s_c8d82926218d7d::t_c527a7fca6d412 1-242
+docs/decisions/rows/chat-models-picker-permissions-2.json
+  s_c8d82926218d7d::t_23a5bcd07c478a 229,233,255,354,365,376
+docs/decisions/rows/chat-models-picker-permissions-4.json
+  s_c8d82926218d7d::t_249742548575f8 33,77,242,248,281
+docs/decisions/rows/chat-models-picker-permissions-5.json
+  s_c8d82926218d7d::t_8242cede672bad 7,20,33,72,186
+docs/decisions/rows/chat-models-picker-permissions-6.json
+  s_c8d82926218d7d::t_62c2a8d236be0d 35,53-54,57,79,114
+docs/decisions/rows/chat-models-picker-permissions-7.json
+  s_c8d82926218d7d::t_372b2392b2ddb9 51-52,55,77,206
+docs/decisions/rows/chat-models-picker-permissions-8.json
+  s_c8d82926218d7d::t_0b15ca51d73f74 128,233
+docs/decisions/rows/chat-models-picker-permissions-9.json
+  s_c8d82926218d7d::t_599a24c20b8706 18,22,29,128,282,300,307,311,318-321,331,366,370,377,401,405
+docs/decisions/rows/chat-models-picker-permissions-assumptions-1.json
+  s_c8d82926218d7d::t_c5642da65e50ea 18-19,101-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "031fbbb3dbf0748748d2f42ecd79af06accc516d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
