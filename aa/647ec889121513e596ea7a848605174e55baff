@@ -1,0 +1,29 @@
+docs/decisions/areas/chat-settings-frame-2.json
+  s_c8d82926218d7d::t_8a7a685abf3f6a 51,60,69-71,108,113,118,135,149-150,153-154,157-158
+docs/decisions/areas/chat-settings-frame.json
+  s_c8d82926218d7d::t_fa2d9165e966cc 7-20,193
+docs/decisions/rows/1523-features-settings-frame-1.json
+  s_c8d82926218d7d::t_db56007d3b6f6a 295-296
+docs/decisions/rows/1523-features-settings-frame-2.json
+  s_c8d82926218d7d::t_dfd6402d3bcbb6 439-440
+docs/decisions/rows/chat-settings-frame-assumptions-3.json
+  s_c8d82926218d7d::t_6ddc419f378642 36-47
+docs/spec/chat/settings-frame.md
+  s_c8d82926218d7d::t_f100428771a96c 61-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa647ec889121513e596ea7a848605174e55baff",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
