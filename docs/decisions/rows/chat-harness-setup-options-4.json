@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-14",
-    "cites": ["SP-HA-23", "SP-HA-286"]
+    "cites": ["SP-HA-23", "SP-HA-286", "SP-Q414"]
   },
   {
     "id": "PS-14.4",
@@ -193,7 +193,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The status line of the row \"Claude\" ends with \"Unsupported\", because its version is 2.1.300. A person moves the pointer to the status line. A tooltip shows \"Use v2.1.326 for full support.\"",
+    "words": "The status line of the row \"Claude\" ends with \"Unsupported\", because its version is 2.1.300. A person moves the pointer to the status line. A tooltip shows \"Claude 2.1.300 does not work with this Cogwork release. Update Claude to 2.1.326, then retry.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-14",
@@ -233,5 +233,148 @@
     "proof": "scenario",
     "feature": "PS-14",
     "cites": ["AS-3605", "SP-HA-228", "SP-HA-222"]
+  },
+  {
+    "id": "PS-07.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"harnesses.updateChecks\" in the search of Settings. The result \"Harness update checks\" shows with the path \"Harnesses › Advanced\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-07.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Codex and Claude each have a newer version. A person clicks \"Update all\" on the page \"Harnesses\", and the two updates work. The status line of the row \"Codex\" and the status line of the row \"Claude\" each start with \"Updating · \".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "SP-HA-221"]
+  },
+  {
+    "id": "PS-07.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\" for Codex and Claude, and the update of Codex ended with the failure \"disk is full\". The person clicks the version icon in the row \"Codex\". The popover shows a line with \"disk is full\" below the button \"Install v0.180.0\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "SP-HA-45"]
+  },
+  {
+    "id": "PS-07.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Only Codex has a newer version, and a person clicked \"Update all\". The update ends with no failure. A toast shows \"Harness updated\" and \"New sessions will use the updated Harness.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "PS-07.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Only Codex has a newer version, and a person clicked \"Update all\". The update ends with the failure \"disk is full\". A toast shows \"Harness update failed\" and a line with \"Codex\" and \"disk is full\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "PS-07.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Update all\" for Codex and Claude. The two updates end with the failure \"disk is full\". One toast shows \"Harness updates failed\", a line with \"Codex\" and \"disk is full\", and a line with \"Claude\" and \"disk is full\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-07",
+    "cites": ["SP-HA-225", "AS-3603"]
+  },
+  {
+    "id": "PS-10a.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Compact idle threads\" of the machine is \"When you return\". The first Claude account has no saved field, and its editor has no reset button in the heading. A person selects \"When you return\" in \"Compact idle threads\" of this account. The heading of the editor shows the button \"Reset Claude account settings to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-129", "SP-HA-57"]
+  },
+  {
+    "id": "PS-10a.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The first Claude account has no saved field, and its editor has no reset button in the heading. A person types 300000 into \"Auto-compact after\" of this account and presses Enter. The heading of the editor shows the button \"Reset Claude account settings to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-121", "SP-HA-57"]
+  },
+  {
+    "id": "PS-10a.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"harnesses.idleCompaction\" in the search of Settings. The result \"Compact idle threads\" shows with the path \"Harnesses › Advanced\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-10a",
+    "cites": ["SP-HA-5"]
+  },
+  {
+    "id": "PS-12.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `~/.cursor/mcp.json` of the instance has the MCP server \"docs\". The agent of a Cursor thread in Auto-accept edits calls the tool \"search\" of this server. The work log shows an approval with the name of the tool, \"Waiting for approval\", \"Decline\" and \"Approve\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["CP-03", "CU-04", "MA-1006", "LP-255"]
+  },
+  {
+    "id": "PS-12.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder `~/.cursor/plugins` of the instance has a plugin with the Skill \"release-notes\". A person types `$` in the composer of a new thread on Cursor. The menu shows the Skill \"release-notes\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-12",
+    "cites": ["AS-6505"]
+  },
+  {
+    "id": "PS-13.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The model picker of the composer is open. A person clicks \"Add account\" at the end of the rail. The dialog \"Add account\" shows \"Add an account of a Harness.\" and the step \"Harness\", and \"Codex\" is selected.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["SP-HA-183"]
+  },
+  {
+    "id": "PS-13.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the dialog \"Add account\" from the model picker, selected \"Claude\", typed \"Work\" into \"Label\", and closed the dialog. The person opens it again from the model picker. It shows the step \"Harness\" with \"Codex\" selected, and the field \"Label\" of the step \"Identity\" does not have \"Work\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-13",
+    "cites": ["SP-HA-183"]
   }
 ]

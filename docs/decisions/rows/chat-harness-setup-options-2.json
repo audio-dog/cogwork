@@ -48,7 +48,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person types \"newer available\" in the search of Settings. The result \"Harness update checks\" shows with the path \"Harnesses › Advanced\".",
+    "words": "A person types \"claude cursor\" in the search of Settings. The result \"Harness update checks\" shows with the path \"Harnesses › Advanced\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-07",
@@ -151,14 +151,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
-    "cites": ["SP-HA-229", "SP-HA-211", "LP-288"]
+    "cites": ["SP-HA-229", "SP-HA-211", "LP-288", "AS-5904"]
   },
   {
     "id": "PS-10a.9",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Compact idle threads\" of the machine is \"Never\", and that of the account \"Claude\" is \"Use default\". A Claude thread has a context of 250,000 tokens, and it does no work. The clock moves 71 minutes forward, and the person opens the thread and types a message. The composer shows no \"Compact\" beside the send button.",
+    "words": "\"Compact idle threads\" of the machine is \"Never\", and that of the account \"Claude\" is \"Use default\". A Claude thread has a context of 250,000 tokens, and it does no work. The clock moves 71 minutes forward, and the person opens the thread and types a message. The composer shows no \"Compact\" and no \"Keep\" beside the send button.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
@@ -169,7 +169,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Compact idle threads\" of the machine is \"When you return\", and that of the account \"Claude\" is \"Never\". A Claude thread has a context of 250,000 tokens, and it does no work. The clock moves 71 minutes forward, and the person opens the thread and types a message. The composer shows no \"Compact\" beside the send button.",
+    "words": "\"Compact idle threads\" of the machine is \"When you return\", and that of the account \"Claude\" is \"Never\". A Claude thread has a context of 250,000 tokens, and it does no work. The clock moves 71 minutes forward, and the person opens the thread and types a message. The composer shows no \"Compact\" and no \"Keep\" beside the send button.",
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
@@ -184,7 +184,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
-    "cites": ["SP-HA-229", "SP-HA-129", "LP-288"]
+    "cites": ["SP-HA-229", "SP-HA-129", "LP-288", "AS-5904"]
   },
   {
     "id": "PS-10a.12",
@@ -195,7 +195,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PS-10a",
-    "cites": ["SP-HA-229", "SP-HA-129", "LP-288"]
+    "cites": ["SP-HA-229", "SP-HA-129", "LP-288", "AS-5904"]
   },
   {
     "id": "PS-10a.13",

@@ -11,55 +11,91 @@
         "words": "SP-HA-5: the search also matches the key (harnesses.updateChecks) and the terms \"installed cli versions newer available codex claude cursor update\". PS-07.39 types \"newer available\", which the description of the row also has, so it passes with no terms and no key. Use a term that only the term list has (for example \"installed cli\"), and add a search by the key.",
         "source": "SP-HA-5",
         "verdict": "in-part",
-        "rows": ["PS-07.39"]
+        "rows": ["PS-07.39"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-07.39", "PS-07.41"]
+        }
       },
       {
         "words": "SP-HA-221: while an update has no progress message yet, the status line is \"Updating · Starting update\". PS-07.2 only checks that the line starts with \"Updating · \".",
         "source": "SP-HA-221",
         "verdict": "in-part",
-        "rows": ["PS-07.2"]
+        "rows": ["PS-07.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3602"]
+        }
       },
       {
         "words": "SP-HA-225: \"Update all\" also shows progress and a problem line with the message on each account whose update fails. PS-07.20 to PS-07.24 check the button and the toast only; no line has the status line or the problem line after \"Update all\".",
         "source": "SP-HA-225",
         "verdict": "in-part",
-        "rows": ["PS-07.20", "PS-07.23", "PS-07.24"]
+        "rows": ["PS-07.20", "PS-07.23", "PS-07.24"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-07.42", "PS-07.43"]
+        }
       },
       {
         "words": "SP-HA-314: after an update of one Harness from the popover or the row \"Status\" that fails, a toast \"Could not update {name}\" shows with the error. PS-07.5 and PS-07.6 have only the problem line. Only ST-14a.12 has the title, and for \"Update all\".",
         "source": "SP-HA-314",
         "verdict": "not-covered",
-        "rows": ["PS-07.5", "PS-07.6"]
+        "rows": ["PS-07.5", "PS-07.6"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3602"]
+        }
       },
       {
         "words": "SP-HA-314 with AS-3603: when the update command cannot be started and gives no error text, the toast text is \"The Harness update command could not be started.\". No line has it.",
         "source": "SP-HA-314",
         "verdict": "not-covered",
-        "rows": ["AS-3603"]
+        "rows": ["AS-3603"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["AS-3602"]
+        }
       },
       {
         "words": "AS-3603: \"Update all\" with one update gives the toast title \"Harness updated\", or \"Harness update failed\" when it fails (with two that both fail, AS-3603 gives no title; t3code has \"Provider updates failed\"). PS-07.22 and PS-07.23 have only two updates with at least one success.",
         "source": "AS-3603",
         "verdict": "not-covered",
-        "rows": ["PS-07.22", "PS-07.23"]
+        "rows": ["PS-07.22", "PS-07.23"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-07.44", "PS-07.45", "PS-07.46", "AS-3603"]
+        }
       },
       {
         "words": "Contradiction. PS-07.22 and PS-07.23 (AS-3603, t3code ProviderUpdatesAction) say that a failed \"Update all\" gives one summary toast (\"1 of 2 Harness updates failed\"). ST-14a.12 says that \"Update all\" with a failed Codex update gives the toast \"Could not update Codex\". In t3code that title is only for an update of one Harness (ProviderSettingsPanel runProviderUpdate). ST-14a.12 would be \"Harness update failed\".",
         "source": "SP-HA-314",
         "verdict": "wrong",
-        "rows": ["PS-07.23", "ST-14a.12"]
+        "rows": ["PS-07.23", "ST-14a.12"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "The fault is only in ST-14a.12. AS-3603 gives one toast for \"Update all\", and SP-HA-314 takes \"Could not update {name}\" from the update of one Harness. PS-07.22 and PS-07.23 stay. The correction of ST-14a.12 is an entry for the area of ST-14a."
+        }
       },
       {
         "words": "A Scenario cannot do PS-07.2, PS-07.3 and PS-07.4: each says \"the update works\" and \"the update ends\" with no act that starts the update (no click on \"Install v0.180.0\" or \"Update all\"). PS-07.2 also needs the Scenario to hold the update open (AS-2331).",
         "source": "SP-HA-45",
         "verdict": "wrong",
-        "rows": ["PS-07.2", "PS-07.3", "PS-07.4"]
+        "rows": ["PS-07.2", "PS-07.3", "PS-07.4"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-07.2", "PS-07.3", "PS-07.4"]
+        }
       },
       {
         "words": "files: apps/web/src/components/settings/providerStatus.ts is not listed for PS-07. It holds the titles and the detail texts of the update popover that ProviderInstanceCard shows. PS-14 lists it.",
         "source": "files",
         "verdict": "wrong",
-        "rows": ["PS-07"]
+        "rows": ["PS-07"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-07"]
+        }
       }
     ]
   },
@@ -75,43 +111,71 @@
         "words": "SP-HA-199: the step \"Config\" of the dialog \"Add account\" for Claude has no folder field (\"CLAUDE_CONFIG_DIR path\"). PS-10a.32 lists the four rows and does not say that the folder field is absent.",
         "source": "SP-HA-199",
         "verdict": "in-part",
-        "rows": ["PS-10a.32"]
+        "rows": ["PS-10a.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a.32"]
+        }
       },
       {
         "words": "SP-HA-129: \"When you return\" as well as \"Never\" counts as a saved field for the reset button. PS-10a.7 uses \"Never\" only. The special case is \"When you return\", which equals the default of the machine and still shows the button.",
         "source": "SP-HA-129",
         "verdict": "in-part",
-        "rows": ["PS-10a.7"]
+        "rows": ["PS-10a.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a.45"]
+        }
       },
       {
         "words": "SP-HA-121 and SP-HA-57: a non-empty \"Auto-compact after\" on the first account shows the reset button in the heading. No PS-10a line has it (PS-10a.7 uses the select).",
         "source": "SP-HA-121",
         "verdict": "in-part",
-        "rows": ["PS-10a.7"]
+        "rows": ["PS-10a.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a.46"]
+        }
       },
       {
         "words": "Contradiction. PS-10a.36: with an invalid \"Auto-compact after\" in the dialog, \"Add account\" closes the dialog and makes the account with an empty field (SP-HA-311). PS-05.55 (SP-HA-267, AS-3515) says that the dialog stays open, the error shows, and there is no new account. AS-3515 is not in the bears of PS-10a. One of the two lines goes; AS-3515 is the later choice.",
         "source": "SP-HA-311",
         "verdict": "wrong",
-        "rows": ["PS-10a.36", "PS-05.55", "AS-3515"]
+        "rows": ["PS-10a.36", "PS-05.55", "AS-3515"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "SP-HA-311 is a row of the maintainer, and it says that \"Add account\" makes the account without the value, with no stop. SP-HA-267 asks for a check only before a later step opens, and \"Config\" is the last step. So PS-10a.36 stays, and AS-3515 with PS-05.55 is wrong. The correction is an entry for the area of PS-05."
+        }
       },
       {
         "words": "SP-HA-5: the search also matches the key (harnesses.idleCompaction) and the terms \"compact idle claude tokens cache\". PS-10a.43 types \"tokens\", which the description of the row also has, so it passes with no terms and no key. Use \"cache\", and add a search by the key.",
         "source": "SP-HA-5",
         "verdict": "in-part",
-        "rows": ["PS-10a.43"]
+        "rows": ["PS-10a.43"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a.43", "PS-10a.47"]
+        }
       },
       {
         "words": "files: apps/web/src/components/chat/useComposerSend.ts is not listed. It holds the act of \"Compact and send\" (it starts a \"/compact\" turn before the message).",
         "source": "files",
         "verdict": "wrong",
-        "rows": ["PS-10a"]
+        "rows": ["PS-10a"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a"]
+        }
       },
       {
         "words": "bears: HE-14 (token counts of a compaction) and HI-55 (compaction command, goals, /clear, restart) decide nothing about the threshold or the idle setting of PS-10a. They belong to TC-12 and its twins.",
         "source": "HE-14",
         "verdict": "wrong",
-        "rows": ["HE-14", "HI-55"]
+        "rows": ["HE-14", "HI-55"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-10a"]
+        }
       }
     ]
   },
@@ -127,13 +191,21 @@
         "words": "CP-03 is in the bears and no line or assumption of PS-12 says what happens when a Cursor agent below Full access (sandbox on, or Auto) calls a tool of an MCP server from ~/.cursor/mcp.json. CP-03: the SDK refuses the call without an approval path. AQ-08.14 shows an approval in \"Supervised\" for a server \"linear\"; PS-12 has a call in Full access only.",
         "source": "CP-03",
         "verdict": "not-covered",
-        "rows": ["CP-03", "PS-12.1", "AQ-08.14"]
+        "rows": ["CP-03", "PS-12.1", "AQ-08.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-12.11"]
+        }
       },
       {
         "words": "PS-12.1 passes with the defect that it is to prevent: the fake Harness replays the call to the server \"docs\" from its Recording, also when Cogwork gives the Harness no setting source that reads ~/.cursor/mcp.json. It proves nothing about the load. Merge it with the check of the setting sources (PS-12.2), or state what the fake gets.",
         "source": "SP-TO-127",
         "verdict": "wrong",
-        "rows": ["PS-12.1"]
+        "rows": ["PS-12.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-12.1"]
+        }
       }
     ]
   },
@@ -149,7 +221,11 @@
         "words": "AS-3901: the rail of the model picker has one button for each Harness account, not for each Harness. PS-13.1 says \"the column of the Harnesses, below the last Harness\". With \"Claude\" and \"Claude · Work\" the \"+\" is below the last account button. AS-3901 is not in the bears of PS-13.",
         "source": "AS-3901",
         "verdict": "wrong",
-        "rows": ["PS-13.1", "AS-3901"]
+        "rows": ["PS-13.1", "AS-3901"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-13.1", "PS-13.2", "PS-13.3", "PS-13.4"]
+        }
       }
     ]
   },
@@ -165,19 +241,31 @@
         "words": "SP-HA-226 and SP-HA-301: two accounts with the same binary path have one notice, so both rows show the version icon (and \"Unsupported version\" for an old CLI). No line checks the icon on both rows.",
         "source": "SP-HA-226",
         "verdict": "in-part",
-        "rows": ["PS-14.6", "PS-14.7"]
+        "rows": ["PS-14.6", "PS-14.7"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-14.23", "PS-14.24"]
+        }
       },
       {
         "words": "SP-HA-223: the tooltip of the list detail is the full message of the problem. PS-14.19 gives \"Use v2.1.326 for full support.\", which is the popover detail of SP-HA-222. No row says that the two are the same; for this account AS-3601 gives the message \"Claude 2.1.300 does not work with this Cogwork release. Update Claude to 2.1.326, then retry.\". In t3code the tooltip is the message of the account status (ProviderInstanceCard statusDiagnostic), not the popover text.",
         "source": "SP-HA-223",
         "verdict": "wrong",
-        "rows": ["PS-14.19", "AS-3601"]
+        "rows": ["PS-14.19", "AS-3601"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-14.19", "AS-3601"]
+        }
       },
       {
         "words": "MA-719 and AS-3601: a Codex CLI older than 0.149.0 is refused with a clear text: the notice \"Unsupported version\", the banner \"Codex {version} is unsupported\" with \"Codex {version} does not work with this Cogwork release. Update Codex to 0.149.0, then retry.\", and no turn. PS-14.16 to PS-14.22 are about Claude only.",
         "source": "MA-719",
         "verdict": "not-covered",
-        "rows": ["MA-719", "AS-3601", "PS-14.20"]
+        "rows": ["MA-719", "AS-3601", "PS-14.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PS-14.25", "PS-14.26", "PS-14.27"]
+        }
       }
     ]
   }
