@@ -114,7 +114,7 @@ export const emptyNameAssumption: Extract<Row, { readonly kind: "assumption" }> 
   proof: { none: "The acceptance line TH-27.1 checks it." },
 };
 
-export const uiRule: Row = {
+export const uiRule: Extract<Row, { readonly kind: "rule" }> = {
   kind: "rule",
   id: id("R-01"),
   ticket: 1523,

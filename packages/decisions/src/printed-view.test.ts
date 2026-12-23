@@ -231,6 +231,15 @@ describe("the printed view of a build ticket", () => {
     );
   });
 
+  it("prints a rule for one kind of ticket only into a ticket that has a row of that kind", () => {
+    const forScreens = indexRows(rowsWith({ ...uiRule, when: "prototype-item" }));
+    const forHarnessCases = indexRows(rowsWith({ ...uiRule, when: "harness-case" }));
+
+    expect(printTicketBody(forScreens, body)).toContain("- **R-01** (rule,");
+    expect(printTicketBody(forScreens, "Serves: AU-03\n")).not.toContain("**R-01**");
+    expect(printTicketBody(forHarnessCases, body)).not.toContain("**R-01**");
+  });
+
   it("follows the `Serves:` line when the line changes", () => {
     const printed = printTicketBody(index, body);
     const after = printTicketBody(index, printed.replace("Serves: TH-27", "Serves: AU-03"));

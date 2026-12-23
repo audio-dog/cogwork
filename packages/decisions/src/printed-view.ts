@@ -212,12 +212,26 @@ const renderOtherFeatures = (view: View, own: ReadonlyArray<Feature>, rows: Read
   ];
 };
 
-const renderRules = (index: RowIndex, ids: ReadonlyArray<string>) => {
+type Rule = Extract<Row, { readonly kind: "rule" }>;
+
+const isOfKind = (when: NonNullable<Rule["when"]>) => (row: Row) =>
+  when === "prototype-item" ? Row.guards["prototype-item"](row) : proofKindOf(row) === when;
+
+const appliesTo =
+  (rows: ReadonlyArray<Row>) =>
+  ({ when }: Rule) =>
+    when === undefined || rows.some(isOfKind(when));
+
+const renderRules = (index: RowIndex, ids: ReadonlyArray<string>, rows: ReadonlyArray<Row>) => {
   const ofParts = rowsOf(index, partFeaturesOf(index, ids))
     .filter(Row.guards.feature)
-    .flatMap(({ bears }) => rowsOf(index, bears));
-  const forEachTicket = index.rows.filter(({ id }) => index.listedBy(id).length === 0);
-  const rules = [...new Set([...forEachTicket, ...ofParts])].filter(Row.guards.rule);
+    .flatMap(({ bears }) => rowsOf(index, bears))
+    .filter(Row.guards.rule);
+  const forTheTicket = index.rows
+    .filter(Row.guards.rule)
+    .filter(({ id }) => index.listedBy(id).length === 0)
+    .filter(appliesTo(rows));
+  const rules = [...new Set([...forTheTicket, ...ofParts])];
   if (rules.length === 0) return [];
   return ["", "Rules for this ticket:", "", ...rules.map((rule) => `- ${renderRow(rule)}`)];
 };
@@ -241,7 +255,7 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
     ...ids.flatMap((id) => renderWithChildren(view, id)),
     ...renderCited(view, ids),
     ...renderOtherFeatures(view, own, rows),
-    ...renderRules(view.index, ids),
+    ...renderRules(view.index, ids, rows),
   ];
 };
 
