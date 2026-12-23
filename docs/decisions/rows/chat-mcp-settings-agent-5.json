@@ -171,11 +171,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread of Codex is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. No approval request shows, and the agent gets the list.",
+    "words": "A thread of Codex is in \"Supervised\". The agent calls the Tool `mcp-servers` with `action: \"list\"`. The thread shows an approval request with the name of the Tool and its input.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-10a",
-    "cites": ["AM-04", "AS-6504"]
+    "cites": ["AM-04", "AS-6504", "TO-23", "EN-17"]
   },
   {
     "id": "MS-10a.8",
@@ -357,7 +357,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread is in \"Supervised\". The agent calls the Tool `mcp-servers` to add \"linear\". The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
+    "words": "A thread of Claude Code is in \"Supervised\". The agent calls the Tool `mcp-servers` to add \"linear\". The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-10b",

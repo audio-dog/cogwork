@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "the Settings page for MCP servers, and the agent that changes MCP servers",
     "features": ["MS-07", "MS-08", "MS-09", "MS-10a", "MS-10b", "MS-11", "MS-12"],
-    "rows": [],
+    "rows": ["SP-TO-25", "SP-TO-146", "SP-Q320"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 6601,
@@ -36,18 +36,6 @@
       "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
     ],
     "notHere": [
-      {
-        "row": "SP-TO-25",
-        "reason": "Not MS-07 and not MS-09: SP-D20 replaces this row, and MS-07 lists SP-D20."
-      },
-      {
-        "row": "SP-TO-146",
-        "reason": "Not MS-10b: SP-TO-153 replaces this row, and MS-10b lists SP-TO-153."
-      },
-      {
-        "row": "SP-Q320",
-        "reason": "SP-D20 replaces this row, and MS-07 lists SP-D20."
-      },
       {
         "row": "SP-TO-121",
         "reason": "Not MS-10b: the row is a state of the edit dialog. MS-07 builds the dialog and lists the row."
@@ -167,6 +155,14 @@
       {
         "row": "WI-06",
         "reason": "SP-14 and AM-01 replace this row, and MS-07 lists AM-01."
+      },
+      {
+        "row": "SP-TO-25",
+        "reason": "Not MS-07 and not MS-09: SP-D20 replaces this row, and MS-07 and MS-09 list SP-D20. The row is in `rows`."
+      },
+      {
+        "row": "SP-TO-146",
+        "reason": "Not MS-10b: SP-TO-153 replaces this row, and MS-10b lists SP-TO-153. The row is in `rows`."
       }
     ],
     "toOthers": [
@@ -247,10 +243,6 @@
         "feature": "MS-02"
       },
       {
-        "row": "AS-6611",
-        "feature": "MS-02"
-      },
-      {
         "row": "AS-6602",
         "feature": "MS-02"
       },
@@ -321,14 +313,6 @@
       {
         "row": "CD-02",
         "feature": "PS-12"
-      },
-      {
-        "row": "AS-6603",
-        "feature": "MS-04"
-      },
-      {
-        "row": "SP-TO-7",
-        "feature": "ST-01"
       },
       {
         "row": "MA-1001",

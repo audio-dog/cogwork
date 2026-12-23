@@ -317,5 +317,16 @@
     "proof": "scenario",
     "feature": "MS-10b",
     "cites": ["SP-TO-110", "AS-6610", "AS-6702"]
+  },
+  {
+    "id": "MS-10b.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread of Codex in \"Supervised\" shows an approval request for a call of the Tool `mcp-servers` that adds \"linear\". A person approves the request. The Tool call gives a failure, and the page \"Tools\" has no row \"linear\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MS-10b",
+    "cites": ["AS-6504", "EN-17", "AM-02"]
   }
 ]

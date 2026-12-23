@@ -35,3 +35,11 @@ for one thread, and a list of the tools of a server.
 
 <!-- decisions:out-of-scope MS-08, MS-09, MS-11, MS-12 -->
 <!-- decisions:end -->
+
+## Rows that a different row replaced
+
+Each of these rows has only a pointer to the row that replaced it. The features above list the rows that
+replaced them.
+
+<!-- decisions:rows SP-TO-25, SP-TO-146, SP-Q320 -->
+<!-- decisions:end -->
