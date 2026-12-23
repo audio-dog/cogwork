@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "issues",
+    "spec": "chat",
+    "about": "GitHub Issues, Linear, and Work items in a thread",
+    "features": ["IS-01", "IS-02", "IS-03a", "IS-03b", "IS-04", "IS-05", "IS-06", "IS-07"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5101,
+      "to": 5199
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0047-an-agent-reads-and-writes-work-item-relations-with-a-tool.md",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7498496792",
+      "https://github.com/audio-dog/cogwork/issues/1649#issuecomment-7717885484"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

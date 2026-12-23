@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "workflow-editor",
+    "spec": "workflows",
+    "about": "the Workflow editor: Workflows with agent steps and code steps",
+    "features": ["AU-05"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7001,
+      "to": 7099
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-chat-and-import.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-composer.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-page.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflow-editor-prototype-catalog-text-and-agent.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/contracts/src/scheduler-defaults.ts",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1739-settings-pages/docs/research/settings-pages-catalog-definitions-2.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1739-settings-pages/docs/research/settings-pages-catalog-definitions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/follow-up-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/granola-to-issue-linear.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/implement-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/stacked-follow-up-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/stacked-implement-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/triage-github.md",
+      "https://github.com/audio-dog/cogwork/blob/research/workflow-model-examples/docs/research/workflow-model-examples/valid/verify-a-pull-request.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7746840336",
+      "https://github.com/audio-dog/cogwork/issues/1528",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7785144239",
+      "https://github.com/audio-dog/cogwork/issues/1531",
+      "https://github.com/audio-dog/cogwork/issues/1536#issuecomment-7816062907",
+      "https://github.com/audio-dog/cogwork/issues/1538",
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7746843311",
+      "https://github.com/audio-dog/cogwork/issues/1767",
+      "https://github.com/audio-dog/cogwork/issues/1769",
+      "https://github.com/audio-dog/cogwork/issues/1769#issuecomment-7926943080"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "workflows-page",
+    "spec": "workflows",
+    "about": "the Workflows page with the \"Needs you\" queue",
+    "features": ["AU-06"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7101,
+      "to": 7199
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-main.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar-lists.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-sidebar.md",
+      "https://github.com/audio-dog/cogwork/blob/spike/1694-tanstack-oracles/docs/research/tanstack-oracles-spike.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7602675905",
+      "https://github.com/audio-dog/cogwork/issues/1528#issuecomment-7744346435",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7602677704",
+      "https://github.com/audio-dog/cogwork/issues/1694#issuecomment-7785366437"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

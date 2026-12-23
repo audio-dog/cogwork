@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "usage",
+    "spec": "chat",
+    "about": "the Usage page, limits and prices",
+    "features": ["US-01", "US-02", "US-03", "US-04", "US-05", "US-06", "US-07", "US-08", "US-09", "US-11"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6801,
+      "to": 6899
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-claude-code.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-codex.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-cursor.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/docs/research/harness-limit-reads-prototype-usage-state.md",
+      "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7817512446",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7817513127",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7784763539",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7785113381",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7817511535",
+      "https://github.com/audio-dog/cogwork/issues/1748#issuecomment-7817538944"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

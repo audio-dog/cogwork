@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "app-control",
+    "spec": "workflows",
+    "about": "the Tools that control the app, the daemon with no window, structured output and retention",
+    "features": ["AU-09", "AU-10", "AU-11", "AU-14", "AU-15", "AU-16", "AU-17", "AU-22"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7301,
+      "to": 7399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-notes-sp-ge-51-to-sp-q107.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-26-to-sp-ge-34.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7746842195"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "share-handoff",
+    "spec": "chat",
+    "about": "copy, portable handoff, references, linked items and search by the agent",
+    "features": ["SH-07", "SH-08", "SH-09", "SH-10", "SH-11", "SH-12", "SH-13", "SH-15"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6401,
+      "to": 6499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-right-panel-and-workflows.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-for-other-tickets.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-decisions-that-must-change.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-for-other-tickets.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-not-verified.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype-selection-interface.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1744-portable-handoff/docs/research/portable-handoff-prototype/selection.ts",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7820973252",
+      "https://github.com/audio-dog/cogwork/issues/1712",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7784523285",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7820477624",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7847422929",
+      "https://github.com/audio-dog/cogwork/issues/1712#issuecomment-7848206385",
+      "https://github.com/audio-dog/cogwork/issues/1744#issuecomment-7820954662",
+      "https://github.com/audio-dog/cogwork/issues/1758#issuecomment-7847430531"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

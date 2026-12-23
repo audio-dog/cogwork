@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "git-branches-commit",
+    "spec": "chat",
+    "about": "worktree commands, Repositories of a thread, branch switches and the commit dialog",
+    "features": ["GI-10", "GI-11", "GI-12", "GI-13", "GI-14", "GI-15", "GI-16", "GI-17", "GI-18"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4701,
+      "to": 4799
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-151-to-sp-pr-170.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-worktree-layout-sp-pr-171-to-sp-pr-180.md",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7784809100"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

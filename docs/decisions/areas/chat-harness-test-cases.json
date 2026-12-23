@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "harness-test-cases",
+    "spec": "chat",
+    "about": "the cases, the capabilities and the module tests of the Harness test set",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7701,
+      "to": 7799
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-background-work.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-capabilities.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-checkpoint-account-skills.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-call.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-cogwork-tools-mode-and-time.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-module-tests-and-measurements.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-plan-mode-and-one-harness.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-process.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-requests.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-session.md",
+      "https://github.com/audio-dog/cogwork/blob/research/harness-test-set/docs/research/harness-test-set-turn-steer-stop.md",
+      "https://github.com/audio-dog/cogwork/issues/1763#issuecomment-7848705668"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

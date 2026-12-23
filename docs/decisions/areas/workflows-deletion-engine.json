@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "deletion-engine",
+    "spec": "workflows",
+    "about": "the deletion rows of the engine",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7501,
+      "to": 7599
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-afk-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-base-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-harness.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-engine-top-2.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

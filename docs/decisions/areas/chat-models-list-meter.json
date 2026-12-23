@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "models-list-meter",
+    "spec": "chat",
+    "about": "the list of models, the context window meter, titles by a Harness, and favourites",
+    "features": ["MO-09", "MO-10", "MO-11a", "MO-11b", "MO-12", "MO-14", "MO-15", "MO-16"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4001,
+      "to": 4099
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-q220-to-sp-pr-248.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-threads-notes-sp-q204-to-sp-q209.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

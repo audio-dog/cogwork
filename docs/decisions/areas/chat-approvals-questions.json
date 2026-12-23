@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "approvals-questions",
+    "spec": "chat",
+    "about": "approval requests and questions of the agent",
+    "features": ["AQ-01", "AQ-02", "AQ-03", "AQ-04", "AQ-05", "AQ-06", "AQ-07"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6101,
+      "to": 6199
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/docs/research/harness-interaction-prototype-results.md",
+      "https://github.com/audio-dog/cogwork/blob/claude/cogwork-1735-harness-interaction-1f7738/packages/engine/prototype/harness-interaction/cases-crash.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-requests.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-cost.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-proof.md",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7569784580",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7745586351",
+      "https://github.com/audio-dog/cogwork/issues/1698",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745263590",
+      "https://github.com/audio-dog/cogwork/issues/1735",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7784762196",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820566301",
+      "https://github.com/audio-dog/cogwork/issues/1735#issuecomment-7820986740"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

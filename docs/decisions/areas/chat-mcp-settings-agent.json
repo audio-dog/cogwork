@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "mcp-settings-agent",
+    "spec": "chat",
+    "about": "the Settings page for MCP servers, and the agent that changes MCP servers",
+    "features": ["MS-07", "MS-08", "MS-09", "MS-10a", "MS-10b", "MS-11", "MS-12"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6601,
+      "to": 6699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0070-the-harness-layer-is-a-package-and-one-table-of-imports-holds-the-modules-of-the-engine.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0071-cogwork-gives-a-harness-four-things-and-reads-no-agent-file-of-the-person.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/agents/dependency-updates.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-109-to-sp-to-148.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-149-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-102-to-sp-to-108.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-found-in-your-agents-sp-to-89-to-sp-to-101.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-46-to-sp-to-62.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-sp-to-63-to-sp-to-74.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-dialog-validation.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-25-to-sp-to-39.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-server-row-actions-sp-to-40-to-sp-to-45.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-1-to-sp-to-14.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-sp-to-15-to-sp-to-24.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-not-verified.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/checkpoint-folder.ts",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/git/revert-rule.ts",
+      "https://github.com/audio-dog/cogwork/issues/1524#issuecomment-7602635332",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7821314710",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7846274062",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7928515547",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849499087"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

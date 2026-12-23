@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "models-picker-permissions",
+    "spec": "chat",
+    "about": "the model picker, the Harness of a thread, effort, and the Permission mode",
+    "features": ["MO-01", "MO-02", "MO-03", "MO-04", "MO-05", "MO-06", "MO-07", "MO-08"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3901,
+      "to": 3999
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0052-a-thread-has-one-permission-mode-and-each-harness-enforces-it.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-48-to-sp-mp-57.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-audit-additions-sp-mp-58-to-sp-mp-71.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-1-to-sp-mp-22.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-23-to-sp-q207.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-model-picker-sp-mp-47.md",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7599515515",
+      "https://github.com/audio-dog/cogwork/issues/1659",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7599474574"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

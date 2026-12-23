@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "diffs-files",
+    "spec": "chat",
+    "about": "the diff pane, comments on a diff, the file viewer and checkpoints",
+    "features": ["DI-01", "DI-02", "DI-03", "DI-04", "DI-05", "DI-06", "DI-07a", "DI-07b", "DI-08"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4401,
+      "to": 4499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-ch-22-to-sp-q4.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-chat-diffs-sp-di-2-to-sp-ch-21.md",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7821313637"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

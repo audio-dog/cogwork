@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "search-activity",
+    "spec": "chat",
+    "about": "search in threads and files, the activity log and reasoning text",
+    "features": ["SH-01", "SH-02", "SH-03", "SH-04", "SH-05", "SH-06"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6301,
+      "to": 6399
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/workflows-runs-layout-prototype-catalog-open.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1522-harness-log-store/docs/research/tanstack-ai-harness-log-store-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1522#issuecomment-7599314991",
+      "https://github.com/audio-dog/cogwork/issues/1525#issuecomment-7599389513",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7717615793",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7745586967",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821774019",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7821773470"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

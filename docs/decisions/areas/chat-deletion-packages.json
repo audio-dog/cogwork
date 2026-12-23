@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "deletion-packages",
+    "spec": "chat",
+    "about": "the deletion rows of the CLI, the contracts and the Harness packages",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7601,
+      "to": 7699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-cli-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-contracts-rpc.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-harness-packages-2.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "harness-setup-accounts",
+    "spec": "chat",
+    "about": "the Harnesses page, the Welcome page, install and sign-in, and accounts of a Harness",
+    "features": ["PS-01", "PS-02", "PS-03", "PS-03b", "PS-04", "PS-05", "PS-06"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3501,
+      "to": 3599
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-definitions-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-183-to-sp-ha-204.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-304-to-sp-ha-318.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-ha-271-to-sp-q403.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-decisions-sp-q404-to-sp-ha-303.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-49-to-sp-ha-72.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-editor-sp-ha-73-to-sp-ha-91.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-17-to-sp-ha-34.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-sign-in-sp-ha-113-to-sp-ha-119.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-claude-code.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-codex.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype-cursor.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/docs/research/second-harness-account-prototype.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1747-second-harness-account/packages/harness-account-prototype/src/account-folder.ts",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-cost.md",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/claude-agent-sdk-adapter/docs/research/claude-agent-sdk-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7568622402",
+      "https://github.com/audio-dog/cogwork/issues/1696",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7564006303",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7567066775",
+      "https://github.com/audio-dog/cogwork/issues/1696#issuecomment-7821003632",
+      "https://github.com/audio-dog/cogwork/issues/1697",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567036238",
+      "https://github.com/audio-dog/cogwork/issues/1697#issuecomment-7567309166",
+      "https://github.com/audio-dog/cogwork/issues/1711#issuecomment-7846264710",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7849205860",
+      "https://github.com/audio-dog/cogwork/issues/1747#issuecomment-7846247830"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

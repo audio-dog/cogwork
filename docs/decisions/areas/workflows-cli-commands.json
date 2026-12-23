@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "cli-commands",
+    "spec": "workflows",
+    "about": "the commands of the CLI for Workflows, threads, the daemon and Projects",
+    "features": ["AU-08", "AU-12", "AU-13", "AU-20", "AU-21"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7201,
+      "to": 7299
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": []
+  }
+]

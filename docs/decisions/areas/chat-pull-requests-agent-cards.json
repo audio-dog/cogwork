@@ -1,0 +1,31 @@
+[
+  {
+    "slug": "pull-requests-agent-cards",
+    "spec": "chat",
+    "about": "the agent and a pull request, its status on a thread, and its cards",
+    "features": [
+      "SC-11b",
+      "SC-12",
+      "SC-13",
+      "SC-14",
+      "SC-15",
+      "SC-16",
+      "SC-17",
+      "SC-18a",
+      "SC-18b",
+      "SC-19",
+      "SC-20",
+      "SC-21",
+      "SC-22"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5001,
+      "to": 5099
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": []
+  }
+]

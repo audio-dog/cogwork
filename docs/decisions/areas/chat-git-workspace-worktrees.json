@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "git-workspace-worktrees",
+    "spec": "chat",
+    "about": "the workspace of a thread, branches, Git actions and worktrees",
+    "features": ["GI-01", "GI-02", "GI-03", "GI-04", "GI-05", "GI-06", "GI-07", "GI-08", "GI-09"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4601,
+      "to": 4699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0049-a-project-is-a-folder-with-one-or-more-repositories.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0067-a-worktree-folder-belongs-to-a-branch-and-cogwork-takes-the-checkpoints-with-git.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-11-to-sp-sc-16.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-build-notes.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-25-to-sp-wt-38.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-cleanup-sp-wt-53-to-sp-wt-54.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-1-to-sp-wt-10.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-worktrees-sp-wt-11-to-sp-wt-24.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-decisions-log.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-and-rewind-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/codex/FINDINGS-case-13.md",
+      "https://github.com/audio-dog/cogwork/issues/1530",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7596671758",
+      "https://github.com/audio-dog/cogwork/issues/1530#issuecomment-7747664764",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7785144973",
+      "https://github.com/audio-dog/cogwork/issues/1741#issuecomment-7821316224"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

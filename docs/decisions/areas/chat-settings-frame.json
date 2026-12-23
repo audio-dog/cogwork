@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "settings-frame",
+    "spec": "chat",
+    "about": "the Settings window, its search, the command palette, the keyboard focus and the Settings files",
+    "features": ["ST-01", "ST-02", "ST-04", "ST-05", "ST-31", "ST-32", "ST-33", "ST-13", "ST-30"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3201,
+      "to": 3299
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/index.html",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-206-to-sp-fr-239.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-240-to-sp-fr-255.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-notes-sp-fr-256-to-sp-fr-258.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-131-to-sp-fr-142.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-problems-sp-fr-143-to-sp-fr-159.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-reset.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-102-to-sp-fr-108.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-rows-sp-fr-76-to-sp-fr-101.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-39-to-sp-fr-54.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-1-to-sp-fr-14.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-sp-fr-36-to-sp-fr-38.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-198-to-sp-fr-205.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-339-to-sp-kb-340.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-q504-to-sp-kb-q9.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-sp-fr-256-to-sp-kb-q3.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d1-to-sp-d17.md",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-for-the-build.md",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-schema-and-comments.md",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype-watch-edit-and-copy.md",
+      "https://github.com/audio-dog/cogwork/blob/research/settings-files-prototype/docs/research/settings-files-prototype.md",
+      "https://github.com/audio-dog/cogwork/issues/1709",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7745832086",
+      "https://github.com/audio-dog/cogwork/issues/1738",
+      "https://github.com/audio-dog/cogwork/issues/1738#issuecomment-7820668432",
+      "https://github.com/audio-dog/cogwork/issues/1739#issuecomment-7847277070",
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7925137072",
+      "https://github.com/audio-dog/cogwork/issues/1771#issuecomment-7926313094"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

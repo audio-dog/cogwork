@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "notifications",
+    "spec": "chat",
+    "about": "system notifications, the count on the app icon, and toasts",
+    "features": ["NO-01", "NO-02", "NO-03", "NO-04"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5201,
+      "to": 5299
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-general-sp-ge-1-to-sp-ge-25.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

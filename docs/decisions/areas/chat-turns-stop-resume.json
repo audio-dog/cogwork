@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "turns-stop-resume",
+    "spec": "chat",
+    "about": "force stop, resume, retry, goals and compact",
+    "features": ["TC-07", "TC-08", "TC-09", "TC-10", "TC-11", "TC-12"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5901,
+      "to": 5999
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7745561907",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821003067"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

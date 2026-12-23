@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "turns-session-status",
+    "spec": "chat",
+    "about": "a new session, recovery at a usage limit, the status line and the queue of the agent",
+    "features": ["TC-13", "TC-14", "TC-15", "TC-16", "TC-17"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6001,
+      "to": 6099
+    },
+    "reads": ["https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599454229"],
+    "notHere": [],
+    "toOthers": []
+  }
+]

@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "process-rules",
+    "spec": "chat",
+    "about": "the decisions about the process of the rework that no feature builds",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7901,
+      "to": 7999
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0015-one-control-store-with-engine-owned-migrations-amendment-2026-12-10-the-data-folder-is-sorted-by-kind.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-open-questions-answers-2-sp-mp-71-to-sp-to-153.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1741-checkpoint-and-rewind/docs/research/checkpoint-rewind-probes/claude/FINDINGS.md",
+      "https://github.com/audio-dog/cogwork/blob/prototype/1748-harness-limit-reads/packages/engine/prototype-usage-limits/fixtures/claude-usage-limit-stop.ndjson",
+      "https://github.com/audio-dog/cogwork/blob/research/1729-thread-store-measurements/docs/research/thread-store-measurements.md",
+      "https://github.com/audio-dog/cogwork/blob/research/runs-stopped-by-restrictions/docs/research/runs-stopped-by-cogwork-restrictions-cases.md",
+      "https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run-method.md",
+      "https://github.com/audio-dog/cogwork/blob/research/work-items-that-waited/docs/research/work-items-that-waited-with-no-run.md",
+      "https://github.com/audio-dog/cogwork/issues/1511#issuecomment-7559901119",
+      "https://github.com/audio-dog/cogwork/issues/1512#issuecomment-7559503672",
+      "https://github.com/audio-dog/cogwork/issues/1517#issuecomment-7385843911",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7786194126",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822350913",
+      "https://github.com/audio-dog/cogwork/issues/1532#issuecomment-7822989818",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7602644620",
+      "https://github.com/audio-dog/cogwork/issues/1533#issuecomment-7786209102",
+      "https://github.com/audio-dog/cogwork/issues/1537",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821170339",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7821772972",
+      "https://github.com/audio-dog/cogwork/issues/1537#issuecomment-7849471083",
+      "https://github.com/audio-dog/cogwork/issues/1538#issuecomment-7822349336",
+      "https://github.com/audio-dog/cogwork/issues/1680#issuecomment-7716710785",
+      "https://github.com/audio-dog/cogwork/issues/1729"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

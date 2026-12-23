@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "settings-keybindings-app",
+    "spec": "chat",
+    "about": "the Keybindings page, the desktop menu bar, the `cogwork` command, updates and the About page",
+    "features": ["ST-03", "ST-14a", "ST-14b", "ST-15", "ST-16", "ST-17", "ST-18", "ST-19", "ST-24", "ST-29"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3401,
+      "to": 3499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-1-to-sp-ab-16.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-about-sp-ab-17-to-sp-d16.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-audit-additions-sp-kb-321-to-sp-kb-338.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-200-to-sp-kb-221.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-build-sp-kb-222-to-sp-kb-236.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-how-this-table-was-made.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-commands-the-app-commands.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-decisions-sp-kb-300-to-sp-q503.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-new-row-sp-kb-112-to-sp-kb-117.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-31-to-sp-kb-51.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-rows-sp-kb-52-to-sp-kb-69.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-1-to-sp-kb-12.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-sp-kb-13-to-sp-kb-30.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-75-to-sp-kb-93.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-keybindings-when-sp-kb-94-to-sp-kb-97.md",
+      "https://github.com/audio-dog/cogwork/issues/1709#issuecomment-7849227072"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

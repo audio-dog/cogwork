@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "pull-requests-link",
+    "spec": "chat",
+    "about": "GitHub as the host, a pull request from a thread, links and watches",
+    "features": [
+      "SC-01a",
+      "SC-01b",
+      "SC-02",
+      "SC-03",
+      "SC-04",
+      "SC-05",
+      "SC-06",
+      "SC-07",
+      "SC-08",
+      "SC-09",
+      "SC-10",
+      "SC-11a"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4901,
+      "to": 4999
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-audit-additions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-76-to-sp-sc-106.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-commits-and-pull-requests.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-17-to-sp-sc-30.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-github-host-sp-sc-31-to-sp-sc-42.md",
+      "https://github.com/audio-dog/cogwork/issues/1681#issuecomment-7744302926"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

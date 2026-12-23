@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "deletion-desktop",
+    "spec": "chat",
+    "about": "the deletion rows of the desktop app and of the prototypes",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 7401,
+      "to": 7499
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-components-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-features-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-desktop-main-2.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/spec/rework-deletion-list-prototypes-2.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

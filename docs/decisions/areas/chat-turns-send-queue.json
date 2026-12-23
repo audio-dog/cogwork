@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "turns-send-queue",
+    "spec": "chat",
+    "about": "send, stream, queue and steer a turn",
+    "features": ["TC-01", "TC-02", "TC-03", "TC-04", "TC-05", "TC-06"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5801,
+      "to": 5899
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-composer.md",
+      "https://github.com/audio-dog/cogwork/issues/1526#issuecomment-7599714008",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7821315192"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

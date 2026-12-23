@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "git-guards",
+    "spec": "chat",
+    "about": "pull, the guards of a branch, conflicts, and the background Git reads",
+    "features": ["GI-19", "GI-20", "GI-21", "GI-22", "GI-23", "GI-24", "GI-25"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4801,
+      "to": 4899
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-build-notes-sp-sc-107-to-sp-sc-116.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-source-control-sp-sc-1-to-sp-sc-10.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

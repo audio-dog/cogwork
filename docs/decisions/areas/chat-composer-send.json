@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "composer-send",
+    "spec": "chat",
+    "about": "the composer: the controls bar, the send key, and a sent message",
+    "features": [
+      "CO-21",
+      "CO-22",
+      "CO-23",
+      "CO-23b",
+      "CO-24",
+      "CO-25",
+      "CO-27",
+      "CO-28",
+      "CO-29",
+      "CO-30",
+      "CO-31",
+      "CO-32"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4301,
+      "to": 4399
+    },
+    "reads": ["https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715608399"],
+    "notHere": [],
+    "toOthers": []
+  }
+]

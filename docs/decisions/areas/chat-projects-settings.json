@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "projects-settings",
+    "spec": "chat",
+    "about": "the Settings files of a Project, import, remove, rename, order and defaults of Projects",
+    "features": ["PJ-10", "PJ-11", "PJ-12", "PJ-13", "PJ-14", "PJ-15", "PJ-16", "PJ-17", "PJ-18", "PJ-19"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3801,
+      "to": 3899
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-search-sp-fr-55-to-sp-fr-71.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-frame-words-sp-fr-161-to-sp-fr-197.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-88-to-sp-pr-89.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-267-to-sp-pr-280.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-199-to-sp-pr-217.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-build-notes-sp-pr-218-to-sp-pr-226.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-files-danger.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-notes-sp-pr-227-to-sp-q236.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-18-to-sp-pr-27.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

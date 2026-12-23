@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "projects-add",
+    "spec": "chat",
+    "about": "add, clone, publish, pin, archive a Project, its icon and its actions",
+    "features": ["PJ-01", "PJ-02", "PJ-03", "PJ-04", "PJ-05", "PJ-06", "PJ-07", "PJ-08", "PJ-09"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3701,
+      "to": 3799
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0069-a-person-imports-an-action-of-the-project-file-and-turns-on-its-worktree-commands.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-archive-notes.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-definitions.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-action-editor-sp-pr-90-to-sp-pr-106.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-60-to-sp-pr-75.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-actions-sp-pr-76-to-sp-pr-87.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-audit-additions-sp-pr-250-to-sp-pr-266.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-120-to-sp-pr-135.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-repositories-sp-pr-136-to-sp-pr-150.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-projects-sp-pr-1-to-sp-pr-17.md",
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions.md",
+      "https://github.com/audio-dog/cogwork/issues/1523#issuecomment-7597054697",
+      "https://github.com/audio-dog/cogwork/issues/1708#issuecomment-7745498396",
+      "https://github.com/audio-dog/cogwork/issues/1710#issuecomment-7784791768"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

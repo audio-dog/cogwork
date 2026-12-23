@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "terminal-actions",
+    "spec": "chat",
+    "about": "the terminal of a thread, part 2",
+    "features": ["TE-08", "TE-09", "TE-10", "TE-11", "TE-12", "TE-13"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5501,
+      "to": 5599
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": []
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "composer-input-mentions",
+    "spec": "chat",
+    "about": "the composer: text, attachments and mentions",
+    "features": ["CO-01", "CO-02", "CO-03", "CO-04", "CO-05", "CO-06", "CO-07", "CO-08", "CO-09"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4101,
+      "to": 4199
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": []
+  }
+]

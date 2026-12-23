@@ -1,0 +1,36 @@
+[
+  {
+    "slug": "harness-setup-options",
+    "spec": "chat",
+    "about": "the settings of a Harness account, CLI updates, and the options of each Harness",
+    "features": ["PS-07", "PS-08", "PS-09", "PS-10a", "PS-10b", "PS-11", "PS-12", "PS-13", "PS-14", "PS-15"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3601,
+      "to": 3699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-add-dialog-sp-ha-205-to-sp-ha-216.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-319-to-ha-a1.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-audit-additions-sp-ha-329.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-list-sp-ha-35-to-sp-ha-48.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-217-to-sp-ha-245.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-harnesses-notes-sp-ha-246-to-sp-ha-270.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-cost.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-decision.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-proof.md",
+      "https://github.com/audio-dog/cogwork/blob/research/codex-app-server-adapter/docs/research/codex-app-server-adapter-wire-and-versions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-adapter.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-environment.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cursor-sdk-live-turn/docs/research/cursor-sdk-live-turn-child-process-proof.md",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562502468",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7562576111",
+      "https://github.com/audio-dog/cogwork/issues/1520#issuecomment-7567068297",
+      "https://github.com/audio-dog/cogwork/issues/1521#issuecomment-7812881750",
+      "https://github.com/audio-dog/cogwork/issues/1689#issuecomment-7568645432"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

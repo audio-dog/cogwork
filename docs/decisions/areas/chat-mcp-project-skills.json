@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "mcp-project-skills",
+    "spec": "chat",
+    "about": "MCP servers of a Project, the Tools of Cogwork in a session, plugins and Skills",
+    "features": ["MS-02", "MS-03", "MS-04", "MS-05", "MS-06"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6501,
+      "to": 6599
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0058-the-daemon-serves-the-cogwork-tools-from-one-mcp-endpoint.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-tools-build-notes-sp-to-153-to-sp-q324.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-claude-findings.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-skill-to-each-harness/docs/research/cogwork-skill-to-each-harness-cursor-turns.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-adapters.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-decisions.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-owner-and-next.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-probes/cursor/FINDINGS-reach.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint-test-set.md",
+      "https://github.com/audio-dog/cogwork/blob/research/cogwork-tool-endpoint/docs/research/cogwork-tool-endpoint.md",
+      "https://github.com/audio-dog/cogwork/issues/1527#issuecomment-7821443900",
+      "https://github.com/audio-dog/cogwork/issues/1698#issuecomment-7821444556",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7821429015",
+      "https://github.com/audio-dog/cogwork/issues/1730#issuecomment-7824040493",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822316373",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7822533806",
+      "https://github.com/audio-dog/cogwork/issues/1750#issuecomment-7848361199",
+      "https://github.com/audio-dog/cogwork/issues/1759#issuecomment-7824030507",
+      "https://github.com/audio-dog/cogwork/issues/1761"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

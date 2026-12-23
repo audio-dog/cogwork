@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "requests-other",
+    "spec": "chat",
+    "about": "requests for an external directory or a sign-in, and answers by an agent",
+    "features": ["AQ-08", "AQ-09", "AQ-10", "AQ-11", "AQ-12", "AQ-13", "AQ-14"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 6201,
+      "to": 6299
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/settings-pages-catalog-sp-d19-to-sp-d21.md"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]

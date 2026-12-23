@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "composer-commands-drafts",
+    "spec": "chat",
+    "about": "the composer: slash commands, Skills, chips, quotes, previews and drafts",
+    "features": [
+      "CO-10",
+      "CO-11",
+      "CO-12",
+      "CO-13",
+      "CO-14",
+      "CO-15",
+      "CO-16",
+      "CO-17",
+      "CO-18",
+      "CO-19",
+      "CO-20"
+    ],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 4201,
+      "to": 4299
+    },
+    "reads": ["https://github.com/audio-dog/cogwork/issues/1761#issuecomment-7848360646"],
+    "notHere": [],
+    "toOthers": []
+  }
+]

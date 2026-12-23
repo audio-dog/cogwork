@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "timeline-replies",
+    "spec": "chat",
+    "about": "the timeline: completed turns, scroll, code blocks, links and callouts",
+    "features": ["TL-1", "TL-2", "TL-3", "TL-4", "TL-5", "TL-6"],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 5601,
+      "to": 5699
+    },
+    "reads": [
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-home-and-first-pass.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-messages.md",
+      "https://github.com/audio-dog/cogwork/blob/main/docs/research/chat-home-layout-prototype-catalog-open-thread-scroll-and-work.md",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/ui/src/styles/globals.css",
+      "https://github.com/audio-dog/cogwork/issues/1529#issuecomment-7822988875",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7715376958",
+      "https://github.com/audio-dog/cogwork/issues/1535#issuecomment-7816077395"
+    ],
+    "notHere": [],
+    "toOthers": []
+  }
+]
