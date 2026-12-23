@@ -25,6 +25,14 @@
       {
         "row": "LP-274",
         "reason": "Not AQ-13: the row is about the line at the end of the timeline of the parent thread, which SA-09 builds (SA-09.5). AQ-13 has the wake turn and the answer."
+      },
+      {
+        "row": "TS-05",
+        "reason": "Not AQ-08: the buttons and the menu of an approval request are the controls of AQ-01, and AQ-08 shows them on one more kind of request. HC-6 and HC-9, which AQ-08 lists, give the rule for the adapter in their reasons. AQ-10 lists the row for the placeholder of a decline with a reason."
+      },
+      {
+        "row": "SP-CH-13",
+        "reason": "The row is the words of \"Tool calls in chat\" on the Chat page of Settings, which SH-05 builds and lists. No feature of the area shows that setting."
       }
     ],
     "toOthers": [
@@ -42,8 +50,6 @@
       { "row": "SL-19", "feature": "AQ-04" },
       { "row": "WR-64", "feature": "AQ-01" },
       { "row": "WR-64", "feature": "AQ-04" },
-      { "row": "SP-CH-13", "feature": "AQ-01" },
-      { "row": "SP-CH-13", "feature": "AQ-04" },
       { "row": "MA-706", "feature": "AQ-01" },
       { "row": "MA-706", "feature": "AQ-03" },
       { "row": "MA-707", "feature": "AQ-01" },
@@ -56,26 +62,12 @@
       { "row": "HT-815", "feature": "MO-05" },
       { "row": "HT-816", "feature": "MS-04" },
       { "row": "HI-47", "feature": "AQ-01" },
-      { "row": "LP-258", "feature": "AQ-01" },
-      { "row": "LP-258", "feature": "AQ-03" },
-      { "row": "LP-256", "feature": "AQ-03" },
       { "row": "SP-12", "feature": "TC-09" },
       { "row": "SP-12", "feature": "AQ-04" },
-      { "row": "SL-20", "feature": "AQ-04" },
-      { "row": "AM-13", "feature": "AQ-04" },
-      { "row": "MA-731", "feature": "AQ-02" },
-      { "row": "SL-21", "feature": "AQ-04" },
       { "row": "SL-21", "feature": "SA-09" },
-      { "row": "AS-6201", "feature": "AQ-01" },
       { "row": "AS-6205", "feature": "AQ-03" },
-      { "row": "AS-6206", "feature": "AQ-03" },
-      { "row": "AS-6207", "feature": "AQ-01" },
-      { "row": "AS-6207", "feature": "AQ-03" },
       { "row": "HI-47", "feature": "AQ-04" },
-      { "row": "PO-40", "feature": "AQ-04" },
-      { "row": "PO-41", "feature": "AQ-04" },
-      { "row": "PO-41", "feature": "SE-01" },
-      { "row": "PO-41", "feature": "AQ-01" }
+      { "row": "PO-41", "feature": "SE-01" }
     ]
   }
 ]
