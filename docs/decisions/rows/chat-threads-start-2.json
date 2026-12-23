@@ -125,11 +125,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread with no Project is open, and its agent changed a file. A person clicks \"Edit from here\" on the first message. The dialog \"Edit from here?\" has no choice \"Revert files too\".",
+    "words": "A thread with no Project is open, its agent changed a file, and its turn ended. A person clicks \"Edit from here\" on the first message. In the dialog \"Edit from here?\", \"Revert files too\" is disabled, and \"Revert and keep changes\" is enabled.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-02",
-    "cites": ["GC-41"]
+    "cites": ["GC-41", "LP-230"]
   },
   {
     "id": "TH-02.15",
