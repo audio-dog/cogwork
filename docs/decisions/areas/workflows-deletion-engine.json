@@ -29,7 +29,8 @@
       "RD-1833",
       "RD-1834",
       "RD-1835",
-      "AS-7501"
+      "AS-7502",
+      "AS-7503"
     ],
     "assumptionIds": {
       "prefix": "AS",

@@ -1,15 +1,30 @@
 [
   {
-    "id": "AS-7501",
+    "id": "AS-7502",
     "ticket": 1538,
     "kind": "assumption",
     "system": "afk",
-    "words": "RD-1441 keeps `resource-references.ts` and leaves the rule of ADR 0032 to the Workflows spec: a link to Notion or to Magic Patterns in the text of a Work item makes the MCP server that reads that system a required server of the Run. WM-25 has only the servers that the Workflow author lists in `requires`. The spec assumes that the rule stays: Cogwork adds the server of each such link to the required servers of that one Run, and NW-06 applies to it. When the server is not ready, no Run starts, and the Work item waits with that cause. The other choice: a link requires nothing, only `requires` holds a Run back, and the agent reports a link that it cannot read.",
-    "reason": "RD-1441 gives the file the verdict Kept, and ADR 0032 is accepted. Without the rule, an author must list the server in `requires`, and then each Work item waits for it, also an item with no link.",
+    "words": "TO-32 and RD-1716 keep one marker in `github/markers.ts`, the agent mark. DL-15, RD-1717 and RD-1749 keep the performance sensor, and its filer finds the issue that it filed by a second hidden marker, `<!-- cogwork:selfperf fingerprint=<the signal> -->`, which it writes and reads through that file. The spec assumes that the marker of the sensor stays, with the code of `github/markers.ts` that writes and reads it, and that TO-32 is about the comments of an agent. The other choice: the marker goes, and the filer finds its issue by the label `origin:selfperf` and the title.",
+    "reason": "DL-15 keeps the sensor and names no change to it. Without the marker, the filer does not find the open issue of a signal, and it files a second one.",
     "sources": [
-      "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0032-resource-references-make-their-reader-a-required-need.md"
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/performance-issue-filer.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/performance-issue-filer.ts"
     ],
-    "proof": "scenario",
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7503",
+    "ticket": 1538,
+    "kind": "assumption",
+    "system": "afk",
+    "words": "RD-1442 says that no engine code writes to a tracker after the rework. DL-15, RD-1717 and RD-1749 keep the performance sensor, and its filer creates an issue, adds labels and posts a comment on GitHub from the engine. The spec assumes that these writes of the sensor stay, with the calls `createIssue`, `addLabel` and `createPerformanceComment` of the GitHub client, and that RD-1442 is about the code of Workflows. The other choice: the sensor writes only its evidence on the disk, and files no issue.",
+    "reason": "RD-1703 has the same sentence for the Workflow code of the engine only, and RD-1708 does not name these three calls in its list of the calls that go.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/performance-issue-filer.ts",
+      "https://github.com/audio-dog/cogwork/blob/main/packages/engine/src/github/client-issues.ts"
+    ],
+    "proof": "module-test",
     "state": "open"
   }
 ]

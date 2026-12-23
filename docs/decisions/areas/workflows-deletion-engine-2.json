@@ -203,7 +203,13 @@
       { "row": "MA-306", "feature": "AU-05" },
       { "row": "MA-306", "feature": "SC-11a" },
       { "row": "MA-803", "feature": "AU-05" },
-      { "row": "AS-7501", "feature": "AU-05" }
+      { "row": "RD-1717", "feature": "AU-07a" },
+      { "row": "RD-1717", "feature": "AU-05" },
+      { "row": "RD-1749", "feature": "AU-07a" },
+      { "row": "RD-1749", "feature": "AU-05" },
+      { "row": "AS-7502", "feature": "AU-07a" },
+      { "row": "AS-7503", "feature": "AU-05" },
+      { "row": "AS-7503", "feature": "IS-03a" }
     ]
   }
 ]
