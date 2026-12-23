@@ -4,7 +4,7 @@
     "spec": "chat",
     "about": "send, stream, queue and steer a turn",
     "features": ["TC-01", "TC-02", "TC-03", "TC-04", "TC-05", "TC-06"],
-    "rows": ["HI-08"],
+    "rows": ["HI-08", "LP-141", "LP-142"],
     "assumptionIds": {
       "prefix": "AS",
       "from": 5801,
@@ -209,10 +209,6 @@
       {
         "row": "HI-03",
         "feature": "SA-06b"
-      },
-      {
-        "row": "HI-13",
-        "feature": "SA-06"
       },
       {
         "row": "HI-A3",

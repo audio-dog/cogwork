@@ -92,11 +92,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent wrote the full paragraph \"The first part is ready.\" and the start of a second paragraph, \"The second\", and its turn continues. The timeline shows the first paragraph, and it does not show \"The second\".",
+    "words": "The agent wrote the full paragraph \"The first part is ready.\" and the start of a second paragraph, \"The second\". Its turn continues, and the agent sends nothing for 2 seconds. The timeline shows the first paragraph, and it does not show \"The second\".",
     "sources": [],
     "proof": "scenario",
     "feature": "TC-01",
-    "cites": ["LP-235"]
+    "cites": ["LP-235", "AS-3318"]
   },
   {
     "id": "TC-01.9",
@@ -399,7 +399,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TC-02",
-    "cites": ["HI-23", "HI-01", "HT-205"]
+    "cites": ["HI-23", "HI-01", "HT-205", "AS-5908"]
   },
   {
     "id": "TC-02.13",

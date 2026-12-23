@@ -59,3 +59,11 @@ This row is about the full product, and no feature lists it.
 
 <!-- decisions:rows HI-08 -->
 <!-- decisions:end -->
+
+## The queue of the first prototype
+
+These two rows gave the queue and the message that was not sent in the first prototype. Each one names the
+row that replaced it, and the features list that row.
+
+<!-- decisions:rows LP-141, LP-142 -->
+<!-- decisions:end -->
