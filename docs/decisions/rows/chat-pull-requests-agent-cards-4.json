@@ -1,0 +1,326 @@
+[
+  {
+    "id": "SC-18a.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has 3 checks: two run and one passed. A person clicks \"2 running\" in its row of the details card. A popover shows \"Some checks haven't completed yet\" and \"2 of 3 running\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L298",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L718"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has 3 checks, and each one passed. A person clicks the check icon in its row of the details card. A popover shows \"All checks have passed\", \"All checks passed\", and one line for each of the 3 checks.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L288"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has 3 checks: \"test\" failed, \"lint\" runs and \"build\" passed. A person clicks \"1 failed\" in its row of the details card. The popover lists \"test\" with \"Failed\" and then \"lint\" with \"Running\", and it does not list \"build\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestDetail.logic.ts#L366",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L220",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L235"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the checks lists a failed check and does not list the check \"build\", which passed. A person clicks \"Show all\". The popover lists \"build\" with \"Passed\", and the button shows \"Show less\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx#L137",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L230"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the checks lists each check after a click on \"Show all\". A person clicks \"Show less\". The popover does not list the check \"build\", which passed.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx#L137"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each check of pull request #12 ended: one was cancelled, one was skipped and one is neutral. A person clicks \"1 failed\" in its row of the details card and then \"Show all\". The popover lists the three checks with \"Cancelled\", \"Skipped\" and \"Neutral\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L240",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L245",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L250"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has a check that waits for an action of a person. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 check awaiting action\" and lists the check with \"Awaiting action\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L712",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L225"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Pull request #12 has a GitHub Actions run that waits for an approval. A person clicks \"1 awaiting action\" in its row of the details card. The popover shows \"1 workflow awaiting approval\" and lists the check with \"Awaiting approval\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L701",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestPresentation.tsx#L272"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the checks lists the failed check \"test\", which has a page on GitHub. A person clicks \"Details\" on the line of \"test\". The page of the check opens in the system browser.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx#L122"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The popover of the checks lists the failed check \"test\" with the description \"2 tests failed\". A person puts the pointer on \"test\". A tooltip shows \"2 tests failed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestChecksPopover.tsx#L102"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread has the linked pull request #12, which is open. The agent calls the Tool `thread-link` with a watch of the pull request. The row of the pull request in the details card shows an eye icon button with the name \"Stop watching #12\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L518"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["GC-73", "TO-11"]
+  },
+  {
+    "id": "SC-18a.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows the button \"Stop watching #12\". A person puts the pointer on the button. A tooltip shows \"Watching: the agent wakes when checks finish, someone comments, or the branch conflicts. Click to stop.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsPrRow.tsx#L525"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": []
+  },
+  {
+    "id": "SC-18a.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent watches pull request #12, and a person clicks \"Stop watching #12\" in the details card. A person writes a comment on the pull request, and the clock moves 2 minutes forward. No turn starts in the thread, and the row shows no button \"Stop watching #12\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L22"
+    ],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["GC-73"]
+  },
+  {
+    "id": "SC-18a.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The row of pull request #12 in the details card shows the button \"Stop watching #12\". The pull request merges on GitHub. The row shows \"Merged\" and no button \"Stop watching #12\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "SC-18a",
+    "cites": ["GC-73", "LP-293"]
+  },
+  {
+    "id": "SC-20.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to the open pull request #12 of `acme/example` with the title \"Fix the login\", which \"octocat\" opened 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"#12\", \"Open\", \"Fix the login\", \"octocat\" and \"opened 2h ago\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L156",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L184"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to a pull request that is a draft. A person puts the pointer on the link. The card shows \"Draft\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestIcons.tsx#L42"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to a pull request that merged on GitHub. A person puts the pointer on the link. The card shows \"Merged\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestIcons.tsx#L52"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to a pull request that closed on GitHub with no merge. A person puts the pointer on the link. The card shows \"Closed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/pullRequestIcons.tsx#L47"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The card of a pull request link shows \"Open\", and a person moves the pointer away. The pull request merges on GitHub, and the person puts the pointer on the link again. The card shows \"Merged\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A card shows at a pull request link in a reply. A person moves the pointer away from the link and the card. The card goes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/pullRequest/PullRequestLinkPreview.tsx#L144"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has the open issue #7 of `acme/example` as a link. The issue has the title \"The login fails\", and \"octocat\" opened it 2 hours before. A person puts the pointer on the link. A card shows \"acme/example\", \"#7\", \"Open\", \"The login fails\", \"octocat\" and \"opened 2h ago\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-inventory-audit/browser-hosts.md#L24",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/issue/IssueLinkPreview.tsx#L90",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/issue/IssueLinkPreview.tsx#L107"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to an issue of `acme/example` that closed on GitHub as completed. A person puts the pointer on the link. The card shows \"Completed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/source-control-github/src/server/gitHubIssueJson.ts#L66"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A reply has a link to an issue of `acme/example` that closed on GitHub as not planned. A person puts the pointer on the link. The card shows \"Not planned\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/source-control-github/src/server/gitHubIssueJson.ts#L71"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  },
+  {
+    "id": "SC-20.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Linear is connected, and a reply has a link to the Linear issue `ENG-12` with the title \"The login fails\" and the state \"In Progress\". A person puts the pointer on the link. A card shows \"ENG-12\", \"In Progress\" and \"The login fails\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/client-runtime/src/issueLinks.ts#L158",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/issue/IssueLinkPreview.tsx#L91"
+    ],
+    "proof": "scenario",
+    "feature": "SC-20",
+    "cites": []
+  }
+]
