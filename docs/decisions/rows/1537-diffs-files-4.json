@@ -283,7 +283,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The value of \"Diff layout\" is \"Split\". The file `settings.jsonc` changes by hand, and it does not parse. The tab \"Diff\" still shows two columns.",
+    "words": "The value of \"Diff layout\" is \"Split\", and the row of `src/a.ts` is open in the tab \"Diff\". The file `settings.jsonc` changes by hand, and it does not parse. The row still shows two columns.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-03",

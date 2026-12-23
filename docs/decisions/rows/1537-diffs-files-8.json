@@ -200,7 +200,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens `data.csv`, which has a header line, 3 rows and 2 columns. The panel shows a table with the header line at the top, and \"3 rows · 2 columns\" above it.",
+    "words": "A person opens `data.csv`, which has a header line, 3 rows, 2 columns and less than 1,024 bytes. The panel shows a table with the header line at the top, and \"3 rows · 2 columns · 1 KB\" above it.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2035",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L354"
@@ -214,7 +214,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens `data.tsv`, which has a header line, 3 rows and 2 columns. The panel shows a table with the header line at the top, and \"3 rows · 2 columns\" above it.",
+    "words": "A person opens `data.tsv`, which has a header line, 3 rows, 2 columns and less than 1,024 bytes. The panel shows a table with the header line at the top, and \"3 rows · 2 columns · 1 KB\" above it.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L2035",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L354"
@@ -241,7 +241,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens a CSV file with no text. The panel shows \"This file is empty.\"",
+    "words": "A person opens a CSV file with no text. The panel shows \"0 rows · 0 columns · 0 bytes\" and \"This file is empty.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/LargeTextViewer.tsx#L419"
     ],

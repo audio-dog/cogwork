@@ -1,0 +1,394 @@
+[
+  {
+    "id": "DI-01.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder of the Project \"shop\" is a Repository, and it holds the Repository `api`. The last turn of a thread changed only a file of `api`. A person opens the tab \"Diff\" of the thread for the first time. The source button shows \"Changes\", and the Repository picker shows \"shop\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4402", "MA-905"]
+  },
+  {
+    "id": "DI-01.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project folder of a thread is not a Repository, and it holds the Repositories `api` and `web`. The last turn changed only a file of `web`. A person opens the tab \"Diff\" of the thread for the first time. The source button shows \"Changes\", and the Repository picker shows \"web\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4402", "MA-905"]
+  },
+  {
+    "id": "DI-01.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread has the Repositories `api` and `web`. The tab \"Diff\" shows \"web\" with the source \"Changes\", and the last turn changed `api/b.ts` and `web/a.ts`. A person selects \"Latest turn\" in the source menu. The Repository picker still shows \"web\", and the tab has a row for `a.ts` and no row for `b.ts`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["AS-4402", "MA-905"]
+  },
+  {
+    "id": "DI-01.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The branch `main` got a commit that adds `later.txt` after the branch of a thread started from it. A person opens the tab \"Diff\" with the source \"Changes\". The tab has no row for `later.txt`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["GC-44"]
+  },
+  {
+    "id": "DI-01.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\". A person moves the keyboard focus to the source button. The button has the accessible name \"Diff scope: Changes\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1303"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the Repository `web` of a working folder with two Repositories. A person moves the keyboard focus to the Repository picker. The button has the accessible name \"Repository: web\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1497"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and its branch has a commit. A person opens \"Commits\" in the source menu of the tab \"Diff\". The link in the row of the commit has the accessible name \"Open commit\" with the first 7 characters of the SHA after it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1442"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The menu \"Commits\" of the tab \"Diff\" is open, and it has the commit \"Add search\". A person puts the pointer on the row of the commit. A tooltip shows the full subject \"Add search\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1423"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and the tab \"Diff\" shows a commit. A person puts the pointer on the SHA beside the source button. A tooltip shows the address of the page of the commit on GitHub.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1321"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Repository of a thread has no remote, and its branch has a commit. A person opens \"Commits\" in the source menu of the tab \"Diff\". The row of the commit shows its SHA as plain text, and not as a link.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1452"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and it holds the Repository `api`. A person selects \"api\" in the Repository picker of the tab \"Diff\" and opens \"Commits\" in the source menu. Each row shows its SHA as plain text, and not as a link.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L716"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opened the row of `src/a.ts` with the source \"Changes\" in the tab \"Diff\", and then selects \"Uncommitted\". The person selects \"Changes\" again. The row of `src/a.ts` is open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffPanelStore.ts#L263"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Each row of the tab \"Diff\" is open, and a person scrolls to the row of the last file. The person opens a different thread and goes back. The tab shows the row of the last file at the same place.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/useCodeViewScrollRestore.ts#L35"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread has three turns, the first turn changed only `src/a.ts`, and the tab \"Diff\" shows \"Turn 2\". A person clicks \"Edit from here\" under the second sent message, and then \"Revert and keep changes\". The source button shows \"Latest turn\", and the tab has only a row for `src/a.ts`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L483",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/diffPanelStore.ts#L194"
+    ],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": []
+  },
+  {
+    "id": "DI-01.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects a different font in the row \"Monospace font\" on the page Appearance of Settings. The person opens the row of a file in the tab \"Diff\". The lines of the file have that font.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-01",
+    "cites": ["SP-AP-180", "SP-AP-136"]
+  },
+  {
+    "id": "DI-02.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"1 of 3\". A person clicks \"Next\" beside the field. The field shows \"2 of 3\", and the diff scrolls to that match.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"2 of 3\". A person clicks \"Previous\" beside the field. The field shows \"1 of 3\", and the diff scrolls to that match.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" is open. A person clicks \"Close\" beside the field. The search field goes, and no match has a colour.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks a line of a diff and presses `Mod+F` for the first time. The search field of the tab \"Diff\" has the buttons \"Match Case\", \"Whole Word\" and \"Regexp\", and no button has the pressed state.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff has the words \"token\" and \"Token\", and the search field of the tab \"Diff\" shows \"1 of 2\" for \"token\". A person clicks \"Match Case\". The button has the pressed state, and the field shows \"1 of 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff has the words \"token\" and \"tokens\", and the search field of the tab \"Diff\" shows \"1 of 2\" for \"token\". A person clicks \"Whole Word\". The button has the pressed state, and the field shows \"1 of 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A diff has the word \"token\" three times, and the search field of the tab \"Diff\" shows \"No results\" for \"to.en\". A person clicks \"Regexp\". The button has the pressed state, and the field shows \"1 of 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"1 of 3\", and the focus is in the diff. A person presses `Mod+G`. The field shows \"2 of 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search field of the tab \"Diff\" shows \"2 of 3\", and the focus is in the diff. A person presses `Mod+Shift+G`. The field shows \"1 of 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the word \"token\" in a line of the diff and presses `Mod+F`. The search field of the tab \"Diff\" opens with the text \"token\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/diffs.md#L16"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is on the left edge of the file tree in the tab \"Diff\". A person presses the right arrow key. The tree is 16 px narrower.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L95"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The focus is on the left edge of the file tree in the tab \"Diff\". A person presses Home. The tree is 160 px wide.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L98"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is 540 px wide, and the focus is on the left edge of the file tree in the tab \"Diff\". A person presses End. The tree grows until the diff beside it is 256 px wide, and it does not grow more.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L11"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 1,600 px wide, the right panel is maximized, and the focus is on the left edge of the file tree in the tab \"Diff\". A person presses End. The tree is 560 px wide.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L10"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The tab \"Diff\" shows the source \"Changes\", and its file tree is open. A person moves the keyboard focus into the tree. The tree has the accessible name \"Changes files\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L2082"
+    ],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": []
+  },
+  {
+    "id": "DI-02.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person gives \"Chat: Find\" the key `Mod+Shift+F` on the page Keybindings of Settings, and then clicks a line of a diff. The person presses `Mod+F`. The search field of the tab \"Diff\" opens.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "DI-02",
+    "cites": ["AS-4503"]
+  }
+]

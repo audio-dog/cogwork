@@ -36,6 +36,34 @@
       {
         "row": "SP-CH-18",
         "reason": "It is the words of the setting \"Open subagents and side chats in\" on the page Chat, which TH-26 lists."
+      },
+      {
+        "row": "SP-AP-152",
+        "reason": "Not DI-03: the setting \"Word wrap\" is a row of the page Appearance, and DI-03 is the page \"Diffs & pull requests\". DI-01, DI-05 and DI-07a list it."
+      },
+      {
+        "row": "AS-4204",
+        "reason": "Not DI-07a and not DI-07b: it is the preview of a file that a person attaches, which CO-18 lists. AS-4404 decides the same for the file viewer."
+      },
+      {
+        "row": "AS-4506",
+        "reason": "Not DI-01: AS-4401 has the lower number and gives the notice of the turn diff in a shared folder. AS-4506 goes."
+      },
+      {
+        "row": "AS-4505",
+        "reason": "Not DI-07a: the button \"Open file in browser\" is a file action of DI-15, which lists it."
+      },
+      {
+        "row": "GC-45",
+        "reason": "Not DI-01: DI-08 lists it. The checkpoint replaces the File-diff feed, so the ticket of DI-08 removes the feed."
+      },
+      {
+        "row": "MA-907",
+        "reason": "Not DI-01: DI-08 lists it. The glossary entry \"File-diff feed\" changes with the removal of the feed."
+      },
+      {
+        "row": "SP-WT-93",
+        "reason": "Not DI-08: the removal of the checkpoints is an act of the cleanup, which GI-09 builds (GI-09.76). DI-08 makes the checkpoint and lists GC-34."
       }
     ],
     "toOthers": [
@@ -85,8 +113,7 @@
       { "row": "AS-4402", "feature": "DI-13" },
       { "row": "AS-4404", "feature": "DI-15" },
       { "row": "AS-4402", "feature": "DI-12" },
-      { "row": "SP-DI-15", "feature": "SA-08" },
-      { "row": "AS-307", "feature": "SH-13" }
+      { "row": "SP-DI-15", "feature": "SA-08" }
     ]
   }
 ]
