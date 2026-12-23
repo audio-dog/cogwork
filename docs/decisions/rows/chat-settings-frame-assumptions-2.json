@@ -1,0 +1,127 @@
+[
+  {
+    "id": "AS-3233",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-1117 says that Settings shows the failure of a watch, and no Scenario can cause it. A test of the module shows that the daemon gives the failure in the state of the file. The banner has the line \"{path} Cogwork cannot see a change of this file. Start Cogwork again after you change it by hand.\", and the controls of the level react. A line of a parse problem with no known line shows \"(line ?)\" (SP-FR-131). The other choice: a toast shows the failure one time.",
+    "reason": "MA-1117: with no message, a person edits the file and nothing changes.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3234",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-273 asks for a limit of the banner when a file has many problems. The list of the problems in the banner is at most 288 px high, and then it scrolls in the banner. The title and its count always show. The other choice: the banner shows five lines and a button \"Show all\".",
+    "reason": "The result list of the search has the same height (SP-FR-45). A list that scrolls needs no more words and no state.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3235",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-269 asks for a name of `keybindings.jsonc` in the banner and for the pages that show it. The name is \"Keybindings file\", and only the page Keybindings shows its problems (SP-KB-332). SP-KB-209 says that the page shows the default rules when the file does not parse, and MA-1141 says that the last good rules stay. The last good rules stay, on the page and for each key, and the page writes nothing to the file. The other choice: the default rules apply until the person repairs the file.",
+    "reason": "SET-24: a file that does not parse changes no value. MA-1141 says that the keybindings follow SET-24 also.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3236",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-268 lets the build choose the rule for a list with one item that is not valid, and AS-407 decides it for two lists. The rule is the same for each setting whose value is a list: one item that is not valid makes the full list a bad value, the next source applies, and the file keeps the list. For the Project actions, the expected value is \"a list of up to 50 actions\". The other choice: Cogwork ignores only the item.",
+    "reason": "SP-FR-268 gives this rule first, and SET-04 says that nothing merges inside a value. PF-18 has the limit of 50 actions.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3237",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-126 gives the row \"Settings file\" the description \"settings.jsonc\", and SP-GE-41 says that the build shows the real path. The description is the full path of the file, cut in the middle when it is too long. The accessible name of its button, the banner and each tooltip keep the short path \"settings.jsonc\". The rows of the page Projects keep their short paths. The other choice: the row shows the short path, and a tooltip shows the full one.",
+    "reason": "SP-GE-41 is a row of the table \"The build must also make\", which corrects the prototype.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3238",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-FR-275 asks for the dated notes in ADR 0062, and the section \"Search, reset, and the mark for the source\" of the ADR still says the opposite of SP-D1 and SP-D15. The build ticket of the Settings files adds one dated note to ADR 0062. It says that a row has no mark for the source and no view of the chain, with the text \"Project file\" as the one exception (SP-D19), and that the words are \"Reset to inherited value\". It also names the `.jsonc` files in the table of the files. The other choice: a new ADR.",
+    "reason": "The ADR already has dated notes for two changes.",
+    "sources": [],
+    "proof": "document",
+    "state": "open",
+    "cites": ["SP-FR-275"]
+  },
+  {
+    "id": "AS-3239",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "Some rows are about the table of Setting definitions and about the JSON Schema, and a person sees them only through other lines. Tests of the module show them. A definition has a key, a title, a description, a description or a status for one value, a name for the control, a kind of control with its rule, a default, the Scopes, a schema for the value, the mark \"file only\", and the mark \"the Tool cannot change it\" (SP-FR-183 to SP-FR-190, SP-FR-220, SP-FR-221). A switch for a thing that a person adds has the identity of the thing in its key (SP-FR-193). The daemon writes the JSON Schemas (SP-FR-210). The other choice: a Scenario for each row.",
+    "reason": "Each row names a part of a module. SET-01, SET-16 and MA-1120 have the same proof or a check of the structure.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open",
+    "cites": [
+      "SP-FR-183",
+      "SP-FR-184",
+      "SP-FR-185",
+      "SP-FR-186",
+      "SP-FR-187",
+      "SP-FR-188",
+      "SP-FR-189",
+      "SP-FR-190",
+      "SP-FR-193",
+      "SP-FR-210",
+      "SP-FR-220",
+      "SP-FR-221"
+    ]
+  },
+  {
+    "id": "AS-3250",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TO-11 says that the spec gives each Tool its exact input, and no row gives the input of `settings`. The input has `action`: `find`, `set` or `reset`. `find` has `text` and an optional `project`, and gives at most 20 Setting definitions, each with its key, title, description, expected value, value and source, and the Keybinding rules of the person that match. `set` has `key` and `value`, or `rule` (a Keybinding rule: `key`, `command`, `when`), and `reset` has `key` or `rule`. The two have an optional `project`, which writes the Settings file of that Project in the Data folder and never the Project file. A `project` with a rule, or with a setting that a Project cannot override, is a Tool failure. A value that is not valid gives the expected value, and a file that does not parse gives its path and its line. The other choice: one more Tool for the Keybinding rules.",
+    "reason": "SET-13 gives the three actions, SET-21 puts the Keybinding rules into this Tool, and SET-14 and PF-17 say who writes each file. The limit of 20 keeps a wide search small.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-3260",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TS-33 gives the diagnostic setting \"Save the messages of each Harness process\", and MA-1306 leaves its definition to this spec. The key is `harnesses.saveProcessMessages`, a switch that is off by default, for the machine only. It is the last row of the section \"Advanced\" on the page Harnesses. The description is \"Write the messages between Cogwork and each Harness to a file on this machine, to find the cause of a problem. The files have your prompts and the content of your files.\" The other choice: the setting is only in the file `settings.jsonc`, with no row.",
+    "reason": "The section has the two other settings of all Harnesses. TS-34: the file holds the prompts of the person, so the person sees what the switch does.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3261",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "TS-33 puts the file into the cache of the Data folder and names one command, and no row gives the folder, the command or a limit. Each Harness process that starts while the setting is on gets one file, `cache/harness-messages/<thread id>/<start time>.jsonl`. A process that already runs gets none. The file has no token of Cogwork: the writer replaces it. The command `pnpm --filter @cogwork/harness-testing record --from <file>` puts the fixed values of TS-18 into a copy and saves the copy as a Recording. A start of the daemon removes each file that is older than 30 days. The other choice: the person removes the files.",
+    "reason": "DF-03: data that is safe to delete is in `cache/`. DF-05 has the same 30 days for a backup. EP-04 says that a raw file holds the token. TS-36 puts the command that records into `harness-testing`.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  }
+]

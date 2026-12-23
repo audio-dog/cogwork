@@ -1,0 +1,401 @@
+[
+  {
+    "id": "ST-04.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \">\". The list has only the group \"Actions\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L640"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \">zzz\". The palette shows \"No matching actions.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteResults.tsx#L43"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and types \"zzz\". The palette shows \"No matching commands, projects, or threads.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPaletteResults.tsx#L45"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "25 threads have \"login\" in their titles. A person opens the palette and types \"login\". The group \"Threads\" has 20 rows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1652"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread \"Fix the login\" and five Projects with \"login\" in their names exist. A person opens the palette and types \"login\". The group \"Projects\" has 3 rows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/shared/src/paletteSearch.ts#L1655",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L738"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Projects exist. A person opens the palette and types \"new thread in docs\". The list has the row \"New thread in docs\", and a click on it opens the home screen with \"docs\" in the Project picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L791"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": ["AS-3201"]
+  },
+  {
+    "id": "ST-04.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has the open thread \"A\" and no other thread. A person opens the palette in a thread of a different Project, types \"docs\" and clicks the Project \"docs\". The main view shows the thread \"A\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L992"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project \"docs\" has no thread. A person opens the palette, types \"docs\" and clicks the Project \"docs\". The main view shows the home screen with \"docs\" in the Project picker.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1028"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The palette shows the Project \"docs\" as a result with the highlight. A person presses `Mod+Shift+P`. The palette stays open, and the row shows that \"docs\" is pinned.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L3037"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.71",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and looks at the row of the thread \"B\" of the Project \"docs\". The row has the title, the Project \"docs\", the branch, the icon of the Harness and the time of the last message.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadCommandSubtitle.tsx#L35",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.logic.ts#L520"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-04.72",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the palette and drags the row of the thread \"B\" to the composer. The palette closes, and the composer has a chip of the thread \"B\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.drag.ts#L11"
+    ],
+    "proof": "scenario",
+    "feature": "ST-04",
+    "cites": []
+  },
+  {
+    "id": "ST-05.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is on its row in the sidebar. A person presses F6. The keyboard focus is in the conversation.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in the conversation. A person presses F6. The cursor is in the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open with its details card, and the cursor is in the composer. A person presses F6. The keyboard focus is in the details card.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ThreadDetailsCard.tsx#L40"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open with the right panel and no details card, and the cursor is in the composer. A person presses F6. The keyboard focus is in the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/preview/PreviewPanelShell.tsx#L85"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open with the right panel and the terminal drawer, and the keyboard focus is in the right panel. A person presses F6. The keyboard focus is in the terminal.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1635"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open with the sidebar and the terminal drawer, and the keyboard focus is in the terminal. A person presses F6. The keyboard focus is in the sidebar.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L356"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sidebar is closed, a thread is open with no details card, no panel and no terminal, and the cursor is in the composer. A person presses F6. The keyboard focus is in the conversation.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86"]
+  },
+  {
+    "id": "ST-05.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the cursor is in the composer. A person presses `Shift+F6`. The keyboard focus is in the conversation.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-88"]
+  },
+  {
+    "id": "ST-05.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open with no details card, no panel and no terminal, and the keyboard focus is in the sidebar. A person presses `Shift+F6`. The cursor is in the composer.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L356"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-88"]
+  },
+  {
+    "id": "ST-05.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the keyboard focus is in the conversation. A person presses `Mod+F6`. The cursor is in the composer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-87", "SP-Q509"]
+  },
+  {
+    "id": "ST-05.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the cursor is in the composer. A person presses `Mod+Shift+F6`. The keyboard focus is in the conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-89", "SP-Q509"]
+  },
+  {
+    "id": "ST-05.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Other\" has two rows \"Focus Next Workspace Area\", with the key caps of F6 and of `Mod+F6`, and two rows \"Focus Previous Workspace Area\", with the key caps of `Shift+F6` and of `Mod+Shift+F6`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["KB-86", "KB-87", "KB-88", "KB-89", "SP-Q507", "SP-Q509", "SP-KB-224", "SET-11"]
+  },
+  {
+    "id": "ST-05.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the third row of the thread list. A person presses F6 and then `Shift+F6`. The keyboard focus is on the third row of the thread list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog that confirms the delete of a thread is open. A person presses F6. The keyboard focus stays in the dialog.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L312"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open, and the cursor is in the composer. A person opens the palette and clicks \"Focus Previous Workspace Area\". The palette closes, and the keyboard focus is in the conversation.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L557"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["SP-Q507"]
+  },
+  {
+    "id": "ST-05.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person presses F6 with the cursor in the composer, a thread open, and the sidebar closed. The conversation shows a focus ring. The person clicks in the conversation, and no focus ring shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L111"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open, and the keyboard focus is on the entry \"Threads\" of its sidebar. A person presses F6. The keyboard focus is in the main view of Settings.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L7",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/routes/_chat.settings.tsx#L146"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["AS-3204"]
+  },
+  {
+    "id": "ST-05.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Settings is open, and the keyboard focus is in the main view. A person presses F6. The keyboard focus is on the entry of the open page in the sidebar of Settings.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L356"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["AS-3204"]
+  },
+  {
+    "id": "ST-05.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Workflows are open, and the keyboard focus is in the list of the Workflows. A person presses F6 three times. The keyboard focus is in the editor, then in the conversation beside it, and then in the composer of that conversation.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": ["AS-3204"]
+  },
+  {
+    "id": "ST-05.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The right panel is closed, and the cursor is in the composer. A person clicks a file in a reply, and the right panel opens. The keyboard focus is in the right panel.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/workspaceFocus.ts#L512"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  }
+]

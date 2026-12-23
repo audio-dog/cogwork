@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ST-05.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the first row of the thread list, and a different thread is open. A person presses Arrow Down. The focus is on the second row, and the open thread stays.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L14"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the second row of the thread list. A person presses Arrow Up. The focus is on the first row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L115"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the last row of the thread list. A person presses Arrow Down. The focus stays on the last row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L112"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the thread list. A person presses End. The focus is on the last row, and the row is in view.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L121"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the last row of the thread list. A person presses Home. The focus is on the first row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L118"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the thread list. A person presses Enter. The main view shows the thread of the row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L15"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the header of the open shelf \"Working\". A person presses Arrow Left. The shelf closes, and the focus stays on the header.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L132"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the header of the closed shelf \"Working\", which has one thread. A person presses Arrow Right two times. The shelf opens, and then the focus is on the row of the thread.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L125"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the open shelf \"Working\". A person presses Arrow Left. The focus is on the header of the shelf.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L133"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the thread list. A person presses `Shift+F10`. The menu of the thread opens at the row. The person presses Escape, and the menu closes with the focus on the row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L18",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L147"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on a row of the thread list. A person presses Tab. The focus is on the first action of the row.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/docs/user/keyboard-focus.md#L13"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-05.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The keyboard focus is on the second of three rows of the thread list. A person archives the thread of that row with the menu. The focus is on a row that is left, and not on the page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/sidebarTree.ts#L45"
+    ],
+    "proof": "scenario",
+    "feature": "ST-05",
+    "cites": []
+  },
+  {
+    "id": "ST-31.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\", and the page General of Settings is open. The agent calls the Tool `settings` to set `display.timestampFormat` to \"24-hour\". The select \"Time format\" shows \"24-hour\", and the row shows its reset button.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-settings-and-usage.md"
+    ],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-13", "SET-21", "SP-FR-263", "AS-3250", "FS-R2"]
+  },
+  {
+    "id": "ST-31.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The time format is \"24-hour\", and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to reset `display.timestampFormat`. The select \"Time format\" on the page General shows \"System default\", and the row shows no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-13", "SP-FR-263", "AS-3250"]
+  },
+  {
+    "id": "ST-31.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No person changed the time format. The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`, the title \"Time format\", the value \"locale\" and the source \"default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-13", "AS-3250"]
+  },
+  {
+    "id": "ST-31.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Project file of \"docs\" sets the workspace to \"worktree\", and the thread is in \"docs\". The agent calls the Tool `settings` with the action `find`, the text \"workspace\" and the Project \"docs\". The Tool result has the value \"worktree\" and the source \"projectFile\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-13", "SET-20", "AS-3250"]
+  },
+  {
+    "id": "ST-31.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\", and the page Threads of Settings shows the Project \"docs\". The agent calls the Tool `settings` to set `threads.workspace` to \"worktree\" for \"docs\". The row \"Workspace\" shows \"New worktree\" and its reset button, and the workspace of the machine does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-21", "SP-FR-263", "AS-3250"]
+  },
+  {
+    "id": "ST-31.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to set `display.timestampFormat` for the Project \"docs\". The Tool call gives a failure, and the Settings file of \"docs\" does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-21", "AS-3250", "TO-40"]
+  },
+  {
+    "id": "ST-31.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Supervised\". The agent calls the Tool `settings` to set `display.timestampFormat` to \"24-hour\". The Tool call gives a failure, and the file `settings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["AM-02", "SET-21", "TO-40"]
+  },
+  {
+    "id": "ST-31.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Auto-accept edits\". The agent calls the Tool `settings` to reset `display.timestampFormat`. The Tool call gives a failure, and the file `settings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["AM-02", "SET-21", "TO-40"]
+  },
+  {
+    "id": "ST-31.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\" and is in plan mode. The agent calls the Tool `settings` to set `display.timestampFormat` to \"24-hour\". The Tool call gives a failure, and the file `settings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["AM-02", "SET-21", "TO-40"]
+  },
+  {
+    "id": "ST-31.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Supervised\". The agent calls the Tool `settings` with the action `find` and the text \"time format\". The Tool result has the key `display.timestampFormat`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-21", "AM-02"]
+  },
+  {
+    "id": "ST-31.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to set `threads.permissions` to \"supervised\". The Tool call gives a failure, and the row \"Permissions\" on the page Threads shows the same mode as before.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-21", "AM-03", "SP-TH-82", "SP-FR-220"]
+  },
+  {
+    "id": "ST-31.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Threads of Settings. The row \"Permissions\" has the title, the description and the select, and no text about an agent.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-TH-82", "SP-Q206"]
+  },
+  {
+    "id": "ST-31.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to set `display.timestampFormat` to \"military\". The Tool result has the expected values \"locale\", \"12-hour\" and \"24-hour\", and the file `settings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SET-13", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-31.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `settings.jsonc` does not parse at line 3, and the thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to set `display.timestampFormat` to \"24-hour\". The Tool result has the path of the file and line 3, and the text of the file does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-40", "MA-1140", "AS-3250"]
+  },
+  {
+    "id": "ST-31.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\", and the page Keybindings is open. The agent calls the Tool `settings` to add the rule with the key `Mod+Shift+Y` for `sidebar.toggle`. The page shows a row \"Sidebar: Toggle\" with the key caps of `Mod+Shift+Y`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SET-21", "SP-KB-222", "SP-FR-263", "AS-3250"]
+  },
+  {
+    "id": "ST-31.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person has the rule with the key `Mod+Shift+Y` for `sidebar.toggle`. The agent calls the Tool `settings` with the action `find` and the text \"sidebar\". The Tool result has that rule.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["TO-11", "SP-KB-222", "AS-3250"]
+  },
+  {
+    "id": "ST-31.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Full access\". The agent calls the Tool `settings` to add a Keybinding rule for the Project \"docs\". The Tool call gives a failure, and the Settings file of \"docs\" does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-KB-338", "TO-40", "AS-3250"]
+  },
+  {
+    "id": "ST-31.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The thread has the Permission mode \"Supervised\". The agent calls the Tool `settings` to add a Keybinding rule. The Tool call gives a failure, and the file `keybindings.jsonc` does not change.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-KB-222", "AM-02"]
+  },
+  {
+    "id": "ST-31.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The page General is open. The agent changes the time format to \"24-hour\" in the file `settings.jsonc` with its own file tool. The select \"Time format\" shows \"24-hour\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-FR-263", "SET-13"]
+  },
+  {
+    "id": "ST-31.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"ts\" in the field \"Branch prefix\" on the page Worktrees and does not leave it. The agent of a thread with \"Full access\" calls the Tool `settings` to set the branch prefix to \"dev\". The field shows \"dev\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-31",
+    "cites": ["SP-FR-263", "AS-3224"]
+  }
+]
