@@ -1,0 +1,27 @@
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_d83d73db90b25b 234-242
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_d83d73db90b25b 215-225,228-234,258
+packages/decisions/src/row.ts
+  s_c8d82926218d7d::t_d83d73db90b25b 43-47
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_d83d73db90b25b 105-106
+packages/decisions/src/report-fixtures.ts
+  s_c8d82926218d7d::t_ff688b02208b7a 117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "22f6bc77fd3d7487f03f88f0a75ca2940f882847",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
