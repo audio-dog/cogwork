@@ -71,6 +71,13 @@ export const RowFile = Schema.fromJsonString(Schema.Array(Row));
 
 export const proofKindOf = (row: Row) => (Predicate.isString(row.proof) ? row.proof : "none");
 
+const isWordsOrLayout = (row: Row) =>
+  row.kind === "prototype-item" && row.aspect !== "behaviour" && row.aspect !== "state";
+
+export const isReplaced = (row: Row) => row.words.startsWith("Replaced by ");
+
+export const needsPicture = (row: Row) => isWordsOrLayout(row) && !isReplaced(row);
+
 export const harnesses = ["claude-code", "codex", "cursor"] as const;
 
 export const Result = Schema.Union([
