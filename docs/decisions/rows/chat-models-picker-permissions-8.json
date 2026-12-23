@@ -125,7 +125,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine Settings file has \"Haiku 5\" with the effort `max` for the row \"Model\". A person starts a new thread. The fake Harness gets the turn with the effort `medium`.",
+    "words": "\"Haiku 5\" has only the levels \"Low\", \"Medium\" and \"High\" with \"Medium\" as its default, and the machine Settings file has \"Haiku 5\" with the effort `max` for the row \"Model\". A person opens the home screen and sends a message. The fake Harness gets the turn with the effort `medium`.",
     "sources": [],
     "proof": "scenario",
     "feature": "MO-07",
@@ -230,7 +230,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-08",
-    "cites": ["SP-MP-62", "LO-32"]
+    "cites": ["SP-MP-62", "LO-32", "AS-3901"]
   },
   {
     "id": "MO-08.3",

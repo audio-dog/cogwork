@@ -1,0 +1,242 @@
+[
+  {
+    "id": "MO-08.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Claude\" with no options is open. A person looks at the end of the part \"Options shown in the composer\". It has the buttons \"Reasoning\", \"Fast Mode\", \"Thinking\" and \"Custom option\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L50",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L368"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Cursor\" with no options is open. A person looks at the end of the part \"Options shown in the composer\". It has the buttons \"Reasoning\", \"Fast Mode\", \"Thinking\" and \"Custom option\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L50",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L368"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Codex\" with no options is open. A person clicks \"Reasoning\". A row \"Option 1\" shows with the id \"reasoningEffort\", the label \"Reasoning\", and the choices \"Low\", \"Medium\", \"High\" and \"Extra High\" with \"Medium\" as the default.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L50"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Codex\" with no options is open. A person clicks \"Reasoning\". The part has no button \"Reasoning\" below the options, and it still has the button \"Speed\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L368"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Codex\" has the row \"Option 1\" with \"Custom…\" in the select \"Option id\". A person clicks the select. The menu has \"reasoningEffort\" with \"Reasoning\", \"serviceTier\" with \"Speed\", and \"Custom…\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L215"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261", "SP-HA-319"]
+  },
+  {
+    "id": "MO-08.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model of \"Codex\" has the row \"Option 1\" with \"Custom…\" in the select \"Option id\". A person selects \"serviceTier\". The field \"Option label\" has \"Speed\", and the row has the choices \"Standard\" and \"Fast\" with \"Standard\" as the default.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L106"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with the type \"Choices\" and one choice. A person selects \"Toggle\" in the select \"Option type\". The row has no choice and no button \"Add choice\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L266",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L280"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with the id \"speed\" and a complete choice, and the row \"Option 2\" with the same id. A person clicks \"Save\". The editor stays open, and \"Option 2: id \"speed\" is used twice.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L237"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with an id and no label. A person clicks \"Save\". The editor stays open, and \"Option 1 needs a label.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L239"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with an id, a label, the type \"Choices\" and no choice. A person clicks \"Save\". The editor stays open, and \"Option 1 needs at least one choice.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L242"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with an id, a label and a choice with no value. A person clicks \"Save\". The editor stays open, and \"Option 1 has a choice without a value.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L246"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of a custom model has the row \"Option 1\" with an id, a label and two choices with the value \"low\". A person clicks \"Save\". The editor stays open, and \"Option 1: choice \"low\" is used twice.\" shows.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/customModelEditor.logic.ts#L248"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom model \"gpt-5.6-lab\" of \"Codex\" has the option \"Reasoning\" with the choices \"Low\" and \"High\". A person selects \"gpt-5.6-lab\" and then \"High\" in the model picker of the composer and sends a message. The fake Codex gets the turn with the model \"gpt-5.6-lab\" and the effort `high`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/CustomModelEditor.tsx#L106"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-261"]
+  },
+  {
+    "id": "MO-08.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom model \"gpt-5.6-lab\" of \"Codex\" has no options, and the first built-in model of Codex has the levels \"Low\", \"Medium\", \"High\" and \"Extra High\". A person selects \"gpt-5.6-lab\" in the model picker of the composer. The column \"Effort\" has the lines \"Low\", \"Medium\", \"High\" and \"Extra High\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/provider/CodexProvider.ts#L475"
+    ],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-319", "AS-3914"]
+  },
+  {
+    "id": "MO-08.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom model \"claude-lab\" of the account \"Claude\" has the option \"Fast Mode\" and no option for the reasoning. A person looks at its row in the section \"Models\" of the account \"Claude\" on the page Harnesses of Settings. The row has no text \"Fast mode\" and no text \"No reasoning\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-162"]
+  },
+  {
+    "id": "MO-08.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The form of \"Add custom model\" is open with the text \"gpt-5\" in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. A person selects \"Claude\" in the list of accounts and then \"Codex\" again. No form shows, and the button \"Add custom model\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-52"]
+  },
+  {
+    "id": "MO-08.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor of the custom model \"gpt-5.6-lab\" is open in the section \"Models\" of the account \"Codex\" on the page Harnesses of Settings. A person selects \"Claude\" in the list of accounts and then \"Codex\" again. The row \"gpt-5.6-lab\" shows with no editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-52"]
+  },
+  {
+    "id": "MO-08.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The account \"Codex · Work\" has the custom model \"gpt-5.6-lab\". A person deletes the account. The machine Settings file has no key `harnesses.accounts.codex-work.models.custom`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["AS-4008", "AS-3913"]
+  },
+  {
+    "id": "MO-08.70",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine has the accounts \"Codex\" and \"Codex · Work\", and only \"Codex\" has the custom model \"gpt-5.6-lab\". A person opens the model picker of the composer and clicks the rail button \"Codex · Work\". The list has no row \"gpt-5.6-lab\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "MO-08",
+    "cites": ["SP-HA-320", "AS-3901"]
+  }
+]

@@ -15,8 +15,8 @@
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "SP-MP-32 asks what the model picker shows for a model whose Harness is turned off, is not ready or is not installed, and the rail of the prototype has no such state (SP-MP-57). An account that is off has no rail button, and the search does not find its models. An account that is on, and that is not installed or is signed out, has a rail button. Its tab lists no model, and it shows the status text of the account and the button \"Open provider setup\", which opens the page Harnesses with that account selected. The other choice: each model of the account stays in the list, disabled, with the cause in a tooltip.",
-    "reason": "SP-HA-324 says that the models of an account that is off are not selectable. t3code has these states, and SP-MP-57 is marked as shown only.",
+    "words": "SP-MP-32 asks what the model picker shows for a model whose Harness is turned off, is not ready or is not installed, and the rail of the prototype has no such state (SP-MP-57). An account that is off has no rail button, and the search does not find its models. An account that is on, and that is not installed or is signed out, has a rail button. Its tab lists no model. It shows the status of the account in the words of the page Harnesses (\"Not installed · CLI not detected on PATH.\", \"Signed out\") and the button \"Open provider setup\", which opens the page Harnesses with that account selected. A thread that selects a model of an account that is off keeps this model: the model button of the composer shows the icon of the Harness and the name of the model, and its picker opens on the tab \"Favorites\" (SP-MP-8). The other choice: each model of the account stays in the list, disabled, with the cause in a tooltip.",
+    "reason": "SP-HA-324 says that the models of an account that is off are not selectable. The words of the status are those of SP-HA-27 and SP-HA-28. t3code has these states, and its model button keeps the model of a provider that is off. SP-MP-57 is marked as shown only.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -95,6 +95,61 @@
     "system": "chat",
     "words": "HA-14 and SP-HA-245 put the end date of a sign-in with \"Sign in again\" into the model picker, and no row gives the place there. From 7 days before the end, the tab of the account shows the text \"Sign-in expires on {day} {month}\" and the button \"Sign in again\" below the list. The button opens the page Harnesses of Settings with that account selected (SP-HA-246), where the person signs in. The model trigger shows nothing. The other choice: a warning mark on the rail button of the account, with the text in its tooltip.",
     "reason": "The words are those of SP-HA-31. t3code shows each notice of a provider below the list of its tab.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3910",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "MA-Q15 says that the picker or the documentation tells the person that Cursor does not ask for an edit in the working folder, and it gives no place and no words. In a thread on Cursor, the Permissions popover shows below the choices, after the description of \"Supervised\", the text \"Cursor does not ask before an edit in the working folder.\" No other mode and no other Harness has the text, and the select \"Permissions\" of Settings does not have it. When the build finds an option of the Cursor SDK with which Cursor asks for such an edit, the text goes. The other choice: only the documentation says it.",
+    "reason": "MA-Q15 names the picker first, and the text \"Ask before commands and file changes.\" is not true on Cursor without it. HI-01 part 3 says that the composer shows the behaviour before the send.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3911",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "HI-01 part 1 says that Cogwork does not show a control for a thing that the Harness never has, and SP-MP-50 gives the effort column of the composer the empty text \"No effort levels\". For a model with no effort levels and no other option in the column, the column stays in the model picker, with the header \"Effort\", the name of the model, and \"No effort levels\". The model button shows no effort. The other choice: the column does not show for such a model, and the picker is narrower.",
+    "reason": "The prototype of the composer shows the text for \"Composer 2.5\" of Cursor. The column is a place for the options of each model, and the text is not a control. t3code does the same, so the picker keeps its size when the model changes.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3912",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-MP-9 says that a click on a model row closes the popover, and SP-MP-40 gives Settings and the composer one component. In the prototype of the composer, the picker stays open after a click on a model. In the composer, the picker stays open after the selection of a model, by a click, by Enter or by a number key, and the search text stays. The person can then select the effort. Escape, a click outside, a click on the model button and the App command \"Model Picker: Toggle\" close it. In Settings, a selection closes the picker, as SP-MP-9 says. The other choice: a selection of a model closes the picker in the composer also.",
+    "reason": "SP-MP-9 is a row of the pages of Settings. The composer picker has the effort column and the footer (SP-MP-50), which a person uses after the model. t3code has the same difference between its two pickers.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3913",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-300 makes the custom models of a Harness account a setting with the id of the account in the key, and it gives a key only for the hidden models. The key is `harnesses.accounts.<id>.models.custom`, for the machine only. Its value is a list. An item is a slug as a text, or an object with `slug` and two optional fields: `name`, and `capabilities` with the options in the form of t3code. An item with no name has its slug as its name. The other choice: one key for each custom model.",
+    "reason": "The key has the form of the example of SP-HA-300, `harnesses.accounts.<id>.models.hidden`. The form of the value is that of `customModels` of t3code (CD-07).",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
+  },
+  {
+    "id": "AS-3914",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "SP-HA-319 says that the empty text of the options of a custom model needs a Cogwork word in place of \"provider\", and it does not give the word. The text is \"No custom options. The composer uses the default options of the Harness.\" The other choice: \"the default options of the account\".",
+    "reason": "The default options come from the Harness and not from one sign-in. AS-3603 uses the same word for the texts about an update.",
     "sources": [],
     "proof": "scenario",
     "state": "open"

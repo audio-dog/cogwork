@@ -32,7 +32,7 @@
     ],
     "proof": "scenario",
     "feature": "MO-05",
-    "cites": ["SP-15", "HI-01", "LP-126", "LP-285"]
+    "cites": ["SP-15", "HI-01", "LP-126", "LP-285", "AS-4005"]
   },
   {
     "id": "MO-05.22",
@@ -50,13 +50,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Claude settings of the Project turn the bypass of permissions off, and a thread of the Project on Claude Code has the mode \"Full access\". A person sends a message. The timeline shows \"Cogwork could not confirm Claude bypass permissions here, so Full access is running with approval checks.\"",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts#L15790"
-    ],
+    "words": "The Claude settings of the Project turn the bypass of permissions off, and a thread of the Project on Claude Code has the mode \"Full access\". A person sends a message. The timeline shows \"Running with approval checks: this project's Claude settings turn Full access off. Switch this thread to Supervised or Auto-accept edits, or change the setting.\"",
+    "sources": [],
     "proof": "scenario",
     "feature": "MO-05",
-    "cites": ["SP-15"]
+    "cites": ["SP-15", "AS-4003"]
   },
   {
     "id": "MO-05.24",
@@ -78,7 +76,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-05",
-    "cites": ["LP-126", "LP-285"]
+    "cites": ["LP-126", "LP-285", "SP-TH-83"]
   },
   {
     "id": "MO-05.26",
@@ -113,7 +111,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-05",
-    "cites": ["MA-Q13", "PO-22"]
+    "cites": ["MA-Q13", "PO-22", "AS-4004"]
   },
   {
     "id": "MO-05.29",

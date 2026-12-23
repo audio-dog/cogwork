@@ -29,6 +29,50 @@
       {
         "row": "SP-A3",
         "reason": "The row is about the terminal of the person, and TE-01, TE-08 and TL-4 list it."
+      },
+      {
+        "row": "AS-4201",
+        "reason": "Not MO-01: the row is about a pick in the `/` menu of the composer, and CO-10 lists it and has the line for `/model`."
+      },
+      {
+        "row": "PH-60",
+        "reason": "Not MO-01: the row is about the row \"Context handoff pending\" of a Harness change, and MO-02 lists it."
+      },
+      {
+        "row": "WE-61",
+        "reason": "Not MO-01 and not MO-03: the row is about the composer of a Workflow, and AU-05 lists it. LP-284 and SP-MP-50 give the same parts of the picker to the two features."
+      },
+      {
+        "row": "WE-63",
+        "reason": "Not MO-05: the row is about the Permission chip of the composer of a Workflow, and AU-05 lists it."
+      },
+      {
+        "row": "WE-64",
+        "reason": "Not MO-05: the row is about the toggle in the composer of a Workflow, and AU-05 lists it. LP-285 gives the rule to MO-05."
+      },
+      {
+        "row": "AS-6504",
+        "reason": "Not MO-05: the row gives the annotations of each Cogwork Tool, and MS-04 lists it. EN-17 gives MO-05 what Codex does with them."
+      },
+      {
+        "row": "SP-Q207",
+        "reason": "Not MO-03: the row is about the effort as a setting of Settings, and MO-07 lists it."
+      },
+      {
+        "row": "SP-MP-47",
+        "reason": "Not MO-03: the row is about the effort menu of Settings, and MO-07 lists it. The composer has a column and no menu."
+      },
+      {
+        "row": "SP-MP-52",
+        "reason": "Not MO-07: the row is about the key that a selection of a model writes, and MO-01 lists it."
+      },
+      {
+        "row": "AS-6401",
+        "reason": "Not MO-02: AS-3905 makes the same decision with a lower number, and MO-02 lists that row."
+      },
+      {
+        "row": "MA-1027",
+        "reason": "Not MO-08: the row is about the context window of three built-in models, and MO-10 lists it. PH-34 gives MO-08 the window of a model with no value."
       }
     ],
     "toOthers": [

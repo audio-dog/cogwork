@@ -30,7 +30,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-03",
-    "cites": ["SP-MP-50", "HI-01"]
+    "cites": ["SP-MP-50", "AS-3911"]
   },
   {
     "id": "MO-03.8",
@@ -74,7 +74,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MO-03",
-    "cites": ["AS-3903"]
+    "cites": ["AS-3903", "AS-212"]
   },
   {
     "id": "MO-03.12",
@@ -239,13 +239,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An open thread uses a model with no speed option. A person opens the model picker of the composer. The footer has only the button \"Permissions: Full access\".",
+    "words": "An open thread uses a model with no speed option and no option \"Ultracode\". A person opens the model picker of the composer. The footer has only the button \"Permissions: Full access\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L629"
     ],
     "proof": "scenario",
     "feature": "MO-04",
-    "cites": []
+    "cites": ["HI-01"]
   },
   {
     "id": "MO-04.8",
@@ -278,7 +278,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An open thread uses a model of Codex that has the option \"Cyber Access\" with \"Standard\" and \"Daybreak\". A person opens the model picker of the composer. A row below the effort levels shows \"Cyber Access\" and, below it, \"Standard\".",
+    "words": "An open thread uses a model of Codex that has the option \"Cyber Access\" with \"Standard\" and \"Daybreak Blue\". A person opens the model picker of the composer. A row below the effort levels shows \"Cyber Access\" and, below it, \"Standard\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/ComposerModelEffort.tsx#L396"
     ],
