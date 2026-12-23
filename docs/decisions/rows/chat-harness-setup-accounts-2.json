@@ -1,0 +1,385 @@
+[
+  {
+    "id": "PS-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ends in 5 days, on 22 December, and a person selects the account. The row \"Status\" of the editor shows \"Sign-in expires on 22 Dec\" and the button \"Sign in again\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-70", "SP-HA-71", "SP-Q406"]
+  },
+  {
+    "id": "PS-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude\" ends in 8 days. The list and the row \"Status\" show no text that starts with \"Sign-in expires on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-243"]
+  },
+  {
+    "id": "PS-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude\" ends in 8 days, and the clock moves 1 day forward. The row \"Claude\" in the list shows the date after \"Sign-in expires on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-243"]
+  },
+  {
+    "id": "PS-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ends in 5 days, and the account is off. Its row in the list has no text \"Sign-in expires on\", and the row \"Status\" of its editor has it.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-31", "SP-HA-70"]
+  },
+  {
+    "id": "PS-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ends in 5 days, and the clock moves 6 days forward. Its row in the list shows \"Signed out\" with a yellow dot and no text \"Sign-in expires on\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-244", "HA-14"]
+  },
+  {
+    "id": "PS-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The sign-in of \"Claude · Work\" ended at its date, and a person selects the account. The row \"Status\" has no button \"Sign in again\", and the button of the row \"Account\" is \"Sign in\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-244"]
+  },
+  {
+    "id": "PS-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Cursor\" has a saved API key and also a browser sign-in that ends in 5 days. The list and the row \"Status\" show \"Authenticated · API key\", no text \"Sign-in expires on\" and no button \"Sign in again\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-329", "SP-HA-29"]
+  },
+  {
+    "id": "PS-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A Workflow that is on selects \"Claude · Work\", and the sign-in of the account ends in 7 days. The system gets one notification with the text \"The sign-in of Claude · Work expires on 22 Dec.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-245", "AS-3518"]
+  },
+  {
+    "id": "PS-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The system got the notification about the sign-in of \"Claude · Work\" 7 days before its end, and the clock moves 1 day forward. The system gets no second notification.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-245", "AS-3518"]
+  },
+  {
+    "id": "PS-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "No Workflow selects \"Claude · Work\", and the sign-in of the account ends in 7 days. The system gets no notification for the account.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["HA-14", "SP-HA-245"]
+  },
+  {
+    "id": "PS-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is on and signed in with \"Usage access\" on, and it has no usage left until 14:05 today. Its row in the list shows \"No usage left until 14:05\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-32", "SP-HA-76", "SP-HA-290"]
+  },
+  {
+    "id": "PS-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" has no usage left for one model family until Monday at 09:00, and usage for its other models. Its row in the list shows one line with the name of that model family and \"No usage left until Mon 09:00\", and no line for the other models.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-32", "SP-HA-76", "SP-HA-249"]
+  },
+  {
+    "id": "PS-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is on and has usage left. Its row in the list shows no usage line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-32"]
+  },
+  {
+    "id": "PS-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has no usage left until 14:05, and a person turns the account off. Its row in the list shows no usage line, and the row \"Usage\" of its editor shows \"No usage left until 14:05\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-32", "SP-HA-73"]
+  },
+  {
+    "id": "PS-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Codex\", which has usage left and \"Usage access\" on. The row \"Usage\" of the editor shows \"Has usage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-73", "SP-HA-72", "SP-Q407", "SP-HA-247"]
+  },
+  {
+    "id": "PS-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Claude\", which has no usage left for one model family until Monday at 09:00, and usage for its other models. The row \"Usage\" shows one line for that model family with \"No usage left until Mon 09:00\", and the line \"Other models: Has usage\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-74", "SP-Q407", "SP-HA-249"]
+  },
+  {
+    "id": "PS-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Usage access\" of \"Codex\" is off, and a person selects the account. The row \"Usage\" shows \"Not known\", and the row in the list shows no usage line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-75", "SP-HA-32", "SP-Q408"]
+  },
+  {
+    "id": "PS-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is signed out with \"Usage access\" on, and a person selects the account. The row \"Usage\" shows \"Not known\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-75"]
+  },
+  {
+    "id": "PS-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The read of the limits of \"Codex\" fails, and a person selects the account. The row \"Usage\" shows \"Not known\", and the row in the list still shows \"Authenticated\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-75", "SP-HA-247"]
+  },
+  {
+    "id": "PS-01.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A limit of \"Codex\" is at 100 % with no reset time. The row \"Usage\" of its editor shows \"Not known\", and its row in the list shows no usage line.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-73", "SP-HA-32"]
+  },
+  {
+    "id": "PS-01.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" shows \"No usage left until 14:05\", and the clock moves to 14:06. The usage line goes from its row in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-248"]
+  },
+  {
+    "id": "PS-01.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" shows \"No usage left until 14:05\", and a check at 13:00 reads that it has usage. The usage line goes from its row in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-248"]
+  },
+  {
+    "id": "PS-01.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" shows \"No usage left until 14:05\", and at 13:00 a turn of the account completes. The usage line goes from its row in the list.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-248"]
+  },
+  {
+    "id": "PS-01.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is so narrow that the editor is below the list, and a person clicks \"Cursor\" in the list. The page scrolls, and the heading \"Cursor\" of the editor is in view.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["AS-3509", "SP-HA-270"]
+  },
+  {
+    "id": "PS-01.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Harnesses. The section \"Advanced\" has no row \"Health check interval\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-01",
+    "cites": ["SP-HA-295"]
+  },
+  {
+    "id": "PS-02.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person starts the app. The Welcome page shows the title \"Set up your agents. Install, sign in, paste a code.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/FirstRunGate.tsx#L168",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L410"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder is new, and a person starts the app. The section \"Agents\" of the Welcome page has one row each for \"Claude\", \"Codex\" and \"Cursor\", in this order, and no row \"Add more agents\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L764",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/welcomePage.logic.ts#L48"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": ["AS-3501", "CA-03"]
+  },
+  {
+    "id": "PS-02.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The Data folder has one Project, and no person finished the Welcome page. A person starts the app. The home screen shows, and not the Welcome page.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/onboarding/firstRun.logic.ts#L143"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The program of Codex is not on the PATH. The row \"Codex\" on the Welcome page shows \"Not set up\" and the button \"Set up\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L599",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L616"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude\" is installed and signed in with the plan \"Claude Max\". Its row on the Welcome page shows \"Ready\", \"Claude Max\" and no button.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L129",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomeAgentSetup.tsx#L585"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "One of the three Harnesses is ready. The title of the Welcome page is \"You're set. 1 agent ready.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L397"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two of the three Harnesses are ready. The title of the Welcome page is \"You're set. 2 agents ready.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L402"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  },
+  {
+    "id": "PS-02.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two Harnesses are not ready. The Welcome page shows the button \"Set up all\" at the right of its title.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/onboarding/WelcomePage.tsx#L758"
+    ],
+    "proof": "scenario",
+    "feature": "PS-02",
+    "cites": []
+  }
+]

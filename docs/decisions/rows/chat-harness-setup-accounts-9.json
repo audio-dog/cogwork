@@ -1,0 +1,395 @@
+[
+  {
+    "id": "PS-05.77",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The default model of the machine is a model of \"Claude · Work\", and a person removes the account. The row \"Model\" on the page Threads of Settings shows that the account does not exist.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-254"]
+  },
+  {
+    "id": "PS-05.78",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Full access calls the Tool \"harness-accounts\" to add an account of Claude Code with the label \"Work\". The open page Harnesses shows the row \"Claude · Work\" with \"Signed out\", with no act of the person.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-255", "SP-HA-326", "AS-3519"]
+  },
+  {
+    "id": "PS-05.79",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent added \"Claude · Work\" with the Tool \"harness-accounts\", and a person clicks \"Sign in\" in its row \"Account\". The row shows \"Finish signing in in your browser.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-326"]
+  },
+  {
+    "id": "PS-05.80",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The editor shows \"Claude · Work\", and an agent removes the account with the Tool \"harness-accounts\". The row goes from the list, and the editor shows \"This account is no longer available.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-256", "SP-HA-255", "AS-3510"]
+  },
+  {
+    "id": "PS-05.81",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread in Auto calls the Tool \"harness-accounts\" to add an account. The Tool gives a failure, and the list has no new row.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3519"]
+  },
+  {
+    "id": "PS-05.82",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person adds \"Claude · Work\" and starts a turn on it. The folder \"harness-accounts/claude-work\" of the Data folder has a link to each shared entry of the first folder, for example \"settings.json\", and no link for \".claude.json\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["SP-HA-268"]
+  },
+  {
+    "id": "PS-05.83",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The folder of the first Claude account and the folder of \"Claude · Work\" each have a file \"notes.txt\", and a thread on \"Claude · Work\" starts a turn. No turn starts, and the row \"Claude · Work\" shows \"Unavailable\" and \"notes.txt is in the folder of this account and in the folder of the first account. Remove one of the two.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-05",
+    "cites": ["AS-3516"]
+  },
+  {
+    "id": "PS-06.1",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Claude\". The editor has the sections \"Setup\", \"Runtime\", \"Environment\" and \"Models\", and the section \"Runtime\" has \"Binary path\", \"CLAUDE_CONFIG_DIR path\" and \"Launch arguments\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-120", "SP-HA-123", "SP-HA-125", "SP-HA-131", "SP-HA-132"]
+  },
+  {
+    "id": "PS-06.2",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"/opt/claude/bin/claude\" into \"Binary path\" of \"Claude\" and leaves the field. The next turn on \"Claude\" starts that program.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-121"]
+  },
+  {
+    "id": "PS-06.3",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"--verbose\" into \"Launch arguments\" of \"Codex\" and leaves the field. The next process of Codex gets the argument \"--verbose\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-121"]
+  },
+  {
+    "id": "PS-06.4",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"  --verbose  \" into \"Launch arguments\" of \"Codex\" and presses Enter. The field loses the focus and shows \"--verbose\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-121"]
+  },
+  {
+    "id": "PS-06.5",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"CLAUDE_FLAG\" and \"1\" into a new plain variable of \"Claude\". The next process of Claude Code gets the environment variable \"CLAUDE_FLAG\" with \"1\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-agent-control.md"
+    ],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-138"]
+  },
+  {
+    "id": "PS-06.6",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes \"Binary path\", \"Launch arguments\" and \"Display name\" of \"Codex\", and starts the app again. The editor of \"Codex\" shows the three values.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-251", "SP-HA-121", "SP-HA-78"]
+  },
+  {
+    "id": "PS-06.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects \"Cursor\". The editor has no section \"Runtime\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-286"]
+  },
+  {
+    "id": "PS-06.8",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"  Main  \" into \"Display name\" of \"Codex\" and presses Enter. The list and the heading of the editor show \"Codex · Main\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-78"]
+  },
+  {
+    "id": "PS-06.9",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person removes the text of \"Display name\" of \"Codex · Main\" and leaves the field. The list shows \"Codex\", and the placeholder of the field is \"Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-78"]
+  },
+  {
+    "id": "PS-06.10",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changes \"Display name\" of \"Claude · Work\" to \"Team\". The switch of its row has the name \"Enable Claude · Team\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-78"]
+  },
+  {
+    "id": "PS-06.11",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person gives a second Claude account the display name \"Work\", which \"Claude · Work\" has. The list shows two rows \"Claude · Work\", and no error shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-257", "AS-3511"]
+  },
+  {
+    "id": "PS-06.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has no colour, and a person clicks \"Add accent color for Codex\". A popover opens with the hue slider, a hex field with \"#3b82f6\" and the button \"Add color\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-79", "SP-HA-86", "SP-HA-84"]
+  },
+  {
+    "id": "PS-06.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The colour popover of \"Codex\" shows \"#3b82f6\", and a person clicks \"Add color\". The icon of \"Codex\" in the list has a dot in that colour, and the popover stays open with the button \"Clear color\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-86", "SP-HA-87", "SP-HA-80", "SP-HA-81"]
+  },
+  {
+    "id": "PS-06.14",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has no colour, and a person types \"blue\" into \"Custom hex accent color\". The button \"Add color\" is disabled, and no error text shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-86", "SP-HA-84"]
+  },
+  {
+    "id": "PS-06.15",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has the colour \"#3b82f6\", and a person types \"#D97706\" into \"Custom hex accent color\". The dot in the list and the colour button have the new colour, with no other click.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-85", "SP-HA-84", "SP-HA-80"]
+  },
+  {
+    "id": "PS-06.16",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has the colour \"#3b82f6\", and a person types \"#12\" into \"Custom hex accent color\". The dot in the list keeps \"#3b82f6\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-84", "SP-HA-85"]
+  },
+  {
+    "id": "PS-06.17",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has a colour, and a person moves \"Accent color hue\" to 0. The hex field shows \"#d92626\", and the dot in the list has that colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-83", "SP-HA-85"]
+  },
+  {
+    "id": "PS-06.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"#00ff00\" into \"Custom hex accent color\". The slider \"Accent color hue\" keeps its place.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-83"]
+  },
+  {
+    "id": "PS-06.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has a colour, and a person clicks \"Clear color\". The dot goes from the icon in the list, and the button is \"Add accent color for Codex\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-87", "SP-HA-79"]
+  },
+  {
+    "id": "PS-06.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The colour popover of \"Codex\" is open, and a person presses Escape. The popover closes, and the keyboard focus is on the colour button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-81", "SP-HA-265"]
+  },
+  {
+    "id": "PS-06.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person selects the colour \"#d97706\" in the step \"Identity\" of the dialog \"Add account\" and adds the account. The icon of the new row has a dot in that colour.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-195", "SP-HA-194"]
+  },
+  {
+    "id": "PS-06.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has no saved field. The header of its editor has no button \"Reset Codex account settings to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-57"]
+  },
+  {
+    "id": "PS-06.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a value into \"Launch arguments\" of \"Codex\" and leaves the field. The button \"Reset Codex account settings to default\" shows in the header of the editor.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-57", "SP-HA-121"]
+  },
+  {
+    "id": "PS-06.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has one environment variable and no other saved field. The button \"Reset Codex account settings to default\" shows.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-57", "SP-HA-144"]
+  },
+  {
+    "id": "PS-06.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Claude · Work\" has a colour and a variable, and a person selects it. The header of the editor has no reset button.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-57"]
+  },
+  {
+    "id": "PS-06.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Reset Codex account settings to default\". A dialog of the app shows \"Reset the Codex account to its defaults?\" and \"Its saved settings, including any custom binary path, will be removed.\", and no text \"It will also be turned off.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-57", "SP-HA-59", "SP-HA-296", "LO-22"]
+  },
+  {
+    "id": "PS-06.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" is off, signed in, and has a label, a colour, a binary path and a variable. A person clicks \"Reset\" in the dialog. The four values are gone, the account is still off and signed in, and the reset button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-60"]
+  },
+  {
+    "id": "PS-06.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Codex\" has one hidden model and \"Usage access\" on, and a person resets the account. The model stays hidden, and \"Usage access\" stays on.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "PS-06",
+    "cites": ["SP-HA-60"]
+  }
+]
