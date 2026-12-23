@@ -92,5 +92,163 @@
     "proof": "scenario",
     "feature": "AU-07a",
     "cites": ["NW-A1", "NW-08", "NW-01"]
+  },
+  {
+    "id": "AU-01.81",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "\"Pause Runs\" is on in the page \"Workflows\" of Settings. The Workflow \"Morning summary\" sends a message to the thread \"Fix the layout\" each weekday at 09:00, and it is on. The time becomes 09:00. The timeline of the thread shows the message.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-01",
+    "cites": ["AS-7008", "WM-04"]
+  },
+  {
+    "id": "AU-04.53",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The agent calls the Tool `workflows` to create a Workflow with `projects: [docs]`, and no Project has the name \"docs\". The footer of the card \"New Workflow\" shows the warning \"Stopped. No Run starts.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-04",
+    "cites": ["AS-7015", "WE-103", "WM-22"]
+  },
+  {
+    "id": "AU-07a.120",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" has the Repositories \"acme/example\" and \"acme/docs\" and no Linear team, and a Workflow with the Trigger \"A new issue\" is on. A person with write access opens an issue in \"acme/docs\". The thread list shows the thread of a new Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["PM-23", "WM-32"]
+  },
+  {
+    "id": "AU-07a.121",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" ignores the Repository \"acme/docs\", and a Workflow with the Trigger \"A new pull request\" is on. A person with write access opens a pull request in \"acme/docs\". No Run starts for the pull request.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["PM-20"]
+  },
+  {
+    "id": "AU-07a.122",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" has the Linear team \"Engineering\", and a Workflow with the Trigger \"A new Linear issue\" is on. The team \"Engineering\" gets a new issue in Linear. The thread list shows the thread of a new Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["PM-23", "AS-5101", "WM-32"]
+  },
+  {
+    "id": "AU-07a.123",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Project \"cogwork\" has the Repository \"acme/example\" on GitHub and the Linear team \"Engineering\", and a Workflow with the GitHub Trigger \"A new issue\" is on. A person with write access opens an issue in \"acme/example\". No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-5101", "PM-22"]
+  },
+  {
+    "id": "AU-07a.124",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"Has no open pull request\", and the Project has two Repositories. An issue has an open pull request in one of the two. A person with write access adds the label to the issue. No Run starts for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["GC-74", "MA-Q2", "WM-32"]
+  },
+  {
+    "id": "AU-07a.125",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A Workflow starts on an issue with the label \"ready-for-agent\" and the filter \"The blockers have open pull requests\", and the Project has two Repositories. The blocker of an issue has an open pull request in one of the two. A person with write access adds the label to the issue. The thread list shows the thread of a Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["GC-74", "MA-Q2", "WM-32"]
+  },
+  {
+    "id": "AU-07a.126",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "A chat thread has a link to an issue, and the Workflow for the label \"ready-for-agent\" is on. A person with write access adds the label to the issue. The thread list shows the thread of a new Run for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["CM-07"]
+  },
+  {
+    "id": "AU-07a.127",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Implement\" starts on an issue with the label \"ready-for-agent\", and \"Review\" starts when a Run of \"Implement\" ended with a value. A Run of \"Implement\" for an issue gives a value, and the issue keeps the label. The thread list shows the thread of a Run of \"Review\" for the same issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7023", "WM-33"]
+  },
+  {
+    "id": "AU-07a.128",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Triage\" starts on an issue with the label \"bug\", and it also has the chain Trigger \"A Run of Review ended\". No Workflow has the name \"Review\". A person with write access adds the label to an issue. With the filter \"Runs\" on, the group \"Queued\" has a row for the issue with `This Workflow does not run: No Workflow has the name \"Review\"`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7010", "WM-22", "WR-54", "WR-65"]
+  },
+  {
+    "id": "AU-07a.129",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "An issue waits in the group \"Queued\", because the chain Trigger of the Workflow \"Triage\" names no Workflow. A person removes the chain Trigger and clicks \"Save\". The thread list shows the thread of a Run of \"Triage\" for the issue.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["WM-22", "WE-34"]
+  },
+  {
+    "id": "AU-07a.130",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Slack Connection exists. A person opens the page \"Connections\" of Settings. The card \"Slack\" shows \"No account\" and the button \"Connect Slack\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/connections-surface.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7402", "DL-07"]
+  },
+  {
+    "id": "AU-07a.131",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "No Granola Connection exists. A person opens the page \"Connections\" of Settings. The card \"Granola\" shows \"No account\" and the buttons \"Log in\" and \"Add key\".",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/main/apps/desktop/src/renderer/src/components/connections-surface.tsx"
+    ],
+    "proof": "scenario",
+    "feature": "AU-07a",
+    "cites": ["AS-7402", "DL-15"]
   }
 ]
