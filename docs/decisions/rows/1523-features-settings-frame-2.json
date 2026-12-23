@@ -557,6 +557,17 @@
       "apps/web/src/hooks/useCopyToClipboard.ts",
       "apps/web/src/lib/chunkReloadGuard.ts"
     ],
-    "bears": ["CF-02", "RD-709", "AS-6903", "AS-6905", "RD-632", "RD-816", "RD-826", "RD-835", "AS-7404"]
+    "bears": [
+      "CF-02",
+      "RD-709",
+      "AS-6903",
+      "AS-6905",
+      "RD-632",
+      "RD-816",
+      "RD-826",
+      "RD-835",
+      "AS-7404",
+      "MA-305"
+    ]
   }
 ]
