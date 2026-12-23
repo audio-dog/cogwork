@@ -226,5 +226,27 @@
     "proof": "scenario",
     "feature": "TH-08",
     "cites": ["AS-104", "LP-49"]
+  },
+  {
+    "id": "TH-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread is open. A person closes the app and starts it again on the same Data folder. The main view shows the home screen, and no thread is open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-01",
+    "cites": ["LP-2", "AS-7115"]
+  },
+  {
+    "id": "TH-07.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The worktree setup card of a thread shows its failure, because the worktree folder and its local branch are gone, and the composer has a text. A person presses Enter in the composer. The text stays in the composer, the agent gets no message, and the send button is disabled with the status text \"Worktree setup failed\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TH-07",
+    "cites": ["AS-4609", "GC-06", "GC-16"]
   }
 ]
