@@ -67,7 +67,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-27",
-    "cites": ["KB-44"]
+    "cites": ["KB-44", "LP-282"]
   },
   {
     "id": "CO-27.4",
@@ -273,7 +273,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A question with three options is above the composer, and the keyboard focus is outside each field. A person presses 2. The second option is selected, and the composer has no \"2\" in it.",
+    "words": "A question with three options that takes more than one answer is above the composer, the composer is empty, and the keyboard focus is outside each field. A person presses 2. The checkbox of the second option is checked, the question stays above the composer, and the composer has no \"2\" in it.",
     "sources": [],
     "proof": "scenario",
     "feature": "CO-31",

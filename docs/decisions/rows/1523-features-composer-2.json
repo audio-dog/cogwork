@@ -96,7 +96,12 @@
       "KB-48",
       "KB-60",
       "MA-622",
-      "MA-623"
+      "MA-623",
+      "FS-D6",
+      "RD-1036",
+      "RD-2102",
+      "MA-328",
+      "AS-5402"
     ]
   },
   {
@@ -133,7 +138,11 @@
       "LP-282",
       "LP-289",
       "KB-43",
-      "AS-4301"
+      "AS-4301",
+      "LP-229",
+      "LP-283",
+      "SP-CH-20",
+      "SP-CH-22"
     ]
   },
   {
@@ -173,7 +182,12 @@
       "GC-51",
       "GC-53",
       "HM-26",
-      "AS-4302"
+      "AS-4302",
+      "LP-206",
+      "PO-04",
+      "AS-4501",
+      "AS-4502",
+      "AS-4507"
     ]
   },
   {
@@ -258,7 +272,7 @@
       "apps/web/src/lib/chatThreadActions.ts",
       "apps/web/src/hooks/useHandleNewThread.ts"
     ],
-    "bears": ["KB-44", "SP-KB-224", "SP-KB-217"]
+    "bears": ["KB-44", "SP-KB-224", "SP-KB-217", "LP-282"]
   },
   {
     "id": "CO-28",
@@ -282,7 +296,9 @@
       "packages/shared/src/composerContextReferences.ts",
       "apps/web/src/components/chat/UserMessageContextChips.tsx",
       "apps/web/src/components/chat/AssistantCitationChip.tsx",
-      "apps/web/src/lib/assistantCitationNavigation.ts"
+      "apps/web/src/lib/assistantCitationNavigation.ts",
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/components/ChatView.tsx"
     ],
     "bears": ["LP-236", "LP-271", "LP-266", "LP-267", "MA-434", "TO-11"]
   },

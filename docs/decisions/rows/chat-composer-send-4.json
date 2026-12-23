@@ -1,0 +1,147 @@
+[
+  {
+    "id": "CO-21.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Composer\" has the rows \"Composer: Effort\" with the key caps of Mod+Shift+E, \"Composer: Mode\" with the key caps of Mod+Shift+A and \"Model Picker: Toggle\" with the key caps of Mod+Shift+M.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-39", "KB-41", "KB-60"]
+  },
+  {
+    "id": "CO-21.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository, and the keyboard focus is in a terminal of the terminal drawer. A person presses Mod+Shift+X. The menu of the workspace does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-48", "AS-5402"]
+  },
+  {
+    "id": "CO-21.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The home screen shows a Project that has a Repository, and the keyboard focus is in a terminal of the terminal drawer. A person presses Mod+Shift+G. The branch picker does not open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["KB-37", "AS-5402"]
+  },
+  {
+    "id": "CO-21.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread that is not in plan mode is open. The composer shows no control with the word \"Plan\" or \"Plan mode\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-21",
+    "cites": ["FS-D6"]
+  },
+  {
+    "id": "CO-22.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types \"multiline\" in the search of Settings. The results have \"Send shortcut\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-3"]
+  },
+  {
+    "id": "CO-22.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The machine Settings file has the key `composer.sendShortcut` with the default value `enter`. A person opens the page Chat of Settings. The row \"Send shortcut\" shows the reset button \"Reset Send shortcut to default\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-20", "SP-CH-3"]
+  },
+  {
+    "id": "CO-22.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Send shortcut\" is \"⌘ + Enter always\". A person clicks the reset button \"Reset Send shortcut to default\". The row \"Send shortcut\" shows the value \"Enter\", and the reset button goes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-22",
+    "cites": ["SP-CH-20", "SP-CH-3"]
+  },
+  {
+    "id": "CO-23.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "An idle thread has one turn. A person puts the pointer on the sent message. No button \"Copy prompt link\" shows below the message.",
+    "sources": [
+      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-conversation.md"
+    ],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["LP-230", "LP-231"]
+  },
+  {
+    "id": "CO-23.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The agent of a Codex thread asked a question that does not block the turn, the turn ended, and the question is above the composer. A person puts the pointer on a sent message. \"Edit from here\" below the message is disabled.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["HM-26", "AS-4502"]
+  },
+  {
+    "id": "CO-23.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The turn of a thread on Cursor ended, and a command of the agent runs in the background. A person puts the pointer on \"Edit from here\" below a sent message. The button is disabled, and its tooltip shows \"The current session is still running background agents or commands, and this change would end them. Wait for them to finish, or press Stop, then try again.\"",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-23",
+    "cites": ["PO-04", "AS-4507"]
+  },
+  {
+    "id": "CO-27.7",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The open thread works, \"Follow-up behavior\" is \"Queue\", and the composer has the text \"Also run the lint\". A person presses Mod+Alt+Enter in the composer, and then opens the same thread again. \"Also run the lint\" shows as a queued message at the end of the timeline.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-27",
+    "cites": ["KB-44", "LP-282"]
+  },
+  {
+    "id": "CO-28.12",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A turn of the open thread ended. It has the text \"I look at the tests\", then a Tool call, then the text \"The tests pass\". A person puts the pointer on \"I look at the tests\". \"Reply to this response\" does not show.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["LP-236"]
+  },
+  {
+    "id": "CO-28.13",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A thread with the reply \"The port is 9334.\" is open in the window. The client of the Scenario sends \"Why?\" to this thread as an answer to that reply. The message in the timeline shows \"The port is 9334.\" as the reply that it answers, and \"Why?\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "CO-28",
+    "cites": ["MA-434"]
+  }
+]
