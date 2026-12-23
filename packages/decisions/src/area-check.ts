@@ -72,8 +72,9 @@ const linkFindings = (
   const reasonOf = new Map<string, string>(area.notHere.map(({ row, reason }) => [row, reason]));
   const isNewAnywhere = isNewRowIn(areas);
   const rowsFrom = rowsBySource(index.rows);
-  const isLeftOut = (row: Row) =>
-    needsListing(row) && !isNewAnywhere(row.id) && !scope.lists(row.id) && !reasonOf.has(row.id);
+  const owned = new Set<string>(area.rows);
+  const isPlaced = (id: string) => scope.lists(id) || reasonOf.has(id) || owned.has(id);
+  const isLeftOut = (row: Row) => needsListing(row) && !isNewAnywhere(row.id) && !isPlaced(row.id);
   const fromSources = [...new Set(area.reads)].flatMap((source) =>
     rowsFrom(source)
       .filter(isLeftOut)
