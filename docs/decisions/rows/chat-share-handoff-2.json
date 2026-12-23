@@ -70,8 +70,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "No handoff fits beside a message with 12 images, so its send failed. A row at the composer names two actions: a shorter message, and a model with a larger context window.",
-    "sources": [],
+    "words": "No handoff fits beside a message with 12 images, so its send failed. A row at the composer shows \"The request leaves too little context for a provider handoff. Shorten the request or use a larger-context model; the current request has not been truncated.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-core/src/server/failure.ts#L28"
+    ],
     "proof": "scenario",
     "feature": "SH-09",
     "cites": ["PH-33", "PH-62"]
@@ -103,7 +105,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a turn with a reasoning text, the command `pnpm test` that ended with the exit code 1, and a change of `src/login.ts`. A person changes the Harness and sends a message. The handoff that the fake Harness gets has `pnpm test`, the exit code 1 and `src/login.ts`, and it does not have the reasoning text.",
+    "words": "A thread on \"GPT-5.6\" has a turn with a reasoning text, the command `pnpm test` that ended with the exit code 1, and a change of `src/login.ts`. A person selects \"Opus 5\" and sends a message. The handoff that the fake Harness gets has `pnpm test`, the exit code 1 and `src/login.ts`, and it does not have the reasoning text.",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-09",
@@ -180,7 +182,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread has a message, a command and a reply. The agent calls the Tool `thread-read` with that thread and `view: \"messages\"`. The result has the message and the reply, and it does not have the command.",
+    "words": "A thread has a message, a command and a reply. The agent calls the Tool `thread-read` with that thread and no `view`. The result has the message and the reply, and it does not have the command.",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-09",
@@ -195,7 +197,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SH-09",
-    "cites": ["HT-813", "IN-03", "TO-23"]
+    "cites": ["HT-813", "IN-03", "TO-23", "AS-6504"]
   },
   {
     "id": "SH-09.40",
@@ -257,7 +259,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread on \"Opus 5\" has the Permission mode \"Full access\". A person selects \"GPT-5.6\" and sends a message. The composer continues to show \"Full access\".",
+    "words": "A thread on \"Opus 5\" has the Permission mode \"Auto\", which is not the default. A person selects \"GPT-5.6\" and sends a message. The footer of the composer continues to show the Permission chip \"Auto\".",
     "sources": [],
     "proof": "scenario",
     "feature": "SH-09",

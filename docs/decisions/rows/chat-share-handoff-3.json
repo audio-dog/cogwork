@@ -238,7 +238,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "SH-13",
-    "cites": ["FS-A2"]
+    "cites": ["AS-5001"]
   },
   {
     "id": "SH-13.8",

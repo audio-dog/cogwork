@@ -250,10 +250,14 @@
       "SS-34",
       "EN-01",
       "EN-03",
-      "AS-6401",
       "AS-6402",
       "AS-6403",
-      "AS-6406"
+      "AS-6406",
+      "AS-3905",
+      "AS-3906",
+      "AS-6504",
+      "HA-25",
+      "HI-54"
     ]
   },
   {
@@ -281,7 +285,9 @@
       "apps/web/src/components/Sidebar.tsx",
       "apps/web/src/components/ChatView.tsx",
       "apps/web/src/components/CommandPalette.tsx",
-      "apps/web/src/components/composerInlineTokenPaste.ts"
+      "apps/web/src/components/composerInlineTokenPaste.ts",
+      "apps/web/src/components/chat/MarkdownThreadLink.tsx",
+      "packages/shared/src/composerContextClipboard.ts"
     ],
     "bears": [
       "LP-84",
@@ -355,7 +361,9 @@
       "packages/contracts/src/threadSearch.ts",
       "apps/server/src/mcp/toolkits/orchestrator/tools.ts",
       "apps/server/src/mcp/OrchestratorMcpService.ts",
-      "packages/contracts/src/orchestratorMcp.ts"
+      "packages/contracts/src/orchestratorMcp.ts",
+      "packages/shared/src/paletteSearch.ts",
+      "apps/server/src/orchestration-v2/messageSearchIndex.ts"
     ],
     "bears": [
       "SS-34",
@@ -371,7 +379,9 @@
       "WR-Q4",
       "CS-05",
       "AS-6404",
-      "AS-6405"
+      "AS-6405",
+      "HI-04",
+      "AS-6504"
     ]
   }
 ]

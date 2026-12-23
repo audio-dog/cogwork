@@ -354,6 +354,17 @@
       "packages/source-control-core/src/shared/threadPullRequests.ts",
       "apps/web/src/lib/openPullRequestLink.ts"
     ],
-    "bears": ["CM-07", "CM-42", "LP-148", "LP-152", "WR-67", "FS-A2", "CM-43"]
+    "bears": [
+      "CM-07",
+      "CM-42",
+      "LP-148",
+      "LP-152",
+      "WR-67",
+      "CM-43",
+      "AS-304",
+      "AS-5001",
+      "AS-5108",
+      "AS-5110"
+    ]
   }
 ]
