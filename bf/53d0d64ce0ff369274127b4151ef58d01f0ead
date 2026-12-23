@@ -1,0 +1,35 @@
+docs/decisions/areas/chat-turns-stop-resume.json
+  s_c8d82926218d7d::t_0bb80a96b444f8 62-69,150-156
+docs/decisions/audits/chat-turns-stop-resume-1-a.json
+  s_c8d82926218d7d::t_cb005f268b6cab 14-18,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,124-128,134-138,144-148,164-168,174-178,184-188,194-198,204-208,224-228,234-238,244-248,254-258,264-268
+docs/decisions/audits/chat-turns-stop-resume-1-b.json
+  s_c8d82926218d7d::t_911c3041b4e053 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118
+docs/decisions/rows/1523-features-turn-control-7.json
+  s_c8d82926218d7d::t_b03ae427a05b99 1-374
+docs/decisions/rows/chat-turns-stop-resume-1.json
+  s_c8d82926218d7d::t_f30919d63bd5b4 111,231,235,242,246,257
+docs/decisions/rows/chat-turns-stop-resume-2.json
+  s_c8d82926218d7d::t_687fd83017faef 101,105,173,177,294,300,307,311,318,324,331,335,342,346,368
+docs/decisions/rows/chat-turns-stop-resume-3.json
+  s_c8d82926218d7d::t_d27051a529c59c 69-71,74,92,197,201,208,212,333
+docs/decisions/rows/chat-turns-stop-resume-4.json
+  s_c8d82926218d7d::t_61dba80078ee2b 12-253
+docs/decisions/rows/chat-turns-stop-resume-assumptions-1.json
+  s_c8d82926218d7d::t_71d9ca511ef182 45-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bf53d0d64ce0ff369274127b4151ef58d01f0ead",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
