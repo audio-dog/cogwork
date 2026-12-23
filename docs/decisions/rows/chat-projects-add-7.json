@@ -15,11 +15,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"pin\" in the search field of Settings and clicks the result \"Pin\". The page Projects opens and shows \"Choose a project to manage its name, icon, repositories and actions.\"",
+    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"pin\" in the search field of Settings and clicks the result \"Pin\". The page Projects opens with \"Choose a project to manage its name, icon, repositories and actions.\", and the keyboard focus is on the Project picker.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-06",
-    "cites": ["AS-3707", "SP-PR-7"]
+    "cites": ["SP-PR-7", "AS-3216", "SP-PR-5"]
   },
   {
     "id": "PJ-07.1",
@@ -259,7 +259,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Choose project icon\" shows the tab \"Emoji\". A person pastes \"hello 🦊\" in the field \"Or paste any emoji\" and clicks \"Save icon\". The row \"Project icon\" shows \"🦊\", and no emoji of the grid was selected.",
+    "words": "The dialog \"Choose project icon\" shows the tab \"Emoji\". A person pastes \"hello 🦊 and 🐙\" in the field \"Or paste any emoji\" and clicks \"Save icon\". The row \"Project icon\" shows \"🦊\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
@@ -362,7 +362,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["SP-PR-14", "SP-FR-109"]
+    "cites": ["SP-PR-14", "SP-FR-109", "AS-3720"]
   },
   {
     "id": "PJ-07.32",

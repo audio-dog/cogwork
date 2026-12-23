@@ -108,7 +108,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The card \"GitHub\" of the dialog \"Publish repository\" has the button \"Setup Required\". A person clicks the button. The page Source control of Settings opens.",
+    "words": "The card \"GitHub\" of the dialog \"Publish repository\" has the button \"Setup Required\". A person clicks the button. The page \"Source control & issues\" of Settings opens.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/GitActionsControl.tsx#L617"
     ],
@@ -121,7 +121,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page Source control of Settings. A person opens the dialog \"Publish repository\". The step \"Provider\" has no card \"GitHub\".",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page \"Source control & issues\" of Settings. A person opens the dialog \"Publish repository\". The step \"Provider\" has no card \"GitHub\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-04",
@@ -343,7 +343,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The folder `~/many` has 130 folders. A person types \"~/many/\" in the field \"Folder path\" of the dialog \"Add folder\". The list ends with \"30 more. Keep typing to narrow the list.\"",
+    "words": "The folder `~/many` has 130 folders. A person types \"~/many/\" in the field \"Folder path\" of the dialog \"Add folder\". The list ends with \"{count} more. Keep typing to narrow the list.\", and the count and the number of the folders in the list are 130 together.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ProjectRepositoriesSettings.tsx#L258"
     ],

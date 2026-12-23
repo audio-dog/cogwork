@@ -19,7 +19,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
-    "cites": ["SP-PR-217"]
+    "cites": ["SP-PR-217", "AS-3716"]
   },
   {
     "id": "PJ-05.56",
@@ -74,7 +74,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
-    "cites": ["SP-PR-261", "SP-PR-251"]
+    "cites": ["SP-PR-261", "SP-FR-132", "SP-FR-146"]
   },
   {
     "id": "PJ-05.61",
@@ -162,7 +162,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-05",
-    "cites": ["PM-35", "FS-R2", "SP-PR-273"]
+    "cites": ["PM-35", "FS-R2", "SP-PR-273", "AS-7304"]
   },
   {
     "id": "PJ-06.1",
@@ -180,7 +180,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Projects \"cogwork\" and \"docs\" exist, and \"docs\" is the last item in the menu of the Project name on the home screen. A person turns on the switch \"Pin project\" of \"docs\" on the page Projects of Settings and opens that menu. \"docs\" is the first item.",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, and \"docs\" is the last Project in the menu of the Project name on the home screen. A person turns on the switch \"Pin project\" of \"docs\" on the page Projects of Settings and opens that menu. \"docs\" is the first item.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L61"
     ],
@@ -215,11 +215,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"docs\" is pinned, and it was the last Project before. A person turns off its switch \"Pin project\". \"docs\" is the last item in the menu of the Project name on the home screen.",
+    "words": "The Projects \"cogwork\" and \"docs\" exist, \"docs\" is pinned, and it was the last Project before the pin. A person turns off its switch \"Pin project\" and opens the menu of the Project name on the home screen. \"docs\" is the last Project of the menu, before the item \"No project\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-06",
-    "cites": ["SP-PR-200", "SP-PR-18"]
+    "cites": ["SP-PR-200", "SP-PR-18", "LP-117"]
   },
   {
     "id": "PJ-06.6",
@@ -298,7 +298,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-06",
-    "cites": ["SP-FR-257", "SP-PR-200"]
+    "cites": ["SP-FR-257", "SP-PR-200", "LO-53"]
   },
   {
     "id": "PJ-06.13",
@@ -362,10 +362,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Projects of Settings shows the Project \"docs\". The agent of a thread with Full access calls the Tool `projects` to pin \"docs\". The switch \"Pin project\" on the open page is on.",
+    "words": "The page Projects of Settings shows the Project \"docs\". The agent of a thread with Full access calls the Tool `projects` with the action `change` and `pinned` for \"docs\". The switch \"Pin project\" on the open page is on.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-06",
-    "cites": ["SP-PR-273", "PM-35", "FS-R2"]
+    "cites": ["SP-PR-273", "PM-35", "FS-R2", "AS-7304"]
   }
 ]

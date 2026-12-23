@@ -26,7 +26,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The dialog \"Delete action \"Test\"?\" is open. A person clicks outside the dialog. The dialog stays open.",
+    "words": "The dialog \"Delete action \"Test\"?\" is open. A person clicks outside the dialog. The dialog stays open, and it has no close button.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
@@ -48,11 +48,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person deleted the action \"Test\". The keyboard focus is on a control of the section \"Actions\" that shows.",
+    "words": "A person deleted the action \"Test\". The keyboard focus is on the button \"Add action\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-260"]
+    "cites": ["SP-PR-260", "AS-3722"]
   },
   {
     "id": "PJ-08.49",
@@ -129,7 +129,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-62", "SP-PR-63", "PF-10"]
+    "cites": ["SP-PR-62", "SP-PR-63", "PF-10", "SP-PR-237"]
   },
   {
     "id": "PJ-08.56",
@@ -235,11 +235,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The list of actions in the file `settings.jsonc` has an action with no name. A person opens the page Projects of Settings with \"All projects\" selected. The row \"Actions\" shows a warning with `settings.jsonc` and the number of the action in the list, and the section shows \"No actions configured.\"",
+    "words": "The list of actions in the file `settings.jsonc` has an action with no name. A person opens the page Projects of Settings with \"All projects\" selected. The row \"Actions\" shows \"settings.jsonc Action 1 is not valid: the name is missing. Expected a list of up to 50 actions. The value is ignored.\", and the section shows \"No actions configured.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-261", "SP-PR-251", "SP-FR-268", "AS-3714"]
+    "cites": ["SP-PR-261", "SP-FR-268", "AS-3714", "AS-3236", "SP-FR-146"]
   },
   {
     "id": "PJ-08.66",
@@ -250,7 +250,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-261"]
+    "cites": ["SP-PR-261", "SP-PR-251"]
   },
   {
     "id": "PJ-08.67",
@@ -362,7 +362,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"docs\" has the action \"Test\". A person opens the menu \"Script actions\" in the details card of a thread of \"docs\". The menu has the item \"Test\" with its shortcut and the button \"Edit Test\", and then the item \"Add project script\".",
+    "words": "The Project \"docs\" has the action \"Test\" with the shortcut Cmd+Shift+T. A person opens the menu \"Script actions\" in the details card of a thread of \"docs\". The menu has the item \"Test\" with its shortcut and the button \"Edit Test\", and then the item \"Add project script\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ProjectScriptsControl.tsx#L215"
     ],

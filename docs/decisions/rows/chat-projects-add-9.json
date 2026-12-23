@@ -136,11 +136,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The action \"Test\" has the shortcut Cmd+Shift+T. A person presses the same keys in the field \"Keybinding\" of the action \"Lint\". The editor shows the warning \"Conflicts with Run Script: Test.\"",
+    "words": "The action \"Test\" has the shortcut Cmd+Shift+T. A person presses the same keys in the field \"Keybinding\" of the action \"Lint\". The editor shows the warning \"Conflicts with Run Script: Test. The most recent matching binding wins when both conditions can apply.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-209", "SP-KB-220"]
+    "cites": ["SP-PR-209", "SP-KB-220", "SP-KB-68"]
   },
   {
     "id": "PJ-08.21",
@@ -312,7 +312,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The section \"Actions\" has the row \"Test\". A person puts the pointer on the row and clicks the button \"Edit Test\". The dialog \"Edit Action\" opens with the name, the command, the icon, the shortcut and the switches of the action, and with the buttons \"Delete\" and \"Save changes\".",
+    "words": "The section \"Actions\" has the row \"Test\", whose action has a preview URL. A person puts the pointer on the row and clicks the button \"Edit Test\". The dialog \"Edit Action\" opens with the name, the command, the icon, the shortcut, the preview URL and the switches of the action, and with the buttons \"Delete\" and \"Save changes\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
@@ -382,7 +382,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-KB-210"]
+    "cites": ["SP-KB-210", "SP-KB-Q9"]
   },
   {
     "id": "PJ-08.43",

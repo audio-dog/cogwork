@@ -11,103 +11,171 @@
         "words": "PJ-09.27 cannot fail. The pin is a field of the Project record, and it stays in use also when a Settings file does not parse (SP-PR-250, PJ-06.17), so the line passes when a Project file that does not parse makes the settings rows or \"Actions\" read-only. SP-FR-131 gives read-only only for the writable file of the level, and the Project file is never that file. The step has to use a control that writes the Settings file of the Project: with a Project file that does not parse, select a value in the row \"Workspace\" or add an action, and the change shows.",
         "source": "SP-FR-131",
         "verdict": "wrong",
-        "rows": ["PJ-09.27"]
+        "rows": ["PJ-09.27"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.27"]
+        }
       },
       {
         "words": "PJ-09.49 does not test AS-3714. The list in the Project file has to hold one action with no command and one valid action that the person does not have; then there is still no button \"Import scripts\". With only the bad action, the line passes also when Cogwork ignores only the item, which is the choice that AS-3714 rejects.",
         "source": "AS-3714",
         "verdict": "wrong",
-        "rows": ["PJ-09.49", "AS-3714"]
+        "rows": ["PJ-09.49", "AS-3714"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.49"]
+        }
       },
       {
         "words": "PJ-09.49 says that the warning has \"the number of the action in the list\" and quotes no warning. No cited row gives a number: SP-PR-261 says only that the problem names the item, and an action with no command can have a name. No row gives the words of this warning. State the words in AS-3714 (how the item is named and the sentence), and quote them in the line. PJ-08.65 has the same text.",
         "source": "SP-PR-261",
         "verdict": "wrong",
-        "rows": ["PJ-09.49", "PJ-08.65", "AS-3714"]
+        "rows": ["PJ-09.49", "PJ-08.65", "AS-3714"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.49", "PJ-08.65", "AS-3714"]
+        }
       },
       {
         "words": "PJ-09.42 states the reset button and the split of the machine list and the Project list, and it cites only SP-PR-84. The reset button is from SP-PR-63, and the copy of the list that shows is from SP-PR-62 (PF-10). Add SP-PR-62 and SP-PR-63 to bears and to cites.",
         "source": "SP-PR-62",
         "verdict": "wrong",
-        "rows": ["PJ-09.42", "SP-PR-63", "PF-10"]
+        "rows": ["PJ-09.42", "SP-PR-63", "PF-10"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.42", "SP-PR-62", "SP-PR-63", "PF-10"]
+        }
       },
       {
         "words": "PJ-09.29 does not say that the file settings.jsonc exists in the folder .cogwork of the home folder. With no such file the row shows \"This file does not exist.\" also when Cogwork reads the Data folder as the Project folder of the file, which is the defect that PF-01 prevents. The start needs that file with content, for example an action in it.",
         "source": "PF-01",
         "verdict": "wrong",
-        "rows": ["PJ-09.29", "SP-PR-263"]
+        "rows": ["PJ-09.29", "SP-PR-263"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.29", "PJ-09.52"]
+        }
       },
       {
         "words": "PJ-09.37 says \"the two settle switches\" and does not quote them: \"Run in the thread's worktree when the thread settles\" and \"Stop this action when the thread settles\". The values of the file for the icon and the preview URL are not named either, so the line has no exact result for them.",
         "source": "SP-PR-84",
         "verdict": "wrong",
-        "rows": ["PJ-09.37", "SP-PR-107", "SP-PR-108"]
+        "rows": ["PJ-09.37", "SP-PR-107", "SP-PR-108"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.37"]
+        }
       },
       {
         "words": "PJ-09.17 names no key and quotes no row title. A check of \"two rows\" passes with any two rows. Name the two keys and quote the two titles \".cogwork/settings.jsonc cannot hold `{key}`\".",
         "source": "SP-Q228",
         "verdict": "wrong",
-        "rows": ["PJ-09.17"]
+        "rows": ["PJ-09.17"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.17"]
+        }
       },
       {
         "words": "PJ-09.41 ends with \"the keyboard focus is on a control of the section that shows\". No cited row says \"of the section\": SP-PR-260 gives the control that opened the menu, and after a delete a control that still exists. A Scenario cannot check an unnamed control. Name the control, for example \"Add action\", by an assumption.",
         "source": "SP-PR-260",
         "verdict": "wrong",
-        "rows": ["PJ-09.41"]
+        "rows": ["PJ-09.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.41", "AS-3722"]
+        }
       },
       {
         "words": "PJ-09.7 and PJ-09.19 end with \"the value of the machine\" and do not quote it. Give the start a machine value and quote the label, for example \"Current checkout\".",
         "source": "SP-FR-199",
         "verdict": "wrong",
-        "rows": ["PJ-09.7", "PJ-09.19"]
+        "rows": ["PJ-09.7", "PJ-09.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.7", "PJ-09.19"]
+        }
       },
       {
         "words": "SP-PR-266: the limit of 4,096 characters also applies to the command of an action in the Project file. No line of any feature has it. The result by SET-08 and AS-3714: the offered list is a bad value, \"Import scripts\" does not show, and the problem names the item.",
         "source": "SP-PR-266",
         "verdict": "not-covered",
-        "rows": ["PJ-09.49", "AS-3714", "PF-18"]
+        "rows": ["PJ-09.49", "AS-3714", "PF-18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.54"]
+        }
       },
       {
         "words": "SP-PR-266: the limit of 512 characters for the icon path of the Project file has no line in any feature. A longer path is a bad value: the icon of the next source shows, and the banner lists the problem.",
         "source": "SP-PR-266",
         "verdict": "not-covered",
-        "rows": ["PF-18", "PJ-07.51"]
+        "rows": ["PF-18", "PJ-07.51"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-07.71", "AS-3710"]
+        }
       },
       {
         "words": "PF-19 is not in bears, and PF-19 decides the place of the icon path of the Project file: the icon from the app, then the path of the file, then an icon that Cogwork finds. The feature text says that the file gives an icon, and no line of PJ-09 or row of its bears gives this order (SP-PR-202 states it too; lines PJ-07.45 to PJ-07.53 show it).",
         "source": "PF-19",
         "verdict": "not-covered",
-        "rows": ["SP-PR-202", "PJ-07.45"]
+        "rows": ["SP-PR-202", "PJ-07.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PF-19", "PJ-07.66"]
+        }
       },
       {
         "words": "SP-PR-267: after a pull changes the Project file, the section \"Worktree layout\" shows or hides on the open page. No line of any feature has this: PJ-09 has no line with the section after a change, and GI-10.1 to GI-10.3 start before the page opens.",
         "source": "SP-PR-267",
         "verdict": "not-covered",
-        "rows": ["PJ-09.5", "GI-10.3"]
+        "rows": ["PJ-09.5", "GI-10.3"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.55"]
+        }
       },
       {
         "words": "SP-WT-90 is not in bears: the sparse pattern file is a field of the Project file, it needs a Setting definition with the scope \"Project file\", its effect on a new worktree and a problem display for a bad path. PJ-09 lists only SP-WT-98, which decides that it gets no row. Lines GI-08.30 to GI-08.32 show the effect.",
         "source": "SP-WT-90",
         "verdict": "not-covered",
-        "rows": ["SP-WT-98", "GI-08.32"]
+        "rows": ["SP-WT-98", "GI-08.32"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.56", "SP-WT-90"]
+        }
       },
       {
         "words": "SET-10 is not in bears: only a row whose value comes from the Project file shows a source text, \"Project file\". PJ-09.2 states it through SP-PR-277, so only the link and the cite are missing.",
         "source": "SET-10",
         "verdict": "not-covered",
-        "rows": ["PJ-09.2"]
+        "rows": ["PJ-09.2"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.2", "SET-10"]
+        }
       },
       {
         "words": "SP-PR-88: a value that is not valid gets no row in the section \"Actions\"; only the banner and the warning at its definition row show it. PJ-09.19 has the warning at \"Workspace\" and does not say that \"Actions\" has no row.",
         "source": "SP-PR-88",
         "verdict": "in-part",
-        "rows": ["PJ-09.19"]
+        "rows": ["PJ-09.19"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09.58"]
+        }
       },
       {
         "words": "files of PJ-09 miss files of t3code that hold a large part of the feature: packages/shared/src/projectSettings.ts (the order of the sources with t3.json), apps/web/src/hooks/useHandleNewThread.ts (a new thread takes the workspace mode of the file) and apps/web/src/components/settings/SettingsScopeContext.tsx (the settings pages load the Project files). apps/server/src/workspace/WorkspaceFolders.ts (ignoreRepositories), apps/server/src/vcs/GitVcsDriverCore.ts (submodules and sparse patterns) and apps/server/src/project/ProjectFaviconResolver.ts (iconPath) read the file on the server.",
         "source": "PJ-09",
         "verdict": "wrong",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["PJ-09"]
+        }
       }
     ]
   }

@@ -50,13 +50,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project \"docs\" has the action \"Test\", and a thread of \"docs\" is open. A person opens the command palette, types \"test\", and clicks \"Run Script: Test\". The terminal drawer of the thread shows the command of \"Test\".",
+    "words": "The Project \"docs\" has the action \"Test\", and a thread of \"docs\" is open. A person opens the command palette, types \"test\", and clicks \"Run Script: Test\" in the group \"Actions\". The terminal drawer of the thread shows the command of \"Test\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L63"
     ],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": []
+    "cites": ["SP-KB-232", "AS-3201", "SP-KB-73"]
   },
   {
     "id": "PJ-08.83",
@@ -269,7 +269,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-09",
-    "cites": ["PF-14", "SP-D19", "SP-PR-277"]
+    "cites": ["PF-14", "SP-D19", "SP-PR-277", "SET-10", "SP-FR-256", "QG-1"]
   },
   {
     "id": "PJ-09.3",
@@ -320,7 +320,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" sets the default workspace mode to New worktree, and the page Projects of Settings shows \"docs\". A person deletes the file. The row \"Workspace\" of the open page shows the value of the machine.",
+    "words": "The machine has \"New worktree\" in the row \"Workspace\", the Project file of \"docs\" sets the mode Local, and the page Projects of Settings shows \"docs\". A person deletes the file. The row \"Workspace\" of the open page shows \"New worktree\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-09",

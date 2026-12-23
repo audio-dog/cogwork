@@ -4,22 +4,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread with Full access calls the Tool `projects` to add the folder `~/sites/docs`. The Projects menu of the sidebar has the row \"docs\".",
+    "words": "The agent of a thread with Full access calls the Tool `projects` with the action `add` and the folder `~/sites/docs`. The Projects menu of the sidebar has the row \"docs\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-01",
-    "cites": ["PM-35", "FS-R2"]
+    "cites": ["PM-35", "FS-R2", "AS-7304"]
   },
   {
     "id": "PJ-01.31",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The agent of a thread below Full access calls the Tool `projects` to add the folder `~/sites/docs`. The agent gets a refusal, and the Projects menu of the sidebar has no row \"docs\".",
+    "words": "The agent of a thread below Full access calls the Tool `projects` with the action `add` and the folder `~/sites/docs`. The agent gets a refusal, and the Projects menu of the sidebar has no row \"docs\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-01",
-    "cites": ["PM-35"]
+    "cites": ["PM-35", "AS-7304"]
   },
   {
     "id": "PJ-01.32",
@@ -114,7 +114,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The folder `~/sites/my-app` exists, and the setting \"Add project starts in\" has the value \"~/sites\". A person makes a new Project with the name \"My App\". The new Project is in the folder `~/sites/my-app-2`, and the folder `~/sites/my-app` did not change.",
+    "words": "The folders `~/sites/my-app` and `~/sites/my-app-2` exist, and the setting \"Add project starts in\" has the value \"~/sites\". A person makes a new Project with the name \"My App\". The new Project is in the folder `~/sites/my-app-3`, and the two other folders did not change.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-02",
@@ -149,9 +149,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Git has no name and no email on the machine. A person makes a new Project with the name \"My App\". A toast shows \"Created My App without a first commit\", and the Projects menu has a row for the Project.",
+    "words": "Git has no name and no email on the machine. A person makes a new Project with the name \"My App\". A toast shows \"Created My App without a first commit\" with \"Git has no name or email on this machine. Set user.name and user.email, then commit. The project is in \" and the path of the folder, and the Projects menu has a row for the Project.",
     "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L111"
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L111",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/project/ManagedProjectFolders.ts#L216"
     ],
     "proof": "scenario",
     "feature": "PJ-02",
@@ -188,7 +189,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "GitHub has a repository \"octocat/my-app\" already. A person checks \"Create private repository on GitHub\" and makes a new Project with the name \"My App\". A toast shows \"Could not create the GitHub repository\", and the Projects menu has a row for the new Project.",
+    "words": "GitHub has a repository \"octocat/my-app\" already. A person checks \"Create private repository on GitHub\" and makes a new Project with the name \"My App\". A toast shows \"Could not create the GitHub repository\" with the text of the failure and then \"Use Publish Repository in the Git menu to try again.\", and the Projects menu has a row for the new Project.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/hooks/useNewProject.ts#L52"
     ],
@@ -214,7 +215,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page Source control of Settings. A person opens \"New project\" in the command palette. The palette shows no row \"Create private repository on GitHub\".",
+    "words": "The switch \"Offer GitHub when adding or publishing a project\" is off on the page \"Source control & issues\" of Settings. A person opens \"New project\" in the command palette. The palette shows no row \"Create private repository on GitHub\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-02",

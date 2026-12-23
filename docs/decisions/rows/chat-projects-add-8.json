@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file dialog of the icon lists \"logo.png\" and \"favicon.svg\". A person types \" FAVI \" in the search field. The list has only the row \"favicon.svg\".",
+    "words": "The file dialog of the icon lists \"logo.png\" with \"assets/logo.png\" and \"favicon.svg\" with \"public/favicon.svg\". A person types \" PUBLIC \" in the search field. The list has only the row \"favicon.svg\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
@@ -131,7 +131,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["SP-PR-12", "SP-PR-202", "SP-PR-239", "SP-Q233", "SP-PR-14"]
+    "cites": ["SP-PR-12", "SP-PR-202", "SP-PR-239", "SP-Q233", "SP-PR-14", "SP-PR-243"]
   },
   {
     "id": "PJ-07.46",
@@ -197,7 +197,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["SP-PR-262"]
+    "cites": ["SP-PR-262", "SP-PR-278"]
   },
   {
     "id": "PJ-07.52",
@@ -263,18 +263,18 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["SP-PR-250"]
+    "cites": ["SP-PR-250", "SP-FR-260"]
   },
   {
     "id": "PJ-07.58",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page Projects of Settings shows the Project \"cogwork\". The agent of a thread with Full access calls the Tool `projects` to set its icon to the emoji \"🧪\". The row \"Project icon\" on the open page shows \"🧪\".",
+    "words": "The page Projects of Settings shows the Project \"cogwork\". The agent of a thread with Full access calls the Tool `projects` with the action `change` and the `icon` `{ \"kind\": \"emoji\", \"emoji\": \"🧪\" }`. The row \"Project icon\" on the open page shows \"🧪\".",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["SP-PR-273", "PM-35", "FS-R2"]
+    "cites": ["SP-PR-273", "PM-35", "FS-R2", "AS-7304", "AS-3719"]
   },
   {
     "id": "PJ-07.59",
@@ -292,11 +292,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"project icon\" in the search field of Settings and clicks the result \"Project icon\". The page Projects opens and shows \"Choose a project to manage its name, icon, repositories and actions.\"",
+    "words": "The page General of Settings is open with \"All projects\" selected. A person types \"project icon\" in the search field of Settings and clicks the result \"Project icon\". The page Projects opens with \"Choose a project to manage its name, icon, repositories and actions.\", and the keyboard focus is on the Project picker.",
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-07",
-    "cites": ["AS-3707", "SP-PR-7"]
+    "cites": ["SP-PR-7", "AS-3216", "SP-PR-5"]
   },
   {
     "id": "PJ-08.1",
@@ -307,7 +307,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-1", "SP-PR-5"]
+    "cites": ["SP-PR-1", "SP-PR-5", "SP-PR-3"]
   },
   {
     "id": "PJ-08.2",
@@ -318,7 +318,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "PJ-08",
-    "cites": ["SP-PR-75", "SP-PR-74", "SP-PR-60"]
+    "cites": ["SP-PR-74", "SP-PR-60", "SP-PR-61"]
   },
   {
     "id": "PJ-08.3",

@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "projects-add",
+    "spec": "chat",
+    "about": "add, clone, publish, pin, archive a Project, its icon and its actions",
+    "features": [],
+    "rows": [],
+    "assumptionIds": {
+      "prefix": "AS",
+      "from": 3701,
+      "to": 3799
+    },
+    "reads": [],
+    "notHere": [],
+    "toOthers": [
+      {
+        "row": "SP-PR-6",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "ST-01"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "PJ-12"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "PJ-14"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-7",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-PR-105",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-PR-106",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-PR-208",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-A2",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-PR-269",
+        "feature": "GI-07"
+      },
+      {
+        "row": "SP-PR-269",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-209",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-Q1",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-210",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-219",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-220",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-316",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-KB-338",
+        "feature": "ST-03"
+      },
+      {
+        "row": "SP-PR-213",
+        "feature": "ST-31"
+      },
+      {
+        "row": "SP-PR-250",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-250",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-PR-250",
+        "feature": "MO-01"
+      },
+      {
+        "row": "SP-PR-251",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-258",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-258",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "SP-PR-259",
+        "feature": "PJ-14"
+      },
+      {
+        "row": "SP-PR-260",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "SP-PR-262",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-263",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-264",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-266",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-263",
+        "feature": "ST-32"
+      },
+      {
+        "row": "SP-PR-267",
+        "feature": "GI-01"
+      },
+      {
+        "row": "SP-PR-267",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-PR-268",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-PR-268",
+        "feature": "GI-10"
+      },
+      {
+        "row": "SP-FR-268",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "SP-FR-268",
+        "feature": "ST-32"
+      },
+      {
+        "row": "MA-Q6",
+        "feature": "PJ-18"
+      },
+      {
+        "row": "AS-3216",
+        "feature": "PJ-10"
+      },
+      {
+        "row": "AS-3216",
+        "feature": "PJ-13"
+      },
+      {
+        "row": "AS-3216",
+        "feature": "PJ-14"
+      },
+      {
+        "row": "AS-3709",
+        "feature": "TH-24"
+      },
+      {
+        "row": "MA-1113",
+        "feature": "ST-32"
+      },
+      {
+        "row": "AS-3705",
+        "feature": "TH-08"
+      }
+    ]
+  }
+]

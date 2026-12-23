@@ -63,7 +63,7 @@
     ],
     "proof": "scenario",
     "feature": "PJ-01",
-    "cites": ["SP-TH-79"]
+    "cites": ["SP-TH-79", "SP-TH-8"]
   },
   {
     "id": "PJ-01.6",
