@@ -67,12 +67,16 @@
         "reason": "Not MO-07: the row is about the key that a selection of a model writes, and MO-01 lists it."
       },
       {
-        "row": "AS-6401",
-        "reason": "Not MO-02: AS-3905 makes the same decision with a lower number, and MO-02 lists that row."
-      },
-      {
         "row": "MA-1027",
         "reason": "Not MO-08: the row is about the context window of three built-in models, and MO-10 lists it. PH-34 gives MO-08 the window of a model with no value."
+      },
+      {
+        "row": "SP-11",
+        "reason": "The row is about the Tool with which an agent writes a Workflow, and AU-04 lists it. AM-03 gives MO-05 the rule for the mode of an agent."
+      },
+      {
+        "row": "SP-MP-70",
+        "reason": "SP-MP-71 replaces the row, and MO-11a lists SP-MP-71."
       }
     ],
     "toOthers": [
@@ -137,16 +141,8 @@
         "feature": "AU-06"
       },
       {
-        "row": "SP-09",
-        "feature": "AU-07a"
-      },
-      {
         "row": "SP-A2",
         "feature": "AU-07a"
-      },
-      {
-        "row": "SP-11",
-        "feature": "AU-14"
       },
       {
         "row": "SP-12",
@@ -215,10 +211,6 @@
       {
         "row": "MA-1022",
         "feature": "TC-01"
-      },
-      {
-        "row": "MA-1022",
-        "feature": "TC-08"
       },
       {
         "row": "SP-A8",
@@ -293,10 +285,6 @@
         "feature": "MO-14"
       },
       {
-        "row": "SP-MP-50",
-        "feature": "MO-15"
-      },
-      {
         "row": "SP-MP-23",
         "feature": "MO-11a"
       },
@@ -306,10 +294,6 @@
       },
       {
         "row": "SP-MP-64",
-        "feature": "MO-11a"
-      },
-      {
-        "row": "SP-MP-70",
         "feature": "MO-11a"
       },
       {
@@ -361,14 +345,6 @@
         "feature": "PJ-17"
       },
       {
-        "row": "AS-3903",
-        "feature": "PJ-17"
-      },
-      {
-        "row": "AS-3908",
-        "feature": "PJ-17"
-      },
-      {
         "row": "SP-HA-324",
         "feature": "PJ-11"
       },
@@ -390,10 +366,6 @@
       },
       {
         "row": "SP-HA-265",
-        "feature": "PS-05"
-      },
-      {
-        "row": "AS-3901",
         "feature": "PS-05"
       },
       {
