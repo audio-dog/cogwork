@@ -1,0 +1,49 @@
+[
+  {
+    "id": "AS-7801",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "MA-1109 says that the store folder of `@cursor/sdk` outlives the Cursor program, and that no decision gives its place in the Data folder. The spec assumes the folder `cursor-agents/` at the root of the Data folder, because the store holds conversations and is not safe to delete. As in t3code, the program opens one `SqliteLocalAgentStore` for each working folder, and it gives `cursor-agents/` as the state root. The adapter sends the path in the `open` request. Two threads in one working folder use one store, and each has its own agent id. When a person deletes a thread, the store stays, as each file that a Harness keeps itself (SS-03). The other choice: the default state root of the SDK, which is outside the Data folder.",
+    "reason": "DA-01: everything that Cogwork writes for itself comes from the Data folder, records are at its root, and `cache/` holds only data that is safe to delete. t3code opens one store for each working folder, with `stateRoot` as an option of `open` (read in source).",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-cursor/src/server/CursorAgentSdk.ts#L601",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/packages/provider-cursor/src/server/textGeneration.ts#L275"
+    ],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7802",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "TS-32 says that a message or a field that an adapter does not know becomes one diagnostic event, and no row says what that event is. The spec assumes a warning in the log of the daemon. It holds the Harness, its version, the thread id, and the name of the message or of the field. It does not hold the value, because the value can be a text of the person. One live Session writes one warning for each name. The timeline shows nothing. A tool call with a name that the timeline does not know is a different case, and it has a card (MA-429). The other choice: an event in the log of the thread.",
+    "reason": "TS-32 asks for a sign of a thing that fails silently, and TS-34 keeps the content of the person out of what leaves the machine. An event in the log of the thread stays while the thread exists (SS-06), and no feature reads it.",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  },
+  {
+    "id": "AS-7803",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "MC-08 leaves to the maintainer if `chrome-devtools-mcp` sends usage statistics to Google, and no row has the answer. The spec assumes that the two entries of `.mcp.json`, `cogwork-app` and `cogwork-instance`, get the flag `--no-usage-statistics`. The other choice: no flag, as now.",
+    "reason": "The tool runs against the app of the person, and the agent check does not need the statistics. `.mcp.json` does not have the flag now (read in source).",
+    "sources": [],
+    "proof": "structure-check",
+    "state": "open"
+  },
+  {
+    "id": "AS-7804",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "shared",
+    "words": "MA-1204 sets a target: no call of the Thread store blocks the event loop of the daemon for more than 50 ms. IN-06 says that `deleteLog` of a thread of more than about 80 MB does not meet it, and no row decides what the build does. The spec assumes that the first build removes a log in one transaction at each size, and that a log of more than 80 MB is an accepted exception to the target. The other choice: the store marks the log as deleted, and then removes its records in ranges.",
+    "reason": "A long agent session has a log of about 0.5 MB (IN-08), so a log of 80 MB is rare, and the longer block occurs one time, at the deletion. The removal in ranges did not run (IN-06).",
+    "sources": [],
+    "proof": "module-test",
+    "state": "open"
+  }
+]
