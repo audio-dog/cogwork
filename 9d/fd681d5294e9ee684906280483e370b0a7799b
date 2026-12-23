@@ -1,0 +1,58 @@
+packages/decisions/src/commands.ts
+  s_c8d82926218d7d::t_41110847ba92d2 203-207,212-213,294-296
+packages/decisions/src/github.ts
+  s_c8d82926218d7d::t_c542516412a9e6 162-167
+packages/decisions/src/area-check.test.ts
+  s_c8d82926218d7d::t_c14f7076ab0fb4 223
+packages/decisions/src/map.test.ts
+  s_c8d82926218d7d::t_c542516412a9e6 3-4,15,38-48
+packages/decisions/write-a-spec.md
+  s_c8d82926218d7d::t_8c9fefe41a4ba2 126-130,147-149,198-201
+  s_c8d82926218d7d::t_0384ebab4772af 79,202
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_60896fecb79310 37-40
+  s_c8d82926218d7d::t_c542516412a9e6 29
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_60896fecb79310 249-251,259-261
+  s_c8d82926218d7d::t_c14f7076ab0fb4 237,239,242-248,252-258,262-265
+packages/decisions/src/github.test.ts
+  s_c8d82926218d7d::t_c14f7076ab0fb4 4,45,50-73
+  s_c8d82926218d7d::t_60896fecb79310 46-49
+packages/decisions/src/area.ts
+  s_c8d82926218d7d::t_8a47e38ece495b 1,30-31,38-39,43-45
+packages/decisions/src/area-check.ts
+  s_c8d82926218d7d::t_60896fecb79310 1,73,272-278
+  s_c8d82926218d7d::t_c542516412a9e6 74,186,239-240,243,245,252-253,255-268,270
+packages/decisions/src/area-rows-audit.test.ts
+  s_c8d82926218d7d::t_60896fecb79310 42-46
+  s_c8d82926218d7d::t_c14f7076ab0fb4 5,33-38,40-41,47-56
+packages/decisions/stages/audit.md
+  s_c8d82926218d7d::t_60896fecb79310 54
+packages/decisions/stages/write.md
+  s_c8d82926218d7d::t_60896fecb79310 10
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_8a47e38ece495b 21-24,58,68-69,223-224,226-227,234,240-241,244,247-251,256,261,263,273
+packages/decisions/src/map.ts
+  s_c8d82926218d7d::t_c542516412a9e6 3,16,32-44,48,52-55,63-65,70-71
+  s_c8d82926218d7d::t_60896fecb79310 45-47
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_8c9fefe41a4ba2 49,122-123,258-259
+packages/decisions/areas.md
+  s_c8d82926218d7d::t_8c9fefe41a4ba2 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9dfd681d5294e9ee684906280483e370b0a7799b",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
