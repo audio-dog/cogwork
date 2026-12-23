@@ -39,11 +39,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The machine has no MCP server, and the Tools page of Settings is open. A person selects the Project \"docs\". The card shows \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\", and below it \"No MCP servers\" with \"Add one here, or from the servers your agents use below.\"",
+    "words": "The machine has no MCP server, and the Tools page of Settings is open. A person selects the Project \"docs\". The card shows \"MCP servers apply to all projects. Select All projects to add, edit or remove them.\", and below it \"No MCP servers\" with \"Add one here.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-45", "SP-TO-6"]
+    "cites": ["SP-TO-45", "SP-TO-6", "AS-6604"]
   },
   {
     "id": "MS-02.5",
@@ -127,11 +127,21 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The server \"playwright\" is on, and the Tools page of Settings is open with the Project \"docs\" selected. A person clicks the switch \"Use playwright\". The file `projects/<ProjectId>/settings.jsonc` of \"docs\" in the Data folder has `\"mcp.servers.playwright.enabled\": false`, and the file `settings.jsonc` of the machine has no such key.",
+    "words": "The server \"playwright\" is on, and the Tools page of Settings is open with the Project \"docs\" selected. A person clicks the switch \"Use playwright\". The file `projects/<ProjectId>/settings.jsonc` of \"docs\" in the Data folder has `\"mcpServer.playwright.enabled\": false`, and the file `settings.jsonc` of the machine has no such key.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-31", "SP-TO-28", "SP-TO-111", "SP-Q324", "SET-02", "SET-06"]
+    "cites": [
+      "SP-TO-31",
+      "SP-TO-28",
+      "SP-TO-111",
+      "SP-Q324",
+      "SET-02",
+      "SET-06",
+      "SP-FR-193",
+      "MA-Q12",
+      "SP-Q321"
+    ]
   },
   {
     "id": "MS-02.13",
@@ -327,7 +337,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The switch \"Use playwright\" is off for the Project \"docs\". A person selects \"All projects\" and opens the menu \"More\" of \"playwright\". The menu shows \"Edit\" and \"Remove\".",
+    "words": "The switch \"Use postgres\" is off with \"All projects\" selected on the Tools page. A person opens the menu \"More\" of \"postgres\". The menu shows \"Edit\" and \"Remove\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
@@ -353,7 +363,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-32", "SP-TO-133", "SP-D15"]
+    "cites": ["SP-TO-32", "SP-TO-133", "SP-D15", "SP-FR-111", "SP-Q321"]
   },
   {
     "id": "MS-02.33",

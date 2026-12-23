@@ -4,7 +4,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The server \"postgres\" is off for the machine and on for the Project \"billing\", and \"billing\" is selected on the Tools page. A person clicks \"Reset Use postgres to default\". The switch \"Use postgres\" is off, and the file `projects/<ProjectId>/settings.jsonc` of \"billing\" does not have the key `mcp.servers.postgres.enabled`.",
+    "words": "The server \"postgres\" is off for the machine and on for the Project \"billing\", and \"billing\" is selected on the Tools page. A person clicks \"Reset Use postgres to default\". The switch \"Use postgres\" is off, and the file `projects/<ProjectId>/settings.jsonc` of \"billing\" does not have the key `mcpServer.postgres.enabled`.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
@@ -26,29 +26,29 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" has `\"mcp.servers.sentry.enabled\": false`, and no other Settings file has a value for \"sentry\". A person selects \"docs\" on the Tools page. The switch \"Use sentry\" is on, and the row does not show \"Project file\".",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`, and no other Settings file has a value for \"sentry\". A person selects \"docs\" on the Tools page. The switch \"Use sentry\" is on, and the row does not show \"Project file\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-33", "SP-TO-34", "SP-TO-111", "SP-TO-28", "PF-05", "AS-6501"]
+    "cites": ["SP-TO-33", "SP-TO-34", "SP-TO-111", "SP-TO-28", "PF-05", "AS-6501", "SP-Q323"]
   },
   {
     "id": "MS-02.37",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" has `\"mcp.servers.sentry.enabled\": false`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the text \"This file cannot hold this setting. The key is ignored.\"",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the line \"mcpServer.sentry.enabled Key not permitted in this file. This file cannot hold this setting. The key is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-FR-134", "SP-FR-144", "PF-16", "AS-6501"]
+    "cites": ["SP-FR-134", "SP-FR-144", "PF-16", "AS-6501", "SP-FR-141"]
   },
   {
     "id": "MS-02.38",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project file of \"docs\" has `\"mcp.servers.sentry.enabled\": false`, and the server \"sentry\" is on for the machine. A person sends a message in a new thread of \"docs\". The agent gets the MCP server \"sentry\".",
+    "words": "The Project file of \"docs\" has `\"mcpServer.sentry.enabled\": false`, and the server \"sentry\" is on for the machine. A person sends a message in a new thread of \"docs\". The agent gets the MCP server \"sentry\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Tools page of Settings is open with the Project \"docs\" selected, and the switch \"Use playwright\" is on. A person puts `\"mcp.servers.playwright.enabled\": false` by hand into the file `projects/<ProjectId>/settings.jsonc` of \"docs\". The switch on the open page goes off.",
+    "words": "The Tools page of Settings is open with the Project \"docs\" selected, and the switch \"Use playwright\" is on. A person puts `\"mcpServer.playwright.enabled\": false` by hand into the file `projects/<ProjectId>/settings.jsonc` of \"docs\". The switch on the open page goes off.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
@@ -96,14 +96,14 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-148"]
+    "cites": ["SP-TO-148", "SP-FR-116", "SP-FR-172"]
   },
   {
     "id": "MS-02.43",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcp.servers.playwright.enabled\": \"no\"`, and the server \"playwright\" is off for the machine. A person selects \"docs\" on the Tools page. The switch \"Use playwright\" is off.",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`, and the server \"playwright\" is off for the machine. A person selects \"docs\" on the Tools page. The switch \"Use playwright\" is off.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
@@ -114,72 +114,72 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcp.servers.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\", and the end of its text is \"is not valid. Expected true or false. The value is ignored.\"",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The page shows a banner with the title \"1 problem\" and the line \"mcpServer.playwright.enabled Value not valid. \"no\" is not valid. Expected true or false. The value is ignored.\"",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-144"]
+    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-144", "SP-FR-141"]
   },
   {
     "id": "MS-02.45",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcp.servers.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The row of the server \"playwright\" shows a warning text that ends with \"is not valid. Expected true or false. The value is ignored.\"",
+    "words": "The file `projects/<ProjectId>/settings.jsonc` of \"docs\" has `\"mcpServer.playwright.enabled\": \"no\"`. A person selects \"docs\" on the Tools page. The row of the server \"playwright\" shows the warning \"projects/<ProjectId>/settings.jsonc \"no\" is not valid. Expected true or false. The value is ignored.\" below its name and its address.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-02",
-    "cites": ["SP-TO-149"]
+    "cites": ["SP-TO-149", "SP-FR-132", "SP-FR-146", "AS-6606"]
   },
   {
     "id": "MS-04.1",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends a message in a new thread on Claude Code. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the title of the thread in its result.",
+    "words": "A person sends a message in a new thread on Claude Code. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["TO-21", "TO-12", "TO-11"]
+    "cites": ["TO-21", "TO-12", "TO-11", "HE-09"]
   },
   {
     "id": "MS-04.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends a message in a new thread on Codex. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the title of the thread in its result.",
+    "words": "A person sends a message in a new thread on Codex. The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["TO-21", "TO-12", "TO-11"]
+    "cites": ["TO-21", "TO-12", "TO-11", "HE-09"]
   },
   {
     "id": "MS-04.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Supervised\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the title of the thread in its result.",
+    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Supervised\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["EN-02", "TO-21", "CP-08"]
+    "cites": ["EN-02", "TO-21", "CP-08", "HE-09"]
   },
   {
     "id": "MS-04.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Full access\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the title of the thread in its result.",
+    "words": "A person sends a message in a new thread on Cursor with the Permission mode \"Full access\". The agent calls the Tool `thread-list`, and the timeline shows the completed Tool call with the name `thread-list` and with the title of the thread in its result.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["EN-02", "CP-08"]
+    "cites": ["EN-02", "CP-08", "HE-09"]
   },
   {
     "id": "MS-04.5",
@@ -223,7 +223,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AM-08", "SL-40"]
+    "cites": ["AM-08", "SL-40", "LP-294"]
   },
   {
     "id": "MS-04.9",
@@ -307,11 +307,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `mcp-servers` to list the servers. The Tool call completes, and the thread shows no approval request.",
+    "words": "A thread on Codex has the Permission mode \"Supervised\". The agent calls the Tool `settings` to find a setting. The thread shows an approval request with the name of the Tool and its input.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AS-6504", "AM-02"]
+    "cites": ["AS-6504", "TO-23", "EN-17"]
   },
   {
     "id": "MS-04.17",
@@ -322,7 +322,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AM-04", "EN-17", "TO-23", "MA-911", "AS-6504"]
+    "cites": ["AM-04", "EN-17", "TO-23", "MA-911", "AS-6504", "LP-255"]
   },
   {
     "id": "MS-04.18",
@@ -344,7 +344,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AM-04", "HT-815"]
+    "cites": ["AM-04", "HT-815", "LP-255"]
   },
   {
     "id": "MS-04.20",
@@ -355,7 +355,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-04",
-    "cites": ["AM-04", "HT-816"]
+    "cites": ["AM-04", "HT-816", "LP-255"]
   },
   {
     "id": "MS-04.21",
