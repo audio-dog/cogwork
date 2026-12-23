@@ -55,6 +55,46 @@
       {
         "row": "SK-15",
         "reason": "It is a finding that t3code gives no Skill of its own to a Harness. It decides nothing for a menu or a plugin."
+      },
+      {
+        "row": "AS-4201",
+        "reason": "Not MS-06: the row is about a pick of a command, such as `/model` and `/clear`. It is for CO-10. A pick of a Skill is in LP-289."
+      },
+      {
+        "row": "AS-6608",
+        "reason": "Not MS-02: AS-6501 decides the same point in the same way, and it has the lower number."
+      },
+      {
+        "row": "AS-6611",
+        "reason": "Not MS-02: the row is the field `level` of the Tool `mcp-servers`, which is MS-10b. SP-TO-153 gives MS-02 the state that the Tool makes."
+      },
+      {
+        "row": "MA-302",
+        "reason": "Not MS-02: the row is about the token of a server in a process that lives. It is for MS-07 and SE-05, and a switch of a Project changes no token."
+      },
+      {
+        "row": "MA-303",
+        "reason": "Not MS-02: the row is the proof that a server of a vendor works on each Harness with its token. It is for MS-07."
+      },
+      {
+        "row": "PO-52",
+        "reason": "Not MS-02: the row is about the servers in the configuration of the Harness (SP-05). It is for PS-12. MS-02 has only the servers of Cogwork."
+      },
+      {
+        "row": "AS-6603",
+        "reason": "Not MS-04: the row is about the MCP servers of an installed Plugin. It is for MS-07, MS-10a and MS-10b. MS-04 has only the Tool endpoint of Cogwork."
+      },
+      {
+        "row": "TO-A5",
+        "reason": "Not MS-04: the row is the input of the Tool `mark`, which is SA-06b."
+      },
+      {
+        "row": "MA-924",
+        "reason": "Not MS-04: the row is about a shell command that the agent starts in the background. It is for SA-04 and SA-06, and no Cogwork Tool has a part in it."
+      },
+      {
+        "row": "CS-01",
+        "reason": "Not MS-05: the field for folders is for the Skills of Cogwork and of a Plugin of Cogwork, and MS-06 lists the row. A plugin of a Harness loads from the configuration of that Harness."
       }
     ],
     "toOthers": [

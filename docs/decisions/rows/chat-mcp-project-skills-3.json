@@ -70,7 +70,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The configuration of Claude Code has the plugin \"acme\", which is on and has the Skill \"release-notes\". A person types \"/\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"/\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
@@ -83,24 +83,24 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The configuration of Claude Code has the plugin \"acme\", which is on and has the Skill \"release-notes\". A person types \"$\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"$\" in the composer of a new thread on Claude Code. The menu shows the Skill \"acme:release-notes\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
     "proof": "scenario",
     "feature": "MS-05",
-    "cites": ["SP-05", "SK-04"]
+    "cites": ["SP-05", "SK-04", "LP-289"]
   },
   {
     "id": "MS-05.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The configuration of Codex has a plugin with the Skill \"release-notes\". A person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"release-notes\".",
+    "words": "The fake Harness on Codex reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"acme:release-notes\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-05",
-    "cites": ["SP-TO-154", "SP-05", "SK-04"]
+    "cites": ["SP-TO-154", "SP-05", "SK-04", "SK-03"]
   },
   {
     "id": "MS-05.4",
@@ -131,7 +131,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu \"/\" of a new thread on Claude Code shows the Skill \"acme:release-notes\" of a plugin. A person turns the plugin off in the configuration of Claude Code, starts a new thread on Claude Code, and types \"/\". The menu does not show \"acme:release-notes\".",
+    "words": "The menu \"/\" of a new thread on Claude Code shows the Skill \"acme:release-notes\" of a plugin. The person turns the plugin off with Claude Code, and the fake Harness then does not report the Skill. The person starts a new thread on Claude Code and types \"/\". The menu does not show \"acme:release-notes\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-05",
@@ -142,7 +142,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The configuration of Claude Code has the plugin \"acme\". A person types \"acme\" in the search field of Settings. The search shows no result.",
+    "words": "The fake Harness on Claude Code reports the Skill \"acme:release-notes\" of a plugin of the person. The person types \"acme\" in the search field of Settings. The search shows no result.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-05",
@@ -164,7 +164,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person changed no setting, and the Project has the Skill \"deploy\" for Claude Code. The person types \"/\" in the composer of a new thread on Claude Code. The menu shows the commands and the Skill \"deploy\".",
+    "words": "A person changed no setting, and the fake Harness on Claude Code reports the Skill \"deploy\" of the Project. The person types \"/\" in the composer of a new thread on Claude Code. The menu shows the commands and the Skill \"deploy\".",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-automation.md"
     ],
@@ -177,7 +177,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has the Skill \"deploy\" for Codex. A person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"deploy\".",
+    "words": "The fake Harness on Codex reports the Skill \"deploy\" of the Project. A person types \"/\" in the composer of a new thread on Codex. The menu shows the Skill \"deploy\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -199,7 +199,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setting \"Show skills in slash menu\" is off, and the Project has the Skill \"deploy\". A person types \"/\" in the composer. The menu shows \"/model\", and it does not show the Skill \"deploy\".",
+    "words": "The setting \"Show skills in slash menu\" is off, and the fake Harness on Claude Code reports the Skill \"deploy\". A person types \"/\" in the composer of a new thread on Claude Code. The menu shows \"/model\", and it does not show the Skill \"deploy\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -210,7 +210,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The setting \"Show skills in slash menu\" is off, and the Project has the Skill \"deploy\". A person types \"$\" in the composer. The menu shows the Skill \"deploy\".",
+    "words": "The setting \"Show skills in slash menu\" is off, and the fake Harness on Claude Code reports the Skill \"deploy\". A person types \"$\" in the composer of a new thread on Claude Code. The menu shows the Skill \"deploy\".",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -221,7 +221,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu \"/\" of the composer shows the Skill \"deploy\". A person selects the Skill with the arrow keys and presses Enter. The composer shows a chip for the Skill, and the message is not sent.",
+    "words": "The menu \"/\" of the composer shows the Skill \"deploy\", which the fake Harness on Claude Code reports. A person selects the Skill with the arrow keys and presses Enter. The composer shows a chip for the Skill, and the message is not sent.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -265,7 +265,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "\"Advanced\" of the section \"Composer\" is closed. A person types \"slash\" in the search field of Settings and clicks the result \"Show skills in slash menu\". \"Advanced\" is open, and the row \"Show skills in slash menu\" is in view.",
+    "words": "\"Advanced\" of the section \"Composer\" is closed. A person types \"dollar\" in the search field of Settings and clicks the result \"Show skills in slash menu\". \"Advanced\" is open, and the row \"Show skills in slash menu\" is in view.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -276,7 +276,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "Claude Code gives a Skill that Cogwork ships as `cogwork:<name>` with the alias `<name>`. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows one entry for the Skill.",
+    "words": "The fake Harness on Claude Code reports a Skill that Cogwork ships as `cogwork:<name>` with the alias `<name>`. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows one entry for the Skill.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -298,7 +298,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has a Skill for Claude Code with the same name as a Skill that Cogwork ships. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows two entries, one for the Skill of the Project and one for the Skill of Cogwork.",
+    "words": "The fake Harness on Claude Code reports the Skill `<name>` of the Project and the Skill `cogwork:<name>` that Cogwork ships. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows two entries, one for the Skill of the Project and one for the Skill of Cogwork.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
@@ -335,7 +335,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
-    "cites": ["CD-02", "SK-04"]
+    "cites": ["CD-02", "SK-04", "AS-4203"]
   },
   {
     "id": "MS-06.17",
@@ -375,7 +375,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The Project has the Skill \"deploy\", and Cogwork ships a Skill. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows \"deploy\" and the Skill that Cogwork ships.",
+    "words": "The fake Harness on Claude Code reports the Skill \"deploy\" of the Project and a Skill that Cogwork ships. A person types \"/\" in the composer of a new thread on Claude Code. The menu shows \"deploy\" and the Skill that Cogwork ships.",
     "sources": [],
     "proof": "scenario",
     "feature": "MS-06",
