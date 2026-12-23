@@ -1,0 +1,31 @@
+docs/decisions/areas/chat-composer-send.json
+  s_c8d82926218d7d::t_19e1ad23201c10 27-218
+docs/decisions/rows/1523-features-composer-2.json
+  s_c8d82926218d7d::t_d02bc1b916e4c3 44-77,91-114,128-154,228-238,254-262,264,318-322,324
+docs/decisions/rows/chat-composer-send-1.json
+  s_c8d82926218d7d::t_7da1ce784766b2 1-405
+docs/decisions/rows/chat-composer-send-2.json
+  s_c8d82926218d7d::t_5b1bab188962ba 1-388
+docs/decisions/rows/chat-composer-send-3.json
+  s_c8d82926218d7d::t_b706db84c677b7 1-282
+docs/decisions/rows/chat-composer-send-assumptions-1.json
+  s_c8d82926218d7d::t_c18e8629af0508 1-24
+docs/spec/chat/composer-send.md
+  s_c8d82926218d7d::t_b268e042b81999 1-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "20987d84549aed6fc00fba5428bc0046b22f882d",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
