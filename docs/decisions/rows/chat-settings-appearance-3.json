@@ -1,0 +1,354 @@
+[
+  {
+    "id": "ST-07.18",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Dusk\" has only a dark palette. A person opens \"Create theme\" with \"Dark\" selected and types \"Dusk\" as the name. \"Light\" is selected, and the tooltip of \"Dark\" is \"“Dusk” already has a dark palette.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L459"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-202"]
+  },
+  {
+    "id": "ST-07.19",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme is \"Cogwork\". A person clicks \"Create theme\". Below \"Colors\", the panel shows \"Two colors, rest derived\" and two color fields, \"Background\" and \"Accent color\", and the switch \"Use advanced theme colors\" is off.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L57",
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1007"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203"]
+  },
+  {
+    "id": "ST-07.20",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open with \"Dark\" selected. A person types `#1a1b26` into the field \"Background hex value\". The background of the app is `#1a1b26`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L504"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203", "SP-AP-200", "SP-AP-206"]
+  },
+  {
+    "id": "ST-07.21",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Create theme\" is open. A person changes \"Accent color\" and turns the switch \"Use advanced theme colors\" on. The field \"Accent\" of \"Brand & content\" has the new color, and \"Action\" has a different color than before the change.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L289"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-203"]
+  },
+  {
+    "id": "ST-07.22",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person turns the switch \"Use advanced theme colors\" on. The panel has five groups of color fields, in this order: \"Foundation\", \"Brand & content\", \"Search\", \"Context\", \"Status\". The text \"Two colors, rest derived\" does not show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L66"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-204"]
+  },
+  {
+    "id": "ST-07.23",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. \"Foundation\" has the fields \"Background\", \"Surface\", \"Raised surface\", \"Overlay\", \"Text\", \"Muted text\", \"Border\" and \"Input\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L71"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-204"]
+  },
+  {
+    "id": "ST-07.24",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. \"Brand & content\" has the fields \"Subtle surface\", \"Highlight surface\", \"Accent\", \"Action\", \"Message surface\" and \"Code surface\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L127"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-204"]
+  },
+  {
+    "id": "ST-07.25",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. \"Search\" has \"Search matches\" and \"Current match\". \"Context\" has \"Sidebar background\", \"Sidebar controls\", \"Sidebar selection\" and \"Terminal background\". \"Status\" has \"Error\" and \"Warning\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L177"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-204"]
+  },
+  {
+    "id": "ST-07.26",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. A person types \"match\" into the field \"Filter colors\". Only \"Search matches\" and \"Current match\" show.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1020"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-205"]
+  },
+  {
+    "id": "ST-07.27",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The field \"Filter colors\" has \"match\". A person presses Escape in the field. The field is empty, each color field shows, and the theme editor stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1025"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-205"]
+  },
+  {
+    "id": "ST-07.28",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. A person types \"zzz\" into the field \"Filter colors\". The panel shows \"No matches.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1097"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-205"]
+  },
+  {
+    "id": "ST-07.29",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks the button \"Choose Background color\" of the field \"Background\". A color picker opens with the heading \"Background\", the text \"Choose a color\", a color area, the slider \"Background hue\", and the fields \"Background picker hex value\" and \"Background picker RGB value\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L167"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206"]
+  },
+  {
+    "id": "ST-07.30",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The color picker of \"Background\" is open. A person types `26, 27, 38` into the field \"Background picker RGB value\". The field \"Background picker hex value\" has `#1a1b26`, and the background of the app is `#1a1b26`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L158"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206", "SP-AP-200"]
+  },
+  {
+    "id": "ST-07.31",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The color picker of \"Accent color\" is open with the color `#ff0000`. A person moves the slider \"Accent color hue\" to the middle. The field \"Accent color picker hex value\" has `#00ffff`.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L188"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206"]
+  },
+  {
+    "id": "ST-07.32",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks a point in the color area of the color picker of \"Background\". The field \"Background picker hex value\" and the swatch of the field \"Background\" have the color of that point.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L182"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-206"]
+  },
+  {
+    "id": "ST-07.33",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the color picker of \"Background\", types a new color into \"Background picker hex value\", and presses Escape. The picker closes, the field \"Background hex value\" has the color of before, and the theme editor stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L273"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-213"]
+  },
+  {
+    "id": "ST-07.34",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The theme editor is open, and no color is selected. The header of the panel shows \"Select a color below\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1257"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207"]
+  },
+  {
+    "id": "ST-07.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The switch \"Use advanced theme colors\" is on. A person moves the pointer to the button \"Show Sidebar background usage\", which has the tooltip \"Show where Sidebar background is used\", and clicks it. The app marks the sidebar.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L376"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207"]
+  },
+  {
+    "id": "ST-07.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Show Sidebar background usage\", and two elements of the app use the color. The header of the panel shows \"Sidebar background · 2 uses\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1245"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207"]
+  },
+  {
+    "id": "ST-07.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicked \"Show Terminal background usage\", and one element of the app uses the color. The header of the panel shows \"Terminal background · 1 use\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1245"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207"]
+  },
+  {
+    "id": "ST-07.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The usage of \"Sidebar background\" shows. A person clicks the button \"Hide Sidebar background usage\", which has the tooltip \"Hide where Sidebar background is used\". The app has no mark, and the header shows \"Select a color below\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeColorPicker.tsx#L379"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-207"]
+  },
+  {
+    "id": "ST-07.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person moves the pointer to the button \"Inspect app colors\", which shows \"Inspect\" and has the tooltip \"Pick a color from the app\", and clicks it. The header shows \"Select an element · Esc to cancel\", and the button shows \"Cancel\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1261"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208"]
+  },
+  {
+    "id": "ST-07.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Inspect\" is on. A person moves the pointer to the background of the sidebar of the app. The name \"Sidebar background\" shows at the element.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/themeInspector.ts#L130"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208"]
+  },
+  {
+    "id": "ST-07.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Inspect\" is on. A person clicks a page name in the sidebar of Settings whose background is that of the sidebar. The page of Settings does not change, and \"Sidebar background\" is selected in the theme editor.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L704"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208"]
+  },
+  {
+    "id": "ST-07.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Inspect\" is on. A person clicks the button \"Cancel inspecting app colors\", which has the tooltip \"Cancel and clear the selection\". The button shows \"Inspect\", and the header shows \"Select a color below\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1271"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-208"]
+  },
+  {
+    "id": "ST-07.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Inspect\" is on. A person presses Escape. The button shows \"Inspect\", and the theme editor stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L730"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-213"]
+  },
+  {
+    "id": "ST-07.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "\"Inspect\" is off, and the keyboard focus is in the field \"Theme name\". A person presses Escape. The theme editor closes, and the page of Settings stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeEditorPanel.tsx#L1211"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-213"]
+  }
+]

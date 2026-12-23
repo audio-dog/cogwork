@@ -1,0 +1,364 @@
+[
+  {
+    "id": "ST-07.99",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom theme \"Rosewood\" exists. A person adds a theme with the name \"Rosewood\". The dialog shows \"Already installed\", \"Rosewood\", and the buttons \"Update existing\", \"Keep both\", \"Back\" and \"Cancel\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L518"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219"]
+  },
+  {
+    "id": "ST-07.100",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows \"Already installed\" for \"Rosewood\". A person clicks \"Update existing\". The dialog closes, a toast shows \"Rosewood updated\", and the grid has one card \"Rosewood\" with the new colors.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L386"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219", "SP-AP-222"]
+  },
+  {
+    "id": "ST-07.101",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The custom themes \"Rosewood\" and \"Dusk\" exist. A person drops new files of the two themes on the area \"Theme file\" and clicks \"Update existing\". A toast shows \"2 themes updated\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSettings.tsx#L911"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-222"]
+  },
+  {
+    "id": "ST-07.102",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows \"Already installed\" for \"Rosewood\". A person clicks \"Keep both\". The grid has the card \"Rosewood\" and a second card with a new name.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L363"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219"]
+  },
+  {
+    "id": "ST-07.103",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows \"Already installed\" for \"Rosewood\". A person clicks \"Back\". The dialog shows the area \"Theme file\" and the field \"Theme JSON\" with the text of before.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L536"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219"]
+  },
+  {
+    "id": "ST-07.104",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows \"Already installed\" for \"Rosewood\". A person clicks \"Cancel\". The dialog closes, and the card \"Rosewood\" has the same colors as before.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L539"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-219"]
+  },
+  {
+    "id": "ST-07.105",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person chooses a file of 300 KB in the dialog \"Add a theme\". An alert at the foot of the dialog shows \"That file is 300 KB. Theme files are only a few KB, so this one was not read (limit 256 KB).\", and the field \"Theme JSON\" is empty.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L43"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-220"]
+  },
+  {
+    "id": "ST-07.106",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person pastes a text of 300 KB into the field \"Theme JSON\" and clicks \"Add theme\". The alert shows \"That file is 300 KB. Theme files are only a few KB, so this one was not read (limit 256 KB).\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L425"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-220"]
+  },
+  {
+    "id": "ST-07.107",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types `{` into the field \"Theme JSON\" and clicks \"Add theme\". An alert at the foot of the dialog shows \"That theme file is not valid JSON.\", and the dialog stays open.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/vscodeThemeImport.ts#L232"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-221"]
+  },
+  {
+    "id": "ST-07.108",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person drops three files on the area \"Theme file\": the theme \"Rosewood\", and `a.json` and `b.json`, which are not valid JSON. The grid has the card \"Rosewood\", the dialog stays open, and the alert has one part for `a.json` and one for `b.json`, with \"; \" between them.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L278"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-221", "SP-AP-222"]
+  },
+  {
+    "id": "ST-07.109",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog \"Add a theme\" is open, and its search field is empty. A person presses Escape. The dialog closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeImportDialog.tsx#L199"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-24"]
+  },
+  {
+    "id": "ST-07.110",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the dialog \"Add a theme\". It shows \"Search community themes\", \"Find open-source themes from Open VSX.\", the field \"Search Open VSX themes\" with the placeholder \"Search themes...\", and \"Popular\" with the buttons \"Dracula\", \"Catppuccin\", \"Nord\" and \"Tokyo Night\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L311"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223", "SP-AP-196"]
+  },
+  {
+    "id": "ST-07.111",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the dialog \"Add a theme\" and closes it. Cogwork sent no request to Open VSX.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-196"]
+  },
+  {
+    "id": "ST-07.112",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Open VSX has two themes for \"nord\". A person types \"nord\" into the field \"Search Open VSX themes\". The dialog shows the two themes, and a screen reader gets the status \"2 supported themes found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L185"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-196", "SP-AP-223", "SP-AP-224"]
+  },
+  {
+    "id": "ST-07.113",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Open VSX has one theme for \"dusk\". A person types \"dusk\" into the field \"Search Open VSX themes\". A screen reader gets the status \"1 supported theme found.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L400"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.114",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Dracula\" in the line \"Popular\". The field \"Search Open VSX themes\" has \"Dracula\", and the dialog shows the results for it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L354"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.115",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person types a search, and Open VSX does not answer yet. The dialog shows \"Searching themes...\" with a spinner.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L420"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.116",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows results of a search. The select \"Sort themes\" shows \"Most downloaded\", and its list has \"Most downloaded\", \"Best rated\", \"Newest\" and \"Most relevant\", in this order.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L38"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.117",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The dialog shows results of a search. A person selects \"Newest\" in \"Sort themes\". The newest theme is the first result.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L201"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-223"]
+  },
+  {
+    "id": "ST-07.118",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Open VSX has no theme for \"zzzz\". A person types \"zzzz\" into the field \"Search Open VSX themes\". The dialog shows \"No supported open-source themes found\" and \"Try a broader search.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L426"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.119",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search has the result \"Nord\" with 1,200 downloads, a description and a source. The result shows \"Nord\", \"1.2K downloads\", the description, the link \"View source for Nord\" and the button \"Install Nord\", which shows \"Install\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L438"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.120",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search has a result with 1 download and no description. The result shows \"1 download\" and \"A community color theme for your editor.\"",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L455"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.121",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The search has the result \"Nord\", which has one variant. A person clicks \"Install Nord\". The dialog closes, a toast shows \"Nord added\", and the grid has the card \"Nord\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L270"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224", "SP-AP-222"]
+  },
+  {
+    "id": "ST-07.122",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person clicks \"Install Nord\", and Open VSX does not answer yet. The button has the name \"Installing Nord\" and shows \"Installing...\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L481"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.123",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person installed \"Nord\" from the search. The person searches \"nord\" again in the dialog \"Add a theme\". The button of the result \"Nord\" has the name \"Update Nord\" and shows \"Update\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L440"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-224"]
+  },
+  {
+    "id": "ST-07.124",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The result \"Nord\" is installed. A person clicks \"Update Nord\". A dialog shows \"Update “Nord”?\", \"This replaces its installed variants, including any local edits. Variants no longer in the extension will be removed.\", and the buttons \"Cancel\" and \"Update theme\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L513"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-225"]
+  },
+  {
+    "id": "ST-07.125",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person edited the installed theme \"Nord\", and the dialog \"Update “Nord”?\" is open. The person clicks \"Cancel\". The theme \"Nord\" has the edit.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L534"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-225"]
+  },
+  {
+    "id": "ST-07.126",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person edited the installed theme \"Nord\", and the dialog \"Update “Nord”?\" is open. The person clicks \"Update theme\". A toast shows \"Nord updated\", and \"Nord\" has the colors of Open VSX.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/settings/ThemeSearchSection.tsx#L537"
+    ],
+    "proof": "scenario",
+    "feature": "ST-07",
+    "cites": ["SP-AP-225", "SP-AP-222"]
+  }
+]
