@@ -375,10 +375,10 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person forked a thread on Cursor, and sends a message in the new thread. The first turn of the new thread shows the line \"Context handoff\", then the reply of the agent.",
+    "words": "A person forked a thread on Cursor, and sends a message in the new thread. The first turn of the new thread starts with the line \"Context handoff\", and the reply of the agent is below it.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-28",
-    "cites": ["PH-A1", "PH-80", "FS-D3"]
+    "cites": ["PH-A1", "PH-80", "FS-D3", "PH-61"]
   }
 ]

@@ -93,7 +93,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["RD-706", "RD-932"]
+    "cites": ["RD-706", "RD-932", "SET-07"]
   },
   {
     "id": "TH-25.10",
@@ -338,57 +338,57 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The open thread has a Subagent, and a person did not change \"Open subagents and side chats in\". The person clicks the Subagent in the section \"Lineage\" of the details card. The right panel shows a tab with the title of the Subagent and its timeline, and the chat column continues to show the open thread.",
+    "words": "The open thread has a Subagent that works, and a person did not change \"Open subagents and side chats in\". The person clicks the Subagent in the section \"Lineage\" of the details card. The right panel shows a tab with the title of the Subagent and its timeline, and the chat column continues to show the open thread.",
     "sources": [
       "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/t3code-feature-inventory-threads.md#L41"
     ],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14", "LP-294"]
   },
   {
     "id": "TH-26.2",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent in the section \"Lineage\" of the details card with `Mod` held. The main view shows the thread of the Subagent.",
+    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent that works in the section \"Lineage\" of the details card with `Mod` held. The main view shows the thread of the Subagent.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-11", "SP-CH-14"]
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
   },
   {
     "id": "TH-26.3",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent in the section \"Lineage\" of the details card with the middle button of the mouse. The main view shows the thread of the Subagent.",
+    "words": "A person did not change \"Open subagents and side chats in\", and clicks a Subagent that works in the section \"Lineage\" of the details card with the middle button of the mouse. The main view shows the thread of the Subagent.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-11", "SP-CH-14"]
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
   },
   {
     "id": "TH-26.4",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent in the section \"Lineage\" of the details card. The main view shows the thread of the Subagent.",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent that works in the section \"Lineage\" of the details card. The main view shows the thread of the Subagent.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14"]
+    "cites": ["SP-CH-10", "SP-CH-11", "SP-CH-14", "LP-294"]
   },
   {
     "id": "TH-26.5",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent in the section \"Lineage\" of the details card with `Mod` held. The right panel shows a tab with the timeline of the Subagent.",
+    "words": "A person set \"Open subagents and side chats in\" to \"Main view\", and clicks a Subagent that works in the section \"Lineage\" of the details card with `Mod` held. The right panel shows a tab with the timeline of the Subagent.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-26",
-    "cites": ["SP-CH-11", "SP-CH-14"]
+    "cites": ["SP-CH-11", "SP-CH-14", "LP-294"]
   },
   {
     "id": "TH-26.6",
