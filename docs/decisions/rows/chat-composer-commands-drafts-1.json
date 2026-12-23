@@ -175,7 +175,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "CO-10",
-    "cites": ["HI-55", "HI-01"]
+    "cites": ["HI-55", "HI-01", "TS-05"]
   },
   {
     "id": "CO-10.17",
