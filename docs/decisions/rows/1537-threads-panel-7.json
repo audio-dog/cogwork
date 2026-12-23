@@ -168,7 +168,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["WR-65", "WR-54", "WR-A3"]
+    "cites": ["WR-65", "WR-54", "WR-A3", "MA-323", "AS-311"]
   },
   {
     "id": "TH-23.59",
@@ -190,7 +190,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["WR-G1", "WR-46", "WR-56"]
+    "cites": ["WR-G1", "WR-46", "WR-56", "MA-323"]
   },
   {
     "id": "TH-23.61",
@@ -201,7 +201,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["WR-46", "WR-Q2", "LP-60"]
+    "cites": ["WR-46", "WR-Q2", "LP-60", "MA-532"]
   },
   {
     "id": "TH-23.62",
@@ -240,7 +240,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-23",
-    "cites": ["SL-21", "AM-10", "HI-62", "WR-46"]
+    "cites": ["SL-21", "AM-10", "HI-62", "WR-46", "MA-1004"]
   },
   {
     "id": "TH-23.65",
@@ -334,7 +334,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-25",
-    "cites": ["WR-60", "AS-310"]
+    "cites": ["WR-60", "LP-129"]
   },
   {
     "id": "TH-27.41",
@@ -345,7 +345,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-81"]
+    "cites": ["PH-81", "MA-247"]
   },
   {
     "id": "TH-27.42",

@@ -268,7 +268,7 @@
     ],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-81"]
+    "cites": ["PH-81", "MA-402"]
   },
   {
     "id": "TH-27.7",
@@ -310,13 +310,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person sends the first message in a side chat. With the message, the fake Harness gets \"You are in a side chat beside the main thread.\", then a sentence with \"in the same working folder\", then \"Answer the user's questions; do not continue or redo the main thread's task.\"",
-    "sources": [
-      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/orchestration-v2/ContextHandoffService.ts#L283"
-    ],
+    "words": "A person sends the first message in a side chat. Before the message, the fake Harness gets \"This thread is a side chat beside the main thread\" with the main thread, then \"The main thread can still run in the same working folder. Answer the questions of the person in this side chat. Do not continue the task of the main thread, and do not change a file unless the person asks for it in this side chat.\"",
+    "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-81"]
+    "cites": ["PH-81", "MA-247"]
   },
   {
     "id": "TH-27.11",
@@ -334,22 +332,22 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The main thread completes a turn after a person started a side chat, and the person sends a message in the side chat. With the message, the fake Harness gets the activity of that turn and a pointer to the Tool `thread-read` for the main thread.",
+    "words": "The main thread completes a turn after a person started a side chat, and the person sends a message in the side chat. Before the message, the fake Harness gets \"Activity of the main thread\", then \"after this side chat started. It is context, not a request.\", then \"Read more of it with the tool thread-read\" with the main thread, then the activity of that turn.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-81"]
+    "cites": ["PH-81", "MA-247"]
   },
   {
     "id": "TH-27.13",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The main thread has more than 8,000 characters of activity after the start of a side chat, and a person sends a message in the side chat. The activity of the main thread that the fake Harness gets has at most 8,000 characters, and it has the newest part.",
+    "words": "The main thread has more than 8,000 characters of activity after the start of a side chat, and a person sends a message in the side chat. Before the message, the fake Harness gets \"[the older part is not included]\", then the last 8,000 characters of that activity.",
     "sources": [],
     "proof": "scenario",
     "feature": "TH-27",
-    "cites": ["PH-81"]
+    "cites": ["PH-81", "MA-247"]
   },
   {
     "id": "TH-27.14",

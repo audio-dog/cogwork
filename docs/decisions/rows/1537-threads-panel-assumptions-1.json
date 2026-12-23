@@ -27,7 +27,7 @@
     "kind": "assumption",
     "system": "chat",
     "words": "LP-148 gives the right panel five tabs, and the menu of LP-149 cannot add \"Diff\", \"Files\", \"Subagents\" or \"Linked\" again. In t3code a person closes each tab. The spec assumes that these tabs always show and do not close, and that a tab that the person adds (a thread, a side chat, a terminal, a file) closes and opens again. GC-41 gives the one exception: a thread whose working folder has no Repository has no tab \"Diff\". The other choice: each tab closes, and the menu also lists the tabs that are closed.",
-    "reason": "The prototype shows no close control on the five tabs. A closed tab that no control can add is a dead end.",
+    "reason": "LP-148 says that the five tabs exist, and MA-616 gives their layout to the t3code source, but no row says that they close. A closed tab that no control can add is a dead end.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
@@ -88,12 +88,12 @@
     "state": "open"
   },
   {
-    "id": "AS-310",
+    "id": "AS-311",
     "ticket": 1537,
     "kind": "assumption",
     "system": "chat",
-    "words": "WR-60 puts the control \"Toggle terminal drawer\" into the top bar. In the prototype, a click opens the right panel on the tab \"Terminal\", and a second click closes the panel. CD-04 and TE-01 give Cogwork the terminal drawer of t3code. The spec assumes that the control opens and closes the terminal drawer, and that the right panel does not change. The other choice: the control opens the tab \"Terminal\" of the right panel, as in the prototype.",
-    "reason": "CD-04 is the newest of these sources, and it names the terminal drawer as a surface that Cogwork builds from the UI of t3code. The name of the control names the drawer.",
+    "words": "MA-323 gives a Run the first status that is true, and \"Not done\" (3) is before \"Queued\" (7). WR-65 and WR-A3 say that the row of a thread whose Run waits for a retry time shows \"Queued\" with the reason. The spec assumes that the row shows \"Queued\" and \"Retry at 14:05\" while the Work item waits for the retry time, and not \"Not done\". The other choice: the row shows \"Not done\" until the new Run starts.",
+    "reason": "WR-65 names this case, and MA-323 gives the general order.",
     "sources": [],
     "proof": "scenario",
     "state": "open"
