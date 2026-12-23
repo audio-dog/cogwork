@@ -1,0 +1,421 @@
+[
+  {
+    "id": "TE-01.35",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer has one terminal, \"Terminal 1\". A person clicks \"New Terminal\". The drawer shows only the new terminal, and the focus is in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1951"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-62"]
+  },
+  {
+    "id": "TE-01.36",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person added a terminal with \"New Terminal\" to a drawer with \"Terminal 1\". The list at the right of the drawer shows two groups \"Single\" with the count 1, one with \"Terminal 1\" and one with \"Terminal 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1528"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.37",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has \"Terminal 1\" and \"Terminal 2\" in two groups, and it shows \"Terminal 2\". A person clicks \"Terminal 1\" in the list. The drawer shows \"Terminal 1\", and the focus is in it.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1591"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.38",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has the group \"Side by side\" with two terminals and the group \"Single\", and it shows the group \"Single\". A person clicks the row \"Side by side\" in the list. The drawer shows the two terminals of that group.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1548"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.39",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "Two terminals are side by side, and the focus is in the left one. A person clicks in the right one. The focus is in the right one, and its row is the active row of the list.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1468"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.40",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The drawer has \"Terminal 1\" and \"Terminal 2\", and \"Terminal 2\" is active. A person clicks \"Close Terminal\". The list has no \"Terminal 2\", and the drawer shows \"Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1817"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61"]
+  },
+  {
+    "id": "TE-01.41",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The drawer has \"Terminal 1\" and \"Terminal 2\", and \"Terminal 2\" is active. A person clicks the button \"Close Terminal 1\" on the row of \"Terminal 1\". \"Terminal 1\" goes, and the drawer shows \"Terminal 2\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1563"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.42",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. A command runs in the only terminal of the drawer. A person clicks \"Close Terminal\". The process of the command does not run.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/server/src/terminal/Manager.ts#L2737"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.43",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The drawer has one terminal, and a person clicks \"Close Terminal\". The terminal drawer closes.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminalUiStateStore.ts#L411"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.44",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 2\". A person types `exit` and presses Enter. \"Terminal 2\" goes from the drawer, and the drawer shows \"Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L628"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.45",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The drawer has \"Terminal 1\" and \"Terminal 2\", and the focus is in \"Terminal 2\". A person presses `Mod+W`. \"Terminal 2\" goes from the drawer, and the window stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.46",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The setting \"Terminal close confirmation\" is off. The terminal drawer is open, and the focus is in the composer. A person presses `Mod+W`. The terminal of the drawer stays.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.47",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has \"Terminal 1\", and the focus is in it. A person presses `Mod+N`. The drawer shows a new terminal, \"Terminal 2\", and the main view shows the same thread.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-62", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.48",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 1\". A person presses `Mod+}`. The focus is in \"Terminal 2\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-64", "SP-KB-311"]
+  },
+  {
+    "id": "TE-01.49",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 3\". A person presses `Mod+}`. The focus is in \"Terminal 1\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/cycleThreadTerminal.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-64"]
+  },
+  {
+    "id": "TE-01.50",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 2\". A person presses `Mod+{`. The focus is in \"Terminal 1\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-66", "SP-KB-311"]
+  },
+  {
+    "id": "TE-01.51",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS. The drawer has \"Terminal 1\", \"Terminal 2\" and \"Terminal 3\", and the focus is in \"Terminal 1\". A person presses `Mod+{`. The focus is in \"Terminal 3\".",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/lib/cycleThreadTerminal.ts#L40"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-66"]
+  },
+  {
+    "id": "TE-01.52",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has one terminal, and the focus is in it. A person presses `Mod+D`. The drawer shows two terminals side by side.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.53",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has one terminal, and the focus is in the composer. A person presses `Mod+D`. The drawer continues to show one terminal.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.54",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The drawer has one terminal, and the focus is in it. A person presses `Mod+Shift+D`. The drawer shows two terminals, one above the other.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-68", "SP-KB-227"]
+  },
+  {
+    "id": "TE-01.55",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Terminal\" has the row \"Terminal: Close\" with the key caps of `Mod+W`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-61", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.56",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Terminal\" has the row \"Terminal: New\" with the key caps of `Mod+N`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-62", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.57",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Terminal\" has the row \"Terminal: Split\" with the key caps of `Mod+D`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-67", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.58",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Terminal\" has the row \"Terminal: Split Vertical\" with the key caps of `Mod+Shift+D`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-68", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.59",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the page Keybindings of Settings. The group \"Terminal\" has the row \"Terminal: Toggle\" with the key caps of `Mod+J`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-69", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.60",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and a person opens the page Keybindings of Settings. The group \"Terminal\" has a row \"Terminal: Next\" with the key caps of `Mod+}`, and a row \"Terminal: Next\" with the key caps of `Control+Alt+]`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-64", "KB-63", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.61",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The app runs on macOS, and a person opens the page Keybindings of Settings. The group \"Terminal\" has a row \"Terminal: Previous\" with the key caps of `Mod+{`, and a row \"Terminal: Previous\" with the key caps of `Control+Alt+[`.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["KB-66", "KB-65", "SP-KB-224", "SP-KB-21"]
+  },
+  {
+    "id": "TE-01.62",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has a rule with the key `Mod+Y`, the command `sidebar.toggle` and the condition `terminalOpen`. The sidebar and the terminal drawer are open, and the focus is in the composer. A person presses `Mod+Y`. The sidebar closes.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-KB-227", "SP-KB-96"]
+  },
+  {
+    "id": "TE-01.63",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The file `keybindings.jsonc` has a rule with the key `Mod+Y`, the command `sidebar.toggle` and the condition `terminalOpen`. The sidebar is open, and the terminal drawer is closed. A person presses `Mod+Y`. The sidebar stays open.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SP-KB-227", "SP-KB-96"]
+  },
+  {
+    "id": "TE-01.64",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person opens the terminal drawer of a new thread in a window that is 900 px high. The drawer is 280 px high.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/types.ts#L34"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.65",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer is 280 px high. A person drags its top edge 100 px up. The drawer is 380 px high.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L1840"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.66",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The terminal drawer is open, and a person drags its top edge to the bottom of the window. The drawer is 180 px high.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L116"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.67",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "The window is 800 px high, and a person drags the top edge of the terminal drawer to the top of the window. The drawer is at most 600 px high, and the composer and the top bar show in full.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/ThreadTerminalDrawer.tsx#L117"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": []
+  },
+  {
+    "id": "TE-01.68",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the height of the terminal drawer of a thread to 380 px, and starts the app again. The drawer of the thread is open and 380 px high.",
+    "sources": [
+      "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/terminalUiStateStore.ts#L836"
+    ],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SET-07"]
+  },
+  {
+    "id": "TE-01.69",
+    "ticket": 1537,
+    "kind": "acceptance-line",
+    "system": "chat",
+    "words": "A person changed the height of the terminal drawer to 380 px, and reads `settings.jsonc` in the Data folder. The file has no key for the height of the drawer.",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "TE-01",
+    "cites": ["SET-07"]
+  }
+]

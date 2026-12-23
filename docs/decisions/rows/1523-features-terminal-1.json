@@ -11,8 +11,63 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A drawer holds terminals that run on the machine of the thread. The person adds, splits, and closes them.",
-    "files": ["docs/user/terminal.md", "apps/web/src/components/ThreadTerminalDrawer.tsx"],
-    "bears": ["SP-A3", "GC-06", "TH-25", "TH-27"]
+    "files": [
+      "docs/user/terminal.md",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/chat/ChatTerminalDrawers.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/terminalUiStateStore.ts",
+      "apps/web/src/components/chat/PanelLayoutControls.tsx",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts",
+      "apps/web/src/lib/terminalCloseShortcut.ts",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "packages/shared/src/terminalLabels.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/terminal/NodePtyAdapter.ts",
+      "apps/server/src/workspace/restoreMissingWorktree.ts"
+    ],
+    "bears": [
+      "SP-A3",
+      "GC-06",
+      "TH-25",
+      "TH-27",
+      "WR-60",
+      "LP-129",
+      "KB-61",
+      "KB-62",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "KB-69",
+      "LP-D9",
+      "MA-620",
+      "GC-01",
+      "GC-16",
+      "MA-622",
+      "WR-G4",
+      "SP-KB-Q4",
+      "SP-KB-21",
+      "SP-KB-96",
+      "SP-KB-224",
+      "SP-KB-227",
+      "SP-KB-311",
+      "SP-AP-136",
+      "SP-AP-142",
+      "SP-AP-144",
+      "SP-AP-180",
+      "SP-AP-197",
+      "SP-AP-204",
+      "SET-07",
+      "AS-5402",
+      "AS-5406",
+      "AS-5409"
+    ]
   },
   {
     "id": "TE-02",
@@ -26,8 +81,18 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Each terminal keeps 5,000 lines on the server. They are there after a reconnect.",
-    "files": ["docs/user/terminal.md", "apps/server/src/terminal/Manager.ts"],
-    "bears": []
+    "files": [
+      "docs/user/terminal.md",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/terminal/OutputProtocol.ts",
+      "apps/server/src/orchestration-v2/ResourceCleanupService.ts",
+      "packages/shared/src/terminalOutput.ts",
+      "packages/client-runtime/src/state/terminalOutput.ts",
+      "packages/client-runtime/src/state/terminalSession.ts",
+      "apps/web/src/state/terminalSessions.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx"
+    ],
+    "bears": ["DF-03", "DF-04", "SS-03", "AS-5405"]
   },
   {
     "id": "TE-03",
@@ -41,8 +106,39 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A terminal also opens as a tab in the right panel.",
-    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/RightPanelTabs.tsx"],
-    "bears": ["TH-25", "LP-148", "LP-153"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/RightPanelTabs.tsx",
+      "apps/web/src/rightPanelStore.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/chat/RightPanelSurfaceContent.tsx",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/hooks/useRightPanelSurfaceClose.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts"
+    ],
+    "bears": [
+      "TH-25",
+      "LP-148",
+      "LP-153",
+      "LP-149",
+      "AS-304",
+      "WR-67",
+      "RD-718",
+      "GC-01",
+      "KB-61",
+      "KB-62",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "SP-KB-Q4",
+      "AS-5401",
+      "AS-5409"
+    ]
   },
   {
     "id": "TE-04",
@@ -56,8 +152,22 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The person selects terminal output and adds it to the composer as a chip.",
-    "files": ["docs/user/composer.md", "apps/web/src/components/chat/TerminalContextInlineChip.tsx"],
-    "bears": []
+    "files": [
+      "docs/user/composer.md",
+      "apps/web/src/components/chat/TerminalContextInlineChip.tsx",
+      "apps/web/src/components/chat/ComposerPendingTerminalContexts.tsx",
+      "apps/web/src/components/chat/UserMessageContextChips.tsx",
+      "apps/web/src/components/composerContextPresentation.tsx",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/lib/terminalContext.ts",
+      "apps/web/src/lib/composerContextRecords.ts",
+      "apps/web/src/composerDraftStore.ts",
+      "apps/web/src/components/chat/ChatComposer.tsx",
+      "apps/web/src/components/chat/useComposerSend.ts",
+      "apps/web/src/components/ChatView.logic.ts",
+      "packages/shared/src/composerContextReferences.ts"
+    ],
+    "bears": ["LP-233", "LP-290", "MA-434", "HI-46"]
   },
   {
     "id": "TE-05",
@@ -72,8 +182,16 @@
     "proof": "scenario",
     "answer": "In",
     "does": "A URL or a file path in the terminal opens in the browser panel or the file viewer.",
-    "files": ["apps/web/src/terminal-links.ts"],
-    "bears": ["FS-A2"]
+    "files": [
+      "apps/web/src/terminal-links.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "apps/web/src/browser/useOpenInSystemBrowser.ts",
+      "apps/web/src/editorPreferences.ts",
+      "apps/web/src/hooks/useFileMetadata.ts",
+      "packages/shared/src/fileLinks.ts"
+    ],
+    "bears": ["FS-A2", "SP-Q511", "LP-251", "AS-5403"]
   },
   {
     "id": "TE-06",
@@ -88,8 +206,30 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The thread details list the local servers that the terminals or the agent started, with ports. A click opens one in the browser panel. Stop ends it.",
-    "files": ["docs/user/thread-sidebar.md", "apps/web/src/components/chat/ThreadServersPanel.tsx"],
-    "bears": ["FS-A2", "PO-31"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/web/src/components/chat/ThreadServersPanel.tsx",
+      "apps/web/src/components/chat/ThreadDetailsPanel.tsx",
+      "apps/web/src/components/chat/threadDetailsItems.ts",
+      "apps/web/src/portDiscoveryState.ts",
+      "apps/server/src/preview/PortScanner.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts",
+      "apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts"
+    ],
+    "bears": [
+      "FS-A2",
+      "PO-31",
+      "SP-AP-34",
+      "SP-AP-44",
+      "SP-AP-171",
+      "LP-293",
+      "MA-1017",
+      "MA-1022",
+      "MA-1110",
+      "AS-5404",
+      "AS-5407"
+    ]
   },
   {
     "id": "TE-07",
@@ -104,7 +244,7 @@
     "answer": "In",
     "does": "`T3CODE_TERMINAL_SHELL` sets the shell of new terminals.",
     "files": ["docs/user/terminal.md", "apps/server/src/terminal/Manager.ts"],
-    "bears": []
+    "bears": ["PF-18", "RD-1003", "AS-5408"]
   },
   {
     "id": "TE-08",
