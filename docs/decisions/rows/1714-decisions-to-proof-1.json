@@ -142,22 +142,24 @@
   {
     "id": "DC-15",
     "ticket": 1714,
-    "kind": "decision",
     "system": "shared",
     "words": "A prototype row of behaviour or of state needs an acceptance line that cites it. A prototype row of words or of layout needs a result from a picture compare: the Scenario of the built screen saves a picture in the same state as the prototype, the reviewer of DC-13 compares the two with the rows as its list, and it writes a result for each row.",
     "reason": "One assertion for each of about 1,400 rows of words and layout breaks on each small change. A missed word costs little, and the behaviour rows get a hard check.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
-    "proof": "module-test"
+    "proof": "module-test",
+    "kind": "rule",
+    "when": "prototype-item"
   },
   {
     "id": "DC-16",
     "ticket": 1714,
-    "kind": "decision",
     "system": "shared",
     "words": "A build ticket starts from the component of the prototype and connects it to real data, with judgement. It keeps the spacing, the layout and the features of the prototype. It uses the parts of `packages/ui` and does not make its own. The prototype branches merge into `main` as routes, and the deletion list removes each route when its screen is built.",
     "reason": "The maintainer accepted the prototypes by sight. A screen that an agent writes again from 2,600 rows of prose is one more copy.",
     "sources": ["https://github.com/audio-dog/cogwork/issues/1714#issuecomment-7851319138"],
-    "proof": "structure-check"
+    "proof": "structure-check",
+    "kind": "rule",
+    "when": "prototype-item"
   },
   {
     "id": "DC-17",

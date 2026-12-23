@@ -16,7 +16,6 @@
   {
     "id": "MA-329",
     "ticket": 1771,
-    "kind": "decision",
     "system": "shared",
     "words": "A pull request that deletes a prototype screen also deletes the prototype Scenarios that make its pictures. So the picture compare of DC-15 uses the pictures that the prototype Scenarios make on the base commit of that pull request. `pnpm --filter @cogwork/scenarios prototype-states src/<file>` makes them in a checkout of the base commit, after a build of the desktop app.",
     "reason": "RD-2101 to RD-2113 delete the route and its Scenarios in the change that makes the screen.",
@@ -27,7 +26,9 @@
     ],
     "proof": {
       "none": "a step of the picture compare: its result shows it (DC-15)"
-    }
+    },
+    "kind": "rule",
+    "when": "prototype-item"
   },
   {
     "id": "MA-624",

@@ -2,7 +2,6 @@
   {
     "id": "MA-821",
     "ticket": 1714,
-    "kind": "decision",
     "system": "shared",
     "words": "A build ticket can write a component of a prototype again when the component does not meet the coding standards. The picture compare of DC-15 then guards the words and the layout. About half of the prototype files do not import `@cogwork/ui` (163 of 307 do), and 42 contain a raw `<button>`, `<input>`, `<select>` or `<textarea>`, so expect this often.",
     "reason": "It explains \"with judgement\" in DC-16. The counts are from the correction of 2026-12-18 (ran).",
@@ -12,7 +11,9 @@
     ],
     "proof": {
       "none": "a permission; DC-15 guards the result"
-    }
+    },
+    "kind": "rule",
+    "when": "prototype-item"
   },
   {
     "id": "MA-822",

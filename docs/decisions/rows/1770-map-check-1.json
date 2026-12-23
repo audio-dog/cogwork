@@ -34,7 +34,6 @@
   {
     "id": "MA-817",
     "ticket": 1770,
-    "kind": "decision",
     "system": "shared",
     "words": "The fourth reviewer (DC-13) writes its answer for each acceptance line into the body of the pull request, in a part named \"Line review\". There is no result file for this answer, and the script does not read it.",
     "reason": "The Scenario step of each line is the proof that CI checks (DC-12).",
@@ -44,12 +43,13 @@
     ],
     "proof": {
       "none": "a text in the body of each pull request"
-    }
+    },
+    "kind": "rule",
+    "when": "scenario"
   },
   {
     "id": "MA-818",
     "ticket": 1770,
-    "kind": "decision",
     "system": "shared",
     "words": "The result of a picture compare (DC-15) is an entry `{ \"kind\": \"picture-compare\", \"row\": \"<ID>\", \"agrees\": true }` in a file of `docs/decisions/results/*.json`, in the pull request that builds the screen. `agrees` is `false` when the pictures do not agree, and the row then stays open. The picture of the prototype comes from the base commit of the pull request: from `pnpm scenarios:states` on that commit, or from the artifacts of the CI workflow \"Prototype States\" (kept 7 days).",
     "reason": "The same pull request deletes the prototype.",
@@ -57,7 +57,9 @@
       "https://github.com/audio-dog/cogwork/issues/1770#issuecomment-7921060552",
       "https://github.com/audio-dog/cogwork/blob/main/packages/decisions/build-a-ticket.md"
     ],
-    "proof": "module-test"
+    "proof": "module-test",
+    "kind": "rule",
+    "when": "prototype-item"
   },
   {
     "id": "MA-819",

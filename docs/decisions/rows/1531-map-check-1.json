@@ -15,7 +15,6 @@
   {
     "id": "MA-102",
     "ticket": 1531,
-    "kind": "decision",
     "system": "shared",
     "words": "A feature on a Harness is not done until its case of the Harness test set has a Recording for that Harness. The build ticket of the feature makes the live run that saves the Recording.",
     "reason": "The Recording is the proof that the case passed on the real Harness (TS-14). For a state that nobody can cause on request, the Recording has the origin `written` (TS-06). ADR 0072, decided with the maintainer on 2026-12-18.",
@@ -23,7 +22,9 @@
       "https://github.com/audio-dog/cogwork/blob/main/docs/adr/0072-each-harness-adapter-passes-one-test-set-and-a-recording-is-the-proof-of-a-live-run.md",
       "https://github.com/audio-dog/cogwork/issues/1531#issuecomment-7849449607"
     ],
-    "proof": "harness-case"
+    "proof": "harness-case",
+    "kind": "rule",
+    "when": "harness-case"
   },
   {
     "id": "MA-123",

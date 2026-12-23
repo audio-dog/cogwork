@@ -367,5 +367,16 @@
     "proof": "scenario",
     "feature": "AU-03",
     "cites": ["CM-08"]
+  },
+  {
+    "id": "AU-03.15",
+    "ticket": 1538,
+    "kind": "acceptance-line",
+    "system": "afk",
+    "words": "The Workflow \"Morning summary\" sends a message to the open thread, and the details card shows the section \"Workflows\". A person right-clicks the card, and clicks \"Automations\" in the menu \"Show in thread details\". The card has no section \"Workflows\".",
+    "sources": [],
+    "proof": "scenario",
+    "feature": "AU-03",
+    "cites": ["SP-AP-45", "WE-106"]
   }
 ]
