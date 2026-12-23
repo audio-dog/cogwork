@@ -245,13 +245,16 @@ const renderServes = (base: View, ids: ReadonlyArray<string>) => {
   ];
 };
 
-const renderBlock = (view: View, part: string, mark: string, ids: ReadonlyArray<string>) =>
-  [
+const renderBlock = (view: View, part: string, mark: string, ids: ReadonlyArray<string>) => {
+  const body =
+    part === "serves" ? renderServes(view, ids) : ids.flatMap((id) => renderWithChildren(view, id));
+  return [
     `<!-- decisions:${part}${mark}-->`,
     notice,
-    ...(part === "serves" ? renderServes(view, ids) : ids.flatMap((id) => renderWithChildren(view, id))),
+    ...(body.length === 0 ? [] : ["", ...body, ""]),
     "<!-- decisions:end -->",
   ].join("\n");
+};
 
 export const fileNameOf = (path: string) => path.slice(path.lastIndexOf("/") + 1);
 

@@ -4,7 +4,7 @@ import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Schema from "effect/Schema";
 
-import { AreaFile, AuditFile } from "./area.ts";
+import { AreaFile, AuditFile, joinAreaRecords } from "./area.ts";
 import { DecisionsError } from "./decisions-error.ts";
 import { MapCheckFile } from "./map.ts";
 import type { SpecFile } from "./printed-view.ts";
@@ -80,7 +80,8 @@ export const readRowIndex = (root: string) =>
 
 export const readResults = (root: string) => readJsonFiles(root, resultsFolder, decodeResultFile);
 
-export const readAreas = (root: string) => readJsonFiles(root, areasFolder, decodeAreaFile);
+export const readAreas = (root: string) =>
+  Effect.map(readJsonFiles(root, areasFolder, decodeAreaFile), joinAreaRecords);
 
 export const readMapChecks = (root: string) => readJsonFiles(root, mapFolder, decodeMapCheckFile);
 
