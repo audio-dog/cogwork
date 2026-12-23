@@ -1,0 +1,35 @@
+packages/decisions/src/printed-view.test.ts
+  s_c8d82926218d7d::t_db2ba06534b816 160-167,170
+packages/decisions/src/report-tickets.test.ts
+  s_c8d82926218d7d::t_db2ba06534b816 44-48,50-53
+packages/decisions/src/report.ts
+  s_c8d82926218d7d::t_db2ba06534b816 133-136,293-305,335,379-383
+packages/decisions/split-into-tickets.md
+  s_c8d82926218d7d::t_d52f786fc6d3ec 48
+  s_c8d82926218d7d::t_db2ba06534b816 50-53
+  s_c8d82926218d7d::t_ad17953dbdae63 49
+packages/decisions/src/finding.ts
+  s_c8d82926218d7d::t_db2ba06534b816 10-13
+packages/decisions/src/printed-view.ts
+  s_c8d82926218d7d::t_ad17953dbdae63 188,276,284-286,289,337
+  s_c8d82926218d7d::t_db2ba06534b816 18,238
+  s_c8d82926218d7d::t_d52f786fc6d3ec 184-187,330
+packages/decisions/AGENTS.md
+  s_c8d82926218d7d::t_db2ba06534b816 169-170,234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4645e42c2f7254fc61d8c2105df61bea9f17e0d1",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
