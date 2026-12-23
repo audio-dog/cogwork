@@ -1,0 +1,37 @@
+docs/decisions/areas/chat-requests-other.json
+  s_c8d82926218d7d::t_f47db8baf124b0 16-76
+docs/decisions/rows/1523-features-approvals-plan-1.json
+  s_c8d82926218d7d::t_45f835e6c3d703 138-174,188-216,230-259,274-281,295-326,340-372,390
+docs/decisions/rows/chat-requests-other-1.json
+  s_c8d82926218d7d::t_fad5e5d671409b 1-249
+docs/decisions/rows/chat-requests-other-2.json
+  s_c8d82926218d7d::t_36ee5ba0c9c64f 1-240
+docs/decisions/rows/chat-requests-other-3.json
+  s_c8d82926218d7d::t_27125b1fd1fdd5 1-188
+docs/decisions/rows/chat-requests-other-4.json
+  s_c8d82926218d7d::t_1047d4ec5ae5fb 1-101
+docs/decisions/rows/chat-requests-other-5.json
+  s_c8d82926218d7d::t_993a4f06de96aa 1-130
+docs/decisions/rows/chat-requests-other-6.json
+  s_c8d82926218d7d::t_cd0b1e9e8d112d 1-159
+docs/decisions/rows/chat-requests-other-assumptions-1.json
+  s_c8d82926218d7d::t_9c60b90d6c587d 1-90
+docs/spec/chat/requests-other.md
+  s_c8d82926218d7d::t_a3c744d48f7c9b 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c859bb58ff76d6e069a028a6b8506d5d9280cd8a",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
