@@ -120,9 +120,16 @@
     "does": "A code block in a message has \"Run in terminal\". The command runs in a terminal of the thread.",
     "files": [
       "apps/web/src/components/chat/MarkdownCodeBlock.tsx",
-      "apps/web/src/components/chat/useChatTerminalActions.ts"
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/ChatMarkdown.tsx",
+      "apps/web/src/components/chat/MarkdownCodeBlock.logic.ts",
+      "apps/web/src/components/chat/TimelineAssistantRows.tsx",
+      "apps/web/src/components/ChatView.tsx",
+      "apps/web/src/lib/projectScriptTerminal.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/terminal/terminalInputWriter.ts"
     ],
-    "bears": ["SP-A3", "TL-4", "LP-245"]
+    "bears": ["SP-A3", "LP-245", "LP-129", "CM-41", "GC-01"]
   },
   {
     "id": "TE-09",
@@ -138,9 +145,19 @@
     "does": "t3code asks before it closes a terminal and stops its process. A setting turns this off.",
     "files": [
       "apps/web/src/lib/terminalCloseConfirm.ts",
-      "apps/web/src/components/settings/SettingsPanels.tsx"
+      "apps/web/src/components/settings/SettingsPanels.tsx",
+      "apps/web/src/components/settings/settingsSearch.ts",
+      "apps/web/src/components/ConfirmDialogHost.tsx",
+      "apps/web/src/confirmDialog.ts",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/hooks/useRightPanelSurfaceClose.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/lib/terminalCloseShortcut.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/terminal/closingTerminals.ts"
     ],
-    "bears": ["FS-R1", "SP-GE-24"]
+    "bears": ["FS-R1", "SP-GE-24", "SP-GE-20", "SP-GE-35", "SET-02", "KB-61", "AS-304", "CD-04", "MA-1144"]
   },
   {
     "id": "TE-10",
@@ -154,8 +171,19 @@
     "proof": "scenario",
     "answer": "In",
     "does": "The thread row shows \"Terminal process running\". The terminal label is the name of the running command.",
-    "files": ["apps/web/src/components/ThreadStatusIndicators.tsx", "apps/server/src/terminal/Manager.ts"],
-    "bears": ["BG-16"]
+    "files": [
+      "apps/web/src/components/ThreadStatusIndicators.tsx",
+      "apps/web/src/components/sidebar/SidebarThreadRow.tsx",
+      "apps/web/src/lib/revealThreadTerminal.ts",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/state/terminalSessions.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/web/src/components/RightPanelTabs.tsx",
+      "apps/server/src/terminal/Manager.ts",
+      "packages/client-runtime/src/state/terminalSession.ts",
+      "packages/shared/src/terminalLabelsCopy.ts"
+    ],
+    "bears": ["LP-98", "SP-AP-95", "SP-AP-80", "AS-403", "CD-04"]
   },
   {
     "id": "TE-11",
@@ -169,8 +197,26 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Settle closes idle terminals and the terminals of actions with `stopOnSettle`. A terminal that runs a program holds back automatic settlement.",
-    "files": ["docs/user/thread-sidebar.md", "apps/server/src/orchestration-v2/ThreadSettlementService.ts"],
-    "bears": ["PO-02", "PO-03"]
+    "files": [
+      "docs/user/thread-sidebar.md",
+      "apps/server/src/orchestration-v2/ThreadSettlementService.ts",
+      "apps/server/src/orchestration-v2/PendingSettleScripts.ts",
+      "apps/server/src/terminal/Manager.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts",
+      "apps/web/src/components/chat/useChatTerminalActions.ts"
+    ],
+    "bears": [
+      "PO-02",
+      "PO-03",
+      "SP-PR-208",
+      "SP-PR-108",
+      "SP-TH-61",
+      "SP-TH-59",
+      "SP-TH-88",
+      "WR-31",
+      "WR-Q12",
+      "AS-5502"
+    ]
   },
   {
     "id": "TE-12",
@@ -184,8 +230,37 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Menu: Add to chat, Copy, Paste, Jump to latest. Keys scroll by page, jump to start or latest, select all, go to the next terminal. A split group holds 4 terminals.",
-    "files": ["docs/user/terminal.md", "apps/web/src/components/ThreadTerminalDrawer.tsx"],
-    "bears": ["SET-11", "SET-12", "SP-KB-Q4"]
+    "files": [
+      "docs/user/terminal.md",
+      "apps/web/src/components/ThreadTerminalDrawer.tsx",
+      "apps/web/src/terminal/ghostty/surface.ts",
+      "apps/web/src/keybindings.ts",
+      "apps/web/src/lib/cycleThreadTerminal.ts",
+      "apps/web/src/lib/terminalFocus.ts",
+      "apps/web/src/lib/terminalContext.ts",
+      "apps/web/src/components/chat/useChatTerminalActions.ts",
+      "apps/web/src/components/chat/useChatShortcuts.ts",
+      "apps/web/src/terminalUiStateStore.ts",
+      "apps/web/src/rightPanelStore.ts",
+      "apps/web/src/types.ts",
+      "packages/shared/src/keybindings.ts"
+    ],
+    "bears": [
+      "SET-11",
+      "SET-12",
+      "SP-KB-Q4",
+      "CD-04",
+      "KB-1",
+      "KB-63",
+      "KB-64",
+      "KB-65",
+      "KB-66",
+      "KB-67",
+      "KB-68",
+      "SP-KB-227",
+      "SP-KB-311",
+      "AS-314"
+    ]
   },
   {
     "id": "TE-13",
@@ -199,7 +274,14 @@
     "proof": "scenario",
     "answer": "In",
     "does": "Each terminal has `T3CODE_THREAD_ID` and `TERM_PROGRAM=t3code`. Project actions also get `T3CODE_PROJECT_ROOT` and `T3CODE_WORKTREE_PATH`.",
-    "files": ["apps/server/src/terminal/Manager.ts", "packages/shared/src/projectScripts.ts"],
-    "bears": ["DA-02"]
+    "files": [
+      "apps/server/src/terminal/Manager.ts",
+      "packages/shared/src/projectScripts.ts",
+      "apps/web/src/components/terminal/useThreadTerminalActions.ts",
+      "apps/web/src/components/PersistentThreadTerminals.tsx",
+      "apps/server/src/preview/PortScanner.ts",
+      "apps/server/src/project/ProjectSetupScriptRunner.ts"
+    ],
+    "bears": ["DA-02", "PF-18", "GC-01", "CM-41", "AS-5501"]
   }
 ]
