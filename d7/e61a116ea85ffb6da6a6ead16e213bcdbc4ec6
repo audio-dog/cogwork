@@ -1,0 +1,33 @@
+docs/decisions/areas/chat-issues.json
+  s_c8d82926218d7d::t_266a51070c7d48 7-8,14-83
+docs/decisions/rows/1523-features-source-control-3.json
+  s_c8d82926218d7d::t_2084bf89f7f70b 14-41,73-79,83,107-162,202-233,253-255,257-306
+docs/decisions/rows/chat-issues-1.json
+  s_c8d82926218d7d::t_9e105928733538 1-380
+docs/decisions/rows/chat-issues-2.json
+  s_c8d82926218d7d::t_23e0b42d67a805 1-371
+docs/decisions/rows/chat-issues-3.json
+  s_c8d82926218d7d::t_f25b6cc34cb1b5 1-389
+docs/decisions/rows/chat-issues-4.json
+  s_c8d82926218d7d::t_34e6a8a5987757 1-24
+docs/decisions/rows/chat-issues-assumptions-1.json
+  s_c8d82926218d7d::t_9b54fcb0635bd3 1-157
+docs/spec/chat/issues.md
+  s_c8d82926218d7d::t_2d308ffbbc7e8e 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d7e61a116ea85ffb6da6a6ead16e213bcdbc4ec6",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
