@@ -1,0 +1,21 @@
+packages/engine/src/shared-read.test.ts
+  s_c8d82926218d7d::t_69c3da2c290d1f 1-80
+packages/engine/src/shared-read.ts
+  s_c8d82926218d7d::t_5ed49792f9189b 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8cb0b78ac3bbc4085ed5a8ab4f174ebc033637dd",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "unknown"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
