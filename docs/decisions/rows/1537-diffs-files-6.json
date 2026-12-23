@@ -165,7 +165,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The menu of a folder in the path of the header shows a folder with no file in it. The menu shows \"This folder is empty.\"",
+    "words": "The folder `src` has the empty folder `tmp`, and `src/a.ts` is open in the right panel. A person clicks the arrow \"Browse src\" in the path of the header, and then `tmp` in the menu. The menu shows \"This folder is empty.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileBreadcrumbs.tsx#L150"
     ],
@@ -217,14 +217,14 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The file `src/gone.ts` is open in the right panel, and it goes from the disk. A person closes the tab and presses `Mod+Shift+T`. The panel shows \"The file could not be accessed or read. It may be missing or inaccessible.\", \"Attempted path\" with the path, and \"Workspace folder:\" with the working folder.",
+    "words": "The file `src/gone.ts` is open in the right panel, and it goes from the disk. A person closes the tab and presses `Mod+Shift+T`. The panel shows \"The file could not be accessed or read. It may be missing or inaccessible.\", then \"Attempted path\" with the path, then \"Workspace folder:\" with the working folder and \"Check the link's path or locate the file in Files.\"",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1986",
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/filePreviewMode.ts#L33"
     ],
     "proof": "scenario",
     "feature": "DI-05",
-    "cites": []
+    "cites": ["KB-85", "AS-304"]
   },
   {
     "id": "DI-05.22",
@@ -285,11 +285,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"16 px\" for the size of the code font, and opens `src/a.ts` in the right panel. The text of the file has the font size 16 px.",
+    "words": "\"Separate fonts\" is off, and a person selects \"16 px\" in the row \"Monospace font\" on the page Appearance of Settings. The person opens `src/a.ts` in the right panel. The text of the file has the font size 16 px.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-05",
-    "cites": ["SP-AP-180", "SP-AP-141"]
+    "cites": ["SP-AP-180", "SP-AP-136"]
   },
   {
     "id": "DI-05.27",

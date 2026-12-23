@@ -46,7 +46,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "DI-01",
-    "cites": ["KB-70"]
+    "cites": ["KB-70", "SP-Q505"]
   },
   {
     "id": "DI-01.5",
@@ -178,7 +178,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A file has two changes with 40 equal lines between them, and its row in the tab \"Diff\" is open. The line between the two changes shows a count and \"unmodified lines\".",
+    "words": "A file has two changes with 40 equal lines between them, and its row in the tab \"Diff\" is open. Each change shows 3 equal lines beside it, and the line between the two changes shows \"34 unmodified lines\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/StyledDiffCodeView.tsx#L123"
     ],

@@ -17,7 +17,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The remote of the Repository is on GitHub, and the tab \"Diff\" shows a commit. A person clicks the SHA beside the source button. The system browser opens the page of the commit on GitHub.",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and the tab \"Diff\" shows a commit of it. A person clicks the SHA beside the source button. The system browser opens the page of the commit on GitHub.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1310"
     ],
@@ -30,7 +30,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The remote of the Repository is on GitHub, and the menu \"Commits\" of the tab \"Diff\" is open. A person clicks the SHA in the row of a commit. The system browser opens the page of the commit on GitHub.",
+    "words": "The working folder of a thread is a Repository whose remote is on GitHub, and the menu \"Commits\" of the tab \"Diff\" shows its commits. A person clicks the SHA in the row of a commit. The system browser opens the page of the commit on GitHub.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1434"
     ],
@@ -255,11 +255,11 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person selects \"16 px\" for the size of the code font. The person opens the row of a file in the tab \"Diff\". The lines of the file have the font size 16 px.",
+    "words": "\"Separate fonts\" is off, and a person selects \"16 px\" in the row \"Monospace font\" on the page Appearance of Settings. The person opens the row of a file in the tab \"Diff\". The lines of the file have the font size 16 px.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-01",
-    "cites": ["SP-AP-180", "SP-AP-141"]
+    "cites": ["SP-AP-180", "SP-AP-136"]
   },
   {
     "id": "DI-01.53",

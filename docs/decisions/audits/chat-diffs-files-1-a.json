@@ -11,73 +11,121 @@
         "words": "DI-01.48 (cites AS-4401) and DI-12.9 (cites AS-4506) give two different texts for the same notice in the same state: \"Another thread worked in this folder during this turn. The diff can include its changes.\" and \"This turn can include changes of another thread in the same folder.\" Both cite GC-43. AS-4401 and AS-4506 assume the same thing two times. Keep one assumption and one text, and correct the line and the cites of the other.",
         "source": "GC-43",
         "verdict": "wrong",
-        "rows": ["DI-01.48", "DI-12.9", "AS-4401", "AS-4506"]
+        "rows": ["DI-01.48", "DI-12.9", "AS-4401", "AS-4506"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "GC-43 asks for the statement, and AS-4401 and AS-4506 give its words two times. AS-4401 has the lower number, so AS-4401 and DI-01.48 stay. The fault is on the side of `diffs-rewind-toolbar`: AS-4506 goes, and DI-12.9 takes the words of AS-4401."
+        }
       },
       {
         "words": "AS-4402: for \"Changes\", \"Uncommitted\" and a commit, the Repository that shows first is the working folder when it is a Repository, and if not, the Repository that a turn changed last. No line has this. DI-01.41 says only \"with the name of one Repository\".",
         "source": "AS-4402",
         "verdict": "not-covered",
-        "rows": ["DI-01.41"]
+        "rows": ["DI-01.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.55", "DI-01.56"]
+        }
       },
       {
         "words": "AS-4402: for a turn, the pane keeps the selected Repository when the turn changed a file there. DI-01.45 has only the other case (it changes to the first Repository that the turn changed). A build that always selects the first changed Repository passes. The line needs a selected Repository that is not the first one that the turn changed.",
         "source": "AS-4402",
         "verdict": "in-part",
-        "rows": ["DI-01.44", "DI-01.45"]
+        "rows": ["DI-01.44", "DI-01.45"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.57"]
+        }
       },
       {
         "words": "GC-44: \"Changes\" compares the branch with the merge base with its base. No DI-01 line has a commit on the base branch after the branch point, which the source does not show. Only DI-13.8 of a different feature has it.",
         "source": "GC-44",
         "verdict": "in-part",
-        "rows": ["DI-01.1", "DI-13.8"]
+        "rows": ["DI-01.1", "DI-13.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.58"]
+        }
       },
       {
         "words": "CD-04: the source button of the tab \"Diff\" has the accessible name \"Diff scope: <source>\", for example \"Diff scope: Changes\" (DiffPanel.tsx#L1303). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-01.8"]
+        "rows": ["DI-01.8"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.59"]
+        }
       },
       {
         "words": "CD-04: the Repository picker has the accessible name \"Repository: <name>\" (DiffPanel.tsx#L1497). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-01.41"]
+        "rows": ["DI-01.41"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.60"]
+        }
       },
       {
         "words": "CD-04: names and tooltips of the commit links. The link of a commit row in the menu \"Commits\" has the accessible name \"Open commit <first 7 characters>\" (L1442). The pointer on a commit row shows a tooltip with the full subject (L1423). The pointer on the SHA beside the source button shows a tooltip with the URL of the commit (L1321). No line has one of them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-01.27", "DI-01.32", "DI-01.33"]
+        "rows": ["DI-01.27", "DI-01.32", "DI-01.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.61", "DI-01.62", "DI-01.63"]
+        }
       },
       {
         "words": "CD-04: a commit SHA is plain text, not a link, when the remote has no web page for commits, and also when the Repository picker selects a Repository that is not the folder of the thread (DiffPanel.tsx#L716, L1325, L1452). No line has this state, and DI-01.32 and DI-01.33 do not give the condition on the Repository.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-01.32", "DI-01.33"]
+        "rows": ["DI-01.32", "DI-01.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.64", "DI-01.65", "DI-01.32", "DI-01.33"]
+        }
       },
       {
         "words": "CD-04: the tab \"Diff\" keeps which file rows are open or closed, and its scroll position, for each thread and source while the app runs (useDiffPanelSessionStore, useCodeViewScrollRestore.ts). A person who opens a row, changes the source or the thread, and goes back sees the row open at the same place. No line has it; DI-01.53 keeps only the source.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-01.53"]
+        "rows": ["DI-01.53"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.66", "DI-01.67"]
+        }
       },
       {
         "words": "CD-04: when the turn that the tab \"Diff\" shows goes away (a rewind discards it), the selection changes to the latest turn (diffPanelStore reconcileTurnSelection, DiffPanel.tsx#L480). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": []
+        "rows": [],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.68"]
+        }
       },
       {
         "words": "DI-01.15 describes the text of the separator (\"shows a count and \\\"unmodified lines\\\"\") and does not quote it. The text is \"<n> unmodified lines\" (@pierre/diffs, key unmodifiedLines); give the number for the case of the line, after the context lines.",
         "source": "CD-04",
         "verdict": "wrong",
-        "rows": ["DI-01.15"]
+        "rows": ["DI-01.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01.15"]
+        }
       },
       {
         "words": "files of DI-01 lacks apps/server/src/checkpointing/CheckpointDiffQuery.ts, which makes the diff of the turn source and its size limit (CHECKPOINT_DIFF_MAX_OUTPUT_BYTES), and apps/web/src/components/diffs/AnnotatableCodeView.tsx, which draws the file rows, their headers and the picture preview of the panel.",
         "source": "DI-01",
         "verdict": "wrong",
-        "rows": ["DI-01"]
+        "rows": ["DI-01"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-01"]
+        }
       }
     ]
   },
@@ -93,49 +141,81 @@
         "words": "CD-04: the find panel of a diff has the buttons \"Previous\", \"Next\" and \"Close\" (@pierre/diffs search/SearchPanelWidget.js, texts in constants.js). No line has the buttons; DI-02.17 to DI-02.20 use only the keys.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.15", "DI-02.17", "DI-02.20"]
+        "rows": ["DI-02.15", "DI-02.17", "DI-02.20"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.28", "DI-02.29", "DI-02.30"]
+        }
       },
       {
         "words": "CD-04: the find panel of a diff has the three toggles \"Match Case\", \"Whole Word\" and \"Regexp\", each off at first, and each changes the matches. No line has them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.15", "DI-02.16"]
+        "rows": ["DI-02.15", "DI-02.16"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.31", "DI-02.32", "DI-02.33", "DI-02.34"]
+        }
       },
       {
         "words": "CD-04: while the find panel of a diff is open, Mod+G goes to the next match and Shift+Mod+G to the previous one (editor/command.js resolveFindAgainShortcut). No line has them.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.17", "DI-02.18"]
+        "rows": ["DI-02.17", "DI-02.18"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.35", "DI-02.36"]
+        }
       },
       {
         "words": "CD-04: when a person selected text in the diff and presses Mod+F, the field of the find panel opens with that text (CodeView.js getSelectedLineText). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.15"]
+        "rows": ["DI-02.15"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.37"]
+        }
       },
       {
         "words": "CD-04: the left edge of the file tree also takes the Right arrow key (16 px narrower), Home (narrowest) and End (widest) (FileExplorerPane.tsx#L92). DI-02.14 has only the Left arrow.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.14"]
+        "rows": ["DI-02.14"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.38", "DI-02.39", "DI-02.40"]
+        }
       },
       {
         "words": "CD-04: the width of the file tree has limits: 160 px at least, and at most 560 px or the width of the row less 256 px for the diff (FileExplorerPane.tsx#L7). No line has a limit.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.12"]
+        "rows": ["DI-02.12"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.39", "DI-02.40", "DI-02.41"]
+        }
       },
       {
         "words": "CD-04: while test files are hidden, a test file that a different view asks the diff to show (the selected file of a turn) stays in the diff and in the tree (DiffPanel.tsx#L983). No line has it, so a build can hide the file that the person asked for.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.21"]
+        "rows": ["DI-02.21"],
+        "resolution": {
+          "kind": "rejected",
+          "reason": "No view asks the diff for one file at the commit of the reference (CD-07): `selectTurn` of `diffPanelStore.ts` takes a file path, and its only callers, in `DiffPanel.tsx`, give none. No row gives Cogwork such an act, so no person can reach this state."
+        }
       },
       {
         "words": "CD-04: the file tree of the diff has the accessible name \"<source> files\", for example \"Changes files\" (DiffPanel.tsx#L2082). No line has it.",
         "source": "CD-04",
         "verdict": "not-covered",
-        "rows": ["DI-02.1"]
+        "rows": ["DI-02.1"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-02.42"]
+        }
       }
     ]
   },
@@ -151,73 +231,121 @@
         "words": "DI-03.8 passes with the defect that it guards against: the default of \"Default diff file state\" is \"Collapsed\", so the tab shows no changed line also when whitespace is not ignored. The result needs to be that the tab has no row for src/a.ts (as DI-14.13 implies), or the person opens the rows first.",
         "source": "SP-DI-3",
         "verdict": "wrong",
-        "rows": ["DI-03.8", "SP-DI-11"]
+        "rows": ["DI-03.8", "SP-DI-11"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.8"]
+        }
       },
       {
         "words": "DI-03.5, DI-03.6 and DI-03.35 end in \"two columns\" or \"one column\", and their start has no open file row. The default file state is \"Collapsed\", so no column shows. Each start needs an open row, as DI-03.3 has.",
         "source": "SP-DI-11",
         "verdict": "wrong",
-        "rows": ["DI-03.5", "DI-03.6", "DI-03.35"]
+        "rows": ["DI-03.5", "DI-03.6", "DI-03.35"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.5", "DI-03.6", "DI-03.35"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button has the tooltip \"Reset to default\". No line has it (a tooltip is not in a picture). DI-03.31 cites the row and gives only the accessible name.",
         "source": "SP-FR-110",
         "verdict": "not-covered",
-        "rows": ["DI-03.31"]
+        "rows": ["DI-03.31"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.38"]
+        }
       },
       {
         "words": "SP-FR-110: the reset button also shows when the value of the key in the machine file is not valid. DI-03.36 has a value that is not valid and no reset button.",
         "source": "SP-FR-110",
         "verdict": "not-covered",
-        "rows": ["DI-03.36"]
+        "rows": ["DI-03.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.39", "DI-03.40"]
+        }
       },
       {
         "words": "SP-FR-112: a read-only row has no reset button, also when the file held the key. No line has it.",
         "source": "SP-FR-112",
         "verdict": "not-covered",
-        "rows": ["DI-03.30", "DI-03.33"]
+        "rows": ["DI-03.30", "DI-03.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.41"]
+        }
       },
       {
         "words": "SP-FR-116: a Project Settings file that does not parse makes no row of this page read-only, also while that Project is selected. No line has it.",
         "source": "SP-FR-116",
         "verdict": "not-covered",
-        "rows": ["DI-03.33"]
+        "rows": ["DI-03.33"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.42"]
+        }
       },
       {
         "words": "SP-FR-117: the control inside the read-only wrapper takes no key. DI-03.33 has only the pointer, and DI-03.34 only the focus ring and the tooltip.",
         "source": "SP-FR-117",
         "verdict": "not-covered",
-        "rows": ["DI-03.33", "DI-03.34"]
+        "rows": ["DI-03.33", "DI-03.34"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.43"]
+        }
       },
       {
         "words": "SP-FR-132: a value that is not valid stays in the file. No line reads the file after the page shows the problem.",
         "source": "SP-FR-132",
         "verdict": "not-covered",
-        "rows": ["DI-03.36"]
+        "rows": ["DI-03.36"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.44"]
+        }
       },
       {
         "words": "SP-FR-144: this page has no Project picker, so its banner has only the problems of the machine file, also while a Project with a bad file is selected. No line has it.",
         "source": "SP-FR-144",
         "verdict": "not-covered",
-        "rows": ["DI-03.37"]
+        "rows": ["DI-03.37"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.45"]
+        }
       },
       {
         "words": "SP-DI-3: the switch has the accessible name \"Hide whitespace changes by default\" (an accessible name is not in a picture). No line has it.",
         "source": "SP-DI-3",
         "verdict": "not-covered",
-        "rows": ["DI-03.9"]
+        "rows": ["DI-03.9"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.46"]
+        }
       },
       {
         "words": "SP-FR-69: the Project that was selected stays selected while this page shows, and it shows again on a page with the sentence \"Applying settings for\". DI-03.29 does not go to a second page.",
         "source": "SP-FR-69",
         "verdict": "not-covered",
-        "rows": ["DI-03.29"]
+        "rows": ["DI-03.29"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03.47"]
+        }
       },
       {
         "words": "files of DI-03 lacks apps/web/src/components/ChatView.logic.ts, which holds the rule of the setting for proactive panels: the limits of 3 files and 50 lines (resolveProactiveTurnDiffAction) and the rules for subagents and for a panel that the person opened or closed.",
         "source": "DI-03",
         "verdict": "wrong",
-        "rows": ["DI-03"]
+        "rows": ["DI-03"],
+        "resolution": {
+          "kind": "fixed",
+          "rows": ["DI-03"]
+        }
       }
     ]
   }

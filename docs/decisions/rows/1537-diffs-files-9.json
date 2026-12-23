@@ -43,7 +43,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens a PDF that has a password. The panel shows \"This file requires a password.\", a password field and \"Unlock\".",
+    "words": "A person opens a PDF that has a password. The panel shows \"This file requires a password.\", a field with the accessible name \"File password\", and \"Unlock\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePasswordPrompt.tsx#L26"
     ],
@@ -269,7 +269,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "DI-08",
-    "cites": ["GC-41"]
+    "cites": ["GC-41", "MA-905"]
   },
   {
     "id": "DI-08.11",

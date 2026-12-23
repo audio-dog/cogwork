@@ -1,185 +1,5 @@
 [
   {
-    "id": "DI-01",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Diff pane with its sources",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "A panel shows changes from one of four sources: one turn, uncommitted, the branch against its base, or one of the last 100 commits.",
-    "files": [
-      "docs/user/diffs.md",
-      "apps/web/src/components/DiffPanel.tsx",
-      "apps/web/src/components/DiffPanelShell.tsx",
-      "apps/web/src/components/diffs/StyledDiffCodeView.tsx",
-      "apps/web/src/components/diffs/useReviewFilePatches.ts",
-      "apps/web/src/components/diffs/diffHeaderClick.ts",
-      "apps/web/src/components/diffs/useCodeViewScrollRestore.ts",
-      "apps/web/src/diffPanelStore.ts",
-      "apps/web/src/lib/diffRendering.ts",
-      "apps/web/src/lib/diffFileContents.ts",
-      "apps/web/src/lib/diffCollapse.ts",
-      "apps/web/src/components/chat/useRightPanelActions.ts",
-      "packages/client-runtime/src/state/review.ts",
-      "packages/client-runtime/src/state/threadRepositories.ts",
-      "apps/server/src/review/ReviewService.ts",
-      "apps/server/src/vcs/GitVcsDriverCore.ts",
-      "apps/server/src/vcs/VcsStatusBroadcaster.ts"
-    ],
-    "bears": [
-      "GC-41",
-      "GC-42",
-      "GC-43",
-      "GC-44",
-      "GC-A1",
-      "CD-04",
-      "KB-70",
-      "LP-150",
-      "SP-DI-4",
-      "MA-616",
-      "MA-905",
-      "AS-304",
-      "WR-67",
-      "SP-AP-152",
-      "SP-AP-136",
-      "SP-AP-141",
-      "SP-AP-180",
-      "SP-GE-27",
-      "SP-SC-119",
-      "FS-A2",
-      "PM-20",
-      "SET-07",
-      "AS-4401",
-      "AS-4402"
-    ]
-  },
-  {
-    "id": "DI-02",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Diff navigation",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "A file tree, `mod+f` to find in the diff, and a filter that hides test files .",
-    "files": [
-      "docs/user/diffs.md",
-      "apps/web/src/components/DiffPanel.tsx",
-      "apps/web/src/components/diffs/DiffFileTree.tsx",
-      "apps/web/src/components/diffs/diffFileTree.logic.ts",
-      "apps/web/src/components/diffs/useCodeViewFileReveal.ts",
-      "apps/web/src/components/diffs/useHideTestFiles.ts",
-      "apps/web/src/components/files/FileExplorerPane.tsx",
-      "apps/web/src/components/files/fileTreeExpansion.ts",
-      "apps/web/src/components/diffs/StyledDiffCodeView.tsx",
-      "packages/shared/src/changedFileKind.ts",
-      "packages/client-runtime/src/diffFileOrder.ts"
-    ],
-    "bears": ["GC-A1", "CD-04", "KB-12", "SET-07"]
-  },
-  {
-    "id": "DI-03",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Diff settings (S)",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "Unified or split layout, colour set, hide whitespace, files open or closed, open panels when a turn ends.",
-    "files": [
-      "docs/user/diffs.md",
-      "apps/web/src/routes/_chat.settings.diffs.tsx",
-      "apps/web/src/components/settings/SettingsPanels.tsx",
-      "apps/web/src/components/DiffPanel.tsx",
-      "apps/web/src/diffPanelStore.ts",
-      "apps/web/src/hooks/useProactivePanels.ts",
-      "apps/web/src/appInit.tsx",
-      "apps/web/src/index.css",
-      "packages/contracts/src/settings.ts"
-    ],
-    "bears": [
-      "FS-R1",
-      "GC-A1",
-      "SP-DI-1",
-      "SP-DI-2",
-      "SP-DI-3",
-      "SP-DI-4",
-      "SP-DI-5",
-      "SP-DI-6",
-      "SP-DI-7",
-      "SP-DI-8",
-      "SP-DI-9",
-      "SP-DI-10",
-      "SP-DI-11",
-      "SP-DI-12",
-      "SP-DI-13",
-      "SP-DI-14",
-      "SP-DI-15",
-      "SP-DI-16",
-      "SP-Q103",
-      "SP-CH-20",
-      "SP-FR-24",
-      "SP-FR-64",
-      "SP-FR-69",
-      "SP-FR-99",
-      "SP-FR-109",
-      "SP-FR-110",
-      "SP-FR-112",
-      "SP-FR-116",
-      "SP-FR-117",
-      "SP-FR-132",
-      "SP-FR-144",
-      "SP-FR-146",
-      "SP-FR-214",
-      "SP-FR-251",
-      "SP-GE-45",
-      "SP-GE-58",
-      "SP-Q15",
-      "AS-307",
-      "RD-2110",
-      "AS-4405"
-    ]
-  },
-  {
-    "id": "DI-04",
-    "ticket": 1523,
-    "kind": "feature",
-    "system": "chat",
-    "words": "Comments on diff lines and file lines",
-    "sources": [
-      "https://github.com/audio-dog/cogwork/blob/research/feature-inventory/docs/research/feature-decisions-surfaces.md"
-    ],
-    "proof": "scenario",
-    "answer": "In",
-    "does": "The person selects lines in a diff or a file and writes a comment. The comments go to the composer as chips, and one message sends them all.",
-    "files": [
-      "docs/user/diffs.md",
-      "apps/web/src/components/diffs/DiffCommentAnnotation.tsx",
-      "apps/web/src/components/diffs/AnnotatableCodeView.tsx",
-      "apps/web/src/components/diffs/commentSubmitShortcut.ts",
-      "apps/web/src/components/files/FilePreviewPanel.tsx",
-      "apps/web/src/components/files/fileCommentAnnotations.ts",
-      "apps/web/src/reviewCommentContext.ts",
-      "apps/web/src/composerDraftStore.ts",
-      "apps/web/src/lib/composerContextRecords.ts",
-      "apps/web/src/components/composerContextPresentation.tsx",
-      "apps/web/src/components/chat/UserMessageContextChips.tsx",
-      "apps/web/src/components/chat/UserMessageReviewCommentCard.tsx",
-      "packages/shared/src/diffExcerpt.ts"
-    ],
-    "bears": ["GC-A1", "CD-04", "LP-290", "LP-233", "MA-434"]
-  },
-  {
     "id": "DI-05",
     "ticket": 1523,
     "kind": "feature",
@@ -206,7 +26,9 @@
       "apps/web/src/components/files/fileSurfaceChrome.tsx",
       "apps/web/src/components/files/projectFilesQueryState.ts",
       "apps/web/src/diffFileActions.ts",
-      "apps/server/src/workspace/WorkspaceFileSystem.ts"
+      "apps/server/src/workspace/WorkspaceFileSystem.ts",
+      "apps/web/src/components/files/LargeTextViewer.tsx",
+      "apps/web/src/components/chat/OpenInPicker.tsx"
     ],
     "bears": [
       "GC-A1",
@@ -219,7 +41,11 @@
       "SP-AP-141",
       "SP-AP-180",
       "SET-07",
-      "RD-634"
+      "RD-634",
+      "KB-85",
+      "AS-304",
+      "AS-4503",
+      "AS-4406"
     ]
   },
   {
@@ -261,7 +87,10 @@
       "KB-12",
       "AS-304",
       "AS-306",
-      "SET-07"
+      "SET-07",
+      "LP-149",
+      "AS-3201",
+      "AS-4406"
     ]
   },
   {
@@ -282,7 +111,6 @@
       "apps/web/src/components/files/filePreviewMode.ts",
       "apps/web/src/components/files/ChunkedMarkdown.tsx",
       "apps/web/src/components/files/BrowserDocumentFrame.tsx",
-      "apps/web/src/components/files/DelimitedTablePreview.tsx",
       "apps/web/src/components/files/LargeTextViewer.tsx",
       "apps/web/src/components/files/VirtualTablePreview.tsx",
       "apps/web/src/components/files/PreviewImageContent.tsx",
@@ -292,9 +120,24 @@
       "apps/web/src/components/files/MermaidViewer.tsx",
       "apps/web/src/components/files/AttachmentFilePreview.tsx",
       "apps/web/src/components/files/previewFailureMessages.ts",
-      "packages/shared/src/filePreview.ts"
+      "packages/shared/src/filePreview.ts",
+      "apps/web/src/components/files/largeText.worker.ts",
+      "packages/shared/src/delimitedPreview.ts",
+      "packages/shared/src/markdownTaskEdits.ts",
+      "apps/web/src/components/media/MediaActions.tsx"
     ],
-    "bears": ["GC-A1", "CD-04", "FS-A2", "MA-624", "MA-628", "SP-AP-57", "AS-4403", "AS-4404"]
+    "bears": [
+      "GC-A1",
+      "CD-04",
+      "FS-A2",
+      "MA-624",
+      "MA-628",
+      "SP-AP-57",
+      "AS-4403",
+      "AS-4404",
+      "SP-AP-152",
+      "LP-248"
+    ]
   },
   {
     "id": "DI-07b",
@@ -359,7 +202,11 @@
       "RD-1627",
       "RD-1628",
       "RD-1848",
-      "GC-43"
+      "GC-43",
+      "MA-905",
+      "MA-Q10",
+      "RD-301",
+      "RD-1930"
     ]
   },
   {

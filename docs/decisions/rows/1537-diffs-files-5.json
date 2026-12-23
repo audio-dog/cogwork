@@ -109,13 +109,13 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The composer has the chip \"a.ts L12\" of a comment in the tab \"Diff\". A person removes the chip in the composer. The comment does not show in the diff.",
+    "words": "The composer has the chip \"a.ts L12\" of a comment in the tab \"Diff\". A person clicks \"Remove a.ts L12\" on the chip. The chip goes from the composer, and the comment does not show in the diff.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/diffs/AnnotatableCodeView.tsx#L151"
     ],
     "proof": "scenario",
     "feature": "DI-04",
-    "cites": ["LP-290"]
+    "cites": ["LP-290", "AS-4202"]
   },
   {
     "id": "DI-04.14",
@@ -175,7 +175,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The bubble of a sent message has the chip \"a.ts L12\" of a comment. A person clicks the chip. A card shows `src/a.ts`, the text of the comment and the lines that it quotes.",
+    "words": "The bubble of a sent message has the chip \"a.ts L12\" of a comment that a person wrote with the source \"Changes\". A person clicks the chip. A card shows `src/a.ts`, \"Changes · +12\", the text of the comment and the lines that it quotes.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/chat/UserMessageReviewCommentCard.tsx#L39"
     ],
@@ -291,7 +291,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "An open file has a comment below line 5, and its chip is in the composer. A person types a new line above line 1 of the file. The comment shows below line 6, and the chip has the new line numbers.",
+    "words": "An open file has a comment on the lines 3 to 5, and the composer has its chip \"a.ts L3 to L5\". A person types a new line above line 1 of the file. The comment shows below line 6, and the chip is \"a.ts L4 to L6\".",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FilePreviewPanel.tsx#L1037"
     ],

@@ -54,5 +54,16 @@
     "proof": "module-test",
     "state": "open",
     "cites": ["SP-GE-58", "SP-FR-214"]
+  },
+  {
+    "id": "AS-4406",
+    "ticket": 1537,
+    "kind": "assumption",
+    "system": "chat",
+    "words": "A thread with no Project works in a Scratch folder (CM-41), and the tab \"Files\" shows that folder (AS-304). t3code has a hidden project with the name \"No project\" for such a thread, so its file picker works there. Cogwork has no hidden Project, and no row speaks of the picker. The file picker lists the files of the Scratch folder of the open thread. \"No project\" shows in each place that has the name of the Project: above the list of the picker, and as the first part of the path in the header of an open file. A new thread with no Project and no folder shows \"Open a project to search its files.\" The other choice: the picker shows that text in each thread with no Project.",
+    "reason": "GC-01: a thread has one working folder, and the picker opens the files of that folder. AS-6305 decides the same for the search in file contents. \"No project\" is the text of LP-128 in the top row of such a thread, and the result is that of t3code.",
+    "sources": [],
+    "proof": "scenario",
+    "state": "open"
   }
 ]

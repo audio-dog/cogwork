@@ -203,7 +203,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A file is open beside its tree. A person drags the left edge of the tree (\"Resize file explorer\") 60 px to the left. The tree is 60 px wider.",
+    "words": "The right panel is 540 px wide, and a file is open beside its tree, which is 256 px wide. A person drags the left edge of the tree (\"Resize file explorer\") 20 px to the left. The tree is 276 px wide.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L83"
     ],
@@ -216,7 +216,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person made the tree beside an open file 60 px wider, and starts the app again. The tree has the same width as before, and `settings.jsonc` has no key for it.",
+    "words": "A person made the tree beside an open file 20 px wider, and starts the app again. The tree has the same width as before, and `settings.jsonc` has no key for it.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/files/FileExplorerPane.tsx#L37"
     ],
@@ -281,7 +281,7 @@
     "sources": [],
     "proof": "scenario",
     "feature": "DI-06",
-    "cites": ["AS-306"]
+    "cites": ["AS-306", "LP-149"]
   },
   {
     "id": "DI-06.28",
@@ -292,20 +292,20 @@
     "sources": [],
     "proof": "scenario",
     "feature": "DI-06",
-    "cites": ["AS-306"]
+    "cites": ["AS-306", "LP-149"]
   },
   {
     "id": "DI-06.29",
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A person opens the command palette and selects \"Go to file\". The file picker opens.",
+    "words": "A person opens the command palette and selects \"File Picker: Toggle\". The file picker opens.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/CommandPalette.tsx#L1804"
     ],
     "proof": "scenario",
     "feature": "DI-06",
-    "cites": []
+    "cites": ["AS-3201"]
   },
   {
     "id": "DI-06.30",

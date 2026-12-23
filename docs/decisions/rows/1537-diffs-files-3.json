@@ -324,7 +324,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The value of \"Diff layout\" is \"Stacked\". A person clicks \"Split diff view\" in the header of the tab \"Diff\". The diff shows two columns, and `settings.jsonc` has `diffs.layout` with the value `split`.",
+    "words": "The value of \"Diff layout\" is \"Stacked\", and the row of `src/a.ts` is open in the tab \"Diff\". A person clicks \"Split diff view\" in the header of the tab. The row shows two columns, and `settings.jsonc` has `diffs.layout` with the value `split`.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1773"
     ],
@@ -337,7 +337,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "The value of \"Diff layout\" is \"Split\". A person clicks \"Stacked diff view\" in the header of the tab \"Diff\". The diff shows the old and the new lines in one column.",
+    "words": "The value of \"Diff layout\" is \"Split\", and the row of `src/a.ts` is open in the tab \"Diff\". A person clicks \"Stacked diff view\" in the header of the tab. The row shows the old and the new lines in one column.",
     "sources": [
       "https://github.com/pingdotgg/t3code/blob/61ee644f16f36903f3091cf118d42aaf550bf101/apps/web/src/components/DiffPanel.tsx#L1770"
     ],
@@ -361,7 +361,7 @@
     "ticket": 1537,
     "kind": "acceptance-line",
     "system": "chat",
-    "words": "A branch changes only the spaces at the start of a line in `src/a.ts`. A person did not change the setting \"Hide whitespace changes\", and opens the tab \"Diff\". The tab does not show the changed line.",
+    "words": "A branch changes only the spaces at the start of a line in `src/a.ts`. A person did not change the setting \"Hide whitespace changes\", and opens the tab \"Diff\". The tab has no row for `src/a.ts`.",
     "sources": [],
     "proof": "scenario",
     "feature": "DI-03",
