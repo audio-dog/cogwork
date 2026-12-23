@@ -1,0 +1,57 @@
+docs/decisions/areas/chat-diffs-files.json
+  s_c8d82926218d7d::t_1f6d4fa0e3557d 39-66,116
+docs/decisions/audits/chat-diffs-files-1-a.json
+  s_c8d82926218d7d::t_5094a4febf0133 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308,314-318,324-328,334-338,344-348
+docs/decisions/audits/chat-diffs-files-1-b.json
+  s_c8d82926218d7d::t_c1ed10a7ca0951 14-18,24-28,34-38,44-48,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,214-218,224-228,234-238,244-248,254-258,264-268,274-278,284-288,294-298,304-308
+docs/decisions/audits/chat-diffs-files-1-c.json
+  s_c8d82926218d7d::t_1e4017c86a28be 14-18,24-28,34-38,44-48,54-58,64-68,74-78,84-88,94-98,104-108,114-118,124-128,134-138,144-148,154-158,164-168,174-178,184-188,194-198,204-208,214-218,224-228,234-238,254-258,264-268
+docs/decisions/rows/1523-features-diff-files-1.json
+  s_c8d82926218d7d::t_842912d22d45e2 29-31,44-48,90-93,123-127,129-140,205-209
+docs/decisions/rows/1523-features-diffs-files-1.json
+  s_c8d82926218d7d::t_181a5f1c557d18 1-188
+docs/decisions/rows/1537-diffs-files-1.json
+  s_c8d82926218d7d::t_1ebf5f7ecea8c3 49,181
+docs/decisions/rows/1537-diffs-files-10.json
+  s_c8d82926218d7d::t_cb0906bb16115f 1-394
+docs/decisions/rows/1537-diffs-files-11.json
+  s_c8d82926218d7d::t_4c6af82fcdfbae 1-392
+docs/decisions/rows/1537-diffs-files-12.json
+  s_c8d82926218d7d::t_652bb22651297c 1-395
+docs/decisions/rows/1537-diffs-files-13.json
+  s_c8d82926218d7d::t_2cc9b8b951a98a 1-194
+docs/decisions/rows/1537-diffs-files-2.json
+  s_c8d82926218d7d::t_af66e07a0f81af 20,33,258,262
+docs/decisions/rows/1537-diffs-files-3.json
+  s_c8d82926218d7d::t_fdd94e36ba3d84 327,340,364
+docs/decisions/rows/1537-diffs-files-4.json
+  s_c8d82926218d7d::t_f41e9805dfbcac 286
+docs/decisions/rows/1537-diffs-files-5.json
+  s_c8d82926218d7d::t_480999b97b81c8 112,118,178,294
+docs/decisions/rows/1537-diffs-files-6.json
+  s_c8d82926218d7d::t_c2325b5abad2fe 168,220,227,288,292
+docs/decisions/rows/1537-diffs-files-7.json
+  s_c8d82926218d7d::t_6ef7ce38d41a64 206,219,284,295,302,308
+docs/decisions/rows/1537-diffs-files-8.json
+  s_c8d82926218d7d::t_449e8f3fb9f746 203,217,244
+docs/decisions/rows/1537-diffs-files-9.json
+  s_c8d82926218d7d::t_e9fc0c6cffd073 46,272
+docs/decisions/rows/1537-diffs-files-assumptions-1.json
+  s_c8d82926218d7d::t_7f345f804b30a9 57-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1674359c67be5eadcf23115cc723a5290dff1fb2",
+  "prompts": {},
+  "sessions": {
+    "s_c8d82926218d7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a10e005f-6d09-4e59-954d-3fa932518c70",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "taylorfsteele <taylor.f.steele@gmail.com>"
+    }
+  }
+}
